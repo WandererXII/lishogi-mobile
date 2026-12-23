@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/challenge_service.dart';
@@ -76,7 +76,7 @@ void main() {
     await socketClient.firstConnection;
     sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
       '''
-{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lichess.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard", "short": "Std" }, "rated": true, "speed": "rapid", "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" }, "color": "random", "finalColor": "black", "perf": { "icon": "", "name": "Rapid" }, "direction": "in" } ] }, "v": 0 }
+{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lishogi.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard" }, "rated": true, "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" }, "color": "random", "finalColor": "gote", "perf": { "icon": "C", "name": "realTime" }, "direction": "in" } ] }, "v": 0 }
 ''',
     ]);
 
@@ -103,9 +103,8 @@ void main() {
               ),
               variant: Variant.standard,
               rated: true,
-              speed: Speed.rapid,
               timeControl: ChallengeTimeControlType.clock,
-              clock: (time: Duration(seconds: 600), increment: Duration.zero),
+              clock: ClockConfig(600, byoyomi: 30),
               sideChoice: SideChoice.random,
               direction: ChallengeDirection.inward,
             ),
@@ -153,7 +152,7 @@ void main() {
 
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
         '''
-{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lichess.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard", "short": "Std" }, "rated": true, "speed": "rapid", "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" }, "color": "random", "finalColor": "black", "perf": { "icon": "", "name": "Rapid" }, "direction": "in" } ] }, "v": 0 }
+{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lishogi.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard" }, "rated": true, "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" }, "color": "random", "finalColor": "gote", "perf": { "icon": "C", "name": "realTime" }, "direction": "in" } ] }, "v": 0 }
 ''',
       ]);
 
@@ -163,7 +162,7 @@ void main() {
         () => notificationDisplayMock.show(
           id: const ChallengeId('H9fIRZUk').hashCode,
           title: 'Bot1 challenges you!',
-          body: 'Random side • Rated • 10+0',
+          body: 'Random side • Rated • 10|30',
           notificationDetails: captureAny(named: 'notificationDetails'),
           payload: any(named: 'payload'),
         ),
@@ -180,7 +179,7 @@ void main() {
 
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
         '''
-{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lichess.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard", "short": "Std" }, "rated": true, "speed": "rapid", "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" }, "color": "random", "finalColor": "black", "perf": { "icon": "", "name": "Rapid" }, "direction": "in" } ] }, "v": 0 }
+{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lishogi.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard" }, "rated": true, "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" }, "color": "random", "finalColor": "gote", "perf": { "icon": "C", "name": "realTime" }, "direction": "in" } ] }, "v": 0 }
 ''',
       ]);
 
@@ -244,7 +243,7 @@ void main() {
 
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
         '''
-{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lichess.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard", "short": "Std" }, "rated": true, "speed": "rapid", "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" }, "color": "random", "finalColor": "black", "perf": { "icon": "", "name": "Rapid" }, "direction": "in" } ] }, "v": 0 }
+{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lishogi.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard" }, "rated": true, "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" }, "color": "random", "finalColor": "gote", "perf": { "icon": "C", "name": "realTime" }, "direction": "in" } ] }, "v": 0 }
 ''',
       ]);
 
@@ -305,7 +304,7 @@ void main() {
 
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
         '''
-{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lichess.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard", "short": "Std" }, "rated": true, "speed": "rapid", "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" }, "color": "random", "finalColor": "black", "perf": { "icon": "", "name": "Rapid" }, "direction": "in" } ] }, "v": 0 }
+{"t": "challenges", "d": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lishogi.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard" }, "rated": true, "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" }, "color": "random", "finalColor": "gote", "perf": { "icon": "C", "name": "realTime" }, "direction": "in" } ] }, "v": 0 }
 ''',
       ]);
 
@@ -357,9 +356,8 @@ void main() {
         ),
         variant: Variant.standard,
         rated: true,
-        speed: Speed.rapid,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: Duration(seconds: 600), increment: Duration.zero),
+        clock: ClockConfig(600, byoyomi: 30),
         sideChoice: SideChoice.random,
       );
 
@@ -371,7 +369,7 @@ void main() {
       await tester.tap(find.text('Open Dialog'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Bot1 challenges you: Random side • Rated • 10+0'), findsOneWidget);
+      expect(find.text('Bot1 challenges you: Random side • Rated • 10|30'), findsOneWidget);
       expect(find.text('Accept'), findsOneWidget);
       expect(find.text('Decline'), findsOneWidget);
     }, variant: kPlatformVariant);
@@ -383,9 +381,8 @@ void main() {
         status: ChallengeStatus.created,
         variant: Variant.standard,
         rated: false,
-        speed: Speed.blitz,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: Duration(minutes: 5), increment: Duration.zero),
+        clock: ClockConfig(300, increment: 5),
         sideChoice: SideChoice.random,
       );
 
@@ -414,9 +411,8 @@ void main() {
         ),
         variant: Variant.standard,
         rated: false,
-        speed: Speed.blitz,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: Duration(minutes: 5), increment: Duration.zero),
+        clock: ClockConfig(300, increment: 5),
         sideChoice: SideChoice.random,
       );
 
@@ -428,7 +424,7 @@ void main() {
       await tester.tap(find.text('Open Dialog'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Bot1 challenges you: Random side • Casual • 5+0'), findsOneWidget);
+      expect(find.text('Bot1 challenges you: Random side • Casual • 5+5'), findsOneWidget);
       expect(find.text('Accept'), findsOneWidget);
       expect(find.text('Decline'), findsOneWidget);
     }, variant: kPlatformVariant);
@@ -445,9 +441,8 @@ void main() {
         ),
         variant: Variant.standard,
         rated: true,
-        speed: Speed.rapid,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: Duration(seconds: 600), increment: Duration.zero),
+        clock: ClockConfig(600, byoyomi: 30),
         sideChoice: SideChoice.random,
       );
 
@@ -475,9 +470,8 @@ void main() {
         ),
         variant: Variant.standard,
         rated: true,
-        speed: Speed.rapid,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: Duration(seconds: 600), increment: Duration.zero),
+        clock: ClockConfig(600, byoyomi: 30),
         sideChoice: SideChoice.random,
       );
 
@@ -544,22 +538,10 @@ void main() {
   });
 
   group('acceptChallenge', () {
-    testWidgets('shows error snackbar when challenge has no gameFullId', (tester) async {
+    testWidgets('shows error snackbar when there is no game to play', (tester) async {
       final navigatorKey = GlobalKey<NavigatorState>();
       final mockChallengeRepo = MockChallengeRepository();
-      when(() => mockChallengeRepo.accept(any())).thenAnswer((_) async {});
-      when(() => mockChallengeRepo.show(any())).thenAnswer(
-        (_) async => const Challenge(
-          id: ChallengeId('H9fIRZUk'),
-          status: ChallengeStatus.created,
-          variant: Variant.standard,
-          rated: true,
-          speed: Speed.rapid,
-          timeControl: ChallengeTimeControlType.clock,
-          clock: (time: Duration(seconds: 600), increment: Duration.zero),
-          sideChoice: SideChoice.random,
-        ),
-      );
+      when(() => mockChallengeRepo.accept(any())).thenAnswer((_) async => null);
 
       final app = await makeTestProviderScope(
         tester,
@@ -595,20 +577,8 @@ void main() {
     testWidgets('redirects to GameScreen on successful accept', (tester) async {
       final navigatorKey = GlobalKey<NavigatorState>();
       final mockChallengeRepo = MockChallengeRepository();
-      when(() => mockChallengeRepo.accept(any())).thenAnswer((_) async {});
-      when(() => mockChallengeRepo.show(any())).thenAnswer(
-        (_) async => const Challenge(
-          id: ChallengeId('H9fIRZUk'),
-          gameFullId: GameFullId('H9fIRZUkabcd'),
-          status: ChallengeStatus.accepted,
-          variant: Variant.standard,
-          rated: true,
-          speed: Speed.rapid,
-          timeControl: ChallengeTimeControlType.clock,
-          clock: (time: Duration(seconds: 600), increment: Duration.zero),
-          sideChoice: SideChoice.random,
-        ),
-      );
+      when(() => mockChallengeRepo.accept(any()))
+          .thenAnswer((_) async => const GameFullId('H9fIRZUkabcd'));
 
       final app = await makeTestProviderScope(
         tester,

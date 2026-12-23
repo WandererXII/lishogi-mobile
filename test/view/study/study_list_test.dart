@@ -16,7 +16,7 @@ void main() {
     (tester) async {
       final tappedStudies = <String>[];
       final mockClient = MockClient((request) {
-        if (request.url.path == '/study/all/hot') {
+        if (request.url.path == '/study/all/all/hot') {
           return mockResponse(kStudyAllHotPage1Response, 200);
         }
         return mockResponse('', 404);

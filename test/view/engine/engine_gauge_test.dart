@@ -1,8 +1,8 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,15 +13,15 @@ void main() {
   testWidgets('EngineGauge shows 0.0 when eval is 0', (WidgetTester tester) async {
     final params = (
       isLocalEngineAvailable: true,
-      orientation: Side.white,
-      position: Chess.initial.makeSanUnchecked(Move.parse('e2e4')!).$1,
+      orientation: Side.sente,
+      position: Variant.standard.initialPosition.playUnchecked(MoveOrDrop.parse('7g7f')!),
       savedEval: null,
       serverEval: const ExternalEval(cp: 0, mate: null),
       filters: (
-        context: const EvaluationContext(
-          id: StringId('test'),
+        context: EvaluationContext(
+          id: const StringId('test'),
           variant: Variant.standard,
-          initialPosition: Chess.initial,
+          initialPosition: Variant.standard.initialPosition,
         ),
         path: null,
       ),
@@ -46,15 +46,15 @@ void main() {
   ) async {
     final params = (
       isLocalEngineAvailable: true,
-      orientation: Side.white,
-      position: Chess.initial.makeSanUnchecked(Move.parse('e2e4')!).$1,
+      orientation: Side.sente,
+      position: Variant.standard.initialPosition.playUnchecked(MoveOrDrop.parse('7g7f')!),
       savedEval: null,
       serverEval: const ExternalEval(cp: 2, mate: null),
       filters: (
-        context: const EvaluationContext(
-          id: StringId('test'),
+        context: EvaluationContext(
+          id: const StringId('test'),
           variant: Variant.standard,
-          initialPosition: Chess.initial,
+          initialPosition: Variant.standard.initialPosition,
         ),
         path: null,
       ),
@@ -75,18 +75,24 @@ void main() {
   });
 
   testWidgets('EngineGauge shows 0.0 when game is a draw', (WidgetTester tester) async {
-    final drawPosition = Chess.fromSetup(Setup.parseFen('k7/8/K7/8/8/8/8/8 w - - 0 1'));
+    // The fourth occurrence of the initial position.
+    Position drawPosition = Variant.standard.initialPosition;
+    for (var i = 0; i < 3; i++) {
+      for (final usi in ['2h3h', '8b7b', '3h2h', '7b8b']) {
+        drawPosition = drawPosition.playUnchecked(MoveOrDrop.parse(usi)!);
+      }
+    }
     final params = (
       isLocalEngineAvailable: true,
-      orientation: Side.white,
+      orientation: Side.sente,
       position: drawPosition,
       savedEval: null,
       serverEval: null,
       filters: (
-        context: const EvaluationContext(
-          id: StringId('test'),
+        context: EvaluationContext(
+          id: const StringId('test'),
           variant: Variant.standard,
-          initialPosition: Chess.initial,
+          initialPosition: Variant.standard.initialPosition,
         ),
         path: null,
       ),

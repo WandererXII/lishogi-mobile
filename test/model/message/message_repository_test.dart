@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
-
 import 'package:lichess_mobile/src/model/message/message_repository.dart';
 
 import '../../test_container.dart';
@@ -11,10 +10,10 @@ void main() {
     test('loadContacts parses /inbox JSON correctly', () async {
       const inboxJson = '''
       {
-        "me":{"name":"veloce","flair":"people.woman-and-man-holding-hands-medium-dark-skin-tone-dark-skin-tone","patron":true,"id":"veloce"},
+        "me":{"name":"veloce","patron":true,"id":"veloce"},
         "contacts":[
-          {"user":{"name":"chabrot","flair":"people.person-raising-hand-medium-skin-tone","patron":true},"lastMsg":{"text":"https://github.com/veloce/lichobile/issues/1659","user":"veloce","date":1621533013388,"read":true}},
-          {"user":{"name":"thibault","flair":"smileys.disguised-face","patron":true},"lastMsg":{"text":"http://fr.stage.lichess.org/study/CTKRc8Lj","user":"thibault","date":1462036409297,"read":true}}
+          {"user":{"name":"chabrot","patron":true},"lastMsg":{"text":"https://github.com/veloce/lichobile/issues/1659","user":"veloce","date":1621533013388,"read":true}},
+          {"user":{"name":"thibault","patron":true},"lastMsg":{"text":"https://lishogi.org/study/CTKRc8Lj","user":"thibault","date":1462036409297,"read":true}}
         ]
       }
       ''';

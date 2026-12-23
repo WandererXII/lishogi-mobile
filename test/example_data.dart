@@ -1,33 +1,32 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/correspondence/offline_correspondence_game.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
-import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 
 List<ExportedGame> generateExportedGames({int count = 100, String? username}) {
   return List.generate(count, (index) {
     final id = GameId('game${index.toString().padLeft(4, '0')}');
-    final whitePlayer = Player(
+    final sentePlayer = Player(
       user: username != null && index.isEven
           ? LightUser(id: UserId.fromUserName(username), name: username)
           : username != null
-          ? const LightUser(id: UserId('whiteId'), name: 'White')
+          ? const LightUser(id: UserId('senteId'), name: 'Sente')
           : null,
       rating: username != null ? 1500 : null,
     );
-    final blackPlayer = Player(
+    final gotePlayer = Player(
       user: username != null && index.isOdd
           ? LightUser(id: UserId.fromUserName(username), name: username)
           : username != null
-          ? const LightUser(id: UserId('blackId'), name: 'Black')
+          ? const LightUser(id: UserId('goteId'), name: 'Gote')
           : null,
       rating: username != null ? 1500 : null,
     );
@@ -37,7 +36,6 @@ List<ExportedGame> generateExportedGames({int count = 100, String? username}) {
         createdAt: DateTime(2021, 1, 1),
         rated: true,
         perf: Perf.correspondence,
-        speed: Speed.correspondence,
         variant: Variant.standard,
       ),
       source: GameSource.lobby,
@@ -46,43 +44,46 @@ List<ExportedGame> generateExportedGames({int count = 100, String? username}) {
         variant: Variant.standard,
         lastMoveAt: DateTime(2021, 1, 1),
         createdAt: DateTime(2021, 1, 1),
-        perf: Perf.blitz,
-        speed: Speed.blitz,
+        perf: Perf.realTime,
         rated: true,
         status: GameStatus.started,
-        white: whitePlayer,
-        black: blackPlayer,
-        clock: (initial: const Duration(minutes: 2), increment: const Duration(seconds: 3)),
+        sente: sentePlayer,
+        gote: gotePlayer,
+        clock: const ClockConfig(120, increment: 3),
       ),
-      steps: makeSteps('e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2'),
+      steps: makeSteps(kYaguraMoves),
       status: GameStatus.started,
-      white: whitePlayer,
-      black: blackPlayer,
+      sente: sentePlayer,
+      gote: gotePlayer,
       youAre: username != null
           ? index.isEven
-                ? Side.white
-                : Side.black
+                ? Side.sente
+                : Side.gote
           : null,
     );
   });
 }
 
-IList<GameStep> makeSteps(String pgn) {
-  Position position = Chess.initial;
+/// The steps of a game from the initial position, given its moves in USI.
+IList<GameStep> makeSteps(String moves) => makeStepsFrom(kInitialSfen, moves);
+
+/// The steps of a game from the position [sfen], given its moves in USI.
+IList<GameStep> makeStepsFrom(String sfen, String moves) {
+  Position position = positionFromSfen(sfen);
   final steps = <GameStep>[GameStep(position: position)];
-  for (final san in pgn.split(' ')) {
-    final move = position.parseSan(san)!;
-    position = position.play(move);
-    steps.add(
-      GameStep(
-        position: position,
-        sanMove: SanMove(san, move),
-        diff: MaterialDiff.fromPosition(position),
-      ),
-    );
+  for (final usi in moves.split(' ').where((usi) => usi.isNotEmpty)) {
+    final move = MoveOrDrop.parse(usi)!;
+    assert(position.isLegal(move), '$usi is illegal in ${position.sfen}');
+    final (next, playedMove) = position.playMove(move);
+    position = next;
+    steps.add(GameStep(position: position, playedMove: playedMove));
   }
   return steps.toIList();
 }
+
+/// The beginning of a Yagura game: 17 moves without a capture, after which gote is to move.
+const kYaguraMoves =
+    '7g7f 8c8d 7i6h 3c3d 6h7g 7a6b 2g2f 3a4b 3i4h 4a3b 6i7h 5a4a 5g5f 5c5d 4i5h 6a5b 5i6i';
 
 const offlineCorrespondenceGameId = GameId('g2bzFol8');
 final offlineCorrespondenceGame = OfflineCorrespondenceGame(
@@ -91,28 +92,26 @@ final offlineCorrespondenceGame = OfflineCorrespondenceGame(
     createdAt: DateTime(2021, 1, 1),
     rated: true,
     perf: Perf.correspondence,
-    speed: Speed.correspondence,
     variant: Variant.standard,
   ),
   fullId: const GameFullId('g2bzFol8fgty'),
-  steps: makeSteps('e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2'),
+  steps: makeSteps(kYaguraMoves),
   clock: const CorrespondenceClockData(
-    white: Duration(days: 2, hours: 23, minutes: 59),
-    black: Duration(days: 3),
+    sente: Duration(days: 2, hours: 23, minutes: 59),
+    gote: Duration(days: 3),
   ),
   rated: true,
   status: GameStatus.started,
   variant: Variant.standard,
-  speed: Speed.correspondence,
-  perf: Perf.classical,
-  white: const Player(
-    user: LightUser(id: UserId('whiteId'), name: 'White'),
+  perf: Perf.correspondence,
+  sente: const Player(
+    user: LightUser(id: UserId('senteId'), name: 'Sente'),
     rating: 1500,
   ),
-  black: const Player(
-    user: LightUser(id: UserId('blackId'), name: 'Black'),
+  gote: const Player(
+    user: LightUser(id: UserId('goteId'), name: 'Gote'),
     rating: 1500,
   ),
-  youAre: Side.white,
+  youAre: Side.sente,
   daysPerTurn: 3,
 );

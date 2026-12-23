@@ -16,6 +16,13 @@ void main() {
     }
   });
 
+  test('DurationExtensions.toCountdown() shows the clock in the last day only', () {
+    String countdown(Duration duration) => duration.toCountdown(mockAppLocalizations);
+    expect(countdown(const Duration(days: 3, hours: 5)), '3 days');
+    expect(countdown(const Duration(hours: 23, minutes: 5, seconds: 9)), '23:05:09');
+    expect(countdown(const Duration(minutes: 5, seconds: 9)), '05:09');
+  });
+
   group('DurationExtensions.toDaysHoursMinutes()', () {
     // Mirrors lila's `translateDuration` in
     // `modules/coreI18n/src/main/i18n.scala`.

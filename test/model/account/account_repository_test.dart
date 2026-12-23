@@ -12,45 +12,52 @@ void main() {
       const response = '''
 {
   "prefs": {
-    "dark": true,
-    "transp": false,
-    "bgImg": "http://example.com",
-    "is3d": false,
-    "theme": "blue",
-    "pieceSet": "cburnett",
-    "theme3d": "Black-White-Aluminium",
-    "pieceSet3d": "Basic",
-    "soundSet": "silent",
-    "blindfold": 0,
-    "autoQueen": 2,
-    "autoThreefold": 2,
+    "background": 300,
+    "bgImg": "",
+    "customBackground": null,
+    "theme": "wood",
+    "customTheme": null,
+    "pieceSet": "Ryoko_1Kanji",
+    "chuPieceSet": "Chu_Ryoko_1Kanji",
+    "kyoPieceSet": "Kyo_Ryoko_1Kanji",
+    "dobutsuPieceSet": "Dobutsu",
+    "soundSet": "shogi",
+    "clockSoundSet": "system",
+    "notation": 3,
     "takeback": 3,
     "moretime": 3,
+    "clockAudible": 0,
     "clockTenths": 1,
-    "clockBar": true,
     "clockSound": true,
     "premove": true,
+    "boardLayout": 0,
     "animation": 2,
-    "captured": true,
+    "clearHands": false,
+    "handsBackground": false,
     "follow": true,
-    "highlight": true,
+    "highlightLastDests": true,
+    "highlightCheck": true,
+    "squareOverlay": false,
     "destination": true,
+    "dropDestination": true,
     "coords": 2,
     "replay": 2,
+    "colorName": 0,
     "challenge": 4,
+    "tourChallenge": 4,
     "message": 3,
-    "coordColor": 2,
+    "studyInvite": 3,
     "submitMove": 4,
     "confirmResign": 1,
-    "insightShare": 1,
+    "insightsShare": false,
+    "thickGrid": 0,
     "keyboardMove": 0,
     "zen": 0,
-    "pieceNotation": 0,
-    "ratings": 1,
-    "moveEvent": 2,
-    "rookCastle": 1
-  },
-  "language": "en-GB"
+    "resizeHandle": 1,
+    "noFlags": false,
+    "noRanks": false,
+    "moveEvent": 2
+  }
 }
 ''';
 
@@ -67,7 +74,9 @@ void main() {
 
       expect(result, isA<AccountPrefState>());
 
-      expect(result.autoQueen, AutoQueen.premove);
+      expect(result.notation, MoveNotation.westernEngine);
+      expect(result.submitMove, SubmitMove.correspondence);
+      expect(result.confirmResign.value, isTrue);
     });
 
     test('closeAccount posts username, passwd, token and forever', () async {
@@ -75,7 +84,7 @@ void main() {
       String? path;
 
       final mockClient = MockClient((request) {
-        if (request.url.path == '/account/close') {
+        if (request.url.path == '/account/closeConfirm') {
           path = request.url.path;
           posted = Map<String, String>.from(request.bodyFields);
           return mockResponse('', 204);
@@ -87,7 +96,7 @@ void main() {
       final repo = container.read(accountRepositoryProvider);
       await repo.closeAccount(username: 'alice', password: 'secret', token: '', forever: true);
 
-      expect(path, '/account/close');
+      expect(path, '/account/closeConfirm');
       expect(posted, {'username': 'alice', 'passwd': 'secret', 'token': '', 'forever': 'true'});
     });
 

@@ -2,11 +2,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 
-/// A mock client simulating a lichess server outage.
+/// A mock client simulating a lishogi server outage.
 ///
-/// Requests to the lichess main server are answered with [statusCode] (502 when
+/// Requests to the lishogi main server are answered with [statusCode] (502 when
 /// the backend is unreachable, 503 during planned maintenance), while requests
-/// to any other host (connectivity checks, CDN, opening explorer, …) still
+/// to any other host (connectivity checks, CDN, …) still
 /// succeed, so that the device itself is still considered online.
 MockClient serverDownClient({int statusCode = 503}) => serverDownClientWithStatus(() => statusCode);
 

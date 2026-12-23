@@ -1,9 +1,8 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart' show ProviderScope;
 import 'package:flutter_riverpod/misc.dart' show Override, ProviderOrFamily;
@@ -13,18 +12,17 @@ import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart' hide Challenge;
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_live_activity.dart';
-import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
+import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -36,31 +34,44 @@ import 'package:lichess_mobile/src/view/chat/chat_screen.dart';
 import 'package:lichess_mobile/src/view/game/correspondence_clock_widget.dart';
 import 'package:lichess_mobile/src/view/game/game_body.dart';
 import 'package:lichess_mobile/src/view/game/game_player.dart';
+import 'package:lichess_mobile/src/view/game/game_result_dialog.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/pockets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:qr_flutter/qr_flutter.dart';
+import 'package:shogiground/shogiground.dart';
 import 'package:wakelock_plus_platform_interface/messages.g.dart';
 
+import '../../example_data.dart';
 import '../../model/game/fake_game_live_activity_channel.dart';
-import '../../model/game/game_socket_example_data.dart';
+import '../../model/game/round_example_data.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
+const testGameFullId = GameFullId('qVChCOTcHSeW');
+final testGameSocketUri = GameController.socketUri(testGameFullId);
+
+/// The round the server has for the test game, see [createTestGame] and [reloadTestGame].
+String testRound = '';
+
 final client = MockClient((request) {
-  if (request.url.path == '/api/board/seek') {
+  if (request.url.path == '/setup/hook/test-sri') {
     return mockResponse('ok', 200);
-  } else if (request.url.path == '/game/export/CCW6EEru') {
-    return mockResponse('''
-{"id":"CCW6EEru","rated":true,"source":"lobby","variant":"standard","speed":"bullet","perf":"bullet","createdAt":1706185945680,"lastMoveAt":1706186170504,"status":"resign","players":{"white":{"user":{"name":"veloce","id":"veloce"},"rating":1789,"ratingDiff":9},"black":{"user":{"name":"chabrot","id":"chabrot"},"rating":1810,"ratingDiff":-9}},"winner":"white","opening":{"eco":"C52","name":"Italian Game: Evans Gambit, Main Line","ply":10},"moves":"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 Bb6 Ba3 Nf6 Qb3 d6 Bxf7+ Kf8 O-O Qe7 Nxe5 Nxe5 dxe5 Be6 Bxe6 Nxe4 Re1 Nc5 Bxc5 Bxc5 Qxb7 Re8 Bh3 dxe5 Qf3+ Kg8 Nd2 Rf8 Qd5+ Rf7 Be6 Qxe6 Qxe6","clocks":[12003,12003,11883,11811,11683,11379,11307,11163,11043,11043,10899,10707,10155,10483,10019,9995,9635,9923,8963,8603,7915,8283,7763,7459,7379,6083,6587,5819,6363,5651,6075,5507,5675,4803,5059,4515,4547,3555,3971,3411,3235,3123,3120,2742],"clock":{"initial":120,"increment":1,"totalTime":160}}
-''', 200);
+  } else if (request.url.path == '/$testGameFullId') {
+    return mockResponse(testRound, 200);
+  } else if (request.url.path == '/$_rematchFullId' ||
+      request.url.path == '/${_rematchFullId.gameId}') {
+    return mockResponse(_rematchRound, 200);
+  } else if (request.url.path == '/$_finishedGameFullId') {
+    return mockResponse(_finishedRound, 200);
+  } else if (request.url.path == '/game/export/${_finishedGameFullId.gameId}') {
+    return mockResponse(_finishedGameExport, 200);
   } else if (request.url.path.startsWith('/api/account/preferences/')) {
     return mockResponse('ok', 200);
   }
@@ -72,15 +83,20 @@ class MockSoundService() extends Mock implements SoundService;
 class MockCreateGameService() extends Mock implements CreateGameService;
 
 void main() {
-  const testGameFullId = GameFullId('qVChCOTcHSeW');
-  final testGameSocketUri = GameController.socketUri(testGameFullId);
+  setUp(() {
+    testRound = makeRoundJson(
+      testGameFullId.gameId,
+      '',
+      senteUserName: 'Peter',
+      goteUserName: 'Steven',
+      youAre: Side.sente,
+    );
+  });
 
   setUpAll(() {
     registerFallbackValue(Variant.standard);
     registerFallbackValue(Sound.error);
-    registerFallbackValue(
-      const GameSeek(clock: (Duration(minutes: 3), Duration(seconds: 2)), rated: false),
-    );
+    registerFallbackValue(const GameSeek(clock: ClockConfig(180, increment: 2), rated: false));
     registerFallbackValue(
       const ChallengeRequest(
         variant: Variant.standard,
@@ -94,7 +110,6 @@ void main() {
         id: ChallengeId('challeng'),
         status: ChallengeStatus.created,
         variant: Variant.standard,
-        speed: Speed.blitz,
         timeControl: ChallengeTimeControlType.clock,
         rated: false,
         sideChoice: SideChoice.random,
@@ -116,39 +131,28 @@ void main() {
       await tester.pumpWidget(app);
 
       // while loading, displays an empty board
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(getBoardPieces(tester), isEmpty);
 
-      final initialBoardPosition = tester.getTopLeft(find.byType(Chessboard));
+      final initialBoardPosition = tester.getTopLeft(find.byType(Shogiboard));
 
       // now the game controller is loading and screen doesn't have changed yet
       await tester.pump(const Duration(milliseconds: 10));
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(getBoardPieces(tester), isEmpty);
       expect(
-        tester.getTopLeft(find.byType(Chessboard)),
+        tester.getTopLeft(find.byType(Shogiboard)),
         initialBoardPosition,
         reason: 'board position should not change',
       );
 
       await tester.pump(kFakeWebSocketConnectionLag);
 
-      sendServerSocketMessages(testGameSocketUri, [
-        makeFullEvent(
-          const GameId('qVChCOTc'),
-          '',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-        ),
-      ]);
-      // wait for socket message handling
-      await tester.pump();
-
-      expect(getBoardPieces(tester).length, 32);
+      expect(getBoardPieces(tester).length, 40);
       expect(find.text('Peter'), findsOneWidget);
       expect(find.text('Steven'), findsOneWidget);
       expect(
-        tester.getTopLeft(find.byType(Chessboard)),
+        tester.getTopLeft(find.byType(Shogiboard)),
         initialBoardPosition,
         reason: 'board position should not change',
       );
@@ -158,9 +162,7 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const GameScreen(
-          source: LobbySource(
-            GameSeek(clock: (Duration(minutes: 3), Duration(seconds: 2)), rated: true),
-          ),
+          source: LobbySource(GameSeek(clock: ClockConfig(180, increment: 2), rated: true)),
         ),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith(
@@ -170,13 +172,13 @@ void main() {
       );
       await tester.pumpWidget(app);
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(getBoardPieces(tester), isEmpty);
       expect(find.text('Waiting for opponent to join...'), findsOneWidget);
       expect(find.text('3+2'), findsOneWidget);
       expect(find.widgetWithText(BottomBarButton, 'Cancel'), findsOneWidget);
 
-      final initialBoardPosition = tester.getTopLeft(find.byType(Chessboard));
+      final initialBoardPosition = tester.getTopLeft(find.byType(Shogiboard));
 
       // waiting for the game
       await tester.pump(const Duration(seconds: 2));
@@ -189,38 +191,28 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1));
 
       // now the game controller is loading
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(getBoardPieces(tester), isEmpty);
       expect(find.text('Waiting for opponent to join...'), findsNothing);
       expect(find.text('3+2'), findsNothing);
       expect(find.widgetWithText(BottomBarButton, 'Cancel'), findsNothing);
       expect(
-        tester.getTopLeft(find.byType(Chessboard)),
+        tester.getTopLeft(find.byType(Shogiboard)),
         initialBoardPosition,
         reason: 'board position should not change',
       );
 
-      // wait for game socket to connect
+      // wait for the game
+      await tester.pump(const Duration(milliseconds: 10));
       await tester.pump(kFakeWebSocketConnectionLag);
 
-      sendServerSocketMessages(GameController.socketUri(testGameFullId), [
-        makeFullEvent(
-          const GameId('qVChCOTc'),
-          '',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-        ),
-      ]);
-      // wait for socket message handling
-      await tester.pump();
-
-      expect(getBoardPieces(tester).length, 32);
+      expect(getBoardPieces(tester).length, 40);
       expect(find.text('Peter'), findsOneWidget);
       expect(find.text('Steven'), findsOneWidget);
       expect(find.text('Waiting for opponent to join...'), findsNothing);
       expect(find.text('3+2'), findsNothing);
       expect(
-        tester.getTopLeft(find.byType(Chessboard)),
+        tester.getTopLeft(find.byType(Shogiboard)),
         initialBoardPosition,
         reason: 'board position should not change',
       );
@@ -241,7 +233,7 @@ void main() {
           variant: Variant.standard,
           timeControl: ChallengeTimeControlType.clock,
           rated: true,
-          sideChoice: SideChoice.white,
+          sideChoice: SideChoice.sente,
         );
         final challenge = Challenge(
           sideChoice: challengeRequest.sideChoice,
@@ -249,7 +241,6 @@ void main() {
           variant: challengeRequest.variant,
           timeControl: challengeRequest.timeControl,
           rated: challengeRequest.rated,
-          speed: Speed.blitz,
           status: ChallengeStatus.created,
         );
 
@@ -273,17 +264,14 @@ void main() {
 
         await tester.pumpAndSettle();
 
-        expect(find.byType(Chessboard), findsOneWidget);
+        expect(find.byType(Shogiboard), findsOneWidget);
         expect(getBoardPieces(tester), isEmpty);
         expect(find.text('To invite someone to play, give this URL'), findsOneWidget);
         expect(find.text('Or let your opponent scan this QR code'), findsOneWidget);
         expect(find.byType(QrImageView), findsOneWidget);
+        expect(find.textContaining('https://$kLichessHost/${challenge.id.value}'), findsOneWidget);
         expect(
-          find.textContaining('https://$kLichessHost/game/${challenge.id.value}'),
-          findsOneWidget,
-        );
-        expect(
-          find.text('Or invite a Lichess user'),
+          find.text('Or invite a Lishogi user'),
           authUser == null ? findsNothing : findsOneWidget,
         );
       }, variant: kPlatformVariant);
@@ -297,7 +285,7 @@ void main() {
         variant: Variant.standard,
         timeControl: ChallengeTimeControlType.clock,
         rated: true,
-        sideChoice: SideChoice.white,
+        sideChoice: SideChoice.sente,
       );
       final challenge = Challenge(
         sideChoice: challengeRequest.sideChoice,
@@ -305,7 +293,6 @@ void main() {
         variant: challengeRequest.variant,
         timeControl: challengeRequest.timeControl,
         rated: challengeRequest.rated,
-        speed: Speed.blitz,
         status: ChallengeStatus.created,
       );
 
@@ -391,7 +378,7 @@ void main() {
     }, variant: kPlatformVariant);
 
     testWidgets('lobby loading shows seek time control and mode', (WidgetTester tester) async {
-      const seek = GameSeek(clock: (Duration(minutes: 3), Duration(seconds: 2)), rated: true);
+      const seek = GameSeek(clock: ClockConfig(180, increment: 2), rated: true);
       final createGameService = MockCreateGameService();
       when(() => createGameService.newLobbyGame(any()))
           .thenAnswer((_) => Completer<GameSeekResponse>().future);
@@ -413,7 +400,7 @@ void main() {
     }, variant: kPlatformVariant);
 
     testWidgets('seek cancelled shows seek time control and mode', (WidgetTester tester) async {
-      const seek = GameSeek(clock: (Duration(minutes: 3), Duration(seconds: 2)), rated: true);
+      const seek = GameSeek(clock: ClockConfig(180, increment: 2), rated: true);
       final createGameService = MockCreateGameService();
       when(() => createGameService.newLobbyGame(any()))
           .thenAnswer((_) async => const GameSeekCancelled());
@@ -440,7 +427,7 @@ void main() {
         destUser: LightUser(id: UserId.fromUserName('bob'), name: 'Bob'),
         variant: Variant.standard,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: const Duration(minutes: 3), increment: const Duration(seconds: 2)),
+        clock: const ClockConfig(180, increment: 2),
         rated: true,
         sideChoice: .random,
       );
@@ -471,7 +458,7 @@ void main() {
         destUser: LightUser(id: UserId.fromUserName('bob'), name: 'Bob'),
         variant: Variant.standard,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: const Duration(minutes: 3), increment: const Duration(seconds: 2)),
+        clock: const ClockConfig(180, increment: 2),
         rated: true,
         sideChoice: .random,
       );
@@ -479,9 +466,8 @@ void main() {
         id: const ChallengeId('challeng'),
         status: ChallengeStatus.canceled,
         variant: Variant.standard,
-        speed: Speed.blitz,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: const Duration(minutes: 3), increment: const Duration(seconds: 2)),
+        clock: const ClockConfig(180, increment: 2),
         rated: true,
         sideChoice: .random,
         destUser: (
@@ -519,7 +505,7 @@ void main() {
         destUser: LightUser(id: UserId.fromUserName('bob'), name: 'Bob'),
         variant: Variant.standard,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: const Duration(minutes: 3), increment: const Duration(seconds: 2)),
+        clock: const ClockConfig(180, increment: 2),
         rated: true,
         sideChoice: .random,
       );
@@ -527,9 +513,8 @@ void main() {
         id: const ChallengeId('challeng'),
         status: ChallengeStatus.declined,
         variant: Variant.standard,
-        speed: Speed.blitz,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: const Duration(minutes: 3), increment: const Duration(seconds: 2)),
+        clock: const ClockConfig(180, increment: 2),
         rated: true,
         sideChoice: .random,
         destUser: (
@@ -567,7 +552,7 @@ void main() {
       const challengeRequest = ChallengeRequest(
         variant: Variant.standard,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: Duration(minutes: 3), increment: Duration(seconds: 2)),
+        clock: ClockConfig(180, increment: 2),
         rated: true,
         sideChoice: .random,
       );
@@ -575,9 +560,8 @@ void main() {
         id: ChallengeId('challeng'),
         status: ChallengeStatus.created,
         variant: Variant.standard,
-        speed: Speed.blitz,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (time: Duration(minutes: 3), increment: Duration(seconds: 2)),
+        clock: ClockConfig(180, increment: 2),
         rated: true,
         sideChoice: .random,
       );
@@ -620,13 +604,13 @@ void main() {
 
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         overrides: {
           soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
         },
       );
 
-      await playMove(tester, 'd2', 'd4');
+      await playMove(tester, '2g', '2f');
       await tester.pumpAndSettle();
 
       verify(() => mockSoundService.play(Sound.move));
@@ -634,19 +618,19 @@ void main() {
 
     testWidgets('captures', (WidgetTester tester) async {
       final mockSoundService = MockSoundService();
-      when(() => mockSoundService.playCaptureSound(any())).thenAnswer((_) async {});
+      when(() => mockSoundService.play(any())).thenAnswer((_) async {});
 
       await createTestGame(
         tester,
-        pgn: 'e4 d5',
+        moves: '7g7f 7c7d 7f7e 3c3d',
         overrides: {
           soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
         },
       );
 
-      await playMove(tester, 'e4', 'd5');
+      await playMove(tester, '7e', '7d');
 
-      verify(() => mockSoundService.playCaptureSound(Variant.standard));
+      verify(() => mockSoundService.play(Sound.capture));
     }, variant: kPlatformVariant);
   });
 
@@ -654,35 +638,23 @@ void main() {
     testWidgets('promotion with move confirmation closes promotion picker after piece selection', (
       WidgetTester tester,
     ) async {
-      // White pawn on e7 ready to promote (king on g8 avoids pawn attack on d8/f8)
       await createTestGame(
         tester,
-        variant: Variant.fromPosition,
-        initialFen: '6k1/4P3/8/8/8/8/8/4K3 w - - 0 1',
-        serverPrefs: const ServerGamePrefs(
-          showRatings: true,
-          enablePremove: true,
-          autoQueen: AutoQueen.never,
-          confirmResign: true,
-          submitMove: true,
-          zenMode: Zen.no,
-        ),
+        initialSfen: '4k4/9/9/7P1/9/9/9/9/4K4 b - 1',
+        serverPrefs: _confirmMovePrefs,
       );
 
-      expect(find.byType(Chessboard), findsOneWidget);
-
-      await playMove(tester, 'e7', 'e8');
+      await playMove(tester, '2d', '2c');
 
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final ctrlProvider = gameControllerProvider(const GameFullId('qVChCOTcHSeW'));
+      final ctrlProvider = gameControllerProvider(testGameFullId);
 
       expect(container.read(ctrlProvider).requireValue.moveToConfirm, isNull);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
-      await tester.tapAt(squareOffset(Square.fromName('e8'), boardRect));
-      await tester.pump();
+      await choosePromotion(tester, '2c', promote: true);
 
-      expect(container.read(ctrlProvider).requireValue.moveToConfirm, isNotNull);
+      expect(container.read(ctrlProvider).requireValue.moveToConfirm, MoveOrDrop.parse('2d2c+'));
+      expect(hasPiece(tester, '2c', .sente, .tokin), isTrue);
     }, variant: kPlatformVariant);
 
     testWidgets('move confirmation', (WidgetTester tester) async {
@@ -691,19 +663,16 @@ void main() {
 
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
-        clock: const (
+        moves: '7g7f 3c3d',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: true,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(seconds: 58),
-          black: Duration(seconds: 54),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 58),
+          gote: const Duration(seconds: 54),
         ),
         serverPrefs: const ServerGamePrefs(
-          showRatings: true,
           enablePremove: true,
-          autoQueen: AutoQueen.always,
           confirmResign: true,
           submitMove: true,
           zenMode: Zen.no,
@@ -712,17 +681,17 @@ void main() {
           soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
         },
       );
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(getBoardPieces(tester).length, 32);
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(getBoardPieces(tester).length, 40);
 
-      await playMove(tester, 'g1', 'f3');
+      await playMove(tester, '3i', '4h');
 
       // see confirmation dialog
       expect(find.text('Confirm move'), findsOneWidget);
       // move is shown on board
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isTrue);
+      expect(hasPiece(tester, '4h', .sente, .silver), isTrue);
       // move is not yet played so it doesn't appear in the move list
-      expect(find.text('Nf3'), findsNothing);
+      expect(find.text('S-48'), findsNothing);
       verify(() => mockSoundService.play(.move)).called(1);
       verifyNever(() => mockSoundService.play(.confirmation));
 
@@ -731,110 +700,291 @@ void main() {
       await tester.pump();
 
       // move still shown on board
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isTrue);
+      expect(hasPiece(tester, '4h', .sente, .silver), isTrue);
       // move appears in move list
-      expect(find.text('Nf3'), findsOneWidget);
+      expect(find.text('S-48'), findsOneWidget);
       verify(() => mockSoundService.play(.confirmation)).called(1);
       verifyNever(() => mockSoundService.play(.move));
     }, variant: kPlatformVariant);
 
-    testWidgets('offer draw stays unavailable after the opponent declines it', (
+    testWidgets('the confirmation of a move fits in the bar of the player', (tester) async {
+      await createTestGame(
+        tester,
+        moves: '7g7f 3c3d',
+        serverPrefs: _confirmMovePrefs,
+        surfaceSize: const Size(360, 720),
+      );
+      await playMove(tester, '3i', '4h');
+
+      expect(tester.getSize(find.byType(ConfirmMove)).height, lessThan(46));
+    }, variant: kPlatformVariant);
+
+    testWidgets('a piece can be moved without promoting it', (tester) async {
+      final socketFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      await createTestGame(
+        tester,
+        initialSfen: '4k4/9/9/7P1/9/9/9/9/4K4 b - 1',
+        socketFactory: socketFactory,
+      );
+      final sent = listenToMoves(socketFactory);
+
+      await playMove(tester, '2d', '2c');
+      expect(sent, isEmpty);
+      await choosePromotion(tester, '2c', promote: false);
+      await tester.pump();
+
+      expect(hasPiece(tester, '2c', .sente, .pawn), isTrue);
+      expect(sent, ['2d2c']);
+    }, variant: kPlatformVariant);
+
+    testWidgets('a piece in hand can be dropped, after a confirmation', (tester) async {
+      final socketFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      await createTestGame(
+        tester,
+        moves: '7g7f 3c3d 8h2b+ 3a2b',
+        serverPrefs: _confirmMovePrefs,
+        socketFactory: socketFactory,
+      );
+      final sent = listenToMoves(socketFactory);
+
+      await playDrop(tester, .sente, .bishop, '5e');
+      expect(find.text('Confirm move'), findsOneWidget);
+      expect(hasPiece(tester, '5e', .sente, .bishop), isTrue);
+      expect(sent, isEmpty);
+
+      await tester.tap(find.byIcon(CupertinoIcons.checkmark_rectangle_fill));
+      await tester.pump();
+      expect(find.text('B*55'), findsOneWidget);
+      expect(sent, ['B*5e']);
+
+      // the opponent drops the other bishop
+      sendServerSocketMessages(testGameSocketUri, [
+        moveEvent('7g7f 3c3d 8h2b+ 3a2b B*5e', v: 1),
+        moveEvent('7g7f 3c3d 8h2b+ 3a2b B*5e B*3c', v: 2),
+      ]);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(hasPiece(tester, '3c', .gote, .bishop), isTrue);
+      expect(find.text('B*33'), findsOneWidget);
+    }, variant: kPlatformVariant);
+
+    testWidgets('moves are shown in the preferred notation', (tester) async {
+      await createTestGame(tester, moves: '7g7f 3c3d');
+      expect(find.text('P-76'), findsOneWidget);
+
+      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
+      await container.read(accountPreferencesProvider.notifier).setNotation(MoveNotation.japanese);
+      await tester.pump();
+
+      expect(find.text('P-76'), findsNothing);
+      expect(find.text('７六歩'), findsOneWidget);
+      expect(find.text('３四歩'), findsOneWidget);
+    }, variant: kPlatformVariant);
+
+    testWidgets('a draw cannot be offered, except in chushogi within 20 plies of another offer', (
       WidgetTester tester,
     ) async {
-      await createTestGame(tester, pgn: 'e4 e5 Nf3 Nc6');
-      expect(find.byType(Chessboard), findsOneWidget);
+      await createTestGame(tester, moves: '7g7f 3c3d 3i4h 7a6b');
 
-      Future<void> expectOfferDrawInMenu(Matcher matcher) async {
-        await tester.tap(find.byIcon(Icons.menu));
-        await tester.pump(const Duration(milliseconds: 500));
-        expect(find.byType(Dialog), findsOneWidget);
-        expect(find.text('Offer draw'), matcher);
-        // tap the barrier to close the menu
-        await tester.tapAt(const Offset(10, 10));
-        await tester.pump(const Duration(milliseconds: 500));
-        expect(find.byType(Dialog), findsNothing);
-      }
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('Resign'), findsWidgets);
+      expect(find.text('Offer draw'), findsNothing);
 
-      await expectOfferDrawInMenu(findsOneWidget);
+      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
+      GameState chushogiState() => container
+          .read(gameControllerProvider(testGameFullId))
+          .requireValue
+          .copyWith
+          .game
+          .meta(variant: Variant.chushogi);
+      expect(chushogiState().canOfferDraw, isTrue);
 
-      // white offers a draw at ply 4, black declines
+      // sente offers a draw at ply 4, gote declines
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"reload","v":1,"d":{"t":"drawOffer","d":"white"}}',
-        '{"t":"reload","v":2,"d":{"t":"drawOffer","d":null}}',
+        '{"t":"drawOffer","v":1,"d":"sente"}',
+        '{"t":"drawOffer","v":2,"d":null}',
       ]);
       await tester.pump(const Duration(milliseconds: 1));
+      expect(chushogiState().canOfferDraw, isFalse);
 
-      // lichess refuses a new offer within 20 plies of the last one
-      await expectOfferDrawInMenu(findsNothing);
-
-      Position position = Chess.initial;
-      for (final san in 'e4 e5 Nf3 Nc6'.split(' ')) {
-        position = position.play(position.parseSan(san)!);
-      }
-      var ply = 4;
+      // the kings go back and forth
+      var moves = '7g7f 3c3d 3i4h 7a6b';
       var version = 2;
-      Future<void> playMove(String san) async {
-        final move = position.parseSan(san)!;
-        position = position.play(move);
-        ply++;
-        version++;
-        sendServerSocketMessages(testGameSocketUri, [
-          '{"t":"move","v":$version,"d":{"ply":$ply,"uci":"${move.uci}","san":"$san"}}',
-        ]);
+      Future<void> playNext(String usi) async {
+        moves += ' $usi';
+        sendServerSocketMessages(testGameSocketUri, [moveEvent(moves, v: ++version)]);
         await tester.pump(const Duration(milliseconds: 1));
       }
 
-      for (final san
-          in 'Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Nc3 Nxe4 O-O Bxc3 d5 Bf6 Re1 Ne7 Rxe4 d6 Bg5 Bxg5'
-              .split(' ')) {
-        await playMove(san);
+      for (final usi in [
+        for (var i = 0; i < 2; i++) ...['5i5h', '5a5b', '5h5i', '5b5a'],
+        for (final file in [1, 9]) ...['${file}g${file}f', '${file}c${file}d'],
+        for (var i = 0; i < 2; i++) ...['5i5h', '5a5b', '5h5i', '5b5a'],
+      ]) {
+        await playNext(usi);
       }
-      expect(ply, 24);
-      await expectOfferDrawInMenu(findsNothing);
+      expect(moves.split(' '), hasLength(24));
+      expect(chushogiState().canOfferDraw, isFalse);
 
-      await playMove('Nxg5');
-      expect(ply, 25);
-      await expectOfferDrawInMenu(findsOneWidget);
+      await playNext('5i5h');
+      expect(chushogiState().canOfferDraw, isTrue);
+    });
+
+    testWidgets('a game is paused and resumed after both players agree', (tester) async {
+      final socketFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      await createTestGame(tester, moves: '7g7f 3c3d', socketFactory: socketFactory);
+      final sent = <Object?>[];
+      final subscription = socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
+      addTearDown(subscription.cancel);
+
+      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
+      final ctrlProvider = gameControllerProvider(testGameFullId);
+      PlayableGame game() => container.read(ctrlProvider).requireValue.game;
+
+      sendServerSocketMessages(testGameSocketUri, ['{"t":"pauseOffer","v":1,"d":"gote"}']);
+      await tester.pump();
+      expect(game().opponent?.offeringPause, isTrue);
+      expect(game().me?.offeringPause, isNot(true));
+
+      container.read(ctrlProvider.notifier).cancelOrDeclinePause();
+      sendServerSocketMessages(testGameSocketUri, ['{"t":"pauseOffer","v":2,"d":null}']);
+      await tester.pump();
+      expect(sent, contains('{"t":"pause-no"}'));
+      expect(game().opponent?.offeringPause, isNot(true));
+
+      container.read(ctrlProvider.notifier).offerOrAcceptPause();
+      await tester.pump();
+      expect(sent, contains('{"t":"pause-yes"}'));
+
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
+          testGameFullId.gameId,
+          '7g7f 3c3d',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: Side.sente,
+          socketVersion: 2,
+          status: .paused,
+        ),
+      );
+      expect(game().status, GameStatus.paused);
+      expect(game().playable, isFalse);
+      expect(game().finished, isFalse);
+      // the game goes on later: its result is not shown
+      await tester.pump(kGameEndDialogDelay);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.byType(GameResultDialog), findsNothing);
+      expect(tester.widgetList<Clock>(find.byType(Clock)).where((clock) => clock.active), isEmpty);
+
+      container.read(ctrlProvider.notifier).offerOrAcceptResume();
+      sendServerSocketMessages(testGameSocketUri, ['{"t":"resumeOffer","v":3,"d":"sente"}']);
+      await tester.pump();
+      expect(sent, contains('{"t":"resume-yes"}'));
+      expect(game().me?.offeringResume, isTrue);
+    }, variant: kPlatformVariant);
+
+    for (final (status, winner, text) in [
+      (GameStatus.mate, 'sente', 'Checkmate • Sente is victorious'),
+      (GameStatus.stalemate, 'gote', 'Stalemate • Gote is victorious'),
+      (GameStatus.repetition, null, 'Repetition'),
+      (GameStatus.perpetualCheck, 'gote', 'Perpetual check • Gote is victorious'),
+      (GameStatus.impasse27, 'sente', 'Impasse • Sente is victorious'),
+      (GameStatus.illegalMove, 'gote', 'Illegal move • Gote is victorious'),
+      (GameStatus.timeout, 'sente', 'Gote left the game • Sente is victorious'),
+    ]) {
+      testWidgets('tells how the game ended: ${status.name}', (tester) async {
+        await createTestGame(tester, moves: '7g7f 3c3d');
+        sendServerSocketMessages(testGameSocketUri, [
+          jsonEncode({
+            't': 'endData',
+            'v': 1,
+            'd': {
+              'winner': winner,
+              'status': {'id': status.value, 'name': status.name},
+              'clock': {'sc': 17800, 'gc': 17000, 'sp': 0, 'gp': 0},
+            },
+          }),
+        ]);
+        await tester.pump();
+        await tester.pump(kGameEndDialogDelay);
+        await tester.pump(const Duration(seconds: 1));
+
+        expect(find.text(text), findsOneWidget);
+      });
+    }
+
+    testWidgets('uwate starts in a handicap game', (tester) async {
+      await createTestGame(
+        tester,
+        initialSfen: 'lnsgkgsn1/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
+      );
+      expect(getBoardPieces(tester).length, 39);
+
+      // the first move is that of the opponent: sente can only premove
+      await playMove(tester, '7g', '7f');
+      expect(hasPiece(tester, '7f', .sente, .pawn), isFalse);
+      expect(boardHasPremove(tester, MoveOrDrop.parse('7g7f')!), isTrue);
+
+      sendServerSocketMessages(testGameSocketUri, [
+        moveEvent(
+          '3c3d',
+          v: 1,
+          initialSfen: 'lnsgkgsn1/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
+        ),
+      ]);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(hasPiece(tester, '3d', .gote, .pawn), isTrue);
+
+      await tester.pump();
+      expect(hasPiece(tester, '7f', .sente, .pawn), isTrue);
+
+      sendServerSocketMessages(testGameSocketUri, [
+        '{"t":"endData","d":{"status":{"id":31,"name":"resign"},"winner":"gote"}}',
+      ]);
+      await tester.pump(kGameEndDialogDelay);
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.text('Shitate resigned • Uwate is victorious'), findsOneWidget);
     });
 
     group('Premoves', () {
       testWidgets('premove is applied after opponent move', (WidgetTester tester) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
-
-        // After e4 it's black's turn, white can premove
+        // After P-76 it's gote's turn, sente can premove
         await createTestGame(
           tester,
-          pgn: 'e4',
-          clock: const (
+          moves: '7g7f',
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 58),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 58),
+            gote: const Duration(seconds: 58),
           ),
           serverPrefs: const ServerGamePrefs(
-            showRatings: true,
             enablePremove: true,
-            autoQueen: .always,
             confirmResign: true,
             submitMove: false,
             zenMode: .no,
           ),
         );
 
-        expect(find.byType(Chessboard), findsOneWidget);
+        expect(find.byType(Shogiboard), findsOneWidget);
 
-        // white premoves d2-d4
-        await playMove(tester, 'd2', 'd4');
+        // sente premoves P-26
+        await playMove(tester, '2g', '2f');
 
         // premove indicator should be visible
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isTrue);
 
-        // opponent plays e7-e5 (ply 2)
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 1, "d": {"ply": 2, "uci": "e7e5", "san": "e5", "clock": {"white": 58, "black": 56}}}',
+        // opponent plays P-34 (ply 2)
+        sendServerSocketMessages(testGameSocketUri, [
+          moveEvent('7g7f 3c3d', v: 1, sente: 58, gote: 56),
         ]);
         await tester.pump();
 
@@ -844,8 +994,8 @@ void main() {
         await tester.pump();
 
         // premove should have been played
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isFalse);
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isFalse);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
       }, variant: kPlatformVariant);
 
       // Non-regression test for https://github.com/lichess-org/mobile/issues/2130:
@@ -855,140 +1005,115 @@ void main() {
       testWidgets('unconfirmed premove is rolled back when the game ends on time', (
         WidgetTester tester,
       ) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
-
-        // After e4 it's black's turn; white (us) is down to the last fraction of a
+        final mockSoundService = MockSoundService();
+        when(() => mockSoundService.play(any())).thenAnswer((_) async {});
+        // After P-76 it's gote's turn; sente (us) is down to the last fraction of a
         // second with a premove set.
         await createTestGame(
           tester,
-          pgn: 'e4',
-          clock: const (
+          moves: '7g7f',
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(milliseconds: 300),
-            black: Duration(seconds: 27),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(milliseconds: 300),
+            gote: const Duration(seconds: 27),
           ),
           serverPrefs: const ServerGamePrefs(
-            showRatings: true,
             enablePremove: true,
-            autoQueen: .always,
             confirmResign: true,
             submitMove: false,
             zenMode: .no,
           ),
+          overrides: {
+            soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
+          },
         );
 
-        // white premoves d2-d4
-        await playMove(tester, 'd2', 'd4');
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isTrue);
+        // sente premoves P-26
+        await playMove(tester, '2g', '2f');
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isTrue);
 
-        // opponent plays e7-e5 (ply 2): white's premove auto-fires and is applied
-        // optimistically, advancing the local turn to black.
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 1, "d": {"ply": 2, "uci": "e7e5", "san": "e5", "clock": {"white": 0.3, "black": 27}}}',
+        // opponent plays P-34 (ply 2): sente's premove auto-fires and is applied
+        // optimistically, advancing the local turn to gote.
+        sendServerSocketMessages(testGameSocketUri, [
+          moveEvent('7g7f 3c3d', v: 1, sente: 0.3, gote: 27),
         ]);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1));
         await tester.pump();
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
 
-        // The server never confirms the premove: white flagged, and with black left
-        // holding only insufficient mating material the game is scored a draw.
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t":"endData","d":{"status":"outoftime","winner":null,"clock":{"wc":0,"bc":2700}}}',
+        // The server never confirms the premove: sente flagged.
+        sendServerSocketMessages(testGameSocketUri, [
+          '{"t":"endData","d":{"status":{"id":35,"name":"outoftime"},"winner":"gote","clock":{"sc":0,"gc":2700,"sp":0,"gp":0}}}',
         ]);
         await tester.pump(const Duration(milliseconds: 10));
 
-        // The unconfirmed premove has been rolled back: the d-pawn is back on d2
-        // and it is white to move again.
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isFalse);
-        expect(boardHasPiece(tester, Square.d2, Piece.whitePawn), isTrue);
-        expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
+        // The unconfirmed premove has been rolled back: the pawn is back on 2g
+        // and it is sente to move again.
+        expect(hasPiece(tester, '2f', .sente, .pawn), isFalse);
+        expect(hasPiece(tester, '2g', .sente, .pawn), isTrue);
+        expect(hasPiece(tester, '3d', .gote, .pawn), isTrue);
 
         // Let the game-end dialog appear and check it names the side that actually
-        // flagged (white), not the side to move in the corrupted local position.
+        // flagged (sente), not the side to move in the corrupted local position.
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pump();
-        expect(find.text('White ran out of time • Draw'), findsOneWidget);
-        expect(find.text('Black ran out of time • Draw'), findsNothing);
+        expect(find.text('Time out • Gote is victorious'), findsOneWidget);
+        expect(find.text('Time out • Sente is victorious'), findsNothing);
 
-        // wait for the dong
+        // wait for the sound of the result
         await tester.pump(const Duration(seconds: 500));
+        verify(() => mockSoundService.play(Sound.defeat)).called(1);
       }, variant: kPlatformVariant);
 
       testWidgets('illegal premove is cancelled after opponent move with move confirmation', (
         WidgetTester tester,
       ) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
+        await createTestGame(tester, moves: '7g7f 3c3d', serverPrefs: _confirmMovePrefs);
+        expect(getBoardPieces(tester).length, 40);
 
-        await createTestGame(
-          tester,
-          pgn: 'e4 e5',
-          clock: const (
-            running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 54),
-            emerg: Duration(seconds: 10),
-          ),
-          serverPrefs: const ServerGamePrefs(
-            showRatings: true,
-            enablePremove: true,
-            autoQueen: .always,
-            confirmResign: true,
-            submitMove: true,
-            zenMode: .no,
-          ),
-        );
-        expect(find.byType(Chessboard), findsOneWidget);
-        expect(getBoardPieces(tester).length, 32);
-
-        // white plays d4 with confirmation
-        await playMove(tester, 'd2', 'd4');
+        // sente plays 2f with confirmation
+        await playMove(tester, '2g', '2f');
         expect(find.text('Confirm move'), findsOneWidget);
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
 
-        // white premoves d4-d5 (push the d-pawn, anticipating d5 stays free)
-        await playMove(tester, 'd4', 'd5');
+        // sente premoves the bishop to 5e
+        await playMove(tester, '8h', '5e');
         await tester.pump();
 
         // premove indicators should be visible
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d4, to: Square.d5)), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('8h5e')!), isTrue);
 
         // confirm the move
         await tester.tap(find.byIcon(CupertinoIcons.checkmark_rectangle_fill));
         await tester.pump();
 
         // premove indicators should still be visible after confirmation
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d4, to: Square.d5)), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('8h5e')!), isTrue);
 
-        // server acknowledges white's d4 move (ply 3)
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 1, "d": {"ply": 3, "uci": "d2d4", "san": "d4", "clock": {"white": 57, "black": 54}}}',
+        // server acknowledges the move of sente (ply 3)
+        sendServerSocketMessages(testGameSocketUri, [
+          moveEvent('7g7f 3c3d 2g2f', v: 1, sente: 57, gote: 54),
         ]);
         await tester.pump();
 
-        // opponent plays d7-d5 (ply 4), blocking the premove
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 2, "d": {"ply": 4, "uci": "d7d5", "san": "d5", "clock": {"white": 57, "black": 52}}}',
+        // the opponent takes the bishop (ply 4)
+        sendServerSocketMessages(testGameSocketUri, [
+          moveEvent('7g7f 3c3d 2g2f 2b8h+', v: 2, sente: 57, gote: 52),
         ]);
         await tester.pump();
 
         // let the premove microtask run
         await tester.pump(const Duration(milliseconds: 1));
 
-        // premove should be cancelled since d4-d5 is now illegal (d5 is occupied)
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d4, to: Square.d5)), isFalse);
+        // premove should be cancelled since there is no bishop anymore
+        expect(boardHasPremove(tester, MoveOrDrop.parse('8h5e')!), isFalse);
 
-        // d5 should have black's pawn (opponent's move was applied)
-        expect(boardHasPiece(tester, Square.d5, Piece.blackPawn), isTrue);
-        // d4 should still have white's pawn
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
+        expect(hasPiece(tester, '8h', .gote, .horse), isTrue);
+        expect(getBoardPieces(tester)[Square.parse('5e')!], isNull);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
       }, variant: kPlatformVariant);
 
       // Regression test for https://github.com/lichess-org/mobile/issues/3124:
@@ -996,279 +1121,223 @@ void main() {
       testWidgets('invalidated premove is not replayed on a later move (move confirmation)', (
         WidgetTester tester,
       ) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
+        await createTestGame(tester, moves: '7g7f 3c3d', serverPrefs: _confirmMovePrefs);
 
-        await createTestGame(
-          tester,
-          pgn: 'e4 e5',
-          clock: const (
-            running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 54),
-            emerg: Duration(seconds: 10),
-          ),
-          serverPrefs: const ServerGamePrefs(
-            showRatings: true,
-            enablePremove: true,
-            autoQueen: .always,
-            confirmResign: true,
-            submitMove: true,
-            zenMode: .no,
-          ),
-        );
-
-        // white plays Bc4 with confirmation
-        await playMove(tester, 'f1', 'c4');
+        // sente plays 2f with confirmation
+        await playMove(tester, '2g', '2f');
         expect(find.text('Confirm move'), findsOneWidget);
 
-        // white premoves the capture Bc4xf7
-        await playMove(tester, 'c4', 'f7');
+        // sente premoves the pawn further
+        await playMove(tester, '2f', '2e');
         await tester.pump();
-        expect(boardHasPremove(tester, const NormalMove(from: Square.c4, to: Square.f7)), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2f2e')!), isTrue);
 
-        // confirm Bc4
+        // confirm the move
         await tester.tap(find.byIcon(CupertinoIcons.checkmark_rectangle_fill));
         await tester.pump();
 
-        // server acknowledges white's Bc4 (ply 3)
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 1, "d": {"ply": 3, "uci": "f1c4", "san": "Bc4", "clock": {"white": 57, "black": 54}}}',
-        ]);
+        // server acknowledges the move of sente (ply 3)
+        sendServerSocketMessages(testGameSocketUri, [moveEvent('7g7f 3c3d 2g2f', v: 1)]);
         await tester.pump();
 
-        // opponent plays d7-d5 (ply 4), blocking the bishop diagonal at d5,
-        // which makes Bc4xf7 illegal: the premove must be discarded.
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 2, "d": {"ply": 4, "uci": "d7d5", "san": "d5", "clock": {"white": 57, "black": 52}}}',
+        // the opponent gives check (ply 4), which makes the premove illegal: it must be discarded
+        sendServerSocketMessages(testGameSocketUri, [moveEvent('7g7f 3c3d 2g2f 2b7g+', v: 2)]);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 1));
+        await tester.pump();
+
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2f2e')!), isFalse);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
+        expect(hasPiece(tester, '7g', .gote, .horse), isTrue);
+
+        // Now play two more plies and make sure the stale premove never resurfaces, once it is
+        // legal again.
+        await playMove(tester, '8h', '7g');
+        await tester.tap(find.byIcon(CupertinoIcons.checkmark_rectangle_fill));
+        await tester.pump();
+        sendServerSocketMessages(testGameSocketUri, [moveEvent('7g7f 3c3d 2g2f 2b7g+ 8h7g', v: 3)]);
+        await tester.pump();
+        sendServerSocketMessages(testGameSocketUri, [
+          moveEvent('7g7f 3c3d 2g2f 2b7g+ 8h7g 8c8d', v: 4),
         ]);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1));
         await tester.pump();
 
-        // premove is gone and the bishop has NOT captured on f7
-        expect(boardHasPremove(tester, const NormalMove(from: Square.c4, to: Square.f7)), isFalse);
-        expect(boardHasPiece(tester, Square.c4, Piece.whiteBishop), isTrue);
-        expect(boardHasPiece(tester, Square.f7, Piece.blackPawn), isTrue);
-        expect(boardHasPiece(tester, Square.d5, Piece.blackPawn), isTrue);
-
-        // Now play two more half-moves and make sure the stale premove never
-        // resurfaces ("two moves later").
-        // white plays exd5 with confirmation
-        await playMove(tester, 'e4', 'd5');
-        await tester.tap(find.byIcon(CupertinoIcons.checkmark_rectangle_fill));
-        await tester.pump();
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 3, "d": {"ply": 5, "uci": "e4d5", "san": "exd5", "clock": {"white": 56, "black": 52}}}',
-        ]);
-        await tester.pump();
-
-        // opponent plays Qxd5 (ply 6)
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 4, "d": {"ply": 6, "uci": "d8d5", "san": "Qxd5", "clock": {"white": 56, "black": 50}}}',
-        ]);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 1));
-        await tester.pump();
-
-        // the bishop must still be on c4 — the old premove was never played
-        expect(boardHasPiece(tester, Square.c4, Piece.whiteBishop), isTrue);
-        expect(boardHasPiece(tester, Square.f7, Piece.blackPawn), isTrue);
+        expect(hasPiece(tester, '8d', .gote, .pawn), isTrue);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
+        expect(hasPiece(tester, '2e', .sente, .pawn), isFalse);
       }, variant: kPlatformVariant);
 
-      testWidgets('can premove drop moves in Crazyhouse', (WidgetTester tester) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
-
-        await createTestGame(
-          tester,
-          pgn: 'e4 d5 exd5',
-          variant: Variant.crazyhouse,
-          clock: const (
-            running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 54),
-            emerg: Duration(seconds: 10),
-          ),
-          serverPrefs: const ServerGamePrefs(
-            showRatings: true,
-            enablePremove: true,
-            autoQueen: .always,
-            confirmResign: true,
-            submitMove: false,
-            zenMode: .no,
-          ),
+      testWidgets('a drop can be premoved', (tester) async {
+        final socketFactory = ListenableFakeWebSocketChannelFactory(
+          createDefaultFakeWebSocketChannel,
         );
+        const moves = '7g7f 3c3d 8h2b+ 3a2b 2g2f';
+        await createTestGame(tester, moves: moves, socketFactory: socketFactory);
+        final sent = listenToMoves(socketFactory);
 
-        await playDropMove(tester, Side.white, Role.pawn, 'a4');
+        await playDrop(tester, .sente, .bishop, '5e');
+        expect(boardHasPremove(tester, MoveOrDrop.parse('B*5e')!), isTrue);
+        expect(sent, isEmpty);
 
-        // premove indicator should be visible
-        expect(boardHasPremove(tester, const DropMove(to: Square.a4, role: Role.pawn)), isTrue);
-
-        // opponent plays Qxd5
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 1, "d": {"ply": 4, "uci": "d8d5", "san": "Qxd5", "clock": {"white": 57, "black": 52}}}',
-        ]);
+        sendServerSocketMessages(testGameSocketUri, [moveEvent('$moves 8c8d', v: 1)]);
         await tester.pump();
-
-        // let the premove microtask run
         await tester.pump(const Duration(milliseconds: 1));
-        // let the board rebuild from userMove
         await tester.pump();
 
-        // premove should have been played
-        expect(boardHasPremove(tester, const DropMove(to: Square.a4, role: Role.pawn)), isFalse);
-        expect(boardHasPiece(tester, Square.a4, Piece.whitePawn), isTrue);
+        expect(sent, ['B*5e']);
+        expect(hasPiece(tester, '5e', .sente, .bishop), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('B*5e')!), isFalse);
+      }, variant: kPlatformVariant);
+
+      testWidgets('a predrop on a square the opponent took is cancelled', (tester) async {
+        final socketFactory = ListenableFakeWebSocketChannelFactory(
+          createDefaultFakeWebSocketChannel,
+        );
+        const moves = '7g7f 3c3d 8h2b+ 3a2b 2g2f';
+        await createTestGame(tester, moves: moves, socketFactory: socketFactory);
+        final sent = listenToMoves(socketFactory);
+
+        await playDrop(tester, .sente, .bishop, '5e');
+        sendServerSocketMessages(testGameSocketUri, [moveEvent('$moves B*5e', v: 1)]);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 1));
+        await tester.pump();
+
+        expect(sent, isEmpty);
+        expect(hasPiece(tester, '5e', .gote, .bishop), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('B*5e')!), isFalse);
       }, variant: kPlatformVariant);
 
       testWidgets('premove is cleared, not played, after a takeback', (WidgetTester tester) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
-
-        // After e4 it's black's turn, white can premove.
+        // After P-76 it's gote's turn, sente can premove.
         await createTestGame(
           tester,
-          pgn: 'e4',
-          clock: const (
+          moves: '7g7f',
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 58),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 58),
+            gote: const Duration(seconds: 58),
           ),
           serverPrefs: const ServerGamePrefs(
-            showRatings: true,
             enablePremove: true,
-            autoQueen: .always,
             confirmResign: true,
             submitMove: false,
             zenMode: .no,
           ),
         );
 
-        // white premoves d2-d4
-        await playMove(tester, 'd2', 'd4');
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isTrue);
+        // sente premoves P-26
+        await playMove(tester, '2g', '2f');
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isTrue);
 
-        // A takeback rolls e4 back: the socket reconnects and the server resends
-        // the game state at the starting position — where d2-d4 would be legal.
-        sendServerSocketMessages(gameSocketUri, [
-          makeFullEvent(
+        // A takeback rolls P-76 back: the app fetches the
+        // game again, at the starting position — where P-26 would be legal.
+        await reloadTestGame(
+          tester,
+          makeRoundJson(
             const GameId('qVChCOTc'),
             '',
-            whiteUserName: 'Peter',
-            blackUserName: 'Steven',
-            youAre: Side.white,
+            senteUserName: 'Peter',
+            goteUserName: 'Steven',
+            youAre: Side.sente,
             socketVersion: 1,
-            clock: const (
+            clock: roundTestClock(
+              const ClockConfig(60),
               running: true,
-              initial: Duration(minutes: 1),
-              increment: Duration.zero,
-              white: Duration(seconds: 58),
-              black: Duration(seconds: 58),
-              emerg: Duration(seconds: 10),
+              emerg: const Duration(seconds: 10),
+              sente: const Duration(seconds: 58),
+              gote: const Duration(seconds: 58),
             ),
             serverPrefs: const ServerGamePrefs(
-              showRatings: true,
               enablePremove: true,
-              autoQueen: .always,
               confirmResign: true,
               submitMove: false,
               zenMode: .no,
             ),
           ),
-        ]);
+        );
         await tester.pump();
         // give any (incorrectly) scheduled premove microtask a chance to run
         await tester.pump(const Duration(milliseconds: 1));
         await tester.pump();
 
         // the premove must NOT have been played
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isFalse);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isFalse);
         // the board is back to the starting position
-        expect(boardHasPiece(tester, Square.d2, Piece.whitePawn), isTrue);
-        expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isTrue);
-        expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isFalse);
-        expect(getBoardPieces(tester).length, 32);
+        expect(hasPiece(tester, '2g', .sente, .pawn), isTrue);
+        expect(hasPiece(tester, '7g', .sente, .pawn), isTrue);
+        expect(hasPiece(tester, '7f', .sente, .pawn), isFalse);
+        expect(getBoardPieces(tester).length, 40);
       }, variant: kPlatformVariant);
 
       testWidgets('premove is played after reconnect when the opponent has moved', (
         WidgetTester tester,
       ) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
-
-        // After e4 it's black's turn, white can premove.
+        // After P-76 it's gote's turn, sente can premove.
         await createTestGame(
           tester,
-          pgn: 'e4',
-          clock: const (
+          moves: '7g7f',
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 58),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 58),
+            gote: const Duration(seconds: 58),
           ),
           serverPrefs: const ServerGamePrefs(
-            showRatings: true,
             enablePremove: true,
-            autoQueen: .always,
             confirmResign: true,
             submitMove: false,
             zenMode: .no,
           ),
         );
 
-        // white premoves d2-d4
-        await playMove(tester, 'd2', 'd4');
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isTrue);
+        // sente premoves P-26
+        await playMove(tester, '2g', '2f');
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isTrue);
 
-        // The socket reconnects and the server resends the game state with the
-        // opponent's reply already played (e7-e5). The line has grown, so the
+        // The game is fetched again with the opponent's reply already played
+        // (P-34). The line has grown, so the
         // queued premove should now be played.
-        sendServerSocketMessages(gameSocketUri, [
-          makeFullEvent(
+        await reloadTestGame(
+          tester,
+          makeRoundJson(
             const GameId('qVChCOTc'),
-            'e4 e5',
-            whiteUserName: 'Peter',
-            blackUserName: 'Steven',
-            youAre: Side.white,
+            '7g7f 3c3d',
+            senteUserName: 'Peter',
+            goteUserName: 'Steven',
+            youAre: Side.sente,
             socketVersion: 1,
-            clock: const (
+            clock: roundTestClock(
+              const ClockConfig(60),
               running: true,
-              initial: Duration(minutes: 1),
-              increment: Duration.zero,
-              white: Duration(seconds: 58),
-              black: Duration(seconds: 56),
-              emerg: Duration(seconds: 10),
+              emerg: const Duration(seconds: 10),
+              sente: const Duration(seconds: 58),
+              gote: const Duration(seconds: 56),
             ),
             serverPrefs: const ServerGamePrefs(
-              showRatings: true,
               enablePremove: true,
-              autoQueen: .always,
               confirmResign: true,
               submitMove: false,
               zenMode: .no,
             ),
           ),
-        ]);
+        );
         await tester.pump();
         // let the premove microtask run, then the board rebuild from userMove
         await tester.pump(const Duration(milliseconds: 1));
         await tester.pump();
 
         // the premove has been played
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isFalse);
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isFalse);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
         // the opponent's move is on the board
-        expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
-        expect(boardHasPiece(tester, Square.d2, Piece.whitePawn), isFalse);
+        expect(hasPiece(tester, '3d', .gote, .pawn), isTrue);
+        expect(hasPiece(tester, '2g', .sente, .pawn), isFalse);
       }, variant: kPlatformVariant);
 
       // The premove must only be played when the opponent just moved (it is now
@@ -1278,81 +1347,73 @@ void main() {
       testWidgets('queued premove is kept when a reconnect resyncs to the opponent turn', (
         WidgetTester tester,
       ) async {
-        const gameFullId = GameFullId('qVChCOTcHSeW');
-        final gameSocketUri = GameController.socketUri(gameFullId);
-
-        // After e4 it's black's turn; white queues a premove.
+        // After P-76 it's gote's turn; sente queues a premove.
         await createTestGame(
           tester,
-          pgn: 'e4',
-          clock: const (
+          moves: '7g7f',
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 58),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 58),
+            gote: const Duration(seconds: 58),
           ),
           serverPrefs: const ServerGamePrefs(
-            showRatings: true,
             enablePremove: true,
-            autoQueen: .always,
             confirmResign: true,
             submitMove: false,
             zenMode: .no,
           ),
         );
 
-        await playMove(tester, 'd2', 'd4');
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isTrue);
+        await playMove(tester, '2g', '2f');
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isTrue);
 
-        // A reconnect resyncs the game further along, but it is still black (the
+        // A reconnect resyncs the game further along, but it is still gote (the
         // opponent) to move. The premove is not ours to play yet.
-        sendServerSocketMessages(gameSocketUri, [
-          makeFullEvent(
+        await reloadTestGame(
+          tester,
+          makeRoundJson(
             const GameId('qVChCOTc'),
-            'e4 e5 Nf3',
-            whiteUserName: 'Peter',
-            blackUserName: 'Steven',
-            youAre: Side.white,
+            '7g7f 3c3d 3i4h',
+            senteUserName: 'Peter',
+            goteUserName: 'Steven',
+            youAre: Side.sente,
             socketVersion: 1,
-            clock: const (
+            clock: roundTestClock(
+              const ClockConfig(60),
               running: true,
-              initial: Duration(minutes: 1),
-              increment: Duration.zero,
-              white: Duration(seconds: 58),
-              black: Duration(seconds: 56),
-              emerg: Duration(seconds: 10),
+              emerg: const Duration(seconds: 10),
+              sente: const Duration(seconds: 58),
+              gote: const Duration(seconds: 56),
             ),
             serverPrefs: const ServerGamePrefs(
-              showRatings: true,
               enablePremove: true,
-              autoQueen: .always,
               confirmResign: true,
               submitMove: false,
               zenMode: .no,
             ),
           ),
-        ]);
+        );
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1));
         await tester.pump();
 
-        // premove preserved and the d-pawn has not moved (still black to move)
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isTrue);
-        expect(boardHasPiece(tester, Square.d2, Piece.whitePawn), isTrue);
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isFalse);
+        // premove preserved and the pawn has not moved (still gote to move)
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isTrue);
+        expect(hasPiece(tester, '2g', .sente, .pawn), isTrue);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isFalse);
 
         // once the opponent actually moves, it becomes our turn and the premove plays
-        sendServerSocketMessages(gameSocketUri, [
-          '{"t": "move", "v": 2, "d": {"ply": 4, "uci": "b8c6", "san": "Nc6", "clock": {"white": 58, "black": 54}}}',
+        sendServerSocketMessages(testGameSocketUri, [
+          moveEvent('7g7f 3c3d 3i4h 7a6b', v: 2, sente: 58, gote: 54),
         ]);
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 1));
         await tester.pump();
 
-        expect(boardHasPremove(tester, const NormalMove(from: Square.d2, to: Square.d4)), isFalse);
-        expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
+        expect(boardHasPremove(tester, MoveOrDrop.parse('2g2f')!), isFalse);
+        expect(hasPiece(tester, '2f', .sente, .pawn), isTrue);
       }, variant: kPlatformVariant);
     });
 
@@ -1360,170 +1421,169 @@ void main() {
       final socketFactory = ListenableFakeWebSocketChannelFactory(
         createDefaultFakeWebSocketChannel,
       );
-      await createTestGame(tester, pgn: 'e4 e5', socketFactory: socketFactory);
-      final sent = <String>[];
-      final subscription = socketFactory.outgoingMessages(testGameSocketUri).listen((raw) {
-        final message = jsonDecode(raw as String) as Map<String, dynamic>;
-        if (message['t'] == 'move') {
-          final data = message['d'] as Map<String, dynamic>;
-          sent.add(data['u'] as String);
-        }
-      });
-      addTearDown(subscription.cancel);
+      await createTestGame(tester, moves: '7g7f 3c3d', socketFactory: socketFactory);
+      final sent = listenToMoves(socketFactory);
 
-      await playMove(tester, 'g1', 'f3');
-      // The connection drops before Nf3 reaches the server. The board rolls back on reconnect.
+      await playMove(tester, '3i', '4h');
+      // The connection drops before S-48 reaches the server. The board rolls back on reconnect.
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
       await container.read(socketPoolProvider).currentClient.connect();
-      sendServerSocketMessages(testGameSocketUri, [
-        makeFullEvent(
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
           testGameFullId.gameId,
-          'e4 e5',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: .white,
+          '7g7f 3c3d',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: .sente,
         ),
-      ]);
+      );
       await tester.pump();
-      expect(boardHasPiece(tester, Square.g1, Piece.whiteKnight), isTrue);
-      // The board shows Nf3 undone: it is not retried while the player thinks about another move.
+      expect(hasPiece(tester, '3i', .sente, .silver), isTrue);
+      // The board shows S-48 undone: it is not retried while the player thinks about another move.
       await tester.pump(const Duration(seconds: 3));
-      expect(sent, ['g1f3']);
+      expect(sent, ['3i4h']);
 
-      await playMove(tester, 'd2', 'd4');
+      await playMove(tester, '2g', '2f');
       sendServerSocketMessages(testGameSocketUri, [
         '{"t":"ack","d":2}',
-        '{"t":"move","v":1,"d":{"ply":3,"uci":"d2d4","san":"d4"}}',
-        '{"t":"move","v":2,"d":{"ply":4,"uci":"e5d4","san":"exd4"}}',
+        moveEvent('7g7f 3c3d 2g2f', v: 1),
+        moveEvent('7g7f 3c3d 2g2f 8c8d', v: 2),
       ]);
       await tester.pump();
-      expect(boardHasPiece(tester, Square.d4, Piece.blackPawn), isTrue);
-      // Nf3 would be legal again now.
+      expect(hasPiece(tester, '8d', .gote, .pawn), isTrue);
+      // S-48 would be legal again now.
       await tester.pump(const Duration(seconds: 3));
-      expect(sent, ['g1f3', 'd2d4']);
-    }, variant: kPlatformVariant);
-
-    testWidgets('the echo of a castling move written king to rook does not reload', (tester) async {
-      var connections = 0;
-      final socketFactory = ListenableFakeWebSocketChannelFactory((route) {
-        connections++;
-        return createDefaultFakeWebSocketChannel(route);
-      });
-      await createTestGame(tester, pgn: 'e4 e5 Nf3 Nc6 Bc4 Bc5', socketFactory: socketFactory);
-      final connectionsBefore = connections;
-
-      await playMove(tester, 'e1', 'g1');
-      sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"move","v":1,"d":{"ply":7,"uci":"e1h1","san":"O-O"}}',
-      ]);
-      await tester.pump();
-      expect(connections, connectionsBefore);
-      expect(boardHasPiece(tester, Square.g1, Piece.whiteKing), isTrue);
+      expect(sent, ['3i4h', '2g2f']);
     }, variant: kPlatformVariant);
 
     testWidgets('a move the server played after a resync undid it, under another move, reloads', (
       tester,
     ) async {
-      var connections = 0;
-      final socketFactory = ListenableFakeWebSocketChannelFactory((route) {
-        connections++;
-        return createDefaultFakeWebSocketChannel(route);
-      });
-      await createTestGame(tester, pgn: 'e4 e5', socketFactory: socketFactory);
-      final sent = <String>[];
-      final subscription = socketFactory.outgoingMessages(testGameSocketUri).listen((raw) {
-        final message = jsonDecode(raw as String) as Map<String, dynamic>;
-        if (message['t'] == 'move') {
-          final data = message['d'] as Map<String, dynamic>;
-          sent.add(data['u'] as String);
-        }
-      });
-      addTearDown(subscription.cancel);
+      final socketFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      await createTestGame(tester, moves: '7g7f 3c3d', socketFactory: socketFactory);
+      final sent = listenToMoves(socketFactory);
 
-      await playMove(tester, 'g1', 'f3');
-      // The socket reconnects and the resync, computed before Nf3 sent on open reached the server,
+      await playMove(tester, '3i', '4h');
+      // The socket reconnects and the resync, computed before S-48 sent on open reached the server,
       // undoes it.
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
       await container.read(socketPoolProvider).currentClient.connect();
-      sendServerSocketMessages(testGameSocketUri, [
-        makeFullEvent(
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
           testGameFullId.gameId,
-          'e4 e5',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: .white,
+          '7g7f 3c3d',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: .sente,
         ),
-      ]);
+      );
       await tester.pump();
-      expect(boardHasPiece(tester, Square.g1, Piece.whiteKnight), isTrue);
+      expect(hasPiece(tester, '3i', .sente, .silver), isTrue);
 
-      // The player moves again before the server plays the Nf3 it got on open. The ack of d4 does
-      // not come back, so d4 is still pending, and old enough to be resent when a socket opens.
-      await playMove(tester, 'd2', 'd4');
+      // The player moves again before the server plays the S-48 it got on open. The ack of P-26 does
+      // not come back, so P-26 is still pending, and old enough to be resent when a socket opens.
+      await playMove(tester, '2g', '2f');
       await tester.pump(const Duration(seconds: 3));
-      final connectionsBefore = connections;
       sent.clear();
-      sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"move","v":1,"d":{"ply":3,"uci":"g1f3","san":"Nf3"}}',
-      ]);
-      await tester.pump();
-      expect(connections, connectionsBefore + 1, reason: 'the game reloads');
+      testRound = makeRoundJson(
+        testGameFullId.gameId,
+        '7g7f 3c3d 3i4h',
+        senteUserName: 'Peter',
+        goteUserName: 'Steven',
+        youAre: .sente,
+        socketVersion: 1,
+      );
+      sendServerSocketMessages(testGameSocketUri, [moveEvent('7g7f 3c3d 3i4h', v: 1)]);
+      await pumpReload(tester);
 
-      // d4 was made in a position the server never had: the reconnect does not send it again,
-      // where it could be played once it is white's turn.
+      // P-26 was made in a position the server never had: it is not sent again, not even by a
+      // reconnect, where it could be played once it is sente's turn.
+      await container.read(socketPoolProvider).currentClient.connect();
       await tester.pump(kFakeWebSocketConnectionLag);
+      await tester.pump(const Duration(seconds: 3));
       expect(sent, isEmpty);
+      expect(hasPiece(tester, '4h', .sente, .silver), isTrue);
+      expect(hasPiece(tester, '2g', .sente, .pawn), isTrue);
+    }, variant: kPlatformVariant);
+
+    for (final (name, data) in [
+      ('its full id', '"id":"$_rematchFullId"'),
+      ('its id, for a signed in user', '"id":"${_rematchFullId.gameId}"'),
+      (
+        'its id and a cookie, for an anonymous user',
+        '"id":"${_rematchFullId.gameId}","cookie":{"name":"rk2","value":"HSeW","maxAge":1}',
+      ),
+    ]) {
+      testWidgets('goes to the rematch, given $name', (tester) async {
+        await createTestGame(tester, moves: '7g7f 3c3d');
+        expect(hasPiece(tester, '3d', .gote, .pawn), isTrue);
+
+        sendServerSocketMessages(testGameSocketUri, ['{"t":"redirect","v":1,"d":{$data}}']);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        await tester.pump(kFakeWebSocketConnectionLag);
+        await tester.pump();
+
+        expect(tester.widget<GameBody>(find.byType(GameBody)).gameId, _rematchFullId);
+        expect(hasPiece(tester, '3d', .gote, .pawn), isFalse);
+      }, variant: kPlatformVariant);
+    }
+
+    testWidgets('victory can be claimed once the opponent has left', (tester) async {
+      await createTestGame(tester, moves: '7g7f 3c3d 2g2f', surfaceSize: const Size(360, 720));
+
       sendServerSocketMessages(testGameSocketUri, [
-        makeFullEvent(
-          testGameFullId.gameId,
-          'e4 e5 Nf3',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: .white,
-          socketVersion: 1,
-        ),
+        '{"t":"gone","d":true}',
+        '{"t":"goneIn","d":0}',
       ]);
       await tester.pump();
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isTrue);
-      expect(boardHasPiece(tester, Square.d2, Piece.whitePawn), isTrue);
+      await tester.pump();
+
+      // A phone only has room for the buttons.
+      expect(find.textContaining('Your opponent left the game.'), findsNothing);
+      expect(find.text('Claim victory'), findsOneWidget);
+      expect(find.text('Call draw'), findsOneWidget);
     }, variant: kPlatformVariant);
 
     testWidgets('takeback', (WidgetTester tester) async {
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3',
-        clock: const (
+        moves: '7g7f 3c3d 3i4h',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: true,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(seconds: 58),
-          black: Duration(seconds: 54),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 58),
+          gote: const Duration(seconds: 54),
         ),
       );
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(getBoardPieces(tester).length, 32);
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(getBoardPieces(tester).length, 40);
 
-      // black plays
+      // gote plays
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 4, "uci": "b8c6", "san": "Nc6", "clock": {"white": 58, "black": 52}}}',
+        moveEvent('7g7f 3c3d 3i4h 7a6b', v: 1, sente: 58, gote: 52),
       ]);
       await tester.pump(const Duration(milliseconds: 500));
-      expect(boardHasPiece(tester, Square.c6, Piece.blackKnight), isTrue);
+      expect(hasPiece(tester, '6b', .gote, .silver), isTrue);
       expect(
         tester.widgetList<Clock>(find.byType(Clock)).last.active,
         true,
-        reason: 'white clock is active',
+        reason: 'sente clock is active',
       );
-      // white clock ticking
+      // sente clock ticking
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '0:56'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '0:56'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '0:55'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '0:55'), findsOneWidget);
 
-      // black asks for takeback
+      // gote asks for takeback
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"takebackOffers","v":2,"d":{"black":true}}',
+        '{"t":"takebackOffers","v":2,"d":{"gote":true}}',
       ]);
       await tester.pump(const Duration(milliseconds: 1));
 
@@ -1535,96 +1595,84 @@ void main() {
       await tester.tap(find.text('Accept'));
       await tester.pump(const Duration(milliseconds: 10));
       // server acknowledges the takeback and ask client to reload
-      sendServerSocketMessages(testGameSocketUri, ['{"v": 3}', '{"t":"reload","v":4,"d":null}']);
-      // wait for client to reconnect
-      await tester.pump(const Duration(milliseconds: 1));
-      // socket will reconnect, wait for connection
-      await tester.pump(kFakeWebSocketConnectionLag);
-      // server sends 'full' event immediately after reconnect
-      sendServerSocketMessages(testGameSocketUri, [
-        makeFullEvent(
-          const GameId('qVChCOTc'),
-          'e4 e5 Nf3',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: Side.white,
-          socketVersion: 5,
-          clock: (
-            running: true,
-            initial: const Duration(minutes: 1),
-            increment: Duration.zero,
-            white: const Duration(seconds: 55),
-            black: const Duration(seconds: 53),
-            emerg: const Duration(seconds: 10),
-          ),
+      testRound = makeRoundJson(
+        testGameFullId.gameId,
+        '7g7f 3c3d 3i4h',
+        senteUserName: 'Peter',
+        goteUserName: 'Steven',
+        youAre: Side.sente,
+        socketVersion: 4,
+        clock: roundTestClock(
+          const ClockConfig(60),
+          running: true,
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 55),
+          gote: const Duration(seconds: 53),
         ),
-      ]);
-      await tester.pump(const Duration(milliseconds: 1));
+      );
+      sendServerSocketMessages(testGameSocketUri, ['{"v": 3}', '{"t":"reload","v":4,"d":null}']);
+      await pumpReload(tester);
 
-      // black move is cancelled
-      expect(boardHasPiece(tester, Square.c6, Piece.blackKnight), isFalse);
-      expect(boardHasPiece(tester, Square.b8, Piece.blackKnight), isTrue);
-      expect(tester.widget<Clock>(findClock(Side.black)).active, true);
-      expect(tester.widget<Clock>(findClock(Side.white)).active, false);
-      // black clock is ticking
+      // gote move is cancelled
+      expect(hasPiece(tester, '6b', .gote, .silver), isFalse);
+      expect(hasPiece(tester, '7a', .gote, .silver), isTrue);
+      expect(tester.widget<Clock>(findClock(Side.gote)).active, true);
+      expect(tester.widget<Clock>(findClock(Side.sente)).active, false);
+      // gote clock is ticking
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.black, '0:52'), findsOneWidget);
-      expect(findClockWithTime(Side.white, '0:55'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '0:52'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '0:55'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.black, '0:51'), findsOneWidget);
-      expect(findClockWithTime(Side.white, '0:55'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '0:51'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '0:55'), findsOneWidget);
     }, variant: kPlatformVariant);
 
-    testWidgets('full event after takeback clamps an out-of-bounds replay cursor', (
+    testWidgets('a reload after takeback clamps an out-of-bounds replay cursor', (
       WidgetTester tester,
     ) async {
-      const gameFullId = GameFullId('qVChCOTcHSeW');
-      final gameSocketUri = GameController.socketUri(gameFullId);
-
       // 6 plies -> 7 steps (indices 0..6), live cursor at 6.
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3 Nc6 Bc4 Bc5',
-        clock: const (
+        moves: '7g7f 3c3d 3i4h 7a6b 2g2f 8c8d',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: true,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(seconds: 58),
-          black: Duration(seconds: 54),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 58),
+          gote: const Duration(seconds: 54),
         ),
       );
-      expect(getBoardPieces(tester).length, 32);
+      expect(getBoardPieces(tester).length, 40);
 
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final ctrlProvider = gameControllerProvider(gameFullId);
+      final ctrlProvider = gameControllerProvider(testGameFullId);
 
       // The user browses back to an earlier move: the controller is now replaying.
       container.read(ctrlProvider.notifier).cursorAt(5);
       await tester.pump();
       expect(container.read(ctrlProvider).requireValue.isReplaying, isTrue);
 
-      // A takeback rolls the game back to 'e4 e5 Nf3' (4 steps, indices 0..3).
-      // The socket reconnects and the server resends the shortened game state.
+      // A takeback rolls the game back to '7g7f 3c3d 3i4h' (4 steps, indices 0..3).
+      // The app fetches the shortened game.
       // The replay cursor (5) now points past the last available step (3).
-      sendServerSocketMessages(gameSocketUri, [
-        makeFullEvent(
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
           const GameId('qVChCOTc'),
-          'e4 e5 Nf3',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: Side.white,
+          '7g7f 3c3d 3i4h',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: Side.sente,
           socketVersion: 1,
-          clock: const (
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 55),
-            black: Duration(seconds: 53),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 55),
+            gote: const Duration(seconds: 53),
           ),
         ),
-      ]);
+      );
       // Without the clamp the cursor would stay at 5 and rendering the board
       // position (or calling cursorForward) would throw a RangeError here.
       await tester.pump();
@@ -1635,10 +1683,10 @@ void main() {
       expect(state.stepCursor, 3);
 
       // The board renders the shortened game without throwing.
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isTrue);
-      expect(boardHasPiece(tester, Square.c6, Piece.blackKnight), isFalse);
-      expect(boardHasPiece(tester, Square.c4, Piece.whiteBishop), isFalse);
-      expect(getBoardPieces(tester).length, 32);
+      expect(hasPiece(tester, '4h', .sente, .silver), isTrue);
+      expect(hasPiece(tester, '6b', .gote, .silver), isFalse);
+      expect(hasPiece(tester, '2f', .sente, .pawn), isFalse);
+      expect(getBoardPieces(tester).length, 40);
 
       // cursorForward() must be safe to call (the bug this clamp guards against).
       container.read(ctrlProvider.notifier).cursorForward();
@@ -1646,59 +1694,55 @@ void main() {
       expect(container.read(ctrlProvider).requireValue.stepCursor, 3);
     }, variant: kPlatformVariant);
 
-    testWidgets('full event keeps the replay cursor instead of jumping to the live position', (
+    testWidgets('a reload keeps the replay cursor instead of jumping to the live position', (
       WidgetTester tester,
     ) async {
-      const gameFullId = GameFullId('qVChCOTcHSeW');
-      final gameSocketUri = GameController.socketUri(gameFullId);
-
       // 4 plies -> 5 steps (indices 0..4), live cursor at 4.
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3 Nc6',
-        clock: const (
+        moves: '7g7f 3c3d 3i4h 7a6b',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: true,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(seconds: 58),
-          black: Duration(seconds: 54),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 58),
+          gote: const Duration(seconds: 54),
         ),
       );
 
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final ctrlProvider = gameControllerProvider(gameFullId);
+      final ctrlProvider = gameControllerProvider(testGameFullId);
 
-      // The user browses back to the position after 2.e5: now replaying at step 2.
+      // The user browses back to the position after P-34: now replaying at step 2.
       container.read(ctrlProvider.notifier).cursorAt(2);
       await tester.pump();
       expect(container.read(ctrlProvider).requireValue.isReplaying, isTrue);
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isFalse);
+      expect(hasPiece(tester, '4h', .sente, .silver), isFalse);
 
-      // A full event arrives (socket reconnect) with the game grown by one move
-      // (the opponent's reply Bc4... here a 5th ply Bc4). The step count changed,
+      // The game is reloaded with the game grown by one move
+      // (a 5th ply). The step count changed,
       // but the browse cursor (2) is still within bounds.
       //
       // Pre-PR behaviour: the cursor jumped to the live end (step 5).
       // PR behaviour: the browse cursor is preserved (step 2).
-      sendServerSocketMessages(gameSocketUri, [
-        makeFullEvent(
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
           const GameId('qVChCOTc'),
-          'e4 e5 Nf3 Nc6 Bc4',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: Side.white,
+          '7g7f 3c3d 3i4h 7a6b 2g2f',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: Side.sente,
           socketVersion: 1,
-          clock: const (
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 57),
-            black: Duration(seconds: 54),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 57),
+            gote: const Duration(seconds: 54),
           ),
         ),
-      ]);
+      );
       await tester.pump();
 
       final state = container.read(ctrlProvider).requireValue;
@@ -1706,34 +1750,28 @@ void main() {
       expect(state.game.steps.length, 6);
       expect(state.stepCursor, 2);
       expect(state.isReplaying, isTrue);
-      // Board still shows the position after 2.e5 (Nf3 not yet played at this cursor).
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isFalse);
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
+      // Board still shows the position after P-34 (S-48 not yet played at this cursor).
+      expect(hasPiece(tester, '4h', .sente, .silver), isFalse);
+      expect(hasPiece(tester, '7f', .sente, .pawn), isTrue);
+      expect(hasPiece(tester, '3d', .gote, .pawn), isTrue);
     }, variant: kPlatformVariant);
 
-    testWidgets('full event clears a pending move-to-confirm when the server position changed', (
+    testWidgets('a reload clears a pending move-to-confirm when the server position changed', (
       WidgetTester tester,
     ) async {
-      const gameFullId = GameFullId('qVChCOTcHSeW');
-      final gameSocketUri = GameController.socketUri(gameFullId);
-
-      // White to move after 2...Nc6, with move confirmation enabled.
+      // Sente to move after 2...P-84, with move confirmation enabled.
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3 Nc6',
-        clock: const (
+        moves: '7g7f 3c3d 2g2f 8c8d',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: true,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(seconds: 58),
-          black: Duration(seconds: 54),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 58),
+          gote: const Duration(seconds: 54),
         ),
         serverPrefs: const ServerGamePrefs(
-          showRatings: true,
           enablePremove: true,
-          autoQueen: AutoQueen.always,
           confirmResign: true,
           submitMove: true,
           zenMode: Zen.no,
@@ -1741,69 +1779,63 @@ void main() {
       );
 
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final ctrlProvider = gameControllerProvider(gameFullId);
+      final ctrlProvider = gameControllerProvider(testGameFullId);
 
-      // White selects Nf3-g5 but has not confirmed it yet: the knight is shown on
-      // g5 (via currentPosition) and f3 is vacated.
-      await playMove(tester, 'f3', 'g5');
+      // Sente selects P-25 but has not confirmed it yet: the pawn is shown on 2e (via
+      // currentPosition) and 2f is vacated.
+      await playMove(tester, '2f', '2e');
       expect(container.read(ctrlProvider).requireValue.moveToConfirm, isNotNull);
-      expect(boardHasPiece(tester, Square.g5, Piece.whiteKnight), isTrue);
+      expect(hasPiece(tester, '2e', .sente, .pawn), isTrue);
 
-      // A takeback is resynced via a full event, rolling the game back to 'e4 e5':
+      // A takeback is resynced by a reload, rolling the game back to '7g7f 3c3d':
       // the knight is back on g1 and f3 is empty. The pending Nf3-g5 now refers to
       // a square (f3) that no longer holds a piece. Keeping it would make
       // currentPosition play an illegal move on the new position.
-      sendServerSocketMessages(gameSocketUri, [
-        makeFullEvent(
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
           const GameId('qVChCOTc'),
-          'e4 e5',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: Side.white,
+          '7g7f 3c3d',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: Side.sente,
           socketVersion: 1,
-          clock: const (
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 57),
-            black: Duration(seconds: 54),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 57),
+            gote: const Duration(seconds: 54),
           ),
         ),
-      ]);
+      );
       await tester.pump();
 
       final state = container.read(ctrlProvider).requireValue;
       // The stale pending move must be dropped...
       expect(state.moveToConfirm, isNull);
-      // ...and the board renders the resynced position (knight back on g1).
-      expect(boardHasPiece(tester, Square.g1, Piece.whiteKnight), isTrue);
-      expect(boardHasPiece(tester, Square.g5, Piece.whiteKnight), isFalse);
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isFalse);
-      expect(getBoardPieces(tester).length, 32);
+      // ...and the board renders the resynced position (pawn back on 2g).
+      expect(hasPiece(tester, '2g', .sente, .pawn), isTrue);
+      expect(hasPiece(tester, '2e', .sente, .pawn), isFalse);
+      expect(hasPiece(tester, '2f', .sente, .pawn), isFalse);
+      expect(getBoardPieces(tester).length, 40);
     }, variant: kPlatformVariant);
 
-    testWidgets('full event keeps a pending move-to-confirm when the position is unchanged', (
+    testWidgets('a reload keeps a pending move-to-confirm when the position is unchanged', (
       WidgetTester tester,
     ) async {
-      const gameFullId = GameFullId('qVChCOTcHSeW');
-      final gameSocketUri = GameController.socketUri(gameFullId);
-
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3 Nc6',
-        clock: const (
+        moves: '7g7f 3c3d 2g2f 8c8d',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: true,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(seconds: 58),
-          black: Duration(seconds: 54),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 58),
+          gote: const Duration(seconds: 54),
         ),
         serverPrefs: const ServerGamePrefs(
-          showRatings: true,
           enablePremove: true,
-          autoQueen: AutoQueen.always,
           confirmResign: true,
           submitMove: true,
           zenMode: Zen.no,
@@ -1811,37 +1843,37 @@ void main() {
       );
 
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final ctrlProvider = gameControllerProvider(gameFullId);
+      final ctrlProvider = gameControllerProvider(testGameFullId);
 
-      await playMove(tester, 'f3', 'g5');
+      await playMove(tester, '2f', '2e');
       expect(container.read(ctrlProvider).requireValue.moveToConfirm, isNotNull);
-      expect(boardHasPiece(tester, Square.g5, Piece.whiteKnight), isTrue);
+      expect(hasPiece(tester, '2e', .sente, .pawn), isTrue);
 
-      // A transient reconnect resends the same game state ('e4 e5 Nf3 Nc6'): the
+      // A transient reconnect resends the same game state ('7g7f 3c3d 2g2f 8c8d'): the
       // position the move was selected for is unchanged, so the pending move (and
       // its confirmation dialog) must survive.
-      sendServerSocketMessages(gameSocketUri, [
-        makeFullEvent(
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
           const GameId('qVChCOTc'),
-          'e4 e5 Nf3 Nc6',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          youAre: Side.white,
+          '7g7f 3c3d 2g2f 8c8d',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: Side.sente,
           socketVersion: 1,
-          clock: const (
+          clock: roundTestClock(
+            const ClockConfig(60),
             running: true,
-            initial: Duration(minutes: 1),
-            increment: Duration.zero,
-            white: Duration(seconds: 58),
-            black: Duration(seconds: 54),
-            emerg: Duration(seconds: 10),
+            emerg: const Duration(seconds: 10),
+            sente: const Duration(seconds: 58),
+            gote: const Duration(seconds: 54),
           ),
         ),
-      ]);
+      );
       await tester.pump();
 
       expect(container.read(ctrlProvider).requireValue.moveToConfirm, isNotNull);
-      expect(boardHasPiece(tester, Square.g5, Piece.whiteKnight), isTrue);
+      expect(hasPiece(tester, '2e', .sente, .pawn), isTrue);
     }, variant: kPlatformVariant);
   });
 
@@ -1852,7 +1884,7 @@ void main() {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
             channel,
@@ -1865,49 +1897,49 @@ void main() {
       final start = channel.calls.single;
       expect(start.method, 'start');
       expect(start.attributes!.gameFullId, testGameFullId);
-      expect(start.attributes!.myColor, Side.white);
-      expect(start.attributes!.white.name, 'Peter');
-      expect(start.attributes!.black.name, 'Steven');
-      expect(start.state!.turn, Side.white);
-      expect(start.state!.lastMove, 'e7e5');
-      expect(start.state!.lastSan, 'e5');
+      expect(start.attributes!.myColor, Side.sente);
+      expect(start.attributes!.sente.name, 'Peter');
+      expect(start.attributes!.gote.name, 'Steven');
+      expect(start.state!.turn, Side.sente);
+      expect(start.state!.lastMove, '3c3d');
+      expect(start.state!.lastMoveText, 'P-34');
       expect(start.state!.claimable, isTrue);
       expect(start.state!.clockRunning, isTrue);
-      // blitz: warns as soon as the app stops running
+      // fast game: warns as soon as the app stops running
       expect(start.state!.leftWarningDelay, isNull);
       expect(start.state!.result, isNull);
 
       // our move, played on the board
-      await playMove(tester, 'd2', 'd4');
+      await playMove(tester, '2g', '2f');
       await tester.pump();
       expect(lastCall(channel).method, 'update');
       expect(lastCall(channel).id, start.id);
-      expect(lastCall(channel).state!.turn, Side.black);
-      expect(lastCall(channel).state!.lastSan, 'd4');
+      expect(lastCall(channel).state!.turn, Side.gote);
+      expect(lastCall(channel).state!.lastMoveText, 'P-26');
 
       // the server acknowledges it with new clock times
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 3, "uci": "d2d4", "san": "d4", "clock": {"white": 170, "black": 180}}}',
+        moveEvent('7g7f 3c3d 2g2f', v: 1, sente: 170, gote: 180),
       ]);
       await tester.pump();
-      expect(lastCall(channel).state!.whiteClock, const Duration(seconds: 170));
+      expect(lastCall(channel).state!.senteClock, const Duration(seconds: 170));
 
       // opponent move
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 2, "d": {"ply": 4, "uci": "d7d5", "san": "d5", "clock": {"white": 170, "black": 175}}}',
+        moveEvent('7g7f 3c3d 2g2f 8c8d', v: 2, sente: 170, gote: 175),
       ]);
       await tester.pump();
       expect(lastCall(channel).method, 'update');
-      expect(lastCall(channel).state!.turn, Side.white);
-      expect(lastCall(channel).state!.lastMove, 'd7d5');
-      expect(lastCall(channel).state!.blackClock, const Duration(seconds: 175));
+      expect(lastCall(channel).state!.turn, Side.sente);
+      expect(lastCall(channel).state!.lastMove, '8c8d');
+      expect(lastCall(channel).state!.goteClock, const Duration(seconds: 175));
     }, variant: kPlatformVariant);
 
     testWidgets('follows the time given to a player', (tester) async {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
             channel,
@@ -1918,11 +1950,11 @@ void main() {
 
       // the user gives 15 s to the opponent
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "clockInc", "v": 1, "d": {"color": "black", "time": 15, "total": 19500}}',
+        '{"t": "clockInc", "v": 1, "d": {"color": "gote", "time": 1500, "periods": 0}}',
       ]);
       await tester.pump();
       expect(lastCall(channel).method, 'update');
-      expect(lastCall(channel).state!.blackClock, const Duration(seconds: 195));
+      expect(lastCall(channel).state!.goteClock, const Duration(seconds: 195));
     }, variant: kPlatformVariant);
 
     testWidgets('reports the game socket connection state', (tester) async {
@@ -1935,7 +1967,7 @@ void main() {
       });
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         socketFactory: socketFactory,
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
@@ -1956,18 +1988,17 @@ void main() {
       expect(channel.connectedCalls.last, isTrue);
     }, variant: kPlatformVariant);
 
-    testWidgets('warns sooner when the user is down material', (tester) async {
+    testWidgets('warns half-way through the grace in a slow game', (tester) async {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Qh5 Nc6 Qxf7+ Kxf7',
-        clock: const (
+        moves: '7g7f 3c3d',
+        clock: roundTestClock(
+          const ClockConfig(600),
           running: false,
-          initial: Duration(minutes: 10),
-          increment: Duration.zero,
-          white: Duration(minutes: 10),
-          black: Duration(minutes: 10),
-          emerg: Duration(seconds: 30),
+          emerg: const Duration(seconds: 30),
+          sente: const Duration(minutes: 10),
+          gote: const Duration(minutes: 10),
         ),
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
@@ -1977,47 +2008,21 @@ void main() {
       );
       await tester.pump();
 
-      // down 8 points: lila halves the 120 s grace of a rapid game
-      expect(channel.calls.single.state!.leftWarningDelay, const Duration(seconds: 30));
+      // half the 80 s grace of a game of this length
+      expect(channel.calls.single.state!.leftWarningDelay, const Duration(seconds: 40));
     }, variant: kPlatformVariant);
 
-    testWidgets('warns half-way through the grace in rapid', (tester) async {
+    testWidgets('warns as soon as the app stops running in a fast game', (tester) async {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
-        clock: const (
+        moves: '7g7f 3c3d',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: false,
-          initial: Duration(minutes: 10),
-          increment: Duration.zero,
-          white: Duration(minutes: 10),
-          black: Duration(minutes: 10),
-          emerg: Duration(seconds: 30),
-        ),
-        overrides: {
-          gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
-            channel,
-          ),
-        },
-      );
-      await tester.pump();
-
-      // half the 120 s grace of a rapid game
-      expect(channel.calls.single.state!.leftWarningDelay, const Duration(seconds: 60));
-    }, variant: kPlatformVariant);
-
-    testWidgets('warns as soon as the app stops running in bullet', (tester) async {
-      final channel = FakeGameLiveActivityChannel();
-      await createTestGame(
-        tester,
-        pgn: 'e4 e5',
-        clock: const (
-          running: false,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(minutes: 1),
-          black: Duration(minutes: 1),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(minutes: 1),
+          gote: const Duration(minutes: 1),
         ),
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
@@ -2035,7 +2040,7 @@ void main() {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
             channel,
@@ -2045,17 +2050,17 @@ void main() {
       await tester.pump();
 
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"endData","d":{"status":"resign","winner":"white","clock":{"wc":17800,"bc":17000}}}',
+        '{"t":"endData","d":{"status":{"id":31,"name":"resign"},"winner":"sente","clock":{"sc":17800,"gc":17000,"sp":0,"gp":0}}}',
       ]);
       await tester.pump();
 
       final end = lastCall(channel);
       expect(end.method, 'end');
-      expect(end.state!.result, GameLiveActivityResult.whiteWins);
+      expect(end.state!.result, GameLiveActivityResult.senteWins);
       expect(end.state!.clockRunning, isFalse);
       expect(end.dismissAfter, const Duration(seconds: 15));
 
-      // let the game-over popup and the dong play
+      // let the game-over popup and the sound of the result play
       await tester.pump(const Duration(seconds: 1));
       final nbCalls = channel.calls.length;
 
@@ -2068,7 +2073,7 @@ void main() {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
             channel,
@@ -2080,7 +2085,7 @@ void main() {
       channel.emitState(channel.calls.single.id!, LiveActivityState.dismissed);
       await tester.pump();
 
-      await playMove(tester, 'd2', 'd4');
+      await playMove(tester, '2g', '2f');
       await tester.pump();
       expect(channel.calls, hasLength(1));
 
@@ -2088,12 +2093,12 @@ void main() {
       expect(channel.calls, hasLength(1));
     }, variant: kPlatformVariant);
 
-    testWidgets('is not started for a spectator', (tester) async {
+    testWidgets('is not started against the computer', (tester) async {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
-        youAre: null,
+        moves: '7g7f 3c3d',
+        gote: {'user': null, 'ai': 3},
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
             channel,
@@ -2109,12 +2114,12 @@ void main() {
       final channel = FakeGameLiveActivityChannel();
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         clock: null,
         correspondenceClock: (
           daysPerTurn: 3,
-          white: const Duration(days: 3),
-          black: const Duration(days: 2, hours: 23),
+          sente: const Duration(days: 3),
+          gote: const Duration(days: 2, hours: 23),
         ),
         overrides: {
           gameLiveActivityChannelProvider: gameLiveActivityChannelProvider.overrideWithValue(
@@ -2128,111 +2133,18 @@ void main() {
     }, variant: kPlatformVariant);
   });
 
-  group('Castling', () {
-    const String castlingSetupPgn = 'e4 e5 Nf3 Nf6 Bc4 Bc5 d3 d6 Bd2 Bd7 Nc3 Nc6 Qe2 Qe7';
-
-    for (final castlingMethod in CastlingMethod.values) {
-      testWidgets('respect castling preference ($castlingMethod)', (tester) async {
-        await createTestGame(
-          pgn: castlingSetupPgn,
-          defaultPreferences: {
-            PrefCategory.board.storageKey: jsonEncode(
-              BoardPrefs.defaults.copyWith(castlingMethod: castlingMethod).toJson(),
-            ),
-          },
-          tester,
-        );
-
-        expect(boardHasPiece(tester, Square.e1, Piece.whiteKing), isTrue);
-
-        final boardRect = tester.getRect(find.byType(Chessboard));
-        await tester.tapAt(squareOffset(Square.e1, boardRect));
-        await tester.pump();
-
-        final validMoves = getBoardValidMoves(tester);
-        switch (castlingMethod) {
-          case CastlingMethod.kingOverRook:
-            // kingOverRook acts as either kingTwoSquares or kingOverRook
-            expect(validMoves.contains(Square.f1), isTrue);
-            expect(validMoves.contains(Square.g1), isTrue);
-            expect(validMoves.contains(Square.h1), isTrue);
-            expect(validMoves.contains(Square.c1), isTrue);
-            expect(validMoves.contains(Square.d1), isTrue);
-            expect(validMoves.contains(Square.a1), isTrue);
-          case CastlingMethod.kingTwoSquares:
-            expect(validMoves.contains(Square.f1), isTrue);
-            expect(validMoves.contains(Square.g1), isTrue);
-            expect(validMoves.contains(Square.h1), isFalse);
-            expect(validMoves.contains(Square.c1), isTrue);
-            expect(validMoves.contains(Square.d1), isTrue);
-            expect(validMoves.contains(Square.a1), isFalse);
-        }
-      }, variant: kPlatformVariant);
-    }
-
-    for (final castlingMethod in CastlingMethod.values) {
-      testWidgets('chess960: $castlingMethod', (tester) async {
-        await createTestGame(
-          pgn: castlingSetupPgn,
-          variant: Variant.chess960,
-          initialFen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
-          defaultPreferences: {
-            PrefCategory.board.storageKey: jsonEncode(
-              BoardPrefs.defaults.copyWith(castlingMethod: castlingMethod).toJson(),
-            ),
-          },
-          tester,
-        );
-
-        final boardRect = tester.getRect(find.byType(Chessboard));
-        await tester.tapAt(squareOffset(Square.e1, boardRect));
-
-        await tester.pump();
-
-        // in chess960, castling is only king over rook, no matter the preference
-        final validMoves = getBoardValidMoves(tester);
-        expect(validMoves.contains(Square.f1), isTrue);
-        expect(validMoves.contains(Square.g1), isFalse);
-        expect(validMoves.contains(Square.h1), isTrue);
-        expect(validMoves.contains(Square.c1), isFalse);
-        expect(validMoves.contains(Square.d1), isTrue);
-        expect(validMoves.contains(Square.a1), isTrue);
-      }, variant: kPlatformVariant);
-    }
-  });
-
   group('Tournament Game', () {
-    final tournamentGameEvent = makeFullEvent(
-      const GameId('qVChCOTc'),
-      '',
-      whiteUserName: 'Peter',
-      blackUserName: 'Steven',
-      youAre: Side.white,
-      tournament: TournamentMeta(
-        id: const TournamentId('id'),
-        name: 'Test Tournament',
-        clock: (timeLeft: const Duration(minutes: 10), at: DateTime.now()),
-        berserkable: true,
-        ranks: (white: 42, black: 24),
-      ),
+    TournamentMeta makeTournament() => TournamentMeta(
+      id: const TournamentId('id'),
+      name: 'Test Tournament',
+      format: TournamentFormat.arena,
+      clock: (timeLeft: const Duration(minutes: 10), at: DateTime.now()),
+      berserkable: true,
+      ranks: (sente: 42, gote: 24),
     );
-    testWidgets('displays tournament info', (WidgetTester tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const GameScreen(source: ExistingGameSource(GameFullId('qVChCOTcHSeW'))),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith(
-            (ref) => LichessClient(client, ref),
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      // Wait for game screen to load
-      await tester.pump(const Duration(milliseconds: 10));
 
-      sendServerSocketMessages(GameController.socketUri(testGameFullId), [tournamentGameEvent]);
-      // wait for socket message handling
-      await tester.pump();
+    testWidgets('displays tournament info', (WidgetTester tester) async {
+      await createTestGame(tester, tournament: makeTournament());
 
       // Should display tournament info
       expect(find.text('Peter'), findsOneWidget);
@@ -2243,62 +2155,43 @@ void main() {
     }, variant: kPlatformVariant);
 
     testWidgets('supports berserking', (WidgetTester tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const GameScreen(source: ExistingGameSource(GameFullId('qVChCOTcHSeW'))),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith(
-            (ref) => LichessClient(client, ref),
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      // Wait for game screen to load
-      await tester.pump(const Duration(milliseconds: 10));
-
-      sendServerSocketMessages(GameController.socketUri(testGameFullId), [tournamentGameEvent]);
-      // wait for socket message handling
-      await tester.pump();
+      await createTestGame(tester, tournament: makeTournament());
 
       // Nobody has berserked yet.
       // The widget we're finding is our own berserk button.
-      expect(find.byIcon(LichessIcons.body_cut), findsOneWidget);
+      expect(find.byIcon(LichessIcons.berserk), findsOneWidget);
 
       // we berserk
-      await tester.tap(find.byIcon(LichessIcons.body_cut));
+      await tester.tap(find.byIcon(LichessIcons.berserk));
       await tester.pump(const Duration(milliseconds: 10));
 
       // No server response yet, so should not yet show the berserk icon next to our name.
-      expect(find.byIcon(LichessIcons.body_cut), findsOneWidget);
+      expect(find.byIcon(LichessIcons.berserk), findsOneWidget);
 
-      sendServerSocketMessages(GameController.socketUri(testGameFullId), [
-        '''{"t": "berserk", "d": "white"}''',
-      ]);
+      sendServerSocketMessages(testGameSocketUri, ['''{"t": "berserk", "d": "sente"}''']);
       // wait for socket message handling (on iOS, the berserk state lands after the first frame)
       await tester.pump();
       await tester.pump();
 
       // We have berserked, which caused the berserk icon appear next to our name.
       // Also, the berserk button is still there (but disabled).
-      expect(find.byIcon(LichessIcons.body_cut), findsNWidgets(2));
+      expect(find.byIcon(LichessIcons.berserk), findsNWidgets(2));
 
       // opponent berserks
-      sendServerSocketMessages(GameController.socketUri(testGameFullId), [
-        '''{"t": "berserk", "d": "black"}''',
-      ]);
+      sendServerSocketMessages(testGameSocketUri, ['''{"t": "berserk", "d": "gote"}''']);
       // wait for socket message handling (on iOS, the berserk state lands after the first frame)
       await tester.pump();
       await tester.pump();
 
-      expect(find.byIcon(LichessIcons.body_cut), findsNWidgets(3));
+      expect(find.byIcon(LichessIcons.berserk), findsNWidgets(3));
     }, variant: kPlatformVariant);
   });
 
   group('Clock', () {
     testWidgets('loads on game start', (WidgetTester tester) async {
       await createTestGame(tester);
-      expect(findClockWithTime(Side.white, '3:00'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '3:00'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '3:00'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '3:00'), findsOneWidget);
       expect(
         tester
             .widgetList<Clock>(find.byType(Clock))
@@ -2311,9 +2204,9 @@ void main() {
 
     testWidgets('ticks after the first full move', (WidgetTester tester) async {
       await createTestGame(tester);
-      expect(findClockWithTime(Side.white, '3:00'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '3:00'), findsOneWidget);
-      await playMove(tester, 'e2', 'e4');
+      expect(findClockWithTime(Side.sente, '3:00'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '3:00'), findsOneWidget);
+      await playMove(tester, '7g', '7f');
       // at that point clock is not yet started
       expect(
         tester
@@ -2324,180 +2217,278 @@ void main() {
         reason: 'clocks are not active yet',
       );
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 1, "uci": "e2e4", "san": "e4", "clock": {"white": 180, "black": 180}}}',
-        '{"t": "move", "v": 2, "d": {"ply": 2, "uci": "e7e5", "san": "e5", "clock": {"white": 180, "black": 180}}}',
+        moveEvent('7g7f', v: 1, sente: 180, gote: 180),
+        moveEvent('7g7f 3c3d', v: 2, sente: 180, gote: 180),
       ]);
       await tester.pump(const Duration(milliseconds: 10));
-      expect(tester.widget<Clock>(findClock(Side.white)).active, true);
+      expect(tester.widget<Clock>(findClock(Side.sente)).active, true);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '2:59'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:59'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '2:58'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:58'), findsOneWidget);
     }, variant: kPlatformVariant);
 
     testWidgets('ticks immediately when resuming game', (WidgetTester tester) async {
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3',
-        clock: const (
+        moves: '7g7f 3c3d 3i4h',
+        clock: roundTestClock(
+          const ClockConfig(180, increment: 2),
           running: true,
-          initial: Duration(minutes: 3),
-          increment: Duration(seconds: 2),
-          white: Duration(minutes: 2, seconds: 58),
-          black: Duration(minutes: 2, seconds: 54),
-          emerg: Duration(seconds: 30),
+          emerg: const Duration(seconds: 30),
+          sente: const Duration(minutes: 2, seconds: 58),
+          gote: const Duration(minutes: 2, seconds: 54),
         ),
       );
-      expect(tester.widget<Clock>(findClock(Side.black)).active, true);
-      expect(findClockWithTime(Side.white, '2:58'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '2:54'), findsOneWidget);
+      expect(tester.widget<Clock>(findClock(Side.gote)).active, true);
+      expect(findClockWithTime(Side.sente, '2:58'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:54'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.black, '2:53'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:53'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.black, '2:52'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:52'), findsOneWidget);
     }, variant: kPlatformVariant);
 
     testWidgets('switch timer side after a move', (WidgetTester tester) async {
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
-        clock: const (
+        moves: '7g7f 3c3d',
+        clock: roundTestClock(
+          const ClockConfig(180, increment: 2),
           running: true,
-          initial: Duration(minutes: 3),
-          increment: Duration(seconds: 2),
-          white: Duration(minutes: 2, seconds: 58),
-          black: Duration(minutes: 3),
-          emerg: Duration(seconds: 30),
+          emerg: const Duration(seconds: 30),
+          sente: const Duration(minutes: 2, seconds: 58),
+          gote: const Duration(minutes: 3),
         ),
       );
-      expect(tester.widget<Clock>(findClock(Side.white)).active, true);
-      // simulates think time of 3s
-      await tester.pump(const Duration(seconds: 3));
-      await playMove(tester, 'g1', 'f3');
-      expect(findClockWithTime(Side.white, '2:55'), findsOneWidget);
+      expect(tester.widget<Clock>(findClock(Side.sente)).active, true);
+      // simulates think time of 3s, a bit of which went by while the socket connected
+      await tester.pump(const Duration(milliseconds: 2900));
+      await playMove(tester, '3i', '4h');
+      expect(findClockWithTime(Side.sente, '2:55'), findsOneWidget);
       expect(
-        tester.widget<Clock>(findClock(Side.white)).active,
+        tester.widget<Clock>(findClock(Side.sente)).active,
         false,
-        reason: 'white clock is stopped while waiting for server ack',
+        reason: 'sente clock is stopped while waiting for server ack',
       );
       expect(
-        tester.widget<Clock>(findClock(Side.black)).active,
+        tester.widget<Clock>(findClock(Side.gote)).active,
         true,
-        reason: 'black clock is now active but not yet ticking',
+        reason: 'gote clock is now active but not yet ticking',
       );
-      expect(findClockWithTime(Side.black, '3:00'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '3:00'), findsOneWidget);
       // simulates a long lag just to show the clock is not running yet
       await tester.pump(const Duration(milliseconds: 200));
-      expect(findClockWithTime(Side.black, '3:00'), findsOneWidget);
-      // server ack having the white clock updated with the increment
+      expect(findClockWithTime(Side.gote, '3:00'), findsOneWidget);
+      // server ack having the sente clock updated with the increment
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 3, "uci": "g1f3", "san": "Nf3", "clock": {"white": 177, "black": 180}}}',
+        moveEvent('7g7f 3c3d 3i4h', v: 1, sente: 177, gote: 180),
       ]);
       await tester.pump(const Duration(milliseconds: 10));
-      // we see now the white clock has got its increment
-      expect(findClockWithTime(Side.white, '2:57'), findsOneWidget);
+      // we see now the sente clock has got its increment
+      expect(findClockWithTime(Side.sente, '2:57'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 100));
-      // black clock is ticking
-      expect(findClockWithTime(Side.black, '2:59'), findsOneWidget);
+      // gote clock is ticking
+      expect(findClockWithTime(Side.gote, '2:59'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '2:57'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '2:58'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:57'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:58'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '2:57'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '2:57'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:57'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:57'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '2:57'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '2:56'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:57'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:56'), findsOneWidget);
+    }, variant: kPlatformVariant);
+
+    testWidgets('goes on with the byoyomi periods once the main time is used up', (tester) async {
+      final mockSoundService = MockSoundService();
+      when(() => mockSoundService.play(any(), volume: any(named: 'volume')))
+          .thenAnswer((_) async {});
+      when(
+        () => mockSoundService.playCountdown(
+          secondsLeft: any(named: 'secondsLeft'),
+          period: any(named: 'period'),
+        ),
+      ).thenAnswer((_) async {});
+      final socketFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      await createTestGame(
+        tester,
+        moves: '7g7f 3c3d',
+        clock: roundTestClock(
+          const ClockConfig(60, byoyomi: 10, periods: 2),
+          running: true,
+          sente: const Duration(seconds: 2),
+          gote: const Duration(seconds: 50),
+        ),
+        socketFactory: socketFactory,
+        overrides: {
+          soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
+        },
+      );
+      final sent = <Object?>[];
+      final subscription = socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
+      addTearDown(subscription.cancel);
+      SideClock senteClock() =>
+          ProviderScope.containerOf(tester.element(find.byType(GameScreen)))
+              .read(gameControllerProvider(testGameFullId))
+              .requireValue
+              .liveClock!
+              .sente
+              .value;
+
+      Finder findPeriods(String text) => find.descendant(
+        of: findClock(Side.sente),
+        matching: find.textContaining(text, findRichText: true),
+      );
+
+      expect(senteClock().spentPeriods, 0);
+      expect(findPeriods('|10s(2x)'), findsOneWidget);
+
+      // the main time runs out
+      await tester.pump(const Duration(seconds: 3));
+      expect(senteClock().spentPeriods, 1);
+      expect(senteClock().timeLeft, lessThanOrEqualTo(const Duration(seconds: 9)));
+      expect(senteClock().timeLeft, greaterThan(const Duration(seconds: 8)));
+      expect(findPeriods('|10s(2x)'), findsNothing);
+      expect(findPeriods('|10s'), findsOneWidget);
+      verify(() => mockSoundService.play(Sound.byoyomi)).called(1);
+
+      // then the first period
+      await tester.pump(const Duration(seconds: 10));
+      expect(senteClock().spentPeriods, 2);
+      expect(sent.where((message) => '$message'.contains('flag')), isEmpty);
+      verify(() => mockSoundService.play(Sound.byoyomi)).called(1);
+      verify(() => mockSoundService.playCountdown(secondsLeft: 3, period: 10)).called(1);
+      verifyNever(() => mockSoundService.play(Sound.lowTime));
+
+      // the server gives a full period back after a move
+      sendServerSocketMessages(testGameSocketUri, [
+        moveEvent('7g7f 3c3d 3i4h', v: 1, sente: 10, gote: 50, sentePeriods: 2),
+      ]);
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(senteClock(), const SideClock(timeLeft: Duration(seconds: 10), spentPeriods: 2));
+
+      // and the last period runs out
+      sendServerSocketMessages(testGameSocketUri, [
+        moveEvent('7g7f 3c3d 3i4h 7a6b', v: 2, sente: 10, gote: 48, sentePeriods: 2),
+      ]);
+      await tester.pump(const Duration(milliseconds: 10));
+      await tester.pump(const Duration(seconds: 11));
+      expect(sent.where((message) => '$message'.contains('flag')), isNotEmpty);
+    }, variant: kPlatformVariant);
+
+    testWidgets('has no periods after a reload that shows a missed berserk', (tester) async {
+      final socketFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      final clock = roundTestClock(
+        const ClockConfig(60, byoyomi: 10, periods: 2),
+        running: true,
+        sente: const Duration(seconds: 2),
+        gote: const Duration(seconds: 50),
+      );
+      await createTestGame(tester, moves: '7g7f 3c3d', clock: clock, socketFactory: socketFactory);
+      final sent = <Object?>[];
+      final subscription = socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
+      addTearDown(subscription.cancel);
+
+      await reloadTestGame(
+        tester,
+        makeRoundJson(
+          testGameFullId.gameId,
+          '7g7f 3c3d',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          youAre: Side.sente,
+          clock: clock,
+          sente: {'berserk': true},
+        ),
+      );
+      await tester.pump(const Duration(seconds: 3));
+      expect(sent.where((message) => '$message'.contains('flag')), isNotEmpty);
     }, variant: kPlatformVariant);
 
     testWidgets('compensates opponent lag', (WidgetTester tester) async {
       int socketVersion = 0;
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3 Nc6',
-        clock: const (
+        moves: '7g7f 3c3d 3i4h 7a6b',
+        clock: roundTestClock(
+          const ClockConfig(60),
           running: true,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(seconds: 58),
-          black: Duration(seconds: 54),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 10),
+          sente: const Duration(seconds: 58),
+          gote: const Duration(seconds: 54),
         ),
         socketVersion: socketVersion,
       );
       await tester.pump(const Duration(seconds: 3));
       await playMoveWithServerAck(
-        testGameFullId,
         tester,
-        'f1',
-        'c4',
-        ply: 5,
-        san: 'Bc4',
+        '7g7f 3c3d 3i4h 7a6b 2g2f',
         clockAck: (
-          white: const Duration(seconds: 55),
-          black: const Duration(seconds: 54),
+          sente: const Duration(seconds: 55),
+          gote: const Duration(seconds: 54),
           lag: const Duration(milliseconds: 250),
         ),
         socketVersion: ++socketVersion,
       );
-      // black clock is active
-      expect(tester.widget<Clock>(findClock(Side.black)).active, true);
-      expect(findClockWithTime(Side.black, '0:54'), findsOneWidget);
+      // gote clock is active
+      expect(tester.widget<Clock>(findClock(Side.gote)).active, true);
+      expect(findClockWithTime(Side.gote, '0:54'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 250));
       // lag is 250ms, so clock will only start after that delay
-      expect(findClockWithTime(Side.black, '0:54'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '0:54'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 100));
-      expect(findClockWithTime(Side.black, '0:53'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '0:53'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.black, '0:52'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '0:52'), findsOneWidget);
     }, variant: kPlatformVariant);
 
-    testWidgets('onEmergency uses the web threshold for short games', (WidgetTester tester) async {
+    testWidgets('onEmergency uses the threshold of the server', (WidgetTester tester) async {
       final mockSoundService = MockSoundService();
       when(() => mockSoundService.play(any())).thenAnswer((_) async {});
       await createTestGame(
         tester,
-        pgn: 'e4 e5',
-        clock: const (
+        moves: '7g7f 3c3d',
+        clock: roundTestClock(
+          const ClockConfig(15),
           running: true,
-          initial: Duration(seconds: 15),
-          increment: Duration.zero,
-          white: Duration(seconds: 15),
-          black: Duration(seconds: 15),
-          emerg: Duration(seconds: 10),
+          emerg: const Duration(seconds: 3),
+          sente: const Duration(seconds: 15),
+          gote: const Duration(seconds: 15),
         ),
         overrides: {
           soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
         },
       );
       expect(
-        tester.widget<Clock>(findClockWithTime(Side.white, '0:15')).emergencyThreshold,
+        tester.widget<Clock>(findClockWithTime(Side.sente, '0:15')).emergencyThreshold,
         const Duration(seconds: 3),
       );
       await tester.pump(const Duration(seconds: 11));
-      expect(findClockWithTime(Side.white, '0:04.0'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '0:04.0'), findsOneWidget);
       verifyNever(() => mockSoundService.play(Sound.lowTime));
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '0:03.0'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '0:03.0'), findsOneWidget);
       verify(() => mockSoundService.play(Sound.lowTime)).called(1);
 
       await playMoveWithServerAck(
-        testGameFullId,
         tester,
-        'g1',
-        'f3',
-        san: 'Nf3',
+        '7g7f 3c3d 3i4h',
         clockAck: (
-          white: const Duration(seconds: 30),
-          black: const Duration(seconds: 13),
+          sente: const Duration(seconds: 30),
+          gote: const Duration(seconds: 13),
           lag: null,
         ),
         socketVersion: 1,
-        ply: 3,
       );
 
       final opponentClockContainer = find.descendant(
-        of: findClock(.black),
+        of: findClock(.gote),
         matching: find.byType(Container),
       );
       final normalBackground =
@@ -2511,6 +2502,27 @@ void main() {
       verifyNever(() => mockSoundService.play(.lowTime));
     }, variant: kPlatformVariant);
 
+    testWidgets('shows the time that the server gives for the opponent who moved', (tester) async {
+      await createTestGame(
+        tester,
+        moves: '7g7f 3c3d 3i4h',
+        clock: roundTestClock(
+          const ClockConfig(180),
+          running: true,
+          emerg: const Duration(seconds: 30),
+          sente: const Duration(minutes: 3),
+          gote: const Duration(minutes: 3),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      sendServerSocketMessages(testGameSocketUri, [
+        moveEvent('7g7f 3c3d 3i4h 8c8d', v: 1, sente: 180, gote: 179),
+      ]);
+      await tester.pump(const Duration(milliseconds: 10));
+
+      expect(findClockWithTime(Side.gote, '2:59'), findsOneWidget);
+    }, variant: kPlatformVariant);
+
     testWidgets('flags', (WidgetTester tester) async {
       final socketFactory = ListenableFakeWebSocketChannelFactory(
         createDefaultFakeWebSocketChannel,
@@ -2518,31 +2530,30 @@ void main() {
       await createTestGame(
         tester,
         socketFactory: socketFactory,
-        pgn: 'e4 e5 Nf3',
-        clock: const (
+        moves: '7g7f 3c3d 3i4h',
+        clock: roundTestClock(
+          const ClockConfig(180, increment: 2),
           running: true,
-          initial: Duration(minutes: 3),
-          increment: Duration(seconds: 2),
-          white: Duration(minutes: 2, seconds: 58),
-          black: Duration(minutes: 2, seconds: 54),
-          emerg: Duration(seconds: 30),
+          emerg: const Duration(seconds: 30),
+          sente: const Duration(minutes: 2, seconds: 58),
+          gote: const Duration(minutes: 2, seconds: 54),
         ),
       );
-      expect(tester.widget<Clock>(findClock(Side.black)).active, true);
+      expect(tester.widget<Clock>(findClock(Side.gote)).active, true);
 
-      expect(findClockWithTime(Side.white, '2:58'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '2:54'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:58'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:54'), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.black, '2:53'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '2:53'), findsOneWidget);
       await tester.pump(const Duration(minutes: 2, seconds: 53));
-      expect(findClockWithTime(Side.white, '2:58'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '0:00.0'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:58'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '0:00.0'), findsOneWidget);
 
       expect(
         tester.widgetList<Clock>(find.byType(Clock)).first.active,
         true,
         reason:
-            'black clock is still active after flag (as long as we have not received server ack)',
+            'gote clock is still active after flag (as long as we have not received server ack)',
       );
 
       // flag messages are throttled with 500ms delay
@@ -2550,11 +2561,11 @@ void main() {
       // flag messages are sent
       expectLater(
         socketFactory.outgoingMessages(testGameSocketUri),
-        emitsInOrder(['{"t":"flag","d":"black"}', '{"t":"flag","d":"black"}']),
+        emitsInOrder(['{"t":"flag","d":"gote"}', '{"t":"flag","d":"gote"}']),
       );
       await tester.pump(const Duration(seconds: 1));
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"endData","d":{"status":"outoftime","winner":"white","clock":{"wc":17800,"bc":0}}}',
+        '{"t":"endData","d":{"status":{"id":35,"name":"outoftime"},"winner":"sente","clock":{"sc":17800,"gc":0,"sp":0,"gp":0}}}',
       ]);
       await tester.pump(const Duration(milliseconds: 10));
 
@@ -2566,43 +2577,41 @@ void main() {
         2,
         reason: 'both clocks are now inactive',
       );
-      expect(findClockWithTime(Side.white, '2:58'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '0:00.00'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:58'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '0:00.00'), findsOneWidget);
 
-      // wait for the dong
+      // wait for the sound of the result
       await tester.pump(const Duration(seconds: 500));
     }, variant: kPlatformVariant);
 
     testWidgets('ticks before the first move when the server clock runs', (
       WidgetTester tester,
     ) async {
-      // e.g. a Swiss game whose clock was started because white did not move in time
+      // e.g. a tournament game whose clock was started because sente did not move in time
       await createTestGame(
         tester,
-        clock: const (
+        clock: roundTestClock(
+          const ClockConfig(180, increment: 2),
           running: true,
-          initial: Duration(minutes: 3),
-          increment: Duration(seconds: 2),
-          white: Duration(minutes: 3),
-          black: Duration(minutes: 3),
-          emerg: Duration(seconds: 30),
+          emerg: const Duration(seconds: 30),
+          sente: const Duration(minutes: 3),
+          gote: const Duration(minutes: 3),
         ),
       );
-      expect(tester.widget<Clock>(findClock(Side.white)).active, true);
+      expect(tester.widget<Clock>(findClock(Side.sente)).active, true);
       await tester.pump(const Duration(seconds: 1));
-      expect(findClockWithTime(Side.white, '2:59'), findsOneWidget);
-      expect(findClockWithTime(Side.black, '3:00'), findsOneWidget);
+      expect(findClockWithTime(Side.sente, '2:59'), findsOneWidget);
+      expect(findClockWithTime(Side.gote, '3:00'), findsOneWidget);
     }, variant: kPlatformVariant);
   });
 
   group('Move time', () {
-    const runningClock = (
+    final runningClock = roundTestClock(
+      const ClockConfig(180, increment: 2),
       running: true,
-      initial: Duration(minutes: 3),
-      increment: Duration(seconds: 2),
-      white: Duration(minutes: 2, seconds: 58),
-      black: Duration(minutes: 2, seconds: 54),
-      emerg: Duration(seconds: 30),
+      emerg: const Duration(seconds: 30),
+      sente: const Duration(minutes: 2, seconds: 58),
+      gote: const Duration(minutes: 2, seconds: 54),
     );
 
     testWidgets('first move after loading the game is sent with the lag, not the think time', (
@@ -2611,17 +2620,25 @@ void main() {
       final socketFactory = ListenableFakeWebSocketChannelFactory(
         createDefaultFakeWebSocketChannel,
       );
-      await createTestGame(tester, pgn: 'e4 e5', clock: runningClock, socketFactory: socketFactory);
+      await createTestGame(
+        tester,
+        moves: '7g7f 3c3d',
+        clock: runningClock,
+        socketFactory: socketFactory,
+      );
 
       // the local clock started when the game was loaded, so it misses the time the server clock
       // ran before: its think time must not be sent
       final sent = <Object?>[];
       socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
       await tester.pump(const Duration(seconds: 2));
-      await playMove(tester, 'g1', 'f3');
+      await playMove(tester, '3i', '4h');
       await tester.pump();
       // the average lag (any value), without a move time
-      expect(sent, contains(matches(RegExp(r'^\{"t":"move","d":\{"u":"g1f3","a":1,"l":\d+\}\}$'))));
+      expect(
+        sent,
+        contains(matches(RegExp(r'^\{"t":"usi","d":\{"u":"3i4h","p":2,"a":1,"l":\d+\}\}$'))),
+      );
     }, variant: kPlatformVariant);
 
     testWidgets('move is sent with the think time once a move event has set the clock', (
@@ -2632,22 +2649,22 @@ void main() {
       );
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3',
+        moves: '7g7f 3c3d 3i4h',
         clock: runningClock,
         socketFactory: socketFactory,
       );
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 4, "uci": "b8c6", "san": "Nc6", "clock": {"white": 178, "black": 172}}}',
+        moveEvent('7g7f 3c3d 3i4h 7a6b', v: 1, sente: 178, gote: 172),
       ]);
       await tester.pump();
 
       final sent = <Object?>[];
       socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
       await tester.pump(const Duration(seconds: 2));
-      await playMove(tester, 'd2', 'd4');
+      await playMove(tester, '2g', '2f');
       // 200 centiseconds, in base 36
       await tester.pump();
-      expect(sent, contains('{"t":"move","d":{"u":"d2d4","s":"5k","a":1}}'));
+      expect(sent, contains('{"t":"usi","d":{"u":"2g2f","p":4,"s":"5k","a":1}}'));
     }, variant: kPlatformVariant);
 
     testWidgets('premove is sent with a zero move time', (WidgetTester tester) async {
@@ -2656,13 +2673,11 @@ void main() {
       );
       await createTestGame(
         tester,
-        pgn: 'e4 e5 Nf3',
+        moves: '7g7f 3c3d 3i4h',
         clock: runningClock,
         socketFactory: socketFactory,
         serverPrefs: const ServerGamePrefs(
-          showRatings: true,
           enablePremove: true,
-          autoQueen: .always,
           confirmResign: true,
           submitMove: false,
           zenMode: .no,
@@ -2671,15 +2686,15 @@ void main() {
 
       final sent = <Object?>[];
       socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
-      await playMove(tester, 'd2', 'd4');
+      await playMove(tester, '2g', '2f');
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 4, "uci": "b8c6", "san": "Nc6", "clock": {"white": 178, "black": 172}}}',
+        moveEvent('7g7f 3c3d 3i4h 7a6b', v: 1, sente: 178, gote: 172),
       ]);
       await tester.pump();
       // let the premove microtask run
       await tester.pump(const Duration(milliseconds: 1));
       await tester.pump();
-      expect(sent, contains('{"t":"move","d":{"u":"d2d4","s":"0","a":1}}'));
+      expect(sent, contains('{"t":"usi","d":{"u":"2g2f","p":4,"s":"0","a":1}}'));
     }, variant: kPlatformVariant);
   });
 
@@ -2698,10 +2713,10 @@ void main() {
       await createTestGame(
         tester,
         clock: null,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         correspondenceClock: (
-          white: const Duration(hours: 20, minutes: 5),
-          black: const Duration(days: 1),
+          sente: const Duration(hours: 20, minutes: 5),
+          gote: const Duration(days: 1),
           daysPerTurn: 1,
         ),
       );
@@ -2712,15 +2727,15 @@ void main() {
       expect(find.text('20:05', findRichText: true), findsOneWidget);
     }, variant: kPlatformVariant);
 
-    testWidgets("active clock is white's when it is white's turn", (tester) async {
-      // pgn 'e4 e5': fullmoves = 2, white to move → white active
+    testWidgets("active clock is sente's when it is sente's turn", (tester) async {
+      // pgn '7g7f 3c3d': fullmoves = 2, sente to move → sente active
       await createTestGame(
         tester,
         clock: null,
-        pgn: 'e4 e5',
+        moves: '7g7f 3c3d',
         correspondenceClock: (
-          white: const Duration(hours: 20, minutes: 5),
-          black: const Duration(days: 1),
+          sente: const Duration(hours: 20, minutes: 5),
+          gote: const Duration(days: 1),
           daysPerTurn: 1,
         ),
       );
@@ -2735,15 +2750,33 @@ void main() {
       expect(find.text('One day', findRichText: true), findsOneWidget);
     }, variant: kPlatformVariant);
 
-    testWidgets("active clock is black's when it is black's turn", (tester) async {
-      // pgn 'e4 e5 Nf3': black to move → black active
+    testWidgets('fits on one line', (tester) async {
       await createTestGame(
         tester,
         clock: null,
-        pgn: 'e4 e5 Nf3',
+        moves: '7g7f 3c3d 3i4h 8c8d',
+        surfaceSize: const Size(360, 720),
         correspondenceClock: (
-          white: const Duration(days: 1),
-          black: const Duration(hours: 19, minutes: 59),
+          sente: const Duration(days: 6, hours: 23),
+          gote: const Duration(days: 7),
+          daysPerTurn: 7,
+        ),
+      );
+
+      final height = tester.getSize(find.byType(CorrespondenceClock).last).height;
+      expect(find.text('6 days 23 hours', findRichText: true), findsOneWidget);
+      expect(height, lessThan(36));
+    }, variant: kPlatformVariant);
+
+    testWidgets("active clock is gote's when it is gote's turn", (tester) async {
+      // pgn '7g7f 3c3d 3i4h': gote to move → gote active
+      await createTestGame(
+        tester,
+        clock: null,
+        moves: '7g7f 3c3d 3i4h',
+        correspondenceClock: (
+          sente: const Duration(days: 1),
+          gote: const Duration(hours: 19, minutes: 59),
           daysPerTurn: 1,
         ),
       );
@@ -2762,10 +2795,10 @@ void main() {
       await createTestGame(
         tester,
         clock: null,
-        pgn: 'e4 e5 Nf3', // black to move → black active
+        moves: '7g7f 3c3d 3i4h', // gote to move → gote active
         correspondenceClock: (
-          white: const Duration(days: 1),
-          black: const Duration(hours: 10, minutes: 3),
+          sente: const Duration(days: 1),
+          gote: const Duration(hours: 10, minutes: 3),
           daysPerTurn: 1,
         ),
       );
@@ -2775,9 +2808,9 @@ void main() {
       await tester.pump(const Duration(minutes: 3));
       expect(find.text('10:00', findRichText: true), findsOneWidget);
 
-      // server sends black's move with updated clock values
+      // server sends gote's move with updated clock values
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 4, "uci": "g8f6", "san": "Nf6", "clock": {"white": 86400, "black": 86400}}}',
+        moveEvent('7g7f 3c3d 3i4h 7a6b', v: 1, sente: 86400, gote: 86400),
       ]);
       await tester.pump(const Duration(milliseconds: 10));
 
@@ -2786,7 +2819,7 @@ void main() {
 
       await tester.pump(const Duration(seconds: 2));
 
-      // white is now active
+      // sente is now active
       expect(correspondenceClockWithTime(tester, '23:59').active, isTrue);
       expect(correspondenceClockWithTime(tester, 'One day').active, isFalse);
     }, variant: kPlatformVariant);
@@ -2794,12 +2827,8 @@ void main() {
 
   group('Opening analysis', () {
     testWidgets('is not possible for an unfinished real time game', (WidgetTester tester) async {
-      await createTestGame(
-        tester,
-        pgn: 'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Qf3 Rb8 Bd3',
-        socketVersion: 0,
-      );
-      expect(find.byType(Chessboard), findsOneWidget);
+      await createTestGame(tester, moves: kYaguraMoves, socketVersion: 0);
+      expect(find.byType(Shogiboard), findsOneWidget);
       await tester.tap(find.byIcon(Icons.menu));
       await tester.pump(const Duration(milliseconds: 500));
       // The game menu is a Material dialog on Android and a Cupertino popup on iOS: check for an
@@ -2809,53 +2838,20 @@ void main() {
     }, variant: kPlatformVariant);
 
     testWidgets('for an unfinished correspondence game', (WidgetTester tester) async {
-      const gameFullId = GameFullId('qVChCOTcHSeW');
-      final fullEventString = makeFullEvent(
-        gameFullId.gameId,
-        'e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Qf3 Rb8 Bd3',
-        whiteUserName: 'Peter',
-        blackUserName: 'Steven',
-        socketVersion: 0,
+      await createTestGame(
+        tester,
+        moves: kYaguraMoves,
         clock: null,
         correspondenceClock: (
           daysPerTurn: 3,
-          white: const Duration(days: 3),
-          black: const Duration(days: 2, hours: 22, minutes: 49, seconds: 59),
+          sente: const Duration(days: 3),
+          gote: const Duration(days: 2, hours: 22, minutes: 49, seconds: 59),
         ),
       );
 
-      // AnalysisScreen uses this to get the game data
-      final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$gameFullId/forecasts') {
-          return mockResponse(
-            jsonEncode(
-              SocketEvent.fromJson(jsonDecode(fullEventString) as Map<String, dynamic>).data,
-            ),
-            200,
-          );
-        }
-        return mockResponse('', 404);
-      });
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const GameScreen(source: ExistingGameSource(gameFullId)),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith(
-            (ref) => LichessClient(mockClient, ref),
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      await tester.pump(const Duration(milliseconds: 10));
-
-      sendServerSocketMessages(GameController.socketUri(gameFullId), [fullEventString]);
-      await tester.pump();
-
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(boardHasPiece(tester, Square.d3, Piece.whiteBishop), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.b5), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.d3), isTrue);
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(hasPiece(tester, '6i', .sente, .king), isTrue);
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('5i6i'));
       await tester.tap(find.byIcon(Icons.menu));
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.text('Flip board'), findsOneWidget);
@@ -2869,10 +2865,9 @@ void main() {
         find.widgetWithText(PlatformAppBar, 'Analysis board'),
         findsOneWidget,
       ); // analysis screen is now open
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteQueen), isTrue);
-      expect(boardHasPiece(tester, Square.d3, Piece.whiteBishop), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.b5), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.d3), isTrue);
+      expect(hasPiece(tester, '7g', .sente, .silver), isTrue);
+      expect(hasPiece(tester, '6i', .sente, .king), isTrue);
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('5i6i'));
       expect(find.bySemanticsLabel(RegExp('Moves played')), findsOneWidget);
       // computer analysis is not available when game is not finished
       expect(find.bySemanticsLabel(RegExp('Computer analysis')), findsNothing);
@@ -2880,10 +2875,9 @@ void main() {
 
     testWidgets('for a finished game', (WidgetTester tester) async {
       await loadFinishedTestGame(tester);
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(boardHasPiece(tester, Square.e6, Piece.whiteQueen), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.d5), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.e6), isTrue);
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(hasPiece(tester, '6i', .sente, .king), isTrue);
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('5i6i'));
       await tester.pump(const Duration(milliseconds: 500)); // wait for popup
       await tester.tap(find.text('Analysis board'));
       await tester.pumpAndSettle(); // wait for analysis screen to open
@@ -2891,10 +2885,9 @@ void main() {
         find.descendant(of: find.byType(PlatformAppBar), matching: find.text('2+1 • Rated')),
         findsOneWidget,
       );
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(boardHasPiece(tester, Square.e6, Piece.whiteQueen), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.d5), isTrue);
-      expect(getBoardLastMove(tester)?.hasSquare(Square.e6), isTrue);
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(hasPiece(tester, '6i', .sente, .king), isTrue);
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('5i6i'));
       expect(find.bySemanticsLabel(RegExp('Moves played')), findsOneWidget);
       expect(
         find.bySemanticsLabel(RegExp('Computer analysis')),
@@ -2911,7 +2904,7 @@ void main() {
             .thenAnswer((_) async {});
         await createTestGame(
           tester,
-          pgn: 'e4 e5',
+          moves: '7g7f 3c3d',
           overrides: {
             soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
           },
@@ -2927,7 +2920,7 @@ void main() {
       testWidgets('chat messages do not disappear when game state changes', (
         WidgetTester tester,
       ) async {
-        await createTestGame(tester, pgn: 'e4 e5');
+        await createTestGame(tester, moves: '7g7f 3c3d');
         sendServerSocketMessages(testGameSocketUri, [
           '{"t":"message","d":{"u":"Steven","t":"Hello!"}}',
         ]);
@@ -2935,7 +2928,7 @@ void main() {
 
         // Play a move to update the GameController's state.
         // There used to be a bug where this would make chat messages disappear.
-        await playMove(tester, 'g1', 'f3');
+        await playMove(tester, '3i', '4h');
 
         await tester.tap(find.byType(ChatBottomBarButton));
         await tester.pumpAndSettle(); // wait for chat to open
@@ -2950,7 +2943,7 @@ void main() {
         when(() => mockSoundService.play(Sound.confirmation)).thenAnswer((_) async {});
         await createTestGame(
           tester,
-          pgn: 'e4 e5',
+          moves: '7g7f 3c3d',
           defaultPreferences: {PrefCategory.game.storageKey: '{"enableChat": false}'},
           overrides: {
             soundServiceProvider: soundServiceProvider.overrideWith((_) => mockSoundService),
@@ -2965,167 +2958,30 @@ void main() {
     });
   });
 
-  group('Crazyhouse', () {
-    testWidgets('displays pockets and handles player drop moves', (tester) async {
-      final socketFactory = ListenableFakeWebSocketChannelFactory(
-        createDefaultFakeWebSocketChannel,
-      );
-      // After 1.e4 d5 2.exd5 Qxd5, white has a pawn in pocket and it's white's turn
-      await createTestGame(
-        tester,
-        variant: Variant.crazyhouse,
-        pgn: 'e4 d5 exd5 Qxd5',
-        youAre: Side.white,
-        socketFactory: socketFactory,
-      );
-
-      final sent = <Object?>[];
-      socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
-
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(find.byType(PocketsMenu), findsNWidgets(2));
-
-      // White drops a pawn to c4
-      await playDropMove(tester, Side.white, Role.pawn, 'c4');
-      await tester.pumpAndSettle();
-
-      // Pawn should appear on c4 (transient move before server ack)
-      expect(boardHasPiece(tester, Square.c4, Piece.whitePawn), isTrue);
-
-      await tester.pump();
-
-      expect(sent, contains('{"t":"drop","d":{"role":"pawn","pos":"c4","a":1,"l":0}}'));
-    }, variant: kPlatformVariant);
-
-    testWidgets('pocket count display updates after a player drop move', (tester) async {
-      // Regression test: the pocket counts are rendered by the GameLayout from
-      // the board params. With the high-performance board, a move no longer
-      // rebuilds the layout shell, so the displayed pocket count could go stale
-      // (the dropped pawn would still show in the pocket after being played).
-
-      // After 1.e4 d5 2.exd5 Qxd5, white has a pawn in pocket and it's white's turn.
-      await createTestGame(
-        tester,
-        variant: Variant.crazyhouse,
-        pgn: 'e4 d5 exd5 Qxd5',
-        youAre: Side.white,
-      );
-
-      final whitePawnPocket = find.byKey(const ValueKey('pocket-whitepawn'));
-      expect(whitePawnPocket, findsOneWidget);
-
-      // The white pawn pocket initially shows a count badge of 1.
-      expect(find.descendant(of: whitePawnPocket, matching: find.text('1')), findsOneWidget);
-
-      // White drops the pawn to c4.
-      await playDropMove(tester, Side.white, Role.pawn, 'c4');
-      await tester.pumpAndSettle();
-
-      // The pawn is on the board and the pocket count badge is gone (count 0).
-      expect(boardHasPiece(tester, Square.c4, Piece.whitePawn), isTrue);
-      expect(find.descendant(of: whitePawnPocket, matching: find.text('1')), findsNothing);
-    }, variant: kPlatformVariant);
-
-    testWidgets("Cannot interact with the opponent's pockets", (tester) async {
-      // After 1.e4 d5 2.exd5 Qxd5 Nf3, white and black both have a pawn in pocket and it's black's turn
-      await createTestGame(
-        tester,
-        variant: Variant.crazyhouse,
-        pgn: 'e4 d5 exd5 Qxd5 Nf3',
-        youAre: Side.white,
-      );
-
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(find.byType(PocketsMenu), findsNWidgets(2));
-
-      // Regression test: it used to be possible to interact with the opponent's pockets and play a DropMove for them
-      await playDropMove(tester, Side.black, Role.pawn, 'd6');
-      await tester.pumpAndSettle();
-
-      // Move should not be played since it's not our turn and the opponent's pockets should not be interactable
-      expect(boardHasPiece(tester, Square.d6, Piece.blackPawn), isFalse);
-    }, variant: kPlatformVariant);
-
-    testWidgets('correctly handles opponent drop move received from server', (tester) async {
-      const gameFullId = GameFullId('qVChCOTcHSeW');
-      final gameSocketUri = GameController.socketUri(gameFullId);
-
-      // After 1.e4 d5 2.exd5 Qxd5, white has a pawn in pocket and it's white's turn
-      await createTestGame(
-        tester,
-        variant: Variant.crazyhouse,
-        pgn: 'e4 d5 exd5 Qxd5',
-        youAre: Side.black,
-      );
-
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(find.byType(PocketsMenu), findsNWidgets(2));
-
-      // Server sends white's drop move P@c4 (ply 5 after the 4 pgn moves)
-      sendServerSocketMessages(gameSocketUri, [
-        '{"t": "drop", "v": 1, "d": {"role": "pawn", "ply": 5, "uci": "P@c4", "san": "P@c4", "clock": {"white": 176, "black": 180}}}',
-      ]);
-      await tester.pump();
-
-      // White pawn should appear on c4
-      expect(boardHasPiece(tester, Square.c4, Piece.whitePawn), isTrue);
-    }, variant: kPlatformVariant);
-
-    testWidgets('pockets stay usable when the clock shows tenths with a large text size', (
-      tester,
-    ) async {
-      // Regression test for https://github.com/lichess-org/mobile/issues/3599: below 10 seconds
-      // the clock shows tenths, which made it wrap on two lines with a large text size. The taller
-      // clock pushed the pockets out of the player table, where they could not be touched.
-      await createTestGame(
-        tester,
-        variant: Variant.crazyhouse,
-        pgn: 'e4 d5 exd5 Qxd5',
-        youAre: Side.white,
-        clock: const (
-          running: false,
-          initial: Duration(minutes: 1),
-          increment: Duration.zero,
-          white: Duration(milliseconds: 9500),
-          black: Duration(milliseconds: 9500),
-          emerg: Duration(seconds: 10),
-        ),
-        textScaler: const TextScaler.linear(1.5),
-      );
-
-      expect(find.textContaining('0:09.5', findRichText: true), findsNWidgets(2));
-
-      await playDropMove(tester, Side.white, Role.pawn, 'c4');
-      await tester.pumpAndSettle();
-
-      expect(boardHasPiece(tester, Square.c4, Piece.whitePawn), isTrue);
-    }, variant: kPlatformVariant);
-  });
-
   group('Widget rebuilds', () {
     // These tests guard the GameScreen performance optimization: a move must
-    // update the board through the ChessboardController WITHOUT rebuilding the
+    // update the board through the ShogiboardController WITHOUT rebuilding the
     // expensive ancestors (GameScreen/GameBody, the GameLayout shell, the board).
     // Only the leaf widgets that depend on the move (e.g. the player tables) may
     // rebuild. The rebuild probe is widget-instance identity: if an ancestor does
     // not rebuild, the child widget instance found in the tree is unchanged.
 
     testWidgets('a local move does not rebuild GameBody, GameLayout or the board', (tester) async {
-      await createTestGame(tester, pgn: 'e4 e5'); // white (us) to move
+      await createTestGame(tester, moves: '7g7f 3c3d'); // sente (us) to move
       // Flush the one-time load rebuilds (e.g. the real-time-playable future resolving).
       await tester.pump(const Duration(milliseconds: 50));
 
       final gameBodyBefore = tester.widget<GameBody>(find.byType(GameBody));
       final gameLayoutBefore = tester.widget<GameLayout>(find.byType(GameLayout));
-      final boardBefore = tester.widget<Chessboard>(find.byType(Chessboard));
+      final boardBefore = tester.widget<Shogiboard>(find.byType(Shogiboard));
       final playerBefore = tester.widgetList<GamePlayer>(find.byType(GamePlayer)).first;
       final bottomBarBefore = tester.widget<BottomBar>(find.byType(BottomBar));
 
-      await playMove(tester, 'g1', 'f3');
+      await playMove(tester, '3i', '4h');
       await tester.pump();
 
       // The move reached the board (controller-driven repaint)…
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isTrue);
+      expect(hasPiece(tester, '4h', .sente, .silver), isTrue);
 
       // …but the expensive ancestors were not rebuilt.
       expect(
@@ -3139,7 +2995,7 @@ void main() {
         reason: 'the GameLayout shell must not rebuild on a move',
       );
       expect(
-        identical(tester.widget<Chessboard>(find.byType(Chessboard)), boardBefore),
+        identical(tester.widget<Shogiboard>(find.byType(Shogiboard)), boardBefore),
         isTrue,
         reason: 'the board must not rebuild on a move (the controller drives the repaint)',
       );
@@ -3163,21 +3019,21 @@ void main() {
     testWidgets('an opponent move does not rebuild GameBody, GameLayout or the board', (
       tester,
     ) async {
-      await createTestGame(tester, pgn: 'e4 e5 Nf3'); // black (opponent) to move
+      await createTestGame(tester, moves: '7g7f 3c3d 3i4h'); // gote (opponent) to move
       await tester.pump(const Duration(milliseconds: 50));
 
       final gameBodyBefore = tester.widget<GameBody>(find.byType(GameBody));
       final gameLayoutBefore = tester.widget<GameLayout>(find.byType(GameLayout));
-      final boardBefore = tester.widget<Chessboard>(find.byType(Chessboard));
+      final boardBefore = tester.widget<Shogiboard>(find.byType(Shogiboard));
       final bottomBarBefore = tester.widget<BottomBar>(find.byType(BottomBar));
 
-      // Opponent (black) plays Nf6, received from the server.
+      // Opponent (gote) plays Nf6, received from the server.
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 4, "uci": "g8f6", "san": "Nf6", "clock": {"white": 180, "black": 180}}}',
+        moveEvent('7g7f 3c3d 3i4h 7a6b', v: 1, sente: 180, gote: 180),
       ]);
       await tester.pump(const Duration(milliseconds: 10));
 
-      expect(boardHasPiece(tester, Square.f6, Piece.blackKnight), isTrue);
+      expect(hasPiece(tester, '6b', .gote, .silver), isTrue);
 
       expect(
         identical(tester.widget<GameBody>(find.byType(GameBody)), gameBodyBefore),
@@ -3190,7 +3046,7 @@ void main() {
         reason: 'the GameLayout shell must not rebuild on an opponent move',
       );
       expect(
-        identical(tester.widget<Chessboard>(find.byType(Chessboard)), boardBefore),
+        identical(tester.widget<Shogiboard>(find.byType(Shogiboard)), boardBefore),
         isTrue,
         reason: 'the board must not rebuild on an opponent move',
       );
@@ -3204,12 +3060,12 @@ void main() {
     testWidgets(
       'a chat message does not rebuild GameBody, GameLayout, the board or the bottom bar',
       (tester) async {
-        await createTestGame(tester, pgn: 'e4 e5');
+        await createTestGame(tester, moves: '7g7f 3c3d');
         await tester.pump(const Duration(milliseconds: 50));
 
         final gameBodyBefore = tester.widget<GameBody>(find.byType(GameBody));
         final gameLayoutBefore = tester.widget<GameLayout>(find.byType(GameLayout));
-        final boardBefore = tester.widget<Chessboard>(find.byType(Chessboard));
+        final boardBefore = tester.widget<Shogiboard>(find.byType(Shogiboard));
         final bottomBarBefore = tester.widget<BottomBar>(find.byType(BottomBar));
 
         // A spectator/opponent chat message arrives from the server.
@@ -3232,7 +3088,7 @@ void main() {
           reason: 'the GameLayout shell must not rebuild on a chat message',
         );
         expect(
-          identical(tester.widget<Chessboard>(find.byType(Chessboard)), boardBefore),
+          identical(tester.widget<Shogiboard>(find.byType(Shogiboard)), boardBefore),
           isTrue,
           reason: 'the board must not rebuild on a chat message',
         );
@@ -3282,12 +3138,12 @@ void main() {
 
           await createTestGame(
             tester,
-            pgn: 'e4 e5',
+            moves: '7g7f 3c3d',
             defaultPreferences: {PrefCategory.game.storageKey: '{"enableChat": false}'},
           );
 
           sendServerSocketMessages(testGameSocketUri, [
-            '{"t":"endData","d":{"status":"${gameStatus.name}","winner":"white","clock":{"wc":17800,"bc":0}}}',
+            '{"t":"endData","d":{"status":{"id":${gameStatus.value},"name":"${gameStatus.name}"},"winner":"sente","clock":{"sc":17800,"gc":0,"sp":0,"gp":0}}}',
           ]);
 
           await tester.pump();
@@ -3312,14 +3168,13 @@ void main() {
         socketFactory: socketFactory,
         // fullmoves >= 2 so the game is resignable (not abortable), and it is the
         // opponent's turn so the claim-win countdown is allowed to show.
-        pgn: 'e4 e5 Nf3',
-        clock: const (
+        moves: '7g7f 3c3d 3i4h',
+        clock: roundTestClock(
+          const ClockConfig(180, increment: 2),
           running: true,
-          initial: Duration(minutes: 3),
-          increment: Duration(seconds: 2),
-          white: Duration(minutes: 2, seconds: 58),
-          black: Duration(minutes: 2, seconds: 54),
-          emerg: Duration(seconds: 30),
+          emerg: const Duration(seconds: 30),
+          sente: const Duration(minutes: 2, seconds: 58),
+          gote: const Duration(minutes: 2, seconds: 54),
         ),
       );
 
@@ -3327,15 +3182,16 @@ void main() {
       expect(find.byType(CountdownClockBuilder), findsNothing);
 
       // The player clock is displayed before the opponent leaves.
-      expect(find.byKey(const ValueKey('white-clock')), findsOneWidget);
+      expect(find.byKey(const ValueKey('sente-clock')), findsOneWidget);
 
       // 'goneIn' announces the opponent left and starts the claim-win countdown,
       // shown inline in the player table (not as a dialog). The countdown takes
       // over the table, so the player's clock is hidden.
       sendServerSocketMessages(testGameSocketUri, ['{"t": "goneIn", "v": 1, "d": 30}']);
       await tester.pump();
+      await tester.pump();
       expect(find.textContaining('claim victory in 30 seconds'), findsOneWidget);
-      expect(find.byKey(const ValueKey('white-clock')), findsNothing);
+      expect(find.byKey(const ValueKey('sente-clock')), findsNothing);
 
       // Victory is not claimable until the 'gone' threshold is reached, so the
       // claim choices are not shown yet.
@@ -3344,6 +3200,7 @@ void main() {
 
       // 'gone' confirms the opponent has been gone long enough to claim.
       sendServerSocketMessages(testGameSocketUri, ['{"t": "gone", "v": 2, "d": true}']);
+      await tester.pump();
       await tester.pump();
 
       // The two claim choices now appear inline in the player table.
@@ -3358,153 +3215,53 @@ void main() {
   });
 
   group('Zen mode', () {
-    testWidgets('Zen.gameAuto activates zen during playable game', (tester) async {
-      await createTestGame(
-        tester,
-        serverPrefs: const ServerGamePrefs(
-          showRatings: true,
-          enablePremove: true,
-          autoQueen: AutoQueen.always,
-          confirmResign: true,
-          submitMove: false,
-          zenMode: Zen.gameAuto,
-        ),
-      );
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final state = container.read(gameControllerProvider(testGameFullId)).requireValue;
-      expect(state.isZenModeEnabled, isTrue);
-      expect(state.isZenModeActive, isTrue);
-    }, variant: kPlatformVariant);
+    GameState readState(WidgetTester tester) =>
+        ProviderScope.containerOf(tester.element(find.byType(GameScreen)))
+            .read(gameControllerProvider(testGameFullId))
+            .requireValue;
 
     testWidgets('Zen.no does not activate zen', (tester) async {
-      await createTestGame(
-        tester,
-        serverPrefs: const ServerGamePrefs(
-          showRatings: true,
-          enablePremove: true,
-          autoQueen: AutoQueen.always,
-          confirmResign: true,
-          submitMove: false,
-          zenMode: Zen.no,
-        ),
-      );
+      await createTestGame(tester, defaultPreferences: _preferencesWithZen(.no));
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final state = container.read(gameControllerProvider(testGameFullId)).requireValue;
-      expect(state.isZenModeEnabled, isFalse);
-      expect(state.isZenModeActive, isFalse);
+      expect(readState(tester).isZenModeActive, isFalse);
+      expect(find.text('Peter'), findsOneWidget);
     }, variant: kPlatformVariant);
 
     testWidgets('Zen.yes activates zen', (tester) async {
-      await createTestGame(
-        tester,
-        serverPrefs: const ServerGamePrefs(
-          showRatings: true,
-          enablePremove: true,
-          autoQueen: AutoQueen.always,
-          confirmResign: true,
-          submitMove: false,
-          zenMode: Zen.yes,
-        ),
-      );
+      await createTestGame(tester, defaultPreferences: _preferencesWithZen(.yes));
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final state = container.read(gameControllerProvider(testGameFullId)).requireValue;
-      expect(state.isZenModeEnabled, isTrue);
-      expect(state.isZenModeActive, isTrue);
-    }, variant: kPlatformVariant);
-
-    testWidgets('Zen.gameAuto deactivates zen when game finishes', (tester) async {
-      await createTestGame(
-        tester,
-        serverPrefs: const ServerGamePrefs(
-          showRatings: true,
-          enablePremove: true,
-          autoQueen: AutoQueen.always,
-          confirmResign: true,
-          submitMove: false,
-          zenMode: Zen.gameAuto,
-        ),
-      );
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      expect(
-        container.read(gameControllerProvider(testGameFullId)).requireValue.isZenModeActive,
-        isTrue,
-      );
-
-      sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"endData","d":{"status":"mate","winner":"white","clock":{"wc":17800,"bc":0}}}',
-      ]);
-      await tester.pump(const Duration(milliseconds: 500));
-
-      expect(
-        container.read(gameControllerProvider(testGameFullId)).requireValue.isZenModeActive,
-        isFalse,
-      );
+      expect(readState(tester).isZenModeActive, isTrue);
+      expect(find.text('Peter'), findsNothing);
     }, variant: kPlatformVariant);
 
     testWidgets('Zen.yes keeps zen active when game finishes', (tester) async {
-      await createTestGame(
-        tester,
-        serverPrefs: const ServerGamePrefs(
-          showRatings: true,
-          enablePremove: true,
-          autoQueen: AutoQueen.always,
-          confirmResign: true,
-          submitMove: false,
-          zenMode: Zen.yes,
-        ),
-      );
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      expect(
-        container.read(gameControllerProvider(testGameFullId)).requireValue.isZenModeActive,
-        isTrue,
-      );
+      await createTestGame(tester, defaultPreferences: _preferencesWithZen(.yes));
+      expect(readState(tester).isZenModeActive, isTrue);
 
       sendServerSocketMessages(testGameSocketUri, [
-        '{"t":"endData","d":{"status":"mate","winner":"white","clock":{"wc":17800,"bc":0}}}',
+        '{"t":"endData","d":{"status":{"id":30,"name":"mate"},"winner":"sente","clock":{"sc":17800,"gc":0,"sp":0,"gp":0}}}',
       ]);
       await tester.pump(const Duration(milliseconds: 500));
 
-      expect(
-        container.read(gameControllerProvider(testGameFullId)).requireValue.isZenModeActive,
-        isTrue,
-      );
+      expect(readState(tester).isZenModeActive, isTrue);
     }, variant: kPlatformVariant);
 
     testWidgets('toggleZenMode switches zen off and on', (tester) async {
-      await createTestGame(
-        tester,
-        serverPrefs: const ServerGamePrefs(
-          showRatings: true,
-          enablePremove: true,
-          autoQueen: AutoQueen.always,
-          confirmResign: true,
-          submitMove: false,
-          zenMode: Zen.gameAuto,
-        ),
-      );
+      await createTestGame(tester, defaultPreferences: _preferencesWithZen(.yes));
+      final controller = ProviderScope.containerOf(tester.element(find.byType(GameScreen)))
+          .read(gameControllerProvider(testGameFullId).notifier);
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
-      final ctrlProvider = gameControllerProvider(testGameFullId);
+      expect(readState(tester).isZenModeActive, isTrue);
 
-      expect(container.read(ctrlProvider).requireValue.isZenModeEnabled, isTrue);
-      expect(container.read(ctrlProvider).requireValue.isZenModeActive, isTrue);
-
-      container.read(ctrlProvider.notifier).toggleZenMode();
+      controller.toggleZenMode();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(container.read(ctrlProvider).requireValue.isZenModeEnabled, isFalse);
-      expect(container.read(ctrlProvider).requireValue.isZenModeActive, isFalse);
+      expect(readState(tester).isZenModeActive, isFalse);
 
-      container.read(ctrlProvider.notifier).toggleZenMode();
+      controller.toggleZenMode();
       await tester.pump(const Duration(milliseconds: 300));
 
-      expect(container.read(ctrlProvider).requireValue.isZenModeEnabled, isTrue);
-      expect(container.read(ctrlProvider).requireValue.isZenModeActive, isTrue);
+      expect(readState(tester).isZenModeActive, isTrue);
     }, variant: kPlatformVariant);
   });
 }
@@ -3522,52 +3279,130 @@ Finder findClockWithTime(Side side, String text, {bool skipOffstage = true}) {
   );
 }
 
-/// Simulates playing a move and getting the ack from the server after [elapsedTime].
+/// Whether there is a [role] of [side] on [square].
+bool hasPiece(WidgetTester tester, String square, Side side, Role role) =>
+    boardHasPiece(tester, Square.parse(square)!, Piece(side: side, role: role));
+
+/// The event the server sends after the last of the [moves] of a game, with the time left to each
+/// player in seconds, and [lag] in centiseconds.
+String moveEvent(
+  String moves, {
+  required int v,
+  String? initialSfen,
+  num? sente,
+  num? gote,
+  int sentePeriods = 0,
+  int gotePeriods = 0,
+  int? lag,
+}) {
+  final last = makeStepsFrom(initialSfen ?? kInitialSfen, moves).last;
+  return jsonEncode({
+    't': 'usi',
+    'v': v,
+    'd': {
+      'usi': last.playedMove!.move.usi,
+      'sfen': last.position.sfen.split(' ').take(3).join(' '),
+      'ply': last.position.ply,
+      if (sente != null)
+        'clock': {
+          'sente': sente,
+          'gote': gote,
+          'sPer': sentePeriods,
+          'gPer': gotePeriods,
+          'lag': ?lag,
+        },
+      'check': last.position.isCheck(),
+    },
+  });
+}
+
+/// The moves sent to the server for the test game from now on, in USI.
+List<String> listenToMoves(ListenableFakeWebSocketChannelFactory socketFactory) {
+  final sent = <String>[];
+  final subscription = socketFactory.outgoingMessages(testGameSocketUri).listen((raw) {
+    final message = jsonDecode(raw as String) as Map<String, dynamic>;
+    if (message case {'t': 'usi', 'd': {'u': final String usi}}) sent.add(usi);
+  });
+  addTearDown(subscription.cancel);
+  return sent;
+}
+
+/// Lets the app fetch the game again.
+Future<void> pumpReload(WidgetTester tester) async {
+  for (var i = 0; i < 3; i++) {
+    await tester.pump(const Duration(milliseconds: 1));
+  }
+}
+
+/// Makes the server give [round] for the test game from now on, and tells the app to fetch it.
+Future<void> reloadTestGame(WidgetTester tester, String round) async {
+  testRound = round;
+  sendServerSocketMessages(testGameSocketUri, ['{"t":"resync"}']);
+  await pumpReload(tester);
+}
+
+/// Simulates playing the last of the [moves] of the game, and getting the ack from the server after
+/// [elapsedTime].
 Future<void> playMoveWithServerAck(
-  GameFullId gameFullId,
   WidgetTester tester,
-  String from,
-  String to, {
-  required String san,
-  required ({Duration white, Duration black, Duration? lag}) clockAck,
+  String moves, {
+  required ({Duration sente, Duration gote, Duration? lag}) clockAck,
   required int socketVersion,
-  required int ply,
   Duration elapsedTime = const Duration(milliseconds: 10),
-  Side orientation = Side.white,
 }) async {
-  await playMove(tester, from, to, orientation: orientation);
-  final uci = '$from$to';
-  final lagStr = clockAck.lag != null
-      ? ', "lag": ${(clockAck.lag!.inMilliseconds / 10).round()}'
-      : '';
+  final usi = moves.split(' ').last;
+  await playMove(tester, usi.substring(0, 2), usi.substring(2));
   await tester.pump(elapsedTime - const Duration(milliseconds: 1));
-  sendServerSocketMessages(GameController.socketUri(gameFullId), [
-    '{"t": "move", "v": $socketVersion, "d": {"ply": $ply, "uci": "$uci", "san": "$san", "clock": {"white": ${(clockAck.white.inMilliseconds / 1000).toStringAsFixed(2)}, "black": ${(clockAck.black.inMilliseconds / 1000).toStringAsFixed(2)}$lagStr}}}',
+  sendServerSocketMessages(testGameSocketUri, [
+    moveEvent(
+      moves,
+      v: socketVersion,
+      sente: clockAck.sente.inMilliseconds / 1000,
+      gote: clockAck.gote.inMilliseconds / 1000,
+      lag: clockAck.lag != null ? (clockAck.lag!.inMilliseconds / 10).round() : null,
+    ),
   ]);
   await tester.pump();
 }
 
+Map<String, Object> _preferencesWithZen(Zen zenMode) => {
+  PrefCategory.account.storageKey: jsonEncode(
+    defaultAccountPreferences.copyWith(zenMode: zenMode).toJson(),
+  ),
+};
+
+const _confirmMovePrefs = ServerGamePrefs(
+  enablePremove: true,
+  confirmResign: true,
+  submitMove: true,
+  zenMode: Zen.no,
+);
+
+const RoundTestClock _defaultClock = (
+  running: false,
+  config: ClockConfig(180, increment: 2),
+  emerg: Duration(seconds: 30),
+  sente: Duration(minutes: 3),
+  gote: Duration(minutes: 3),
+  sentePeriods: 0,
+  gotePeriods: 0,
+);
+
 /// Convenient function to start a new test game
 Future<void> createTestGame(
   WidgetTester tester, {
-  Variant variant = Variant.standard,
-  String? initialFen,
-  Side? youAre = Side.white,
-  String? pgn,
+  String? initialSfen,
+  String? moves,
   int socketVersion = 0,
-  FullEventTestClock? clock = const (
-    running: false,
-    initial: Duration(minutes: 3),
-    increment: Duration(seconds: 2),
-    white: Duration(minutes: 3),
-    black: Duration(minutes: 3),
-    emerg: Duration(seconds: 30),
-  ),
-  FullEventTestCorrespondenceClock? correspondenceClock,
+  RoundTestClock? clock = _defaultClock,
+  RoundTestCorrespondenceClock? correspondenceClock,
   Map<String, Object>? defaultPreferences,
   Map<ProviderOrFamily, Override>? overrides,
   TournamentMeta? tournament,
   ServerGamePrefs? serverPrefs,
+
+  /// Entries to add to the data of the opponent.
+  Map<String, dynamic> gote = const {},
 
   /// An optional listenable fake web socket channel factory to use in place of the default one if
   /// we need to listen to the sent messages.
@@ -3575,9 +3410,24 @@ Future<void> createTestGame(
 
   /// An optional text scaler, to simulate the user's text size setting.
   TextScaler? textScaler,
+
+  Size surfaceSize = kTestSurfaceSize,
 }) async {
-  const gameFullId = GameFullId('qVChCOTcHSeW');
-  const gameScreen = GameScreen(source: ExistingGameSource(gameFullId));
+  testRound = makeRoundJson(
+    testGameFullId.gameId,
+    moves ?? '',
+    initialSfen: initialSfen,
+    senteUserName: 'Peter',
+    goteUserName: 'Steven',
+    youAre: Side.sente,
+    socketVersion: socketVersion,
+    clock: clock,
+    correspondenceClock: correspondenceClock,
+    tournament: tournament,
+    serverPrefs: serverPrefs,
+    gote: gote,
+  );
+  const gameScreen = GameScreen(source: ExistingGameSource(testGameFullId));
   final app = await makeTestProviderScopeApp(
     tester,
     home: textScaler != null
@@ -3588,6 +3438,7 @@ Future<void> createTestGame(
             ),
           )
         : gameScreen,
+    surfaceSize: surfaceSize,
     defaultPreferences: defaultPreferences,
     overrides: {
       lichessClientProvider: lichessClientProvider.overrideWith(
@@ -3603,56 +3454,82 @@ Future<void> createTestGame(
   );
   await tester.pumpWidget(app);
   await tester.pump(const Duration(milliseconds: 10));
-
-  sendServerSocketMessages(GameController.socketUri(gameFullId), [
-    makeFullEvent(
-      variant: variant,
-      const GameId('qVChCOTc'),
-      pgn ?? '',
-      initialFen: initialFen,
-      whiteUserName: 'Peter',
-      blackUserName: 'Steven',
-      youAre: youAre,
-      socketVersion: socketVersion,
-      clock: clock,
-      correspondenceClock: correspondenceClock,
-      tournament: tournament,
-      serverPrefs: serverPrefs,
-    ),
-  ]);
+  await tester.pump(kFakeWebSocketConnectionLag);
   await tester.pump();
 }
 
-Future<void> loadFinishedTestGame(
-  WidgetTester tester, {
-  String serverFullEvent = _finishedGameFullEvent,
-  Map<ProviderOrFamily, Override>? overrides,
-}) async {
-  final json = jsonDecode(serverFullEvent) as Map<String, dynamic>;
-  final gameId = GameFullEvent.fromJson(json['d'] as Map<String, dynamic>).game.id;
-  final gameFullId = GameFullId('${gameId.value}test');
+Future<void> loadFinishedTestGame(WidgetTester tester) async {
   final app = await makeTestProviderScopeApp(
     tester,
-    home: GameScreen(source: ExistingGameSource(gameFullId)),
+    home: const GameScreen(source: ExistingGameSource(_finishedGameFullId)),
     overrides: {
       lichessClientProvider: lichessClientProvider.overrideWith(
         (ref) => LichessClient(client, ref),
       ),
-      ...?overrides,
     },
   );
   await tester.pumpWidget(app);
   await tester.pump(const Duration(milliseconds: 10));
   // wait for socket
   await tester.pump(kFakeWebSocketConnectionLag);
-
-  sendServerSocketMessages(GameController.socketUri(gameFullId), [serverFullEvent]);
   await tester.pump();
 }
 
-const _finishedGameFullEvent = '''
-{"t":"full","d":{"game":{"id":"CCW6EEru","variant":{"key":"standard","name":"Standard","short":"Std"},"speed":"bullet","perf":"bullet","rated":true,"fen":"6kr/p1p2rpp/4Q3/2b1p3/8/2P5/P2N1PPP/R3R1K1 b - - 0 22","turns":43,"source":"lobby","status":{"id":31,"name":"resign"},"createdAt":1706185945680,"winner":"white","pgn":"e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 Bb6 Ba3 Nf6 Qb3 d6 Bxf7+ Kf8 O-O Qe7 Nxe5 Nxe5 dxe5 Be6 Bxe6 Nxe4 Re1 Nc5 Bxc5 Bxc5 Qxb7 Re8 Bh3 dxe5 Qf3+ Kg8 Nd2 Rf8 Qd5+ Rf7 Be6 Qxe6 Qxe6"},"white":{"user":{"name":"veloce","id":"veloce"},"rating":1789,"ratingDiff":9},"black":{"user":{"name":"chabrot","id":"chabrot"},"rating":1810,"ratingDiff":-9},"socket":0,"clock":{"running":false,"initial":120,"increment":1,"white":31.2,"black":27.42,"emerg":15,"moretime":15},"takebackable":true,"youAre":"white","prefs":{"autoQueen":2,"zen":2,"confirmResign":true,"enablePremove":true},"chat":{"lines":[]}}}
-''';
+const _finishedGameFullId = GameFullId('CCW6EErutest');
+
+const _rematchFullId = GameFullId('abcdEFGHHSeW');
+
+final _rematchRound = makeRoundJson(
+  _rematchFullId.gameId,
+  '7g7f',
+  senteUserName: 'Steven',
+  goteUserName: 'Peter',
+  youAre: Side.gote,
+);
+
+final _finishedRound = makeRoundJson(
+  _finishedGameFullId.gameId,
+  kYaguraMoves,
+  senteUserName: 'veloce',
+  goteUserName: 'chabrot',
+  youAre: Side.sente,
+  rated: true,
+  status: .resign,
+  winner: Side.sente,
+  clock: roundTestClock(
+    const ClockConfig(120, increment: 1),
+    emerg: const Duration(seconds: 15),
+    sente: const Duration(milliseconds: 31200),
+    gote: const Duration(milliseconds: 27420),
+  ),
+);
+
+final _finishedGameExport = jsonEncode({
+  'id': _finishedGameFullId.gameId.value,
+  'rated': true,
+  'source': 'lobby',
+  'variant': 'standard',
+  'perf': 'realTime',
+  'createdAt': 1706185945680,
+  'lastMoveAt': 1706186170504,
+  'status': 'resign',
+  'players': {
+    'sente': {
+      'user': {'name': 'veloce', 'id': 'veloce'},
+      'rating': 1789,
+      'ratingDiff': 9,
+    },
+    'gote': {
+      'user': {'name': 'chabrot', 'id': 'chabrot'},
+      'rating': 1810,
+      'ratingDiff': -9,
+    },
+  },
+  'winner': 'sente',
+  'moves': kYaguraMoves,
+  'clocks': [for (var ply = 0; ply < kYaguraMoves.split(' ').length; ply++) 12000 - ply * 100],
+  'clock': {'initial': 120, 'increment': 1, 'byoyomi': 0, 'periods': 0, 'totalTime': 160},
+});
 
 /// Necessary to mock wakelock_plus method calls
 /// See: https://github.com/fluttercommunity/wakelock_plus/blob/0c74e5bbc6aefac57b6c96bb7ef987705ed559ec/wakelock_plus_platform_interface/lib/messages.g.dart#L127-L156

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/view/account/edit_profile_screen.dart';
 import 'package:lichess_mobile/src/view/account/game_bookmarks_screen.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_list_tile.dart';
@@ -49,6 +50,53 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Paris'), findsOneWidget);
+  });
+
+  testWidgets('saves the profile with the fields of the server', (tester) async {
+    Map<String, String>? saved;
+    final mockClient = MockClient((request) {
+      if (request.url.path == '/api/account') {
+        return mockResponse(mockApiAccountResponse(fakeAuthUser.user.name), 200);
+      }
+      if (request.method == 'POST' && request.url.path == '/account/profile') {
+        saved = request.bodyFields;
+        return mockResponse('', 200);
+      }
+      return mockResponse('', 404);
+    });
+
+    final app = await makeTestProviderScopeApp(
+      tester,
+      home: const EditProfileScreen(),
+      authUser: fakeAuthUser,
+      overrides: {
+        lichessClientProvider: lichessClientProvider.overrideWith(
+          (ref) => LichessClient(mockClient, ref),
+        ),
+      },
+    );
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+
+    Finder field(String label) => find.descendant(
+      of: find.ancestor(of: find.text(label), matching: find.byType(Column)).first,
+      matching: find.byType(TextField),
+    );
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text('Surname'), 200, scrollable: scrollable);
+    await tester.enterText(field('Given name'), 'Yoshiharu');
+    await tester.enterText(field('Surname'), 'Habu');
+    await tester.scrollUntilVisible(find.byType(FilledButton), 200, scrollable: scrollable);
+    await tester.tap(find.byType(FilledButton));
+    await tester.pump();
+    await tester.pump();
+
+    expect(saved?['firstName'], 'Yoshiharu');
+    expect(saved?['lastName'], 'Habu');
+    expect(
+      saved?.keys,
+      everyElement(isIn(['country', 'location', 'bio', 'firstName', 'lastName', 'links'])),
+    );
   });
 
   testWidgets('shows the first bookmarks, with a link to all of them', (tester) async {

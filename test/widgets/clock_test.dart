@@ -1,6 +1,7 @@
 import 'package:clock/clock.dart' as clock;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -121,6 +122,63 @@ void main() {
         ),
       );
       expect(find.text('1:00:01', findRichText: true), findsOneWidget);
+    });
+  });
+
+  group('Clock with byoyomi', () {
+    Future<void> pumpSide(WidgetTester tester, SideClock sideClock, {bool active = true}) =>
+        tester.pumpWidget(
+          MaterialApp(
+            home: Clock.side(
+              sideClock,
+              byoyomi: const Duration(seconds: 30),
+              totalPeriods: 3,
+              active: active,
+            ),
+          ),
+        );
+
+    testWidgets('shows the periods that are not started yet', (WidgetTester tester) async {
+      await pumpSide(tester, const SideClock(timeLeft: Duration(minutes: 5)));
+      expect(find.text('5:00|30s(3x)', findRichText: true), findsOneWidget);
+
+      await pumpSide(tester, const SideClock(timeLeft: Duration(seconds: 25), spentPeriods: 1));
+      expect(find.text('0:25|30s(2x)', findRichText: true), findsOneWidget);
+
+      await pumpSide(tester, const SideClock(timeLeft: Duration(seconds: 25), spentPeriods: 2));
+      expect(find.text('0:25|30s', findRichText: true), findsOneWidget);
+
+      await pumpSide(tester, const SideClock(timeLeft: Duration(seconds: 25), spentPeriods: 3));
+      expect(find.text('0:25', findRichText: true), findsOneWidget);
+    });
+
+    testWidgets('goes through the periods as the time runs out', (WidgetTester tester) async {
+      SideClock? shown;
+      await tester.pumpWidget(
+        MaterialApp(
+          home: CountdownSideClockBuilder(
+            clock: const SideClock(timeLeft: Duration(seconds: 1)),
+            byoyomi: const Duration(seconds: 10),
+            totalPeriods: 2,
+            active: true,
+            builder: (context, sideClock) {
+              shown = sideClock;
+              return const SizedBox.shrink();
+            },
+          ),
+        ),
+      );
+      expect(shown, const SideClock(timeLeft: Duration(seconds: 1)));
+
+      await tester.pump(const Duration(seconds: 2));
+      expect(shown, const SideClock(timeLeft: Duration(seconds: 9), spentPeriods: 1));
+
+      await tester.pump(const Duration(seconds: 10));
+      expect(shown, const SideClock(timeLeft: Duration(seconds: 9), spentPeriods: 2));
+
+      await tester.pump(const Duration(seconds: 10));
+      expect(shown?.timeLeft, Duration.zero);
+      expect(shown?.spentPeriods, 2);
     });
   });
 

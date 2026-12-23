@@ -1,11 +1,15 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_controller.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_preferences.dart';
 
 import '../../test_container.dart';
+import '../../test_helpers.dart';
+import '../auth/fake_auth_storage.dart';
 
 /// Runs a timed session that finishes on its own and returns the score it recorded.
 ///
@@ -38,16 +42,37 @@ void main() {
 
       await container
           .read(coordinateTrainingPreferencesProvider.notifier)
-          .setSideChoice(SideChoice.white);
+          .setSideChoice(SideChoice.sente);
 
       final score = await _runSessionUntilFinished(container, withCorrectGuess: true);
       expect(score, 1);
 
       final prefs = container.read(coordinateTrainingPreferencesProvider);
-      expect(prefs.scores.white, [1]);
-      expect(prefs.scores.averageWhite, 1.0);
-      expect(prefs.scores.black, isEmpty);
+      expect(prefs.scores.sente, [1]);
+      expect(prefs.scores.averageSente, 1.0);
+      expect(prefs.scores.gote, isEmpty);
 
+      sub.close();
+    });
+
+    test('finishing training sends the score to the account', () async {
+      final posts = <http.Request>[];
+      final container = await lichessClientContainer(
+        MockClient((request) {
+          if (request.method == 'POST') posts.add(request);
+          return mockResponse('', 200);
+        }),
+        authUser: fakeAuthUser,
+      );
+      final sub = container.listen(coordinateTrainingControllerProvider, (_, _) {});
+      await container
+          .read(coordinateTrainingPreferencesProvider.notifier)
+          .setSideChoice(SideChoice.gote);
+
+      await _runSessionUntilFinished(container, withCorrectGuess: true);
+
+      expect(posts.single.url.path, '/training/coordinate/score');
+      expect(posts.single.bodyFields, {'color': 'gote', 'score': '1'});
       sub.close();
     });
 
@@ -57,14 +82,14 @@ void main() {
 
       await container
           .read(coordinateTrainingPreferencesProvider.notifier)
-          .setSideChoice(SideChoice.white);
+          .setSideChoice(SideChoice.sente);
 
       final score = await _runSessionUntilFinished(container, withCorrectGuess: false);
       expect(score, 0);
 
       final prefs = container.read(coordinateTrainingPreferencesProvider);
-      expect(prefs.scores.white, [0]);
-      expect(prefs.scores.averageWhite, 0.0);
+      expect(prefs.scores.sente, [0]);
+      expect(prefs.scores.averageSente, 0.0);
 
       sub.close();
     });
@@ -80,29 +105,29 @@ void main() {
       // The played side is drawn at random, so play until both sides have come up and check
       // after every session that only the side that was played got credited.
       final sidesPlayed = <Side>{};
-      int whiteCount = 0;
-      int blackCount = 0;
+      int senteCount = 0;
+      int goteCount = 0;
 
       for (int attempt = 0; attempt < 20 && sidesPlayed.length < 2; attempt++) {
         final playedSide = container.read(coordinateTrainingControllerProvider).orientation;
         final score = await _runSessionUntilFinished(container, withCorrectGuess: true);
         expect(score, 1);
 
-        if (playedSide == Side.white) {
-          whiteCount++;
+        if (playedSide == Side.sente) {
+          senteCount++;
         } else {
-          blackCount++;
+          goteCount++;
         }
         sidesPlayed.add(playedSide);
 
         final stored = container.read(coordinateTrainingPreferencesProvider).scores;
-        expect(stored.white, List.filled(whiteCount, 1), reason: 'white tally after $playedSide');
-        expect(stored.black, List.filled(blackCount, 1), reason: 'black tally after $playedSide');
+        expect(stored.sente, List.filled(senteCount, 1), reason: 'sente tally after $playedSide');
+        expect(stored.gote, List.filled(goteCount, 1), reason: 'gote tally after $playedSide');
       }
 
       expect(sidesPlayed, {
-        Side.white,
-        Side.black,
+        Side.sente,
+        Side.gote,
       }, reason: 'a random side choice should have dealt both orientations');
 
       sub.close();
@@ -114,7 +139,7 @@ void main() {
 
       await container
           .read(coordinateTrainingPreferencesProvider.notifier)
-          .setSideChoice(SideChoice.black);
+          .setSideChoice(SideChoice.gote);
 
       final controller = container.read(coordinateTrainingControllerProvider.notifier);
       controller.startTraining(const Duration(seconds: 30));

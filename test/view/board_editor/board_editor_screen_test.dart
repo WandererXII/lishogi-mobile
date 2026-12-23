@@ -1,80 +1,32 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/board_editor/board_editor_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/common/chess960.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
+import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
+import 'package:lichess_mobile/src/view/over_the_board/over_the_board_screen.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../../model/engine/fake_engine.dart';
-import '../../test_helpers.dart' show getBoardPieces, mockClipboard;
+import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
 void main() {
   group('Board Editor', () {
-    testWidgets('Displays initial FEN on start', (tester) async {
+    testWidgets('Displays initial SFEN on start', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
 
-      final editor = tester.widget<ChessboardEditor>(find.byType(ChessboardEditor));
-      expect(editor.pieces, readFen(kInitialFEN));
-      expect(editor.orientation, Side.white);
+      final editor = tester.widget<ShogiboardEditor>(find.byType(ShogiboardEditor));
+      expect(editor.pieces, _boardOf(kInitialSfen));
+      expect(editor.orientation, Side.sente);
       expect(editor.pointerMode, EditorPointerMode.drag);
-
-      // Legal position, so allowed to open analysis board
-      expect(
-        tester.widget<BottomBarButton>(find.byKey(const Key('analysis-board-button'))).onTap,
-        isNotNull,
-      );
-    });
-
-    testWidgets('Opening with variant loads its starting position', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const BoardEditorScreen(
-          params: (initialVariant: Variant.horde, initialFen: null, initialOrientation: null),
-        ),
-      );
-      await tester.pumpWidget(app);
-
-      final editor = tester.widget<ChessboardEditor>(find.byType(ChessboardEditor));
-      expect(editor.pieces, readFen(Variant.horde.initialPosition.fen));
-    });
-
-    testWidgets('Changing variant', (tester) async {
-      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-      await tester.pumpWidget(app);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Variant'));
-      await tester.pumpAndSettle(); // wait for variant selection dialog to open
-      await tester.ensureVisible(find.textContaining('Horde'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('Horde'));
-      await tester.pumpAndSettle(); // wait for variant to change
-
-      // After changing variant, pieces are not reset to that Variant's initial position
-      expect(
-        tester.widget<ChessboardEditor>(find.byType(ChessboardEditor)).pieces,
-        readFen(Chess.initial.fen),
-      );
-
-      /// But when explicitly resetting to the starting position, we now load the Horde starting position
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Starting position'));
-      await tester.pumpAndSettle(); // wait for position to reset
-      expect(
-        tester.widget<ChessboardEditor>(find.byType(ChessboardEditor)).pieces,
-        readFen(Horde.initial.fen),
-      );
 
       // Legal position, so allowed to open analysis board
       expect(
@@ -90,261 +42,90 @@ void main() {
       await tester.tap(find.byKey(const Key('flip-button')));
       await tester.pump();
 
-      expect(
-        tester.widget<ChessboardEditor>(find.byType(ChessboardEditor)).orientation,
-        Side.black,
-      );
+      expect(tester.widget<ShogiboardEditor>(find.byType(ShogiboardEditor)).orientation, Side.gote);
     });
 
-    testWidgets('Side to play and castling rights', (tester) async {
+    testWidgets('Chooses the side to play and a handicap', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
+      Future<void> choose(String label) async {
+        await tester.tap(find.byIcon(Icons.tune));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+        // Closes the sheet.
+        await tester.tapAt(const Offset(200, 10));
+        await tester.pumpAndSettle();
+      }
 
-      await tester.tap(find.byKey(const Key('flip-button')));
-      await tester.pump();
+      await choose('Gote to play');
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1');
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      container.read(controllerProvider.notifier).setSideToPlay(Side.black);
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 0 1',
-      );
-
-      container.read(controllerProvider.notifier).setCastling(Side.white, CastlingSide.king, false);
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b Qkq - 0 1',
-      );
-
-      container
-          .read(controllerProvider.notifier)
-          .setCastling(Side.white, CastlingSide.queen, false);
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b kq - 0 1',
-      );
-
-      container.read(controllerProvider.notifier).setCastling(Side.black, CastlingSide.king, false);
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b q - 0 1',
-      );
-
-      container
-          .read(controllerProvider.notifier)
-          .setCastling(Side.black, CastlingSide.queen, false);
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b - - 0 1',
-      );
-
-      container.read(controllerProvider.notifier).setCastling(Side.white, CastlingSide.king, true);
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b K - 0 1',
-      );
-    });
-
-    testWidgets('Castling rights ignored when rook is missing', (tester) async {
-      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-      await tester.pumpWidget(app);
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      // Starting position, but with all rooks removed
-      container
-          .read(controllerProvider.notifier)
-          .loadFen('1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1');
-
-      // By default, all castling rights are true, but since there are no rooks, the final FEN should have no castling rights
-      expect(
-        container.read(controllerProvider).fen,
-        '1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1 w - - 0 1',
-      );
-    });
-
-    testWidgets('support chess960 castling rights', (tester) async {
-      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-      await tester.pumpWidget(app);
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      container
-          .read(controllerProvider.notifier)
-          .loadFen('rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/4RK1R');
-      // in standard chess with the King on f1, white cannot castle
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/4RK1R w kq - 0 1',
-      );
-      container.read(controllerProvider.notifier).setVariant(.chess960);
-      // in chess960, the King on f1 can castle
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/4RK1R w KQkq - 0 1',
-      );
-    });
-
-    testWidgets('Castling rights ignored when king is not in backrank', (tester) async {
-      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-      await tester.pumpWidget(app);
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      container
-          .read(controllerProvider.notifier)
-          .loadFen('rnbqkbnr/pppppppp/8/8/8/5K2/PPPPPPPP/4R2R');
-
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/5K2/PPPPPPPP/4R2R w kq - 0 1',
-      );
-    });
-
-    testWidgets('Standard castling is strictly revoked if king or rook leaves starting square', (
-      tester,
-    ) async {
-      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-      await tester.pumpWidget(app);
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      // In editor mode, dragging a piece just moves it without changing the turn
-      await dragFromTo(tester, 'e1', 'd1');
-
-      // White king moved, so White's castling rights should be removed from the FEN
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBK1BNR w kq - 0 1',
-      );
-
-      // Move it back to e1
-      await dragFromTo(tester, 'd1', 'e1');
-
-      // Since the castling right is still enabled in the underlying state,
-      // putting the king back restores the FEN output.
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNB1KBNR w KQkq - 0 1',
-      );
-    });
-
-    testWidgets('isCastlingPossible accurately reflects board validity for the UI', (tester) async {
-      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-      await tester.pumpWidget(app);
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      // Start with standard position
-      var state = container.read(controllerProvider);
-      expect(state.isCastlingPossible(.white, .king), isTrue);
-
-      // Remove the white h1 rook
-      await tester.tap(find.byKey(const Key('delete-button-white')));
-      await tester.pump();
-      await tapSquare(tester, 'h1');
-
-      state = container.read(controllerProvider);
-
-      // Kingside castling should now report as physically impossible for the UI chips
-      expect(state.isCastlingPossible(.white, .king), isFalse);
-      // Queenside should remain possible
-      expect(state.isCastlingPossible(.white, .queen), isTrue);
-    });
-
-    testWidgets('Possible en passant squares are calculated correctly', (tester) async {
-      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-      await tester.pumpWidget(app);
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-      container
-          .read(controllerProvider.notifier)
-          .loadFen('1nbqkbn1/pppppppp/8/8/8/8/PPPPPPPP/1NBQKBN1');
-
-      expect(container.read(controllerProvider).enPassantOptions, SquareSet.empty);
-
-      container
-          .read(controllerProvider.notifier)
-          .loadFen('r1bqkbnr/4p1p1/3n4/pPppPppP/8/8/P1PP1P2/RNBQKBNR w KQkq - 0 1');
-      expect(
-        container.read(controllerProvider).enPassantOptions,
-        SquareSet.fromSquares([Square.a6, Square.c6, Square.f6]),
-      );
-      container
-          .read(controllerProvider.notifier)
-          .loadFen('rnbqkbnr/pp1p1p1p/8/8/PpPpPQpP/8/NPRP1PP1/2B1KBNR b Kkq - 0 1');
-      container.read(controllerProvider.notifier).setSideToPlay(Side.black);
-      expect(
-        container.read(controllerProvider).enPassantOptions,
-        SquareSet.fromSquares([Square.e3, Square.h3]),
-      );
+      await choose('Lance');
+      expect(_sfen(tester), 'lnsgkgsn1/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1');
     });
 
     testWidgets('Can drag pieces to new squares', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
+      // Two legal moves by sente
+      await dragEditorPiece(tester, '7g', '7f');
+      await dragEditorPiece(tester, '2g', '2f');
 
-      // Two legal moves by white
-      await dragFromTo(tester, 'e2', 'e4');
-      await dragFromTo(tester, 'd2', 'd4');
+      // Illegal move by gote
+      await dragEditorPiece(tester, '9a', '9d');
 
-      // Illegal move by black
-      await dragFromTo(tester, 'a8', 'a6');
+      // The gold of sente captures their own silver
+      await dragEditorPiece(tester, '6i', '7i');
 
-      // White queen captures white bishop
-      await dragFromTo(tester, 'd1', 'c1');
-
-      expect(
-        container.read(controllerProvider).fen,
-        // Obtained by playing the moves above on lichess.org/editor
-        '1nbqkbnr/pppppppp/r7/8/3PP3/8/PPP2PPP/RNQ1KBNR w KQk - 0 1',
-      );
+      expect(_sfen(tester), '1nsgkgsnl/1r5b1/ppppppppp/l8/9/2P4P1/PP1PPPP1P/1B5R1/LNG1KGSNL b - 1');
     });
 
-    testWidgets('Analysis opens with Fairy-Stockfish after adding a 33rd piece', (tester) async {
+    testWidgets('Drags the pieces of the player at the bottom on a flipped board', (tester) async {
+      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
+      await tester.pumpWidget(app);
+
+      await tester.tap(find.byKey(const Key('flip-button')));
+      await tester.pump();
+      await dragEditorPiece(tester, '3c', '3d', orientation: Side.gote);
+
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1');
+    });
+
+    testWidgets('Opens the analysis board with the position', (tester) async {
       fakeEngine = FakeEngine();
       addTearDown(() => fakeEngine = FakeEngine());
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
 
-      await tester.tap(find.byKey(const Key('piece-button-white-knight')));
+      // Sente gave their bishop.
+      await tester.tap(find.byKey(const Key('delete-button')));
       await tester.pump();
-      await tapSquare(tester, 'e3');
+      await tapSquare(tester, '8h');
+      await tester.tap(find.byKey(const Key('drag-button')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('hand-button-gote-bishop')));
+      await tester.pump();
 
-      const fen = 'rnbqkbnr/pppppppp/8/8/8/4N3/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
-      expect(tester.widget<ChessboardEditor>(find.byType(ChessboardEditor)).pieces, readFen(fen));
-      expect(
-        tester.widget<BottomBarButton>(find.byKey(const Key('analysis-board-button'))).onTap,
-        isNotNull,
-      );
+      const sfen = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/7R1/LNSGKGSNL b b 1';
+      expect(_sfen(tester), sfen);
 
       await tester.tap(find.byKey(const Key('analysis-board-button')));
       await tester.pumpAndSettle();
 
       expect(find.byType(AnalysisScreen), findsOneWidget);
-      expect(getBoardPieces(tester), readFen(fen));
-      expect(fakeEngine.spec, const StockfishSpec.fairy());
-      expect(fakeEngine.position?.fen, fen);
+      expect(getBoardPieces(tester), _boardOf(sfen));
+      expect(fakeEngine.spec, kEngineSpec);
+      expect(fakeEngine.position?.sfen, sfen);
     });
 
     testWidgets('illegal position cannot be analyzed', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
 
-      // White queen "captures" white king => illegal position
-      await dragFromTo(tester, 'd1', 'e1');
+      // The gold of sente checks the king of gote, who is not to move => illegal position
+      await dragEditorPiece(tester, '6i', '5b');
 
       expect(
         tester.widget<BottomBarButton>(find.byKey(const Key('analysis-board-button'))).onTap,
@@ -356,42 +137,30 @@ void main() {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      await tester.tap(find.byKey(const Key('delete-button-white')));
+      await tester.tap(find.byKey(const Key('delete-button')));
       await tester.pump();
 
-      await tapSquare(tester, 'e2');
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',
-      );
+      await tapSquare(tester, '5g');
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPP1PPPP/1B5R1/LNSGKGSNL b - 1');
 
       // Change back to drag mode -> tapping has no effect anymore
-      await tester.tap(find.byKey(const Key('drag-button-white')));
+      await tester.tap(find.byKey(const Key('drag-button')));
       await tester.pump();
-      await tapSquare(tester, 'e3');
+      await tapSquare(tester, '4g');
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPP1PPPP/1B5R1/LNSGKGSNL b - 1');
 
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',
-      );
-
-      // Now remove all of black's pawns
-      await tester.tap(find.byKey(const Key('delete-button-black')));
+      // Now remove all of gote's pawns
+      await tester.tap(find.byKey(const Key('delete-button')));
       await tester.pump();
-      await panFromTo(tester, 'a7', 'h7');
-
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/8/8/8/8/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',
-      );
+      await panFromTo(tester, '9c', '1c');
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/9/9/9/9/PPPP1PPPP/1B5R1/LNSGKGSNL b - 1');
     });
 
     testWidgets('Clear board removes all pieces', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
+      await tester.tap(find.byKey(const Key('hand-button-sente-gold')));
+      await tester.pump();
 
       await tester.tap(find.bySemanticsLabel('Menu'));
       await tester.pumpAndSettle();
@@ -399,56 +168,76 @@ void main() {
       await tester.tap(find.text('Clear board'));
       await tester.pumpAndSettle();
 
-      final editor = tester.widget<ChessboardEditor>(find.byType(ChessboardEditor));
+      final editor = tester.widget<ShogiboardEditor>(find.byType(ShogiboardEditor));
       expect(editor.pieces, isEmpty);
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-      // Verify the FEN reflects an empty board
-      expect(container.read(controllerProvider).fen, '8/8/8/8/8/8/8/8 w - - 0 1');
+      expect(_sfen(tester), kEmptySfen);
     });
 
     testWidgets('Delete pieces with tapping square again', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      await tester.tap(find.byKey(const Key('piece-button-white-queen')));
+      await tester.tap(find.byKey(const Key('piece-button-sente-dragon')));
       await tester.pump();
 
-      await tapSquare(tester, 'e2');
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPQPPP/RNBQKBNR w KQkq - 0 1',
-      );
-      //Tap d1 square with the white Queen still in hand, empties the square
-      await tapSquare(tester, 'd1');
+      await tapSquare(tester, '5g');
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPP+RPPPP/1B5R1/LNSGKGSNL b - 1');
 
-      expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/8/PPPPQPPP/RNB1KBNR w KQkq - 0 1',
-      );
+      // Touching a square that already has the piece empties it.
+      await tapSquare(tester, '5g');
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPP1PPPP/1B5R1/LNSGKGSNL b - 1');
     });
 
     testWidgets('Add pieces via tap and pan', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
       await tester.pumpWidget(app);
 
-      await tester.tap(find.byKey(const Key('piece-button-white-queen')));
-      await panFromTo(tester, 'a1', 'a8');
-      await tester.tap(find.byKey(const Key('piece-button-black-rook')));
-      await tapSquare(tester, 'h1');
-      await tapSquare(tester, 'h3');
+      await tester.tap(find.byKey(const Key('piece-button-sente-gold')));
+      await panFromTo(tester, '9i', '9a');
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
+      // The pieces of the other side are behind the side button.
+      expect(find.byKey(const Key('piece-button-gote-rook')), findsNothing);
+      await tester.tap(find.byKey(const Key('side-button')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('piece-button-gote-rook')));
+      await tapSquare(tester, '1i');
+      await tapSquare(tester, '1f');
 
-      expect(
-        container.read(controllerProvider).fen,
-        'Qnbqkbnr/Qppppppp/Q7/Q7/Q7/Q6r/QPPPPPPP/QNBQKBNr w k - 0 1',
+      expect(_sfen(tester), 'Gnsgkgsnl/Gr5b1/Gpppppppp/G8/G8/G7r/GPPPPPPPP/GB5R1/GNSGKGSNr b - 1');
+    });
+
+    testWidgets('Puts pieces in hand and takes them away', (tester) async {
+      final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
+      await tester.pumpWidget(app);
+
+      // Touching the place of a piece in the hand
+      await tester.tap(find.byKey(const Key('hand-button-sente-pawn')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('hand-button-sente-pawn')));
+      await tester.pump();
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b 2P 1');
+
+      // Dragging a promoted piece to the hand: it loses its promotion.
+      final horse = tester.getCenter(find.byKey(const Key('piece-button-sente-horse')));
+      await tester.dragFrom(
+        horse,
+        tester.getCenter(find.byKey(const Key('hand-button-gote-pawn'))) - horse,
       );
+      await tester.pump();
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b 2Pb 1');
+
+      // Dragging a piece from the hand to the board
+      final pawn = tester.getCenter(find.byKey(const Key('hand-button-sente-pawn')));
+      await tester.dragFrom(pawn, editorSquareOffset(tester, '5e') - pawn);
+      await tester.pump();
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/4P4/9/PPPPPPPPP/1B5R1/LNSGKGSNL b Pb 1');
+
+      // Touching it in delete mode
+      await tester.tap(find.byKey(const Key('delete-button')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('hand-button-gote-bishop')));
+      await tester.pump();
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/4P4/9/PPPPPPPPP/1B5R1/LNSGKGSNL b P 1');
     });
 
     testWidgets('Drag pieces onto the board', (tester) async {
@@ -456,28 +245,23 @@ void main() {
       await tester.pumpWidget(app);
 
       // Start by pressing bin button, dragging a piece should override this
-      await tester.tap(find.byKey(const Key('delete-button-black')));
+      await tester.tap(find.byKey(const Key('delete-button')));
       await tester.pump();
 
-      final pieceButtonOffset = tester.getCenter(find.byKey(const Key('piece-button-white-pawn')));
-      await tester.dragFrom(
-        pieceButtonOffset,
-        tester.getCenter(find.byKey(const Key('d3-empty'))) - pieceButtonOffset,
-      );
-      await tester.dragFrom(
-        pieceButtonOffset,
-        tester.getCenter(find.byKey(const Key('d1-whitequeen'))) - pieceButtonOffset,
-      );
-
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider(null);
-
-      expect(container.read(controllerProvider).editorPointerMode, EditorPointerMode.drag);
+      final pieceButtonOffset = tester.getCenter(find.byKey(const Key('piece-button-sente-pawn')));
+      for (final square in ['6f', '6i']) {
+        await tester.dragFrom(
+          pieceButtonOffset,
+          editorSquareOffset(tester, square) - pieceButtonOffset,
+        );
+      }
+      await tester.pump();
 
       expect(
-        container.read(controllerProvider).fen,
-        'rnbqkbnr/pppppppp/8/8/8/3P4/PPPPPPPP/RNBPKBNR w KQkq - 0 1',
+        tester.widget<ShogiboardEditor>(find.byType(ShogiboardEditor)).pointerMode,
+        EditorPointerMode.drag,
       );
+      expect(_sfen(tester), 'lnsgkgsnl/1r5b1/ppppppppp/9/9/3P5/PPPPPPPPP/1B5R1/LNSPKGSNL b - 1');
     });
 
     testWidgets('Continue against computer', (tester) async {
@@ -486,20 +270,12 @@ void main() {
 
       await tester.tap(find.bySemanticsLabel('Menu'));
       await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Variant'));
-      await tester.pumpAndSettle(); // wait for variant selection dialog to open
-      await tester.tap(find.textContaining('Atomic'));
-      await tester.pumpAndSettle(); // wait for variant to change
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
       await tester.tap(find.text('Continue from here'));
       await tester.pumpAndSettle(); // wait for dialog to open
 
-      await tester.tap(find.text('Play against computer'));
+      await tester.tap(find.text('Play with the computer'));
       await tester.pumpAndSettle(); // wait for play menu to open
-      // Variant we set previously should be preselected
-      expect(find.text('Atomic'), findsOneWidget);
+      expect(find.byType(OfflineComputerGameScreen), findsOneWidget);
     });
 
     testWidgets('Continue OTB', (tester) async {
@@ -508,31 +284,21 @@ void main() {
 
       await tester.tap(find.bySemanticsLabel('Menu'));
       await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Variant'));
-      await tester.pumpAndSettle(); // wait for variant selection dialog to open
-      await tester.tap(find.textContaining('Atomic'));
-      await tester.pumpAndSettle(); // wait for variant to change
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
       await tester.tap(find.text('Continue from here'));
       await tester.pumpAndSettle(); // wait for dialog to open
 
       await tester.tap(find.text('Over the board'));
       await tester.pumpAndSettle(); // wait for over the board menu to open
-      // Variant we set previously should be preselected
-      expect(find.textContaining('Atomic'), findsOneWidget);
+      expect(find.byType(OverTheBoardScreen), findsOneWidget);
     });
   });
 
-  group('Board editor positions screen', () {
-    group('FEN input dialog', () {
-      Future<void> openFenDialog(WidgetTester tester) async {
+  group('Load position', () {
+    group('SFEN input dialog', () {
+      Future<void> openSfenDialog(WidgetTester tester) async {
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pump();
         await tester.tap(find.text('Load position'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byIcon(Icons.edit));
         await tester.pumpAndSettle();
       }
 
@@ -543,15 +309,15 @@ void main() {
         );
       });
 
-      testWidgets('Pasting valid FEN loads position and closes dialog', (tester) async {
-        // Spanish Opening after 1.e4 e5 2.Nf3 Nc6 3.Bb5: bishop on c4, not f1
-        const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 2 3';
-        mockClipboard(fen);
+      testWidgets('Pasting valid SFEN loads position and closes dialog', (tester) async {
+        // The bishops were exchanged.
+        const sfen = 'lnsgkg1nl/1r5s1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/7R1/LNSGKGSNL b Bb 5';
+        mockClipboard(sfen);
 
         final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
         await tester.pumpWidget(app);
 
-        await openFenDialog(tester);
+        await openSfenDialog(tester);
 
         expect(find.byType(AlertDialog), findsOneWidget);
 
@@ -563,83 +329,62 @@ void main() {
         expect(find.byType(BoardEditorScreen), findsOneWidget);
 
         // Board reflects the new position
-        expect(find.byKey(const Key('c4-whitebishop')), findsOneWidget);
-        expect(find.byKey(const Key('f1-whitebishop')), findsNothing);
+        expect(
+          tester.widget<ShogiboardEditor>(find.byType(ShogiboardEditor)).pieces,
+          _boardOf(sfen),
+        );
+        expect(_sfen(tester), sfen);
       });
 
-      testWidgets('Pasting FEN with black to move correctly sets side to play', (tester) async {
-        // Same position as above but with black to move
-        const fen = 'r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 2 3';
-        mockClipboard(fen);
+      testWidgets('Pasting SFEN with gote to move correctly sets side to play', (tester) async {
+        const sfen = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL w - 2';
+        mockClipboard(sfen);
 
         final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
         await tester.pumpWidget(app);
 
-        await openFenDialog(tester);
+        await openSfenDialog(tester);
 
         await tester.tap(find.byIcon(Icons.paste));
         await tester.pumpAndSettle();
 
         final container = ProviderScope.containerOf(tester.element(find.byType(BoardEditorScreen)));
         final state = container.read(boardEditorControllerProvider(null));
-        expect(state.sideToPlay, Side.black);
+        expect(state.sideToPlay, Side.gote);
       });
 
-      testWidgets('Pasting FEN correctly updates castling rights', (tester) async {
-        // Start with a position that has all castling rights (default start)
-        // then paste a FEN where only white king-side and black queen-side castling remain
-        const fen = 'r3kbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQK2R w Kq - 0 1';
-        mockClipboard(fen);
+      testWidgets('Pasting invalid SFEN closes dialog and shows snackbar', (tester) async {
+        mockClipboard('not a valid sfen');
 
         final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
         await tester.pumpWidget(app);
 
-        await openFenDialog(tester);
-
-        await tester.tap(find.byIcon(Icons.paste));
-        await tester.pumpAndSettle();
-
-        final container = ProviderScope.containerOf(tester.element(find.byType(BoardEditorScreen)));
-        final state = container.read(boardEditorControllerProvider(null));
-
-        expect(state.castlingRights[CastlingRight.whiteKing], isTrue);
-        expect(state.castlingRights[CastlingRight.whiteQueen], isFalse);
-        expect(state.castlingRights[CastlingRight.blackKing], isFalse);
-        expect(state.castlingRights[CastlingRight.blackQueen], isTrue);
-      });
-
-      testWidgets('Pasting invalid FEN closes dialog and shows snackbar', (tester) async {
-        mockClipboard('not a valid fen');
-
-        final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
-        await tester.pumpWidget(app);
-
-        await openFenDialog(tester);
+        await openSfenDialog(tester);
 
         await tester.tap(find.byIcon(Icons.paste));
         await tester.pumpAndSettle();
 
         expect(find.byType(AlertDialog), findsNothing);
-        expect(find.text('Invalid FEN'), findsOneWidget);
+        expect(find.text('Invalid SFEN'), findsOneWidget);
       });
 
-      testWidgets('Pasting a FEN whose position is illegal sets up the board', (tester) async {
-        // Black is in check while it is White's turn, so the position is
+      testWidgets('Pasting a SFEN whose position is illegal sets up the board', (tester) async {
+        // Gote is in check while it is Sente's turn, so the position is
         // illegal, but the board can still be built
-        const fen = '4k3/4Q3/8/8/8/8/8/4K3 w - - 0 1';
-        mockClipboard(fen);
+        const sfen = '4k4/4G4/9/9/9/9/9/9/4K4 b - 1';
+        mockClipboard(sfen);
 
         final app = await makeTestProviderScopeApp(tester, home: const BoardEditorScreen());
         await tester.pumpWidget(app);
 
-        await openFenDialog(tester);
+        await openSfenDialog(tester);
 
         await tester.tap(find.byIcon(Icons.paste));
         await tester.pumpAndSettle();
 
-        expect(find.text('Invalid FEN'), findsNothing);
+        expect(find.text('Invalid SFEN'), findsNothing);
         final container = ProviderScope.containerOf(tester.element(find.byType(BoardEditorScreen)));
-        expect(container.read(boardEditorControllerProvider(null)).fen, fen);
+        expect(container.read(boardEditorControllerProvider(null)).sfen, sfen);
 
         // The position is not playable, so it still cannot be analyzed
         expect(
@@ -649,111 +394,30 @@ void main() {
       });
     });
   });
-
-  group('Chess960 position dialog', () {
-    testWidgets('loads valid ID', (tester) async {
-      // Boot up the editor directly in Chess960 mode
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const BoardEditorScreen(
-          params: (initialVariant: Variant.chess960, initialFen: null, initialOrientation: null),
-        ),
-      );
-      await tester.pumpWidget(app);
-
-      // Open the bottom sheet menu
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pump();
-
-      // Tap the action to open the dialog
-      await tester.tap(find.text('Chess960 Position'));
-      await tester.pump();
-
-      expect(find.byType(AlertDialog), findsOneWidget);
-
-      // Enter a valid FRC ID
-      await tester.enterText(find.byType(TextField), '0');
-      await tester.pump();
-
-      // load position
-      await tester.tap(find.text('Load position'));
-      await tester.pump();
-
-      // Verify the dialog closes successfully
-      expect(find.byType(AlertDialog), findsNothing);
-
-      // Verify the board state has updated to match the FEN for ID 0
-      final container = ProviderScope.containerOf(tester.element(find.byType(ChessboardEditor)));
-      final controllerProvider = boardEditorControllerProvider((
-        initialVariant: Variant.chess960,
-        initialFen: null,
-        initialOrientation: null,
-      ));
-
-      expect(container.read(controllerProvider).fen, chess960Position(0).fen);
-    });
-
-    testWidgets('rejects invalid ID', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const BoardEditorScreen(
-          params: (initialVariant: Variant.chess960, initialFen: null, initialOrientation: null),
-        ),
-      );
-      await tester.pumpWidget(app);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pump();
-
-      await tester.tap(find.text('Chess960 Position'));
-      await tester.pump();
-
-      // Enter an out-of-bounds ID
-      await tester.enterText(find.byType(TextField), '999');
-      await tester.pump();
-
-      // Verify the 'Load position' button is actually disabled
-      final loadButton = tester.widget<TextButton>(
-        find.widgetWithText(TextButton, 'Load position'),
-      );
-      expect(loadButton.onPressed, isNull);
-
-      // The dialog should remain open because validation failed
-      expect(find.byType(AlertDialog), findsOneWidget);
-    });
-  });
 }
 
-Future<void> dragFromTo(WidgetTester tester, String from, String to) async {
-  final fromOffset = squareOffset(tester, Square.fromName(from));
+Map<Square, Piece> _boardOf(String sfen) => {
+  for (final (square, piece) in positionFromSfen(sfen).board.pieces) square: piece,
+};
 
-  await tester.dragFrom(fromOffset, squareOffset(tester, Square.fromName(to)) - fromOffset);
-  await tester.pumpAndSettle();
-}
+/// The position on the board and in the hands of the editor.
+String _sfen(WidgetTester tester) =>
+    ProviderScope.containerOf(tester.element(find.byType(ShogiboardEditor)))
+        .read(boardEditorControllerProvider(null))
+        .sfen;
 
 Future<void> panFromTo(WidgetTester tester, String from, String to) async {
-  final fromOffset = squareOffset(tester, Square.fromName(from));
+  final fromOffset = editorSquareOffset(tester, from);
 
   await tester.timedDragFrom(
     fromOffset,
-    squareOffset(tester, Square.fromName(to)) - fromOffset,
+    editorSquareOffset(tester, to) - fromOffset,
     const Duration(seconds: 1),
   );
   await tester.pumpAndSettle();
 }
 
 Future<void> tapSquare(WidgetTester tester, String square) async {
-  await tester.tapAt(squareOffset(tester, Square.fromName(square)));
+  await tester.tapAt(editorSquareOffset(tester, square));
   await tester.pumpAndSettle();
-}
-
-Offset squareOffset(WidgetTester tester, Square square) {
-  final editor = find.byType(ChessboardEditor);
-  final squareSize = tester.getSize(editor).width / 8;
-
-  return tester.getTopLeft(editor) +
-      Offset(
-        square.file.value * squareSize + squareSize / 2,
-        (7 - square.rank.value) * squareSize + squareSize / 2,
-      );
 }

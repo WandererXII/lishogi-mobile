@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/secure_storage.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_storage.dart';
 import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
@@ -20,6 +21,7 @@ import 'package:lichess_mobile/src/network/http.dart';
 import '../../network/fake_http_client_factory.dart';
 import '../../test_container.dart';
 import '../../test_helpers.dart';
+import 'fake_app_auth.dart';
 import 'fake_auth_storage.dart';
 
 const _accountResponse =
@@ -31,8 +33,8 @@ final _testUserProfile = User.fromServerJson({
   'createdAt': 1290415680000,
   'seenAt': 1290415680000,
   'perfs': <String, dynamic>{},
-  'flair': 'nature.tree',
-  'profile': {'realName': 'Test User'},
+  'countryCode': 'JP',
+  'profile': {'firstName': 'Test', 'lastName': 'User'},
 });
 
 const _otherAuthUser = AuthUser(
@@ -47,8 +49,8 @@ const _anotherAuthUser = AuthUser(
 
 /// Makes a container signed in to [authUser], also signed in to the [others] accounts.
 ///
-/// The tokens in [validTokens] are the ones `/api/token/test` reports as valid. The requests made
-/// are added to [requests].
+/// The tokens in [validTokens] are the ones `/api/account` accepts, with the one given by a sign in.
+/// The requests made are added to [requests].
 Future<ProviderContainer> _makeContainer({
   AuthUser? authUser = fakeAuthUser,
   IList<AuthUser> others = const IListConst([]),
@@ -60,27 +62,24 @@ Future<ProviderContainer> _makeContainer({
   final container = await makeContainer(
     authUser: authUser,
     overrides: {
+      appAuthProvider: appAuthProvider.overrideWith(
+        (ref) => FakeFlutterAppAuth((_) async => tokenResponse(accessToken: 'newToken')),
+      ),
       httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
         return FakeHttpClientFactory(
           () => MockClient((request) {
             requests?.add(request);
             switch (request.url.path) {
-              case '/auth/mobile-code/bearer':
-                return mockResponse('newToken', 200);
               case '/api/account':
-                return mockResponse(_accountResponse, 200);
+                final token = request.headers['Authorization']?.substring('Bearer '.length);
+                final isValid = token == 'newToken' || validTokens.contains(token);
+                return mockResponse(isValid ? _accountResponse : '', isValid ? 200 : 401);
               case '/api/mobile/home' when homeResponse != null:
                 final authorization = request.headers['Authorization']!;
                 return mockResponse(homeResponse(authorization.substring('Bearer '.length)), 200);
-              case '/api/token/test':
-                final token = request.body;
-                return mockResponse(
-                  validTokens.contains(token) ? '{"$token":{"userId":"x"}}' : '{"$token":null}',
-                  200,
-                );
               case '/api/token':
                 return mockResponse('', 204);
-              case '/account/close' when closeResponseSent != null:
+              case '/account/closeConfirm' when closeResponseSent != null:
                 return closeResponseSent.then((_) => http.Response('', 200));
               default:
                 return Future.value(http.Response('', 200));
@@ -101,10 +100,8 @@ Future<ProviderContainer> _makeContainer({
   return container;
 }
 
-Future<void> _signInWithEmailCode(ProviderContainer container) {
-  return container
-      .read(authControllerProvider.notifier)
-      .signInWithEmailCode(username: 'newUser', email: 'new@lichess.org', code: 'xxxxxx');
+Future<void> _signIn(ProviderContainer container) {
+  return container.read(authControllerProvider.notifier).signIn();
 }
 
 void main() {
@@ -112,7 +109,7 @@ void main() {
     test('signing in while signed in keeps the previous account', () async {
       final container = await _makeContainer(others: IList(const [_otherAuthUser]));
 
-      await _signInWithEmailCode(container);
+      await _signIn(container);
 
       expect(container.read(authControllerProvider)?.user.id, const UserId('newuser'));
       expect(await const AuthStorage().read(), container.read(authControllerProvider));
@@ -130,7 +127,7 @@ void main() {
         ]),
       );
 
-      await _signInWithEmailCode(container);
+      await _signIn(container);
 
       expect(container.read(authControllerProvider)?.token, 'newToken');
       expect(await const AuthStorage().readOthers(), isEmpty);
@@ -149,7 +146,7 @@ void main() {
         requests: requests,
       );
 
-      await _signInWithEmailCode(container);
+      await _signIn(container);
       await pumpEventQueue();
 
       expect(
@@ -186,7 +183,7 @@ void main() {
         await const AuthStorage().read(),
         const AuthUser(
           token: 'testToken',
-          user: LightUser(id: UserId('testuser'), name: 'testUser', flair: 'nature.tree'),
+          user: LightUser(id: UserId('testuser'), name: 'testUser', countryCode: 'JP'),
           realName: 'Test User',
         ),
       );
@@ -235,7 +232,7 @@ void main() {
         IList(const [
           AuthUser(
             token: 'testToken',
-            user: LightUser(id: UserId('testuser'), name: 'testUser', flair: 'nature.tree'),
+            user: LightUser(id: UserId('testuser'), name: 'testUser', countryCode: 'JP'),
             realName: 'Test User',
           ),
         ]),
@@ -318,7 +315,7 @@ void main() {
           for (final path in [
             '/api/account',
             '/inbox/unread-count',
-            '/api/challenge',
+            '/challenge',
             '/api/account/playing',
           ])
             aggregator.readJson(Uri(path: path), atomicMapper: (json) => json),
@@ -416,7 +413,7 @@ void main() {
 
       expect(await const AuthStorage().readOthers(), isEmpty);
 
-      await _signInWithEmailCode(container);
+      await _signIn(container);
 
       expect(container.read(authControllerProvider)?.user.id, const UserId('newuser'));
       expect(await const AuthStorage().readOthers(), IList(const [fakeAuthUser]));
@@ -426,7 +423,7 @@ void main() {
       final container = await _makeContainer(authUser: null);
       FlutterSecureStorage.setMockInitialValues(_FailingStorage());
 
-      await expectLater(_signInWithEmailCode(container), throwsA(isA<SecureStorageException>()));
+      await expectLater(_signIn(container), throwsA(isA<SecureStorageException>()));
       expect(container.read(authControllerProvider), isNull);
     });
   });

@@ -1,5 +1,4 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
@@ -10,7 +9,7 @@ import '../auth/fake_auth_storage.dart';
 
 void main() {
   group('offlineQueueLengthForAngle', () {
-    const mix = PuzzleTheme(PuzzleThemeKey.mix);
+    const mix = PuzzleThemeKey.mix;
 
     test('applies the configured count to the mix angle', () {
       expect(isConfigurableOfflineQueueAngle(mix), isTrue);
@@ -18,11 +17,7 @@ void main() {
     });
 
     test('caps every non-mix angle at kFixedOfflineQueueLength', () {
-      for (final angle in const <PuzzleAngle>[
-        PuzzleTheme(PuzzleThemeKey.advancedPawn),
-        PuzzleTheme(PuzzleThemeKey.opening),
-        PuzzleOpening('A00'),
-      ]) {
+      for (final angle in const [PuzzleThemeKey.strikingPawn, PuzzleThemeKey.opening]) {
         expect(isConfigurableOfflineQueueAngle(angle), isFalse, reason: '$angle');
         expect(
           offlineQueueLengthForAngle(angle, 300),

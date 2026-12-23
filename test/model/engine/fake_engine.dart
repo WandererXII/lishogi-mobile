@@ -1,41 +1,18 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/foundation.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_diagnostics.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_transport.dart';
-import 'package:multistockfish/multistockfish.dart';
 
 /// The engine every [EngineFactory] built by `makeContainer` hands out.
 ///
-/// Assign a configured [FakeEngine] before creating the container, the way tests used to assign
-/// `testBinding.stockfish`. Read lazily, so a test can set it up right before it makes its
-/// container.
+/// Assign a configured [FakeEngine] before creating the container. Read lazily, so a test can set it
+/// up right before it makes its container.
 FakeEngine fakeEngine = FakeEngine();
-
-Rule ruleFromUciVariant(String uciVariant) => switch (uciVariant) {
-  'chess' => Rule.chess,
-  'antichess' => Rule.antichess,
-  'kingofthehill' => Rule.kingofthehill,
-  '3check' => Rule.threecheck,
-  'atomic' => Rule.atomic,
-  'horde' => Rule.horde,
-  'racingkings' => Rule.racingKings,
-  'crazyhouse' => Rule.crazyhouse,
-  _ => throw ArgumentError('Unexpected uci variant: $uciVariant'),
-};
-
-/// Both Stockfish flavors report the same name, as the real binaries do: which one is running is
-/// read from the spec, not from the name.
-String _engineNameFor(EngineSpec spec) => switch (spec) {
-  StockfishSpec(flavor: StockfishFlavor.light) => 'Stockfish 19',
-  StockfishSpec(flavor: StockfishFlavor.latestNoNNUE) => 'Stockfish 19',
-  StockfishSpec(flavor: StockfishFlavor.variant) => 'Fairy-Stockfish',
-  Lc0Spec() => 'Lc0 v0.32.1',
-  ExternalEngineSpec(:final engine) => engine.name,
-};
 
 /// Minimum depth for an eval to be accepted by the evaluation service.
 const kMinEngineDepth = 6;
@@ -44,16 +21,13 @@ const kMinEngineDepth = 6;
 ///
 /// It can be started and quit over and over, handing out a fresh [FakeEngineSession] each time, so
 /// the counters and the recorded commands accumulate across restarts — which is what lets a test
-/// say "the engine was started twice" without holding on to two objects. Several sessions can be
-/// live at once, as several flavours can: an offline game runs its opponent on Fairy-Stockfish
-/// while its hints are computed on the analysis engine, and each session keeps its own position.
+/// say "the engine was started twice" without holding on to two objects. A session keeps its own
+/// position.
 ///
 /// Subclass it and override [onGo] / [onStop] to control what the engine answers; the lifecycle
 /// oddities a test might want (a start that throws, one that never returns, a write that kills the
 /// session) are constructor flags rather than subclasses.
 class FakeEngine({
-  /// Overrides the name the engine reports, which is otherwise taken from the spec's flavour.
-  final String? engineName,
   final Duration startDelay = Duration.zero,
   final Duration quitDelay = Duration.zero,
 
@@ -93,9 +67,6 @@ class FakeEngine({
 
   /// The position the last `position` command set up, on the session that got it.
   Position? get position => _sessions.lastOrNull?.position;
-
-  /// The variant last set with `setoption name UCI_Variant`.
-  String? get variant => _sessions.lastOrNull?.variant;
 
   /// The spec of the last start.
   EngineSpec? spec;
@@ -143,12 +114,7 @@ class FakeEngine({
 
   /// The lines the engine writes before anyone can listen, replayed to the first listener.
   @protected
-  List<String> handshakeLines(EngineSpec spec) => [
-    'id name ${engineName ?? _engineNameFor(spec)}',
-    // No `option` declarations: an engine that lists none is the harder case for option hygiene,
-    // and it is what [Engine]'s fallback defaults exist for.
-    'uciok',
-  ];
+  List<String> handshakeLines(EngineSpec spec) => ['id name Fairy-Stockfish 14', 'uciok'];
 
   /// Writes a line from the session that most recently started.
   ///
@@ -166,14 +132,19 @@ class FakeEngine({
     if (parts.length < 3) return;
     if (!const {'movetime', 'nodes', 'depth'}.contains(parts[1])) return;
     if (int.tryParse(parts[2]) == null) return;
+    if (session.position?.legalMoves.isEmpty ?? false) {
+      session.emit('info depth 0 score mate 0');
+      session.emit('bestmove resign');
+      return;
+    }
     for (var i = 1; i < 3; i++) {
       session.emit(
         'info depth ${14 + i} seldepth 8 multipv 1 score cp '
-        '${session.position?.turn == Side.black ? '-' : ''}23 nodes ${359 * (i + 14)} nps 359000 '
-        'hashfull 0 tbhits 0 time ${100 * (i + 14)} pv e2e4 e7e5 g1f3 b8c6 f1b5 g8f6',
+        '${session.position?.turn == Side.gote ? '-' : ''}23 nodes ${359 * (i + 14)} nps 359000 '
+        'hashfull 0 tbhits 0 time ${100 * (i + 14)} pv ${_line(session.position)}',
       );
     }
-    session.emit('bestmove e2e4 ponder e7e5');
+    session.emit('bestmove ${_line(session.position).split(' ').first}');
   }
 
   /// What the engine answers a `stop` with. Nothing, by default: the search that was running has
@@ -216,6 +187,10 @@ class FakeEngine({
 
     final parts = command.split(RegExp(r'\s+'));
     switch (parts.first) {
+      case 'usi':
+        // No `option` declarations: an engine that lists none is the harder case for option
+        // hygiene, and it is what [Engine]'s fallback defaults exist for.
+        session.emit('usiok');
       case 'isready':
         session.emit('readyok');
       case 'setoption' when parts.length >= 5 && parts[1] == 'name':
@@ -223,7 +198,6 @@ class FakeEngine({
         final name = parts.sublist(2, valueIndex).join(' ');
         final value = parts.sublist(valueIndex + 1).join(' ');
         options[name] = value;
-        if (name == 'UCI_Variant') session.variant = value;
       case 'position':
         _setUpPosition(session, parts);
       case 'go':
@@ -234,16 +208,15 @@ class FakeEngine({
   }
 
   void _setUpPosition(FakeEngineSession session, List<String> parts) {
-    if (parts.length < 3 || parts[1] != 'fen') return;
+    if (parts.length < 3 || parts[1] != 'sfen') return;
     final movesIndex = parts.indexWhere((part) => part == 'moves');
-    var position = Position.setupPosition(
-      session.variant != null ? ruleFromUciVariant(session.variant!) : Rule.chess,
-      Setup.parseFen(parts.sublist(2, movesIndex != -1 ? movesIndex : null).join(' ')),
+    var position = positionFromSfen(
+      parts.sublist(2, movesIndex != -1 ? movesIndex : null).join(' '),
     );
     if (movesIndex != -1) {
       for (var i = movesIndex + 1; i < parts.length; i++) {
-        final move = Move.parse(parts[i]);
-        if (move != null) position = position.play(move);
+        final move = MoveOrDrop.parse(parts[i]);
+        if (move != null) position = position.playUnchecked(move);
       }
     }
     session.position = position;
@@ -296,9 +269,6 @@ class FakeEngineSession(final FakeEngine _engine, @override final EngineSpec spe
   /// The position this session's last `position` command set up.
   Position? position;
 
-  /// The variant this session was last told to play.
-  String? variant;
-
   /// Writes a line, as this engine would.
   void emit(String line) => _receiveLine(line);
 
@@ -347,27 +317,6 @@ class FakeEngineSession(final FakeEngine _engine, @override final EngineSpec spe
   }
 }
 
-/// A fake Fairy-Stockfish for crazyhouse that answers with a drop move in its principal variation.
-///
-/// Used to check that engine lines handle drop moves.
-class CrazyhouseDropMoveEngine() extends FakeEngine {
-  this : super(engineName: 'Fairy-Stockfish');
-
-  @override
-  void onGo(FakeEngineSession session, List<String> parts) {
-    session.emit(
-      'info depth 15 seldepth 8 multipv 1 score cp 50 nodes 5000 nps 359000 hashfull 0 tbhits 0 '
-      'time 1500 pv P@c4 d5c4 d2d4',
-    );
-    session.emit(
-      'info depth 16 seldepth 8 multipv 1 score cp 50 nodes 5359 nps 359000 hashfull 0 tbhits 0 '
-      'time 1600 pv P@c4 d5c4 d2d4',
-    );
-    session.emit('bestmove P@c4 ponder d5c4');
-  }
-}
-
-/// A fake engine that says nothing until the test tells it to, for throttle tests.
 /// A fake engine that takes its time answering, so that a test can tell a search that ran from a
 /// wait that was imposed on top of one.
 class SlowEngine(
@@ -378,11 +327,21 @@ class SlowEngine(
   void onGo(FakeEngineSession session, List<String> parts) {
     Future<void>.delayed(searchDuration, () {
       // The session may have been disposed while the search was running.
-      if (sessions.contains(session)) session.emit('bestmove e2e4');
+      if (sessions.contains(session)) session.emit('bestmove 7g7f');
     });
   }
 }
 
+/// A fake engine that answers its searches with [answers], one after the other.
+class AnsweringEngine(final List<String> answers) extends FakeEngine {
+  int _count = 0;
+
+  @override
+  void onGo(FakeEngineSession session, List<String> parts) =>
+      session.emit('bestmove ${answers[_count++]}');
+}
+
+/// A fake engine that says nothing until the test tells it to, for throttle tests.
 class ThrottleTestEngine({
   /// How many info lines [emitEvalEvents] writes.
   final int evalEventCount = 5,
@@ -398,14 +357,14 @@ class ThrottleTestEngine({
       final time = 100 * emittedEvalCount;
       emit(
         'info depth $depth seldepth 8 multipv 1 score cp '
-        '${position?.turn == Side.black ? '-' : ''}${emittedEvalCount * 10} '
-        'nodes ${359 * depth} nps 359000 hashfull 0 tbhits 0 time $time pv e2e4 e7e5 g1f3',
+        '${position?.turn == Side.gote ? '-' : ''}${emittedEvalCount * 10} '
+        'nodes ${359 * depth} nps 359000 hashfull 0 tbhits 0 time $time pv ${_line(position)}',
       );
     }
   }
 
   /// Writes the bestmove that ends the search.
-  void emitBestMove() => emit('bestmove e2e4 ponder e7e5');
+  void emitBestMove() => emit('bestmove ${_line(position).split(' ').first}');
 
   @override
   void onGo(FakeEngineSession session, List<String> parts) {}
@@ -439,12 +398,12 @@ class AnalysisTestEngine() extends FakeEngine {
 
     _currentDepth++;
     final cp = _cpForPosition(current);
-    final signedCp = current.turn == Side.white ? cp : -cp;
+    final signedCp = current.turn == Side.sente ? cp : -cp;
 
     emit(
       'info depth $_currentDepth seldepth ${_currentDepth + 2} multipv 1 score cp $signedCp '
       'nodes ${1000 * _currentDepth} nps 100000 hashfull 0 tbhits 0 time ${100 * _currentDepth} '
-      'pv e2e4 e7e5 g1f3 b8c6 f1b5 g8f6',
+      'pv ${_line(current)}',
     );
 
     return _currentDepth;
@@ -465,7 +424,7 @@ class AnalysisTestEngine() extends FakeEngine {
 
   @override
   void onGo(FakeEngineSession session, List<String> parts) {
-    if (session.position case final position?) requestedPositions.add(position.fen);
+    if (session.position case final position?) requestedPositions.add(position.sfen);
   }
 
   @override
@@ -474,7 +433,7 @@ class AnalysisTestEngine() extends FakeEngine {
     final current = session.position;
     final best = current == null ? null : _firstLegalMove(current);
     if (current == null || best == null) return;
-    session.emit('bestmove ${best.uci}${_ponder(current)}');
+    session.emit('bestmove ${best.usi}${_ponder(current)}');
   }
 
   @override
@@ -489,12 +448,12 @@ class LegalMoveEngine() extends FakeEngine {
     final best = current == null ? null : _firstLegalMove(current);
     if (current == null || best == null) return;
 
-    final signedCp = current.turn == Side.white ? '23' : '-23';
+    final signedCp = current.turn == Side.sente ? '23' : '-23';
     session.emit(
       'info depth 15 seldepth 8 multipv 1 score cp $signedCp nodes 5000 nps 359000 hashfull 0 '
-      'tbhits 0 time 1500 pv ${best.uci}',
+      'tbhits 0 time 1500 pv ${best.usi}',
     );
-    session.emit('bestmove ${best.uci}${_ponder(current)}');
+    session.emit('bestmove ${best.usi}${_ponder(current)}');
   }
 }
 
@@ -508,15 +467,35 @@ class MultiPvEngine() extends FakeEngine {
     if (moves.isEmpty) return;
 
     // Each variation is five centipawns worse than the one before it.
-    final baseCp = current.turn == Side.white ? 30 : -30;
+    final baseCp = current.turn == Side.sente ? 30 : -30;
     for (var i = 0; i < moves.length; i++) {
-      final cp = current.turn == Side.white ? baseCp - (i * 5) : baseCp + (i * 5);
+      final cp = current.turn == Side.sente ? baseCp - (i * 5) : baseCp + (i * 5);
       session.emit(
         'info depth 15 seldepth 8 multipv ${i + 1} score cp $cp nodes 5000 nps 359000 '
-        'hashfull 0 tbhits 0 time 1500 pv ${moves[i].uci}',
+        'hashfull 0 tbhits 0 time 1500 pv ${moves[i].usi}',
       );
     }
-    session.emit('bestmove ${moves.first.uci}${_ponder(current)}');
+    session.emit('bestmove ${moves.first.usi}${_ponder(current)}');
+  }
+}
+
+/// A fake engine whose best move is the first legal drop, for hint tests.
+class DropHintEngine() extends FakeEngine {
+  @override
+  void onGo(FakeEngineSession session, List<String> parts) {
+    final current = session.position;
+    if (current == null) return;
+    final drop = current
+        .allDropDests()
+        .entries
+        .expand((entry) => entry.value.squares.map((to) => DropMove(role: entry.key.role, to: to)))
+        .firstOrNull;
+    if (drop == null) return;
+    session.emit(
+      'info depth 15 seldepth 8 multipv 1 score cp 100 nodes 5000 nps 359000 hashfull 0 '
+      'tbhits 0 time 1500 pv ${drop.usi}',
+    );
+    session.emit('bestmove ${drop.usi}');
   }
 }
 
@@ -528,7 +507,7 @@ class MultiPvEngine() extends FakeEngine {
 class NarrowingHintEngine() extends FakeEngine {
   @override
   void onGo(FakeEngineSession session, List<String> parts) =>
-      _emitPair(session, depth: 15, secondCp: 180);
+      _emitPair(session, depth: 15, secondCp: 580);
 
   /// Emits the deeper pair. Tests call this to control the timing.
   void emitNarrowedDepth() {
@@ -542,12 +521,12 @@ class NarrowingHintEngine() extends FakeEngine {
     final moves = _firstLegalMoves(current, 2);
     if (moves.length < 2) return;
 
-    final cps = [200, secondCp];
+    final cps = [600, secondCp];
     for (var i = 0; i < moves.length; i++) {
-      final cp = current.turn == Side.white ? cps[i] : -cps[i];
+      final cp = current.turn == Side.sente ? cps[i] : -cps[i];
       session.emit(
         'info depth $depth seldepth ${depth + 2} multipv ${i + 1} score cp $cp nodes 50000 '
-        'nps 500000 hashfull 100 tbhits 0 time ${depth * 100} pv ${moves[i].uci}',
+        'nps 500000 hashfull 100 tbhits 0 time ${depth * 100} pv ${moves[i].usi}',
       );
     }
   }
@@ -557,7 +536,7 @@ class NarrowingHintEngine() extends FakeEngine {
     final current = session.position;
     final best = current == null ? null : _firstLegalMove(current);
     if (current == null || best == null) return;
-    session.emit('bestmove ${best.uci}${_ponder(current)}');
+    session.emit('bestmove ${best.usi}${_ponder(current)}');
   }
 }
 
@@ -588,50 +567,55 @@ class PracticeModeEngine({
     // Practice mode only accepts evals from depth 16 up.
     for (var depth = 16; depth <= 18; depth++) {
       for (var i = 0; i < moves.length; i++) {
-        final cp = current.turn == Side.white ? baseCp - (i * 5) : -(baseCp - (i * 5));
+        final cp = current.turn == Side.sente ? baseCp - (i * 5) : -(baseCp - (i * 5));
         session.emit(
           'info depth $depth seldepth ${depth + 2} multipv ${i + 1} score cp $cp nodes 50000 '
-          'nps 500000 hashfull 100 tbhits 0 time ${depth * 100} pv ${moves[i].uci}',
+          'nps 500000 hashfull 100 tbhits 0 time ${depth * 100} pv ${moves[i].usi}',
         );
       }
     }
 
-    session.emit('bestmove ${moves.first.uci}${_ponder(current)}');
+    session.emit('bestmove ${moves.first.usi}${_ponder(current)}');
   }
 
   @override
   void onStop(FakeEngineSession session) {
     final current = session.position;
     if (current == null || _lastMoves == null || _lastMoves!.isEmpty) return;
-    session.emit('bestmove ${_lastMoves!.first.uci}${_ponder(current)}');
+    session.emit('bestmove ${_lastMoves!.first.usi}${_ponder(current)}');
   }
 
   @override
   void onQuit() => _goCount = 0;
 }
 
-NormalMove? _firstLegalMove(Position position) {
-  final legalMoves = makeLegalMoves(position);
-  if (legalMoves.isEmpty) return null;
-  final from = legalMoves.keys.first;
-  return NormalMove(from: from, to: legalMoves[from]!.first);
+/// A line of play that starts with a legal move of [position]: an opening where it can be played.
+String _line(Position? position) {
+  if (position == null || position.isLegal(MoveOrDrop.parse('7g7f')!)) {
+    return '7g7f 3c3d 2g2f 8c8d 2f2e 8d8e';
+  }
+  return (_firstLegalMove(position) ?? position.legalMoves.first).usi;
 }
 
-List<NormalMove> _firstLegalMoves(Position position, int count) {
-  final moves = <NormalMove>[];
-  for (final entry in makeLegalMoves(position).entries) {
-    if (moves.length >= count) break;
-    moves.add(NormalMove(from: entry.key, to: entry.value.first));
-  }
-  return moves;
+NormalMove? _firstLegalMove(Position position) => _firstLegalMoves(position, 1).firstOrNull;
+
+/// The first legal move of each of the first [count] pieces that have one.
+List<NormalMove> _firstLegalMoves(Position position, int count) => [
+  for (final entry in position.allMoveDests().entries.where((e) => e.value.isNotEmpty).take(count))
+    _legalMove(position, entry.key, entry.value.squares.first),
+];
+
+NormalMove _legalMove(Position position, Square from, Square to) {
+  final move = NormalMove(from: from, to: to);
+  return position.isLegal(move) ? move : move.withPromotion(true);
 }
 
 /// The ` ponder <move>` suffix of a bestmove, or nothing if the position after it is terminal.
 String _ponder(Position position) {
   final best = _firstLegalMove(position);
   if (best == null) return '';
-  final ponder = _firstLegalMove(position.play(best));
-  return ponder == null ? '' : ' ponder ${ponder.uci}';
+  final ponder = _firstLegalMove(position.playUnchecked(best));
+  return ponder == null ? '' : ' ponder ${ponder.usi}';
 }
 
 /// An engine whose start reports a failure instead of becoming ready.

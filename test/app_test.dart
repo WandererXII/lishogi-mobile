@@ -9,6 +9,7 @@ import 'package:lichess_mobile/src/app.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/tab_scaffold.dart';
 import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
@@ -17,6 +18,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'model/auth/fake_auth_storage.dart';
 import 'network/fake_http_client_factory.dart';
+import 'network/fake_websocket_channel.dart';
 import 'test_helpers.dart';
 import 'test_provider_scope.dart';
 
@@ -32,6 +34,30 @@ void main() {
     expect(find.byType(HomeTabScreen), findsOneWidget);
   }, variant: kPlatformVariant);
 
+  testWidgets('App opens a socket at start, for the challenges and messages', (tester) async {
+    final opened = <Uri>[];
+    final app = await makeTestProviderScope(
+      tester,
+      child: const Application(),
+      overrides: {
+        webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith(
+          (ref) => FakeWebSocketChannelFactory((uri) {
+            opened.add(uri);
+            return FakeWebSocketChannel(uri);
+          }),
+        ),
+      },
+    );
+
+    await tester.pumpWidget(app);
+    // The hosts of the sockets are asked for first.
+    for (var i = 0; i < 10 && opened.isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 500));
+    }
+
+    expect(opened.map((uri) => uri.path), ['/socket/v5']);
+  }, variant: kPlatformVariant);
+
   testWidgets('App loads with system theme, which defaults to light', (tester) async {
     final app = await makeTestProviderScope(tester, child: const Application());
 
@@ -45,14 +71,12 @@ void main() {
   ) async {
     int tokenTestRequests = 0;
     final mockClient = MockClient((request) {
-      if (request.url.path == '/api/token/test') {
-        tokenTestRequests++;
-        return mockResponse('''
-{
-  "${fakeAuthUser.token}": null
-}
-        ''', 200);
-      } else if (request.url.path == '/api/account') {
+      if (request.url.path == '/api/account') {
+        // the token is checked by asking for the account of its owner, with no parameter
+        if (!request.url.hasQuery) {
+          tokenTestRequests++;
+          expect(request.headers['Authorization'], startsWith('Bearer ${fakeAuthUser.token}'));
+        }
         return mockResponse('{"error": "Unauthorized"}', 401);
       }
       return mockResponse('', 404);
@@ -80,7 +104,7 @@ void main() {
     // should see welcome message
     expect(
       find.text(
-        'Lichess is a free (really), libre, no-ads, open source chess server.',
+        'Lishogi is a free (really), libre, no-ads, open source shogi server.',
         findRichText: true,
       ),
       findsOneWidget,
@@ -191,9 +215,7 @@ void main() {
       await tester.pumpWidget(app);
 
       expect(find.byType(MaterialApp), findsOneWidget, reason: 'app loads with locale: $locale');
-
-      // TODO find the reason why home does not load with eo
-      // expect(find.byType(HomeTabScreen), findsOneWidget, reason: 'Home loads with locale: $locale');
+      expect(find.byType(HomeTabScreen), findsOneWidget, reason: 'home loads with locale: $locale');
     }
   }, variant: kPlatformVariant);
 }

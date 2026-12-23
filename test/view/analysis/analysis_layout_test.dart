@@ -1,139 +1,127 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/constants.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
-import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
+
+Future<void> _pumpLayout(
+  WidgetTester tester,
+  Size surface, {
+  LandscapeBoardPosition? landscapeBoardPosition,
+}) async {
+  await tester.pumpWidget(
+    await makeTestProviderScope(
+      key: ValueKey((surface, landscapeBoardPosition)),
+      tester,
+      child: MaterialApp(
+        home: DefaultTabController(
+          length: 1,
+          child: AnalysisLayout(
+            pov: Side.sente,
+            boardBuilder: (context, layout, boardRadius) => StaticBoardWidget(
+              layout: layout,
+              sfen: kInitialSfen,
+              orientation: Side.sente,
+              settings: const ShogiboardSettings(),
+            ),
+            bottomBar: const SizedBox(height: kBottomBarHeight),
+            children: const [Center(child: Text('Analysis tab'))],
+          ),
+        ),
+      ),
+      defaultPreferences: {
+        if (landscapeBoardPosition != null)
+          PrefCategory.board.storageKey: jsonEncode(
+            BoardPrefs.defaults.copyWith(landscapeBoardPosition: landscapeBoardPosition).toJson(),
+          ),
+      },
+      surfaceSize: surface,
+    ),
+  );
+}
 
 void main() {
   testWidgets('board background size should match board size on all surfaces', (
     WidgetTester tester,
   ) async {
     for (final surface in kTestSurfaces) {
-      final app = await makeTestProviderScope(
-        key: ValueKey(surface),
-        tester,
-        child: MaterialApp(
-          home: DefaultTabController(
-            length: 1,
-            child: AnalysisLayout(
-              pov: Side.white,
-              sideToMove: Side.white,
-              boardBuilder: (context, boardSize, boardRadius) {
-                return StaticChessboard(
-                  size: boardSize,
-                  fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR',
-                  orientation: Side.white,
-                );
-              },
-              bottomBar: const SizedBox(height: kBottomBarHeight),
-              children: const [Center(child: Text('Analysis tab'))],
-            ),
-          ),
-        ),
-        surfaceSize: surface,
-      );
-      await tester.pumpWidget(app);
+      await _pumpLayout(tester, surface);
 
-      final backgroundSize = tester.getSize(find.byType(SolidColorChessboardBackground));
-
+      final boardSize = tester.getSize(find.byType(StaticShogiboard));
       expect(
-        backgroundSize.width,
-        backgroundSize.height,
-        reason: 'Board background size is square on $surface',
-      );
-
-      final boardSize = tester.getSize(find.byType(StaticChessboard));
-
-      expect(boardSize.width, boardSize.height, reason: 'Board size is square on $surface');
-
-      expect(
+        tester.getSize(find.byType(ShogiboardBackground)),
         boardSize,
-        backgroundSize,
         reason: 'Board size should match background size on $surface',
+      );
+      expect(
+        boardSize.width / boardSize.height,
+        closeTo(kSquareAspectRatio, 0.001),
+        reason: 'The squares have the shape of shogi boards on $surface',
       );
     }
   }, variant: kPlatformVariant);
 
-  testWidgets('board size and table side size should be harmonious on all surfaces', (
+  testWidgets('board, hands and side sizes should be harmonious on all surfaces', (
     WidgetTester tester,
   ) async {
     for (final surface in kTestSurfaces) {
-      final app = await makeTestProviderScope(
-        key: ValueKey(surface),
-        tester,
-        child: MaterialApp(
-          home: DefaultTabController(
-            length: 1,
-            child: AnalysisLayout(
-              pov: Side.white,
-              sideToMove: Side.white,
-              boardBuilder: (context, boardSize, boardRadius) {
-                return StaticChessboard(
-                  size: boardSize,
-                  fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR',
-                  orientation: Side.white,
-                );
-              },
-              bottomBar: const SizedBox(height: kBottomBarHeight),
-              children: const [Center(child: Text('Analysis tab'))],
-            ),
-          ),
-        ),
-        surfaceSize: surface,
-      );
-      await tester.pumpWidget(app);
+      await _pumpLayout(tester, surface);
 
       final isPortrait = surface.aspectRatio < 1.0;
       final isTablet = surface.shortestSide > 600;
-      final boardSize = tester.getSize(find.byType(StaticChessboard));
+      final layout = tester.widget<StaticBoardWidget>(find.byType(StaticBoardWidget)).layout;
+      final boardRect = tester.getRect(find.byType(StaticBoardWidget));
+      final tabBarViewSize = tester.getSize(find.byType(TabBarView));
+
+      expect(layout.boardWidth, tester.getSize(find.byType(StaticShogiboard)).width);
+      expect(
+        (Offset.zero & surface).expandToInclude(boardRect),
+        Offset.zero & surface,
+        reason: 'The board and the hands are on the screen on $surface',
+      );
+      // Small enough to leave room to the board, big enough to be touched.
+      expect(layout.handSquareWidth, inInclusiveRange(30, 64), reason: 'Hands on $surface');
 
       if (isPortrait) {
-        final isShortScreen = isShortVerticalScreen(tester.element(find.byType(AnalysisLayout)));
-        final expectedBoardSize = isTablet
-            ? surface.width - kTabletBoardTableSidePadding * 2
-            : surface.width -
-                  (isShortScreen ? kShortScreenBoardSideMargin : kPhoneBoardSideMargin) * 2;
+        final maxBoardWidth =
+            surface.width - (isTablet ? kTabletBoardTableSidePadding : kPhoneBoardSideMargin) * 2;
+        expect(layout.placement, HandsPlacement.aboveAndBelow);
+        expect(layout.boardWidth, lessThanOrEqualTo(maxBoardWidth));
+        // On tablets with the shape of a sheet of paper the height is what limits the board.
         expect(
-          boardSize,
-          Size(expectedBoardSize, expectedBoardSize),
-          reason: 'Board size should match surface width on $surface',
+          layout.boardWidth >= maxBoardWidth * 0.85 ||
+              tabBarViewSize.height <= surface.height * 0.3,
+          isTrue,
+          reason: 'The board should take the space that the moves do not need on $surface',
+        );
+        expect(
+          tabBarViewSize.height,
+          greaterThanOrEqualTo(110),
+          reason: 'There should be room for the moves on $surface',
         );
       } else {
-        final tabBarViewSize = tester.getSize(find.byType(TabBarView));
-        final goldenBoardSize = (surface.longestSide / kGoldenRatio) - 32.0;
-        final defaultBoardSize = surface.shortestSide - kBottomBarHeight - 32.0;
-        final minBoardSize = min(goldenBoardSize, defaultBoardSize);
-        final maxBoardSize = max(goldenBoardSize, defaultBoardSize);
-        // TabBarView is inside a Card so we need to account for its padding
-        const cardPadding = 8.0;
-        final minSideWidth = min(
-          surface.longestSide - goldenBoardSize - 16.0 * 3 - cardPadding,
-          250.0,
-        );
+        expect(layout.placement, HandsPlacement.beside);
         expect(
-          boardSize.width,
-          greaterThanOrEqualTo(minBoardSize),
-          reason: 'Board size should be at least $minBoardSize on $surface',
-        );
-        expect(
-          boardSize.width,
-          lessThanOrEqualTo(maxBoardSize),
-          reason: 'Board size should be at most $maxBoardSize on $surface',
+          layout.boardWidth,
+          greaterThanOrEqualTo(surface.width * 0.4),
+          reason: 'Board size on $surface',
         );
         expect(
           tabBarViewSize.width,
-          greaterThanOrEqualTo(minSideWidth),
-          reason: 'Tab bar view width should be at least $minSideWidth on $surface',
+          greaterThanOrEqualTo(min(240, surface.width * 0.26)),
+          reason: 'Tab bar view width on $surface',
         );
       }
     }
@@ -141,38 +129,9 @@ void main() {
 
   testWidgets('Landscape board position', (WidgetTester tester) async {
     for (final boardPosition in LandscapeBoardPosition.values) {
-      const tabletSurface = Size(1280, 800);
-      final app = await makeTestProviderScope(
-        key: ValueKey(boardPosition),
-        tester,
-        child: MaterialApp(
-          home: DefaultTabController(
-            length: 1,
-            child: AnalysisLayout(
-              pov: Side.white,
-              sideToMove: Side.white,
-              boardBuilder: (context, boardSize, boardRadius) {
-                return StaticChessboard(
-                  size: boardSize,
-                  fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR',
-                  orientation: Side.white,
-                );
-              },
-              bottomBar: const SizedBox(height: kBottomBarHeight),
-              children: const [Center(child: Text('Analysis tab'))],
-            ),
-          ),
-        ),
-        defaultPreferences: {
-          PrefCategory.board.storageKey: jsonEncode(
-            BoardPrefs.defaults.copyWith(landscapeBoardPosition: boardPosition).toJson(),
-          ),
-        },
-        surfaceSize: tabletSurface,
-      );
-      await tester.pumpWidget(app);
+      await _pumpLayout(tester, const Size(1280, 800), landscapeBoardPosition: boardPosition);
 
-      final boardTopLeft = tester.getTopLeft(find.byType(StaticChessboard));
+      final boardTopLeft = tester.getTopLeft(find.byType(StaticShogiboard));
       final tabBarTopLeft = tester.getTopLeft(find.byType(TabBarView));
 
       expect(

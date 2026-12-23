@@ -1,4 +1,3 @@
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
@@ -13,10 +12,10 @@ void main() {
       tester,
       home: const Scaffold(
         body: GameSummaryTable(
-          pgnHeaders: IMapConst({}),
+          result: null,
           playersAnalysis: (
-            white: PlayerAnalysis(inaccuracies: 0, mistakes: 2, blunders: 0),
-            black: PlayerAnalysis(inaccuracies: 1, mistakes: 0, blunders: 3),
+            sente: PlayerAnalysis(inaccuracies: 0, mistakes: 2, blunders: 0),
+            gote: PlayerAnalysis(inaccuracies: 1, mistakes: 0, blunders: 3),
           ),
         ),
       ),

@@ -5,7 +5,7 @@ import 'package:lichess_mobile/src/db/database.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 void main() {
-  group('App database v6', () {
+  group('App database', () {
     test('game table has composite index covering history paging', () async {
       final db = await openAppDatabase(databaseFactoryFfi, inMemoryDatabasePath);
       addTearDown(db.close);
@@ -23,95 +23,59 @@ void main() {
       expect(detail, contains('idx_game_user_lastModified'));
       expect(detail, isNot(contains('SCAN')));
     });
-  });
 
-  group('App database v8', () {
-    test('an upgrade from v7 adds the practice progress table and keeps learn progress', () async {
-      final dir = await Directory.systemTemp.createTemp('db_upgrade');
+    test('keeps its data when it is opened again', () async {
+      final dir = await Directory.systemTemp.createTemp('db_reopen');
       addTearDown(() => dir.delete(recursive: true));
       final path = '${dir.path}/app.db';
+      final now = DateTime.now().toIso8601String();
 
-      final v7 = await databaseFactoryFfi.openDatabase(
-        path,
-        options: OpenDatabaseOptions(
-          version: 7,
-          onCreate: (db, version) async {
-            await db.execute(
-              'CREATE TABLE learn_progress(stageKey TEXT NOT NULL, levelId INTEGER NOT NULL, '
-              'score INTEGER NOT NULL, lastModified TEXT NOT NULL, syncedAt TEXT, '
-              'PRIMARY KEY (stageKey, levelId))',
-            );
-            await db.execute(
-              'CREATE TABLE http_log(id INTEGER PRIMARY KEY AUTOINCREMENT, '
-              'httpLogId TEXT NOT NULL UNIQUE, requestDateTime TEXT NOT NULL, '
-              'requestMethod TEXT NOT NULL, requestUrl TEXT NOT NULL, responseCode INTEGER, '
-              'responseDateTime TEXT, lastModified TEXT NOT NULL, errorMessage TEXT)',
-            );
-            await db.insert('learn_progress', {
-              'stageKey': 'rook',
-              'levelId': 1,
-              'score': 500,
-              'lastModified': DateTime.now().toIso8601String(),
-            });
-          },
-        ),
-      );
-      await v7.close();
+      final first = await openAppDatabase(databaseFactoryFfi, path);
+      await first.insert('learn_progress', {
+        'stageKey': 'rook',
+        'levelId': 1,
+        'score': 3,
+        'lastModified': now,
+      });
+      await first.insert('http_log', {
+        'httpLogId': '1',
+        'requestDateTime': now,
+        'requestMethod': 'GET',
+        'requestUrl': 'https://lishogi.org/api/account',
+        'lastModified': now,
+      });
+      await first.close();
 
       final db = await openAppDatabase(databaseFactoryFfi, path);
       addTearDown(db.close);
 
-      expect(await db.getVersion(), 9);
       expect(await db.query('learn_progress'), hasLength(1));
-      await db.insert('practice_progress', {
-        'chapterId': 'dW7KIuoY',
-        'nbMoves': 3,
-        'lastModified': DateTime.now().toIso8601String(),
-      });
-      expect(await db.query('practice_progress'), hasLength(1));
+      expect(await db.query('http_log'), hasLength(1));
     });
-  });
 
-  group('App database v9', () {
-    test(
-      'an upgrade from v8 adds the cache and size columns to the http log and keeps entries',
-      () async {
-        final dir = await Directory.systemTemp.createTemp('db_upgrade');
-        addTearDown(() => dir.delete(recursive: true));
-        final path = '${dir.path}/app.db';
+    test('deletes old games when it is opened', () async {
+      final dir = await Directory.systemTemp.createTemp('db_ttl');
+      addTearDown(() => dir.delete(recursive: true));
+      final path = '${dir.path}/app.db';
 
-        final v8 = await databaseFactoryFfi.openDatabase(
-          path,
-          options: OpenDatabaseOptions(
-            version: 8,
-            onCreate: (db, version) async {
-              await db.execute(
-                'CREATE TABLE http_log(id INTEGER PRIMARY KEY AUTOINCREMENT, '
-                'httpLogId TEXT NOT NULL UNIQUE, requestDateTime TEXT NOT NULL, '
-                'requestMethod TEXT NOT NULL, requestUrl TEXT NOT NULL, responseCode INTEGER, '
-                'responseDateTime TEXT, lastModified TEXT NOT NULL, errorMessage TEXT)',
-              );
-              await db.insert('http_log', {
-                'httpLogId': '1',
-                'requestDateTime': DateTime.now().toIso8601String(),
-                'requestMethod': 'GET',
-                'requestUrl': 'https://lichess.org/api/account',
-                'lastModified': DateTime.now().toIso8601String(),
-              });
-            },
-          ),
-        );
-        await v8.close();
+      final first = await openAppDatabase(databaseFactoryFfi, path);
+      for (final (id, date) in [
+        ('old', DateTime.now().subtract(gameTTL + const Duration(days: 1))),
+        ('new', DateTime.now()),
+      ]) {
+        await first.insert('game', {
+          'gameId': id,
+          'userId': 'user',
+          'data': '{}',
+          'lastModified': date.toIso8601String(),
+        });
+      }
+      await first.close();
 
-        final db = await openAppDatabase(databaseFactoryFfi, path);
-        addTearDown(db.close);
+      final db = await openAppDatabase(databaseFactoryFfi, path);
+      addTearDown(db.close);
 
-        expect(await db.getVersion(), 9);
-        final rows = await db.query('http_log');
-        expect(rows, hasLength(1));
-        expect(rows.single, containsPair('cache', null));
-        expect(rows.single, containsPair('responseSize', null));
-      },
-    );
+      expect((await db.query('game')).map((row) => row['gameId']), ['new']);
+    });
   });
 }

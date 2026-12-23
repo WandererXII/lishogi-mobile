@@ -22,11 +22,6 @@ const _bobby = AuthUser(
   user: LightUser(id: UserId('bobby'), name: 'Bobby'),
 );
 
-const _flaired = AuthUser(
-  token: 'flairedToken',
-  user: LightUser(id: UserId('flaired'), name: 'Flaired', flair: 'nature.seedling'),
-);
-
 Future<Widget> _makeApp(WidgetTester tester) async {
   final app = await makeTestProviderScopeApp(
     tester,
@@ -90,13 +85,13 @@ void main() {
     expect(find.text('Bobby'), findsOneWidget);
   });
 
-  testWidgets('shows the flair of the signed in account while the account request loads', (
+  testWidgets('shows the initials of the signed in account while the account request loads', (
     tester,
   ) async {
     final app = await makeTestProviderScopeApp(
       tester,
       home: Scaffold(appBar: AppBar(actions: const [AccountMenuButton()])),
-      authUser: _flaired,
+      authUser: _bobby,
       overrides: {
         httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
           return FakeHttpClientFactory(
@@ -109,8 +104,8 @@ void main() {
                 return Future.delayed(
                   const Duration(seconds: 1),
                   () => http.Response(
-                    '{id:flaired,username:Flaired,createdAt:1290415680000,'
-                    'seenAt:1290415680000,perfs:{}}',
+                    '{"id":"bobby","username":"Bobby","createdAt":1290415680000,'
+                    '"seenAt":1290415680000,"perfs":{}}',
                     200,
                   ),
                 );
@@ -126,9 +121,7 @@ void main() {
     await tester.pump();
 
     expect(
-      find.byWidgetPredicate(
-        (widget) => widget is AccountAvatar && widget.flair == 'nature.seedling',
-      ),
+      find.byWidgetPredicate((widget) => widget is AccountAvatar && widget.initials == 'B'),
       findsOneWidget,
     );
 

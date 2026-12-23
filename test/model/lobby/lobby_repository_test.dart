@@ -1,7 +1,9 @@
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/lobby/correspondence_seek.dart';
 import 'package:lichess_mobile/src/model/lobby/lobby_repository.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -28,6 +30,16 @@ void main() {
       expect(data, isA<IList<CorrespondenceSeek>>());
       expect(data.length, 2);
       expect(data[0].id, const GameId('OIBZi6bn'));
+      expect(data[0].variant, Variant.standard);
+      expect(data[0].side, Side.gote);
+      expect(data[0].days, isNull);
+      expect(data[0].handicapSfen, isNull);
+      expect(data[1].side, isNull);
+      expect(data[1].days, 5);
+      expect(
+        data[1].handicapSfen,
+        'lnsgkgsn1/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
+      );
     });
   });
 }
@@ -35,33 +47,23 @@ void main() {
 const seeksResponse = '''
 [
     {
-        "color": "black",
+        "color": "gote",
         "id": "OIBZi6bn",
         "mode": 0,
-        "perf": {
-            "key": "chess960"
-        },
+        "perf": "correspondence",
         "provisional": true,
         "rating": 1500,
-        "username": "veloce",
-        "variant": {
-            "key": "chess960"
-        }
+        "username": "veloce"
     },
     {
-        "color": "",
         "days": 5,
         "id": "48DixX1Z",
         "mode": 0,
-        "perf": {
-            "key": "correspondence"
-        },
+        "perf": "correspondence",
         "provisional": true,
         "rating": 1500,
         "username": "chabrot",
-        "variant": {
-            "key": "standard"
-        }
+        "handicap": "lnsgkgsn1/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1"
     }
 ]
 ''';

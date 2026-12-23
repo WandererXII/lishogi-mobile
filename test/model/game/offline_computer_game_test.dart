@@ -1,57 +1,59 @@
 import 'dart:convert';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/offline_computer_game.dart';
 
-/// A saved game as it was serialised before there was more than one engine to play against.
-final legacyGameJson = {
+final _gameJson = {
   'id': 'ocg_deadbeef',
   'meta': {
     'createdAt': '2026-08-01T12:00:00.000',
     'rated': false,
     'variant': 'standard',
-    'speed': 'classical',
-    'perf': 'classical',
+    'perf': 'realTime',
   },
-  'initialFen': null,
+  'initialSfen': null,
   'status': 'started',
-  'steps': '[{"fen":"$kInitialFEN","rule":"chess","uci":null,"san":null}]',
-  'playerSide': 'white',
+  'steps': '[{"sfen":"$kInitialSfen","rule":"shogi","usi":null}]',
+  'playerSide': 'sente',
   'stockfishLevel': 'level7',
   'casual': true,
   'practiceMode': false,
 };
 
+OfflineComputerGame _saveAndLoad(OfflineComputerGame game) =>
+    OfflineComputerGame.fromJson(jsonDecode(jsonEncode(game.toJson())) as Map<String, dynamic>);
+
 void main() {
   group('OfflineComputerGame', () {
-    test('reads the opponent of a game saved before Maia existed', () {
-      final game = OfflineComputerGame.fromJson({...legacyGameJson});
-
-      // The level the game was being played at is worth more than a clean schema.
-      expect(game.opponentSpec, const StockfishOpponentSpec(StockfishLevel.level7));
+    test('round-trips the level of the opponent', () {
+      final game = OfflineComputerGame.fromJson({..._gameJson});
+      expect(game.stockfishLevel, StockfishLevel.level7);
+      expect(_saveAndLoad(game).stockfishLevel, StockfishLevel.level7);
     });
 
-    test('round-trips a Maia opponent', () {
-      final game = OfflineComputerGame.fromJson({
-        ...legacyGameJson,
-        'opponentSpec': const {'type': 'maia', 'rating': 'maia1900'},
-      });
-
-      expect(game.opponentSpec, const MaiaOpponentSpec(MaiaRating.maia1900));
-      final saved = jsonDecode(jsonEncode(game.toJson())) as Map<String, dynamic>;
-      expect(
-        OfflineComputerGame.fromJson(saved).opponentSpec,
-        const MaiaOpponentSpec(MaiaRating.maia1900),
-      );
+    test('round-trips a clock with byoyomi periods', () {
+      const config = ClockConfig(600, byoyomi: 30, periods: 3);
+      final game = OfflineComputerGame.fromJson({..._gameJson});
+      final timed = game.copyWith(meta: game.meta.copyWith(clock: clockMetaOf(config)));
+      final saved = _saveAndLoad(timed);
+      expect(saved.clockConfig, config);
+      expect(saved.clockConfig.periods, 3);
     });
 
-    test('names the engine player after the engine it is', () {
-      expect(
-        enginePlayerFor(const StockfishOpponentSpec(StockfishLevel.level1)).user?.name,
-        'Stockfish level 1',
-      );
-      expect(enginePlayerFor(const MaiaOpponentSpec(MaiaRating.maia1100)).user?.name, 'Maia 1100');
+    test('names the engine player after its level', () {
+      expect(enginePlayerFor(StockfishLevel.level1).user?.name, StockfishLevel.level1.displayName);
+      expect(StockfishLevel.level1.displayName, contains('level 1'));
+    });
+
+    test('the human player sits on the chosen side', () {
+      final game = OfflineComputerGame.fromJson({..._gameJson, 'playerSide': 'gote'});
+      expect(game.youAre, Side.gote);
+      expect(game.gote, game.humanPlayer);
+      expect(game.sente, game.enginePlayer);
     });
   });
 }

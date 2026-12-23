@@ -17,7 +17,7 @@ void main() {
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(const StockfishSpec.light()),
+        engineProvider(kEngineSpec),
         (_, _) {},
       );
 
@@ -30,7 +30,7 @@ void main() {
 
       // The engine did start — the create was already in flight and nothing cancels it — so it
       // must have been quit. An engine left running here holds its native slot for the rest of the
-      // process's life, and every later engine of that flavour is refused.
+      // process's life, and every later engine is refused.
       expect(fakeEngine.startCount, 1);
       expect(fakeEngine.quitCount, 1);
       expect(fakeEngine.isRunning, isFalse);
@@ -42,10 +42,10 @@ void main() {
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(const StockfishSpec.light()),
+        engineProvider(kEngineSpec),
         (_, _) {},
       );
-      await container.read(engineProvider(const StockfishSpec.light()).future);
+      await container.read(engineProvider(kEngineSpec).future);
       subscription.close();
 
       await pumpEventQueue();
@@ -63,10 +63,10 @@ void main() {
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(const StockfishSpec.light()),
+        engineProvider(kEngineSpec),
         (_, _) {},
       );
-      await container.read(engineProvider(const StockfishSpec.light()).future);
+      await container.read(engineProvider(kEngineSpec).future);
 
       // Watched for longer than the window: a timer started when the engine was built would have
       // fired by now, and the engine would be quit the moment its last watcher went away.
@@ -85,38 +85,27 @@ void main() {
       expect(fakeEngine.isRunning, isFalse);
     });
 
-    test('an engine on another slot starts without waiting for an unwatched one to exit', () async {
+    test('a watcher that comes back inside the dispose window gets the same engine', () async {
       fakeEngine = FakeEngine();
       final container = await makeContainer();
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(const StockfishSpec.light()),
+        engineProvider(kEngineSpec),
         (_, _) {},
       );
-      await container.read(engineProvider(const StockfishSpec.light()).future);
+      final engine = await container.read(engineProvider(kEngineSpec).future);
       subscription.close();
       await pumpEventQueue();
-      expect(fakeEngine.isRunning, isTrue, reason: 'still inside its dispose window');
 
-      final other = container.listen<AsyncValue<Engine>>(
-        engineProvider(const StockfishSpec.fairy()),
-        (_, _) {},
-      );
+      final other = container.listen<AsyncValue<Engine>>(engineProvider(kEngineSpec), (_, _) {});
       addTearDown(other.close);
-      await container.read(engineProvider(const StockfishSpec.fairy()).future);
+      expect(await container.read(engineProvider(kEngineSpec).future), same(engine));
 
-      // The budget sizes a table for each of `kMaxResidentEngines`, so an engine waiting out its
-      // window is left to it: it is one table more than that for as long as the window lasts, and
-      // nothing about the new engine waits on it.
-      expect(fakeEngine.quitCount, 0);
-      expect(fakeEngine.sessions.length, 2);
-
-      // It still goes when its own window ends.
+      // Watched again, it outlives the window of its first watcher.
       await Future<void>.delayed(kEngineDisposeDelay + const Duration(milliseconds: 50));
-      await pumpEventQueue();
-      expect(fakeEngine.quitCount, 1);
-      expect(fakeEngine.sessions.single.spec, const StockfishSpec.fairy());
+      expect(fakeEngine.startCount, 1);
+      expect(fakeEngine.quitCount, 0);
     });
   });
 }

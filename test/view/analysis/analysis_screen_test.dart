@@ -1,49 +1,54 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:chessground/chessground.dart';
-import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_mixin.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
-import 'package:lichess_mobile/src/model/game/game.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
+import 'package:lichess_mobile/src/model/ui_events.dart';
 import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
+import 'package:lichess_mobile/src/view/analysis/tree_view.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
 import 'package:lichess_mobile/src/view/more/more_tab_screen.dart';
+import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
+import 'package:lichess_mobile/src/view/over_the_board/over_the_board_screen.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/move_times_chart.dart';
-import 'package:lichess_mobile/src/widgets/pgn.dart';
-import 'package:lichess_mobile/src/widgets/pockets.dart';
+import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/variations_bar.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../../model/engine/fake_engine.dart';
+import '../../model/game/round_example_data.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
+import '../../tree_helpers.dart';
 import '../engine/test_engine_app.dart';
 
 void main() {
-  // ignore: avoid_dynamic_calls
-  final sanMoves = jsonDecode(gameResponse)['moves'] as String;
+  final usiMoves = (jsonDecode(analysedGameResponse) as Map<String, dynamic>)['moves'] as String;
 
   tearDown(() {
     clearSavedStandaloneAnalysis();
@@ -54,10 +59,10 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: const StringId('standalone'),
-            orientation: Side.white,
-            pgn: sanMoves,
+            orientation: Side.sente,
+            usiLine: usiMoves,
             isComputerAnalysisAllowed: false,
             variant: Variant.standard,
           ),
@@ -65,9 +70,9 @@ void main() {
       );
 
       await tester.pumpWidget(app);
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(getBoardPieces(tester).length, 25);
-      final currentMove = find.textContaining('Qe1#');
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(getBoardPieces(tester).length, 37);
+      final currentMove = find.textContaining('S*42');
       expect(currentMove, findsOneWidget);
       expect(
         tester
@@ -81,10 +86,10 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: const StringId('standalone'),
-            orientation: Side.white,
-            pgn: sanMoves,
+            orientation: Side.sente,
+            usiLine: usiMoves,
             isComputerAnalysisAllowed: false,
             variant: Variant.standard,
           ),
@@ -111,10 +116,10 @@ void main() {
 
     group('board size toggle', () {
       AnalysisScreen makeScreen() => AnalysisScreen(
-        options: AnalysisOptions.pgn(
+        options: AnalysisOptions.line(
           id: const StringId('standalone'),
-          orientation: Side.white,
-          pgn: sanMoves,
+          orientation: Side.sente,
+          usiLine: usiMoves,
           isComputerAnalysisAllowed: false,
           variant: Variant.standard,
         ),
@@ -131,7 +136,7 @@ void main() {
         expect(toggleButton, findsOneWidget);
         expect(tester.widget<BoardSizeToggleButton>(toggleButton).smallBoard, isFalse);
         expect(find.byIcon(CupertinoIcons.chevron_up), findsOneWidget);
-        final fullBoardSize = tester.getSize(find.byType(Chessboard)).width;
+        final fullBoardSize = tester.getSize(find.byType(Shogiboard)).width;
 
         await tester.tap(toggleButton);
         await tester.pumpAndSettle();
@@ -139,7 +144,7 @@ void main() {
         expect(tester.widget<BoardSizeToggleButton>(toggleButton).smallBoard, isTrue);
         expect(find.byIcon(CupertinoIcons.chevron_down), findsOneWidget);
         expect(
-          tester.getSize(find.byType(Chessboard)).width,
+          tester.getSize(find.byType(Shogiboard)).width,
           moreOrLessEquals(fullBoardSize * kSmallBoardScale),
         );
 
@@ -147,7 +152,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(tester.widget<BoardSizeToggleButton>(toggleButton).smallBoard, isFalse);
-        expect(tester.getSize(find.byType(Chessboard)).width, moreOrLessEquals(fullBoardSize));
+        expect(tester.getSize(find.byType(Shogiboard)).width, moreOrLessEquals(fullBoardSize));
       }, variant: kPlatformVariant);
 
       testWidgets('is not shown in landscape', (tester) async {
@@ -159,7 +164,7 @@ void main() {
         await tester.pumpWidget(app);
         await tester.pumpAndSettle();
 
-        expect(find.byType(Chessboard), findsOneWidget);
+        expect(find.byType(Shogiboard), findsOneWidget);
         expect(toggleButton, findsNothing);
       }, variant: kPlatformVariant);
     });
@@ -168,10 +173,10 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: const StringId('standalone'),
-            orientation: Side.white,
-            pgn: sanMoves,
+            orientation: Side.sente,
+            usiLine: usiMoves,
             isComputerAnalysisAllowed: false,
             variant: Variant.standard,
           ),
@@ -195,7 +200,7 @@ void main() {
       await tester.tap(find.byKey(const Key('goto-previous')));
       await tester.pumpAndSettle();
 
-      final currentMove = find.textContaining('Kc1');
+      final currentMove = find.textContaining('P*52');
       expect(mate, findsNothing);
       expect(currentMove, findsOneWidget);
       expect(
@@ -210,65 +215,68 @@ void main() {
       expect(mate, findsOneWidget);
     });
     testWidgets('displays the clocks of a game played with a time control', (tester) async {
-      const pgn =
-          '[White "white"]\n'
-          '[Black "black"]\n'
-          '[TimeControl "300+3"]\n\n'
-          '1. e4 { [%clk 0:05:01] } e5 { [%clk 0:05:02] } '
-          '2. Nf3 { [%clk 0:04:55] } Nc6 { [%clk 0:04:50] } *';
+      const clocks = IListConst([
+        Duration(minutes: 4, seconds: 59),
+        Duration(minutes: 4, seconds: 58),
+        Duration(minutes: 4, seconds: 55),
+        Duration(minutes: 4, seconds: 48),
+      ]);
 
       final app = await makeTestProviderScopeApp(
         tester,
         home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: StringId('otb_test'),
-            orientation: Side.white,
-            pgn: pgn,
+            orientation: Side.sente,
+            usiLine: 'startpos moves 7g7f 3c3d 2g2f 8c8d',
             isComputerAnalysisAllowed: false,
             variant: Variant.standard,
+            clocks: clocks,
+            clockConfig: ClockConfig(300, byoyomi: 30),
           ),
         ),
       );
 
       await tester.pumpWidget(app);
 
-      // The last move is black's, so black shows the clock of that move and white the one it
+      // The last move is gote's, so gote shows the clock of that move and sente the one it
       // still had after its own last move.
-      expect(find.text('04:50'), findsOneWidget);
+      expect(find.text('04:48'), findsOneWidget);
       expect(find.text('04:55'), findsOneWidget);
 
       // Stepping back a move moves both clocks back with it.
       await tester.tap(find.byKey(const Key('goto-previous')));
       await tester.pumpAndSettle();
       expect(find.text('04:55'), findsOneWidget);
-      expect(find.text('05:02'), findsOneWidget);
+      expect(find.text('04:58'), findsOneWidget);
 
-      // At the root neither side has played, so there is nothing to show.
+      // Before the first move both sides have all their time.
       for (var i = 0; i < 3; i++) {
         await tester.tap(find.byKey(const Key('goto-previous')));
         await tester.pumpAndSettle();
       }
-      expect(find.text('05:01'), findsNothing);
-      expect(find.text('05:02'), findsNothing);
+      expect(find.text('05:00'), findsNWidgets(2));
     });
 
     testWidgets('offers a move times chart for a game played with a time control', (tester) async {
-      const pgn =
-          '[White "white"]\n'
-          '[Black "black"]\n'
-          '[TimeControl "300+3"]\n\n'
-          '1. e4 { [%clk 0:05:01] } e5 { [%clk 0:05:02] } '
-          '2. Nf3 { [%clk 0:04:55] } Nc6 { [%clk 0:04:50] } *';
+      const clocks = IListConst([
+        Duration(minutes: 5, seconds: 1),
+        Duration(minutes: 5, seconds: 2),
+        Duration(minutes: 4, seconds: 55),
+        Duration(minutes: 4, seconds: 50),
+      ]);
 
       final app = await makeTestProviderScopeApp(
         tester,
         home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: StringId('otb_test'),
-            orientation: Side.white,
-            pgn: pgn,
+            orientation: Side.sente,
+            usiLine: 'startpos moves 7g7f 3c3d 2g2f 8c8d',
             isComputerAnalysisAllowed: false,
             variant: Variant.standard,
+            clocks: clocks,
+            clockConfig: ClockConfig(300, increment: 3),
           ),
         ),
       );
@@ -280,12 +288,7 @@ void main() {
       await tester.pumpAndSettle();
 
       final chart = tester.widget<MoveTimesChart>(find.byType(MoveTimesChart));
-      expect(chart.params.clocks, const [
-        Duration(minutes: 5, seconds: 1),
-        Duration(minutes: 5, seconds: 2),
-        Duration(minutes: 4, seconds: 55),
-        Duration(minutes: 4, seconds: 50),
-      ]);
+      expect(chart.params.clocks, clocks);
       // Each side's first move is free; after that the increment is part of what was spent.
       expect(chart.params.moveTimes, const [
         Duration.zero,
@@ -299,10 +302,10 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: const StringId('standalone'),
-            orientation: Side.white,
-            pgn: sanMoves,
+            orientation: Side.sente,
+            usiLine: usiMoves,
             isComputerAnalysisAllowed: false,
             variant: Variant.standard,
           ),
@@ -314,194 +317,167 @@ void main() {
       expect(find.byIcon(AnalysisTab.moveTimes.icon), findsNothing);
     });
 
-    testWidgets('Variations bar displays variations and can be tapped', (tester) async {
-      // A PGN where black has two responses to 1. e4 : e5 and c5
-      const pgn = '1. e4 e5 (1... c5)';
-
+    testWidgets('offers no move times chart for a line played with byoyomi', (tester) async {
+      // The time spent in byoyomi cannot be known from the time left.
       final app = await makeTestProviderScopeApp(
         tester,
         home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
-            id: StringId('test-id'),
-            pgn: pgn,
-            orientation: Side.white,
-            variant: Variant.standard,
+          options: AnalysisOptions.line(
+            id: StringId('otb_test'),
+            orientation: Side.sente,
+            usiLine: 'startpos moves 7g7f 3c3d',
             isComputerAnalysisAllowed: false,
-            initialMoveCursor: 0,
+            variant: Variant.standard,
+            clocks: IListConst([Duration(minutes: 5), Duration(minutes: 5)]),
+            clockConfig: ClockConfig(300, byoyomi: 30),
           ),
         ),
       );
 
       await tester.pumpWidget(app);
+
+      expect(find.byIcon(AnalysisTab.moveTimes.icon), findsNothing);
+    });
+
+    testWidgets('plays promotions and drops', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(
+          options: AnalysisOptions.line(
+            id: StringId('drops'),
+            orientation: Side.sente,
+            usiLine: 'startpos moves 7g7f 3c3d',
+            isComputerAnalysisAllowed: false,
+            variant: Variant.standard,
+          ),
+        ),
+      );
+      await tester.pumpWidget(app);
+
+      await playMove(tester, '8h', '2b');
+      await choosePromotion(tester, '2b', promote: true);
+      expect(
+        boardHasPiece(tester, Square.parse('2b')!, const Piece(side: .sente, role: .horse)),
+        isTrue,
+      );
+      expect(find.textContaining('Bx22+'), findsOneWidget);
+
+      await playMove(tester, '3a', '2b');
+      await playDrop(tester, .sente, .bishop, '4e');
+      expect(
+        boardHasPiece(tester, Square.parse('4e')!, const Piece(side: .sente, role: .bishop)),
+        isTrue,
+      );
+      expect(find.textContaining('B*45'), findsOneWidget);
+
+      // The hand of gote is played too, for it is their turn.
+      await playDrop(tester, .gote, .bishop, '5d');
+      expect(find.textContaining('B*54'), findsOneWidget);
+    });
+
+    testWidgets('writes the moves in the preferred notation', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(
+          options: AnalysisOptions.line(
+            id: StringId('notation'),
+            orientation: Side.sente,
+            usiLine: 'startpos moves 7g7f 3c3d 8h2b+ 3a2b',
+            isComputerAnalysisAllowed: false,
+            variant: Variant.standard,
+          ),
+        ),
+      );
+      await tester.pumpWidget(app);
+      await ProviderScope.containerOf(tester.element(find.byType(AnalysisScreen)))
+          .read(accountPreferencesProvider.notifier)
+          .setNotation(MoveNotation.japanese);
       await tester.pumpAndSettle();
 
-      // The bar should not be visible when at the root (the root only has 1 child: 1. e4)
-      // So e5 should only be visible in the notation but not in the variations bar
-      expect(find.text('e5'), findsOneWidget);
+      for (final move in ['７六歩', '３四歩', '２二角成', '同　銀']) {
+        expect(find.textContaining(move), findsOneWidget);
+      }
+    });
+
+    testWidgets('Variations bar displays variations and can be tapped', (tester) async {
+      const options = AnalysisOptions.line(
+        id: StringId('test-id'),
+        usiLine: 'startpos',
+        orientation: Side.sente,
+        variant: Variant.standard,
+        isComputerAnalysisAllowed: false,
+      );
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(options: options),
+      );
+
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+      // Gote has two responses to 7g7f.
+      await playTree(tester, options, '7g7f 3c3d ( 8c8d )');
+      controllerOf(tester, options).userJump(UsiPath.empty);
+      await tester.pumpAndSettle(kFastReplayDebounceDelay);
+
+      // The bar should not be visible when at the root (the root only has 1 child)
+      // So P-34 should only be visible in the notation but not in the variations bar
+      expect(find.text('P-34'), findsOneWidget);
       expect(
-        find.descendant(of: find.byType(VariationsBar), matching: find.text('e4')),
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-76')),
         findsNothing,
       );
 
-      // go next to play 1. e4
+      // go next to play 7g7f
       await tester.tap(find.byKey(const Key('goto-next')));
       await tester.pump();
 
-      // The variations bar should now display both e5 and c5
+      // The variations bar should now display both P-34 and P-84
       expect(find.byType(VariationsBar), findsOneWidget);
       expect(
-        find.descendant(of: find.byType(VariationsBar), matching: find.text('e5')),
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-34')),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: find.byType(VariationsBar), matching: find.text('c5')),
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-84')),
         findsOneWidget,
       );
 
-      // Tap the 'c5' variation in the VariationsBar
-      await tester.tap(find.descendant(of: find.byType(VariationsBar), matching: find.text('c5')));
+      // Tap the P-84 variation in the VariationsBar
+      await tester.tap(
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-84')),
+      );
       await tester.pump();
 
-      // Verify that the tree successfully jumped to c5
-      expect(boardHasPiece(tester, Square.c5, Piece.blackPawn), isTrue);
+      // Verify that the tree successfully jumped to 8c8d
+      expect(boardHasPiece(tester, Square.parse('8d')!, gotePawn), isTrue);
       await tester.tap(find.byKey(const Key('goto-previous')));
       await tester.pump();
-      // The variations bar should now display both e5 and c5 again
+      // The variations bar should now display both P-34 and P-84 again
       expect(find.byType(VariationsBar), findsOneWidget);
       expect(
-        find.descendant(of: find.byType(VariationsBar), matching: find.text('e5')),
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-34')),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: find.byType(VariationsBar), matching: find.text('c5')),
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-84')),
         findsOneWidget,
       );
-      //pressing next should play the mainline move e5, not c5
+      //pressing next should play the mainline move 3c3d, not 8c8d
       await tester.tap(find.byKey(const Key('goto-next')));
       await tester.pump();
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
-    });
-
-    testWidgets('change variant in standalone analysis', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(options: AnalysisOptions.standalone(variant: Variant.standard)),
-      );
-
-      await tester.pumpWidget(app);
-
-      expect(find.byType(PocketsMenu), findsNothing);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-
-      expect(find.text('Variant'), findsOneWidget);
-
-      await tester.tap(find.text('Variant'));
-      await tester.pumpAndSettle(); // wait for dialog to open
-
-      expect(find.textContaining('Standard'), findsNWidgets(2)); // title and description
-      expect(find.textContaining('Chess960'), findsNothing);
-      expect(find.textContaining('From Position'), findsNothing);
-      expect(find.textContaining('Antichess'), findsOneWidget);
-      expect(find.textContaining('King of the Hill'), findsOneWidget);
-      expect(find.textContaining('Three-Check'), findsOneWidget);
-      expect(find.textContaining('Atomic'), findsOneWidget);
-      expect(find.textContaining('Horde'), findsOneWidget);
-      expect(find.textContaining('Racing Kings'), findsOneWidget);
-      expect(find.textContaining('Crazyhouse'), findsOneWidget);
-
-      await tester.ensureVisible(find.textContaining('Horde')); // scroll if needed
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('Horde'));
-      await tester.pumpAndSettle(); // wait for dialog to close and new variant to be loaded
-
-      expect(find.byType(PocketsMenu), findsNothing);
-
-      // Horde starting position should be loaded:
-      expect(boardHasPiece(tester, Square.b5, Piece.whitePawn), isTrue);
-
-      // Change to crazhouse, pockets should be displayed:
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-      await tester.tap(find.text('Variant'));
-      await tester.pumpAndSettle(); // wait for dialog to open
-      await tester.ensureVisible(find.textContaining('Crazyhouse')); // scroll if needed
-      await tester.pumpAndSettle();
-      await tester.tap(find.textContaining('Crazyhouse'));
-      await tester.pumpAndSettle(); // wait for dialog to close and new variant to be loaded
-
-      // One for white, one for black
-      expect(find.byType(PocketsMenu), findsNWidgets(2));
-    });
-
-    testWidgets('Cannot change variant in PGN analysis', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
-            id: StringId('standalone'),
-            pgn: '',
-            isComputerAnalysisAllowed: false,
-            orientation: Side.white,
-            variant: Variant.standard,
-          ),
-        ),
-      );
-
-      await tester.pumpWidget(app);
-
-      expect(find.byType(PocketsMenu), findsNothing);
-
-      await tester.tap(find.bySemanticsLabel('Menu'));
-      await tester.pumpAndSettle(); // wait for menu to open
-
-      expect(find.text('Variant'), findsNothing);
-    });
-
-    testWidgets('Crazyhouse support DropMoves for both sides', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
-            id: StringId('standalone'),
-            orientation: Side.white,
-            pgn: '''
-              [Variant "Crazyhouse"]
-              [FEN "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR[] w KQkq - 0 1"]
-              1. e4 d5 2. exd5 Qxd5
-            ''',
-            isComputerAnalysisAllowed: false,
-            variant: Variant.crazyhouse,
-          ),
-        ),
-      );
-
-      await tester.pumpWidget(app);
-
-      expect(find.byType(PocketsMenu), findsNWidgets(2));
-
-      await playDropMove(tester, Side.white, Role.pawn, 'a4');
-      expect(boardHasPiece(tester, Square.a4, Piece.whitePawn), isTrue);
-
-      // Illegal drop move for black, should not be played
-      await playDropMove(tester, Side.black, Role.queen, 'h5');
-      expect(boardHasPiece(tester, Square.h5, Piece.blackQueen), isFalse);
-
-      await playDropMove(tester, Side.black, Role.pawn, 'h5');
-      expect(boardHasPiece(tester, Square.h5, Piece.blackPawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
     });
 
     testWidgets('Continue against computer', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: StringId('standalone'),
-            orientation: Side.white,
-            pgn: '',
+            orientation: Side.sente,
+            usiLine: 'startpos',
             isComputerAnalysisAllowed: true,
-            variant: Variant.atomic,
+            variant: Variant.standard,
           ),
         ),
       );
@@ -513,22 +489,21 @@ void main() {
       await tester.tap(find.text('Continue from here'));
       await tester.pumpAndSettle(); // wait for dialog to open
 
-      await tester.tap(find.text('Play against computer'));
+      await tester.tap(find.text('Play with the computer'));
       await tester.pumpAndSettle(); // wait for play menu to open
-      // Variant we set previously should be preselected
-      expect(find.textContaining('Atomic'), findsOneWidget);
+      expect(find.byType(OfflineComputerGameScreen), findsOneWidget);
     });
 
     testWidgets('Continue OTB', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: StringId('standalone'),
-            orientation: Side.white,
-            pgn: '',
+            orientation: Side.sente,
+            usiLine: 'startpos',
             isComputerAnalysisAllowed: true,
-            variant: Variant.atomic,
+            variant: Variant.standard,
           ),
         ),
       );
@@ -542,16 +517,15 @@ void main() {
 
       await tester.tap(find.text('Over the board'));
       await tester.pumpAndSettle(); // wait for play menu to open
-      // Variant we set previously should be preselected
-      expect(find.text('Atomic'), findsOneWidget);
+      expect(find.byType(OverTheBoardScreen), findsOneWidget);
     });
   });
 
   group('Analysis Tree View', () {
     Future<void> buildTree(
       WidgetTester tester,
-      String pgn,
-      PgnTreeDisplayMode displayMode, {
+      String tree,
+      GameTreeDisplayMode displayMode, {
       AnalysisOptions? options,
       MockClient? mockClient,
     }) async {
@@ -560,24 +534,14 @@ void main() {
         defaultPreferences: {
           PrefCategory.analysis.storageKey: jsonEncode(
             AnalysisPrefs.defaults
-                .copyWith(inlineNotation: displayMode == PgnTreeDisplayMode.inlineNotation)
+                .copyWith(inlineNotation: displayMode == GameTreeDisplayMode.inlineNotation)
                 .toJson(),
           ),
           PrefCategory.engineEvaluation.storageKey: jsonEncode(
             EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
           ),
         },
-        home: AnalysisScreen(
-          options:
-              options ??
-              AnalysisOptions.pgn(
-                id: const StringId('standalone'),
-                orientation: Side.white,
-                pgn: pgn,
-                isComputerAnalysisAllowed: false,
-                variant: Variant.standard,
-              ),
-        ),
+        home: AnalysisScreen(options: options ?? _lineOptions),
         overrides: {
           if (mockClient != null)
             lichessClientProvider: lichessClientProvider.overrideWith((ref) {
@@ -587,6 +551,11 @@ void main() {
       );
 
       await tester.pumpWidget(app);
+      if (options == null) {
+        await tester.pump();
+        await playTree(tester, _lineOptions, tree);
+        await tester.pumpAndSettle(kFastReplayDebounceDelay);
+      }
     }
 
     Text parentText(WidgetTester tester, String move) {
@@ -611,32 +580,36 @@ void main() {
       }
     }
 
-    group('PgnTreeDisplayMode.inlineNotation', () {
+    group('GameTreeDisplayMode.inlineNotation', () {
       testWidgets('inline notation displays short sideline as inline', (tester) async {
-        await buildTree(
-          tester,
-          '1. e4 e5 (1... d5 2. exd5) 2. Nf3 *',
-          PgnTreeDisplayMode.inlineNotation,
-        );
+        await buildTree(tester, '7g7f 3c3d ( 8c8d 2g2f ) 6g6f', GameTreeDisplayMode.inlineNotation);
 
-        final mainline = find.ancestor(of: find.text('1. e4'), matching: find.byType(Text));
+        final mainline = find.ancestor(of: find.text('1. P-76'), matching: find.byType(Text));
         expect(mainline, findsOneWidget);
 
-        expectSameLine(tester, ['1. e4', 'e5', '1… d5', '2. exd5', '2. Nf3']);
+        expectSameLine(tester, ['1. P-76', '2. P-34', '2. P-84', '3. P-26', '3. P-66']);
       });
 
       testWidgets('inline notation displays long sideline on its own line', (tester) async {
         await buildTree(
           tester,
-          '1. e4 e5 (1... d5 2. exd5 Qxd5 3. Nc3 Qd8 4. d4 Nf6) 2. Nc3 *',
-          PgnTreeDisplayMode.inlineNotation,
+          '7g7f 3c3d ( 8c8d 2g2f 4c4d 2f2e 4a3b 7i6h 7a6b ) 6g6f',
+          GameTreeDisplayMode.inlineNotation,
         );
 
-        expectSameLine(tester, ['1. e4', 'e5']);
-        expectSameLine(tester, ['1… d5', '2. exd5', 'Qxd5', '3. Nc3', 'Qd8', '4. d4', 'Nf6']);
-        expectSameLine(tester, ['2. Nc3']);
+        expectSameLine(tester, ['1. P-76', '2. P-34']);
+        expectSameLine(tester, [
+          '2. P-84',
+          '3. P-26',
+          '4. P-44',
+          '5. P-25',
+          '6. G-32',
+          '7. S-68',
+          '8. S-62',
+        ]);
+        expectSameLine(tester, ['3. P-66']);
 
-        expectDifferentLines(tester, ['1. e4', '1… d5', '2. Nc3']);
+        expectDifferentLines(tester, ['1. P-76', '2. P-84', '3. P-66']);
       });
 
       testWidgets('inline notation displays sideline with branching on its own line', (
@@ -644,62 +617,55 @@ void main() {
       ) async {
         await buildTree(
           tester,
-          '1. e4 e5 (1... d5 2. exd5 (2. Nc3)) *',
-          PgnTreeDisplayMode.inlineNotation,
+          '7g7f 3c3d ( 8c8d 2g2f ( 9g9f ) )',
+          GameTreeDisplayMode.inlineNotation,
         );
 
-        expectSameLine(tester, ['1. e4', 'e5']);
+        expectSameLine(tester, ['1. P-76', '2. P-34']);
 
         // 2nd branch is rendered inline again
-        expectSameLine(tester, ['1… d5', '2. exd5', '2. Nc3']);
+        expectSameLine(tester, ['2. P-84', '3. P-26', '3. P-96']);
 
-        expectDifferentLines(tester, ['1. e4', '1… d5']);
+        expectDifferentLines(tester, ['1. P-76', '2. P-84']);
       });
 
       testWidgets('multiple sidelines', (tester) async {
         await buildTree(
           tester,
-          '1. e4 e5 (1... d5 2. exd5) (1... Nf6 2. e5) 2. Nf3 Nc6 (2... a5) *',
-          PgnTreeDisplayMode.inlineNotation,
+          '7g7f 3c3d ( 8c8d 2g2f ) ( 5c5d 4g4f ) 6g6f 4c4d ( 1c1d )',
+          GameTreeDisplayMode.inlineNotation,
         );
 
-        expectSameLine(tester, ['1. e4', 'e5']);
-        expectSameLine(tester, ['1… d5', '2. exd5']);
-        expectSameLine(tester, ['1… Nf6', '2. e5']);
-        expectSameLine(tester, ['2. Nf3', 'Nc6', '2… a5']);
+        expectSameLine(tester, ['1. P-76', '2. P-34']);
+        expectSameLine(tester, ['2. P-84', '3. P-26']);
+        expectSameLine(tester, ['2. P-54', '3. P-46']);
+        expectSameLine(tester, ['3. P-66', '4. P-44', '4. P-14']);
 
-        expectDifferentLines(tester, ['1. e4', '1… d5', '1… Nf6', '2. Nf3']);
+        expectDifferentLines(tester, ['1. P-76', '2. P-84', '2. P-54', '3. P-66']);
       });
 
-      testWidgets('collapses lines with nesting > 2', (tester) async {
+      testWidgets('collapses and expands variations', (tester) async {
         await buildTree(
           tester,
-          '1. e4 e5 (1... d5 2. Nc3 (2. h4 h5 (2... Nc6 3. d3) (2... Qd7))) *',
-          PgnTreeDisplayMode.inlineNotation,
+          '7g7f 3c3d ( 8c8d 2g2f ( 9g9f 4c4d ( 1c1d 1g1f ) ( 5c5d ) ) )',
+          GameTreeDisplayMode.inlineNotation,
         );
 
-        expectSameLine(tester, ['1. e4', 'e5']);
-        expectSameLine(tester, ['1… d5']);
-        expectSameLine(tester, ['2. Nc3']);
-        expectSameLine(tester, ['2. h4']);
+        void expectExpanded() {
+          expectSameLine(tester, ['1. P-76', '2. P-34']);
+          expectSameLine(tester, ['2. P-84']);
+          expectSameLine(tester, ['3. P-26']);
+          expectSameLine(tester, ['3. P-96']);
+          expectSameLine(tester, ['4. P-44']);
+          expectSameLine(tester, ['4. P-14', '5. P-16']);
+          expectSameLine(tester, ['4. P-54']);
+          expectDifferentLines(tester, ['3. P-96', '4. P-44', '4. P-14', '4. P-54']);
+        }
 
-        expect(find.text('2… h5'), findsNothing);
-        expect(find.text('2… Nc6'), findsNothing);
-        expect(find.text('3. d3'), findsNothing);
-        expect(find.text('2… Qd7'), findsNothing);
+        expectExpanded();
+        expect(find.byIcon(Icons.add_box), findsNothing);
 
-        // sidelines with nesting > 2 are collapsed -> expand them
-        expect(find.byIcon(Icons.add_box), findsOneWidget);
-
-        await tester.tap(find.byIcon(Icons.add_box));
-        await tester.pumpAndSettle();
-
-        expectSameLine(tester, ['2… h5']);
-        expectSameLine(tester, ['2… Nc6', '3. d3']);
-        expectSameLine(tester, ['2… Qd7']);
-
-        final d3 = find.text('3. d3');
-        await tester.longPress(d3);
+        await tester.longPress(find.text('5. P-16'));
         await tester.pumpAndSettle();
 
         await tester.tap(find.text('Collapse variations'));
@@ -707,13 +673,18 @@ void main() {
         // need to wait for current move change debounce delay
         await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
-        // Sidelines should be collapsed again
         expect(find.byIcon(Icons.add_box), findsOneWidget);
+        expectSameLine(tester, ['3. P-96']);
+        expect(find.text('4. P-44'), findsNothing);
+        expect(find.text('4. P-14'), findsNothing);
+        expect(find.text('5. P-16'), findsNothing);
+        expect(find.text('4. P-54'), findsNothing);
 
-        expect(find.text('2… h5'), findsNothing);
-        expect(find.text('2… Nc6'), findsNothing);
-        expect(find.text('3. d3'), findsNothing);
-        expect(find.text('2… Qd7'), findsNothing);
+        await tester.tap(find.byIcon(Icons.add_box));
+        await tester.pumpAndSettle();
+
+        expect(find.byIcon(Icons.add_box), findsNothing);
+        expectExpanded();
       });
 
       testWidgets('Expanding one line does not expand the following one (regression test)', (
@@ -721,28 +692,28 @@ void main() {
       ) async {
         /// Will be rendered as:
         /// -------------------
-        /// 1. e4 e5
-        /// |- 1... d5 2. Nf3 (2.Nc3)
-        /// 2. Nf3
-        /// |- 2. a4 d5 (2... f5)
+        /// 1. P-76 2. P-34
+        /// |- 2. P-84 3. P-26 (3. P-16)
+        /// 3. P-66
+        /// |- 3. P-96 4. P-44 (4. P-14)
         /// -------------------
         await buildTree(
           tester,
-          '1. e4 e5 (1... d5 2. Nf3 (2. Nc3)) 2. Nf3 (2. a4 d5 (2... f5))',
-          PgnTreeDisplayMode.inlineNotation,
+          '7g7f 3c3d ( 8c8d 2g2f ( 1g1f ) ) 6g6f ( 9g9f 4c4d ( 1c1d ) )',
+          GameTreeDisplayMode.inlineNotation,
         );
 
         expect(find.byIcon(Icons.add_box), findsNothing);
 
         // Collapse both lines
-        await tester.longPress(find.text('1… d5'));
+        await tester.longPress(find.text('2. P-84'));
         await tester.pumpAndSettle(); // wait for context menu to appear
         await tester.tap(find.text('Collapse variations'));
 
         // wait for dialog to close and tree to refresh
         await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
-        await tester.longPress(find.text('2. a4'));
+        await tester.longPress(find.text('3. P-96'));
         await tester.pumpAndSettle(); // wait for context menu to appear
         await tester.tap(find.text('Collapse variations'));
 
@@ -760,33 +731,33 @@ void main() {
         expect(find.byIcon(Icons.add_box), findsOneWidget);
 
         // Second sideline should still be collapsed
-        expect(find.text('2. a4'), findsNothing);
+        expect(find.text('3. P-96'), findsNothing);
       });
 
       testWidgets('subtrees not part of the current mainline part are cached', (tester) async {
         await buildTree(
           tester,
-          '1. e4 e5 (1... d5 2. exd5) (1... Nf6 2. e5) 2. Nf3 Nc6 (2... a5) *',
-          PgnTreeDisplayMode.inlineNotation,
+          '7g7f 3c3d ( 8c8d 2g2f ) ( 5c5d 4g4f ) 6g6f 4c4d ( 1c1d )',
+          GameTreeDisplayMode.inlineNotation,
         );
 
         // will be rendered as:
         // -------------------
-        // 1. e4 e5              <-- first mainline part
-        // |- 1... d5 2. exd5
-        // |- 1... Nf6 2. e5
-        // 2. Nf3 Nc6 (2... a5)  <-- second mainline part
+        // 1. P-76 2. P-34              <-- first mainline part
+        // |- 2. P-84 3. P-26
+        // |- 2. P-54 3. P-46
+        // 3. P-66 4. P-44 (4. P-14)    <-- second mainline part
         //         ^
         //         |
         //         current move
 
-        final firstMainlinePart = parentText(tester, '1. e4');
-        final secondMainlinePart = parentText(tester, '2. Nf3');
+        final firstMainlinePart = parentText(tester, '1. P-76');
+        final secondMainlinePart = parentText(tester, '3. P-66');
 
         expect(
           tester
               .widgetList<InlineMove>(
-                find.ancestor(of: find.textContaining('Nc6'), matching: find.byType(InlineMove)),
+                find.ancestor(of: find.textContaining('P-44'), matching: find.byType(InlineMove)),
               )
               .last
               .isCurrentMove,
@@ -800,7 +771,7 @@ void main() {
         expect(
           tester
               .widgetList<InlineMove>(
-                find.ancestor(of: find.textContaining('Nf3'), matching: find.byType(InlineMove)),
+                find.ancestor(of: find.textContaining('P-66'), matching: find.byType(InlineMove)),
               )
               .last
               .isCurrentMove,
@@ -809,12 +780,12 @@ void main() {
 
         // first mainline part has not changed since the current move is
         // not part of it
-        expect(identical(firstMainlinePart, parentText(tester, '1. e4')), isTrue);
+        expect(identical(firstMainlinePart, parentText(tester, '1. P-76')), isTrue);
 
-        final secondMainlinePartOnMoveNf3 = parentText(tester, '2. Nf3');
+        final secondMainlinePartOnMoveP66 = parentText(tester, '3. P-66');
 
         // second mainline part has changed since the current move is part of it
-        expect(secondMainlinePart, isNot(secondMainlinePartOnMoveNf3));
+        expect(secondMainlinePart, isNot(secondMainlinePartOnMoveP66));
 
         await tester.tap(find.byKey(const Key('goto-previous')));
         // need to wait for current move change debounce delay
@@ -823,22 +794,22 @@ void main() {
         expect(
           tester
               .widgetList<InlineMove>(
-                find.ancestor(of: find.textContaining('e5'), matching: find.byType(InlineMove)),
+                find.ancestor(of: find.textContaining('P-34'), matching: find.byType(InlineMove)),
               )
               .first
               .isCurrentMove,
           isTrue,
         );
 
-        final firstMainlinePartOnMoveE5 = parentText(tester, '1. e4');
-        final secondMainlinePartOnMoveE5 = parentText(tester, '2. Nf3');
+        final firstMainlinePartOnMoveP34 = parentText(tester, '1. P-76');
+        final secondMainlinePartOnMoveP34 = parentText(tester, '3. P-66');
 
         // first mainline part has changed since the current move is part of it
-        expect(firstMainlinePart, isNot(firstMainlinePartOnMoveE5));
+        expect(firstMainlinePart, isNot(firstMainlinePartOnMoveP34));
 
         // second mainline part has changed since the current move is not part of it
         // anymore
-        expect(secondMainlinePartOnMoveNf3, isNot(secondMainlinePartOnMoveE5));
+        expect(secondMainlinePartOnMoveP66, isNot(secondMainlinePartOnMoveP34));
 
         await tester.tap(find.byKey(const Key('goto-previous')));
         // need to wait for current move change debounce delay
@@ -847,20 +818,20 @@ void main() {
         expect(
           tester
               .firstWidget<InlineMove>(
-                find.ancestor(of: find.textContaining('e4'), matching: find.byType(InlineMove)),
+                find.ancestor(of: find.textContaining('P-76'), matching: find.byType(InlineMove)),
               )
               .isCurrentMove,
           isTrue,
         );
 
-        final firstMainlinePartOnMoveE4 = parentText(tester, '1. e4');
-        final secondMainlinePartOnMoveE4 = parentText(tester, '2. Nf3');
+        final firstMainlinePartOnMoveP76 = parentText(tester, '1. P-76');
+        final secondMainlinePartOnMoveP76 = parentText(tester, '3. P-66');
 
         // first mainline part has changed since the current move is part of it
-        expect(firstMainlinePartOnMoveE4, isNot(firstMainlinePartOnMoveE5));
+        expect(firstMainlinePartOnMoveP76, isNot(firstMainlinePartOnMoveP34));
 
         // second mainline part has not changed since the current move is not part of it
-        expect(identical(secondMainlinePartOnMoveE5, secondMainlinePartOnMoveE4), isTrue);
+        expect(identical(secondMainlinePartOnMoveP34, secondMainlinePartOnMoveP76), isTrue);
       });
 
       testWidgets(
@@ -868,31 +839,31 @@ void main() {
         (tester) async {
           /// Will be rendered as:
           /// -------------------
-          /// 1. e4
-          /// |- 1. d4
-          /// |- 1. c4
+          /// 1. P-76
+          /// |- 1. P-26
+          /// |- 1. P-56
           /// -------------------
-          await buildTree(tester, '1. e4 (1. d4) (1. c4)', PgnTreeDisplayMode.inlineNotation);
+          await buildTree(tester, '7g7f ( 2g2f ) ( 5g5f )', GameTreeDisplayMode.inlineNotation);
 
-          await tester.tap(find.text('1. d4'));
+          await tester.tap(find.text('1. P-26'));
           // need to wait for current move change debounce delay
           await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
-          final e4NodeBeforeTap = parentText(tester, '1. e4');
+          final mainlineBeforeTap = parentText(tester, '1. P-76');
 
-          await tester.tap(find.text('1. c4'));
+          await tester.tap(find.text('1. P-56'));
           // need to wait for current move change debounce delay
           await tester.pumpAndSettle(const Duration(milliseconds: 200));
 
-          final e4NodeAfterTap = parentText(tester, '1. e4');
+          final mainlineAfterTap = parentText(tester, '1. P-76');
 
           // There was a bug where the subtree would not be rebuilt here
-          expect(e4NodeBeforeTap, isNot(e4NodeAfterTap));
+          expect(mainlineBeforeTap, isNot(mainlineAfterTap));
         },
       );
     });
 
-    group('Copy line PGN', () {
+    group('Copy line', () {
       /// Records every text the app writes to the clipboard.
       List<String> captureClipboard({Future<void>? response}) {
         final copied = <String>[];
@@ -909,65 +880,66 @@ void main() {
         return copied;
       }
 
-      const pgn = '1. e4 e5 (1... c5 2. Nf3 (2. c3)) 2. Nf3 Nc6 (2... d6) 3. Bb5';
+      const tree = '7g7f 3c3d ( 8c8d 2g2f ( 1g1f ) ) 6g6f 4c4d ( 1c1d ) 7i6h';
 
-      for (final displayMode in PgnTreeDisplayMode.values) {
+      for (final displayMode in GameTreeDisplayMode.values) {
+        // The numbers are apart from the moves in the columns.
+        final secondMove = displayMode == GameTreeDisplayMode.twoColumn ? 'P-34' : '2. P-34';
+
         group(displayMode.name, () {
           testWidgets('copies the main line without the sidelines branching off it', (
             tester,
           ) async {
             final copied = captureClipboard();
-            await buildTree(tester, pgn, displayMode);
+            await buildTree(tester, tree, displayMode);
 
-            await tester.longPress(find.text('e5'));
+            await tester.longPress(find.text(secondMove));
             await tester.pumpAndSettle();
 
-            expect(find.text('Copy variation PGN'), findsNothing);
-            await tester.tap(find.text('Copy main line PGN'));
+            expect(find.text('Copy variation (USI)'), findsNothing);
+            await tester.tap(find.text('Copy main line (USI)'));
             await tester.pumpAndSettle();
 
-            expect(copied, ['1. e4 e5 2. Nf3 Nc6 3. Bb5']);
+            expect(copied, ['startpos moves 7g7f 3c3d 6g6f 4c4d 7i6h']);
             expect(
-              find.descendant(of: find.byType(SnackBar), matching: find.text('PGN copied.')),
+              find.descendant(of: find.byType(SnackBar), matching: find.text('Moves copied.')),
               findsOneWidget,
             );
           });
 
-          testWidgets('copies a variation with the sidelines after the pressed move', (
-            tester,
-          ) async {
+          testWidgets('copies a variation from the initial position', (tester) async {
             final copied = captureClipboard();
-            await buildTree(tester, pgn, displayMode);
+            await buildTree(tester, tree, displayMode);
 
-            await tester.longPress(find.text('1… c5'));
+            await tester.longPress(find.text('2. P-84'));
             await tester.pumpAndSettle();
 
-            expect(find.text('Copy main line PGN'), findsNothing);
-            await tester.tap(find.text('Copy variation PGN'));
+            expect(find.text('Copy main line (USI)'), findsNothing);
+            await tester.tap(find.text('Copy variation (USI)'));
             await tester.pumpAndSettle();
 
-            expect(copied, ['1. e4 c5 2. Nf3 ( 2. c3 )']);
+            expect(copied, ['startpos moves 7g7f 8c8d 2g2f']);
           });
 
           testWidgets('confirms copying after the move menu has closed', (tester) async {
             final response = Completer<void>();
             final copied = captureClipboard(response: response.future);
-            await buildTree(tester, pgn, displayMode);
+            await buildTree(tester, tree, displayMode);
 
-            await tester.longPress(find.text('e5'));
+            await tester.longPress(find.text(secondMove));
             await tester.pumpAndSettle();
-            await tester.tap(find.text('Copy main line PGN'));
+            await tester.tap(find.text('Copy main line (USI)'));
             await tester.pumpAndSettle();
 
             expect(find.byType(BottomSheet), findsNothing);
-            expect(copied, ['1. e4 e5 2. Nf3 Nc6 3. Bb5']);
-            expect(find.text('PGN copied.'), findsNothing);
+            expect(copied, ['startpos moves 7g7f 3c3d 6g6f 4c4d 7i6h']);
+            expect(find.text('Moves copied.'), findsNothing);
 
             response.complete();
             await tester.pumpAndSettle();
 
             expect(
-              find.descendant(of: find.byType(SnackBar), matching: find.text('PGN copied.')),
+              find.descendant(of: find.byType(SnackBar), matching: find.text('Moves copied.')),
               findsOneWidget,
             );
           });
@@ -975,7 +947,7 @@ void main() {
       }
     });
 
-    group('PgnTreeDisplayMode.twoColumn', () {
+    group('GameTreeDisplayMode.twoColumn', () {
       Row parentRow(WidgetTester tester, String move) {
         return tester.firstWidget<Row>(
           find.ancestor(of: find.text(move), matching: find.byType(Row)),
@@ -985,31 +957,27 @@ void main() {
       testWidgets('two column view does NOT display short sideline on its own line', (
         tester,
       ) async {
-        await buildTree(tester, '1. e4 (1. d4 2. d5) 1... e5 *', PgnTreeDisplayMode.twoColumn);
+        await buildTree(tester, '7g7f ( 2g2f 5c5d ) 3c3d', GameTreeDisplayMode.twoColumn);
 
-        expect(parentRow(tester, 'e4'), isNot(parentRow(tester, 'e5')));
+        expect(parentRow(tester, 'P-76'), isNot(parentRow(tester, 'P-34')));
       });
 
-      testWidgets('two column view adds "..." if mainline part starts with black move', (
+      testWidgets('two column view adds "..." if mainline part starts with gote move', (
         tester,
       ) async {
-        await buildTree(
-          tester,
-          '1. e4 (1. d4 2. d5) 1... e5 2. Nf3 Nc6 *',
-          PgnTreeDisplayMode.twoColumn,
-        );
+        await buildTree(tester, '7g7f ( 2g2f 5c5d ) 3c3d 6g6f 4c4d', GameTreeDisplayMode.twoColumn);
 
         // Test that it's rendered like this:
-        /// 1  e4 ...
-        /// |- 1. d4 2. d5
-        /// 1 ... e5
-        /// 2 Nf3 Nc6
+        /// 1. P-76     ...
+        /// |- 1. P-26 2. P-54
+        /// ...         2. P-34
+        /// 3. P-66     4. P-44
         ///
         /// ... and not like this:
-        /// 1  e4 ...
-        /// |- 1. d4 2. d5
-        /// 1 e5
-        /// 2 Nf3 Nc6
+        /// 1. P-76     ...
+        /// |- 1. P-26 2. P-54
+        /// 2. P-34
+        /// 3. P-66     4. P-44
 
         expect(find.text('...'), findsNWidgets(2));
       });
@@ -1017,15 +985,9 @@ void main() {
 
     testWidgets('Displays conditional premove lines saved on server', (tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
+        if (request.url.path == '/$kGameFullId') {
           return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: 'e4 e5',
-              youAre: Side.white,
-              forecast: [
-                [SanMove('Nf3', Move.parse('g1f3')!), SanMove('Nc6', Move.parse('b8c6')!)].lock,
-              ].lock,
-            ),
+            makeCorrespondenceGameJson('7g7f 3c3d', youAre: Side.sente, forecast: ['2g2f 8c8d']),
             200,
           );
         }
@@ -1034,10 +996,10 @@ void main() {
 
       await buildTree(
         tester,
-        '1. e4 e5 *',
-        PgnTreeDisplayMode.inlineNotation,
+        '',
+        GameTreeDisplayMode.inlineNotation,
         options: const AnalysisOptions.activeCorrespondenceGame(
-          orientation: Side.white,
+          orientation: Side.sente,
           gameFullId: kGameFullId,
         ),
         mockClient: mockClient,
@@ -1046,31 +1008,24 @@ void main() {
       // Wait for correspondence game to be loaded
       await tester.pumpAndSettle();
 
-      expectSameLine(tester, ['1. e4', 'e5', '2. Nf3', 'Nc6']);
+      expectSameLine(tester, ['1. P-76', '2. P-34', '3. P-26', '4. P-84']);
     });
 
     testWidgets('Regaining focus refreshes correspondence moves', (tester) async {
-      var liveGamePgn = 'e4 e5';
+      var liveGameMoves = '7g7f 3c3d';
       final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
-          return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: liveGamePgn,
-              youAre: Side.black,
-              forecast: const IList.empty(),
-            ),
-            200,
-          );
+        if (request.url.path == '/$kGameFullId') {
+          return mockResponse(makeCorrespondenceGameJson(liveGameMoves, youAre: Side.gote), 200);
         }
         return mockResponse('', 404);
       });
 
       await buildTree(
         tester,
-        '1. e4 e5 *',
-        PgnTreeDisplayMode.inlineNotation,
+        '',
+        GameTreeDisplayMode.inlineNotation,
         options: const AnalysisOptions.activeCorrespondenceGame(
-          orientation: Side.white,
+          orientation: Side.sente,
           gameFullId: kGameFullId,
         ),
         mockClient: mockClient,
@@ -1079,10 +1034,10 @@ void main() {
       await tester.pumpAndSettle();
 
       // This will be added to the mainline
-      await playMove(tester, 'd2', 'd4');
-      await playMove(tester, 'e5', 'd4');
+      await playMove(tester, '6g', '6f');
+      await playMove(tester, '4c', '4d');
 
-      expectSameLine(tester, ['1. e4', 'e5', '2. d4', 'exd4']);
+      expectSameLine(tester, ['1. P-76', '2. P-34', '3. P-66', '4. P-44']);
 
       // The full sequence: the app installs [AppLifecycleListener]s, which assert on a transition
       // the platform cannot make.
@@ -1090,7 +1045,7 @@ void main() {
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
 
-      liveGamePgn = 'e4 e5 Nf3 Nc6';
+      liveGameMoves = '7g7f 3c3d 2g2f 8c8d';
 
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
@@ -1099,11 +1054,11 @@ void main() {
       // Wait for API call to refresh game and tree to be updated
       await tester.pumpAndSettle();
 
-      // 2. Nf3 Nc6 should have been added and promoted to mainline
-      expectSameLine(tester, ['1. e4', 'e5', '2. Nf3', 'Nc6']);
+      // 2g2f 8c8d should have been added and promoted to mainline
+      expectSameLine(tester, ['1. P-76', '2. P-34', '3. P-26', '4. P-84']);
 
       // This is now a sideline
-      expectSameLine(tester, ['2. d4', 'exd4']);
+      expectSameLine(tester, ['3. P-66', '4. P-44']);
     });
   });
 
@@ -1112,13 +1067,13 @@ void main() {
     group('in move tree', () {
       testWidgets('evals are displayed', (tester) async {
         await makeEngineTestApp(tester, isCloudEvalEnabled: false);
-        await playMove(tester, 'e2', 'e4');
+        await playMove(tester, '7g', '7f');
         expect(find.byType(InlineMove), findsOne);
         // ensure that the eval is displayed and pending eval throttle time is over
         await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
         expect(find.widgetWithText(InlineMove, '+0.2'), findsOne);
-        await playMove(tester, 'e7', 'e5');
-        await tester.pump(kLocalEngineAfterCloudEvalDelay + kEngineEvalEmissionThrottleDelay);
+        await playMove(tester, '3c', '3d');
+        await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
         expect(find.widgetWithText(InlineMove, '+0.2'), findsNWidgets(2));
       });
 
@@ -1131,8 +1086,8 @@ void main() {
           // wait for the game to be loaded
           await tester.pump(const Duration(milliseconds: 50));
 
-          expect(find.text('Mistake. dxe6 was best.'), findsOne);
-          expect(find.text('13. dxe6'), findsOne);
+          expect(find.text('Mistake. Best move was R-48'), findsOne);
+          expect(find.text('13. R-48'), findsOne);
         },
       );
 
@@ -1149,8 +1104,8 @@ void main() {
           // wait for the game to be loaded
           await tester.pump(const Duration(milliseconds: 50));
 
-          expect(find.text('Mistake. dxe6 was best.'), findsNothing);
-          expect(find.text('13. dxe6'), findsNothing);
+          expect(find.text('Mistake. Best move was R-48'), findsNothing);
+          expect(find.text('13. R-48'), findsNothing);
         },
       );
 
@@ -1159,8 +1114,8 @@ void main() {
       ) async {
         await makeEngineTestApp(tester, isCloudEvalEnabled: false);
 
-        // Make a move (1. e4)
-        await playMove(tester, 'e2', 'e4');
+        // Make a move (7g7f)
+        await playMove(tester, '7g', '7f');
         expect(find.byType(InlineMove), findsOne);
 
         // Before any eval is emitted, no eval should be displayed
@@ -1172,39 +1127,39 @@ void main() {
       });
 
       testWidgets('different positions show different evals in move tree', (tester) async {
-        final stockfish = AnalysisTestEngine();
-        await makeEngineTestApp(tester, isCloudEvalEnabled: false, stockfish: stockfish);
+        final engine = AnalysisTestEngine();
+        await makeEngineTestApp(tester, isCloudEvalEnabled: false, engine: engine);
 
-        await playMove(tester, 'e2', 'e4');
+        await playMove(tester, '7g', '7f');
         await tester.pump(kRequestEvalDebounceDelay);
 
         // check engine is started
-        expect(stockfish.isRunning, isTrue);
+        expect(engine.isRunning, isTrue);
 
-        stockfish.emitNextDepth();
+        engine.emitNextDepth();
         await tester.pump(kEngineEvalEmissionThrottleDelay);
 
-        expect(stockfish.requestedPositions.length, 1);
+        expect(engine.requestedPositions.length, 1);
 
         // should see depth 6
         expect(find.widgetWithText(EngineButton, '6'), findsOne);
 
-        // e4 should show +0.2 (ply 1 -> cp 20)
+        // 7g7f should show +0.2 (ply 1 -> cp 20)
         expect(find.widgetWithText(InlineMove, '+0.2'), findsOne);
 
-        await playMove(tester, 'e7', 'e5');
+        await playMove(tester, '3c', '3d');
         expect(find.byType(InlineMove), findsNWidgets(2));
 
         await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
 
-        expect(stockfish.requestedPositions.length, 2);
+        expect(engine.requestedPositions.length, 2);
 
-        stockfish.emitDepthRange(toDepth: 10);
+        engine.emitDepthRange(toDepth: 10);
         await tester.pump(kEngineEvalEmissionThrottleDelay);
 
         expect(find.widgetWithText(EngineButton, '10'), findsOne);
 
-        // After e5, position has ply=2, so cp=30 which displays as +0.3
+        // After 3c3d, position has ply=2, so cp=30 which displays as +0.3
         expect(find.widgetWithText(InlineMove, '+0.2'), findsOne);
         expect(find.widgetWithText(InlineMove, '+0.3'), findsOne);
       });
@@ -1212,20 +1167,20 @@ void main() {
 
     group('Engine analysis on move navigation', () {
       testWidgets('evaluation is debounced when jumping quickly between moves', (tester) async {
-        final stockfish = AnalysisTestEngine();
-        await makeEngineTestApp(tester, isCloudEvalEnabled: false, stockfish: stockfish);
+        final engine = AnalysisTestEngine();
+        await makeEngineTestApp(tester, isCloudEvalEnabled: false, engine: engine);
 
         // Make several moves
-        await playMove(tester, 'e2', 'e4');
-        await playMove(tester, 'e7', 'e5');
-        await playMove(tester, 'g1', 'f3');
-        await playMove(tester, 'b8', 'c6');
+        await playMove(tester, '7g', '7f');
+        await playMove(tester, '3c', '3d');
+        await playMove(tester, '2g', '2f');
+        await playMove(tester, '8c', '8d');
 
         // Wait for initial eval request
         await tester.pump(kRequestEvalDebounceDelay);
 
         // Clear the tracking to start fresh for navigation test
-        stockfish.resetTracking();
+        engine.resetTracking();
 
         // Rapidly navigate through moves (faster than debounce delay of 250ms)
         await tester.tap(find.byKey(const Key('goto-previous')));
@@ -1238,19 +1193,19 @@ void main() {
         await tester.pump(const Duration(milliseconds: 50));
 
         // Due to debouncing, no eval requests should have been sent yet
-        expect(stockfish.requestedPositions, isEmpty);
+        expect(engine.requestedPositions, isEmpty);
 
         // Wait for the debounce delay to elapse
         await tester.pump(kRequestEvalDebounceDelay);
 
         // Only ONE eval request should have been sent (for the final position)
-        expect(stockfish.requestedPositions.length, 1);
+        expect(engine.requestedPositions.length, 1);
 
-        // Verify it's for the correct position (after 1. e4)
-        expect(stockfish.requestedPositions.first, contains('4P3'));
+        // Verify it's for the correct position (after 7g7f)
+        expect(engine.requestedPositions.first, contains('/2P6/PP1PPPPPP/'));
 
         // Emit eval for this position
-        stockfish.emitNextDepth();
+        engine.emitNextDepth();
         await tester.pump();
 
         // Eval should be displayed (depth 6) with arrow
@@ -1266,7 +1221,10 @@ void main() {
         // ensure that the eval is displayed and pending eval throttle time is over
         await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
         expect(find.byType(Engineline), findsOne);
-        expect(find.widgetWithText(Engineline, '1. e4 e5 2. Nf3 Nc6 3. Bb5 Nf6 '), findsOne);
+        expect(
+          find.widgetWithText(Engineline, '1. P-76 2. P-34 3. P-26 4. P-84 5. P-25 6. P-85'),
+          findsOne,
+        );
       });
 
       testWidgets('are not displayed if computer analysis is not allowed', (tester) async {
@@ -1302,60 +1260,6 @@ void main() {
         // ensure that the eval is displayed and pending eval throttle time is over
         await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
         expect(find.byType(Engineline), findsNothing);
-      });
-
-      testWidgets('can be tapped to play a drop move in crazyhouse', (tester) async {
-        final stockfish = CrazyhouseDropMoveEngine();
-        fakeEngine = stockfish;
-        addTearDown(() => fakeEngine = FakeEngine());
-
-        final app = await makeTestProviderScopeApp(
-          tester,
-          defaultPreferences: {
-            PrefCategory.engineEvaluation.storageKey: jsonEncode(
-              EngineEvaluationPrefState.defaults
-                  .copyWith(numEvalLines: 1, isEnabled: true)
-                  .toJson(),
-            ),
-            PrefCategory.analysis.storageKey: jsonEncode(
-              AnalysisPrefs.defaults.copyWith(showEngineLines: true).toJson(),
-            ),
-          },
-          home: const AnalysisScreen(
-            options: AnalysisOptions.pgn(
-              id: StringId('standalone'),
-              orientation: Side.white,
-              // Position after 1.e4 d5 2.exd5 Qxd5: white has a pawn in pocket
-              pgn: '''
-                [Variant "Crazyhouse"]
-                [FEN "rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR[Pp] w KQkq - 0 3"]
-              ''',
-              isComputerAnalysisAllowed: true,
-              variant: Variant.crazyhouse,
-            ),
-          ),
-          overrides: {
-            webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith(
-              (_) => FakeWebSocketChannelFactory(
-                (uri) => FakeWebSocketChannel(uri, serverHandlers: {}),
-              ),
-            ),
-          },
-        );
-        await tester.pumpWidget(app);
-
-        // Wait for engine to start and emit eval
-        await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
-
-        // Engine line starting with a drop move should be displayed
-        expect(find.byType(Engineline), findsOneWidget);
-
-        // Tapping the engine line plays P@c4 (drop move)
-        await tester.tap(find.byType(Engineline));
-        await tester.pumpAndSettle();
-
-        // White pawn should appear on c4 after the drop move
-        expect(boardHasPiece(tester, Square.c4, Piece.whitePawn), isTrue);
       });
     });
 
@@ -1449,7 +1353,7 @@ void main() {
 
     group('show threat button', () {
       testWidgets('is visible when engine is available and position is normal', (tester) async {
-        await makeEngineTestApp(tester, pgn: 'e4 e5');
+        await makeEngineTestApp(tester, usiMoves: '7g7f 3c3d');
 
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
@@ -1460,8 +1364,8 @@ void main() {
       testWidgets('is hidden when king is in check', (tester) async {
         await makeEngineTestApp(
           tester,
-          // Ends with Qxe5+: black king is in check
-          pgn: 'e4 e5 Qh5 Nf6 Qxe5+',
+          // Ends with a check by the bishop of sente
+          usiMoves: '7g7f 3c3d 8h3c+',
         );
 
         await tester.tap(find.bySemanticsLabel('Menu'));
@@ -1473,7 +1377,7 @@ void main() {
       testWidgets('is hidden when position is checkmate', (tester) async {
         await makeEngineTestApp(
           tester,
-          pgn: sanMoves, // ends with checkmate
+          usiMoves: usiMoves, // ends with checkmate
         );
 
         await tester.tap(find.bySemanticsLabel('Menu'));
@@ -1482,14 +1386,8 @@ void main() {
         expect(find.text('Show threat'), findsNothing);
       });
 
-      testWidgets('is hidden when opponent would be in stalemate', (tester) async {
-        await makeEngineTestApp(
-          tester,
-          pgn: '''
-[Variant "From Position"]
-[FEN "5bnr/4p1pq/4Qpkr/7p/7P/4P3/PPPP1PP1/RNB1KBNR w KQ - 2 10"]
-''',
-        );
+      testWidgets('is hidden when the opponent would have no legal move', (tester) async {
+        await makeEngineTestApp(tester, sfen: '8k/6G2/7G1/9/9/9/9/9/4K4 b - 1');
 
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
@@ -1497,29 +1395,17 @@ void main() {
         expect(find.text('Show threat'), findsNothing);
       });
 
-      testWidgets('is hidden when position is stalemate for both sides', (tester) async {
-        await makeEngineTestApp(
-          tester,
-          pgn: '''
-[Variant "From Position"]
-[FEN "8/8/8/pp6/qp6/kp6/1p6/1K6 b - - 0 1"]
-''',
-        );
+      testWidgets('is visible when the opponent could only drop a piece', (tester) async {
+        await makeEngineTestApp(tester, sfen: '8k/6G2/7G1/9/9/9/9/9/4K4 b p 1');
 
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
 
-        expect(find.text('Show threat'), findsNothing);
+        expect(find.text('Show threat'), findsOneWidget);
       });
 
-      testWidgets('is visible when position is stalemate but opponent can move', (tester) async {
-        await makeEngineTestApp(
-          tester,
-          pgn: '''
-[Variant "From Position"]
-[FEN "5bnr/4p1pq/4Qpkr/7p/7P/4P3/PPPP1PP1/RNB1KBNR b KQ - 2 10"]
-''',
-        );
+      testWidgets('is visible when only the side to move has no legal move', (tester) async {
+        await makeEngineTestApp(tester, sfen: '8k/6G2/7G1/9/9/9/9/9/4K4 w - 1');
 
         await tester.tap(find.bySemanticsLabel('Menu'));
         await tester.pumpAndSettle();
@@ -1529,100 +1415,6 @@ void main() {
     });
   });
 
-  group('Castling', () {
-    const String castlingSetupPgn =
-        '1. e4 e5 2. Nf3 Nf6 3. Bc4 Bc5 4. d3 d6 5. Bd2 Bd7 6. Nc3 Nc6 7. Qe2 Qe7';
-
-    for (final castlingMethod in CastlingMethod.values) {
-      testWidgets('respect castling preference ($castlingMethod)', (tester) async {
-        final app = await makeTestProviderScopeApp(
-          tester,
-          defaultPreferences: {
-            PrefCategory.board.storageKey: jsonEncode(
-              BoardPrefs.defaults.copyWith(castlingMethod: castlingMethod).toJson(),
-            ),
-          },
-          home: const AnalysisScreen(
-            options: AnalysisOptions.pgn(
-              id: StringId('standalone'),
-              orientation: Side.white,
-              pgn: castlingSetupPgn,
-              isComputerAnalysisAllowed: false,
-              variant: Variant.standard,
-              initialMoveCursor: 14,
-            ),
-          ),
-        );
-
-        await tester.pumpWidget(app);
-
-        expect(boardHasPiece(tester, Square.e1, Piece.whiteKing), isTrue);
-
-        final boardRect = tester.getRect(find.byType(Chessboard));
-        await tester.tapAt(squareOffset(Square.e1, boardRect));
-        await tester.pump();
-
-        final validMoves = getBoardValidMoves(tester);
-        switch (castlingMethod) {
-          case CastlingMethod.kingOverRook:
-            // kingOverRook acts as either kingTwoSquares or kingOverRook
-            expect(validMoves.contains(Square.f1), isTrue);
-            expect(validMoves.contains(Square.g1), isTrue);
-            expect(validMoves.contains(Square.h1), isTrue);
-            expect(validMoves.contains(Square.c1), isTrue);
-            expect(validMoves.contains(Square.d1), isTrue);
-            expect(validMoves.contains(Square.a1), isTrue);
-          case CastlingMethod.kingTwoSquares:
-            expect(validMoves.contains(Square.f1), isTrue);
-            expect(validMoves.contains(Square.g1), isTrue);
-            expect(validMoves.contains(Square.h1), isFalse);
-            expect(validMoves.contains(Square.c1), isTrue);
-            expect(validMoves.contains(Square.d1), isTrue);
-            expect(validMoves.contains(Square.a1), isFalse);
-        }
-      });
-    }
-
-    for (final castlingMethod in CastlingMethod.values) {
-      testWidgets('Chess960 castling: $castlingMethod', (tester) async {
-        final app = await makeTestProviderScopeApp(
-          tester,
-          defaultPreferences: {
-            PrefCategory.board.storageKey: jsonEncode(
-              BoardPrefs.defaults.copyWith(castlingMethod: castlingMethod).toJson(),
-            ),
-          },
-          home: AnalysisScreen(
-            key: ValueKey(castlingMethod),
-            options: const AnalysisOptions.pgn(
-              id: StringId('standalone'),
-              orientation: Side.white,
-              pgn: castlingSetupPgn,
-              isComputerAnalysisAllowed: false,
-              variant: Variant.chess960,
-              initialMoveCursor: 14,
-            ),
-          ),
-        );
-
-        await tester.pumpWidget(app);
-
-        final boardRect = tester.getRect(find.byType(Chessboard));
-        await tester.tapAt(squareOffset(Square.e1, boardRect));
-
-        await tester.pump();
-
-        // in chess960, castling is only king over rook, no matter the preference
-        final validMoves = getBoardValidMoves(tester);
-        expect(validMoves.contains(Square.f1), isTrue);
-        expect(validMoves.contains(Square.g1), isFalse);
-        expect(validMoves.contains(Square.h1), isTrue);
-        expect(validMoves.contains(Square.c1), isFalse);
-        expect(validMoves.contains(Square.d1), isTrue);
-        expect(validMoves.contains(Square.a1), isTrue);
-      });
-    }
-  });
   testWidgets('saves and restores root and path when navigating away and back', (tester) async {
     // open from More tab and navigate to board analysis
     final app = await makeTestProviderScopeApp(
@@ -1641,33 +1433,23 @@ void main() {
     await tester.tap(find.text('Analysis board'));
     await tester.pumpAndSettle();
 
-    // Change variant to Racing Kings to verify that variant is also saved/restored correctly
-    await tester.tap(find.bySemanticsLabel('Menu'));
-    await tester.pumpAndSettle(); // wait for menu to open
-    await tester.tap(find.text('Variant'));
-    await tester.pumpAndSettle(); // wait for variant selection dialog to open
-    await tester.ensureVisible(find.textContaining('Racing Kings'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Racing Kings'));
-    await tester.pumpAndSettle(); // wait for variant to change
-
     // Make some moves
-    await playMove(tester, 'e2', 'd4');
-    await playMove(tester, 'a2', 'a3');
-    await playMove(tester, 'h2', 'g3');
+    await playMove(tester, '7g', '7f');
+    await playMove(tester, '3c', '3d');
+    await playMove(tester, '2g', '2f');
 
     // Verify we made the moves
-    expect(find.textContaining('Nd4'), findsOneWidget);
-    expect(find.textContaining('Ka3'), findsOneWidget);
-    expect(find.textContaining('Kg3'), findsOneWidget);
+    expect(find.textContaining('P-76'), findsOneWidget);
+    expect(find.textContaining('P-34'), findsOneWidget);
+    expect(find.textContaining('P-26'), findsOneWidget);
 
     // go back a move
     await tester.tap(find.byKey(const Key('goto-previous')));
     await tester.pump();
 
-    expect(boardHasPiece(tester, Square.d4, Piece.whiteKnight), isTrue);
-    expect(boardHasPiece(tester, Square.a3, Piece.blackKing), isTrue);
-    expect(boardHasPiece(tester, Square.g3, Piece.whiteKing), isFalse);
+    expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
+    expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
+    expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isFalse);
 
     // Navigate back to More tab
     await tester.pageBack();
@@ -1681,14 +1463,14 @@ void main() {
     await tester.pumpAndSettle();
 
     // Verify moves are still present and session was restored
-    expect(find.textContaining('Nd4'), findsOneWidget);
-    expect(find.textContaining('Ka3'), findsOneWidget);
-    expect(find.textContaining('Kg3'), findsOneWidget);
+    expect(find.textContaining('P-76'), findsOneWidget);
+    expect(find.textContaining('P-34'), findsOneWidget);
+    expect(find.textContaining('P-26'), findsOneWidget);
 
     // Verify board state is correct
-    expect(boardHasPiece(tester, Square.d4, Piece.whiteKnight), isTrue);
-    expect(boardHasPiece(tester, Square.a3, Piece.blackKing), isTrue);
-    expect(boardHasPiece(tester, Square.g3, Piece.whiteKing), isFalse);
+    expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
+    expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
+    expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isFalse);
   });
   testWidgets('Clear moves clears standalone analysis', (tester) async {
     // Open from More tab and navigate to board analysis
@@ -1709,13 +1491,13 @@ void main() {
     await tester.pumpAndSettle();
 
     // Make some moves
-    await playMove(tester, 'e2', 'e4');
-    await playMove(tester, 'e7', 'e5');
-    await playMove(tester, 'f2', 'f4');
+    await playMove(tester, '7g', '7f');
+    await playMove(tester, '3c', '3d');
+    await playMove(tester, '2g', '2f');
 
     // Verify we made the moves
-    expect(find.textContaining('f4'), findsOneWidget);
-    expect(boardHasPiece(tester, Square.f4, Piece.whitePawn), isTrue);
+    expect(find.textContaining('P-26'), findsOneWidget);
+    expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isTrue);
 
     //open menu
     await tester.tap(find.byIcon(Icons.menu));
@@ -1725,8 +1507,8 @@ void main() {
     await tester.pump();
 
     //verify moves are cleared
-    expect(find.textContaining('e4'), findsNothing);
-    expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isFalse);
+    expect(find.textContaining('P-76'), findsNothing);
+    expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isFalse);
 
     // Navigate back to More tab
     await tester.pageBack();
@@ -1740,8 +1522,8 @@ void main() {
     await tester.pumpAndSettle();
 
     // Verify moves are no longer present and analysis was cleared
-    expect(find.textContaining('e4'), findsNothing);
-    expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isFalse);
+    expect(find.textContaining('P-76'), findsNothing);
+    expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isFalse);
   });
 
   testWidgets('Opening a position from board editor overwrites saved standalone analysis', (
@@ -1765,13 +1547,13 @@ void main() {
     await tester.pumpAndSettle();
 
     // Make some moves
-    await playMove(tester, 'e2', 'e4');
-    await playMove(tester, 'e7', 'e5');
-    await playMove(tester, 'f2', 'f4');
+    await playMove(tester, '7g', '7f');
+    await playMove(tester, '3c', '3d');
+    await playMove(tester, '2g', '2f');
 
     // Verify we made the moves
-    expect(find.textContaining('f4'), findsOneWidget);
-    expect(boardHasPiece(tester, Square.f4, Piece.whitePawn), isTrue);
+    expect(find.textContaining('P-26'), findsOneWidget);
+    expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isTrue);
 
     // Navigate back to More tab
     await tester.pageBack();
@@ -1785,8 +1567,8 @@ void main() {
     await tester.pumpAndSettle();
 
     //make moves that result in a different position than the previous analysis
-    await dragFromTo(tester, 'd2', 'd4');
-    await dragFromTo(tester, 'd7', 'd5');
+    await dragEditorPiece(tester, '6g', '6f');
+    await dragEditorPiece(tester, '4c', '4d');
 
     //Open analysis from editor
     expect(findByTooltip('Analysis board'), findsOneWidget);
@@ -1794,9 +1576,9 @@ void main() {
     await tester.pumpAndSettle();
 
     // Verify board state is correct and previous analysis was overwritten
-    expect(boardHasPiece(tester, Square.d4, Piece.whitePawn), isTrue);
-    expect(boardHasPiece(tester, Square.d5, Piece.blackPawn), isTrue);
-    expect(boardHasPiece(tester, Square.f4, Piece.whitePawn), isFalse);
+    expect(boardHasPiece(tester, Square.parse('6f')!, sentePawn), isTrue);
+    expect(boardHasPiece(tester, Square.parse('4d')!, gotePawn), isTrue);
+    expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isFalse);
   });
 
   group('conditional premoves', () {
@@ -1804,10 +1586,10 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: AnalysisScreen(
-          options: AnalysisOptions.pgn(
+          options: AnalysisOptions.line(
             id: const StringId('standalone'),
-            orientation: Side.white,
-            pgn: sanMoves,
+            orientation: Side.sente,
+            usiLine: usiMoves,
             isComputerAnalysisAllowed: false,
             variant: Variant.standard,
           ),
@@ -1816,8 +1598,7 @@ void main() {
 
       await tester.pumpWidget(app);
 
-      expect(find.bySemanticsLabel(RegExp('Moves played')), findsOneWidget);
-      expect(find.bySemanticsLabel(RegExp('Opening explorer & tablebase')), findsOneWidget);
+      expect(find.byType(AnalysisTreeView), findsOneWidget);
 
       // Should not display the conditional premoves tab.
       expect(find.bySemanticsLabel(RegExp('Conditional premoves')), findsNothing);
@@ -1843,62 +1624,27 @@ void main() {
       expect(find.text('Add current variation'), findsNothing);
     }
 
-    const kingsPawnGameForeast = [
-      {
-        'ply': 1,
-        'san': 'e4',
-        'uci': 'e2e4',
-        'fen': 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
-      },
-      {
-        'ply': 2,
-        'san': 'e5',
-        'uci': 'e7e5',
-        'fen': 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2',
-      },
-    ];
-
-    const queensPawnGameForecast = [
-      {
-        'ply': 1,
-        'san': 'd4',
-        'uci': 'd2d4',
-        'fen': 'rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1',
-      },
-      {
-        'ply': 2,
-        'san': 'd5',
-        'uci': 'd7d5',
-        'fen': 'rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2',
-      },
-    ];
+    final rookPawnForecast = makeForecastLine('7g7f 3c3d');
+    final centerPawnForecast = makeForecastLine('5g5f 5c5d');
 
     testWidgets("Can add and remove premove lines on opponent's turn", (tester) async {
       Set<List<Map<String, dynamic>>>? lastForecastJsonRequest;
 
       final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
-          if (request.method == 'POST') {
-            lastForecastJsonRequest = (jsonDecode(request.body) as List<dynamic>)
-                .map(
-                  (steps) => (steps as List<dynamic>)
-                      .map((step) => step as Map<String, dynamic>)
-                      .toList(growable: false),
-                )
-                .toSet();
-            return mockResponse('', 200);
-          } else {
-            return mockResponse(
-              makeCorrespondenceGameJsonWithForecast(
-                pgn: '',
-                forecast: [
-                  [SanMove('e4', Move.parse('e2e4')!), SanMove('e5', Move.parse('e7e5')!)].lock,
-                ].lock,
-                youAre: Side.black,
-              ),
-              200,
-            );
-          }
+        if (request.url.path == '/${kGameFullId.gameId}/forecasts' && request.method == 'POST') {
+          lastForecastJsonRequest = (jsonDecode(request.body) as List<dynamic>)
+              .map(
+                (steps) => (steps as List<dynamic>)
+                    .map((step) => step as Map<String, dynamic>)
+                    .toList(growable: false),
+              )
+              .toSet();
+          return mockResponse('', 200);
+        } else if (request.url.path == '/$kGameFullId') {
+          return mockResponse(
+            makeCorrespondenceGameJson('', forecast: ['7g7f 3c3d'], youAre: Side.gote),
+            200,
+          );
         }
         return mockResponse('', 404);
       });
@@ -1907,7 +1653,7 @@ void main() {
         tester,
         home: const AnalysisScreen(
           options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
+            orientation: Side.sente,
             gameFullId: kGameFullId,
           ),
         ),
@@ -1923,16 +1669,16 @@ void main() {
       await switchToPremoveTab(tester);
 
       // Should display the initial premove line stored on the server
-      expect(find.text('1. e4 e5'), findsOneWidget);
+      expect(find.text('1. P-76 2. P-34'), findsOneWidget);
 
       expectNoPremoveLineAddable(tester);
 
-      // We are black, so this is not a valid premove line yet
-      await playMove(tester, 'd2', 'd4');
+      // We are gote, so this is not a valid premove line yet
+      await playMove(tester, '5g', '5f');
       expectNoPremoveLineAddable(tester);
 
       // Now this should be addable as a premove line
-      await playMove(tester, 'd7', 'd5');
+      await playMove(tester, '5c', '5d');
       expectPremoveLineAddable(tester);
 
       await tester.tap(find.text('Add current variation'));
@@ -1940,21 +1686,21 @@ void main() {
       // Wait for network request to be sent and UI to be updated
       await tester.pumpAndSettle();
 
-      expect(find.text('1. e4 e5'), findsOneWidget);
-      expect(find.text('1. d4 d5'), findsOneWidget);
+      expect(find.text('1. P-76 2. P-34'), findsOneWidget);
+      expect(find.text('1. P-56 2. P-54'), findsOneWidget);
 
       // We've added the line, so should not display the "add" button anymore
       expectNoPremoveLineAddable(tester);
 
-      expect(lastForecastJsonRequest, {queensPawnGameForecast, kingsPawnGameForeast});
+      expect(lastForecastJsonRequest, {centerPawnForecast, rookPawnForecast});
 
       expect(find.byIcon(CupertinoIcons.delete), findsNWidgets(2));
 
       // Newly added forecast appear at the top (to ensure they are visible),
-      // so tapping the first one should delete the queens pawn game forecast
+      // so tapping the first one should delete the one that was just added
       await tester.tap(find.byIcon(CupertinoIcons.delete).first);
 
-      expect(lastForecastJsonRequest, {kingsPawnGameForeast});
+      expect(lastForecastJsonRequest, {rookPawnForecast});
 
       // Wait for network request to be sent and UI to be updated
       await tester.pumpAndSettle();
@@ -1966,31 +1712,10 @@ void main() {
       expect(lastForecastJsonRequest, isEmpty);
     });
 
-    testWidgets('Can add premove lines on our turn', (tester) async {
-      String? playedMoveUci;
-      Set<List<Map<String, dynamic>>>? lastForecastJsonRequest;
-
+    testWidgets('A move that the server refuses is not shown as played', (tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path.startsWith('/game/$kGameFullId/forecasts/') &&
-            request.method == 'POST') {
-          lastForecastJsonRequest = (jsonDecode(request.body) as List<dynamic>)
-              .map(
-                (steps) => (steps as List<dynamic>)
-                    .map((step) => step as Map<String, dynamic>)
-                    .toList(growable: false),
-              )
-              .toSet();
-          playedMoveUci = request.url.pathSegments.last;
-          return mockResponse('', 200);
-        } else if (request.url.path == '/game/$kGameFullId/forecasts' && request.method == 'GET') {
-          return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: '',
-              youAre: Side.white,
-              forecast: const IList.empty(),
-            ),
-            200,
-          );
+        if (request.url.path == '/$kGameFullId') {
+          return mockResponse(makeCorrespondenceGameJson('', youAre: Side.sente), 200);
         }
         return mockResponse('', 404);
       });
@@ -1999,7 +1724,62 @@ void main() {
         tester,
         home: const AnalysisScreen(
           options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
+            orientation: Side.sente,
+            gameFullId: kGameFullId,
+          ),
+        ),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
+            return LichessClient(mockClient, ref);
+          }),
+        },
+      );
+      await tester.pumpWidget(app);
+      await switchToPremoveTab(tester);
+
+      final events = <UiEvent>[];
+      final container = ProviderScope.containerOf(tester.element(find.byType(AnalysisScreen)));
+      container.read(uiEventBusProvider).stream.listen(events.add);
+
+      await playMove(tester, '7g', '7f');
+      await tester.tap(find.text('Add current variation'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play P-76'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('OK'));
+      await tester.pumpAndSettle();
+
+      expect(events, [isA<ShowErrorEvent>()]);
+      expect(find.text('Play P-76'), findsOneWidget);
+    });
+
+    testWidgets('Can add premove lines on our turn', (tester) async {
+      String? playedMoveUsi;
+      Set<List<Map<String, dynamic>>>? lastForecastJsonRequest;
+
+      final mockClient = MockClient((request) {
+        if (request.url.path.startsWith('/${kGameFullId.gameId}/forecasts/') &&
+            request.method == 'POST') {
+          lastForecastJsonRequest = (jsonDecode(request.body) as List<dynamic>)
+              .map(
+                (steps) => (steps as List<dynamic>)
+                    .map((step) => step as Map<String, dynamic>)
+                    .toList(growable: false),
+              )
+              .toSet();
+          playedMoveUsi = request.url.pathSegments.last;
+          return mockResponse('', 200);
+        } else if (request.url.path == '/$kGameFullId') {
+          return mockResponse(makeCorrespondenceGameJson('', youAre: Side.sente), 200);
+        }
+        return mockResponse('', 404);
+      });
+
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(
+          options: AnalysisOptions.activeCorrespondenceGame(
+            orientation: Side.sente,
             gameFullId: kGameFullId,
           ),
         ),
@@ -2016,32 +1796,32 @@ void main() {
 
       expectNoPremoveLineAddable(tester);
 
-      await playMove(tester, 'e2', 'e4');
+      await playMove(tester, '7g', '7f');
       expectPremoveLineAddable(tester);
 
       await tester.tap(find.text('Add current variation'));
       // Wait for variation to be saved and "play move" button to appear
       await tester.pumpAndSettle();
 
-      expect(find.text('Play e4'), findsOneWidget);
+      expect(find.text('Play P-76'), findsOneWidget);
       expect(find.text('No conditional premoves'), findsOneWidget);
 
-      await playMove(tester, 'e7', 'e5');
-      // Can't add a premove line here yet, we haven't played a response to e7 yet
+      await playMove(tester, '3c', '3d');
+      // Can't add a premove line here yet, we haven't played a response to 3c3d yet
       expectNoPremoveLineAddable(tester);
 
-      await playMove(tester, 'g1', 'f3');
+      await playMove(tester, '2g', '2f');
       expectPremoveLineAddable(tester);
 
-      // Save the variation (1. e4 e5 2. Nc3) - Since it's our turn, this will NOT post a API request
+      // Save the variation (7g7f 3c3d 2g2f) - Since it's our turn, this will NOT post a API request
       await tester.tap(find.text('Add current variation'));
       // Wait for variation to be saved and "play move" button to appear
       await tester.pumpAndSettle();
 
-      expect(playedMoveUci, isNull);
+      expect(playedMoveUsi, isNull);
       expect(lastForecastJsonRequest, isNull);
 
-      expect(find.text('Play e4'), findsOneWidget);
+      expect(find.text('Play P-76'), findsOneWidget);
       expect(find.text('and save 1 premove line'), findsOneWidget);
 
       // Go back to starting position
@@ -2052,87 +1832,55 @@ void main() {
       await tester.tap(find.byKey(const Key('goto-previous')));
       await tester.pumpAndSettle(); // Wait for board to update
 
-      // Save Queen's Gambit as another premove line
-      await playMove(tester, 'd2', 'd4');
-      await playMove(tester, 'd7', 'd5');
-      await playMove(tester, 'c2', 'c4');
+      // Save another premove line
+      await playMove(tester, '5g', '5f');
+      await playMove(tester, '5c', '5d');
+      await playMove(tester, '2g', '2f');
 
       await tester.tap(find.text('Add current variation'));
       // Wait for variation to be saved and "play move" button to appear
       await tester.pumpAndSettle();
 
       // Should still not post anything until we actually play our first move
-      expect(playedMoveUci, isNull);
+      expect(playedMoveUsi, isNull);
       expect(lastForecastJsonRequest, isNull);
 
-      // Go back to 1. d2
+      // Go back to 5g5f
       await tester.tap(find.byKey(const Key('goto-previous')));
       await tester.pumpAndSettle(); // Wait for board to update
       await tester.tap(find.byKey(const Key('goto-previous')));
       await tester.pumpAndSettle(); // Wait for board to update
 
-      await playMove(tester, 'g8', 'f6');
-      await playMove(tester, 'c2', 'c4');
+      await playMove(tester, '8c', '8d');
+      await playMove(tester, '2g', '2f');
 
       await tester.tap(find.text('Add current variation'));
       // Wait for varation to be saved and "play move" button text to be updated
       await tester.pumpAndSettle();
 
-      expect(find.text('Play d4'), findsOneWidget);
+      expect(find.text('Play P-56'), findsOneWidget);
       expect(find.text('and save 2 premove lines'), findsOneWidget);
 
-      // Now play d4, which should save (1...d5 2. c4) and (1...Nf6 2. c4) as premove lines
-      await tester.tap(find.text('Play d4'));
+      // Now play 5g5f, which should save (5c5d 2g2f) and (8c8d 2g2f) as premove lines
+      await tester.tap(find.text('Play P-56'));
 
       // wait for confirm dialog to appear
       await tester.pumpAndSettle();
 
       await tester.tap(find.text('OK'));
 
-      expect(playedMoveUci, 'd2d4');
+      expect(playedMoveUsi, '5g5f');
       expect(lastForecastJsonRequest, {
-        [
-          {
-            'ply': 2,
-            'san': 'd5',
-            'uci': 'd7d5',
-            'fen': 'rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2',
-          },
-          {
-            'ply': 3,
-            'san': 'c4',
-            'uci': 'c2c4',
-            'fen': 'rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2',
-          },
-        ],
-        [
-          {
-            'ply': 2,
-            'san': 'Nf6',
-            'uci': 'g8f6',
-            'fen': 'rnbqkb1r/pppppppp/5n2/8/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 1 2',
-          },
-          {
-            'ply': 3,
-            'san': 'c4',
-            'uci': 'c2c4',
-            'fen': 'rnbqkb1r/pppppppp/5n2/8/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2',
-          },
-        ],
+        makeForecastLine('5g5f 5c5d 2g2f').skip(1).toList(),
+        makeForecastLine('5g5f 8c8d 2g2f').skip(1).toList(),
       });
     });
 
     testWidgets('Tapping a premove line jumps to its final position', (tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
+        if (request.url.path == '/$kGameFullId') {
           return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: '',
-              youAre: Side.black,
-              forecast: [
-                [SanMove('e4', Move.parse('e2e4')!), SanMove('e5', Move.parse('e7e5')!)].lock,
-              ].lock,
-            ),
+            makeCorrespondenceGameJson('', youAre: Side.gote, forecast: ['7g7f 3c3d']),
             200,
           );
         }
@@ -2142,7 +1890,7 @@ void main() {
         tester,
         home: const AnalysisScreen(
           options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
+            orientation: Side.sente,
             gameFullId: kGameFullId,
           ),
         ),
@@ -2158,48 +1906,29 @@ void main() {
       await switchToPremoveTab(tester);
 
       // Should be in starting position
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isTrue);
-      expect(boardHasPiece(tester, Square.e7, Piece.blackPawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('7g')!, sentePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3c')!, gotePawn), isTrue);
 
-      await tester.tap(find.text('1. e4 e5'));
+      await tester.tap(find.text('1. P-76 2. P-34'));
 
       // Wait for board to update
       await tester.pumpAndSettle();
 
-      // Should switch to the final position of the premove line (1. e4 e5)
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isFalse);
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-      expect(boardHasPiece(tester, Square.e7, Piece.blackPawn), isFalse);
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
+      // Should switch to the final position of the premove line (7g7f 3c3d)
+      expect(boardHasPiece(tester, Square.parse('7g')!, sentePawn), isFalse);
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3c')!, gotePawn), isFalse);
+      expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
     });
 
     testWidgets('New move by opponent updates premove lines', (tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/game/$kGameFullId/forecasts') {
+        if (request.url.path == '/$kGameFullId') {
           return mockResponse(
-            makeCorrespondenceGameJsonWithForecast(
-              pgn: '',
-              youAre: Side.black,
-              forecast: [
-                [
-                  SanMove('e4', Move.parse('e2e4')!),
-                  SanMove('e5', Move.parse('e7e5')!),
-                  SanMove('Nf3', Move.parse('g1f3')!),
-                  SanMove('Nc6', Move.parse('b8c6')!),
-                ].lock,
-                [
-                  SanMove('e4', Move.parse('e2e4')!),
-                  SanMove('e5', Move.parse('e7e5')!),
-                  SanMove('Bc4', Move.parse('f1c4')!),
-                  SanMove('Nf6', Move.parse('g8f6')!),
-                ].lock,
-                [
-                  SanMove('d4', Move.parse('d2d4')!),
-                  SanMove('d5', Move.parse('d7d5')!),
-                  SanMove('c4', Move.parse('c2c4')!),
-                  SanMove('e6', Move.parse('e7e6')!),
-                ].lock,
-              ].lock,
+            makeCorrespondenceGameJson(
+              '',
+              youAre: Side.gote,
+              forecast: ['7g7f 3c3d 2g2f 8c8d', '7g7f 3c3d 6g6f 4c4d', '5g5f 5c5d 2g2f 8c8d'],
             ),
             200,
           );
@@ -2210,7 +1939,7 @@ void main() {
         tester,
         home: const AnalysisScreen(
           options: AnalysisOptions.activeCorrespondenceGame(
-            orientation: Side.white,
+            orientation: Side.sente,
             gameFullId: kGameFullId,
           ),
         ),
@@ -2225,135 +1954,147 @@ void main() {
 
       await switchToPremoveTab(tester);
 
-      expect(find.text('1. e4 e5 2. Nf3 Nc6'), findsOneWidget);
-      expect(find.text('1. e4 e5 2. Bc4 Nf6'), findsOneWidget);
-      expect(find.text('1. d4 d5 2. c4 e6'), findsOneWidget);
+      expect(find.text('1. P-76 2. P-34 3. P-26 4. P-84'), findsOneWidget);
+      expect(find.text('1. P-76 2. P-34 3. P-66 4. P-44'), findsOneWidget);
+      expect(find.text('1. P-56 2. P-54 3. P-26 4. P-84'), findsOneWidget);
 
-      // Opponent plays e4
-      sendServerSocketMessages(AnalysisController.socketUri, [
-        '{"t": "fen", "d": {"id": "${kGameFullId.gameId.value}", "fen": "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR", "lm": "e2e4", "wc": 0, "bc": 0}  }',
-      ]);
+      // Opponent plays 7g7f
+      sendServerSocketMessages(AnalysisController.socketUri, [makeSfenEvent('7g7f')]);
       // Wait for socket message to arrive and board to update
       await tester.pumpAndSettle();
 
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isFalse);
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('7g')!, sentePawn), isFalse);
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
 
-      // We've premoved e5, so the server will play this move for us
-      sendServerSocketMessages(AnalysisController.socketUri, [
-        '{"t": "fen", "d": {"id": "${kGameFullId.gameId.value}", "fen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR", "lm": "e7e5", "wc": 0, "bc": 0}  }',
-      ]);
+      // We've premoved 3c3d, so the server will play this move for us
+      sendServerSocketMessages(AnalysisController.socketUri, [makeSfenEvent('7g7f 3c3d')]);
       // Wait for socket message to arrive and board to update
       await tester.pumpAndSettle();
 
-      expect(boardHasPiece(tester, Square.e7, Piece.blackPawn), isFalse);
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3c')!, gotePawn), isFalse);
+      expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
 
-      // Only lines that started with 1. e4 e5 should be kept
-      expect(find.text('2. Nf3 Nc6'), findsOneWidget);
-      expect(find.text('2. Bc4 Nf6'), findsOneWidget);
+      // Only lines that started with 7g7f 3c3d should be kept
+      expect(find.text('3. P-26 4. P-84'), findsOneWidget);
+      expect(find.text('3. P-66 4. P-44'), findsOneWidget);
 
-      // This was the 1. d4 d5 line, it should have been discarded
-      expect(find.text('2. c4 e6'), findsNothing);
+      // The line that started with 5g5f should have been discarded
+      expect(find.byIcon(CupertinoIcons.delete), findsNWidgets(2));
+    });
+
+    testWidgets('Loads the moves that were missed when the next one comes', (tester) async {
+      String moves = '';
+      final mockClient = MockClient((request) {
+        if (request.url.path == '/$kGameFullId') {
+          return mockResponse(makeCorrespondenceGameJson(moves, youAre: Side.gote), 200);
+        }
+        return mockResponse('', 404);
+      });
+      const options = AnalysisOptions.activeCorrespondenceGame(
+        orientation: Side.sente,
+        gameFullId: kGameFullId,
+      );
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(options: options),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
+            return LichessClient(mockClient, ref);
+          }),
+        },
+      );
+
+      await tester.pumpWidget(app);
+      await switchToPremoveTab(tester);
+
+      // The events of the first two moves are lost, and the third would be legal in the position shown.
+      moves = '7g7f 3c3d 2g2f';
+      sendServerSocketMessages(AnalysisController.socketUri, [makeSfenEvent(moves)]);
+      await tester.pumpAndSettle();
+
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isTrue);
     });
   });
 }
 
-const gameResponse = '''
-{"id":"qVChCOTc","rated":false,"variant":"standard","speed":"blitz","perf":"blitz","createdAt":1673443822389,"lastMoveAt":1673444036416,"status":"mate","players":{"white":{"aiLevel":1},"black":{"user":{"name":"veloce","patron":true,"id":"veloce"},"rating":1435,"provisional":true}},"winner":"black","opening":{"eco":"C20","name":"King's Pawn Game: Wayward Queen Attack, Kiddie Countergambit","ply":4},"moves":"e4 e5 Qh5 Nf6 Qxe5+ Be7 b3 d6 Qb5+ Bd7 Qxb7 Nc6 Ba3 Rb8 Qa6 Nxe4 Bb2 O-O Nc3 Nb4 Nf3 Nxa6 Nd5 Nb4 Nxe7+ Qxe7 Nd4 Qf6 f4 Qe7 Ke2 Ng3+ Kd1 Nxh1 Bc4 Nf2+ Kc1 Qe1#","clocks":[18003,18003,17915,17627,17771,16691,17667,16243,17475,15459,17355,14779,17155,13795,16915,13267,14771,11955,14451,10995,14339,10203,13899,9099,12427,8379,12003,7547,11787,6691,11355,6091,11147,5763,10851,5099,10635,4657],"clock":{"initial":180,"increment":0,"totalTime":180}}
-''';
+const sentePawn = Piece(side: Side.sente, role: Role.pawn);
+const gotePawn = Piece(side: Side.gote, role: Role.pawn);
+
+const _lineOptions = AnalysisOptions.line(
+  id: StringId('standalone'),
+  orientation: Side.sente,
+  usiLine: 'startpos',
+  isComputerAnalysisAllowed: false,
+  variant: Variant.standard,
+);
+
+AnalysisController controllerOf(WidgetTester tester, AnalysisOptions options) =>
+    ProviderScope.containerOf(tester.element(find.byType(AnalysisScreen)))
+        .read(analysisControllerProvider(options).notifier);
+
+/// Plays all the moves of [tree], as [treeFromText] reads them, then goes to the end of the main
+/// line.
+Future<void> playTree(WidgetTester tester, AnalysisOptions options, String tree) async {
+  final controller = controllerOf(tester, options);
+  final root = treeFromText(tree);
+  void playChildren(Node node, UsiPath path) {
+    for (final child in node.children) {
+      controller.userJump(path);
+      controller.onUserMove(child.playedMove.move);
+    }
+    for (final child in node.children) {
+      playChildren(child, path + child.id);
+    }
+  }
+
+  playChildren(root, UsiPath.empty);
+  controller.userJump(root.mainlinePath);
+}
 
 const kGameFullId = GameFullId('qVChCOTc1234');
 
-String makeCorrespondenceGameJsonWithForecast({
+/// A line of conditional premoves, as the server knows it.
+List<Map<String, dynamic>> makeForecastLine(String moves) => [
+  for (final node in treeFromText(moves).mainline)
+    {'ply': node.position.ply, 'usi': node.playedMove.usi, 'sfen': node.position.sfen},
+];
+
+/// The round of a correspondence game with these [moves].
+///
+/// The lines of [forecast] follow the last move.
+String makeCorrespondenceGameJson(
+  String moves, {
   required Side youAre,
-  required String pgn,
-  required CorrespondenceForecast forecast,
+  List<String> forecast = const [],
 }) {
-  final forecastJson = jsonEncode(
-    forecast
-        .map(
-          (line) => line
-              // Server also sends ply and fen, but we don't use them in the app,
-              // so don't bother including them here
-              .mapIndexed((i, move) => {'san': move.san, 'uci': move.move.uci})
-              .toList(growable: false),
-        )
-        .toList(growable: false),
-  );
-
-  return '''
-{
-  "youAre": "${youAre.name}",
-  "game": {
-    "id": "${kGameFullId.gameId.value}",
-      "variant": {
-        "key": "standard",
-        "name": "Standard",
-        "short": "Std"
+  final ply = moves.isEmpty ? 0 : moves.split(' ').length;
+  return makeRoundJson(
+    kGameFullId.gameId,
+    moves,
+    senteUserName: 'Thibault',
+    goteUserName: 'Veloce',
+    youAre: youAre,
+    clock: null,
+    correspondenceClock: (
+      sente: const Duration(days: 3),
+      gote: const Duration(days: 3),
+      daysPerTurn: 3,
+    ),
+    round: {
+      'forecast': {
+        'steps': [for (final line in forecast) makeForecastLine('$moves $line').skip(ply).toList()],
       },
-      "speed": "correspondence",
-      "perf": "correspondence",
-      "rated": false,
-      "source": "ai",
-      "status": {
-        "id": 20,
-        "name": "started"
-      },
-      "createdAt": 1685698678928,
-      "pgn": "$pgn"
-  },
-  "forecast": {
-    "_id": "w48wCvjwDKff",
-    "steps": $forecastJson,
-    "date": 1750526972246
-  },
-  "white": {
-    "user": {
-      "name": "thibault",
-      "patron": true,
-      "patronColor": 1,
-      "id": "thibault"
     },
-    "rating": 1806,
-    "provisional": true,
-    "onGame": true
-  },
-  "black": {
-    "aiLevel": 2,
-    "onGame": true
-  },
-  "socket": 4,
-  "clock": {
-    "running": true,
-    "initial": 600,
-    "increment": 30,
-    "white": 149.05,
-    "black": 775.94,
-    "emerg": 60,
-    "moretime": 15
-  },
-  "expiration": {
-    "idleMillis": 245,
-    "millisToMove": 30000
-  }
-}
-''';
+  );
 }
 
-Future<void> dragFromTo(WidgetTester tester, String from, String to) async {
-  final fromOffset = editorSquareOffset(tester, Square.fromName(from));
-  await tester.dragFrom(fromOffset, editorSquareOffset(tester, Square.fromName(to)) - fromOffset);
-  await tester.pumpAndSettle();
-}
-
-Offset editorSquareOffset(WidgetTester tester, Square square) {
-  final editor = find.byType(ChessboardEditor);
-  final squareSize = tester.getSize(editor).width / 8;
-
-  return tester.getTopLeft(editor) +
-      Offset(
-        square.file.value * squareSize + squareSize / 2,
-        (7 - square.rank.value) * squareSize + squareSize / 2,
-      );
+/// The event sent to those who watch the game, after the last of its [moves].
+String makeSfenEvent(String moves) {
+  final node = treeFromText(moves).mainline.last;
+  return jsonEncode({
+    't': 'sfen',
+    'd': {'id': kGameFullId.gameId.value, 'lm': node.playedMove.usi, 'sfen': node.position.sfen},
+  });
 }

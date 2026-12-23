@@ -1,18 +1,14 @@
 import 'dart:convert';
 
-import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart' show debugDefaultTargetPlatformOverride;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
@@ -31,11 +27,12 @@ import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../../model/auth/fake_auth_storage.dart';
+import '../../model/puzzle/example_data.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
-import 'example_data.dart';
 
 class MockPuzzleBatchStorage() extends Mock implements PuzzleBatchStorage;
 
@@ -57,7 +54,7 @@ void main() {
   setUpAll(() {
     registerFallbackValue(PuzzleBatch(solved: IList(const []), unsolved: IList([puzzle])));
     registerFallbackValue(puzzle);
-    registerFallbackValue(const PuzzleTheme(PuzzleThemeKey.mix));
+    registerFallbackValue(PuzzleThemeKey.mix);
   });
 
   final mockBatchStorage = MockPuzzleBatchStorage();
@@ -75,10 +72,7 @@ void main() {
 
         final app = await makeTestProviderScopeApp(
           tester,
-          home: PuzzleScreen(
-            angle: const PuzzleTheme(PuzzleThemeKey.mix),
-            puzzleId: puzzle.puzzle.id,
-          ),
+          home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle.puzzle.id),
           overrides: {
             puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
               (ref) => mockBatchStorage,
@@ -107,10 +101,7 @@ void main() {
     ) async {
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle.puzzle.id),
         overrides: {
           puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
             (ref) => mockBatchStorage,
@@ -127,7 +118,7 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(find.text('Your turn'), findsOneWidget);
     });
 
@@ -136,10 +127,7 @@ void main() {
           .thenAnswer((_) async => puzzle);
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle.puzzle.id),
         surfaceSize: const Size(1280, 800),
         overrides: {
           puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => mockHistoryStorage),
@@ -148,7 +136,7 @@ void main() {
 
       await tester.pumpWidget(app);
       await tester.pump(const Duration(milliseconds: 200));
-      final board = find.byType(Chessboard);
+      final board = find.byType(Shogiboard);
       final feedback = find.text('Your turn');
       expect(tester.getRect(board).right, lessThan(tester.getRect(feedback).left));
 
@@ -161,10 +149,7 @@ void main() {
     testWidgets('Warns the user when the server rate-limits solve submissions', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle.puzzle.id),
         overrides: {
           puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
             (ref) => mockBatchStorage,
@@ -198,7 +183,7 @@ void main() {
         // response for the deficit request.
         int nbSelectReq = 0;
         final mockClient = MockClient((request) {
-          if (request.method == 'GET' && request.url.path == '/api/puzzle/batch/mix') {
+          if (request.method == 'GET' && request.url.path == '/training/mobile/mix') {
             nbSelectReq++;
             return mockResponse(batchOf1, 200);
           }
@@ -212,10 +197,7 @@ void main() {
 
         final app = await makeTestProviderScopeApp(
           tester,
-          home: PuzzleScreen(
-            angle: const PuzzleTheme(PuzzleThemeKey.mix),
-            puzzleId: puzzle.puzzle.id,
-          ),
+          home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle.puzzle.id),
           overrides: {
             puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
               (ref) => batchStorage,
@@ -286,10 +268,7 @@ void main() {
 
         final app = await makeTestProviderScopeApp(
           tester,
-          home: PuzzleScreen(
-            angle: const PuzzleTheme(PuzzleThemeKey.mix),
-            puzzleId: puzzle.puzzle.id,
-          ),
+          home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle.puzzle.id),
           overrides: {
             puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
               (ref) => batchStorage,
@@ -329,7 +308,7 @@ void main() {
       // Enter through the puzzle-stream path (no puzzleId) so the loaded context
       // keeps the requested angle; loading a puzzle by id always tags the
       // context as mix. The configurable queue is limited to mix, so the tile
-      // must not show for an opening angle, even for a logged-in user.
+      // must not show for a theme angle, even for a logged-in user.
       final batchStorage = MockPuzzleBatchStorage();
       final historyStorage = MockPuzzleStorage();
 
@@ -341,7 +320,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleOpening('A00')),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.fork),
         overrides: {
           puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
             (ref) => batchStorage,
@@ -372,7 +351,7 @@ void main() {
     testWidgets('Loads next puzzle when no puzzleId is passed', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleTheme(PuzzleThemeKey.mix)),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.mix),
         overrides: {
           puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
             (ref) => mockBatchStorage,
@@ -381,20 +360,20 @@ void main() {
         },
       );
 
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
 
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
       await tester.pumpWidget(app);
 
-      expect(find.byType(Chessboard), findsNothing);
+      expect(find.byType(Shogiboard), findsNothing);
       expect(find.text('Your turn'), findsNothing);
 
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(find.text('Your turn'), findsOneWidget);
     });
 
@@ -402,7 +381,7 @@ void main() {
       tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse(batchOf1, 200);
         }
         return mockResponse('', 404);
@@ -413,10 +392,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle2.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith((ref) {
             return LichessClient(mockClient, ref);
@@ -430,11 +406,11 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: null,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
 
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
@@ -444,17 +420,18 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(find.text('Your turn'), findsOneWidget);
 
       // before the first move is played, puzzle is not interactable
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
-      final boardRect = tester.getRect(find.byType(Chessboard));
-      await tester.tapAt(squareOffset(Square.g4, boardRect, orientation: Side.black));
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+      final boardRect = tester.getRect(find.byType(Shogiboard));
+      await tester.tapAt(squareOffset(Square.parse('7c')!, boardRect, orientation: Side.sente));
       await tester.pump();
       expect(getBoardSelectedSquare(tester), isNull);
-
-      const orientation = Side.black;
 
       // wait for first move to be played
       await tester.pump(const Duration(milliseconds: 1500));
@@ -464,23 +441,38 @@ void main() {
       // in play mode we see the solution button
       expect(find.byIcon(Icons.flag_outlined), findsOneWidget);
 
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
-      expect(boardHasPiece(tester, Square.h8, Piece.whiteQueen), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+      expect(
+        boardHasPiece(tester, Square.parse('5a')!, const Piece(side: .gote, role: .king)),
+        isTrue,
+      );
 
-      await playMove(tester, 'g4', 'h4', orientation: orientation);
+      await playMove(tester, '7c', '5c');
 
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
       expect(find.text('Best move!'), findsOneWidget);
 
       // wait for line reply and move animation
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
 
-      expect(boardHasPiece(tester, Square.h4, Piece.whiteQueen), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5b')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
 
-      await playMove(tester, 'b4', 'h4', orientation: orientation);
+      await playDrop(tester, .sente, .silver, '4b');
 
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('4b')!, const Piece(side: .sente, role: .silver)),
+        isTrue,
+      );
       expect(find.text('Success!'), findsOneWidget);
 
       // wait for move animation
@@ -505,7 +497,7 @@ void main() {
       tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse(batchOf1, 200);
         }
         return mockResponse('', 404);
@@ -516,10 +508,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle2.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith((ref) {
             return LichessClient(mockClient, ref);
@@ -533,11 +522,11 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: null,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
@@ -547,22 +536,29 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pump(const Duration(milliseconds: 1500));
 
-      const orientation = Side.black;
+      await playMove(tester, '7c', '5c');
+      expect(
+        boardHasPiece(tester, Square.parse('5c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
-      await playMove(tester, 'g4', 'h4', orientation: orientation);
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
+      // premove the mating drop while waiting for the opponent's reply
+      await playDrop(tester, .sente, .silver, '4b');
+      expect(boardHasPremove(tester, MoveOrDrop.parse('S*4b')!), isTrue);
 
-      // premove the recapture while waiting for the opponent's reply
-      await playMove(tester, 'b4', 'h4', orientation: orientation);
-      expect(boardHasPremove(tester, const NormalMove(from: Square.b4, to: Square.h4)), isTrue);
-
-      // the opponent replies Qxh4 and the premove is played right away
+      // the opponent blocks the check with a pawn and the premove is played right away
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
 
-      expect(boardHasPremove(tester, const NormalMove(from: Square.b4, to: Square.h4)), isFalse);
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
-      expect(boardHasPiece(tester, Square.b4, Piece.blackRook), isFalse);
+      expect(boardHasPremove(tester, MoveOrDrop.parse('S*4b')!), isFalse);
+      expect(
+        boardHasPiece(tester, Square.parse('4b')!, const Piece(side: .sente, role: .silver)),
+        isTrue,
+      );
+      expect(
+        boardHasPiece(tester, Square.parse('5b')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
       expect(find.text('Success!'), findsOneWidget);
 
       // called once to save solution and once after fetching a new puzzle
@@ -573,7 +569,7 @@ void main() {
       tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse(batchOf1, 200);
         }
         return mockResponse('', 404);
@@ -584,10 +580,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle2.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith((ref) {
             return LichessClient(mockClient, ref);
@@ -601,11 +594,11 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: null,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
@@ -615,138 +608,272 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
       await tester.pump(const Duration(milliseconds: 1500));
 
-      const orientation = Side.black;
-
-      await playMove(tester, 'g4', 'f4', orientation: orientation);
+      await playMove(tester, '7c', '6c');
       expect(find.text("That's not the move!"), findsOneWidget);
 
       expect(find.image(const AssetImage('assets/images/board-glyphs/fail.webp')), findsOneWidget);
 
       // premove before the wrong move is taken back
-      await playMove(tester, 'f4', 'f1', orientation: orientation);
-      expect(boardHasPremove(tester, const NormalMove(from: Square.f4, to: Square.f1)), isTrue);
+      await playMove(tester, '6c', '6b');
+      expect(boardHasPremove(tester, MoveOrDrop.parse('6c6b')!), isTrue);
 
       // the wrong move is taken back: the position is not a continuation, so the premove is
       // dropped instead of being played
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
 
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
-      expect(boardHasPiece(tester, Square.f1, Piece.blackRook), isFalse);
-      expect(tester.widget<Chessboard>(find.byType(Chessboard)).controller.premove, isNull);
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+      expect(
+        boardHasPiece(tester, Square.parse('6b')!, const Piece(side: .sente, role: .dragon)),
+        isFalse,
+      );
+      expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).controller.premove, isNull);
       expect(find.image(const AssetImage('assets/images/board-glyphs/fail.webp')), findsNothing);
 
       // called once to save solution and once after fetching a new puzzle
       verify(saveDBReq).called(2);
     });
 
-    for (final showRatings in ShowRatings.values) {
-      testWidgets('fails a puzzle, (showRatings: $showRatings)', variant: kPlatformVariant, (
-        tester,
-      ) async {
-        final mockClient = MockClient((request) {
-          if (request.url.path == '/api/puzzle/batch/mix') {
-            return mockResponse(batchOf1, 200);
-          }
-          return mockResponse('', 404);
-        });
-
-        when(() => mockHistoryStorage.fetch(puzzleId: puzzle2.puzzle.id))
-            .thenAnswer((_) async => puzzle2);
-
-        final app = await makeTestProviderScopeApp(
-          tester,
-          home: PuzzleScreen(
-            angle: const PuzzleTheme(PuzzleThemeKey.mix),
-            puzzleId: puzzle2.puzzle.id,
-          ),
-          overrides: {
-            lichessClientProvider: lichessClientProvider.overrideWith((ref) {
-              return LichessClient(mockClient, ref);
-            }),
-            puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith((ref) {
-              return mockBatchStorage;
-            }),
-            puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => mockHistoryStorage),
-            showRatingsPrefProvider: showRatingsPrefProvider.overrideWith((ref) {
-              return showRatings;
-            }),
-          },
-        );
-
-        when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
-
-        Future<void> saveDBReq() => mockBatchStorage.save(
-          userId: null,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          data: any(named: 'data'),
-        );
-        when(saveDBReq).thenAnswer((_) async {});
-        when(
-          () => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)),
-        ).thenAnswer((_) async => batch);
-
-        await tester.pumpWidget(app);
-
-        // wait for the puzzle to load
-        await tester.pump(const Duration(milliseconds: 200));
-
-        expect(find.byType(Chessboard), findsOneWidget);
-        expect(find.text('Your turn'), findsOneWidget);
-
-        const orientation = Side.black;
-
-        // await for first move to be played
-        await tester.pump(const Duration(milliseconds: 1500));
-
-        expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
-
-        await playMove(tester, 'g4', 'f4', orientation: orientation);
-
-        expect(find.text("That's not the move!"), findsOneWidget);
-
-        // wait for move cancel and animation
-        await tester.pump(const Duration(milliseconds: 500));
-        await tester.pumpAndSettle();
-
-        // can still play the puzzle
-        expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
-
-        await playMove(tester, 'g4', 'h4', orientation: orientation);
-
-        expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
-        expect(find.text('Best move!'), findsOneWidget);
-
-        // wait for line reply and move animation
-        await tester.pump(const Duration(milliseconds: 500));
-        await tester.pumpAndSettle();
-
-        await playMove(tester, 'b4', 'h4', orientation: orientation);
-
-        expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
-        expect(find.text('Puzzle complete!'), findsOneWidget);
-        final expectedPlayedXTimes =
-            'Played ${puzzle2.puzzle.plays.toString().localizeNumbers()} times.';
-        expect(
-          find.text(
-            showRatings == ShowRatings.no
-                ? expectedPlayedXTimes
-                : 'Rating: ${puzzle2.puzzle.rating}. $expectedPlayedXTimes',
-          ),
-          findsOneWidget,
-        );
-
-        // wait for move animation
-        await tester.pumpAndSettle();
-
-        // called once to save solution and once after fetching a new puzzle
-        verify(saveDBReq).called(2);
+    testWidgets('can be left right after a wrong move', (tester) async {
+      // Not those of the other tests, which count the calls.
+      final batchStorage = MockPuzzleBatchStorage();
+      final historyStorage = MockPuzzleStorage();
+      final mockClient = MockClient((request) {
+        if (request.url.path == '/training/mobile/mix') {
+          return mockResponse(batchOf1, 200);
+        }
+        return mockResponse('', 404);
       });
-    }
+
+      when(() => historyStorage.fetch(puzzleId: puzzle2.puzzle.id))
+          .thenAnswer((_) async => puzzle2);
+
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
+            return LichessClient(mockClient, ref);
+          }),
+          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith((ref) {
+            return batchStorage;
+          }),
+          puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => historyStorage),
+        },
+      );
+
+      Future<void> saveDBReq() => batchStorage.save(
+        userId: null,
+        angle: PuzzleThemeKey.mix,
+        data: any(named: 'data'),
+      );
+      when(saveDBReq).thenAnswer((_) async {});
+      when(() => batchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
+      when(() => historyStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
+
+      await tester.pumpWidget(app);
+
+      // wait for the puzzle to load and the first move to be played
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pump(const Duration(milliseconds: 1500));
+
+      await playMove(tester, '7c', '6c');
+      expect(find.text("That's not the move!"), findsOneWidget);
+
+      // leave before the wrong move is taken back
+      tester
+          .state<NavigatorState>(find.byType(Navigator).first)
+          .pushReplacement(
+            PageRouteBuilder<void>(
+              transitionDuration: Duration.zero,
+              pageBuilder: (_, _, _) => const SizedBox(),
+            ),
+          );
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 10));
+      expect(find.byType(PuzzleScreen), findsNothing);
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('fails a puzzle', variant: kPlatformVariant, (tester) async {
+      final mockClient = MockClient((request) {
+        if (request.url.path == '/training/mobile/mix') {
+          return mockResponse(batchOf1, 200);
+        }
+        return mockResponse('', 404);
+      });
+
+      when(() => mockHistoryStorage.fetch(puzzleId: puzzle2.puzzle.id))
+          .thenAnswer((_) async => puzzle2);
+
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
+            return LichessClient(mockClient, ref);
+          }),
+          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith((ref) {
+            return mockBatchStorage;
+          }),
+          puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => mockHistoryStorage),
+        },
+      );
+
+      when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
+
+      Future<void> saveDBReq() => mockBatchStorage.save(
+        userId: null,
+        angle: PuzzleThemeKey.mix,
+        data: any(named: 'data'),
+      );
+      when(saveDBReq).thenAnswer((_) async {});
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
+
+      await tester.pumpWidget(app);
+
+      // wait for the puzzle to load
+      await tester.pump(const Duration(milliseconds: 200));
+
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(find.text('Your turn'), findsOneWidget);
+
+      // await for first move to be played
+      await tester.pump(const Duration(milliseconds: 1500));
+
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+
+      await playMove(tester, '7c', '6c');
+
+      expect(find.text("That's not the move!"), findsOneWidget);
+
+      // wait for move cancel and animation
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+
+      // can still play the puzzle
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+
+      await playMove(tester, '7c', '5c');
+
+      expect(
+        boardHasPiece(tester, Square.parse('5c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+      expect(find.text('Best move!'), findsOneWidget);
+
+      // wait for line reply and move animation
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
+
+      await playDrop(tester, .sente, .silver, '4b');
+
+      expect(
+        boardHasPiece(tester, Square.parse('4b')!, const Piece(side: .sente, role: .silver)),
+        isTrue,
+      );
+      expect(find.text('Puzzle complete!'), findsOneWidget);
+      final expectedPlayedXTimes =
+          'Played ${puzzle2.puzzle.plays.toString().localizeNumbers()} times.';
+      expect(find.text('Rating: ${puzzle2.puzzle.rating}. $expectedPlayedXTimes'), findsOneWidget);
+
+      // wait for move animation
+      await tester.pumpAndSettle();
+
+      // called once to save solution and once after fetching a new puzzle
+      verify(saveDBReq).called(2);
+    });
+
+    testWidgets('shows the source of a solved puzzle and takes a vote', (tester) async {
+      // Not those of the other tests, which count the calls.
+      final batchStorage = MockPuzzleBatchStorage();
+      final historyStorage = MockPuzzleStorage();
+      final votes = <Map<String, String>>[];
+      final mockClient = MockClient((request) {
+        switch (request.url.path) {
+          case '/training/mobile/mix':
+            return mockResponse(batchOf1, 200);
+          case '/training/mobile-solve':
+            return mockResponse('[{"id":"6Sz3s","win":true,"ratingDiff":7}]', 200);
+          case '/training/6Sz3s/vote':
+            votes.add(request.bodyFields);
+            return votes.length == 1 ? mockResponse('{"ok":true}', 200) : mockResponse('', 404);
+          default:
+            return mockResponse('', 404);
+        }
+      });
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: PuzzleScreen(
+          angle: PuzzleThemeKey.mix,
+          puzzle: puzzle.copyWith.puzzle(description: 'Weekly, 1962'),
+        ),
+        authUser: fakeAuthUser,
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(mockClient, ref),
+          ),
+          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
+            (ref) => batchStorage,
+          ),
+          puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => historyStorage),
+        },
+      );
+      when(() => historyStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
+      when(
+        () => batchStorage.save(
+          userId: fakeAuthUser.user.id,
+          angle: PuzzleThemeKey.mix,
+          data: any(named: 'data'),
+        ),
+      ).thenAnswer((_) async {});
+      when(() => batchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
+
+      await tester.pumpWidget(app);
+      await tester.pump(const Duration(milliseconds: 200));
+      // The source could tell the solution.
+      expect(find.textContaining('Kanju', findRichText: true), findsNothing);
+      expect(find.byIcon(Icons.thumb_up_outlined), findsNothing);
+
+      await playDrop(tester, .gote, .gold, '5h', orientation: .gote);
+      await tester.pump(const Duration(seconds: 1));
+
+      expect(find.text('Success!'), findsOneWidget);
+      expect(find.textContaining('Source: Kanju', findRichText: true), findsOneWidget);
+      expect(find.text('Weekly, 1962'), findsOneWidget);
+
+      await tester.tap(find.byIcon(Icons.thumb_up_outlined));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(votes, [
+        {'vote': 'true'},
+      ]);
+      expect(find.byIcon(Icons.thumb_up), findsOneWidget);
+
+      // The server refuses the second one: the first stays.
+      await tester.tap(find.byIcon(Icons.thumb_down_outlined));
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(votes, hasLength(2));
+      expect(find.byIcon(Icons.thumb_up), findsOneWidget);
+      expect(find.text('Could not send the vote'), findsOneWidget);
+    });
 
     testWidgets('view solution', variant: kPlatformVariant, (tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse(batchOf1, 200);
         }
         return mockResponse('', 404);
@@ -754,10 +881,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle2.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith((ref) {
             return LichessClient(mockClient, ref);
@@ -776,11 +900,11 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: null,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
 
       await tester.pumpWidget(app);
@@ -788,13 +912,16 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(find.text('Your turn'), findsOneWidget);
 
       // await for first move to be played
       await tester.pump(const Duration(milliseconds: 1500));
 
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
       // Help button should still be disabled
       expect(find.byIcon(Icons.flag_outlined), findsOneWidget);
@@ -818,8 +945,14 @@ void main() {
       // wait for solution replay animation to finish
       await tester.pump(const Duration(seconds: 1));
 
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
-      expect(boardHasPiece(tester, Square.h8, Piece.whiteQueen), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+      expect(
+        boardHasPiece(tester, Square.parse('5a')!, const Piece(side: .gote, role: .king)),
+        isTrue,
+      );
       expect(find.text('Puzzle complete!'), findsOneWidget);
       expect(find.image(const AssetImage('assets/images/board-glyphs/good.webp')), findsOneWidget);
 
@@ -848,7 +981,7 @@ void main() {
         variant: kPlatformVariant,
         (WidgetTester tester) async {
           final mockClient = MockClient((request) {
-            if (request.url.path == '/api/puzzle/batch/mix') {
+            if (request.url.path == '/training/mobile/mix') {
               return mockResponse(batchOf1, 200);
             }
             return mockResponse('', 404);
@@ -856,10 +989,7 @@ void main() {
 
           final app = await makeTestProviderScopeApp(
             tester,
-            home: PuzzleScreen(
-              angle: const PuzzleTheme(PuzzleThemeKey.mix),
-              puzzleId: puzzle2.puzzle.id,
-            ),
+            home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
             overrides: {
               lichessClientProvider: lichessClientProvider.overrideWith((ref) {
                 return LichessClient(mockClient, ref);
@@ -879,15 +1009,12 @@ void main() {
 
           Future<void> saveDBReq() => mockBatchStorage.save(
             userId: fakeAuthUser.user.id,
-            angle: const PuzzleTheme(PuzzleThemeKey.mix),
+            angle: PuzzleThemeKey.mix,
             data: captureAny(named: 'data'),
           );
           when(saveDBReq).thenAnswer((_) async {});
           when(
-            () => mockBatchStorage.fetch(
-              userId: fakeAuthUser.user.id,
-              angle: const PuzzleTheme(PuzzleThemeKey.mix),
-            ),
+            () => mockBatchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix),
           ).thenAnswer((_) async => batch);
 
           when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle')))
@@ -923,7 +1050,7 @@ void main() {
       tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse(batchOf1, 200);
         }
         return mockResponse('', 404);
@@ -934,10 +1061,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle2.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith((ref) {
             return LichessClient(mockClient, ref);
@@ -946,14 +1070,13 @@ void main() {
             (ref) => mockBatchStorage,
           ),
           puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => mockHistoryStorage),
-          showRatingsPrefProvider: showRatingsPrefProvider.overrideWith((ref) => ShowRatings.yes),
         },
         authUser: fakeAuthUser,
         defaultPreferences: {
           // the puzzle was already solved in this session, as a rated attempt
           'puzzle_session.${fakeAuthUser.user.id}': jsonEncode(
             PuzzleSessionData(
-              angle: const PuzzleTheme(PuzzleThemeKey.mix),
+              angle: PuzzleThemeKey.mix,
               attempts: IList([PuzzleAttempt(id: puzzle2.puzzle.id, win: true, ratingDiff: 8)]),
               lastUpdatedAt: DateTime.now(),
             ).toJson(),
@@ -963,16 +1086,12 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: fakeAuthUser.user.id,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(
-        () => mockBatchStorage.fetch(
-          userId: fakeAuthUser.user.id,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        ),
-      ).thenAnswer((_) async => batch);
+      when(() => mockBatchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
       await tester.pumpWidget(app);
@@ -1002,7 +1121,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse(batchOf1, 200);
         }
         return mockResponse('', 404);
@@ -1010,10 +1129,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle2.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith((ref) {
             return LichessClient(mockClient, ref);
@@ -1031,16 +1147,12 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: fakeAuthUser.user.id,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: captureAny(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(
-        () => mockBatchStorage.fetch(
-          userId: fakeAuthUser.user.id,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        ),
-      ).thenAnswer((_) async => batch);
+      when(() => mockBatchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
 
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
@@ -1106,7 +1218,7 @@ void main() {
     WidgetTester tester,
   ) async {
     final mockClient = MockClient((request) {
-      if (request.url.path == '/api/puzzle/batch/mix') {
+      if (request.url.path == '/training/mobile/mix') {
         return mockResponse(emptyBatch, 200);
       }
       return mockResponse('', 404);
@@ -1114,11 +1226,7 @@ void main() {
 
     final app = await makeTestProviderScopeApp(
       tester,
-      home: PuzzleScreen(
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        puzzleId: puzzle2.puzzle.id,
-        openCasual: true,
-      ),
+      home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id, openCasual: true),
       overrides: {
         lichessClientProvider: lichessClientProvider.overrideWith((ref) {
           return LichessClient(mockClient, ref);
@@ -1133,16 +1241,12 @@ void main() {
 
     Future<void> saveDBReq() => mockBatchStorage.save(
       userId: fakeAuthUser.user.id,
-      angle: const PuzzleTheme(PuzzleThemeKey.mix),
+      angle: PuzzleThemeKey.mix,
       data: captureAny(named: 'data'),
     );
     when(saveDBReq).thenAnswer((_) async {});
-    when(
-      () => mockBatchStorage.fetch(
-        userId: fakeAuthUser.user.id,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
-      ),
-    ).thenAnswer((_) async => batch);
+    when(() => mockBatchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix))
+        .thenAnswer((_) async => batch);
 
     when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
@@ -1200,7 +1304,7 @@ void main() {
     variant: kPlatformVariant,
     (tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse(batchOf1, 200);
         }
         return mockResponse('', 404);
@@ -1211,10 +1315,7 @@ void main() {
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: puzzle2.puzzle.id,
-        ),
+        home: PuzzleScreen(angle: PuzzleThemeKey.mix, puzzleId: puzzle2.puzzle.id),
         overrides: {
           lichessClientProvider: lichessClientProvider.overrideWith((ref) {
             return LichessClient(mockClient, ref);
@@ -1230,11 +1331,11 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: null,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
 
       await tester.pumpWidget(app);
@@ -1242,12 +1343,13 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      const orientation = Side.black;
-
       // wait for previous opponent's move to be played
       await tester.pump(const Duration(milliseconds: 1500));
 
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
       bool isPrevEnabled() {
         return tester
@@ -1278,14 +1380,17 @@ void main() {
       await tester.pump();
 
       // user plays the first correct move
-      await playMove(tester, 'g4', 'h4', orientation: orientation);
+      await playMove(tester, '7c', '5c');
 
       // wait for computer reply and move animation
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
 
-      // computer replied by capturing our rook with its queen
-      expect(boardHasPiece(tester, Square.h4, Piece.whiteQueen), isTrue);
+      // computer blocked the check with a pawn
+      expect(
+        boardHasPiece(tester, Square.parse('5b')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
 
       expect(isPrevEnabled(), isTrue);
 
@@ -1293,20 +1398,29 @@ void main() {
       await tester.tap(find.byIcon(CupertinoIcons.chevron_back));
       await tester.pump();
 
-      // verify we see our original bold move (black rook on h4)
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
+      // verify we see our own move (dragon on 5c)
+      expect(
+        boardHasPiece(tester, Square.parse('5c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
       // tap "Previous" again to undo our first move
       await tester.tap(find.byIcon(CupertinoIcons.chevron_back));
       await tester.pump();
 
-      // verify we are back at the start (black rook on g4)
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
+      // verify we are back at the start (dragon on 7c)
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
       // check that the user can not play a different move in the starting position
-      await playMove(tester, 'g4', 'g5', orientation: orientation);
-      // check that the rook stayed on g4
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
+      await playMove(tester, '7c', '7d');
+      // check that the dragon stayed on 7c
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
       // check that the "Next" button is now enabled
       expect(isNextEnabled(), isTrue);
@@ -1317,176 +1431,11 @@ void main() {
       await tester.tap(find.byIcon(CupertinoIcons.chevron_forward));
       await tester.pump();
 
-      // verify we are back to the current state (computer's white queen on h4)
-      expect(boardHasPiece(tester, Square.h4, Piece.whiteQueen), isTrue);
-    },
-  );
-
-  testWidgets(
-    'Regression test for false positive alternative castling notation (#2345)',
-    variant: kPlatformVariant,
-    (tester) async {
-      final buggyPuzzle = Puzzle(
-        puzzle: PuzzleData(
-          id: const PuzzleId('G9zOq'),
-          initialPly: 91,
-          plays: 2380,
-          rating: 1387,
-          solution: IList(const [
-            // There was a bug where e8a8 would be interpreted as alternative castling notation and thus normalized to e8c8,
-            // fooling the logic into thinking it was the correct move.
-            'e8c8', 'b6c7', 'c8c7', 'c6c7', 'b1b2',
-          ]),
-          themes: ISet(const ['advantage', 'long', 'middlegame']),
-        ),
-        game: const PuzzleGame(
-          rated: true,
-          id: GameId('5gVQo79W'),
-          perf: Perf.rapid,
-          pgn: 'e4 c6 Nf3 d5 e5 Bg4 Be2 Nd7 d4 e6 Nc3 c5 b3 cxd4 Nxd4 Bxe2 Qxe2 Bb4 Bb2 Qc7 Nb5 Qc6 Nd6+ Bxd6 exd6 Qxd6 O-O-O Ngf6 g4 O-O-O Nb5 Qb6 Bd4 Qa5 Nxa7+ Kb8 a4 Ne4 Qe3 f6 f3 Nec5 g5 Qxa7 gxf6 gxf6 b4 b6 bxc5 bxc5 Ba1 Rhe8 Kd2 Qxa4 Rb1+ Kc7 Bb2 Qa5+ c3 Rb8 f4 Qa2 Kc2 Qa4+ Kd2 Qa2 Kc2 c4 Qc1 Qb3+ Kd2 Nc5 Ke2 Qb6 Ba3 Nb3 Qc2 Ra8 Qxh7+ Kc6 Bb2 Ra2 Qg6 Rd8 Qxf6 Rd6 Qf7 Nc5 Qe8+ Nd7 Kf3 Rxb2',
-          black: PuzzleGamePlayer(side: Side.black, name: 'Kostas123451'),
-          white: PuzzleGamePlayer(side: Side.white, name: 'ash44'),
-        ),
+      // verify we are back to the current state (pawn of the computer on 5b)
+      expect(
+        boardHasPiece(tester, Square.parse('5b')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
       );
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: buggyPuzzle.puzzle.id,
-        ),
-        overrides: {
-          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-            (ref) => mockBatchStorage,
-          ),
-          puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => mockHistoryStorage),
-        },
-      );
-
-      when(() => mockHistoryStorage.fetch(puzzleId: buggyPuzzle.puzzle.id))
-          .thenAnswer((_) async => buggyPuzzle);
-
-      when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
-
-      Future<void> saveDBReq() => mockBatchStorage.save(
-        userId: null,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        data: any(named: 'data'),
-      );
-      when(saveDBReq).thenAnswer((_) async {});
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
-          .thenAnswer((_) async => batch);
-
-      await tester.pumpWidget(app);
-
-      // wait for the puzzle to load
-      await tester.pump(const Duration(milliseconds: 200));
-
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(find.text('Your turn'), findsOneWidget);
-
-      // await for first move to be played
-      await tester.pump(const Duration(milliseconds: 1500));
-
-      expect(boardHasPiece(tester, Square.b2, Piece.blackRook), isTrue);
-
-      await playMove(tester, 'e8', 'a8', orientation: Side.white);
-
-      expect(find.text("That's not the move!"), findsOneWidget);
-
-      // wait for move cancel and animation
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.pumpAndSettle();
-    },
-  );
-  testWidgets(
-    'Regression test for castling by moving and by show solution creating different move objects (#2876)',
-    variant: kPlatformVariant,
-    (tester) async {
-      final buggyPuzzle = Puzzle(
-        puzzle: PuzzleData(
-          id: const PuzzleId('9gsMd'),
-          initialPly: 21,
-          plays: 128846,
-          rating: 2193,
-          solution: IList(const ['e1g1', 'd7d6', 'f4h6']),
-          themes: ISet(const [
-            'middlegame',
-            'short',
-            'castling',
-            'discoveredCheck',
-            'advantage',
-            'discoveredAttack',
-          ]),
-        ),
-        game: const PuzzleGame(
-          rated: true,
-          id: GameId('EyRPebr1'),
-          perf: Perf.rapid,
-          pgn: 'e4 e5 Nc3 Nc6 f4 exf4 Nf3 Bc5 d4 Bb4 Bxf4 Nf6 Bc4 Nxe4 Bxf7+ Kxf7 Ne5+ Nxe5 Qh5+ g6 Qxe5 Nxc3',
-          black: PuzzleGamePlayer(side: Side.black, name: 'Towelie1356'),
-          white: PuzzleGamePlayer(side: Side.white, name: 'Faustocoppi'),
-        ),
-      );
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: PuzzleScreen(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-          puzzleId: buggyPuzzle.puzzle.id,
-        ),
-        overrides: {
-          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-            (ref) => mockBatchStorage,
-          ),
-          puzzleStorageProvider: puzzleStorageProvider.overrideWith((ref) => mockHistoryStorage),
-        },
-      );
-
-      when(() => mockHistoryStorage.fetch(puzzleId: buggyPuzzle.puzzle.id))
-          .thenAnswer((_) async => buggyPuzzle);
-
-      when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
-
-      Future<void> saveDBReq() => mockBatchStorage.save(
-        userId: null,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        data: any(named: 'data'),
-      );
-      when(saveDBReq).thenAnswer((_) async {});
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
-          .thenAnswer((_) async => batch);
-
-      await tester.pumpWidget(app);
-
-      // wait for the puzzle to load
-      await tester.pump(const Duration(milliseconds: 200));
-
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(find.text('Your turn'), findsOneWidget);
-
-      // await for first move to be played (Nxc3)
-      await tester.pump(const Duration(milliseconds: 1500));
-
-      expect(boardHasPiece(tester, Square.e1, Piece.whiteKing), isTrue);
-
-      // Play castling move (O-O) by moving king to g1
-      await playMove(tester, 'e1', 'g1', orientation: Side.white);
-
-      // wait for the "View the solution" button to become enabled
-      await tester.pump(const Duration(seconds: 4));
-
-      expect(find.byIcon(Icons.flag_outlined), findsOneWidget);
-
-      await tester.tap(find.byIcon(Icons.flag_outlined));
-
-      // Wait for the move to be triggered
-      await tester.pump(const Duration(seconds: 1));
-
-      // Wait for the move animation to complete
-      await tester.pumpAndSettle();
-
-      expect(boardHasPiece(tester, Square.h6, Piece.whiteBishop), isTrue);
     },
   );
 
@@ -1494,14 +1443,14 @@ void main() {
     testWidgets('Loads a replay puzzle', variant: kPlatformVariant, (tester) async {
       final replayContext = PuzzleContext(
         puzzle: puzzle2,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         userId: fakeAuthUser.user.id,
         replayRemaining: IList(const [PuzzleId('6Sz3s')]),
       );
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleTheme(PuzzleThemeKey.mix), replayDays: 30),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.mix, replayDays: 30),
         overrides: {
           puzzleReplayProvider: puzzleReplayProvider.overrideWith((ref, params) {
             return replayContext;
@@ -1521,14 +1470,14 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(find.text('Your turn'), findsOneWidget);
     });
 
     testWidgets('Shows error when no puzzles to replay', variant: kPlatformVariant, (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleTheme(PuzzleThemeKey.mix), replayDays: 30),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.mix, replayDays: 30),
         overrides: {
           puzzleReplayProvider: puzzleReplayProvider.overrideWith((ref, params) {
             return null;
@@ -1554,21 +1503,21 @@ void main() {
     ) async {
       final replayContext = PuzzleContext(
         puzzle: puzzle2,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         userId: fakeAuthUser.user.id,
         replayRemaining: IList(const [PuzzleId('6Sz3s')]),
       );
 
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/6Sz3s') {
-          return mockResponse(puzzle1Json, 200);
+        if (request.url.path == '/training/mobile/6Sz3s') {
+          return mockResponse(makePuzzleBatchJson([puzzle]), 200);
         }
         return mockResponse('', 404);
       });
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleTheme(PuzzleThemeKey.mix), replayDays: 30),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.mix, replayDays: 30),
         overrides: {
           puzzleReplayProvider: puzzleReplayProvider.overrideWith((ref, params) {
             return replayContext;
@@ -1586,16 +1535,12 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: fakeAuthUser.user.id,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(
-        () => mockBatchStorage.fetch(
-          userId: fakeAuthUser.user.id,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        ),
-      ).thenAnswer((_) async => batch);
+      when(() => mockBatchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
 
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
@@ -1604,30 +1549,40 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(find.text('Your turn'), findsOneWidget);
-
-      const orientation = Side.black;
 
       // wait for first move to be played
       await tester.pump(const Duration(milliseconds: 1500));
 
-      expect(boardHasPiece(tester, Square.g4, Piece.blackRook), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
-      await playMove(tester, 'g4', 'h4', orientation: orientation);
+      await playMove(tester, '7c', '5c');
 
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
       expect(find.text('Best move!'), findsOneWidget);
 
       // wait for line reply and move animation
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
 
-      expect(boardHasPiece(tester, Square.h4, Piece.whiteQueen), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5b')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
 
-      await playMove(tester, 'b4', 'h4', orientation: orientation);
+      await playDrop(tester, .sente, .silver, '4b');
 
-      expect(boardHasPiece(tester, Square.h4, Piece.blackRook), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('4b')!, const Piece(side: .sente, role: .silver)),
+        isTrue,
+      );
       expect(find.text('Success!'), findsOneWidget);
 
       // wait for move animation
@@ -1650,14 +1605,14 @@ void main() {
     ) async {
       final replayContext = PuzzleContext(
         puzzle: puzzle2,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         userId: fakeAuthUser.user.id,
         replayRemaining: IList(const []),
       );
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleTheme(PuzzleThemeKey.mix), replayDays: 30),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.mix, replayDays: 30),
         overrides: {
           puzzleReplayProvider: puzzleReplayProvider.overrideWith((ref, params) {
             return replayContext;
@@ -1672,16 +1627,12 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: fakeAuthUser.user.id,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(
-        () => mockBatchStorage.fetch(
-          userId: fakeAuthUser.user.id,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        ),
-      ).thenAnswer((_) async => batch);
+      when(() => mockBatchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
 
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
@@ -1690,16 +1641,14 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      const orientation = Side.black;
-
       // wait for first move to be played
       await tester.pump(const Duration(milliseconds: 1500));
 
       // solve the puzzle
-      await playMove(tester, 'g4', 'h4', orientation: orientation);
+      await playMove(tester, '7c', '5c');
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
-      await playMove(tester, 'b4', 'h4', orientation: orientation);
+      await playDrop(tester, .sente, .silver, '4b');
 
       expect(find.text('Success!'), findsOneWidget);
       await tester.pumpAndSettle();
@@ -1719,21 +1668,21 @@ void main() {
     ) async {
       final replayContext = PuzzleContext(
         puzzle: puzzle2,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         userId: fakeAuthUser.user.id,
         replayRemaining: IList(const [PuzzleId('6Sz3s')]),
       );
 
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/6Sz3s') {
-          return mockResponse(puzzle1Json, 200);
+        if (request.url.path == '/training/mobile/6Sz3s') {
+          return mockResponse(makePuzzleBatchJson([puzzle]), 200);
         }
         return mockResponse('', 404);
       });
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleTheme(PuzzleThemeKey.mix), replayDays: 30),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.mix, replayDays: 30),
         overrides: {
           puzzleReplayProvider: puzzleReplayProvider.overrideWith((ref, params) {
             return replayContext;
@@ -1751,16 +1700,12 @@ void main() {
 
       Future<void> saveDBReq() => mockBatchStorage.save(
         userId: fakeAuthUser.user.id,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         data: any(named: 'data'),
       );
       when(saveDBReq).thenAnswer((_) async {});
-      when(
-        () => mockBatchStorage.fetch(
-          userId: fakeAuthUser.user.id,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        ),
-      ).thenAnswer((_) async => batch);
+      when(() => mockBatchStorage.fetch(userId: fakeAuthUser.user.id, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => batch);
 
       when(() => mockHistoryStorage.save(puzzle: any(named: 'puzzle'))).thenAnswer((_) async {});
 
@@ -1769,13 +1714,11 @@ void main() {
       // wait for the puzzle to load
       await tester.pump(const Duration(milliseconds: 200));
 
-      const orientation = Side.black;
-
       // wait for first move to be played
       await tester.pump(const Duration(milliseconds: 1500));
 
       // play a wrong move
-      await playMove(tester, 'g4', 'f4', orientation: orientation);
+      await playMove(tester, '7c', '6c');
 
       expect(find.text("That's not the move!"), findsOneWidget);
 
@@ -1784,10 +1727,10 @@ void main() {
       await tester.pumpAndSettle();
 
       // solve the puzzle correctly
-      await playMove(tester, 'g4', 'h4', orientation: orientation);
+      await playMove(tester, '7c', '5c');
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
-      await playMove(tester, 'b4', 'h4', orientation: orientation);
+      await playDrop(tester, .sente, .silver, '4b');
 
       expect(find.text('Puzzle complete!'), findsOneWidget);
       await tester.pumpAndSettle();
@@ -1808,14 +1751,14 @@ void main() {
     ) async {
       final replayContext = PuzzleContext(
         puzzle: puzzle2,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         userId: fakeAuthUser.user.id,
         replayRemaining: IList(const [PuzzleId('6Sz3s')]),
       );
 
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const PuzzleScreen(angle: PuzzleTheme(PuzzleThemeKey.mix), replayDays: 30),
+        home: const PuzzleScreen(angle: PuzzleThemeKey.mix, replayDays: 30),
         overrides: {
           puzzleReplayProvider: puzzleReplayProvider.overrideWith((ref, params) {
             return replayContext;
@@ -1850,15 +1793,8 @@ void main() {
   });
 }
 
-const batchOf1 = '''
-{"puzzles":[{"game":{"id":"PrlkCqOv","perf":{"key":"rapid","name":"Rapid"},"rated":true,"players":[{"name":"silverjo", "rating":1777,"color":"white"},{"name":"Robyarchitetto", "rating":1742,"color":"black"}],"pgn":"e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2 Bb7 Bh6 d5 e5 d4 Bxg7 Kxg7 Qf4 Bxf3 Qxf3 dxc3 Nxc3 Nac6 Qf6+ Kg8 Rd1 Nd4 O-O c5 Ne4 Nef5 Rd2 Qxf6 Nxf6+ Kg7 Re1 h5 h3 Rad8 b4 Nh4 Re3 Nhf5 Re1 a5 bxc5 bxc5 Bc4 Ra8 Rb1 Nh4 Rdb2 Nc6 Rb7 Nxe5 Bxe6 Kxf6 Bd5 Nf5 R7b6+ Kg7 Bxa8 Rxa8 R6b3 Nd4 Rb7 Nxd3 Rd1 Ne2+ Kh2 Ndf4 Rdd7 Rf8 Ra7 c4 Rxa5 c3 Rc5 Ne6 Rc4 Ra8 a4 Rb8 a5 Rb2 a6 c2","clock":"5+8"},"puzzle":{"id":"20yWT","rating":1859,"plays":551,"initialPly":93,"solution":["a6a7","b2a2","c4c2","a2a7","d7a7"],"themes":["endgame","long","advantage","advancedPawn"]}}]}
-''';
+final batchOf1 = makePuzzleBatchJson([makePuzzle(const PuzzleId('20yWT'))]);
 
 const emptyBatch = '''
 {"puzzles":[]}
-''';
-
-/// JSON response for puzzle with id '6Sz3s' (same as [puzzle] in example_data.dart)
-const puzzle1Json = '''
-{"game":{"id":"zgBwsXLr","perf":{"key":"blitz","name":"Blitz"},"rated":true,"players":[{"name":"arroyoM10","color":"white"},{"name":"CAMBIADOR","color":"black"}],"pgn":"e4 c5 Nf3 e6 c4 Nc6 d4 cxd4 Nxd4 Bc5 Nxc6 bxc6 Be2 Ne7 O-O Ng6 Nc3 Rb8 Kh1 Bb7 f4 d5 f5 Ne5 fxe6 fxe6 cxd5 cxd5 exd5 Bxd5 Qa4+ Bc6 Qf4 Bd6 Ne4 Bxe4 Qxe4 Rb4 Qe3 Qh4 Qxa7"},"puzzle":{"id":"6Sz3s","rating":1984,"plays":68176,"initialPly":40,"solution":["h4h2","h1h2","e5f3","h2h3","b4h4"],"themes":["middlegame","attraction","long","mateIn3","sacrifice","doubleCheck"]}}
 ''';

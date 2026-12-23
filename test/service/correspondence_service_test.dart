@@ -1,3 +1,4 @@
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -12,6 +13,7 @@ import 'package:mocktail/mocktail.dart';
 import '../binding.dart';
 import '../example_data.dart';
 import '../model/auth/fake_auth_storage.dart';
+import '../model/game/round_example_data.dart';
 import '../test_container.dart';
 
 class NotificationDisplayMock() extends Mock implements FlutterLocalNotificationsPlugin;
@@ -33,7 +35,20 @@ void main() {
     reset(correspondenceGameStorageMock);
   });
 
-  const fullId = GameFullId('Fn9UvVKFsopx');
+  const fullId = GameFullId('Fn9UvVKFHSeW');
+  final round = makeRoundJson(
+    fullId.gameId,
+    '7g7f',
+    senteUserName: 'Dr-Alaakour',
+    goteUserName: 'testUser',
+    youAre: Side.gote,
+    clock: null,
+    correspondenceClock: (
+      daysPerTurn: 2,
+      sente: const Duration(days: 2),
+      gote: const Duration(days: 2),
+    ),
+  );
 
   test('FCM game data message will update the game', () async {
     when(
@@ -69,13 +84,13 @@ void main() {
       async.flushMicrotasks();
 
       testBinding.firebaseMessaging.onMessage.add(
-        const RemoteMessage(
+        RemoteMessage(
           data: {
-            'lichess.type': 'gameMove',
-            'lichess.fullId': 'Fn9UvVKFsopx',
-            'lichess.round': '{"game":{"id":"Fn9UvVKF","variant":{"key":"standard","name":"Standard","short":"Std"},"speed":"bullet","perf":"bullet","rated":true,"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","turns":0,"source":"lobby","status":{"id":20,"name":"started"},"createdAt":1706204482969,"pgn":""},"white":{"user":{"name":"chabrot","id":"chabrot"},"rating":1801},"black":{"user":{"name":"veloce","id":"veloce"},"rating":1798},"socket":0,"expiration":{"idleMillis":67,"millisToMove":20000},"clock":{"running":false,"initial":120,"increment":1,"white":120,"black":120,"emerg":15,"moretime":15},"takebackable":true,"youAre":"black","prefs":{"autoQueen":2,"zen":2,"confirmResign":true,"enablePremove":true},"chat":{"lines":[]}}',
+            'lishogi.type': 'gameMove',
+            'lishogi.fullId': 'Fn9UvVKFHSeW',
+            'lishogi.round': round,
           },
-          notification: RemoteNotification(
+          notification: const RemoteNotification(
             title: 'It is your turn!',
             body: 'Dr-Alaakour played a move',
           ),
@@ -127,11 +142,11 @@ void main() {
       async.flushMicrotasks();
 
       testBinding.firebaseMessaging.onMessage.add(
-        const RemoteMessage(
+        RemoteMessage(
           data: {
-            'lichess.type': 'gameMove',
-            'lichess.fullId': 'Fn9UvVKFsopx',
-            'lichess.round': '{"game":{"id":"Fn9UvVKF","variant":{"key":"standard","name":"Standard","short":"Std"},"speed":"bullet","perf":"bullet","rated":true,"fen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1","turns":0,"source":"lobby","status":{"id":20,"name":"started"},"createdAt":1706204482969,"pgn":""},"white":{"user":{"name":"chabrot","id":"chabrot"},"rating":1801},"black":{"user":{"name":"veloce","id":"veloce"},"rating":1798},"socket":0,"expiration":{"idleMillis":67,"millisToMove":20000},"clock":{"running":false,"initial":120,"increment":1,"white":120,"black":120,"emerg":15,"moretime":15},"takebackable":true,"youAre":"black","prefs":{"autoQueen":2,"zen":2,"confirmResign":true,"enablePremove":true},"chat":{"lines":[]}}',
+            'lishogi.type': 'gameMove',
+            'lishogi.fullId': 'Fn9UvVKFHSeW',
+            'lishogi.round': round,
           },
         ),
       );

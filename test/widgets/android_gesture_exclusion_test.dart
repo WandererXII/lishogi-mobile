@@ -1,12 +1,12 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../test_helpers.dart';
 import '../test_provider_scope.dart';
@@ -14,9 +14,8 @@ import '../test_provider_scope.dart';
 const _channel = MethodChannel('mobile.lichess.org/gestures_exclusion');
 
 final _interactiveParams = GameBoardParams.interactive(
-  variant: Variant.standard,
-  position: Chess.initial,
-  playerSide: PlayerSide.white,
+  position: Variant.standard.initialPosition,
+  playerSide: PlayerSide.sente,
   onMove: (_, {viaDragAndDrop}) {},
 );
 
@@ -46,7 +45,7 @@ void main() {
 
   /// The rects sent to the platform for each call, in logical pixels.
   List<List<Rect>> sentRects(WidgetTester tester) {
-    final ratio = MediaQuery.devicePixelRatioOf(tester.element(find.byType(Chessboard)));
+    final ratio = MediaQuery.devicePixelRatioOf(tester.element(find.byType(Shogiboard)));
     return [
       for (final rects in sentPhysicalRects)
         [
@@ -65,7 +64,7 @@ void main() {
   });
 
   Widget boardLayout(GameBoardParams boardParams) => GameLayout(
-    orientation: Side.white,
+    orientation: Side.sente,
     boardParams: boardParams,
     topTable: const SizedBox(height: 100, child: Text('Top table')),
     bottomTable: const SizedBox(height: 100, child: Text('Bottom table')),
@@ -100,11 +99,17 @@ void main() {
 
   /// The rect of [square] on the board, rounded down like the rects sent to the platform.
   Rect squareRect(WidgetTester tester, Square square) {
-    final boardRect = tester.getRect(find.byType(Chessboard));
-    final squareSize = boardRect.width / 8;
-    final center = squareOffset(square, boardRect);
-    return Rect.fromCenter(center: center, width: squareSize, height: squareSize);
+    final boardRect = tester.getRect(find.byType(Shogiboard));
+    final squareWidth = boardRect.width / 9;
+    return Rect.fromCenter(
+      center: squareOffset(square, boardRect),
+      width: squareWidth,
+      height: squareWidth / kSquareAspectRatio,
+    );
   }
+
+  /// The squares of the 1st and 9th files with a piece of sente in the initial position.
+  final senteEdgeSquares = ['9i', '9g', '1i', '1g'].map((name) => Square.parse(name)!);
 
   void expectRects(List<Rect> actual, List<Rect> expected) {
     expect(actual, hasLength(expected.length));
@@ -128,22 +133,21 @@ void main() {
       await pumpBoard(tester, boardParams: _interactiveParams);
 
       expectRects(lastSentRects(tester), [
-        for (final square in [Square.a1, Square.a2, Square.h1, Square.h2])
-          squareRect(tester, square),
+        for (final square in senteEdgeSquares) squareRect(tester, square),
       ]);
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
 
     testWidgets('extends the excluded edge squares to the screen edges', (tester) async {
       await pumpBoard(tester, boardParams: _interactiveParams, sideMargin: 12);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
+      final boardRect = tester.getRect(find.byType(Shogiboard));
       expect(boardRect.left, greaterThanOrEqualTo(12));
       final screenWidth = tester.view.physicalSize.width / tester.view.devicePixelRatio;
       expectRects(lastSentRects(tester), [
-        for (final square in [Square.a1, Square.a2])
+        for (final square in [Square.parse('9i')!, Square.parse('9g')!])
           if (squareRect(tester, square) case final rect)
             Rect.fromLTRB(0, rect.top, rect.right, rect.bottom),
-        for (final square in [Square.h1, Square.h2])
+        for (final square in [Square.parse('1i')!, Square.parse('1g')!])
           if (squareRect(tester, square) case final rect)
             Rect.fromLTRB(rect.left, rect.top, screenWidth, rect.bottom),
       ]);
@@ -155,26 +159,42 @@ void main() {
       await pumpBoard(
         tester,
         boardParams: GameBoardParams.interactive(
-          variant: Variant.standard,
-          position: Chess.initial.play(Move.parse('a2a4')!),
-          playerSide: PlayerSide.white,
+          position: Variant.standard.initialPosition.playUnchecked(MoveOrDrop.parse('9g9f')!),
+          playerSide: PlayerSide.sente,
           onMove: (_, {viaDragAndDrop}) {},
         ),
       );
 
       expectRects(lastSentRects(tester), [
-        for (final square in [Square.a1, Square.a4, Square.h1, Square.h2])
+        for (final square in ['9i', '9f', '1i', '1g'].map((name) => Square.parse(name)!))
           squareRect(tester, square),
+      ]);
+    }, variant: const TargetPlatformVariant({TargetPlatform.android}));
+
+    testWidgets('excludes the hand of the player when it has pieces', (tester) async {
+      await pumpBoard(
+        tester,
+        boardParams: GameBoardParams.interactive(
+          position: positionFromSfen('4k4/9/9/9/9/9/9/9/4K4 b Gg 1'),
+          playerSide: PlayerSide.sente,
+          onMove: (_, {viaDragAndDrop}) {},
+        ),
+        sideMargin: 12,
+      );
+
+      final hand = tester.getRect(
+        find.byWidgetPredicate((widget) => widget is ShogiHand && widget.side == Side.sente),
+      );
+      final screenWidth = tester.view.physicalSize.width / tester.view.devicePixelRatio;
+      expectRects(lastSentRects(tester), [
+        Rect.fromLTRB(hand.left, hand.top, screenWidth, hand.bottom),
       ]);
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
 
     testWidgets('excludes nothing on a board that cannot be played on', (tester) async {
       await pumpBoard(
         tester,
-        boardParams: const GameBoardParams.readonly(
-          variant: Variant.standard,
-          position: Chess.initial,
-        ),
+        boardParams: GameBoardParams.readonly(position: Variant.standard.initialPosition),
       );
 
       expect(lastSentRects(tester), isEmpty);
@@ -183,8 +203,8 @@ void main() {
     testWidgets('excludes the whole edge columns in immersive mode', (tester) async {
       await pumpBoard(tester, boardParams: _interactiveParams, isImmersiveMode: true);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
-      final squareSize = boardRect.width / 8;
+      final boardRect = tester.getRect(find.byType(Shogiboard));
+      final squareSize = boardRect.width / 9;
       expectRects(lastSentRects(tester), [
         Rect.fromLTRB(
           boardRect.left,
@@ -218,7 +238,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(sentPhysicalRects, isEmpty);
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
 
@@ -267,7 +287,7 @@ void main() {
 
       tester.state<NavigatorState>(find.byType(Navigator)).pop();
       await tester.pumpAndSettle();
-      expect(find.byType(Chessboard), findsNothing);
+      expect(find.byType(Shogiboard), findsNothing);
       expect(sentPhysicalRects.last, isEmpty, reason: 'popped screen');
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
 

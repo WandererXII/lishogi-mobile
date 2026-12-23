@@ -5,7 +5,7 @@ import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
 
 ServerException serverException(int statusCode) =>
-    ServerException(statusCode, 'boom', Uri.parse('https://lichess.org/api/account'), null);
+    ServerException(statusCode, 'boom', Uri.parse('https://lishogi.org/api/account'), null);
 
 void main() {
   group('lichessProviderRetry', () {

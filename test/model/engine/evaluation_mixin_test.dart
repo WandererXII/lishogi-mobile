@@ -1,15 +1,15 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_mixin.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
@@ -19,16 +19,17 @@ import 'package:lichess_mobile/src/network/socket.dart';
 import '../../binding.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_container.dart';
+import '../../tree_helpers.dart';
 
-const _testContext = EvaluationContext(
-  id: StringId('eval_mixin_test'),
+final _testContext = EvaluationContext(
+  id: const StringId('eval_mixin_test'),
   variant: Variant.standard,
-  initialPosition: Chess.initial,
+  initialPosition: Variant.standard.initialPosition,
 );
 
-final _e4Path = UciPath.fromId(UciCharPair.fromUci('e2e4'));
+final _path = UsiPath.fromId(UsiCharPair.fromUsi('7g7f'));
 
-final _afterE4 = Chess.initial.play(Move.parse('e2e4')!);
+final _position = Variant.standard.initialPosition.playUnchecked(MoveOrDrop.parse('7g7f')!);
 
 /// An evaluator that does not touch any engine: it hands out controllable streams so the test can
 /// observe whether the mixin keeps the returned subscription alive or cancels it.
@@ -40,11 +41,6 @@ class _FakePositionEvaluator(super.context) extends PositionEvaluator {
   final List<EvalWork> works = [];
 
   int stopCount = 0;
-
-  bool external = false;
-
-  @override
-  bool get usesExternalEngine => external;
 
   @override
   EngineEvaluationState build() => PositionEvaluator.defaultState;
@@ -72,13 +68,10 @@ class _TestState() with EvaluationMixinState<_TestState> {
   EvaluationContext get evaluationContext => _testContext;
 
   @override
-  UciPath get currentPath => _e4Path;
+  UsiPath get currentPath => _path;
 
   @override
-  Position? get currentPosition => _afterE4;
-
-  @override
-  bool get alwaysRequestCloudEval => false;
+  Position? get currentPosition => _position;
 
   @override
   bool get engineInThreatMode => false;
@@ -88,7 +81,7 @@ class _TestState() with EvaluationMixinState<_TestState> {
 }
 
 class _TestController() extends AsyncNotifier<_TestState> with EngineEvaluationMixin<_TestState> {
-  final Node _tree = Root.fromPgnMoves('e4');
+  final Node _tree = treeFromText('7g7f');
 
   SocketClient? socket;
 
@@ -127,15 +120,15 @@ void main() {
   });
 
   CloudEval deepCloudEval() => CloudEval(
-    position: _afterE4,
+    position: _position,
     depth: 40,
     nodes: 100000000,
     pvs: IList(const [
-      PvData(moves: IListConst(['e7e5']), cp: 20),
+      PvData(moves: IListConst(['3c3d']), cp: 20),
     ]),
   );
 
-  Future<List<dynamic>> evalGetsSent({required bool external}) async {
+  Future<List<dynamic>> evalGetsSent() async {
     final channel = FakeWebSocketChannel(Uri(path: kDefaultSocketRoute));
     final container = await makeContainer(
       overrides: {
@@ -156,7 +149,6 @@ void main() {
     await container.read(_testControllerProvider.future);
     final controller = container.read(_testControllerProvider.notifier);
     controller.socket = client;
-    fakeEvaluator.external = external;
 
     controller.requestEval();
     await elapseEvalDebounce();
@@ -216,44 +208,6 @@ void main() {
     );
   });
 
-  test(
-    'an external engine evaluates a position that has a cloud eval, and overwrites it',
-    () async {
-      final container = await makeTestContainer();
-      final subscription = container.listen(_testControllerProvider, (_, _) {});
-      addTearDown(subscription.close);
-
-      await container.read(_testControllerProvider.future);
-      final controller = container.read(_testControllerProvider.notifier);
-      fakeEvaluator.external = true;
-      controller.positionTree.updateAt(_e4Path, (node) => node.eval = deepCloudEval());
-
-      controller.requestEval();
-      await elapseEvalDebounce();
-
-      expect(fakeEvaluator.streams, hasLength(1));
-
-      final localEval = LocalEval(
-        position: _afterE4,
-        depth: 10,
-        nodes: 1000,
-        millis: 100,
-        searchTime: const Duration(milliseconds: 100),
-        threatMode: false,
-        cp: 30,
-        pvs: IList(const [
-          PvData(moves: IListConst(['e7e5']), cp: 30),
-        ]),
-      );
-      fakeEvaluator.streams.single.add((fakeEvaluator.works.single, localEval));
-      await pumpEventQueue();
-
-      expect(controller.positionTree.nodeAt(_e4Path).eval, localEval);
-      expect(fakeEvaluator.stopCount, 0);
-      expect(fakeEvaluator.streams.single.hasListener, isTrue);
-    },
-  );
-
   test('a local engine does not evaluate a position that has a cloud eval', () async {
     final container = await makeTestContainer();
     final subscription = container.listen(_testControllerProvider, (_, _) {});
@@ -261,7 +215,7 @@ void main() {
 
     await container.read(_testControllerProvider.future);
     final controller = container.read(_testControllerProvider.notifier);
-    controller.positionTree.updateAt(_e4Path, (node) => node.eval = deepCloudEval());
+    controller.positionTree.updateAt(_path, (node) => node.eval = deepCloudEval());
 
     controller.requestEval();
     await elapseEvalDebounce();
@@ -269,11 +223,7 @@ void main() {
     expect(fakeEvaluator.streams, isEmpty);
   });
 
-  test('no cloud eval is asked for while an external engine is in use', () async {
-    expect(await evalGetsSent(external: true), isEmpty);
-  });
-
-  test('a cloud eval is asked for while a local engine is in use', () async {
-    expect(await evalGetsSent(external: false), hasLength(1));
+  test('a cloud eval is asked for', () async {
+    expect(await evalGetsSent(), hasLength(1));
   });
 }

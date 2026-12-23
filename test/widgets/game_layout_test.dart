@@ -1,19 +1,21 @@
 import 'dart:convert';
 import 'dart:math';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
+import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/move_list.dart';
-import 'package:lichess_mobile/src/widgets/pockets.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../test_helpers.dart';
 import '../test_provider_scope.dart';
@@ -26,19 +28,16 @@ void main() {
       final app = await makeTestProviderScope(
         key: ValueKey(surface),
         tester,
-        child: const MaterialApp(
+        child: MaterialApp(
           home: GameLayout(
-            orientation: Side.white,
-            boardParams: GameBoardParams.readonly(
-              variant: Variant.standard,
-              position: Chess.initial,
-            ),
-            topTable: Row(
+            orientation: Side.sente,
+            boardParams: GameBoardParams.readonly(position: Variant.standard.initialPosition),
+            topTable: const Row(
               mainAxisSize: MainAxisSize.max,
               key: ValueKey('top_table'),
               children: [Text('Top table')],
             ),
-            bottomTable: Row(
+            bottomTable: const Row(
               mainAxisSize: MainAxisSize.max,
               key: ValueKey('bottom_table'),
               children: [Text('Bottom table')],
@@ -49,17 +48,14 @@ void main() {
       );
       await tester.pumpWidget(app);
 
-      final backgroundSize = tester.getSize(find.byType(SolidColorChessboardBackground));
+      final backgroundSize = tester.getSize(find.byType(ShogiboardBackground));
+      final boardSize = tester.getSize(find.byType(Shogiboard));
 
       expect(
-        backgroundSize.width,
-        backgroundSize.height,
-        reason: 'Board background size is square on $surface',
+        boardSize.aspectRatio,
+        moreOrLessEquals(kSquareAspectRatio, epsilon: 0.01),
+        reason: 'The squares are higher than wide on $surface',
       );
-
-      final boardSize = tester.getSize(find.byType(Chessboard));
-
-      expect(boardSize.width, boardSize.height, reason: 'Board size is square on $surface');
 
       expect(
         boardSize,
@@ -75,20 +71,17 @@ void main() {
       final app = await makeTestProviderScope(
         key: ValueKey(boardPosition),
         tester,
-        child: const MaterialApp(
+        child: MaterialApp(
           home: GameLayout(
-            orientation: Side.white,
-            boardParams: GameBoardParams.readonly(
-              variant: Variant.standard,
-              position: Chess.initial,
-            ),
-            moves: ['e4', 'e5'],
-            topTable: Row(
+            orientation: Side.sente,
+            boardParams: GameBoardParams.readonly(position: Variant.standard.initialPosition),
+            moves: const ['P-7f', 'P-3d'],
+            topTable: const Row(
               mainAxisSize: MainAxisSize.max,
               key: ValueKey('top_table'),
               children: [Text('Top table')],
             ),
-            bottomTable: Row(
+            bottomTable: const Row(
               mainAxisSize: MainAxisSize.max,
               key: ValueKey('bottom_table'),
               children: [Text('Bottom table')],
@@ -104,7 +97,7 @@ void main() {
       );
       await tester.pumpWidget(app);
 
-      final boardTopLeft = tester.getTopLeft(find.byType(Chessboard));
+      final boardTopLeft = tester.getTopLeft(find.byType(Shogiboard));
       final moveListTopLeft = tester.getTopLeft(find.byType(MoveList));
 
       expect(
@@ -123,19 +116,16 @@ void main() {
       final app = await makeTestProviderScope(
         key: ValueKey(surface),
         tester,
-        child: const MaterialApp(
+        child: MaterialApp(
           home: GameLayout(
-            orientation: Side.white,
-            boardParams: GameBoardParams.readonly(
-              variant: Variant.standard,
-              position: Chess.initial,
-            ),
-            topTable: Row(
+            orientation: Side.sente,
+            boardParams: GameBoardParams.readonly(position: Variant.standard.initialPosition),
+            topTable: const Row(
               mainAxisSize: MainAxisSize.max,
               key: ValueKey('top_table'),
               children: [Text('Top table')],
             ),
-            bottomTable: Row(
+            bottomTable: const Row(
               mainAxisSize: MainAxisSize.max,
               key: ValueKey('bottom_table'),
               children: [Text('Bottom table')],
@@ -148,48 +138,52 @@ void main() {
 
       final isPortrait = surface.aspectRatio < 1.0;
       final isTablet = surface.shortestSide > 600;
-      final boardSize = tester.getSize(find.byType(Chessboard));
+      final boardSize = tester.getSize(find.byType(Shogiboard));
 
       if (isPortrait) {
-        // isShortVerticalScreen uses viewPadding=0 in tests, kToolbarHeight=56, kBottomBarHeight=56
-        final isShortScreen =
-            surface.height - surface.width - kToolbarHeight - kBottomBarHeight <
-            kSmallHeightMinusBoard;
+        final fullWidth = isTablet ? surface.width - 32.0 : surface.width;
+        // On a short screen the tables are beside the hands.
+        final isShortScreen = isShortVerticalScreen(tester.element(find.byType(GameLayout)));
+        final availableHeight = surface.height - (isShortScreen ? 0.0 : 92.0);
+        final hands = tester.widgetList<ShogiHand>(find.byType(ShogiHand));
+        final handHeight = tester.getSize(find.byType(ShogiHand).first).height;
+        final height = boardSize.height + 2 * (handHeight + kHandGap);
 
-        double expectedBoardSize = isTablet ? surface.width - 32.0 : surface.width;
-
-        final maxAllowedBoardSize = surface.height - 180.0;
-        if (expectedBoardSize > maxAllowedBoardSize) {
-          expectedBoardSize = maxAllowedBoardSize;
-        }
-
-        if (isShortScreen) {
-          expectedBoardSize -= 16.0;
-        }
-
+        expect(hands, hasLength(2));
         expect(
-          boardSize,
-          Size(expectedBoardSize, expectedBoardSize),
-          reason: 'Board size should be $expectedBoardSize on $surface',
+          height,
+          lessThanOrEqualTo(availableHeight + 0.1),
+          reason: 'The board and the hands should fit on $surface',
         );
+        if (boardSize.width < fullWidth - 0.1) {
+          expect(
+            height,
+            moreOrLessEquals(availableHeight, epsilon: 0.1),
+            reason: 'A board narrower than the screen should take the height left on $surface',
+          );
+        } else {
+          expect(boardSize.width, moreOrLessEquals(fullWidth, epsilon: 0.1));
+        }
       } else {
         final topTableSize = tester.getSize(find.byKey(const ValueKey('top_table')));
         final bottomTableSize = tester.getSize(find.byKey(const ValueKey('bottom_table')));
-        final goldenBoardSize = (surface.longestSide / kGoldenRatio) - 32.0;
-        final defaultBoardSize = surface.shortestSide - 32.0;
-        final minBoardSize = min(goldenBoardSize, defaultBoardSize);
-        final maxBoardSize = max(goldenBoardSize, defaultBoardSize);
-        final minSideWidth = min(surface.longestSide - goldenBoardSize - 16.0 * 3, 250.0);
-        expect(
-          boardSize.width,
-          greaterThanOrEqualTo(minBoardSize),
-          reason: 'Board size should be at least $minBoardSize on $surface',
-        );
-        expect(
-          boardSize.width,
-          lessThanOrEqualTo(maxBoardSize),
-          reason: 'Board size should be at most $maxBoardSize on $surface',
-        );
+        final hands = tester.widgetList<ShogiHand>(find.byType(ShogiHand));
+        final availableHeight = surface.height - 32.0;
+        final maxWidth = max(surface.width / kGoldenRatio, surface.width - kMinSideTableWidth);
+        final handWidth = tester.getSize(find.byType(ShogiHand).first).width;
+        final width = boardSize.width + 2 * (handWidth + kHandGap);
+        final minSideWidth = surface.width - 32.0 - maxWidth - 16.0;
+
+        expect(hands, hasLength(2));
+        expect(boardSize.height, lessThanOrEqualTo(availableHeight + 0.1));
+        expect(width, lessThanOrEqualTo(maxWidth + 0.1));
+        if (boardSize.height < availableHeight - 0.1) {
+          expect(
+            width,
+            moreOrLessEquals(maxWidth, epsilon: 0.1),
+            reason: 'A board lower than the screen should take the width left on $surface',
+          );
+        }
         expect(
           bottomTableSize.width,
           greaterThanOrEqualTo(minSideWidth),
@@ -204,86 +198,31 @@ void main() {
     }
   }, variant: kPlatformVariant);
 
-  test('variantBoardOrientation', () {
-    for (final variant in Variant.values.where((v) => v != Variant.racingKings)) {
-      expect(
-        variantBoardOrientation(variant: variant, youAre: Side.white, isBoardTurned: false),
-        Side.white,
-      );
-      expect(
-        variantBoardOrientation(variant: variant, youAre: Side.black, isBoardTurned: false),
-        Side.black,
-      );
-      expect(
-        variantBoardOrientation(variant: variant, youAre: Side.white, isBoardTurned: true),
-        Side.black,
-      );
-      expect(
-        variantBoardOrientation(variant: variant, youAre: Side.black, isBoardTurned: true),
-        Side.white,
-      );
-    }
-
-    expect(
-      variantBoardOrientation(
-        variant: Variant.racingKings,
-        youAre: Side.white,
-        isBoardTurned: false,
-      ),
-      Side.white,
-    );
-    expect(
-      variantBoardOrientation(
-        variant: Variant.racingKings,
-        youAre: Side.black,
-        isBoardTurned: false,
-      ),
-      Side.white,
-    );
-    expect(
-      variantBoardOrientation(
-        variant: Variant.racingKings,
-        youAre: Side.white,
-        isBoardTurned: true,
-      ),
-      Side.black,
-    );
-    expect(
-      variantBoardOrientation(
-        variant: Variant.racingKings,
-        youAre: Side.black,
-        isBoardTurned: true,
-      ),
-      Side.black,
-    );
-  });
-
   testWidgets('owned board becomes interactive when boardParams transitions from readonly', (
     WidgetTester tester,
   ) async {
     final paramsNotifier = ValueNotifier<GameBoardParams>(GameBoardParams.emptyBoard);
     addTearDown(paramsNotifier.dispose);
-    final playedMoves = <Move>[];
+    final playedMoves = <MoveOrDrop>[];
 
     final app = await makeTestProviderScope(
       tester,
       child: MaterialApp(
         home: ValueListenableBuilder<GameBoardParams>(
           valueListenable: paramsNotifier,
-          builder: (context, params, _) => GameLayout(orientation: Side.white, boardParams: params),
+          builder: (context, params, _) => GameLayout(orientation: Side.sente, boardParams: params),
         ),
       ),
     );
     await tester.pumpWidget(app);
 
     // Readonly boards are controller-backed but non-interactive (PlayerSide.none).
-    expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isFalse);
+    expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isFalse);
 
     // Transition the same GameLayout to interactive params (triggers didUpdateWidget).
     paramsNotifier.value = GameBoardParams.interactive(
-      variant: Variant.standard,
-      position: Chess.initial,
-      playerSide: PlayerSide.white,
+      position: Variant.standard.initialPosition,
+      playerSide: PlayerSide.sente,
       onMove: (move, {viaDragAndDrop}) {
         playedMoves.add(move);
       },
@@ -291,50 +230,46 @@ void main() {
     await tester.pump();
 
     // The same board is now interactive.
-    expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isTrue);
+    expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isTrue);
 
     // And user interaction reaches the onMove callback.
-    await playMove(tester, 'e2', 'e4');
-    expect(playedMoves, [const NormalMove(from: Square.e2, to: Square.e4)]);
+    await playMove(tester, '7g', '7f');
+    expect(playedMoves, [NormalMove(from: Square.parse('7g')!, to: Square.parse('7f')!)]);
   }, variant: kPlatformVariant);
 
-  testWidgets('Crazyhouse displays pockets and supports drop moves', (WidgetTester tester) async {
-    final playedMoves = <Move>[];
+  testWidgets('a drop from the hand reaches the onMove callback', (WidgetTester tester) async {
+    final playedMoves = <MoveOrDrop>[];
     final app = await makeTestProviderScope(
       tester,
       child: MaterialApp(
         home: GameLayout(
-          orientation: Side.white,
+          orientation: Side.sente,
           boardParams: GameBoardParams.interactive(
-            variant: Variant.crazyhouse,
-            position: Crazyhouse.fromSetup(
-              Setup.parseFen('rnb1kbnr/ppp1pppp/8/3q4/8/8/PPPP1PPP/RNBQKBNR[Pp] w KQkq - 0 3'),
-            ),
-            playerSide: PlayerSide.white,
-            onMove: (move, {viaDragAndDrop}) {
-              playedMoves.add(move);
-            },
+            position: positionFromSfen('4k4/9/9/9/9/9/9/9/4K4 b G2p 1'),
+            playerSide: PlayerSide.sente,
+            onMove: (move, {viaDragAndDrop}) => playedMoves.add(move),
           ),
         ),
       ),
     );
     await tester.pumpWidget(app);
 
-    expect(find.byType(PocketsMenu), findsNWidgets(2));
+    // The pieces of the opponent cannot be dropped.
+    await playDrop(tester, .gote, .pawn, '5e');
+    expect(playedMoves, isEmpty);
 
-    // Only the pockets of the player side should be interactive.
-    await playDropMove(tester, Side.white, Role.pawn, 'a4');
-    await playDropMove(tester, Side.black, Role.pawn, 'a3');
-
-    expect(playedMoves, [const DropMove(to: Square.a4, role: Role.pawn)]);
-  });
+    await playDrop(tester, .sente, .gold, '5e');
+    expect(playedMoves, [DropMove(to: Square.parse('5e')!, role: Role.gold)]);
+  }, variant: kPlatformVariant);
 
   testWidgets('readonly board animates to a new position and highlights the last move', (
     tester,
   ) async {
-    final after1e4 = Chess.initial.play(const NormalMove(from: Square.e2, to: Square.e4));
-    final boardNotifier = ValueNotifier<({Position position, Move? lastMove})>((
-      position: Chess.initial,
+    final afterP7f = Variant.standard.initialPosition.playUnchecked(
+      NormalMove(from: Square.parse('7g')!, to: Square.parse('7f')!),
+    );
+    final boardNotifier = ValueNotifier<({Position position, MoveOrDrop? lastMove})>((
+      position: Variant.standard.initialPosition,
       lastMove: null,
     ));
     addTearDown(boardNotifier.dispose);
@@ -342,12 +277,11 @@ void main() {
     final app = await makeTestProviderScope(
       tester,
       child: MaterialApp(
-        home: ValueListenableBuilder<({Position position, Move? lastMove})>(
+        home: ValueListenableBuilder<({Position position, MoveOrDrop? lastMove})>(
           valueListenable: boardNotifier,
           builder: (context, value, _) => GameLayout(
-            orientation: Side.white,
+            orientation: Side.sente,
             boardParams: GameBoardParams.readonly(
-              variant: Variant.standard,
               position: value.position,
               lastMove: value.lastMove,
             ),
@@ -357,29 +291,38 @@ void main() {
     );
     await tester.pumpWidget(app);
 
-    expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isTrue);
-    expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isFalse);
+    expect(
+      boardHasPiece(tester, Square.parse('7g')!, const Piece(side: Side.sente, role: Role.pawn)),
+      isTrue,
+    );
+    expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isFalse);
 
-    // Advance the readonly board to the position after 1.e4.
+    // Advance the readonly board to the position after P-7f.
     boardNotifier.value = (
-      position: after1e4,
-      lastMove: const NormalMove(from: Square.e2, to: Square.e4),
+      position: afterP7f,
+      lastMove: NormalMove(from: Square.parse('7g')!, to: Square.parse('7f')!),
     );
     await tester.pumpAndSettle();
 
-    expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-    expect(getBoardPieces(tester).containsKey(Square.e2), isFalse);
-    expect(getBoardLastMove(tester), const NormalMove(from: Square.e2, to: Square.e4));
+    expect(
+      boardHasPiece(tester, Square.parse('7f')!, const Piece(side: Side.sente, role: Role.pawn)),
+      isTrue,
+    );
+    expect(getBoardPieces(tester).containsKey(Square.parse('7g')), isFalse);
+    expect(
+      getBoardLastMove(tester),
+      NormalMove(from: Square.parse('7g')!, to: Square.parse('7f')!),
+    );
     // It must remain non-interactive throughout.
-    expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isFalse);
+    expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isFalse);
   });
 
   testWidgets('interactive board can be disabled via a metadata-only update (PlayerSide.none)', (
     tester,
   ) async {
-    void noopOnMove(Move move, {bool? viaDragAndDrop}) {}
+    void noopOnMove(MoveOrDrop move, {bool? viaDragAndDrop}) {}
 
-    final sideNotifier = ValueNotifier<PlayerSide>(PlayerSide.white);
+    final sideNotifier = ValueNotifier<PlayerSide>(PlayerSide.sente);
     addTearDown(sideNotifier.dispose);
 
     final app = await makeTestProviderScope(
@@ -388,10 +331,9 @@ void main() {
         home: ValueListenableBuilder<PlayerSide>(
           valueListenable: sideNotifier,
           builder: (context, playerSide, _) => GameLayout(
-            orientation: Side.white,
+            orientation: Side.sente,
             boardParams: GameBoardParams.interactive(
-              variant: Variant.standard,
-              position: Chess.initial,
+              position: Variant.standard.initialPosition,
               playerSide: playerSide,
               onMove: noopOnMove,
             ),
@@ -401,28 +343,25 @@ void main() {
     );
     await tester.pumpWidget(app);
 
-    expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isTrue);
+    expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isTrue);
 
     // Same position, only the playerSide changes (e.g. game over) — the board
     // should become non-interactive without a position change.
     sideNotifier.value = PlayerSide.none;
     await tester.pump();
 
-    expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isFalse);
-    expect(getBoardPieces(tester).length, 32);
+    expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isFalse);
+    expect(getBoardPieces(tester).length, 40);
   });
 
   testWidgets('controllerParams path renders the external controller and does not dispose it', (
     tester,
   ) async {
-    final playedMoves = <Move>[];
-    final controller = ChessboardController(
+    final playedMoves = <MoveOrDrop>[];
+    final controller = ShogiboardController(
       game: buildGameData(
-        fen: kInitialFEN,
-        variant: Variant.standard,
-        position: Chess.initial,
-        playerSide: PlayerSide.white,
-        castlingMethod: CastlingMethod.kingTwoSquares,
+        position: Variant.standard.initialPosition,
+        playerSide: PlayerSide.sente,
         boardHighlights: true,
       ),
     );
@@ -438,10 +377,9 @@ void main() {
           valueListenable: showBoard,
           builder: (context, show, _) => show
               ? GameLayout(
-                  orientation: Side.white,
+                  orientation: Side.sente,
                   controllerParams: ControllerBoardParams(
                     controller: controller,
-                    variant: Variant.standard,
                     onMove: (move, {viaDragAndDrop}) => playedMoves.add(move),
                   ),
                 )
@@ -451,10 +389,10 @@ void main() {
     );
     await tester.pumpWidget(app);
 
-    expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isTrue);
+    expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isTrue);
 
-    await playMove(tester, 'e2', 'e4');
-    expect(playedMoves, [const NormalMove(from: Square.e2, to: Square.e4)]);
+    await playMove(tester, '7g', '7f');
+    expect(playedMoves, [NormalMove(from: Square.parse('7g')!, to: Square.parse('7f')!)]);
 
     // Removing the GameLayout must not dispose the externally-owned controller.
     showBoard.value = false;
@@ -462,11 +400,8 @@ void main() {
     expect(
       () => controller.updatePosition(
         buildGameData(
-          fen: kInitialFEN,
-          variant: Variant.standard,
-          position: Chess.initial,
-          playerSide: PlayerSide.white,
-          castlingMethod: CastlingMethod.kingTwoSquares,
+          position: Variant.standard.initialPosition,
+          playerSide: PlayerSide.sente,
           boardHighlights: true,
         ),
       ),

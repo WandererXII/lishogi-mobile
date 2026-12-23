@@ -27,7 +27,7 @@ void main() {
       return http.Response(
         '',
         status,
-        request: http.Request(method, Uri.parse('https://lichess.org$path')),
+        request: http.Request(method, Uri.parse('https://lishogi.org$path')),
       );
     }
 
@@ -41,30 +41,30 @@ void main() {
       expect(shouldRetryOn429(response(503)), isFalse);
     });
 
-    test('does not retry a puzzle solve submission (POST /api/puzzle/batch)', () {
+    test('does not retry a puzzle solve submission (POST /training/mobile-solve)', () {
       // solveBatch handles 429 with a back-off, so the retry only wastes a call
       expect(
-        shouldRetryOn429(response(429, method: 'POST', path: '/api/puzzle/batch/mix')),
+        shouldRetryOn429(response(429, method: 'POST', path: '/training/mobile-solve')),
         isFalse,
       );
     });
 
-    test('does not retry a puzzle batch download (GET /api/puzzle/batch)', () {
+    test('does not retry a puzzle batch download (GET /training/mobile)', () {
       // Batch downloads are issued once per angle, so retrying doubles a burst the server has just
       // refused.
+      expect(shouldRetryOn429(response(429, method: 'GET', path: '/training/mobile/mix')), isFalse);
       expect(
-        shouldRetryOn429(response(429, method: 'GET', path: '/api/puzzle/batch/mix')),
-        isFalse,
-      );
-      expect(
-        shouldRetryOn429(response(429, method: 'GET', path: '/api/puzzle/batch/advancedPawn')),
+        shouldRetryOn429(response(429, method: 'GET', path: '/training/mobile/strikingPawn')),
         isFalse,
       );
     });
 
-    test('does not retry an account close (POST /account/close)', () {
+    test('does not retry an account close (POST /account/closeConfirm)', () {
       // The password check is rate-limited, so a retry counts as another attempt.
-      expect(shouldRetryOn429(response(429, method: 'POST', path: '/account/close')), isFalse);
+      expect(
+        shouldRetryOn429(response(429, method: 'POST', path: '/account/closeConfirm')),
+        isFalse,
+      );
     });
 
     test('does not retry an account deletion (POST /account/delete)', () {
@@ -107,7 +107,7 @@ void main() {
   });
 
   group('LichessClient', () {
-    test('sends requests to lichess host when only path is provided', () async {
+    test('sends requests to lishogi host when only path is provided', () async {
       final container = await makeContainer(
         overrides: {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
@@ -123,7 +123,7 @@ void main() {
         requests.first,
         isA<http.BaseRequest>()
             .having((r) => r.url.path, 'path', '/test')
-            .having((r) => r.url.host, 'host', 'lichess.dev')
+            .having((r) => r.url.host, 'host', 'lishogi.org')
             .having((r) => r.url.scheme, 'scheme', 'https'),
       );
     });
@@ -137,14 +137,14 @@ void main() {
         },
       );
       final client = container.read(lichessClientProvider);
-      final response = await client.get(Uri.https('explorer.lichess.org', '/test'));
+      final response = await client.get(Uri.https('other.example.org', '/test'));
       expect(response.statusCode, 200);
       final requests = FakeClient.verifyRequests();
       expect(
         requests.first,
         isA<http.BaseRequest>()
             .having((r) => r.url.path, 'path', '/test')
-            .having((r) => r.url.host, 'host', 'explorer.lichess.org')
+            .having((r) => r.url.host, 'host', 'other.example.org')
             .having((r) => r.url.scheme, 'scheme', 'https'),
       );
     });
@@ -158,15 +158,32 @@ void main() {
         },
       );
       final client = container.read(lichessClientProvider);
-      final response = await client.get(Uri.https('explorer.lichess.org', '/test', {'foo': 'bar'}));
+      final response = await client.get(Uri.https('other.example.org', '/test', {'foo': 'bar'}));
       expect(response.statusCode, 200);
       final requests = FakeClient.verifyRequests();
       expect(
         requests.first,
         isA<http.BaseRequest>()
-            .having((r) => r.url.host, 'host', 'explorer.lichess.org')
+            .having((r) => r.url.host, 'host', 'other.example.org')
             .having((r) => r.url.queryParameters['foo'], 'query param', 'bar'),
       );
+    });
+
+    test('asks for JSON unless another type is wanted', () async {
+      final container = await makeContainer(
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(() => FakeClient());
+          }),
+        },
+      );
+      final client = container.read(lichessClientProvider);
+      await client.get(Uri(path: '/test'));
+      await client.get(Uri(path: '/test'), headers: {'Accept': 'application/x-ndjson'});
+      expect(FakeClient.verifyRequests().map((r) => r.headers['Accept']), [
+        'application/json',
+        'application/x-ndjson',
+      ]);
     });
 
     test('sets user agent (no authUser)', () async {
@@ -185,7 +202,7 @@ void main() {
         isA<http.BaseRequest>().having(
           (r) => r.headers['User-Agent'],
           'User-Agent',
-          'Lichess Mobile/0.0.0 as:anon sri:test-sri',
+          'Lishogi Mobile/0.0.0 as:anon sri:test-sri',
         ),
       );
     });
@@ -210,7 +227,7 @@ void main() {
         isA<http.BaseRequest>().having(
           (r) => r.headers['User-Agent'],
           'User-Agent',
-          'Lichess Mobile/0.0.0 as:test-user-id sri:test-sri',
+          'Lishogi Mobile/0.0.0 as:test-user-id sri:test-sri',
         ),
       );
     });
@@ -230,7 +247,6 @@ void main() {
         (Uri url) => client.readJson(url, mapper: (json) => json),
         (Uri url) => client.readJsonList(url, mapper: (json) => json),
         (Uri url) => client.readNdJsonList(url, mapper: (json) => json),
-        (Uri url) => client.readNdJsonStream(url, mapper: (json) => json),
       ]) {
         expect(
           () => method(Uri(path: '/will/return/500')),
@@ -257,29 +273,6 @@ void main() {
           throwsA(isA<ServerException>().having((e) => e.statusCode, 'statusCode', 403)),
         );
       }
-    });
-
-    test('readNdJsonStream handles split lines and multiple lines per chunk', () async {
-      final container = await makeContainer(
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => FakeClient());
-          }),
-        },
-      );
-      final client = container.read(lichessClientProvider);
-
-      final splitStream = await client.readNdJsonStream(
-        Uri(path: '/will/return/split/ndjson'),
-        mapper: (json) => json['id'] as String,
-      );
-      expect(await splitStream.toList(), ['a', 'b']);
-
-      final coalescedStream = await client.readNdJsonStream(
-        Uri(path: '/will/return/coalesced/ndjson'),
-        mapper: (json) => json['id'] as String,
-      );
-      expect(await coalescedStream.toList(), ['a', 'b']);
     });
 
     test('other methods do not throw on status code >= 400', () async {
@@ -377,6 +370,27 @@ void main() {
       );
     });
 
+    test('does not send the token to another host', () async {
+      final container = await makeContainer(
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(() => FakeClient());
+          }),
+        },
+        authUser: const AuthUser(
+          token: 'test-token',
+          user: LightUser(id: UserId('test-user-id'), name: 'test-username'),
+        ),
+      );
+
+      final client = container.read(lichessClientProvider);
+      await client.get(Uri.parse('https://example.com/test'));
+
+      final requests = FakeClient.verifyRequests();
+      expect(requests.length, 1);
+      expect(requests.first.headers, isNot(contains('Authorization')));
+    });
+
     test(
       'when receiving a 401, will test authUser token and delete authUser if not valid anymore',
       () async {
@@ -389,11 +403,13 @@ void main() {
             sessionlessClientProvider: sessionlessClientProvider.overrideWith((ref) {
               return SessionlessClient(
                 MockClient((request) async {
-                  if (request.url.path == '/api/token/test') {
+                  if (request.url.path == '/api/account') {
                     nbTokenTestRequests++;
-                    final token = request.body.split(',')[0];
-                    final response = '{"$token": null}';
-                    return http.Response(response, 200);
+                    expect(
+                      request.headers['Authorization'],
+                      'Bearer ${signBearerToken('test-token')}',
+                    );
+                    return http.Response('{"error":"No such token"}', 401);
                   }
                   return http.Response('', 404);
                 }),
@@ -438,64 +454,64 @@ void main() {
       },
     );
 
-    test('when receiving a 401, will test authUser token and keep authUser if still valid', () async {
-      int nbTokenTestRequests = 0;
-      final container = await makeContainer(
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => FakeClient());
-          }),
-          sessionlessClientProvider: sessionlessClientProvider.overrideWith((ref) {
-            return SessionlessClient(
-              MockClient((request) async {
-                if (request.url.path == '/api/token/test') {
-                  nbTokenTestRequests++;
-                  final token = request.body.split(',')[0];
-                  final response =
-                      '{"$token": {"userId": "test-user-id","scope": "web:mobile", "expires":1760704968038}}';
-                  return http.Response(response, 200);
-                }
-                return http.Response('', 404);
-              }),
-              packageInfo: ref.read(preloadedDataProvider).requireValue.packageInfo,
-              deviceInfo: ref.read(preloadedDataProvider).requireValue.deviceInfo,
-              sri: ref.read(preloadedDataProvider).requireValue.sri,
-            );
-          }),
-        },
-        authUser: const AuthUser(
-          token: 'test-token',
-          user: LightUser(id: UserId('test-user-id'), name: 'test-username'),
-        ),
-      );
-
-      fakeAsync((async) {
-        final authUser = container.read(authControllerProvider);
-        expect(authUser, isNotNull);
-
-        final client = container.read(lichessClientProvider);
-        try {
-          client.get(Uri(path: '/will/return/401'));
-        } on ServerException catch (_) {}
-
-        async.flushMicrotasks();
-
-        final requests = FakeClient.verifyRequests();
-        expect(requests.length, 1);
-        expect(
-          requests.first,
-          isA<http.BaseRequest>().having(
-            (r) => r.headers['Authorization'],
-            'Authorization',
-            'Bearer ${signBearerToken('test-token')}',
+    test(
+      'when receiving a 401, will test authUser token and keep authUser if still valid',
+      () async {
+        int nbTokenTestRequests = 0;
+        final container = await makeContainer(
+          overrides: {
+            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+              return FakeHttpClientFactory(() => FakeClient());
+            }),
+            sessionlessClientProvider: sessionlessClientProvider.overrideWith((ref) {
+              return SessionlessClient(
+                MockClient((request) async {
+                  if (request.url.path == '/api/account') {
+                    nbTokenTestRequests++;
+                    return http.Response('{"id":"test-user-id","username":"test-username"}', 200);
+                  }
+                  return http.Response('', 404);
+                }),
+                packageInfo: ref.read(preloadedDataProvider).requireValue.packageInfo,
+                deviceInfo: ref.read(preloadedDataProvider).requireValue.deviceInfo,
+                sri: ref.read(preloadedDataProvider).requireValue.sri,
+              );
+            }),
+          },
+          authUser: const AuthUser(
+            token: 'test-token',
+            user: LightUser(id: UserId('test-user-id'), name: 'test-username'),
           ),
         );
 
-        expect(nbTokenTestRequests, 1);
+        fakeAsync((async) {
+          final authUser = container.read(authControllerProvider);
+          expect(authUser, isNotNull);
 
-        expect(container.read(authControllerProvider), equals(authUser));
-      });
-    });
+          final client = container.read(lichessClientProvider);
+          try {
+            client.get(Uri(path: '/will/return/401'));
+          } on ServerException catch (_) {}
+
+          async.flushMicrotasks();
+
+          final requests = FakeClient.verifyRequests();
+          expect(requests.length, 1);
+          expect(
+            requests.first,
+            isA<http.BaseRequest>().having(
+              (r) => r.headers['Authorization'],
+              'Authorization',
+              'Bearer ${signBearerToken('test-token')}',
+            ),
+          );
+
+          expect(nbTokenTestRequests, 1);
+
+          expect(container.read(authControllerProvider), equals(authUser));
+        });
+      },
+    );
   });
 
   group('SessionlessClient user agent', () {
@@ -519,17 +535,17 @@ void main() {
         return FakeClient.verifyRequests().single.headers['User-Agent'];
       }
 
-      test('$name sends the full user agent to the main lichess server', () async {
+      test('$name sends the full user agent to the main lishogi server', () async {
         expect(
           await sentUserAgent(lichessUri('/test')),
-          'Lichess Mobile/0.0.0 as:anon sri:test-sri',
+          'Lishogi Mobile/0.0.0 as:anon sri:test-sri',
         );
       });
 
       test('$name sends only the app version to another host', () async {
         expect(
           await sentUserAgent(Uri.https('www.youtube.com', '/oembed')),
-          'Lichess Mobile/0.0.0',
+          'Lishogi Mobile/0.0.0',
         );
       });
     }
@@ -549,9 +565,7 @@ void main() {
       addTearDown(subscription.cancel);
 
       await expectLater(
-        container
-            .read(sessionlessClientProvider)
-            .get(Uri.https('explorer.lichess.org', '/masters')),
+        container.read(sessionlessClientProvider).get(Uri.https('other.example.org', '/test')),
         throwsA(same(exception)),
       );
       return records.where((record) => record.level >= Level.WARNING).toList();

@@ -140,7 +140,7 @@ void main() {
 
         expect(find.byType(CreateChallengeBottomSheet), findsOneWidget);
 
-        await tester.tap(find.text('Challenge a friend'));
+        await tester.tap(find.text('Play with a friend'));
         await tester.pumpAndSettle();
 
         // the bottom sheet should be gone
@@ -202,7 +202,7 @@ void main() {
         expect(find.byType(CreateChallengeBottomSheet), findsNothing);
 
         // snackbar should show the challenge declined message
-        expect(find.textContaining('Challenge declined.'), findsOneWidget);
+        expect(find.textContaining('Challenge declined'), findsOneWidget);
       }, variant: kPlatformVariant);
     });
   });
@@ -240,7 +240,7 @@ MockClient _makeCorrespondenceDeclinedMockClient() => MockClient((request) {
   if (request.url.path == '/api/challenge/${_testDestUser.id}') {
     return mockResponse(_correspondenceChallengeCreatedResponse, 200);
   }
-  if (request.url.path == '/api/challenge/$_correspondenceChallengeId/show') {
+  if (request.url.path == '/challenge/$_correspondenceChallengeId') {
     return mockResponse(_correspondenceChallengeDeclinedResponse, 200);
   }
   return mockResponse('', 404);
@@ -253,7 +253,7 @@ const _clockChallengeResponse =
 {
   "socketVersion": 0,
   "id": "$_clockChallengeId",
-  "url": "https://lichess.org/game/$_clockChallengeId",
+  "url": "https://lishogi.org/game/$_clockChallengeId",
   "status": "created",
   "challenger": {
     "id": "testuser",
@@ -271,12 +271,11 @@ const _clockChallengeResponse =
     "online": true,
     "lag": 4
   },
-  "variant": { "key": "standard", "name": "Standard", "short": "Std" },
+  "variant": { "key": "standard", "name": "Standard" },
   "rated": true,
-  "speed": "rapid",
-  "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" },
+  "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" },
   "color": "random",
-  "perf": { "icon": "", "name": "Rapid" }
+  "perf": { "icon": "", "name": "realTime" }
 }
 ''';
 
@@ -285,7 +284,7 @@ const _correspondenceChallengeCreatedResponse =
 {
   "socketVersion": 0,
   "id": "$_correspondenceChallengeId",
-  "url": "https://lichess.org/game/$_correspondenceChallengeId",
+  "url": "https://lishogi.org/game/$_correspondenceChallengeId",
   "status": "created",
   "challenger": {
     "id": "testuser",
@@ -303,9 +302,8 @@ const _correspondenceChallengeCreatedResponse =
     "online": true,
     "lag": 4
   },
-  "variant": { "key": "standard", "name": "Standard", "short": "Std" },
+  "variant": { "key": "standard", "name": "Standard" },
   "rated": false,
-  "speed": "correspondence",
   "timeControl": { "type": "correspondence", "daysPerTurn": 3 },
   "color": "random",
   "perf": { "icon": "", "name": "Correspondence" }
@@ -317,7 +315,7 @@ const _correspondenceChallengeDeclinedResponse =
 {
   "socketVersion": 1,
   "id": "$_correspondenceChallengeId",
-  "url": "https://lichess.org/game/$_correspondenceChallengeId",
+  "url": "https://lishogi.org/game/$_correspondenceChallengeId",
   "status": "declined",
   "challenger": {
     "id": "testuser",
@@ -335,9 +333,8 @@ const _correspondenceChallengeDeclinedResponse =
     "online": true,
     "lag": 4
   },
-  "variant": { "key": "standard", "name": "Standard", "short": "Std" },
+  "variant": { "key": "standard", "name": "Standard" },
   "rated": false,
-  "speed": "correspondence",
   "timeControl": { "type": "correspondence", "daysPerTurn": 3 },
   "color": "random",
   "perf": { "icon": "", "name": "Correspondence" },

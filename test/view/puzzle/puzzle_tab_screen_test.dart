@@ -1,20 +1,15 @@
 import 'dart:convert';
 import 'dart:math' show max;
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/database.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
-import 'package:lichess_mobile/src/model/puzzle/streak_storage.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
@@ -23,14 +18,15 @@ import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:lichess_mobile/src/widgets/swipe_actions.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:shogiground/shogiground.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../../model/auth/fake_auth_storage.dart';
+import '../../model/puzzle/example_data.dart';
 import '../../model/puzzle/mock_server_responses.dart';
 import '../../network/fake_http_client_factory.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
-import 'example_data.dart';
 
 final mockClient = MockClient((request) {
   if (request.url.path == '/api/puzzle/daily') {
@@ -51,7 +47,7 @@ void main() {
   testWidgets('meets accessibility guidelines', (WidgetTester tester) async {
     final SemanticsHandle handle = tester.ensureSemantics();
 
-    when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
         .thenAnswer((_) async => batch);
     when(() => mockBatchStorage.fetchAllAngles(userId: null))
         .thenAnswer((_) async => IList(const []));
@@ -84,7 +80,7 @@ void main() {
   });
 
   testWidgets('shows puzzle menu', (WidgetTester tester) async {
-    when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
         .thenAnswer((_) async => batch);
     when(() => mockBatchStorage.fetchAllAngles(userId: null))
         .thenAnswer((_) async => IList(const []));
@@ -98,7 +94,6 @@ void main() {
         httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
           return FakeHttpClientFactory(() => mockClient);
         }),
-        savedStreakScoreProvider: savedStreakScoreProvider.overrideWith((ref) => 123),
       },
     );
 
@@ -107,16 +102,14 @@ void main() {
     // wait for connectivity and storage
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
-    expect(find.text('Puzzle Themes'), findsOneWidget);
-    expect(find.text('Puzzle Streak'), findsOneWidget);
-    expect(find.text('123'), findsOneWidget); // saved streak score
-    expect(find.text('Puzzle Storm'), findsOneWidget);
+    expect(find.text('Puzzle themes'), findsOneWidget);
+    expect(find.text('Tsume Storm'), findsOneWidget);
   });
 
   testWidgets('shows puzzle menu even if saved batches cannot be loaded', (
     WidgetTester tester,
   ) async {
-    when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
         .thenAnswer((_) async => batch);
     when(() => mockBatchStorage.fetchAllAngles(userId: null))
         .thenThrow(const FormatException('cannot fetch puzzles'));
@@ -139,16 +132,15 @@ void main() {
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
     expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(find.text('Puzzle Themes'), findsOneWidget);
-    expect(find.text('Puzzle Streak'), findsOneWidget);
-    expect(find.text('Puzzle Storm'), findsOneWidget);
+    expect(find.text('Puzzle themes'), findsOneWidget);
+    expect(find.text('Tsume Storm'), findsOneWidget);
 
     // the user is warned once with a snackbar
     expect(find.widgetWithText(SnackBar, 'Could not load the puzzles.'), findsOneWidget);
   });
 
   testWidgets('shows daily puzzle', (WidgetTester tester) async {
-    when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
         .thenAnswer((_) async => batch);
     when(() => mockBatchStorage.fetchAllAngles(userId: null))
         .thenAnswer((_) async => IList(const []));
@@ -175,13 +167,13 @@ void main() {
 
     expect(find.byType(DailyPuzzle), findsOneWidget);
     expect(find.widgetWithText(DailyPuzzle, 'Puzzle of the day'), findsOneWidget);
-    expect(find.widgetWithText(DailyPuzzle, 'Played 93,270 times'), findsOneWidget);
-    expect(find.widgetWithText(DailyPuzzle, 'Black to play'), findsOneWidget);
+    expect(find.widgetWithText(DailyPuzzle, 'Played 23,890 times'), findsOneWidget);
+    expect(find.widgetWithText(DailyPuzzle, 'Sente to play'), findsOneWidget);
   });
 
   group('tactical training preview', () {
     testWidgets('shows first puzzle from unsolved batch', (WidgetTester tester) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
       when(() => mockBatchStorage.fetchAllAngles(userId: null))
           .thenAnswer((_) async => IList(const []));
@@ -209,34 +201,29 @@ void main() {
 
       expect(find.byType(PuzzleAnglePreview), findsOneWidget);
       expect(find.widgetWithText(PuzzleAnglePreview, 'Healthy mix'), findsOneWidget);
-      final chessboard =
+      final shogiboard =
           find
                   .descendant(
                     of: find.byType(PuzzleAnglePreview),
-                    matching: find.byType(StaticChessboard),
+                    matching: find.byType(StaticShogiboard),
                   )
                   .evaluate()
                   .first
                   .widget
-              as StaticChessboard;
+              as StaticShogiboard;
 
-      expect(chessboard.fen, equals('4k2r/Q5pp/3bp3/4n3/1r5q/8/PP2B1PP/R1B2R1K b k - 0 21'));
+      expect(shogiboard.sfen, puzzle.puzzle.initialSfen);
     });
 
     testWidgets('shows saved puzzle batches', (WidgetTester tester) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => batch);
-      when(
-        () => mockBatchStorage.fetch(
-          userId: null,
-          angle: const PuzzleTheme(PuzzleThemeKey.advancedPawn),
-        ),
-      ).thenAnswer((_) async => batch);
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleOpening('A00')))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.strikingPawn))
           .thenAnswer((_) async => batch);
-      when(() => mockBatchStorage.fetchAllAngles(userId: null)).thenAnswer(
-        (_) async => IList(const [PuzzleTheme(PuzzleThemeKey.advancedPawn), PuzzleOpening('A00')]),
-      );
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.fork))
+          .thenAnswer((_) async => batch);
+      when(() => mockBatchStorage.fetchAllAngles(userId: null))
+          .thenAnswer((_) async => IList(const [PuzzleThemeKey.strikingPawn, PuzzleThemeKey.fork]));
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -259,22 +246,18 @@ void main() {
       // wait for the puzzles to load
       await tester.pump(const Duration(milliseconds: 100));
 
-      await tester.scrollUntilVisible(find.widgetWithText(PuzzleAnglePreview, 'A00'), 200);
+      await tester.scrollUntilVisible(find.widgetWithText(PuzzleAnglePreview, 'Fork'), 200);
       expect(find.byType(PuzzleAnglePreview), findsNWidgets(3));
       expect(find.widgetWithText(PuzzleAnglePreview, 'Healthy mix'), findsOneWidget);
-      expect(find.widgetWithText(PuzzleAnglePreview, 'Advanced pawn'), findsOneWidget);
-      expect(find.widgetWithText(PuzzleAnglePreview, 'A00'), findsOneWidget);
+      expect(find.widgetWithText(PuzzleAnglePreview, 'Striking pawn'), findsOneWidget);
+      expect(find.widgetWithText(PuzzleAnglePreview, 'Fork'), findsOneWidget);
     });
 
     testWidgets('shows the number of remaining puzzles when offline', (WidgetTester tester) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => twoPuzzlesBatch);
-      when(
-        () => mockBatchStorage.fetchNbUnsolved(
-          userId: null,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        ),
-      ).thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
+      when(() => mockBatchStorage.fetchNbUnsolved(userId: null, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
       when(() => mockBatchStorage.fetchAllAngles(userId: null))
           .thenAnswer((_) async => IList(const []));
 
@@ -303,17 +286,53 @@ void main() {
       expect(find.widgetWithText(PuzzleAnglePreview, '2'), findsOneWidget);
     });
 
+    testWidgets('the preview of a puzzle fits next to its board with large text', (
+      WidgetTester tester,
+    ) async {
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => twoPuzzlesBatch);
+      when(() => mockBatchStorage.fetchNbUnsolved(userId: null, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
+      when(() => mockBatchStorage.fetchAllAngles(userId: null))
+          .thenAnswer((_) async => IList(const []));
+
+      tester.platformDispatcher.textScaleFactorTestValue = 1.4;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const PuzzleTabScreen(),
+        surfaceSize: const Size(360, 780),
+        overrides: {
+          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
+            (ref) => mockBatchStorage,
+          ),
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(() => mockClient);
+          }),
+          isDeviceOnlineProvider: isDeviceOnlineProvider.overrideWithValue(false),
+        },
+      );
+
+      await tester.pumpWidget(app);
+
+      // wait for connectivity and storage
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // wait for the puzzles to load
+      await tester.pump(const Duration(milliseconds: 100));
+
+      // an overflow would fail the test
+      expect(find.widgetWithText(PuzzleAnglePreview, '2'), findsOneWidget);
+    });
+
     testWidgets('does not show the number of remaining puzzles when online', (
       WidgetTester tester,
     ) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: const PuzzleTheme(PuzzleThemeKey.mix)))
+      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
           .thenAnswer((_) async => twoPuzzlesBatch);
-      when(
-        () => mockBatchStorage.fetchNbUnsolved(
-          userId: null,
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        ),
-      ).thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
+      when(() => mockBatchStorage.fetchNbUnsolved(userId: null, angle: PuzzleThemeKey.mix))
+          .thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
       when(() => mockBatchStorage.fetchAllAngles(userId: null))
           .thenAnswer((_) async => IList(const []));
 
@@ -347,13 +366,13 @@ void main() {
       final testDb = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
 
       for (final (angle, timestamp) in [
-        (const PuzzleTheme(PuzzleThemeKey.mix), '2021-01-01T00:00:00Z'),
-        (const PuzzleTheme(PuzzleThemeKey.advancedPawn), '2021-01-01T00:00:00Z'),
-        (const PuzzleOpening('A00'), '2021-01-02T00:00:00Z'),
+        (PuzzleThemeKey.mix, '2021-01-01T00:00:00Z'),
+        (PuzzleThemeKey.strikingPawn, '2021-01-01T00:00:00Z'),
+        (PuzzleThemeKey.fork, '2021-01-02T00:00:00Z'),
       ]) {
         await testDb.insert('puzzle_batchs', {
           'userId': '**anon**',
-          'angle': angle.key,
+          'angle': angle.name,
           'data': jsonEncode(onePuzzleBatch.toJson()),
           'lastModified': timestamp,
         }, conflictAlgorithm: ConflictAlgorithm.replace);
@@ -382,7 +401,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
 
       await tester.scrollUntilVisible(
-        find.widgetWithText(PuzzleAnglePreview, 'Advanced pawn'),
+        find.widgetWithText(PuzzleAnglePreview, 'Striking pawn'),
         200,
       );
 
@@ -390,7 +409,7 @@ void main() {
 
       await tester.drag(
         find.descendant(
-          of: find.widgetWithText(PuzzleAnglePreview, 'A00'),
+          of: find.widgetWithText(PuzzleAnglePreview, 'Fork'),
           matching: find.byType(SwipeActions),
         ),
         const Offset(-150, 0),
@@ -403,7 +422,7 @@ void main() {
 
       await tester.pumpAndSettle();
 
-      expect(find.widgetWithText(PuzzleAnglePreview, 'A00'), findsNothing);
+      expect(find.widgetWithText(PuzzleAnglePreview, 'Fork'), findsNothing);
     }, variant: kPlatformVariant);
 
     testWidgets('listing angles does not download puzzles', (WidgetTester tester) async {
@@ -416,7 +435,7 @@ void main() {
         if (request.url.path == '/api/puzzle/daily') {
           return mockResponse(mockDailyPuzzleResponse, 200);
         }
-        if (request.url.path.startsWith('/api/puzzle/batch/')) {
+        if (request.url.path.startsWith('/training/mobile/')) {
           nbBatchReq++;
           return mockResponse(_batchResponse(50, () => nbBatchReq), 200);
         }
@@ -426,14 +445,14 @@ void main() {
       final testDb = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
       // every queue holds a single puzzle, far below the target length: the old preview would have
       // synced all three
-      for (final angle in const <PuzzleAngle>[
-        PuzzleTheme(PuzzleThemeKey.mix),
-        PuzzleTheme(PuzzleThemeKey.advancedPawn),
-        PuzzleOpening('A00'),
+      for (final angle in const <PuzzleThemeKey>[
+        PuzzleThemeKey.mix,
+        PuzzleThemeKey.strikingPawn,
+        PuzzleThemeKey.fork,
       ]) {
         await testDb.insert('puzzle_batchs', {
           'userId': fakeAuthUser.user.id.value,
-          'angle': angle.key,
+          'angle': angle.name,
           'data': jsonEncode(batch.toJson()),
           'lastModified': '2021-01-01T00:00:00Z',
         }, conflictAlgorithm: ConflictAlgorithm.replace);
@@ -457,7 +476,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
-      await tester.scrollUntilVisible(find.widgetWithText(PuzzleAnglePreview, 'A00'), 200);
+      await tester.scrollUntilVisible(find.widgetWithText(PuzzleAnglePreview, 'Fork'), 200);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
       // all three previews show their locally stored puzzle...
@@ -474,12 +493,12 @@ void main() {
         if (request.url.path == '/api/puzzle/daily') {
           return mockResponse(mockDailyPuzzleResponse, 200);
         }
-        if (request.url.path == '/api/puzzle/batch/advancedPawn') {
+        if (request.url.path == '/training/mobile/strikingPawn') {
           nbBatchReq++;
           return mockResponse(_batchResponse(50, () => nbBatchReq), 200);
         }
         // the rating probe made on puzzle controller build asks for nb=0
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           return mockResponse('{"puzzles":[]}', 200);
         }
         return mockResponse('', 404);
@@ -488,15 +507,15 @@ void main() {
       final testDb = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
       for (final (angle, data) in [
         // mix keeps a puzzle, so its preview needs no fetch of its own
-        (const PuzzleTheme(PuzzleThemeKey.mix), batch),
+        (PuzzleThemeKey.mix, batch),
         (
-          const PuzzleTheme(PuzzleThemeKey.advancedPawn),
+          PuzzleThemeKey.strikingPawn,
           const PuzzleBatch(solved: IListConst([]), unsolved: IListConst([])),
         ),
       ]) {
         await testDb.insert('puzzle_batchs', {
           'userId': fakeAuthUser.user.id.value,
-          'angle': angle.key,
+          'angle': angle.name,
           'data': jsonEncode(data.toJson()),
           'lastModified': '2021-01-01T00:00:00Z',
         }, conflictAlgorithm: ConflictAlgorithm.replace);
@@ -520,7 +539,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
-      final preview = find.widgetWithText(PuzzleAnglePreview, 'Advanced pawn');
+      final preview = find.widgetWithText(PuzzleAnglePreview, 'Striking pawn');
       await tester.scrollUntilVisible(preview, 200);
       await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
@@ -558,7 +577,7 @@ void main() {
       if (request.url.path == '/api/puzzle/daily') {
         return await mockResponse(mockDailyPuzzleResponse, 200);
       }
-      if (request.url.path == '/api/puzzle/batch/mix') {
+      if (request.url.path == '/training/mobile/mix') {
         // the rating probe made on puzzle controller build asks for nb=0
         if (request.url.queryParameters['nb'] == '0') {
           return await mockResponse('{"puzzles":[]}', 200);
@@ -639,32 +658,9 @@ void main() {
 }
 
 /// Builds a batch response of [count] puzzles with distinct ids.
-String _batchResponse(int count, int Function() nextPuzzleNumber) => jsonEncode({
-  'puzzles': [
-    for (int i = 0; i < count; i++)
-      {
-        'game': {
-          'id': 'PrlkCqOv',
-          'perf': const {'key': 'rapid', 'name': 'Rapid'},
-          'rated': true,
-          'players': const [
-            {'userId': 'silverjo', 'name': 'silverjo (1777)', 'color': 'white'},
-            {'userId': 'robyarchitetto', 'name': 'Robyarchitetto (1742)', 'color': 'black'},
-          ],
-          'pgn': 'e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2',
-          'clock': '5+8',
-        },
-        'puzzle': {
-          'id': 'p${nextPuzzleNumber()}',
-          'rating': 1859,
-          'plays': 551,
-          'initialPly': 10,
-          'solution': const ['a6a7', 'b2a2'],
-          'themes': const ['endgame'],
-        },
-      },
-  ],
-});
+String _batchResponse(int count, int Function() nextPuzzleNumber) => makePuzzleBatchJson([
+  for (int i = 0; i < count; i++) makePuzzle(PuzzleId('p${nextPuzzleNumber()}')),
+]);
 
 final twoPuzzlesBatch = PuzzleBatch(solved: IList(const []), unsolved: IList([puzzle, puzzle2]));
 
@@ -673,24 +669,5 @@ final onePuzzleBatch = PuzzleBatch(
     PuzzleSolution(id: PuzzleId('pId'), win: true, rated: true),
     PuzzleSolution(id: PuzzleId('pId2'), win: false, rated: true),
   ]),
-  unsolved: IList([
-    Puzzle(
-      puzzle: PuzzleData(
-        id: const PuzzleId('pId3'),
-        rating: 1988,
-        plays: 5,
-        initialPly: 23,
-        solution: IList(const ['a6a7', 'b2a2', 'c4c2']),
-        themes: ISet(const ['endgame', 'advantage']),
-      ),
-      game: const PuzzleGame(
-        id: GameId('PrlkCqOv'),
-        perf: Perf.blitz,
-        rated: true,
-        white: PuzzleGamePlayer(side: Side.white, name: 'user1'),
-        black: PuzzleGamePlayer(side: Side.black, name: 'user2'),
-        pgn: 'e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2',
-      ),
-    ),
-  ]),
+  unsolved: IList([makePuzzle(const PuzzleId('pId3'))]),
 );

@@ -1,32 +1,24 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleState;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_factory.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_providers.dart';
-import 'package:lichess_mobile/src/model/engine/engine_slot.dart';
-import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/engine/work.dart';
-import 'package:lichess_mobile/src/model/ui_events.dart';
-import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/service/weights_service.dart';
 
 import '../../binding.dart';
 import '../../test_container.dart';
-import '../auth/fake_auth_storage.dart';
 import 'fake_engine.dart';
-import 'fake_external_engines.dart';
-import 'fake_stockfish_nnue_service.dart';
 
 /// The engine's lifecycle, as these tests read it off [EngineEvaluationState].
 ///
@@ -49,9 +41,6 @@ extension EngineEvaluationStateTest on EngineEvaluationState {
   /// The engine's `id name`, once it has one.
   String? get engineName => engine?.value;
 
-  /// Which engine the name came from: the two Stockfish flavors share a name.
-  EngineSpec? get spec => engineSpec;
-
   EngineLifecycle get lifecycle => switch (engine) {
     null => EngineLifecycle.initial,
     AsyncError() => EngineLifecycle.error,
@@ -64,27 +53,11 @@ EvaluationContext makeContext({
   StringId? id,
   Variant variant = Variant.standard,
   Position? initialPosition,
-  ChessEnginePref? enginePref,
 }) => EvaluationContext(
   id: id ?? const StringId('test'),
   variant: variant,
-  initialPosition: initialPosition ?? Chess.initial,
-  enginePref: enginePref,
+  initialPosition: initialPosition ?? Variant.standard.initialPosition,
 );
-
-/// Stands in for [isLoggedInProvider] in a test that logs the user out part way through.
-final loggedInProvider = NotifierProvider<LoggedIn, bool>(LoggedIn.new);
-
-class LoggedIn() extends Notifier<bool> {
-  @override
-  bool build() => true;
-
-  void logOut() => state = false;
-}
-
-/// Chooses the engine the evaluator will use for the official chess variants.
-Future<void> setEnginePref(ProviderContainer container, ChessEnginePref pref) =>
-    container.read(engineEvaluationPreferencesProvider.notifier).setEvaluationFunction(pref);
 
 /// The evaluator for [context], or for the context [makeWork] builds work in by default.
 ///
@@ -109,7 +82,7 @@ void leaveEvaluatorScreen(ProviderContainer container, [EvaluationContext? conte
 
 EvalWork makeWork({
   StringId? id,
-  UciPath? path,
+  UsiPath? path,
   Variant variant = Variant.standard,
   Duration searchTime = const Duration(seconds: 1),
   Position? initialPosition,
@@ -118,10 +91,10 @@ EvalWork makeWork({
     id: id ?? const StringId('test'),
     variant: variant,
     threads: 1,
-    path: path ?? UciPath.empty,
+    path: path ?? UsiPath.empty,
     searchTime: searchTime,
     multiPv: 1,
-    initialPosition: initialPosition ?? Chess.initial,
+    initialPosition: initialPosition ?? Variant.standard.initialPosition,
     steps: const IListConst<Step>([]),
     threatMode: false,
   );
@@ -243,7 +216,7 @@ void main() {
       });
 
       // Start new evaluation - should transition to computing
-      final work = makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4')));
+      final work = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')));
       final stream = service.evaluate(work);
       expect(stream, isNotNull);
 
@@ -276,7 +249,7 @@ void main() {
       final stream1ResultsAfterWork2 = <EvalWork>[];
       var work2Started = false;
 
-      final work1 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4')));
+      final work1 = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')));
       final stream1 = service.evaluate(work1);
 
       stream1.listen((result) {
@@ -297,7 +270,7 @@ void main() {
 
       // Start work2 while work1 is still computing
       work2Started = true;
-      final work2 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('d2d4')));
+      final work2 = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('2g2f')));
       final stream2 = service.evaluate(work2);
 
       expect(service.state.currentWork, work2);
@@ -423,9 +396,9 @@ void main() {
       final container = await makeContainer();
       final service = readEvaluator(container);
 
-      final work1 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4')));
-      final work2 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('d2d4')));
-      final work3 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('c2c4')));
+      final work1 = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')));
+      final work2 = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('2g2f')));
+      final work3 = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('5g5f')));
 
       // Collect results from stream1 to verify it doesn't receive work3 results
       final stream1Results = <EvalWork>[];
@@ -466,7 +439,7 @@ void main() {
       final service = readEvaluator(container);
 
       final work1 = makeWork();
-      final work2 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4')));
+      final work2 = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')));
 
       service.evaluate(work1);
       expect(service.state.lifecycle, EngineLifecycle.loading);
@@ -498,7 +471,7 @@ void main() {
       expect(delayedStockfish.isRunning, isFalse, reason: 'still starting');
 
       // Call evaluate again while stockfish is starting
-      final work2 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4')));
+      final work2 = makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')));
       final stream2 = service.evaluate(work2);
 
       // Wait for engine to be ready
@@ -700,7 +673,7 @@ void main() {
       expect(resultWork, work);
     });
 
-    test('ucinewgame is sent when two screens take turns on one engine', () async {
+    test('usinewgame is sent when two screens take turns on one engine', () async {
       final delayedStockfish = FakeEngine();
       fakeEngine = delayedStockfish;
 
@@ -712,56 +685,37 @@ void main() {
 
       delayedStockfish.commands.clear();
       await readEvaluator(container, gameB).evaluate(makeWork(id: const StringId('b'))).first;
-      expect(delayedStockfish.commands, contains('ucinewgame'));
+      expect(delayedStockfish.commands, contains('usinewgame'));
 
       // Back to the first game, whose table the second one has just been given.
       delayedStockfish.commands.clear();
       await readEvaluator(container, gameA).evaluate(makeWork(id: const StringId('a'))).first;
-      expect(delayedStockfish.commands, contains('ucinewgame'));
+      expect(delayedStockfish.commands, contains('usinewgame'));
     });
 
-    test('ucinewgame is sent when variant changes (engine restart)', () async {
-      final delayedStockfish = FakeEngine();
-      fakeEngine = delayedStockfish;
-
+    test('usinewgame is sent to an engine that replaces another one', () async {
+      final stockfish = FakeEngine();
+      fakeEngine = stockfish;
       final container = await makeContainer();
-      final service = readEvaluator(container);
 
-      final work1 = makeWork(id: const StringId('game1'), variant: Variant.standard);
-      final stream1 = service.evaluate(work1);
-      await stream1.first;
+      fakeAsync((async) {
+        readEvaluator(container).evaluate(makeWork(id: const StringId('game1')));
+        async.elapse(const Duration(seconds: 1));
 
-      delayedStockfish.commands.clear();
+        leaveEvaluatorScreen(container);
+        async.elapse(kEngineDisposeDelay + const Duration(seconds: 1));
+        expect(stockfish.quitCount, 1);
+        stockfish.commands.clear();
 
-      final work2 = makeWork(id: const StringId('game1'), variant: Variant.atomic);
-      final stream2 = service.evaluate(work2);
-      await stream2.first;
-
-      expect(delayedStockfish.commands, contains('ucinewgame'));
+        // Still the same game, but not the same engine.
+        readEvaluator(container).evaluate(makeWork(id: const StringId('game1')));
+        async.elapse(const Duration(seconds: 1));
+        expect(stockfish.startCount, 2);
+        expect(stockfish.commands, contains('usinewgame'));
+      });
     });
 
-    test('ucinewgame is sent when flavor changes (engine restart)', () async {
-      final delayedStockfish = FakeEngine();
-      fakeEngine = delayedStockfish;
-
-      final container = await makeContainer();
-      final service = readEvaluator(container);
-
-      final work1 = makeWork(id: const StringId('game1'));
-      final stream1 = service.evaluate(work1);
-      await stream1.first;
-
-      delayedStockfish.commands.clear();
-
-      await setEnginePref(container, ChessEnginePref.sfLatest);
-      final work2 = makeWork(id: const StringId('game1'));
-      final stream2 = service.evaluate(work2);
-      await stream2.first;
-
-      expect(delayedStockfish.commands, contains('ucinewgame'));
-    });
-
-    test('ucinewgame is sent when another screen hands its engine over', () async {
+    test('usinewgame is sent when another screen hands its engine over', () async {
       final delayedStockfish = FakeEngine();
       fakeEngine = delayedStockfish;
 
@@ -781,10 +735,10 @@ void main() {
       await streamB.first;
 
       expect(delayedStockfish.quitCount, 0, reason: 'the engine was handed over, not restarted');
-      expect(delayedStockfish.commands, contains('ucinewgame'));
+      expect(delayedStockfish.commands, contains('usinewgame'));
     });
 
-    test('ucinewgame is not sent when work context is the same', () async {
+    test('usinewgame is not sent when work context is the same', () async {
       final delayedStockfish = FakeEngine();
       fakeEngine = delayedStockfish;
 
@@ -800,121 +754,102 @@ void main() {
       // Same id and initialPosition, just different path
       final work2 = makeWork(
         id: const StringId('game1'),
-        path: UciPath.fromId(UciCharPair.fromUci('e2e4')),
+        path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')),
       );
       final stream2 = service.evaluate(work2);
       await stream2.first;
 
-      expect(delayedStockfish.commands, isNot(contains('ucinewgame')));
-    });
-
-    test('latestNoNNUE falling back to light does not cause restart on subsequent latestNoNNUE requests', () async {
-      final delayedStockfish = FakeEngine();
-      fakeEngine = delayedStockfish;
-
-      // The NNUE file is unavailable: latestNoNNUE will fall back to the light engine
-      final container = await makeContainer(
-        overrides: {
-          stockfishNnueServiceProvider: stockfishNnueServiceProvider.overrideWithValue(
-            FakeStockfishNnueServiceUnavailable(),
-          ),
-        },
-      );
-      final service = readEvaluator(container);
-
-      final work1 = makeWork();
-      final stream1 = service.evaluate(work1);
-      await stream1.first;
-
-      expect(delayedStockfish.startCount, 1);
-
-      // A second request with latestNoNNUE should reuse the running light engine.
-      final work2 = makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4')));
-      final stream2 = service.evaluate(work2);
-      await stream2.first;
-
-      expect(
-        delayedStockfish.startCount,
-        1,
-        reason:
-            'Engine must not restart when latestNoNNUE already fell back to the light engine '
-            'and a new latestNoNNUE request arrives',
-      );
+      expect(delayedStockfish.commands, isNot(contains('usinewgame')));
     });
   });
 
   group('PositionEvaluator', () {
-    test('Uses the engine the user asked for on the variants Stockfish can play', () async {
-      final container = await makeContainer();
-      final service = readEvaluator(container, makeContext(variant: Variant.chess960));
-
-      final stream = service.evaluate(makeWork(variant: Variant.chess960));
-      expect(stream, isNotNull);
-      await stream.first;
-      expect(service.state.spec, const StockfishSpec.light());
-    });
-
-    test('Uses the engine the context asks for over the user preference', () async {
-      final container = await makeContainer();
-      await setEnginePref(container, ChessEnginePref.sfLatest);
-
-      final preferred = readEvaluator(container);
-      await preferred.evaluate(makeWork()).first;
-      expect(
-        preferred.state.spec,
-        isA<StockfishSpec>().having((s) => s.slot, 'slot', EngineSlot.sfLatest),
-      );
-
-      const pinnedContext = EvaluationContext(
-        id: StringId('pinned'),
-        variant: Variant.standard,
-        initialPosition: Chess.initial,
-        enginePref: ChessEnginePref.sfLight,
-      );
-      final pinned = readEvaluator(container, pinnedContext);
-      await pinned.evaluate(makeWork(id: const StringId('pinned'))).first;
-      expect(pinned.state.spec, const StockfishSpec.light());
-    });
-
-    test('Falls back to Fairy-Stockfish on material Stockfish will not accept', () async {
+    test('names the engine it uses', () async {
       final container = await makeContainer();
       final service = readEvaluator(container);
 
-      // Three knights a side beside a full set of pawns: legal to set up, but not material a
-      // standard game could produce, and Stockfish 19 exits rather than evaluate it.
-      final position = Chess.fromSetup(
-        Setup.parseFen('nnnk4/pppppppp/8/8/8/8/PPPPPPPP/4KNNN w - - 0 1'),
-      );
-
-      final stream = service.evaluate(makeWork(initialPosition: position));
-      expect(stream, isNotNull);
-      await stream.first;
-      expect(service.state.spec, const StockfishSpec.fairy());
+      await service.evaluate(makeWork()).first;
+      expect(service.state.engineName, 'Fairy-Stockfish 14');
     });
 
-    test('Falls back to Fairy-Stockfish with ten pawns per side', () async {
+    test('evaluates a position without a sente king, with its hands', () async {
+      final stockfish = FakeEngine();
+      fakeEngine = stockfish;
       final container = await makeContainer();
       final service = readEvaluator(container);
-      final position = Chess.fromSetup(
-        Setup.parseFen('rnbqkbnr/pppppppp/4p3/3p4/8/5PP1/PPPPPPPP/RNBQKBNR w KQkq - 0 1'),
-      );
 
-      final stream = service.evaluate(makeWork(initialPosition: position));
-      expect(stream, isNotNull);
-      await stream.first;
-      expect(service.state.spec, const StockfishSpec.fairy());
+      const sfen = '4k4/9/4P4/9/9/9/9/9/9 b G2r2b3g4s4n4l17p 1';
+      await service.evaluate(makeWork(initialPosition: positionFromSfen(sfen))).first;
+      expect(stockfish.commands, contains('position sfen $sfen'));
     });
 
-    test('Falls back to Fairy-Stockfish for the variants Stockfish cannot play', () async {
+    test('evals are from the point of view of sente, whoever is to move', () async {
+      final engine = ThrottleTestEngine();
+      fakeEngine = engine;
       final container = await makeContainer();
-      // Even asked for the latest Stockfish, an atomic game can only be evaluated by Fairy.
-      await setEnginePref(container, ChessEnginePref.sfLatest);
-      final service = readEvaluator(container, makeContext(variant: Variant.atomic));
+      const senteToMove = '4k4/9/9/9/9/9/9/9/4K4 b G 1';
+      const goteToMove = '4k4/9/9/9/9/9/9/9/4K4 w G 2';
 
-      final stream = service.evaluate(makeWork(variant: Variant.atomic));
-      expect(stream, isNotNull);
-      await stream.first;
-      expect(service.state.engineName, 'Fairy-Stockfish');
+      Future<LocalEval> evalOf(String sfen, String score, {bool threatMode = false}) async {
+        final position = positionFromSfen(sfen);
+        final contextOfPosition = makeContext(id: StringId('$sfen $threatMode $score'));
+        final service = readEvaluator(container, contextOfPosition);
+        final result = service
+            .evaluate(makeWork(initialPosition: position).copyWith(threatMode: threatMode))
+            .first;
+        await pumpEventQueue();
+        final kingMove = position.turn == Side.sente || threatMode ? '5i5h' : '5a5b';
+        engine.emit('info depth 12 multipv 1 score $score nodes 1000 time 100 pv $kingMove');
+        final (_, eval) = await result;
+        // The engine is shared: the next search is given to it once this one is over.
+        engine.emitBestMove();
+        await pumpEventQueue();
+        return eval;
+      }
+
+      expect((await evalOf(senteToMove, 'cp 500')).cp, 500);
+      expect((await evalOf(goteToMove, 'cp 500')).cp, -500);
+      expect((await evalOf(goteToMove, 'mate -3')).mate, 3);
+      // The threat of sente, in a position in which gote is to move.
+      expect((await evalOf(goteToMove, 'cp 500', threatMode: true)).cp, 500);
+    });
+
+    test('a line that starts with an illegal move is left out', () async {
+      final engine = ThrottleTestEngine();
+      fakeEngine = engine;
+      final container = await makeContainer();
+      // A pawn at 4c would mate, but not by being dropped there. The engine takes that for a legal
+      // move, which loses.
+      final position = positionFromSfen(
+        '+R4gG2/3+LPkP2/2g3n1l/4+B1pps/3P5/2K6/1P5+s1/P2l+s+n2p/N1g+s2+l+n1 b 9Pp 228',
+      );
+      expect(position.isLegal(MoveOrDrop.parse('P*4c')!), isFalse);
+
+      final result = readEvaluator(container)
+          .evaluate(makeWork(initialPosition: position).copyWith(multiPv: 2))
+          .first;
+      await pumpEventQueue();
+      engine.emit('info depth 12 multipv 2 score mate -2 nodes 1000 time 100 pv P*4c');
+      engine.emit('info depth 12 multipv 1 score cp 700 nodes 1000 time 100 pv 7f7e');
+      engine.emitBestMove();
+
+      final (_, eval) = await result;
+      expect(eval.cp, 700);
+      expect(eval.pvs.map((pv) => pv.moves.first), ['7f7e']);
+    });
+
+    test('says nothing of a position that is already mate', () async {
+      final container = await makeContainer();
+      final service = readEvaluator(container);
+      final mated = positionFromSfen('4k4/4G4/4P4/9/9/9/9/9/4K4 w - 2');
+      expect(mated.isCheckmate, isTrue);
+
+      final results = <EvalResult>[];
+      service.evaluate(makeWork(initialPosition: mated)).listen(results.add);
+      await pumpEventQueue();
+
+      expect(fakeEngine.commands, contains(startsWith('go')));
+      expect(results, isEmpty);
     });
 
     test('Multiple evaluations - last caller wins', () async {
@@ -925,10 +860,10 @@ void main() {
         id: const StringId('test'),
         variant: Variant.standard,
         threads: 1,
-        path: UciPath.empty,
+        path: UsiPath.empty,
         searchTime: const Duration(seconds: 1),
         multiPv: 1,
-        initialPosition: Chess.initial,
+        initialPosition: Variant.standard.initialPosition,
         steps: IList(),
         threatMode: false,
       );
@@ -937,10 +872,10 @@ void main() {
         id: const StringId('test'),
         variant: Variant.standard,
         threads: 1,
-        path: UciPath.fromId(UciCharPair.fromUci('e2e4')),
+        path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')),
         searchTime: const Duration(seconds: 1),
         multiPv: 1,
-        initialPosition: Chess.initial,
+        initialPosition: Variant.standard.initialPosition,
         steps: IList(),
         threatMode: false,
       );
@@ -967,10 +902,10 @@ void main() {
         id: const StringId('test'),
         variant: Variant.standard,
         threads: 1,
-        path: UciPath.empty,
+        path: UsiPath.empty,
         searchTime: const Duration(seconds: 1),
         multiPv: 1,
-        initialPosition: Chess.initial,
+        initialPosition: Variant.standard.initialPosition,
         steps: IList(),
         threatMode: false,
       );
@@ -991,10 +926,10 @@ void main() {
         id: const StringId('test'),
         variant: Variant.standard,
         threads: 1,
-        path: UciPath.empty,
+        path: UsiPath.empty,
         searchTime: const Duration(seconds: 3),
         multiPv: 1,
-        initialPosition: Chess.initial,
+        initialPosition: Variant.standard.initialPosition,
         steps: IList(),
         threatMode: false,
       );
@@ -1014,10 +949,10 @@ void main() {
         id: const StringId('test'),
         variant: Variant.standard,
         threads: 1,
-        path: UciPath.empty,
+        path: UsiPath.empty,
         searchTime: const Duration(seconds: 3),
         multiPv: 1,
-        initialPosition: Chess.initial,
+        initialPosition: Variant.standard.initialPosition,
         steps: IList(),
         threatMode: false,
       );
@@ -1027,7 +962,7 @@ void main() {
 
       final (_, eval) = await stream.first;
 
-      expect(eval.bestMove, const NormalMove(from: Square.e2, to: Square.e4));
+      expect(eval.bestMove, MoveOrDrop.parse('7g7f'));
     });
 
     test('Engine transitions to error state on startup failure', () async {
@@ -1043,10 +978,10 @@ void main() {
           id: const StringId('test'),
           variant: Variant.standard,
           threads: 1,
-          path: UciPath.empty,
+          path: UsiPath.empty,
           searchTime: const Duration(seconds: 1),
           multiPv: 1,
-          initialPosition: Chess.initial,
+          initialPosition: Variant.standard.initialPosition,
           steps: IList(),
           threatMode: false,
         );
@@ -1230,259 +1165,31 @@ void main() {
 
       expect(stockfish.startCount, 1);
 
-      service.evaluate(makeWork(path: UciPath.fromId(UciCharPair.fromMove(Move.parse('e2e4')!))));
+      service.evaluate(
+        makeWork(path: UsiPath.fromId(UsiCharPair.fromMove(MoveOrDrop.parse('7g7f')!))),
+      );
       await pumpEventQueue();
 
       expect(stockfish.startCount, 2);
     });
 
-    test('Engine name is correctly set after restarting stockfish', () async {
-      final fakeStockfish = FakeEngine();
-      fakeEngine = fakeStockfish;
+    test('the engine is named again after a restart', () async {
+      final stockfish = FakeEngine();
+      fakeEngine = stockfish;
       final container = await makeContainer();
-
       final service = readEvaluator(container);
 
-      final work = makeWork();
-
-      final stream1 = service.evaluate(work);
-      expect(stream1, isNotNull);
-      await stream1.first;
-
-      expect(service.state.spec, const StockfishSpec.light());
-
-      service.release();
-      await pumpEventQueue();
-
-      // Changing the preference is what changes the engine now.
-      await setEnginePref(container, ChessEnginePref.sfLatest);
-
-      final stream2 = service.evaluate(work);
-      expect(stream2, isNotNull);
-      await stream2.first;
-
-      expect(
-        service.state.spec,
-        isA<StockfishSpec>().having((s) => s.nnuePath, 'nnuePath', isNotNull),
-      );
-    });
-  });
-
-  group('PositionEvaluator external engines', () {
-    const registration = testExternalEngine;
-
-    /// A container whose logged in user has registered the engine on lichess.org.
-    Future<ProviderContainer> containerWithRegistration() => makeContainer(
-      overrides: {
-        httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-          (ref) => externalEnginesClientFactory([registration]),
-        ),
-      },
-      authUser: fakeAuthUser,
-    );
-
-    Future<void> chooseExternalEngine(ProviderContainer container, String? id) =>
-        container.read(engineEvaluationPreferencesProvider.notifier).setExternalEngine(id);
-
-    test('evaluates with the chosen engine when it is registered for the variant', () async {
-      final container = await containerWithRegistration();
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-
-      expect(service.state.spec, const ExternalEngineSpec(registration));
-      expect(fakeEngine.spec, const ExternalEngineSpec(registration));
-    });
-
-    test('falls back to Fairy-Stockfish on a variant the engine is not registered for', () async {
-      final container = await containerWithRegistration();
-      await chooseExternalEngine(container, registration.id);
-      final context = makeContext(variant: Variant.atomic);
-      final service = readEvaluator(container, context);
-
-      service.evaluate(makeWork(variant: Variant.atomic));
-      await pumpEventQueue();
-
-      expect(service.state.spec, const StockfishSpec.fairy());
-    });
-
-    test('falls back to this device when the chosen engine is not registered', () async {
-      final container = await containerWithRegistration();
-      await chooseExternalEngine(container, 'eei_deletedOnTheWebsite');
-      final service = readEvaluator(container);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-
-      expect(service.state.spec, const StockfishSpec.light());
-    });
-
-    test('falls back to this device when the engines cannot be fetched', () async {
-      final container = await makeContainer(
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-            (ref) => externalEnginesClientFactory([], status: 500),
-          ),
-        },
-        authUser: fakeAuthUser,
-      );
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-
-      expect(service.state.spec, const StockfishSpec.light());
-    });
-
-    test('logging out moves the next evaluation back to this device', () async {
-      final container = await makeContainer(
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-            (ref) => externalEnginesClientFactory([registration]),
-          ),
-          isLoggedInProvider: isLoggedInProvider.overrideWith((ref) => ref.watch(loggedInProvider)),
-        },
-      );
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-      expect(service.state.spec, const ExternalEngineSpec(registration));
-
-      container.read(loggedInProvider.notifier).logOut();
-      service.evaluate(makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4'))));
-      await pumpEventQueue();
-
-      expect(service.state.spec, const StockfishSpec.light());
-    });
-
-    test('uses the external engine from the moment it is chosen', () async {
-      final container = await containerWithRegistration();
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      expect(service.usesExternalEngine, isTrue);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-
-      expect(service.usesExternalEngine, isTrue);
-    });
-
-    test('does not use the external engine once it fell back to this device', () async {
-      final container = await containerWithRegistration();
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container, makeContext(variant: Variant.atomic));
-
-      service.evaluate(makeWork(variant: Variant.atomic));
-      await pumpEventQueue();
-
-      expect(service.state.spec, const StockfishSpec.fairy());
-      expect(service.usesExternalEngine, isFalse);
-    });
-
-    test('a logged out user does not use the external engine', () async {
-      final container = await makeContainer();
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      expect(service.usesExternalEngine, isFalse);
-    });
-
-    test('practice and offline games keep their own engine', () async {
-      final container = await containerWithRegistration();
-      await chooseExternalEngine(container, registration.id);
-      final context = makeContext(enginePref: ChessEnginePref.sfLight);
-      final service = readEvaluator(container, context);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-
-      expect(service.state.spec, const StockfishSpec.light());
-    });
-
-    test('choosing an engine moves the next evaluation onto it, and choosing none moves it '
-        'back', () async {
-      final container = await containerWithRegistration();
-      final service = readEvaluator(container);
-
-      await chooseExternalEngine(container, registration.id);
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-
-      expect(service.state.spec, const ExternalEngineSpec(registration));
-      expect(fakeEngine.startCount, 1);
-
-      await chooseExternalEngine(container, null);
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-
-      expect(service.state.spec, const StockfishSpec.light());
-      expect(fakeEngine.startCount, 2);
-    });
-
-    test('evaluating twice with the same engine chosen starts it once', () async {
-      final container = await containerWithRegistration();
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-      service.evaluate(makeWork(path: UciPath.fromId(UciCharPair.fromUci('e2e4'))));
-      await pumpEventQueue();
-
-      expect(service.state.spec, const ExternalEngineSpec(registration));
-      expect(fakeEngine.startCount, 1);
-    });
-
-    test('a failed external engine is not reported to Crashlytics', () async {
-      final container = await containerWithRegistration();
-      final crashlytics = testBinding.firebaseCrashlytics;
-      crashlytics.recordedErrors.clear();
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-      fakeEngine.kill(
-        const EngineFailure(
-          kind: EngineFailureKind.runtime,
-          message: 'The engine broker answered 503',
-          engine: 'external',
-        ),
+      await service.evaluate(makeWork()).first;
+      stockfish.kill(
+        const EngineFailure(kind: EngineFailureKind.runtime, message: 'boom', engine: 'variant'),
       );
       await pumpEventQueue();
-
       expect(service.state.lifecycle, EngineLifecycle.error);
-      expect(crashlytics.recordedErrors, isEmpty);
-    });
+      expect(service.state.engineName, isNull);
 
-    test('a failed external engine is shown to the user', () async {
-      final container = await containerWithRegistration();
-      final events = <UiEvent>[];
-      final subscription = container.read(uiEventBusProvider).stream.listen(events.add);
-      addTearDown(subscription.cancel);
-      await chooseExternalEngine(container, registration.id);
-      final service = readEvaluator(container);
-
-      service.evaluate(makeWork());
-      await pumpEventQueue();
-      fakeEngine.kill(
-        const EngineFailure(
-          kind: EngineFailureKind.runtime,
-          message: 'Your external engine does not appear to be connected.',
-          engine: 'external',
-        ),
-      );
-      await pumpEventQueue();
-
-      expect(events.whereType<ShowErrorEvent>().map((event) => event.message), [
-        'Your external engine does not appear to be connected.',
-      ]);
+      await service.evaluate(makeWork()).first;
+      expect(stockfish.startCount, 2);
+      expect(service.state.engineName, 'Fairy-Stockfish 14');
     });
   });
 
@@ -1775,11 +1482,11 @@ void main() {
 
         final work1 = makeWork(
           id: const StringId('position_1'),
-          path: UciPath.fromId(UciCharPair.fromUci('e2e4')),
+          path: UsiPath.fromId(UsiCharPair.fromUsi('7g7f')),
         );
         final work2 = makeWork(
           id: const StringId('position_2'),
-          path: UciPath.fromId(UciCharPair.fromUci('d2d4')),
+          path: UsiPath.fromId(UsiCharPair.fromUsi('2g2f')),
         );
 
         // Start evaluating position 1
@@ -1810,9 +1517,9 @@ void main() {
   });
 
   group('engineEvaluationProvider', () {
-    test('updates engineName after engine restart', () async {
-      final fakeStockfish = FakeEngine();
-      fakeEngine = fakeStockfish;
+    test('surfaces the engine again after a restart', () async {
+      final stockfish = FakeEngine();
+      fakeEngine = stockfish;
       final container = await makeContainer();
 
       fakeAsync((async) {
@@ -1820,41 +1527,25 @@ void main() {
 
         EngineEvaluationState? latestState;
         container.listen(
-          engineEvaluationProvider((
-            context: makeContext(id: const StringId('test')),
-            path: UciPath.empty,
-          )),
-          (_, next) {
-            latestState = next;
-          },
+          engineEvaluationProvider((context: makeContext(), path: UsiPath.empty)),
+          (_, next) => latestState = next,
           fireImmediately: true,
         );
 
-        final work = makeWork();
-
-        // Start engine and let all async operations complete
-        service.evaluate(work);
+        service.evaluate(makeWork());
         async.elapse(const Duration(seconds: 2));
+        expect(latestState?.engineName, 'Fairy-Stockfish 14');
 
-        // Notifier should have the first engine
-        expect(latestState?.spec, const StockfishSpec.light());
-
-        // Let go of the engine, then ask for a different one.
+        // Turned off for long enough for the engine to be gone.
         service.release();
-        async.elapse(const Duration(seconds: 1));
+        async.elapse(kEnginePauseDelay + kEngineDisposeDelay + const Duration(seconds: 1));
+        expect(stockfish.quitCount, 1);
+        expect(latestState?.engineName, isNull);
 
-        setEnginePref(container, ChessEnginePref.sfLatest);
-        async.flushMicrotasks();
-
-        service.evaluate(work);
+        service.evaluate(makeWork());
         async.elapse(const Duration(seconds: 2));
-
-        // Notifier should have the updated engine
-        expect(
-          latestState?.spec,
-          isA<StockfishSpec>().having((s) => s.nnuePath, 'nnuePath', isNotNull),
-          reason: 'engineEvaluationProvider should surface the new engine after a restart',
-        );
+        expect(latestState?.engineName, 'Fairy-Stockfish 14');
+        expect(latestState?.eval, isNotNull);
       });
     });
 
@@ -1872,7 +1563,7 @@ void main() {
         container.listen(
           engineEvaluationProvider((
             context: makeContext(id: const StringId('game1')),
-            path: UciPath.empty,
+            path: UsiPath.empty,
           )),
           (_, next) {
             game1State = next;
@@ -1907,23 +1598,23 @@ void main() {
       fakeAsync((async) {
         final service = readEvaluator(container);
 
-        final e4Path = UciPath.fromId(UciCharPair.fromUci('e2e4'));
-        final d4Path = UciPath.fromId(UciCharPair.fromUci('d2d4'));
+        final path76 = UsiPath.fromId(UsiCharPair.fromUsi('7g7f'));
+        final path26 = UsiPath.fromId(UsiCharPair.fromUsi('2g2f'));
 
-        EngineEvaluationState? e4State;
+        EngineEvaluationState? state76;
         container.listen(
           engineEvaluationProvider((
             context: makeContext(id: const StringId('test')),
-            path: e4Path,
+            path: path76,
           )),
           (_, next) {
-            e4State = next;
+            state76 = next;
           },
           fireImmediately: true,
         );
 
-        // Evaluate work with a different path (d4 instead of e4)
-        final work = makeWork(id: const StringId('test'), path: d4Path);
+        // Evaluate work with a different path (2g2f instead of 7g7f)
+        final work = makeWork(id: const StringId('test'), path: path26);
         service.evaluate(work);
         async.elapse(const Duration(milliseconds: 50));
 
@@ -1931,13 +1622,13 @@ void main() {
         async.flushMicrotasks();
         async.elapse(kEngineEvalEmissionThrottleDelay);
 
-        // The notifier listening for the e4 path should not receive updates for d4 work
+        // The notifier listening for the 7g7f path should not receive updates for 2g2f work
         expect(
-          e4State?.eval,
+          state76?.eval,
           isNull,
           reason: 'Notifier should not receive eval updates from work with a different path',
         );
-        expect(e4State?.lifecycle, EngineLifecycle.initial);
+        expect(state76?.lifecycle, EngineLifecycle.initial);
       });
     });
 
@@ -1953,7 +1644,7 @@ void main() {
         container.listen(
           engineEvaluationProvider((
             context: makeContext(id: const StringId('test')),
-            path: UciPath.empty,
+            path: UsiPath.empty,
           )),
           (_, next) {
             latestState = next;
@@ -1961,7 +1652,7 @@ void main() {
           fireImmediately: false,
         );
 
-        final work = makeWork(); // id: 'test', path: UciPath.empty
+        final work = makeWork(); // id: 'test', path: UsiPath.empty
         service.evaluate(work);
         async.elapse(const Duration(milliseconds: 50));
 
@@ -2026,7 +1717,7 @@ void main() {
           container.listen(
             engineEvaluationProvider((
               context: makeContext(id: const StringId('game1')),
-              path: UciPath.empty,
+              path: UsiPath.empty,
             )),
             (_, next) {
               game1State = next;
@@ -2037,7 +1728,7 @@ void main() {
           container.listen(
             engineEvaluationProvider((
               context: makeContext(id: const StringId('game2')),
-              path: UciPath.empty,
+              path: UsiPath.empty,
             )),
             (_, next) {
               game2State = next;
@@ -2122,7 +1813,7 @@ void main() {
         container.listen(
           engineEvaluationProvider((
             context: makeContext(id: const StringId('test')),
-            path: UciPath.empty,
+            path: UsiPath.empty,
           )),
           (_, next) {
             latestState = next;
@@ -2177,17 +1868,17 @@ void main() {
       fakeAsync((async) {
         final service = readEvaluator(container);
 
-        final e4Path = UciPath.fromId(UciCharPair.fromUci('e2e4'));
-        final provider = engineEvaluationProvider((context: makeContext(), path: e4Path));
+        final path76 = UsiPath.fromId(UsiCharPair.fromUsi('7g7f'));
+        final provider = engineEvaluationProvider((context: makeContext(), path: path76));
 
-        service.evaluate(makeWork(path: e4Path));
+        service.evaluate(makeWork(path: path76));
         async.flushMicrotasks();
 
-        expect(container.read(provider).currentWork?.path, e4Path);
+        expect(container.read(provider).currentWork?.path, path76);
 
-        // The user moves on to another node: the widget still showing e4 must not be handed the
+        // The user moves on to another node: the widget still showing 7g7f must not be handed the
         // evaluation of the position that replaced it.
-        service.evaluate(makeWork(path: UciPath.fromId(UciCharPair.fromUci('d2d4'))));
+        service.evaluate(makeWork(path: UsiPath.fromId(UsiCharPair.fromUsi('2g2f'))));
         async.flushMicrotasks();
 
         final filtered = container.read(provider);

@@ -1,28 +1,26 @@
-import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
-import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 
 import 'fake_transport.dart';
 
 SearchRequest makeRequest({
   Variant variant = Variant.standard,
-  IList<UCIMove> moves = const IListConst([]),
+  IList<UsiMove> moves = const IListConst([]),
   IMap<String, String> options = const IMapConst({}),
   Duration searchTime = const Duration(seconds: 1),
-  String? fenOverride,
+  String? sfenOverride,
   int multiPv = 1,
   int threads = 1,
   Object game = 'test-game',
 }) => SearchRequest(
-  initialPosition: Chess.initial,
+  initialPosition: Variant.standard.initialPosition,
   moves: moves,
   variant: variant,
   limit: SearchLimit.movetime(searchTime),
-  fenOverride: fenOverride,
+  sfenOverride: sfenOverride,
   multiPv: multiPv,
   threads: threads,
   options: options,
@@ -45,8 +43,21 @@ void main() {
       final engine = Engine(transport);
       await pumpEventQueue();
 
-      expect(engine.name.value, 'Stockfish 19');
+      expect(engine.name.value, 'Fairy-Stockfish 14');
       addTearDown(engine.dispose);
+    });
+
+    test('is asked to speak USI, once, as soon as it is there', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+
+      await startSearch(engine, transport, makeRequest());
+      expect(transport.usiHandshakeCount, 1);
+      // The options it declared before go by the names of another protocol.
+      expect(transport.commands.join(' '), isNot(contains('UCI_')));
+      expect(transport.commands.join(' '), isNot(contains('name Skill Level')));
     });
 
     test('a search is announced with a ready handshake and issued on readyok', () async {
@@ -58,18 +69,18 @@ void main() {
       engine.search(makeRequest());
       await pumpEventQueue();
 
-      // A fresh engine has never been told what it is playing, and `ucinewgame` goes in front of
+      // A fresh engine has never been told what it is playing, and `usinewgame` goes in front of
       // the handshake: clearing the hash takes the engine a moment, and `readyok` is how it says
       // it is done.
-      expect(transport.takeCommands(), ['ucinewgame', 'isready']);
+      expect(transport.takeCommands(), ['usinewgame', 'isready']);
       expect(engine.isSearching.value, isFalse);
 
       transport.emit('readyok');
       await pumpEventQueue();
 
       expect(transport.commands, [
-        'setoption name UCI_Chess960 value true',
-        'position fen ${Chess.initial.fen}',
+        'setoption name USI_Variant value shogi',
+        'position sfen ${Variant.standard.initialPosition.sfen}',
         'go movetime 1000',
       ]);
       expect(engine.isSearching.value, isTrue);
@@ -84,15 +95,15 @@ void main() {
       await startSearch(engine, transport, makeRequest());
       transport.takeCommands();
 
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
       await startSearch(engine, transport, makeRequest());
 
-      // Threads, Hash and MultiPV are all at their defaults, and UCI_Chess960 has not changed
+      // Threads, USI_Hash and USI_MultiPV are all at their defaults, and USI_Variant has not changed
       // since the first search, so only the position and the search itself are sent.
       expect(transport.takeCommands(), [
         'isready',
-        'position fen ${Chess.initial.fen}',
+        'position sfen ${Variant.standard.initialPosition.sfen}',
         'go movetime 1000',
       ]);
     });
@@ -104,21 +115,21 @@ void main() {
       await pumpEventQueue();
 
       await startSearch(engine, transport, makeRequest());
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
       transport.takeCommands();
 
       // The engine is not fresh any more: what says that the table it has built up is for another
       // game is that this search names a different one.
       await startSearch(engine, transport, makeRequest(game: 'another-game'));
-      expect(transport.takeCommands(), containsAllInOrder(<String>['ucinewgame', 'isready']));
+      expect(transport.takeCommands(), containsAllInOrder(<String>['usinewgame', 'isready']));
 
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
 
       // Still that game: the table it is filling is the one this search wants.
       await startSearch(engine, transport, makeRequest(game: 'another-game'));
-      expect(transport.takeCommands(), isNot(contains('ucinewgame')));
+      expect(transport.takeCommands(), isNot(contains('usinewgame')));
     });
 
     test('an option a search does not name is put back to its declared default', () async {
@@ -130,23 +141,23 @@ void main() {
       await startSearch(
         engine,
         transport,
-        makeRequest(options: const IMapConst({'Skill Level': '3'})),
+        makeRequest(options: const IMapConst({'Skill_Level': '3'})),
       );
-      expect(transport.takeCommands(), contains('setoption name Skill Level value 3'));
+      expect(transport.takeCommands(), contains('setoption name Skill_Level value 3'));
 
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
 
-      // The next search says nothing about Skill Level, so it must not inherit a deliberately
+      // The next search says nothing about Skill_Level, so it must not inherit a deliberately
       // weakened engine.
       await startSearch(engine, transport, makeRequest());
-      expect(transport.takeCommands(), contains('setoption name Skill Level value 20'));
+      expect(transport.takeCommands(), contains('setoption name Skill_Level value 20'));
     });
 
     test('an option is reset even when the engine declared no defaults', () async {
       // A handshake with no `option` lines is what the plugin's own fakes produce, and what an
-      // engine that answers `uciok` without listing its options would look like.
-      final transport = FakeTransport(startupLines: const ['id name Stockfish 19', 'uciok']);
+      // engine that answers `usiok` without listing its options would look like.
+      final transport = FakeTransport(optionDeclarations: const []);
       final engine = Engine(transport);
       addTearDown(engine.dispose);
       await pumpEventQueue();
@@ -154,78 +165,76 @@ void main() {
       await startSearch(
         engine,
         transport,
-        makeRequest(options: const IMapConst({'Skill Level': '-8'})),
+        makeRequest(options: const IMapConst({'Skill_Level': '-8'})),
       );
-      expect(transport.takeCommands(), contains('setoption name Skill Level value -8'));
+      expect(transport.takeCommands(), contains('setoption name Skill_Level value -8'));
 
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
 
       await startSearch(engine, transport, makeRequest());
-      expect(transport.takeCommands(), contains('setoption name Skill Level value 20'));
+      expect(transport.takeCommands(), contains('setoption name Skill_Level value 20'));
     });
 
-    test(
-      'a Fairy engine is given the variant per search, and a new game when it changes',
-      () async {
-        final transport = FakeTransport(spec: const StockfishSpec.fairy());
-        final engine = Engine(transport);
-        addTearDown(engine.dispose);
-        await pumpEventQueue();
+    test('the engine is given the variant with the first search, and only then', () async {
+      final transport = FakeTransport(
+        optionDeclarations: const [
+          'option name USI_Variant type combo default shogi var chess var shogi',
+        ],
+      );
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
 
-        await startSearch(engine, transport, makeRequest(variant: Variant.crazyhouse));
-        // The fresh engine's own `ucinewgame` already covers the variant it starts on, so the
-        // variant change does not send a second one.
-        expect(
-          transport.takeCommands(),
-          containsAllInOrder(<String>[
-            'ucinewgame',
-            'isready',
-            'setoption name UCI_Variant value crazyhouse',
-            'position fen ${Chess.initial.fen}',
-          ]),
-        );
+      await startSearch(engine, transport, makeRequest(variant: Variant.standard));
+      expect(
+        transport.takeCommands(),
+        containsAllInOrder(<String>[
+          'usinewgame',
+          'isready',
+          'setoption name USI_Variant value shogi',
+          'position sfen ${Variant.standard.initialPosition.sfen}',
+        ]),
+      );
+      transport.emit('bestmove 7g7f');
+      await pumpEventQueue();
 
-        transport.emit('bestmove e2e4');
-        await pumpEventQueue();
+      await startSearch(engine, transport, makeRequest(variant: Variant.standard));
+      expect(transport.takeCommands().join(' '), isNot(contains('USI_Variant')));
+      transport.emit('bestmove 7g7f');
+      await pumpEventQueue();
 
-        // Same engine, another variant: no restart, but its rules have to be rebuilt before the
-        // position is set up under them.
-        await startSearch(engine, transport, makeRequest(variant: Variant.atomic));
-        expect(
-          transport.takeCommands(),
-          containsAllInOrder(<String>[
-            'setoption name UCI_Variant value atomic',
-            'ucinewgame',
-            'position fen ${Chess.initial.fen}',
-          ]),
-        );
-      },
-    );
+      // The engine rebuilds its rules, and must not hold a position set up under the old ones.
+      await startSearch(engine, transport, makeRequest(variant: Variant.minishogi));
+      expect(
+        transport.takeCommands(),
+        containsAllInOrder(<String>['setoption name USI_Variant value minishogi', 'usinewgame']),
+      );
+    });
 
     test('the hash is the one the engine was created with, and is never re-sent', () async {
-      // The table belongs to the engine, not to the search: `setoption name Hash` frees it and
-      // allocates and zeroes a new one on the thread running the UCI loop, which is where an engine
-      // stops being able to read `quit`. On a variant offline game the opponent and the evaluator
-      // are literally the same engine, so a per-search size would rebuild it on every hand-off.
+      // The table belongs to the engine, not to the search: `setoption name USI_Hash` frees it and
+      // allocates and zeroes a new one on the thread running the USI loop, which is where an engine
+      // stops being able to read `quit`. The opponent and the evaluator of an offline game can be
+      // literally the same engine, so a per-search size would rebuild it on every hand-off.
       final transport = FakeTransport();
       final engine = Engine(transport, hashSizeInMb: 96);
       addTearDown(engine.dispose);
       await pumpEventQueue();
 
       await startSearch(engine, transport, makeRequest());
-      expect(transport.takeCommands(), contains('setoption name Hash value 96'));
-      transport.emit('bestmove e2e4');
+      expect(transport.takeCommands(), contains('setoption name USI_Hash value 96'));
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
 
       // Every later search runs on the table already allocated, whoever asked for it.
       await startSearch(engine, transport, makeRequest(multiPv: 3));
-      expect(transport.takeCommands().join(' '), isNot(contains('Hash')));
+      expect(transport.takeCommands().join(' '), isNot(contains('USI_Hash')));
     });
 
     test('threads are set before the hash', () async {
-      // `setoption name Threads` reallocates and zeroes the table at whatever `Hash` currently is
-      // (`Engine::resize_threads` -> `set_tt_size(options["Hash"])`). This way round costs one
+      // `setoption name Threads` reallocates and zeroes the table at whatever `USI_Hash` currently is
+      // (`Engine::resize_threads` -> `set_tt_size(options["USI_Hash"])`). This way round costs one
       // zeroing of the 16MB default plus one of the real size; reversed, it costs two of the real
       // size on every engine that starts.
       final transport = FakeTransport();
@@ -237,16 +246,16 @@ void main() {
 
       final commands = transport.takeCommands();
       final threads = commands.indexWhere((c) => c.startsWith('setoption name Threads'));
-      final hash = commands.indexWhere((c) => c.startsWith('setoption name Hash'));
+      final hash = commands.indexWhere((c) => c.startsWith('setoption name USI_Hash'));
       expect(threads, greaterThanOrEqualTo(0));
       expect(hash, greaterThan(threads));
     });
 
     test("an option the engine did not declare is not sent on the engine's behalf", () async {
-      // LC0 has no `Hash`, and sending it one is an `error Unknown option` on every search.
       final transport = FakeTransport(
-        spec: const Lc0Spec(),
-        startupLines: const ['id name Lc0 v0.32.1', ...kFakeLc0OptionDeclarations, 'uciok'],
+        optionDeclarations: const [
+          'option name USI_Variant type combo default shogi var chess var shogi',
+        ],
       );
       final engine = Engine(transport);
       addTearDown(engine.dispose);
@@ -255,18 +264,18 @@ void main() {
       await startSearch(engine, transport, makeRequest());
 
       final commands = transport.takeCommands().join(' ');
-      expect(commands, isNot(contains('Hash')));
+      expect(commands, isNot(contains('USI_Hash')));
       // The ones it did declare still go out.
-      expect(commands, contains('setoption name UCI_Chess960 value true'));
+      expect(commands, contains('setoption name USI_Variant value shogi'));
     });
 
     test('an option the caller named is sent even when the engine did not declare it', () async {
-      // LC0 accepts `Temperature` by name but declares it "pro only", so it never reaches the
-      // handshake. A caller that names an option meant it; only the engine's own guesses at the
-      // vocabulary are dropped.
+      // A caller that names an option meant it; only the engine's own guesses at the vocabulary are
+      // dropped.
       final transport = FakeTransport(
-        spec: const Lc0Spec(),
-        startupLines: const ['id name Lc0 v0.32.1', ...kFakeLc0OptionDeclarations, 'uciok'],
+        optionDeclarations: const [
+          'option name USI_Variant type combo default shogi var chess var shogi',
+        ],
       );
       final engine = Engine(transport);
       addTearDown(engine.dispose);
@@ -275,43 +284,33 @@ void main() {
       await startSearch(
         engine,
         transport,
-        makeRequest(options: const IMapConst({'Temperature': '0.5'})),
+        makeRequest(options: const IMapConst({'Skill_Level': '3'})),
       );
-      expect(transport.takeCommands(), contains('setoption name Temperature value 0.5'));
+      expect(transport.takeCommands(), contains('setoption name Skill_Level value 3'));
 
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
 
       // And it is still put back afterwards, from the fallback defaults, since the engine never
       // declared one to put it back to.
       await startSearch(engine, transport, makeRequest());
-      expect(transport.takeCommands(), contains('setoption name Temperature value 0'));
+      expect(transport.takeCommands(), contains('setoption name Skill_Level value 20'));
     });
 
-    test('a standard engine is never told about UCI_Variant', () async {
+    test('a search of a doctored SFEN is sent without the moves that led to it', () async {
       final transport = FakeTransport();
       final engine = Engine(transport);
       addTearDown(engine.dispose);
       await pumpEventQueue();
 
-      await startSearch(engine, transport, makeRequest());
-      expect(transport.takeCommands().join(' '), isNot(contains('UCI_Variant')));
-    });
-
-    test('a search of a doctored FEN is sent without the moves that led to it', () async {
-      final transport = FakeTransport();
-      final engine = Engine(transport);
-      addTearDown(engine.dispose);
-      await pumpEventQueue();
-
-      const fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR b KQkq - 1 1';
+      const sfen = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 2';
       await startSearch(
         engine,
         transport,
-        makeRequest(moves: const IListConst(['e2e4']), fenOverride: fen),
+        makeRequest(moves: const IListConst(['7g7f']), sfenOverride: sfen),
       );
 
-      expect(transport.takeCommands(), contains('position fen $fen'));
+      expect(transport.takeCommands(), contains('position sfen $sfen'));
     });
 
     test('info lines are parsed and delivered to the running search', () async {
@@ -321,14 +320,14 @@ void main() {
       await pumpEventQueue();
 
       final search = await startSearch(engine, transport, makeRequest());
-      final infos = <UciInfo>[];
+      final infos = <UsiInfo>[];
       search.infos.listen(infos.add);
 
       transport.emit(
         'info depth 18 seldepth 24 multipv 1 score cp 31 nodes 12345 nps 359000 time 240 '
-        'pv e2e4 e7e5 g1f3',
+        'pv 7g7f 3c3d 2g2f',
       );
-      transport.emit('info depth 19 multipv 1 score mate -3 nodes 22345 time 300 pv e2e4');
+      transport.emit('info depth 19 multipv 1 score mate -3 nodes 22345 time 300 pv 7g7f');
       await pumpEventQueue();
 
       expect(infos, hasLength(2));
@@ -337,7 +336,7 @@ void main() {
       expect(infos.first.cp, 31);
       expect(infos.first.mate, isNull);
       expect(infos.first.elapsed, const Duration(milliseconds: 240));
-      expect(infos.first.pv, const IListConst(['e2e4', 'e7e5', 'g1f3']));
+      expect(infos.first.pv, const IListConst(['7g7f', '3c3d', '2g2f']));
       expect(infos.last.mate, -3);
       expect(infos.last.cp, isNull);
     });
@@ -349,10 +348,10 @@ void main() {
       await pumpEventQueue();
 
       final search = await startSearch(engine, transport, makeRequest());
-      final infos = <UciInfo>[];
+      final infos = <UsiInfo>[];
       search.infos.listen(infos.add);
 
-      transport.emit('info depth 9 multipv 1 score cp 20 lowerbound nodes 1 time 1 pv e2e4');
+      transport.emit('info depth 9 multipv 1 score cp 20 lowerbound nodes 1 time 1 pv 7g7f');
       await pumpEventQueue();
 
       expect(infos.single.isLowerBound, isTrue);
@@ -366,11 +365,85 @@ void main() {
       await pumpEventQueue();
 
       final search = await startSearch(engine, transport, makeRequest());
-      transport.emit('bestmove g1f3 ponder b8c6');
+      transport.emit('bestmove 3i4h ponder 7a6b');
       await pumpEventQueue();
 
-      expect(await search.bestMove, 'g1f3');
+      expect(await search.bestMove, '3i4h');
       expect(engine.isSearching.value, isFalse);
+    });
+
+    test('a dropped piece and a promotion are moves like the others', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+
+      final search = await startSearch(engine, transport, makeRequest());
+      final infos = <UsiInfo>[];
+      search.infos.listen(infos.add);
+      transport.emit('info depth 9 multipv 1 score cp 20 nodes 1 time 1 pv 8h2b+ 3a2b B*4e');
+      transport.emit('bestmove B*4e');
+      await pumpEventQueue();
+
+      expect(infos.single.pv, const IListConst(['8h2b+', '3a2b', 'B*4e']));
+      expect(await search.bestMove, 'B*4e');
+    });
+
+    test('an engine that resigns or claims the win has no best move', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+
+      for (final answer in ['resign', 'win']) {
+        final search = await startSearch(engine, transport, makeRequest());
+        transport.emit('bestmove $answer');
+        await pumpEventQueue();
+        expect(await search.bestMove, isNull, reason: answer);
+      }
+    });
+
+    test('a search can be limited in time and depth, and to some moves', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+
+      await startSearch(
+        engine,
+        transport,
+        SearchRequest(
+          initialPosition: Variant.standard.initialPosition,
+          moves: const IListConst([]),
+          variant: Variant.standard,
+          limit: const SearchLimit.movetime(Duration(milliseconds: 300), depth: 5),
+          searchMoves: const IListConst(['7g7f', '2g2f']),
+          game: 'game',
+        ),
+      );
+
+      expect(transport.commands, contains('go movetime 300 depth 5 searchmoves 7g7f 2g2f'));
+    });
+
+    test('a position the engine cannot take never reaches it', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+      transport.takeCommands();
+
+      final search = engine.search(
+        SearchRequest(
+          initialPosition: positionFromSfen('4k4/9/9/9/9/9/9/9/4K4 b 9R 1'),
+          moves: const IListConst([]),
+          variant: Variant.standard,
+          limit: const SearchLimit.infinite(),
+          game: 'game',
+        ),
+      );
+
+      expect(await search.bestMove, isNull);
+      expect(transport.commands, isEmpty);
     });
 
     test('a new search stops the running one and starts once it has answered', () async {
@@ -382,7 +455,7 @@ void main() {
       final first = await startSearch(engine, transport, makeRequest());
       transport.takeCommands();
 
-      final second = engine.search(makeRequest(moves: const IListConst(['e2e4'])));
+      final second = engine.search(makeRequest(moves: const IListConst(['7g7f'])));
       await pumpEventQueue();
 
       expect(transport.takeCommands(), ['stop', 'isready']);
@@ -392,12 +465,12 @@ void main() {
       await pumpEventQueue();
       expect(transport.commands, isEmpty);
 
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
 
-      expect(await first.bestMove, 'e2e4');
+      expect(await first.bestMove, '7g7f');
       expect(transport.takeCommands(), [
-        'position fen ${Chess.initial.fen} moves e2e4',
+        'position sfen ${Variant.standard.initialPosition.sfen} moves 7g7f',
         'go movetime 1000',
       ]);
       expect(engine.isSearching.value, isTrue);
@@ -411,7 +484,7 @@ void main() {
       await pumpEventQueue();
 
       final superseded = engine.search(makeRequest());
-      engine.search(makeRequest(moves: const IListConst(['d2d4'])));
+      engine.search(makeRequest(moves: const IListConst(['2g2f'])));
       await pumpEventQueue();
 
       expect(await superseded.bestMove, isNull);
@@ -426,7 +499,7 @@ void main() {
       final search = await startSearch(engine, transport, makeRequest());
 
       transport.die(
-        const EngineFailure(kind: EngineFailureKind.runtime, message: 'boom', engine: 'light'),
+        const EngineFailure(kind: EngineFailureKind.runtime, message: 'boom', engine: 'variant'),
       );
       await pumpEventQueue();
 
@@ -452,9 +525,9 @@ void main() {
     });
   });
 
-  // The `option` declarations of the `uci` handshake are what option hygiene puts an option back
+  // The `option` declarations of the `usi` handshake are what option hygiene puts an option back
   // to, so the parser has to read what real engines actually print. The lines below are copied
-  // from Stockfish 17, Fairy-Stockfish and LC0 v0.32.1 handshakes.
+  // from Fairy-Stockfish handshakes, or cover what the USI grammar allows.
   //
   // The grammar is:
   //   option name <name…> type <type> [default <value…>] [min <x>] [max <x>] [var <x>]…
@@ -463,15 +536,15 @@ void main() {
   group('Engine option declarations', () {
     test('a spin default stops before min and max', () async {
       expect(
-        await declaredDefaultOf('Skill Level', const [
-          'option name Skill Level type spin default 20 min 0 max 20',
+        await declaredDefaultOf('Skill_Level', const [
+          'option name Skill_Level type spin default 20 min 0 max 20',
         ]),
         '20',
       );
     });
 
     test('a negative spin default is read whole', () async {
-      // LC0's `TaskWorkers`, and Fairy's `Skill Level`, both go below zero.
+      // The minus sign must not be taken for the start of another token.
       expect(
         await declaredDefaultOf('TaskWorkers', const [
           'option name TaskWorkers type spin default -1 min -1 max 128',
@@ -515,9 +588,9 @@ void main() {
       );
     });
 
-    test("Stockfish's <empty> and LC0's blank string default both mean the empty value", () async {
-      // Stockfish prints `<empty>` for an empty string option, LC0 prints nothing at all after
-      // `default`. Fairy-Stockfish goes the other way and takes `<empty>` as a value meaning
+    test('<empty> and a blank string default both mean the empty value', () async {
+      // Stockfish prints `<empty>` for an empty string option, and some engines print nothing at
+      // all after `default`. Fairy-Stockfish goes the other way and takes `<empty>` as a value meaning
       // none, so the empty string we send back is the same thing to it.
       expect(
         await declaredDefaultOf('SyzygyPath', const [
@@ -557,7 +630,7 @@ void main() {
 
     test('padding between the tokens is not part of the name or the value', () async {
       expect(
-        await declaredDefaultOf('Skill Level', const [
+        await declaredDefaultOf('Skill_Level', const [
           '  option   name  Skill   Level  type spin  default  20  min 0 max 20',
         ]),
         '20',
@@ -566,23 +639,21 @@ void main() {
 
     test('the last declaration of an option wins', () async {
       expect(
-        await declaredDefaultOf('Skill Level', const [
-          'option name Skill Level type spin default 20 min 0 max 20',
-          'option name Skill Level type spin default 12 min 0 max 20',
+        await declaredDefaultOf('Skill_Level', const [
+          'option name Skill_Level type spin default 20 min 0 max 20',
+          'option name Skill_Level type spin default 12 min 0 max 20',
         ]),
         '12',
       );
     });
 
     test('a button is not an option to be put back', () async {
-      // `Clear Hash` is a button: setting it is what presses it, and pressing it wipes the
+      // `Clear_Hash` is a button: setting it is what presses it, and pressing it wipes the
       // transposition table. It has no default, and must never be reset like a value option.
       final transport = FakeTransport(
-        startupLines: const [
-          'id name Stockfish 17',
-          'option name Clear Hash type button',
-          'option name Skill Level type spin default 20 min 0 max 20',
-          'uciok',
+        optionDeclarations: const [
+          'option name Clear_Hash type button',
+          'option name Skill_Level type spin default 20 min 0 max 20',
         ],
       );
       final engine = Engine(transport);
@@ -592,29 +663,27 @@ void main() {
       await startSearch(
         engine,
         transport,
-        makeRequest(options: const IMapConst({'Clear Hash': 'now', 'Skill Level': '3'})),
+        makeRequest(options: const IMapConst({'Clear_Hash': 'now', 'Skill_Level': '3'})),
       );
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
       transport.takeCommands();
 
       // The search that follows names neither, but only the value option is put back.
       await startSearch(engine, transport, makeRequest());
       final commands = transport.takeCommands();
-      expect(commands, contains('setoption name Skill Level value 20'));
-      expect(commands.join(' '), isNot(contains('Clear Hash')));
+      expect(commands, contains('setoption name Skill_Level value 20'));
+      expect(commands.join(' '), isNot(contains('Clear_Hash')));
     });
 
     test('a declaration that is not one is ignored, and does not stop the others', () async {
       final transport = FakeTransport(
-        startupLines: const [
-          'id name Stockfish 17',
+        optionDeclarations: const [
           'option',
           'option name',
           'option name type spin default 1',
-          'option Skill Level type spin default 20',
-          'option name Skill Level type spin default 20 min 0 max 20',
-          'uciok',
+          'option Skill_Level type spin default 20',
+          'option name Skill_Level type spin default 20 min 0 max 20',
         ],
       );
       final engine = Engine(transport);
@@ -624,42 +693,14 @@ void main() {
       await startSearch(
         engine,
         transport,
-        makeRequest(options: const IMapConst({'Skill Level': '3'})),
+        makeRequest(options: const IMapConst({'Skill_Level': '3'})),
       );
-      transport.emit('bestmove e2e4');
+      transport.emit('bestmove 7g7f');
       await pumpEventQueue();
       transport.takeCommands();
 
       await startSearch(engine, transport, makeRequest());
-      expect(transport.takeCommands(), contains('setoption name Skill Level value 20'));
-    });
-
-    test('a real LC0 handshake is read the way LC0 means it', () async {
-      // Verbatim from `lc0 v0.32.1`, which is the shape the app runs.
-      const contemptMode =
-          'option name ContemptMode type combo default play var play var white_side_analysis '
-          'var black_side_analysis var disable';
-      const lc0 = [
-        'option name LogFile type string default ',
-        'option name ConfigFile type string default lc0.config',
-        'option name Threads type spin default 0 min 0 max 128',
-        'option name CPuct type string default 1.745000',
-        'option name FpuStrategy type combo default reduction var reduction var absolute',
-        contemptMode,
-        'option name HistoryFill type combo default fen_only var no var fen_only var always',
-        'option name WeightsFile type string default <autodiscover>',
-        'option name Backend type combo default metal var metal var blas var eigen var random',
-        'option name UCI_Chess960 type check default false',
-      ];
-
-      expect(await declaredDefaultOf('CPuct', lc0), '1.745000');
-      expect(await declaredDefaultOf('FpuStrategy', lc0), 'reduction');
-      expect(await declaredDefaultOf('ContemptMode', lc0), 'play');
-      expect(await declaredDefaultOf('HistoryFill', lc0), 'fen_only');
-      expect(await declaredDefaultOf('WeightsFile', lc0), '<autodiscover>');
-      expect(await declaredDefaultOf('Backend', lc0), 'metal');
-      expect(await declaredDefaultOf('ConfigFile', lc0), 'lc0.config');
-      expect(await declaredDefaultOf('LogFile', lc0), '');
+      expect(transport.takeCommands(), contains('setoption name Skill_Level value 20'));
     });
   });
 }
@@ -674,12 +715,12 @@ Future<String?> declaredDefaultOf(
   List<String> declarations, {
   String set = 'something else',
 }) async {
-  final transport = FakeTransport(startupLines: ['id name Fake Engine', ...declarations, 'uciok']);
+  final transport = FakeTransport(optionDeclarations: declarations);
   final engine = Engine(transport);
   await pumpEventQueue();
 
   await startSearch(engine, transport, makeRequest(options: IMap({name: set})));
-  transport.emit('bestmove e2e4');
+  transport.emit('bestmove 7g7f');
   await pumpEventQueue();
   transport.takeCommands();
 

@@ -1,11 +1,11 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_controller.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_preferences.dart';
 import 'package:lichess_mobile/src/view/coordinate_training/coordinate_training_screen.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
@@ -14,6 +14,9 @@ import '../../test_provider_scope.dart';
 bool _boardHasHighlight(WidgetTester tester, Square square) {
   return findBoardHighlightPainter(tester).squareHighlights.containsKey(square);
 }
+
+/// The coordinates of [square] in the default notation, like 76 for the square 7f.
+String _label(Square square) => '${square.name[0]}${square.name.codeUnitAt(1) - 96}';
 
 void main() {
   group('Coordinate Training', () {
@@ -24,7 +27,7 @@ void main() {
       await tester.tap(find.text('Start training'));
       await tester.pumpAndSettle();
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(StaticChessboard)));
+      final container = ProviderScope.containerOf(tester.element(find.byType(StaticShogiboard)));
       final controllerProvider = coordinateTrainingControllerProvider;
 
       final trainingPrefsNotifier = container.read(coordinateTrainingPreferencesProvider.notifier);
@@ -37,18 +40,18 @@ void main() {
       expect(container.read(controllerProvider).trainingActive, true);
 
       // Current and next coordinate prompt should be displayed
-      expect(find.text(container.read(controllerProvider).currentCoord!.name), findsOneWidget);
-      expect(find.text(container.read(controllerProvider).nextCoord!.name), findsOneWidget);
+      expect(find.text(_label(container.read(controllerProvider).currentCoord!)), findsOneWidget);
+      expect(find.text(_label(container.read(controllerProvider).nextCoord!)), findsOneWidget);
     });
 
     testWidgets('Tap wrong square', (tester) async {
       final app = await makeTestProviderScopeApp(tester, home: const CoordinateTrainingScreen());
       await tester.pumpWidget(app);
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(StaticChessboard)));
+      final container = ProviderScope.containerOf(tester.element(find.byType(StaticShogiboard)));
       final trainingPrefsNotifier = container.read(coordinateTrainingPreferencesProvider.notifier);
       trainingPrefsNotifier.setMode(TrainingMode.findSquare);
-      trainingPrefsNotifier.setSideChoice(SideChoice.white);
+      trainingPrefsNotifier.setSideChoice(SideChoice.sente);
 
       await tester.tap(find.text('Start training'));
       await tester.pumpAndSettle();
@@ -58,9 +61,9 @@ void main() {
       final currentCoord = container.read(controllerProvider).currentCoord;
       final nextCoord = container.read(controllerProvider).nextCoord;
 
-      final wrongCoord = Square.values[(currentCoord! + 1) % Square.values.length];
+      final wrongCoord = Square.parse(currentCoord!.name == '5e' ? '5d' : '5e')!;
 
-      await tester.tapAt(squareOffset(wrongCoord, tester.getRect(find.byType(StaticChessboard))));
+      await tester.tapAt(squareOffset(wrongCoord, tester.getRect(find.byType(StaticShogiboard))));
       await tester.pump();
 
       expect(container.read(controllerProvider).score, 0);
@@ -78,10 +81,10 @@ void main() {
       final app = await makeTestProviderScopeApp(tester, home: const CoordinateTrainingScreen());
       await tester.pumpWidget(app);
 
-      final container = ProviderScope.containerOf(tester.element(find.byType(StaticChessboard)));
+      final container = ProviderScope.containerOf(tester.element(find.byType(StaticShogiboard)));
       final trainingPrefsNotifier = container.read(coordinateTrainingPreferencesProvider.notifier);
       trainingPrefsNotifier.setMode(TrainingMode.findSquare);
-      trainingPrefsNotifier.setSideChoice(SideChoice.white);
+      trainingPrefsNotifier.setSideChoice(SideChoice.sente);
 
       final controllerProvider = coordinateTrainingControllerProvider;
 
@@ -92,7 +95,7 @@ void main() {
       final nextCoord = container.read(controllerProvider).nextCoord;
 
       await tester.tapAt(
-        squareOffset(currentCoord!, tester.getRect(find.byType(StaticChessboard))),
+        squareOffset(currentCoord!, tester.getRect(find.byType(StaticShogiboard))),
       );
 
       await tester.pump();
@@ -106,8 +109,8 @@ void main() {
       await tester.pumpAndSettle(const Duration(milliseconds: 300));
       expect(_boardHasHighlight(tester, currentCoord), isFalse);
 
-      expect(find.text(container.read(controllerProvider).currentCoord!.name), findsOneWidget);
-      expect(find.text(container.read(controllerProvider).nextCoord!.name), findsOneWidget);
+      expect(find.text(_label(container.read(controllerProvider).currentCoord!)), findsOneWidget);
+      expect(find.text(_label(container.read(controllerProvider).nextCoord!)), findsOneWidget);
     });
   });
 }

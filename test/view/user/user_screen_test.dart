@@ -74,7 +74,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pump(const Duration(milliseconds: 100));
 
-      expect(find.text('Challenge'), findsNothing);
+      expect(find.text('Challenge to a game'), findsNothing);
     });
 
     testWidgets(
@@ -96,13 +96,13 @@ void main() {
 
         // Button stays visible (web parity) so the reason can be explained.
         await tester.scrollUntilVisible(
-          find.text('Challenge').hitTestable(),
+          find.text('Challenge to a game').hitTestable(),
           300,
           scrollable: find.byType(Scrollable).first,
         );
-        expect(find.text('Challenge'), findsOneWidget);
+        expect(find.text('Challenge to a game'), findsOneWidget);
 
-        await tester.tap(find.text('Challenge'));
+        await tester.tap(find.text('Challenge to a game'));
         await tester.pump();
 
         expect(
@@ -126,7 +126,7 @@ const userProfileResponse =
     "activity": [
         {
             "games": {
-                "blitz": {
+                "realTime": {
                     "draw": 1,
                     "loss": 5,
                     "rp": {
@@ -135,7 +135,7 @@ const userProfileResponse =
                     },
                     "win": 3
                 },
-                "classical": {
+                "realTime": {
                     "draw": 0,
                     "loss": 1,
                     "rp": {
@@ -144,7 +144,7 @@ const userProfileResponse =
                     },
                     "win": 4
                 },
-                "rapid": {
+                "realTime": {
                     "draw": 1,
                     "loss": 1,
                     "rp": {
@@ -176,7 +176,7 @@ const userProfileResponse =
                 }
             },
             "games": {
-                "blitz": {
+                "realTime": {
                     "draw": 40,
                     "loss": 280,
                     "rp": {
@@ -185,7 +185,7 @@ const userProfileResponse =
                     },
                     "win": 396
                 },
-                "bullet": {
+                "realTime": {
                     "draw": 12,
                     "loss": 72,
                     "rp": {
@@ -194,7 +194,7 @@ const userProfileResponse =
                     },
                     "win": 192
                 },
-                "classical": {
+                "realTime": {
                     "draw": 12,
                     "loss": 59,
                     "rp": {
@@ -203,7 +203,7 @@ const userProfileResponse =
                     },
                     "win": 291
                 },
-                "rapid": {
+                "realTime": {
                     "draw": 69,
                     "loss": 424,
                     "rp": {
@@ -231,7 +231,7 @@ const userProfileResponse =
                 }
             },
             "games": {
-                "blitz": {
+                "realTime": {
                     "draw": 65,
                     "loss": 241,
                     "rp": {
@@ -240,7 +240,7 @@ const userProfileResponse =
                     },
                     "win": 395
                 },
-                "bullet": {
+                "realTime": {
                     "draw": 21,
                     "loss": 67,
                     "rp": {
@@ -249,7 +249,7 @@ const userProfileResponse =
                     },
                     "win": 153
                 },
-                "classical": {
+                "realTime": {
                     "draw": 11,
                     "loss": 64,
                     "rp": {
@@ -258,7 +258,7 @@ const userProfileResponse =
                     },
                     "win": 229
                 },
-                "rapid": {
+                "realTime": {
                     "draw": 76,
                     "loss": 411,
                     "rp": {
@@ -290,7 +290,7 @@ const userProfileResponse =
                 }
             },
             "games": {
-                "blitz": {
+                "realTime": {
                     "draw": 47,
                     "loss": 245,
                     "rp": {
@@ -299,7 +299,7 @@ const userProfileResponse =
                     },
                     "win": 403
                 },
-                "bullet": {
+                "realTime": {
                     "draw": 13,
                     "loss": 96,
                     "rp": {
@@ -308,7 +308,7 @@ const userProfileResponse =
                     },
                     "win": 188
                 },
-                "classical": {
+                "realTime": {
                     "draw": 15,
                     "loss": 68,
                     "rp": {
@@ -317,7 +317,7 @@ const userProfileResponse =
                     },
                     "win": 224
                 },
-                "rapid": {
+                "realTime": {
                     "draw": 73,
                     "loss": 399,
                     "rp": {
@@ -350,7 +350,7 @@ const userProfileResponse =
                 }
             },
             "games": {
-                "blitz": {
+                "realTime": {
                     "draw": 11,
                     "loss": 62,
                     "rp": {
@@ -359,7 +359,7 @@ const userProfileResponse =
                     },
                     "win": 118
                 },
-                "bullet": {
+                "realTime": {
                     "draw": 2,
                     "loss": 12,
                     "rp": {
@@ -368,7 +368,7 @@ const userProfileResponse =
                     },
                     "win": 45
                 },
-                "classical": {
+                "realTime": {
                     "draw": 6,
                     "loss": 18,
                     "rp": {
@@ -377,7 +377,7 @@ const userProfileResponse =
                     },
                     "win": 53
                 },
-                "rapid": {
+                "realTime": {
                     "draw": 17,
                     "loss": 81,
                     "rp": {
@@ -406,7 +406,7 @@ const userProfileResponse =
                 }
             },
             "games": {
-                "blitz": {
+                "realTime": {
                     "draw": 50,
                     "loss": 249,
                     "rp": {
@@ -415,7 +415,7 @@ const userProfileResponse =
                     },
                     "win": 455
                 },
-                "bullet": {
+                "realTime": {
                     "draw": 16,
                     "loss": 66,
                     "rp": {
@@ -424,7 +424,7 @@ const userProfileResponse =
                     },
                     "win": 128
                 },
-                "classical": {
+                "realTime": {
                     "draw": 18,
                     "loss": 95,
                     "rp": {
@@ -433,7 +433,7 @@ const userProfileResponse =
                     },
                     "win": 293
                 },
-                "rapid": {
+                "realTime": {
                     "draw": 85,
                     "loss": 380,
                     "rp": {
@@ -463,7 +463,7 @@ const userProfileResponse =
                 }
             },
             "games": {
-                "blitz": {
+                "realTime": {
                     "draw": 4,
                     "loss": 29,
                     "rp": {
@@ -472,7 +472,7 @@ const userProfileResponse =
                     },
                     "win": 33
                 },
-                "bullet": {
+                "realTime": {
                     "draw": 2,
                     "loss": 6,
                     "rp": {
@@ -481,7 +481,7 @@ const userProfileResponse =
                     },
                     "win": 3
                 },
-                "classical": {
+                "realTime": {
                     "draw": 1,
                     "loss": 3,
                     "rp": {
@@ -490,7 +490,7 @@ const userProfileResponse =
                     },
                     "win": 12
                 },
-                "rapid": {
+                "realTime": {
                     "draw": 4,
                     "loss": 38,
                     "rp": {
@@ -515,17 +515,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339538812,
             "id": "qH0luj6N",
-            "lastFen": "1N3rk1/2b2ppp/p3pn2/1p6/8/1P3Q2/PB1P1PPq/R4RK1 w - - 0 1",
-            "lastMove": "d6h2",
+            "lastSfen": "3gk2n1/3r3sl/1s2ppbgp/lppp2pp1/p4P2P/1P2+n1PP1/P1P3N1L/SB1G4G/LN1RK1S2 b 2p 71",
+            "lastMove": "3b6b",
             "lastMoveAt": 1756339722085,
-            "opening": {
-                "eco": "B10",
-                "name": "Caro-Kann Defense: Hillbilly Attack",
-                "ply": 3
-            },
-            "perf": "blitz",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "provisional": true,
                     "rating": 1500,
                     "user": {
@@ -533,7 +528,7 @@ const userProfileResponse =
                         "name": "fewsa"
                     }
                 },
-                "white": {
+                "sente": {
                     "rating": 1385,
                     "user": {
                         "id": "maia1",
@@ -544,10 +539,9 @@ const userProfileResponse =
             },
             "rated": false,
             "source": "friend",
-            "speed": "blitz",
             "status": "mate",
             "variant": "standard",
-            "winner": "black"
+            "winner": "gote"
         },
         {
             "clock": {
@@ -557,17 +551,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339512962,
             "id": "udkY0LyI",
-            "lastFen": "rnbR1k1r/ppN1ppbp/6p1/4P3/5n2/8/PPP2PPP/4KBNR b K - 2 1",
-            "lastMove": "d1d8",
+            "lastSfen": "3gk2n1/3r3sl/4ppbgp/lpsp2pp1/p1p1+nP2P/1P4PPL/P1P3N2/1BS1GS3/LN1RK3G w 2p 82",
+            "lastMove": "8g7h",
             "lastMoveAt": 1756339530512,
-            "opening": {
-                "eco": "B06",
-                "name": "Modern Defense: Standard Defense",
-                "ply": 6
-            },
-            "perf": "blitz",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1385,
                     "user": {
                         "id": "maia1",
@@ -575,7 +564,7 @@ const userProfileResponse =
                         "title": "BOT"
                     }
                 },
-                "white": {
+                "sente": {
                     "provisional": true,
                     "rating": 1500,
                     "user": {
@@ -586,10 +575,9 @@ const userProfileResponse =
             },
             "rated": false,
             "source": "friend",
-            "speed": "blitz",
             "status": "mate",
             "variant": "standard",
-            "winner": "white"
+            "winner": "sente"
         },
         {
             "clock": {
@@ -599,17 +587,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339499082,
             "id": "D5up0PCS",
-            "lastFen": "r1bqk1nr/pp1pbpQp/8/2p5/4P3/8/PPP2PPP/RNB1KB1R b KQkq - 0 1",
-            "lastMove": "e5g7",
+            "lastSfen": "l2gk1sn1/6g1l/1rnsppb1p/1ppp2pp1/p4P3/1PS1P1PPP/P1PP4S/RB4G2/LN1GK2NL w - 34",
+            "lastMove": "4f4e",
             "lastMoveAt": 1756339534858,
-            "opening": {
-                "eco": "C44",
-                "name": "Scotch Game: Lolli Variation",
-                "ply": 9
-            },
-            "perf": "rapid",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "provisional": true,
                     "rating": 1500,
                     "user": {
@@ -617,7 +600,7 @@ const userProfileResponse =
                         "name": "WhatIsANight"
                     }
                 },
-                "white": {
+                "sente": {
                     "rating": 1512,
                     "user": {
                         "id": "maia1",
@@ -628,10 +611,9 @@ const userProfileResponse =
             },
             "rated": false,
             "source": "friend",
-            "speed": "rapid",
             "status": "resign",
             "variant": "standard",
-            "winner": "white"
+            "winner": "sente"
         },
         {
             "clock": {
@@ -641,17 +623,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339485316,
             "id": "bngnwGpX",
-            "lastFen": "r1bq1bnr/ppppk1p1/7p/4Q3/2Bp4/8/PPP2PPP/RNB1K2R b KQ - 0 1",
-            "lastMove": "d5e5",
+            "lastSfen": "ls1gk2n1/6gsl/2r1ppb1p/1ppp2pp1/p4P2P/1P2P1PP1/PSP+n3GL/R6S1/LNBGK2N1 w p 48",
+            "lastMove": "3g2g",
             "lastMoveAt": 1756339586570,
-            "opening": {
-                "eco": "C44",
-                "name": "Scotch Game",
-                "ply": 6
-            },
-            "perf": "classical",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1610,
                     "ratingDiff": -11,
                     "user": {
@@ -660,7 +637,7 @@ const userProfileResponse =
                         "title": "BOT"
                     }
                 },
-                "white": {
+                "sente": {
                     "rating": 1152,
                     "ratingDiff": 8,
                     "user": {
@@ -671,10 +648,9 @@ const userProfileResponse =
             },
             "rated": true,
             "source": "friend",
-            "speed": "classical",
             "status": "mate",
             "variant": "standard",
-            "winner": "white"
+            "winner": "sente"
         },
         {
             "clock": {
@@ -684,26 +660,20 @@ const userProfileResponse =
             },
             "createdAt": 1756339462883,
             "id": "GDRtseGM",
-            "lastFen": "5rk1/ppp3pn/3B3p/3N4/6Q1/8/PPP3PP/4q2K w - - 0 1",
-            "lastMove": "f2e1",
+            "lastSfen": "2g1k2n1/6rsl/1s2ppbgp/lppp2pp1/p4P2P/1P2+n1PP1/P1P3N1L/SB1G3G1/LNR1K1S2 b 2p 67",
+            "lastMove": "9a9d",
             "lastMoveAt": 1756339737681,
-            "opening": {
-                "eco": "C50",
-                "name": "Italian Game: Hungarian Defense",
-                "ply": 6
-            },
-            "perf": "blitz",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1575,
                     "ratingDiff": 2,
                     "user": {
-                        "flair": "nature.dog",
                         "id": "dwnwrdhvnwrd",
                         "name": "dwnwrdhvnwrd"
                     }
                 },
-                "white": {
+                "sente": {
                     "rating": 1385,
                     "ratingDiff": -3,
                     "user": {
@@ -715,10 +685,9 @@ const userProfileResponse =
             },
             "rated": true,
             "source": "friend",
-            "speed": "blitz",
             "status": "mate",
             "variant": "standard",
-            "winner": "black"
+            "winner": "gote"
         },
         {
             "clock": {
@@ -728,17 +697,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339435408,
             "id": "DSpG8iAB",
-            "lastFen": "r1b2rk1/pp1p1pQp/6pP/q3P3/2pb4/2N5/PPP2P1P/R1B1KB1R b KQ - 3 1",
-            "lastMove": "f6g7",
+            "lastSfen": "3gk2n1/7sl/1s1rppbgp/lp1p2pp1/p1p2P2P/1P2+n1PPL/P1P3N2/SB1G1S3/LN1RK3G w 2p 76",
+            "lastMove": "1h1i",
             "lastMoveAt": 1756339496735,
-            "opening": {
-                "eco": "C44",
-                "name": "Scotch Game: Lolli Variation",
-                "ply": 9
-            },
-            "perf": "rapid",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1512,
                     "user": {
                         "id": "maia1",
@@ -746,7 +710,7 @@ const userProfileResponse =
                         "title": "BOT"
                     }
                 },
-                "white": {
+                "sente": {
                     "provisional": true,
                     "rating": 1500,
                     "user": {
@@ -757,10 +721,9 @@ const userProfileResponse =
             },
             "rated": false,
             "source": "friend",
-            "speed": "rapid",
             "status": "mate",
             "variant": "standard",
-            "winner": "white"
+            "winner": "sente"
         },
         {
             "clock": {
@@ -770,17 +733,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339419231,
             "id": "9kcJo8OX",
-            "lastFen": "1R3r2/p1P2pkp/4p1p1/8/3P3Q/8/2b2PPP/2n2q1K w - - 2 1",
-            "lastMove": "d3f1",
+            "lastSfen": "l2gk1sn1/2s3g1l/1rn1ppb1p/1ppp2pp1/p4P3/1PS1P1PPP/P1PP4S/RB4G2/LN1GK2NL b - 35",
+            "lastMove": "6c7b",
             "lastMoveAt": 1756339732310,
-            "opening": {
-                "eco": "D30",
-                "name": "Queen's Gambit Declined",
-                "ply": 4
-            },
-            "perf": "blitz",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1366,
                     "ratingDiff": 3,
                     "user": {
@@ -788,7 +746,7 @@ const userProfileResponse =
                         "name": "zekaaaaaaa"
                     }
                 },
-                "white": {
+                "sente": {
                     "rating": 1385,
                     "ratingDiff": -6,
                     "user": {
@@ -800,10 +758,9 @@ const userProfileResponse =
             },
             "rated": true,
             "source": "friend",
-            "speed": "blitz",
             "status": "mate",
             "variant": "standard",
-            "winner": "black"
+            "winner": "gote"
         },
         {
             "clock": {
@@ -813,17 +770,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339413189,
             "id": "p0cvGF7m",
-            "lastFen": "rnb1k2r/pppp1ppp/8/2b1p3/2P1P1n1/3B2P1/PP1PNP1q/RNBQ1RK1 w kq - 0 1",
-            "lastMove": "h4h2",
+            "lastSfen": "ls1gk2n1/6gsl/2r1ppb1p/1ppp2pp1/p4P2P/1P1+nP1PP1/PSP4GL/R6S1/LNBGK2N1 b p 49",
+            "lastMove": "6g6f",
             "lastMoveAt": 1756339480532,
-            "opening": {
-                "eco": "C20",
-                "name": "English Opening: The Whale",
-                "ply": 3
-            },
-            "perf": "classical",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1609,
                     "ratingDiff": 1,
                     "user": {
@@ -832,7 +784,7 @@ const userProfileResponse =
                         "title": "BOT"
                     }
                 },
-                "white": {
+                "sente": {
                     "rating": 1153,
                     "ratingDiff": -1,
                     "user": {
@@ -843,10 +795,9 @@ const userProfileResponse =
             },
             "rated": true,
             "source": "friend",
-            "speed": "classical",
             "status": "mate",
             "variant": "standard",
-            "winner": "black"
+            "winner": "gote"
         },
         {
             "clock": {
@@ -856,17 +807,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339261062,
             "id": "H5U34b4K",
-            "lastFen": "3k4/2p2pp1/4p1p1/8/1P1P4/6b1/1P2Kn2/2B5 b - - 0 1",
-            "lastMove": "d2d4",
+            "lastSfen": "l1g1k2n1/1s4gsl/2r1ppb1p/1ppp2pp1/p4P2P/1P2+n1PP1/PSP3NGL/2RG3S1/LNB1K4 w 2p 56",
+            "lastMove": "2i3g",
             "lastMoveAt": 1756339465267,
-            "opening": {
-                "eco": "B01",
-                "name": "Scandinavian Defense: Mieses-Kotroc Variation",
-                "ply": 4
-            },
-            "perf": "blitz",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1391,
                     "user": {
                         "id": "maia1",
@@ -874,10 +820,9 @@ const userProfileResponse =
                         "title": "BOT"
                     }
                 },
-                "white": {
+                "sente": {
                     "rating": 1004,
                     "user": {
-                        "flair": "food-drink.egg",
                         "id": "alejocediel",
                         "name": "alejocediel"
                     }
@@ -885,10 +830,9 @@ const userProfileResponse =
             },
             "rated": false,
             "source": "friend",
-            "speed": "blitz",
             "status": "resign",
             "variant": "standard",
-            "winner": "black"
+            "winner": "gote"
         },
         {
             "clock": {
@@ -898,17 +842,12 @@ const userProfileResponse =
             },
             "createdAt": 1756339241909,
             "id": "TXUvOubU",
-            "lastFen": "r6r/pp1nbk2/b1p1pnp1/q2p4/N2P1B1P/1P3p2/2P2P2/R2K3R w - - 0 1",
-            "lastMove": "g4f3",
+            "lastSfen": "3gk2n1/3r3sl/1s2ppbgp/lp1p2pp1/p1p2P2P/1P2+n1PPL/P1P3N2/SB1G1S3/LN1RK3G b 2p 77",
+            "lastMove": "6c6b",
             "lastMoveAt": 1756339603855,
-            "opening": {
-                "eco": "D05",
-                "name": "Queen's Pawn Game: Colle System",
-                "ply": 6
-            },
-            "perf": "rapid",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1504,
                     "user": {
                         "id": "maia1",
@@ -916,7 +855,7 @@ const userProfileResponse =
                         "title": "BOT"
                     }
                 },
-                "white": {
+                "sente": {
                     "provisional": true,
                     "rating": 1500,
                     "user": {
@@ -927,10 +866,9 @@ const userProfileResponse =
             },
             "rated": false,
             "source": "friend",
-            "speed": "rapid",
             "status": "resign",
             "variant": "standard",
-            "winner": "black"
+            "winner": "gote"
         }
     ],
     "profile": {
@@ -952,19 +890,19 @@ const userProfileResponse =
         "createdAt": 1582579972726,
         "id": "$testUserId",
         "perfs": {
-            "blitz": {
+            "realTime": {
                 "games": 349199,
                 "prog": -7,
                 "rating": 1376,
                 "rd": 45
             },
-            "bullet": {
+            "realTime": {
                 "games": 190385,
                 "prog": -34,
                 "rating": 1592,
                 "rd": 45
             },
-            "classical": {
+            "realTime": {
                 "games": 115988,
                 "prog": 2,
                 "rating": 1600,
@@ -977,7 +915,7 @@ const userProfileResponse =
                 "rating": 1527,
                 "rd": 204
             },
-            "rapid": {
+            "realTime": {
                 "games": 393719,
                 "prog": 31,
                 "rating": 1512,
@@ -988,12 +926,13 @@ const userProfileResponse =
             "total": 1058750639,
             "tv": 3015709
         },
-        "playing": "https://lichess.org/game/TQu312e7/black",
+        "playing": "https://lishogi.org/game/TQu312e7/gote",
         "profile": {
-            "realName": "John Doe"
+            "firstName": "John",
+            "lastName": "Doe"
         },
         "seenAt": 1756339410758,
-        "url": "https://lichess.org/@/$testUserId",
+        "url": "https://lishogi.org/@/$testUserId",
         "username": "$testUserName",
         "verified": true
     },
@@ -1025,14 +964,9 @@ const userProfileResponse =
             "id": "RXfOEm1k",
             "lastMoveAt": 1756339863198,
             "moves": "g3 e6 Nh3 d5 Bg2 Nf6 Ng5 h6 Nh3 Nc6 b3 Bd6 Bb2 O-O",
-            "opening": {
-                "eco": "A00",
-                "name": "Hungarian Opening",
-                "ply": 1
-            },
-            "perf": "rapid",
+            "perf": "realTime",
             "players": {
-                "black": {
+                "gote": {
                     "rating": 1512,
                     "user": {
                         "id": "maia1",
@@ -1040,7 +974,7 @@ const userProfileResponse =
                         "title": "BOT"
                     }
                 },
-                "white": {
+                "sente": {
                     "provisional": true,
                     "rating": 1500,
                     "user": {
@@ -1051,7 +985,6 @@ const userProfileResponse =
             },
             "rated": false,
             "source": "friend",
-            "speed": "rapid",
             "status": "started",
             "variant": "standard"
         }

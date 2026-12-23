@@ -1,14 +1,9 @@
 import 'dart:math' show max;
 
-import 'package:dartchess/dartchess.dart';
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_controller.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
@@ -20,6 +15,7 @@ import 'package:lichess_mobile/src/service/puzzle_service.dart';
 import '../../test_container.dart';
 import '../../test_helpers.dart';
 import '../auth/fake_auth_storage.dart';
+import 'example_data.dart';
 
 final _userId = fakeAuthUser.user.id;
 
@@ -35,7 +31,7 @@ void main() {
       int inFlight = 0;
       int maxInFlight = 0;
       final mockClient = MockClient((request) async {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           // the rating probe made on controller build asks for nb=0
           if (request.url.queryParameters['nb'] == '0') {
             return await mockResponse(_emptyBatch, 200);
@@ -85,7 +81,7 @@ void main() {
     test('is a no-op for the fill when the user is anonymous', () async {
       int nbBatchReq = 0;
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           nbBatchReq++;
           return mockResponse(_batchOf2, 200);
         }
@@ -122,30 +118,14 @@ Future<void> _waitForFill(ProviderContainer container) async {
 }
 
 final _initialContext = PuzzleContext(
-  puzzle: Puzzle(
-    puzzle: PuzzleData(
-      id: const PuzzleId('pId3'),
-      rating: 1988,
-      plays: 5,
-      initialPly: 23,
-      solution: IList(const ['a6a7', 'b2a2', 'c4c2']),
-      themes: ISet(const ['endgame', 'advantage']),
-    ),
-    game: const PuzzleGame(
-      id: GameId('PrlkCqOv'),
-      perf: Perf.blitz,
-      rated: true,
-      white: PuzzleGamePlayer(side: Side.white, name: 'user1'),
-      black: PuzzleGamePlayer(side: Side.black, name: 'user2'),
-      pgn: 'e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2',
-    ),
-  ),
-  angle: const PuzzleTheme(PuzzleThemeKey.mix),
+  puzzle: makePuzzle(const PuzzleId('pId3')),
+  angle: PuzzleThemeKey.mix,
   userId: _userId,
 );
 
 const _emptyBatch = '{"puzzles":[]}';
 
-const _batchOf2 = '''
-{"puzzles":[{"game":{"id":"PrlkCqOv","perf":{"key":"rapid","name":"Rapid"},"rated":true,"players":[{"userId":"silverjo","name":"silverjo (1777)","color":"white"},{"userId":"robyarchitetto","name":"Robyarchitetto (1742)","color":"black"}],"pgn":"e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2","clock":"5+8"},"puzzle":{"id":"20yWT","rating":1859,"plays":551,"initialPly":93,"solution":["a6a7","b2a2","c4c2","a2a7","d7a7"],"themes":["endgame","long","advantage","advancedPawn"]}},{"game":{"id":"0lwkiJbZ","perf":{"key":"classical","name":"Classical"},"rated":true,"players":[{"userId":"nirdosh","name":"nirdosh (2035)","color":"white"},{"userId":"burn_it_down","name":"burn_it_down (2139)","color":"black"}],"pgn":"d4 Nf6 Nf3 c5 e3 g6 Bd3 Bg7 c3 Qc7 O-O O-O","clock":"15+15"},"puzzle":{"id":"7H5EV","rating":1852,"plays":410,"initialPly":84,"solution":["e8c8","d7d4","e4d4"],"themes":["endgame","short","advantage"]}}]}
-''';
+final _batchOf2 = makePuzzleBatchJson([
+  makePuzzle(const PuzzleId('20yWT')),
+  makePuzzle(const PuzzleId('7H5EV')),
+]);

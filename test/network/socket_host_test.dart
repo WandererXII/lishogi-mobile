@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:clock/clock.dart';
@@ -7,19 +8,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/socket_host.dart';
 
 import '../test_container.dart';
 
-const _main = ['socket1.example.org', 'socket2.example.org'];
-const _alt = ['cdn1.example.org', 'cdn2.example.org'];
+const _domains = ['socket1.example.org', 'socket2.example.org'];
 
-String _json({List<String> main = _main, List<String> alt = _alt}) {
-  String list(List<String> l) => l.map((d) => '"$d"').join(',');
-  return '{"main":[${list(main)}],"alt":[${list(alt)}]}';
-}
+String _json({List<String> domains = _domains}) => jsonEncode({'domains': domains});
 
 /// A client serving the socket domains, which counts the requests made for them.
 class _SocketsServer() {
@@ -52,34 +48,18 @@ class _SocketsServer() {
 Future<String> _resolve(SocketHostResolver resolver) async => await resolver.resolve();
 
 void main() {
-  test('picks one of the main domains with the direct routing', () async {
+  test('picks one of the domains of the server', () async {
     final server = _SocketsServer();
     final container = await lichessClientContainer(server.client);
 
     final host = await _resolve(container.read(socketHostResolverProvider));
 
-    expect(_main, contains(host));
+    expect(_domains, contains(host));
     expect(server.requests, 1);
   });
 
-  test('picks one of the alt domains with the CDN routing', () async {
-    final server = _SocketsServer();
-    final container = await lichessClientContainer(server.client);
-    await container.read(generalPreferencesProvider.notifier).setSocketRouting(.cdn);
-
-    expect(_alt, contains(await _resolve(container.read(socketHostResolverProvider))));
-  });
-
-  test('the CDN routing falls back to the main domains when there is no alt domain', () async {
-    final server = _SocketsServer()..body = _json(alt: []);
-    final container = await lichessClientContainer(server.client);
-    await container.read(generalPreferencesProvider.notifier).setSocketRouting(.cdn);
-
-    expect(_main, contains(await _resolve(container.read(socketHostResolverProvider))));
-  });
-
   test('falls back to the default host when the server has no domain', () async {
-    final server = _SocketsServer()..body = _json(main: [], alt: []);
+    final server = _SocketsServer()..body = _json(domains: []);
     final container = await lichessClientContainer(server.client);
 
     expect(await _resolve(container.read(socketHostResolverProvider)), kLichessWSHost);
@@ -101,7 +81,7 @@ void main() {
       expect(server.requests, 1);
 
       now = now.add(const Duration(seconds: 1));
-      server.body = _json(main: ['moved.example.org']);
+      server.body = _json(domains: ['moved.example.org']);
       expect(await _resolve(resolver), 'moved.example.org');
       expect(server.requests, 2);
     });
@@ -115,7 +95,7 @@ void main() {
     final first = await withClock(Clock(() => now), () => _resolve(resolver));
 
     now = now.add(const Duration(seconds: 60));
-    server.body = _json(main: ['moved.example.org']);
+    server.body = _json(domains: ['moved.example.org']);
 
     fakeAsync((async) {
       // Created in the fake zone, for its completion to run on the fake microtask queue.
@@ -155,7 +135,7 @@ void main() {
       // The request carries on, and the next connections get its domains.
       server.hold!.complete();
       async.flushMicrotasks();
-      expect(_main, contains(resolver.resolve()));
+      expect(_domains, contains(resolver.resolve()));
     });
   });
 
@@ -207,7 +187,7 @@ void main() {
 
       now = now.add(const Duration(seconds: 1));
       server.status = 200;
-      expect(_main, contains(await _resolve(resolver)));
+      expect(_domains, contains(await _resolve(resolver)));
       expect(server.requests, 2);
     });
   });
@@ -229,14 +209,14 @@ void main() {
       await resolver.reportFailure(first);
       final second = await _resolve(resolver);
       expect(second, isNot(first));
-      expect(_main, contains(second));
+      expect(_domains, contains(second));
 
       await resolver.reportFailure(second);
       expect(await _resolve(resolver), first);
     });
 
     test('sockets failing on the same host at once move it only once', () async {
-      final server = _SocketsServer()..body = _json(main: ['a.test', 'b.test', 'c.test']);
+      final server = _SocketsServer()..body = _json(domains: ['a.test', 'b.test', 'c.test']);
       final container = await lichessClientContainer(server.client);
       final resolver = container.read(socketHostResolverProvider);
 
@@ -273,14 +253,16 @@ void main() {
     test('the switch is dropped once the server no longer lists its host', () async {
       final server = _SocketsServer()
         ..headers = {}
-        ..body = _json(main: ['a.test', 'b.test', 'c.test']);
+        ..body = _json(domains: ['a.test', 'b.test', 'c.test']);
       final container = await lichessClientContainer(server.client);
       final resolver = container.read(socketHostResolverProvider);
       final first = await _resolve(resolver);
       await resolver.reportFailure(first);
       final second = await _resolve(resolver);
 
-      server.body = _json(main: ['a.test', 'b.test', 'c.test'].where((d) => d != second).toList());
+      server.body = _json(
+        domains: ['a.test', 'b.test', 'c.test'].where((d) => d != second).toList(),
+      );
 
       expect(await _resolve(resolver), isNot(second));
     });
@@ -297,7 +279,7 @@ void main() {
       final next = await _resolve(resolver);
 
       expect(next, isNot(first));
-      expect(_main, contains(next));
+      expect(_domains, contains(next));
     });
 
     test('a failure is ignored when the device turns out to be offline', () async {
@@ -341,7 +323,7 @@ void main() {
     });
 
     test('a failure with a single domain changes nothing', () async {
-      final server = _SocketsServer()..body = _json(main: ['only.test']);
+      final server = _SocketsServer()..body = _json(domains: ['only.test']);
       final container = await lichessClientContainer(server.client);
       final resolver = container.read(socketHostResolverProvider);
 

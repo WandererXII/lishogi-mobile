@@ -1,9 +1,8 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
@@ -14,26 +13,19 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../test_provider_scope.dart';
 
-LightExportedGame makeGame({
-  required GameSource source,
-  required Player white,
-  Player? black,
-  String? importDate,
-}) {
+LightExportedGame makeGame({required GameSource source, required Player sente, Player? gote}) {
   return LightExportedGame(
     id: const GameId('qVChCOTc'),
     source: source,
-    importDate: importDate,
     rated: false,
-    speed: Speed.classical,
-    perf: Perf.classical,
+    perf: Perf.realTime,
     createdAt: DateTime(2021, 1, 1),
     lastMoveAt: DateTime(2021, 1, 1),
     status: GameStatus.mate,
-    white: white,
-    black: black ?? const Player(name: 'Spassky, Boris'),
+    sente: sente,
+    gote: gote ?? const Player(name: 'Watanabe Akira'),
     variant: Variant.standard,
-    winner: Side.white,
+    winner: Side.sente,
   );
 }
 
@@ -47,18 +39,17 @@ void main() {
             item: (
               game: makeGame(
                 source: GameSource.import,
-                white: const Player(name: 'Fischer, Robert J.'),
-                importDate: '1972.08.31',
+                sente: const Player(name: 'Habu Yoshiharu'),
               ),
-              pov: Side.black,
+              pov: Side.gote,
             ),
           ),
         ),
       );
       await tester.pumpWidget(app);
 
-      expect(find.text('Fischer, Robert J. vs Spassky, Boris'), findsOneWidget);
-      expect(find.text('August 31, 1972'), findsOneWidget);
+      expect(find.text('Habu Yoshiharu vs Watanabe Akira'), findsOneWidget);
+      expect(find.text('January 1, 2021'), findsOneWidget);
       expect(find.byIcon(Icons.cloud_upload_outlined), findsOneWidget);
       expect(find.textContaining('▲'), findsNothing);
       expect(find.textContaining('▼'), findsNothing);
@@ -72,22 +63,22 @@ void main() {
             item: (
               game: makeGame(
                 source: GameSource.lobby,
-                white: const Player(
-                  user: LightUser(id: UserId('white'), name: 'White'),
+                sente: const Player(
+                  user: LightUser(id: UserId('sente'), name: 'Sente'),
                 ),
-                black: const Player(
-                  user: LightUser(id: UserId('black'), name: 'Black'),
+                gote: const Player(
+                  user: LightUser(id: UserId('gote'), name: 'Gote'),
                 ),
               ),
-              pov: Side.white,
+              pov: Side.sente,
             ),
           ),
         ),
       );
       await tester.pumpWidget(app);
 
-      expect(find.text('Black'), findsOneWidget);
-      expect(find.text('White vs Black'), findsNothing);
+      expect(find.text('Gote'), findsOneWidget);
+      expect(find.text('Sente vs Gote'), findsNothing);
       expect(find.byIcon(Icons.cloud_upload_outlined), findsNothing);
       // No rating change in a casual game: a symbol shows the result.
       expect(find.textContaining('▲'), findsOneWidget);

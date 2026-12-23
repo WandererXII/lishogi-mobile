@@ -19,7 +19,7 @@ void main() {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
             return FakeHttpClientFactory(
               () => MockClient((request) {
-                if (request.url.path == '/study/all/hot') {
+                if (request.url.path == '/study/all/all/hot') {
                   return mockResponse(_hotStudiesResponse, 200);
                 }
                 return mockResponse('', 404);
@@ -61,9 +61,8 @@ void main() {
       expect(find.byType(ServerOutageDisplay), findsOneWidget);
       // The study section is gone...
       expect(find.text('Study'), findsNothing);
-      // ...but coordinate training and practice work offline and stay available.
+      // ...but coordinate training works offline and stays available.
       expect(find.text('Coordinate training'), findsOneWidget);
-      expect(find.text('Practice'), findsOneWidget);
     });
 
     testWidgets('offline, the studies show they are not available', (tester) async {

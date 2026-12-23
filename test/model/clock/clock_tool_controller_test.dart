@@ -3,7 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/clock/clock_tool_controller.dart';
 import 'package:lichess_mobile/src/model/clock/clock_tool_preferences.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
 
 import '../../service/fake_sound_service.dart';
@@ -13,13 +14,18 @@ class FakeClockToolPreferences() extends ClockToolPreferences {
   ClockToolPrefs build() => ClockToolPrefs.defaults;
 
   @override
-  Future<void> setTimeIncrement(TimeIncrement timeIncrement) async {
+  Future<void> setClockConfig(ClockConfig clockConfig) async {
     await Future<void>.delayed(Duration.zero);
     state = state.copyWith(
-      timeIncrement: timeIncrement,
-      topTimeIncrement: timeIncrement,
-      bottomTimeIncrement: timeIncrement,
+      clockConfig: clockConfig,
+      topClockConfig: clockConfig,
+      bottomClockConfig: clockConfig,
     );
+  }
+
+  @override
+  Future<void> setTopClockConfig(ClockConfig clockConfig) async {
+    state = state.copyWith(topClockConfig: clockConfig);
   }
 }
 
@@ -43,13 +49,13 @@ void main() {
       final controller = container.read(clockToolControllerProvider.notifier);
 
       controller
-        ..updateOptions(const TimeIncrement(1, 2))
+        ..updateOptions(const ClockConfig(1, increment: 2))
         ..start(ClockSide.top);
 
       async.elapse(const Duration(milliseconds: 550));
       controller.onTap(ClockSide.bottom);
       expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
+        container.read(clockToolControllerProvider).bottom.value.timeLeft,
         const Duration(milliseconds: 2450),
       );
 
@@ -59,7 +65,7 @@ void main() {
       async.elapse(const Duration(milliseconds: 2449));
       expect(container.read(clockToolControllerProvider).flagged, isNull);
       expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
+        container.read(clockToolControllerProvider).bottom.value.timeLeft,
         const Duration(milliseconds: 100),
       );
       async.elapse(const Duration(milliseconds: 1));
@@ -74,216 +80,107 @@ void main() {
       expect(state.bottomMoves, 1);
       expect(state.paused, isFalse);
       // no increment after running out of time
-      expect(state.bottomTime.value, Duration.zero);
+      expect(state.bottom.value.timeLeft, Duration.zero);
     });
   });
 
-  test('no flag when moving or pausing during the delay with no main time left', () {
+  test('uses the periods, and flags after the last one', () {
     fakeAsync((async) {
       final container = makeClockContainer();
       final controller = container.read(clockToolControllerProvider.notifier);
 
       controller
-        ..updateOptions(const TimeIncrement(0, 5))
-        ..updateClockType(ClockTimeControlType.simpleDelay)
+        ..updateOptions(const ClockConfig(5, byoyomi: 3, periods: 2))
         ..start(ClockSide.top);
+      expect(
+        container.read(clockToolControllerProvider).bottom.value,
+        const SideClock(timeLeft: Duration(seconds: 5)),
+      );
 
-      // zero start time: the clocks start ticking once each side has moved
+      async.elapse(const Duration(seconds: 6));
+      expect(
+        container.read(clockToolControllerProvider).bottom.value,
+        const SideClock(timeLeft: Duration(seconds: 2), spentPeriods: 1),
+      );
+
+      // a move gives back the full period
       controller.onTap(ClockSide.bottom);
+      expect(
+        container.read(clockToolControllerProvider).bottom.value,
+        const SideClock(timeLeft: Duration(seconds: 3), spentPeriods: 1),
+      );
+      async.elapse(const Duration(seconds: 1));
       controller.onTap(ClockSide.top);
 
-      // bottom is in its 5 s delay, with no main time left
+      async.elapse(const Duration(seconds: 4));
+      expect(
+        container.read(clockToolControllerProvider).bottom.value,
+        const SideClock(timeLeft: Duration(seconds: 2), spentPeriods: 2),
+      );
+      expect(container.read(clockToolControllerProvider).flagged, isNull);
+      async.elapse(const Duration(seconds: 2));
+      expect(container.read(clockToolControllerProvider).flagged, ClockSide.bottom);
+      expect(
+        container.read(clockToolControllerProvider).top.value,
+        const SideClock(timeLeft: Duration(seconds: 4)),
+      );
+    });
+  });
+
+  test('without main time, both sides start in byoyomi', () {
+    fakeAsync((async) {
+      final container = makeClockContainer();
+      final controller = container.read(clockToolControllerProvider.notifier);
+
+      controller
+        ..updateOptions(const ClockConfig(0, byoyomi: 5))
+        ..start(ClockSide.top);
       async.elapse(const Duration(seconds: 2));
       controller.pause();
       expect(container.read(clockToolControllerProvider).flagged, isNull);
       expect(container.read(clockToolControllerProvider).paused, isTrue);
 
+      // the time does not run during the pause
+      async.elapse(const Duration(seconds: 10));
       controller.resume();
       async.elapse(const Duration(seconds: 1));
+      expect(
+        container.read(clockToolControllerProvider).bottom.value,
+        const SideClock(timeLeft: Duration(seconds: 2), spentPeriods: 1),
+      );
       controller.onTap(ClockSide.bottom);
 
       final state = container.read(clockToolControllerProvider);
       expect(state.flagged, isNull);
       expect(state.activeSide, ClockSide.top);
-      expect(state.bottomMoves, 2);
+      expect(state.bottomMoves, 1);
+      expect(state.bottom.value, const SideClock(timeLeft: Duration(seconds: 5), spentPeriods: 1));
     });
   });
 
-  test('simple delay does not subtract main time during delay', () {
+  test('each side can have its own time control', () {
     fakeAsync((async) {
       final container = makeClockContainer();
       final controller = container.read(clockToolControllerProvider.notifier);
 
       controller
-        ..updateOptions(const TimeIncrement(5, 2))
-        ..updateClockType(ClockTimeControlType.simpleDelay)
-        ..start(ClockSide.top);
-
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 5),
-      );
-
-      async.elapse(const Duration(seconds: 2));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 5),
-      );
-
-      async.elapse(const Duration(milliseconds: 100));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(milliseconds: 4900),
-      );
-    });
-  });
-
-  test('simple delay applies again after each move', () {
-    fakeAsync((async) {
-      final container = makeClockContainer();
-      final controller = container.read(clockToolControllerProvider.notifier);
-
-      controller
-        ..updateOptions(const TimeIncrement(5, 2))
-        ..updateClockType(ClockTimeControlType.simpleDelay)
-        ..start(ClockSide.top);
-
+        ..updateOptions(const ClockConfig(5))
+        ..updateOptionsCustom(const ClockConfig(2, byoyomi: 3), ClockSide.top)
+        ..start(ClockSide.bottom);
       async.elapse(const Duration(seconds: 3));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 4),
-      );
-
-      controller.onTap(ClockSide.bottom);
-      async.elapse(const Duration(seconds: 2));
-      expect(container.read(clockToolControllerProvider).topTime.value, const Duration(seconds: 5));
-
-      async.elapse(const Duration(milliseconds: 100));
-      expect(
-        container.read(clockToolControllerProvider).topTime.value,
-        const Duration(milliseconds: 4900),
-      );
-    });
-  });
-
-  test('simple delay preserves remaining delay across pause and resume', () {
-    fakeAsync((async) {
-      final container = makeClockContainer();
-      final controller = container.read(clockToolControllerProvider.notifier);
-
-      controller
-        ..updateOptions(const TimeIncrement(5, 2))
-        ..updateClockType(ClockTimeControlType.simpleDelay)
-        ..start(ClockSide.top);
-
-      async.elapse(const Duration(seconds: 1));
-      controller.pause();
-      async.elapse(const Duration(seconds: 5));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 5),
-      );
-
-      controller.resume();
-      async.elapse(const Duration(seconds: 1));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 5),
-      );
-
-      async.elapse(const Duration(milliseconds: 100));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(milliseconds: 4900),
-      );
-    });
-  });
-
-  test('simple delay does not reapply expired delay across pause and resume', () {
-    fakeAsync((async) {
-      final container = makeClockContainer();
-      final controller = container.read(clockToolControllerProvider.notifier);
-
-      controller
-        ..updateOptions(const TimeIncrement(5, 2))
-        ..updateClockType(ClockTimeControlType.simpleDelay)
-        ..start(ClockSide.top);
-
-      async.elapse(const Duration(seconds: 3));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 4),
-      );
-
-      controller.pause();
-      async.elapse(const Duration(seconds: 5));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 4),
-      );
-
-      controller.resume();
-      async.elapse(const Duration(milliseconds: 100));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(milliseconds: 3900),
-      );
-    });
-  });
-
-  test('bronstein delay restores only the time spent up to the delay', () {
-    fakeAsync((async) {
-      final container = makeClockContainer();
-      final controller = container.read(clockToolControllerProvider.notifier);
-
-      controller
-        ..updateOptions(const TimeIncrement(5, 2))
-        ..updateClockType(ClockTimeControlType.bronsteinDelay)
-        ..start(ClockSide.top);
-
-      async.elapse(const Duration(seconds: 1));
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 4),
-      );
-
-      controller.onTap(ClockSide.bottom);
-      expect(
-        container.read(clockToolControllerProvider).bottomTime.value,
-        const Duration(seconds: 5),
-      );
-
-      async.elapse(const Duration(seconds: 3));
-      expect(container.read(clockToolControllerProvider).topTime.value, const Duration(seconds: 2));
-
       controller.onTap(ClockSide.top);
-      expect(container.read(clockToolControllerProvider).topTime.value, const Duration(seconds: 4));
-    });
-  });
-
-  test('bronstein delay does not increase time on repeated fast moves', () {
-    fakeAsync((async) {
-      final container = makeClockContainer();
-      final controller = container.read(clockToolControllerProvider.notifier);
-
-      controller
-        ..updateOptions(const TimeIncrement(180, 2))
-        ..updateClockType(ClockTimeControlType.bronsteinDelay)
-        ..start(ClockSide.top);
-
-      final initialTopTime = container.read(clockToolControllerProvider).topTime.value;
-      final initialBottomTime = container.read(clockToolControllerProvider).bottomTime.value;
-
-      for (int i = 0; i < 20; i++) {
-        async.elapse(const Duration(milliseconds: 50));
-        controller.onTap(container.read(clockToolControllerProvider).activeSide!);
-      }
-
-      expect(container.read(clockToolControllerProvider).topTime.value <= initialTopTime, true);
       expect(
-        container.read(clockToolControllerProvider).bottomTime.value <= initialBottomTime,
-        true,
+        container.read(clockToolControllerProvider).top.value,
+        const SideClock(timeLeft: Duration(seconds: 3), spentPeriods: 1),
       );
+      async.elapse(const Duration(seconds: 5));
+      expect(container.read(clockToolControllerProvider).flagged, ClockSide.bottom);
+
+      controller.reset();
+      final state = container.read(clockToolControllerProvider);
+      expect(state.flagged, isNull);
+      expect(state.top.value, const SideClock(timeLeft: Duration(seconds: 2)));
+      expect(state.bottom.value, const SideClock(timeLeft: Duration(seconds: 5)));
     });
   });
 }

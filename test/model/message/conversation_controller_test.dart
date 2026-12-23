@@ -227,4 +227,46 @@ void main() {
       expect(state.contactTyping, isNot(true));
     });
   });
+
+  test('loads one page of older messages after the other', () async {
+    // The date of each message is its number.
+    String page(int newest, int count) =>
+        [for (var i = 0; i < count; i++) '{"text": "a", "user": "opponent", "date": ${newest - i}}']
+            .join(',');
+    final befores = <String?>[];
+    final client = MockClient((request) {
+      if (request.url.path != '/inbox/$_userId') {
+        return mockResponse(_userNotBlockedResponse, 200);
+      }
+      final before = request.url.queryParameters['before'];
+      befores.add(before);
+      final messages = switch (before) {
+        null => page(250, 100),
+        '151' => page(150, 100),
+        '51' => page(50, 50),
+        _ => '',
+      };
+      return mockResponse(_inboxResponse.replaceFirst('"msgs": []', '"msgs": [$messages]'), 200);
+    });
+    final container = await makeContainer(
+      overrides: {
+        httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+          (ref) => FakeHttpClientFactory(() => client),
+        ),
+      },
+    );
+    final provider = conversationControllerProvider(_userId);
+    container.listen(provider, (_, _) {});
+    ConversationState state() => container.read(provider).requireValue;
+
+    await container.read(provider.future);
+    await container.read(provider.notifier).getMore();
+    expect(state().convo.messages, hasLength(200));
+    expect(state().canGetMoreSince, isNotNull);
+
+    await container.read(provider.notifier).getMore();
+    expect(state().convo.messages, hasLength(250));
+    expect(state().canGetMoreSince, isNull);
+    expect(befores, [null, '151', '51']);
+  });
 }

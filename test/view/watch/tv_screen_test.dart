@@ -1,22 +1,26 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
+import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/database.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
+import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/tv/tv_channel.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/view/watch/tv_screen.dart';
+import 'package:lichess_mobile/src/widgets/clock.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../../example_data.dart';
-import '../../model/game/game_socket_example_data.dart';
+import '../../model/game/round_example_data.dart';
 import '../../network/fake_http_client_factory.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
@@ -24,182 +28,206 @@ import '../../test_provider_scope.dart';
 
 void main() {
   const gameId = GameId('qVChCOTc');
-  // The TV controller opens this socket route for the initial game.
-  final tvSocketUri = Uri(path: '/watch/$gameId/white/v6');
+  final tvSocketUri = Uri(path: '/watch/$gameId/sente/v6');
 
-  Uri watchSocketUri(GameId id, Side orientation) =>
-      Uri(path: '/watch/${id.value}/${orientation.name}/v6');
+  /// The data of a game between Peter and Steven, for a spectator.
+  String roundJson(String moves, {int socketVersion = 0, GameStatus status = .started}) =>
+      makeRoundJson(
+        gameId,
+        moves,
+        senteUserName: 'Peter',
+        goteUserName: 'Steven',
+        socketVersion: socketVersion,
+        status: status,
+      );
 
-  Future<void> loadGame(
-    WidgetTester tester, {
-    String pgn = '',
-    Uri? socketUri,
-    GameId? gameId,
-    ExportedGame? game,
-    String whiteUserName = 'Peter',
-    String blackUserName = 'Steven',
-  }) async {
-    final uri = socketUri ?? tvSocketUri;
-    final id = gameId ?? game?.id ?? const GameId('qVChCOTc');
+  /// Overrides the HTTP client with one that gives the response of [responses] for a path.
+  Override serverOverride(Map<String, FutureOr<String> Function()> responses) =>
+      httpClientFactoryProvider.overrideWith(
+        (_) => FakeHttpClientFactory(
+          () => MockClient((request) async {
+            final response = responses[request.url.path];
+            return response != null
+                ? await mockResponse(await response(), 200)
+                : await mockResponse('', 404);
+          }),
+        ),
+      );
+
+  /// Waits for the response of the server, then for the socket to be connected.
+  Future<void> waitForGame(WidgetTester tester) async {
+    await tester.pump(const Duration(milliseconds: 10));
     await tester.pump(kFakeWebSocketConnectionLag);
-    sendServerSocketMessages(uri, [
-      makeFullEvent(
-        id,
-        pgn,
-        whiteUserName: game?.white.user?.name ?? whiteUserName,
-        blackUserName: game?.black.user?.name ?? blackUserName,
-      ),
-    ]);
     await tester.pump();
   }
 
+  Future<void> goToBackgroundAndBack(WidgetTester tester) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+  }
+
+  const firstPawnMove =
+      '{"t": "usi", "v": 1, "d": {"ply": 1, "usi": "7g7f", "sfen": "lnsgkgsnl/1r5b1/ppppppppp/9/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL w - 2", "clock": {"sente": 180, "gote": 180, "sPer": 0, "gPer": 0}}}';
+  const sentePawn = Piece(side: .sente, role: .pawn);
+  const gotePawn = Piece(side: .gote, role: .pawn);
+
   group('TvScreen (readonly GameLayout board)', () {
-    testWidgets('loads the game and displays a non-interactive board', (tester) async {
+    Future<void> openGame(
+      WidgetTester tester, [
+      Map<String, FutureOr<String> Function()> responses = const {},
+    ]) async {
       final app = await makeTestProviderScopeApp(
         tester,
-        home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
+        home: const TvScreen(channel: TvChannel.standard, initialGame: (gameId, Side.sente)),
+        overrides: {
+          httpClientFactoryProvider: serverOverride({
+            '/$gameId/sente': () => roundJson(''),
+            '/api/tv/channels': () => _channelsJson(gameId, side: Side.sente),
+            ...responses,
+          }),
+        },
       );
       await tester.pumpWidget(app);
+    }
+
+    testWidgets('loads the game and displays a non-interactive board', (tester) async {
+      await openGame(tester);
 
       // While loading, an empty board is shown.
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
       expect(getBoardPieces(tester), isEmpty);
 
-      await loadGame(tester);
+      await waitForGame(tester);
 
       // The full position is displayed once the game loads.
-      expect(getBoardPieces(tester).length, 32);
+      expect(getBoardPieces(tester).length, 40);
       expect(find.text('Peter'), findsOneWidget);
       expect(find.text('Steven'), findsOneWidget);
 
       // The TV board is a spectator board: it must not be interactive.
-      expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isFalse);
+      expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isFalse);
     });
 
     testWidgets('updates the board when a move event is received', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-      );
-      await tester.pumpWidget(app);
-      await loadGame(tester);
+      await openGame(tester);
+      await waitForGame(tester);
 
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('7g')!, sentePawn), isTrue);
 
-      // Server broadcasts the first move (e2-e4).
-      sendServerSocketMessages(tvSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 1, "uci": "e2e4", "san": "e4", "clock": {"white": 180, "black": 180}}}',
-      ]);
+      sendServerSocketMessages(tvSocketUri, [firstPawnMove]);
+      await tester.pump();
       await tester.pump();
 
       // The board advances to the new position and stays non-interactive.
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-      expect(getBoardPieces(tester).containsKey(Square.e2), isFalse);
-      expect(getBoardLastMove(tester), const NormalMove(from: Square.e2, to: Square.e4));
-      expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isFalse);
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
+      expect(getBoardPieces(tester).containsKey(Square.parse('7g')), isFalse);
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('7g7f'));
+      expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isFalse);
+    });
+
+    testWidgets('shows the byoyomi periods the players have left', (tester) async {
+      await openGame(tester, {
+        '/$gameId/sente': () => makeRoundJson(
+          gameId,
+          '7g7f 3c3d',
+          senteUserName: 'Peter',
+          goteUserName: 'Steven',
+          clock: roundTestClock(
+            const ClockConfig(60, byoyomi: 30, periods: 3),
+            sente: const Duration(seconds: 1),
+          ),
+        ),
+      });
+      await waitForGame(tester);
+
+      Clock clockAt(Alignment alignment) {
+        final clocks = tester.widgetList<Clock>(find.byType(Clock)).toList();
+        expect(clocks, hasLength(2));
+        return alignment == .topCenter ? clocks.first : clocks.last;
+      }
+
+      expect(clockAt(.topCenter).periodsLeft, 3);
+      expect(clockAt(.bottomCenter).periodsLeft, 3);
+
+      // Sente used a period before moving.
+      sendServerSocketMessages(tvSocketUri, [
+        '{"t": "usi", "v": 1, "d": {"ply": 3, "usi": "2g2f", "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL w - 4", "clock": {"sente": 30, "gote": 60, "sPer": 2, "gPer": 0}}}',
+      ]);
+      await tester.pump();
+      await tester.pump();
+
+      expect(clockAt(.topCenter).periodsLeft, 3);
+      expect(clockAt(.bottomCenter).periodsLeft, 1);
     });
 
     testWidgets('navigates to the previous move with the bottom bar', (tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-      );
-      await tester.pumpWidget(app);
-      await loadGame(tester);
+      await openGame(tester);
+      await waitForGame(tester);
 
-      sendServerSocketMessages(tvSocketUri, [
-        '{"t": "move", "v": 1, "d": {"ply": 1, "uci": "e2e4", "san": "e4", "clock": {"white": 180, "black": 180}}}',
-      ]);
+      sendServerSocketMessages(tvSocketUri, [firstPawnMove]);
       await tester.pump();
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
+      await tester.pump();
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
 
       // Step back one move via the bottom bar.
       await tester.tap(find.byKey(const ValueKey('goto-previous')));
       await tester.pump();
 
       // The board shows the position before the move again.
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isTrue);
-      expect(getBoardPieces(tester).containsKey(Square.e4), isFalse);
-      expect(tester.widget<Chessboard>(find.byType(Chessboard)).interactive, isFalse);
+      expect(boardHasPiece(tester, Square.parse('7g')!, sentePawn), isTrue);
+      expect(getBoardPieces(tester).containsKey(Square.parse('7f')), isFalse);
+      expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).interactive, isFalse);
     });
 
-    testWidgets('catches up with the game from the full event sent after a reconnect', (
+    testWidgets('fetches the game again when the socket cannot catch up after a reconnect', (
       tester,
     ) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-      );
-      await tester.pumpWidget(app);
-      await loadGame(tester);
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isTrue);
+      var round = roundJson('');
+      await openGame(tester, {'/$gameId/sente': () => round});
+      await waitForGame(tester);
+      expect(boardHasPiece(tester, Square.parse('7g')!, sentePawn), isTrue);
 
-      // The socket was down while e4 and e5 were played: the server sends the game as it is now.
+      // The socket was down while two moves were played.
+      round = roundJson('7g7f 3c3d', socketVersion: 2);
+      sendServerSocketMessages(tvSocketUri, ['{"t": "resync"}']);
+      await waitForGame(tester);
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
+
+      // The next move follows the version of that data, with no gap.
       sendServerSocketMessages(tvSocketUri, [
-        makeFullEvent(
-          gameId,
-          'e4 e5',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          socketVersion: 2,
-        ),
+        '{"t": "usi", "v": 3, "d": {"ply": 3, "usi": "2g2f", "sfen": "lnsgkgsnl/1r5b1/pppppp1pp/6p2/9/2P4P1/PP1PPPP1P/1B5R1/LNSGKGSNL w - 4", "clock": {"sente": 180, "gote": 180, "sPer": 0, "gPer": 0}}}',
       ]);
       await tester.pump();
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
-
-      // The next move follows the version of that full event, with no gap.
-      sendServerSocketMessages(tvSocketUri, [
-        '{"t": "move", "v": 3, "d": {"ply": 3, "uci": "g1f3", "san": "Nf3", "clock": {"white": 180, "black": 180}}}',
-      ]);
       await tester.pump();
-      expect(boardHasPiece(tester, Square.f3, Piece.whiteKnight), isTrue);
+      expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isTrue);
     });
 
     testWidgets('channel TV moves on when the game ended while the socket was down', (
       tester,
     ) async {
       const nextGameId = GameId('nextGame');
-      await tester.pumpWidget(
-        await makeTestProviderScopeApp(
-          tester,
-          home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-          overrides: {
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-              (_) => FakeHttpClientFactory(
-                () => MockClient(
-                  (r) => r.url.path == '/api/tv/channels'
-                      ? mockResponse(_bestChannelJson(nextGameId), 200)
-                      : mockResponse('', 404),
-                ),
-              ),
-            ),
-          },
-        ),
-      );
-      await loadGame(tester);
+      var round = roundJson('');
+      await openGame(tester, {
+        '/$gameId/sente': () => round,
+        '/$nextGameId/gote': () =>
+            makeRoundJson(nextGameId, '', senteUserName: 'Alice', goteUserName: 'Bob'),
+        '/api/tv/channels': () => _channelsJson(nextGameId),
+      });
+      await waitForGame(tester);
       expect(find.text('Peter'), findsOneWidget);
 
       // The game ended during the outage, and the `tvSelect` that moved the channel on was lost.
-      sendServerSocketMessages(tvSocketUri, [
-        makeFullEvent(
-          gameId,
-          'e4 e5',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          socketVersion: 2,
-          status: .resign,
-        ),
-      ]);
-      await tester.pump();
-      await tester.pump(kFakeWebSocketConnectionLag);
-      await loadGame(
-        tester,
-        socketUri: watchSocketUri(nextGameId, Side.black),
-        gameId: nextGameId,
-        whiteUserName: 'Alice',
-        blackUserName: 'Bob',
-      );
+      round = roundJson('7g7f 3c3d', socketVersion: 2, status: .resign);
+      sendServerSocketMessages(tvSocketUri, ['{"t": "resync"}']);
+      await waitForGame(tester);
+      await waitForGame(tester);
       expect(find.text('Peter'), findsNothing);
       expect(find.text('Alice'), findsOneWidget);
     });
@@ -209,55 +237,27 @@ void main() {
     ) async {
       const nextGameId = GameId('nextGame');
       var lookups = 0;
-      await tester.pumpWidget(
-        await makeTestProviderScopeApp(
-          tester,
-          home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-          overrides: {
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-              (_) => FakeHttpClientFactory(
-                () => MockClient((r) {
-                  if (r.url.path != '/api/tv/channels') return mockResponse('', 404);
-                  lookups++;
-                  return mockResponse(
-                    lookups == 1
-                        ? _bestChannelJson(gameId, side: Side.white)
-                        : _bestChannelJson(nextGameId),
-                    200,
-                  );
-                }),
-              ),
-            ),
-          },
-        ),
-      );
-      await loadGame(tester);
+      var round = roundJson('');
+      await openGame(tester, {
+        '/$gameId/sente': () => round,
+        '/$nextGameId/gote': () =>
+            makeRoundJson(nextGameId, '', senteUserName: 'Alice', goteUserName: 'Bob'),
+        '/api/tv/channels': () {
+          lookups++;
+          return lookups == 1 ? _channelsJson(gameId, side: Side.sente) : _channelsJson(nextGameId);
+        },
+      });
+      await waitForGame(tester);
 
-      sendServerSocketMessages(tvSocketUri, [
-        makeFullEvent(
-          gameId,
-          'e4 e5',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          socketVersion: 2,
-          status: .resign,
-        ),
-      ]);
-      await tester.pump();
-      await tester.pump();
+      round = roundJson('7g7f 3c3d', socketVersion: 2, status: .resign);
+      sendServerSocketMessages(tvSocketUri, ['{"t": "resync"}']);
+      await waitForGame(tester);
       expect(lookups, 1);
       expect(find.text('Peter'), findsOneWidget, reason: 'the channel still features the game');
 
       await tester.pump(const Duration(seconds: 3));
       expect(lookups, 2);
-      await tester.pump(kFakeWebSocketConnectionLag);
-      await loadGame(
-        tester,
-        socketUri: watchSocketUri(nextGameId, Side.black),
-        gameId: nextGameId,
-        whiteUserName: 'Alice',
-        blackUserName: 'Bob',
-      );
+      await waitForGame(tester);
       expect(find.text('Alice'), findsOneWidget);
 
       // The new game's controller does not look any further.
@@ -265,187 +265,108 @@ void main() {
       expect(lookups, 2);
     });
 
-    testWidgets('reconnects when moves went by while the first state was being built', (
-      tester,
-    ) async {
-      final user = LightUser(id: UserId.fromUserName('nfchess13'), name: 'NFChess13');
-      final watchUri = watchSocketUri(gameId, Side.white);
-      var connections = 0;
-
+    testWidgets('asks the socket for the moves played since the game was fetched', (tester) async {
+      Uri? watchUri;
       await tester.pumpWidget(
         await makeTestProviderScopeApp(
           tester,
-          home: TvScreen(user: user, initialGame: (gameId, Side.white)),
+          home: const TvScreen(channel: TvChannel.standard, initialGame: (gameId, Side.sente)),
           overrides: {
+            httpClientFactoryProvider: serverOverride({
+              '/$gameId/sente': () => roundJson('7g7f 3c3d', socketVersion: 2),
+            }),
             webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith(
               (_) => FakeWebSocketChannelFactory((uri) {
-                if (uri.path == watchUri.path) connections++;
+                if (uri.path == tvSocketUri.path) watchUri = uri;
                 return createDefaultFakeWebSocketChannel(uri);
               }),
             ),
           },
         ),
       );
-      await tester.pump(kFakeWebSocketConnectionLag);
-      expect(connections, 1);
+      await waitForGame(tester);
 
-      // A move comes right behind the full event, while user TV loads its chat.
-      sendServerSocketMessages(watchUri, [
-        makeFullEvent(gameId, '', whiteUserName: 'Peter', blackUserName: 'Steven'),
-        '{"t": "move", "v": 1, "d": {"ply": 1, "uci": "e2e4", "san": "e4", "clock": {"white": 180, "black": 180}}}',
-      ]);
-      await tester.pump();
-      await tester.pump();
-      expect(connections, 2, reason: 'the move went by with no state to apply it to');
-
-      // The server sends the game as it is now on the new connection.
-      await tester.pump(kFakeWebSocketConnectionLag);
-      sendServerSocketMessages(watchUri, [
-        makeFullEvent(
-          gameId,
-          'e4',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          socketVersion: 1,
-        ),
-      ]);
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
+      expect(watchUri?.queryParameters['v'], '2');
     });
 
     testWidgets('loads when the app went to the background and back before the game came', (
       tester,
     ) async {
-      await tester.pumpWidget(
-        await makeTestProviderScopeApp(
-          tester,
-          home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-          overrides: {
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-              (_) => FakeHttpClientFactory(
-                () => MockClient(
-                  (r) => r.url.path == '/api/tv/channels'
-                      ? mockResponse(_bestChannelJson(gameId, side: Side.white), 200)
-                      : mockResponse('', 404),
-                ),
-              ),
-            ),
-          },
-        ),
-      );
+      final gate = Completer<void>();
+      await openGame(tester, {
+        '/$gameId/sente': () async {
+          await gate.future;
+          return roundJson('');
+        },
+      });
+      await tester.pump(const Duration(milliseconds: 10));
 
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await tester.pump();
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
+      await goToBackgroundAndBack(tester);
+      expect(getBoardPieces(tester), isEmpty);
 
-      await loadGame(tester);
+      gate.complete();
+      await waitForGame(tester);
       expect(find.text('Peter'), findsOneWidget);
-      expect(getBoardPieces(tester).length, 32);
+      expect(getBoardPieces(tester).length, 40);
     });
 
     testWidgets('recovers from a failed first load when the app comes back to the foreground', (
       tester,
     ) async {
-      await tester.pumpWidget(
-        await makeTestProviderScopeApp(
-          tester,
-          home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-          overrides: {
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-              (_) => FakeHttpClientFactory(
-                () => MockClient(
-                  (r) => r.url.path == '/api/tv/channels'
-                      ? mockResponse(_bestChannelJson(gameId, side: Side.white), 200)
-                      : mockResponse('', 404),
-                ),
-              ),
-            ),
-          },
-        ),
-      );
-
-      // The first full event cannot be read: the game fails to load, with a TypeError that riverpod
-      // never retries.
-      await tester.pump(kFakeWebSocketConnectionLag);
-      sendServerSocketMessages(tvSocketUri, ['{"t": "full", "d": []}']);
-      await tester.pump();
+      // The game cannot be read at first.
+      var round = '{}';
+      await openGame(tester, {'/$gameId/sente': () => round});
+      await waitForGame(tester);
       expect(getBoardPieces(tester), isEmpty);
 
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await tester.pump();
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-
-      await loadGame(tester);
-      // [onFocusRegained] writes the state built from the full event a frame later.
-      await tester.pump();
+      round = roundJson('');
+      await goToBackgroundAndBack(tester);
+      await waitForGame(tester);
       expect(find.text('Peter'), findsOneWidget);
-      expect(getBoardPieces(tester).length, 32);
+      expect(getBoardPieces(tester).length, 40);
     });
 
     testWidgets('loads when the app went to the background and back while reloading', (
       tester,
     ) async {
-      await tester.pumpWidget(
-        await makeTestProviderScopeApp(
-          tester,
-          home: const TvScreen(channel: TvChannel.best, initialGame: (gameId, Side.white)),
-          overrides: {
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-              (_) => FakeHttpClientFactory(
-                () => MockClient(
-                  (r) => r.url.path == '/api/tv/channels'
-                      ? mockResponse(_bestChannelJson(gameId, side: Side.white), 200)
-                      : mockResponse('', 404),
-                ),
-              ),
-            ),
-          },
-        ),
-      );
-      await loadGame(tester);
-      expect(getBoardPieces(tester).length, 32);
+      final gate = Completer<void>();
+      var fetches = 0;
+      await openGame(tester, {
+        '/$gameId/sente': () async {
+          fetches++;
+          if (fetches == 1) return roundJson('');
+          // The reload that the background interrupted answers last, with a game that is late.
+          if (fetches == 2) {
+            await gate.future;
+            return roundJson('');
+          }
+          return roundJson('7g7f', socketVersion: 1);
+        },
+      });
+      await waitForGame(tester);
+      expect(getBoardPieces(tester).length, 40);
 
-      // The reload keeps the game on screen while it waits for the full event of its connection.
       sendServerSocketMessages(tvSocketUri, ['{"t": "resync"}']);
       await tester.pump();
+      expect(fetches, 2);
 
-      // The app goes to the background before the full event comes.
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await tester.pump();
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-
-      await tester.pump(kFakeWebSocketConnectionLag);
-      sendServerSocketMessages(tvSocketUri, [
-        makeFullEvent(gameId, 'e4', whiteUserName: 'Peter', blackUserName: 'Steven'),
-      ]);
-      await tester.pump();
-      await tester.pump();
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
+      // The app goes to the background before the game comes.
+      await goToBackgroundAndBack(tester);
+      await waitForGame(tester);
+      gate.complete();
+      await waitForGame(tester);
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
     });
 
     testWidgets('drops a build that the app coming back to the foreground replaced', (
       tester,
     ) async {
-      final games = generateExportedGames(count: 1, username: 'nfchess13');
+      final games = generateExportedGames(count: 1, username: 'shogifan');
       final game = games[0];
-      final user = LightUser(id: UserId.fromUserName('nfchess13'), name: 'NFChess13');
-      final watchUri = watchSocketUri(game.id, game.youAre!);
-      // Holds user TV in [initChat], which reads the database, after its full event came.
+      final user = LightUser(id: UserId.fromUserName('shogifan'), name: 'ShogiFan');
+      final watchUri = Uri(path: '/watch/${game.id}/${game.youAre!.name}/v6');
+      var moves = '';
+      // Holds user TV in [initChat], which reads the database, after its game came.
       final databaseGate = Completer<void>();
       var connections = 0;
 
@@ -460,15 +381,16 @@ void main() {
               ref.onDispose(db.close);
               return db;
             }),
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-              (_) => FakeHttpClientFactory(
-                () => MockClient(
-                  (r) => r.url.path == '/api/user/nfchess13/current-game'
-                      ? mockResponse(_currentGameJson(game), 200)
-                      : mockResponse('', 404),
-                ),
+            httpClientFactoryProvider: serverOverride({
+              '/${game.id}/${game.youAre!.name}': () => makeRoundJson(
+                game.id,
+                moves,
+                senteUserName: 'Peter',
+                goteUserName: 'Steven',
+                socketVersion: moves.isEmpty ? 0 : 1,
               ),
-            ),
+              '/api/user/shogifan/current-game': () => _currentGameJson(game),
+            }),
             webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith(
               (_) => FakeWebSocketChannelFactory((uri) {
                 if (uri.path == watchUri.path) connections++;
@@ -478,63 +400,44 @@ void main() {
           },
         ),
       );
-      await tester.pump(kFakeWebSocketConnectionLag);
-      sendServerSocketMessages(watchUri, [
-        makeFullEvent(game.id, '', whiteUserName: 'Peter', blackUserName: 'Steven'),
-      ]);
-      await tester.pump();
-      expect(connections, 1);
+      await waitForGame(tester);
+      expect(connections, 0);
 
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-      await tester.pump();
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
-      await tester.pump();
-
-      // The build that replaced the first one gets the game as it is now.
-      await tester.pump(kFakeWebSocketConnectionLag);
-      sendServerSocketMessages(watchUri, [
-        makeFullEvent(
-          game.id,
-          'e4',
-          whiteUserName: 'Peter',
-          blackUserName: 'Steven',
-          socketVersion: 1,
-        ),
-      ]);
-      await tester.pump();
-      expect(connections, 2);
+      // The build that replaces the first one gets the game as it is now.
+      moves = '7g7f';
+      await goToBackgroundAndBack(tester);
+      await waitForGame(tester);
 
       databaseGate.complete();
       await tester.pump();
       await tester.pump();
-      await tester.pump(kFakeWebSocketConnectionLag);
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
-      expect(connections, 2, reason: 'the replaced build must not reconnect the socket');
+      await waitForGame(tester);
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
+      expect(connections, 1, reason: 'the replaced build must not connect to the socket');
     });
 
     testWidgets('user TV advances when the watched player starts a new game', (tester) async {
-      final user = LightUser(id: UserId.fromUserName('nfchess13'), name: 'NFChess13');
-      final games = generateExportedGames(count: 2, username: 'nfchess13');
+      final user = LightUser(id: UserId.fromUserName('shogifan'), name: 'ShogiFan');
+      final games = generateExportedGames(count: 2, username: 'shogifan');
       Uri? userTvWatch;
 
       await tester.pumpWidget(
         await makeTestProviderScopeApp(
           tester,
-          home: TvScreen(user: user, initialGame: (games[0].id, Side.white)),
+          home: TvScreen(user: user, initialGame: (games[0].id, Side.sente)),
           overrides: {
-            httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-              (_) => FakeHttpClientFactory(
-                () => MockClient(
-                  (r) => r.url.path == '/api/user/nfchess13/current-game'
-                      ? mockResponse(_currentGameJson(games[1]), 200)
-                      : mockResponse('', 404),
-                ),
-              ),
-            ),
+            httpClientFactoryProvider: serverOverride({
+              for (final game in games)
+                for (final side in Side.values)
+                  '/${game.id}/${side.name}': () => makeRoundJson(
+                    game.id,
+                    '',
+                    senteUserName: game.sente.user!.name,
+                    goteUserName: game.gote.user!.name,
+                    orientation: side,
+                  ),
+              '/api/user/shogifan/current-game': () => _currentGameJson(games[1]),
+            }),
             webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith(
               (_) => FakeWebSocketChannelFactory((uri) {
                 if (uri.queryParameters.containsKey('userTv')) {
@@ -546,9 +449,9 @@ void main() {
           },
         ),
       );
-      // load first game, opponent is called "Black"
-      await loadGame(tester, socketUri: watchSocketUri(games[0].id, Side.white), game: games[0]);
-      expect(find.text('Black'), findsOneWidget);
+      // load first game, opponent is called "Gote"
+      await waitForGame(tester);
+      expect(find.text('Gote'), findsOneWidget);
       expect(
         userTvWatch,
         isNotNull,
@@ -557,27 +460,23 @@ void main() {
       // server sends a resync event, which should trigger a request to the current-game endpoint and load the new game
       sendServerSocketMessages(userTvWatch!, ['{"t": "resync"}']);
       await tester.pump();
-      await tester.pump(kFakeWebSocketConnectionLag);
-      await loadGame(
-        tester,
-        socketUri: watchSocketUri(games[1].id, games[1].youAre!),
-        game: games[1],
-      );
-      // new game is loaded and opponent is called "White"
-      expect(find.text('Black'), findsNothing);
-      expect(find.text('White'), findsOneWidget);
+      await waitForGame(tester);
+      await waitForGame(tester);
+      // new game is loaded and opponent is called "Sente"
+      expect(find.text('Gote'), findsNothing);
+      expect(find.text('Sente'), findsOneWidget);
     });
   });
 }
 
 String _currentGameJson(ExportedGame game) {
-  final white = game.white.user!;
-  final black = game.black.user!;
+  final sente = game.sente.user!;
+  final gote = game.gote.user!;
   return '''
-{"id":"${game.id.value}","rated":true,"source":"lobby","variant":"standard","speed":"blitz","perf":"blitz","createdAt":0,"lastMoveAt":0,"status":"started","players":{"white":{"user":{"name":"${white.name}","id":"${white.id}"},"rating":1500},"black":{"user":{"name":"${black.name}","id":"${black.id}"},"rating":1500}},"moves":"","clock":{"initial":120,"increment":3,"totalTime":160},"lastFen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"}
+{"id":"${game.id.value}","rated":true,"source":"lobby","variant":"standard","perf":"realTime","createdAt":0,"lastMoveAt":0,"status":"started","players":{"sente":{"user":{"name":"${sente.name}","id":"${sente.id}"},"rating":1500},"gote":{"user":{"name":"${gote.name}","id":"${gote.id}"},"rating":1500}},"moves":"","clock":{"initial":120,"increment":3,"byoyomi":0,"periods":1,"totalTime":160},"lastSfen":"lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1"}
 ''';
 }
 
-String _bestChannelJson(GameId id, {Side side = Side.black}) =>
-    '{"best": {"color": "${side.name}", "gameId": "${id.value}", "rating": 2500, '
+String _channelsJson(GameId id, {Side side = Side.gote}) =>
+    '{"standard": {"color": "${side.name}", "gameId": "${id.value}", "rating": 2500, '
     '"user": {"id": "bob", "name": "Bob"}}}';

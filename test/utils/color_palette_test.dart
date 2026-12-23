@@ -144,8 +144,8 @@ void main() {
 
         final boardColors = getBoardColorScheme();
         expect(boardColors, isNotNull);
-        expect(boardColors!.darkSquare, material.Color(corePalette.secondary.get(60)));
-        expect(boardColors.lightSquare, material.Color(corePalette.primary.get(95)));
+        expect(boardColors!.board, material.Color(corePalette.primary.get(90)));
+        expect(boardColors.grid, material.Color(corePalette.primary.get(20)));
         expect(
           boardColors.lastMove.solidColor,
           material.Color(corePalette.tertiary.get(80)).withValues(alpha: 0.6),
@@ -180,10 +180,7 @@ void main() {
       expect(muiSchemeColors(schemes!.light), materialSchemeColors(expected.light));
       expect(muiSchemeColors(schemes.dark), materialSchemeColors(expected.dark));
       // the board colors still come from the core palette
-      expect(
-        getBoardColorScheme()?.darkSquare,
-        material.Color(sampleCorePalette.secondary.get(60)),
-      );
+      expect(getBoardColorScheme()?.board, material.Color(sampleCorePalette.primary.get(90)));
     });
 
     test('leaves the colors unset when the system does not provide any', () async {

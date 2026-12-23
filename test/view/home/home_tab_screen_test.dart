@@ -1,15 +1,12 @@
-import 'package:clock/clock.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/app.dart';
 import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
-import 'package:lichess_mobile/src/model/auth/auth_user.dart';
 import 'package:lichess_mobile/src/model/game/game_storage.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
-import 'package:lichess_mobile/src/view/auth/email_login_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_list_tile.dart';
 import 'package:lichess_mobile/src/view/home/games_carousel.dart';
 import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
@@ -24,7 +21,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../binding.dart';
 import '../../example_data.dart';
 import '../../mock_server_responses.dart';
-import '../../model/auth/auth_repository_test.dart';
+import '../../model/auth/fake_app_auth.dart';
 import '../../model/auth/fake_auth_storage.dart';
 import '../../model/challenge/challenge_repository_test.dart';
 import '../../network/fake_http_client_factory.dart';
@@ -54,7 +51,7 @@ void main() {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
             (ref) => FakeHttpClientFactory(
               () => MockClient((request) {
-                if (request.url.path == '/api/challenge') {
+                if (request.url.path == '/challenge') {
                   return mockResponse(challengesList, 200);
                 }
                 if (request.url.path == '/tournament/featured') {
@@ -79,7 +76,7 @@ void main() {
         tester
             .widget<SemanticIconButton>(
               find.ancestor(
-                of: find.byIcon(LichessIcons.crossed_swords),
+                of: find.byIcon(LichessIcons.challenge),
                 matching: find.byType(SemanticIconButton),
               ),
             )
@@ -96,11 +93,11 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(
-        find.textContaining('libre, no-ads, open source chess server.', findRichText: true),
+        find.textContaining('libre, no-ads, open source shogi server.', findRichText: true),
         findsOneWidget,
       );
       expect(find.text('Sign in'), findsOneWidget);
-      expect(find.text('About Lichess...'), findsOneWidget);
+      expect(find.text('About Lishogi...'), findsOneWidget);
     });
 
     testWidgets('authUser, no played game: do not show welcome screen', (tester) async {
@@ -132,7 +129,7 @@ void main() {
 
       expect(nbUserGamesRequests, 1);
       expect(find.text('Sign in'), findsNothing);
-      expect(find.text('About Lichess...'), findsNothing);
+      expect(find.text('About Lishogi...'), findsNothing);
     });
 
     testWidgets('no authUser, with stored games: shows list of recent games', (tester) async {
@@ -163,7 +160,7 @@ void main() {
       // wait for connectivity
       await tester.pumpAndSettle();
 
-      expect(find.text('About Lichess...'), findsNothing);
+      expect(find.text('About Lishogi...'), findsNothing);
       expect(find.text('Recent games'), findsOneWidget);
       expect(find.byType(GameListTile), findsNWidgets(3));
       expect(find.text('Anonymous'), findsNWidgets(3));
@@ -197,7 +194,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(nbUserGamesRequests, 1);
-      expect(find.text('About Lichess...'), findsNothing);
+      expect(find.text('About Lishogi...'), findsNothing);
       expect(find.text('Recent games'), findsOneWidget);
       expect(find.byType(GameListTile), findsNWidgets(3));
       expect(find.text('MightyNanook'), findsOneWidget);
@@ -231,7 +228,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(nbOngoingGamesRequests, 1);
-      expect(find.text('About Lichess...'), findsNothing);
+      expect(find.text('About Lishogi...'), findsNothing);
       expect(find.text('Recent games'), findsNothing);
       expect(find.text('1 game in play'), findsOneWidget);
       expect(find.byType(OngoingGameCarouselItem), findsOneWidget);
@@ -334,7 +331,7 @@ void main() {
       // wait for connectivity
       await tester.pumpAndSettle();
 
-      expect(find.text('About Lichess...'), findsNothing);
+      expect(find.text('About Lishogi...'), findsNothing);
       expect(find.text('Recent games'), findsOneWidget);
       expect(find.byType(GameListTile), findsNWidgets(3));
       expect(find.text('Anonymous'), findsNWidgets(3));
@@ -358,7 +355,7 @@ void main() {
       // wait for connectivity
       await tester.pumpAndSettle();
 
-      expect(find.text('About Lichess...'), findsNothing);
+      expect(find.text('About Lishogi...'), findsNothing);
       expect(find.text('Recent games'), findsOneWidget);
       expect(find.byType(GameListTile), findsNWidgets(3));
     });
@@ -517,10 +514,8 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      expect(find.textContaining('Lichess is down'), findsOneWidget);
+      expect(find.textContaining('Lishogi is down'), findsOneWidget);
       expect(find.textContaining('scheduled maintenance'), findsNothing);
-      // The website shows this drawing on its outage page; mirror that.
-      expect(imageAssetNames(tester), contains('assets/images/maintenance.webp'));
     });
 
     testWidgets('a 503 shows the maintenance message', (tester) async {
@@ -538,24 +533,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.textContaining('scheduled maintenance'), findsOneWidget);
-      expect(find.textContaining('Lichess is down'), findsNothing);
-      // The website's maintenance page has no drawing, only the logo.
-      expect(imageAssetNames(tester), isNot(contains('assets/images/maintenance.webp')));
-    });
-  });
-
-  group('Sign in options', () {
-    testWidgets('opens the email login screen', (tester) async {
-      final app = await makeTestProviderScope(tester, child: const Application());
-      await tester.pumpWidget(app);
-      await tester.pumpAndSettle();
-
-      await tester.tap(find.text('Sign in'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Sign in with an email'));
-      await tester.pumpAndSettle();
-
-      expect(find.byType(EmailLoginScreen), findsOneWidget);
+      expect(find.textContaining('Lishogi is down'), findsNothing);
     });
   });
 
@@ -577,8 +555,6 @@ void main() {
 
       await tester.tap(find.text('Sign in'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Sign in with the browser'));
-      await tester.pumpAndSettle();
 
       expect(find.text('Something went wrong.'), findsOneWidget);
     });
@@ -599,8 +575,6 @@ void main() {
       expect(find.text('Sign in'), findsOneWidget);
 
       await tester.tap(find.text('Sign in'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Sign in with the browser'));
       await tester.pumpAndSettle();
 
       expect(find.text('Something went wrong.'), findsNothing);
@@ -678,97 +652,5 @@ void main() {
         findsOneWidget,
       );
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS, TargetPlatform.android}));
-  });
-
-  group('Year recap banner', () {
-    const recapTitle = 'Your 2026 recap is ready!';
-
-    Future<void> pumpHome(
-      WidgetTester tester, {
-      AuthUser? authUser,
-      Map<String, Object>? defaultPreferences,
-    }) async {
-      final app = await makeTestProviderScope(
-        tester,
-        child: const Application(),
-        authUser: authUser,
-        defaultPreferences: defaultPreferences,
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-            (ref) => FakeHttpClientFactory(
-              () => MockClient((request) {
-                if (request.url.path == '/tournament/featured') {
-                  return mockResponse('{"featured":[]}', 200);
-                }
-                return mockResponse('', 200);
-              }),
-            ),
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      await tester.pumpAndSettle();
-    }
-
-    test('recap season runs from December 10 to January 5', () {
-      expect(yearRecapBannerYear(DateTime(2026, 11, 30)), isNull);
-      expect(yearRecapBannerYear(DateTime(2026, 12, kYearRecapBannerFirstDecemberDay - 1)), isNull);
-      expect(yearRecapBannerYear(DateTime(2026, 12, kYearRecapBannerFirstDecemberDay)), 2026);
-      expect(yearRecapBannerYear(DateTime(2026, 12, 31)), 2026);
-      expect(yearRecapBannerYear(DateTime(2027, 1, kYearRecapBannerLastJanuaryDay)), 2026);
-      expect(yearRecapBannerYear(DateTime(2027, 1, kYearRecapBannerLastJanuaryDay + 1)), isNull);
-    });
-
-    testWidgets('shown to a signed in user during the recap season', (tester) async {
-      await withClock(Clock.fixed(DateTime(2026, 12, 10)), () async {
-        await pumpHome(tester, authUser: fakeAuthUser);
-        expect(find.text(recapTitle), findsOneWidget);
-      });
-    });
-
-    testWidgets('promotes the previous year in January', (tester) async {
-      await withClock(Clock.fixed(DateTime(2027, 1, 3)), () async {
-        await pumpHome(tester, authUser: fakeAuthUser);
-        expect(find.text(recapTitle), findsOneWidget);
-      });
-    });
-
-    testWidgets('not shown outside the recap season', (tester) async {
-      await withClock(Clock.fixed(DateTime(2026, 12, 9)), () async {
-        await pumpHome(tester, authUser: fakeAuthUser);
-        expect(find.textContaining('recap is ready'), findsNothing);
-      });
-    });
-
-    testWidgets('not shown when signed out', (tester) async {
-      await withClock(Clock.fixed(DateTime(2026, 12, 10)), () async {
-        await pumpHome(tester);
-        expect(find.text(recapTitle), findsNothing);
-      });
-    });
-
-    testWidgets('hidden once dismissed', (tester) async {
-      await withClock(Clock.fixed(DateTime(2026, 12, 10)), () async {
-        await pumpHome(tester, authUser: fakeAuthUser);
-        expect(find.text(recapTitle), findsOneWidget);
-
-        await tester.tap(find.byTooltip('Close'));
-        await tester.pumpAndSettle();
-
-        expect(find.text(recapTitle), findsNothing);
-        expect(testBinding.sharedPreferences.getBool('${kHideYearRecapBannerPrefix}2026'), isTrue);
-      });
-    });
-
-    testWidgets('dismissing one year does not hide the next one', (tester) async {
-      await withClock(Clock.fixed(DateTime(2026, 12, 10)), () async {
-        await pumpHome(
-          tester,
-          authUser: fakeAuthUser,
-          defaultPreferences: {'${kHideYearRecapBannerPrefix}2025': true},
-        );
-        expect(find.text(recapTitle), findsOneWidget);
-      });
-    });
   });
 }

@@ -223,7 +223,7 @@ void main() {
 
         testBinding.firebaseMessaging.onMessage.add(
           const RemoteMessage(
-            data: {'lichess.type': 'gameMove', 'lichess.fullId': '9wlmxmibr9gh'},
+            data: {'lishogi.type': 'gameMove', 'lishogi.fullId': '9wlmxmibr9gh'},
             notification: RemoteNotification(
               title: 'It is your turn!',
               body: 'Dr-Alaakour played a move',
@@ -277,7 +277,7 @@ void main() {
       await startService();
 
       testBinding.firebaseMessaging.onMessage.add(
-        const RemoteMessage(data: {'lichess.type': 'gameMove', 'lichess.fullId': '9wlmxmibr9gh'}),
+        const RemoteMessage(data: {'lishogi.type': 'gameMove', 'lishogi.fullId': '9wlmxmibr9gh'}),
       );
       await Future<void>.delayed(Duration.zero);
 
@@ -289,7 +289,7 @@ void main() {
 
       testBinding.firebaseMessaging.onMessage.add(
         const RemoteMessage(
-          data: {'lichess.type': 'challengeCreate', 'lichess.challengeId': 'challenging'},
+          data: {'lishogi.type': 'challengeCreate', 'lishogi.challengeId': 'challenging'},
           notification: RemoteNotification(title: 'Challenge', body: 'Play me!'),
         ),
       );
@@ -306,7 +306,7 @@ void main() {
 
       testBinding.firebaseMessaging.onMessage.add(
         const RemoteMessage(
-          data: {'lichess.type': 'gameMove', 'lichess.fullId': '9wlmxmibr9gh'},
+          data: {'lishogi.type': 'gameMove', 'lishogi.fullId': '9wlmxmibr9gh'},
           notification: RemoteNotification(),
         ),
       );
@@ -324,7 +324,7 @@ void main() {
 
       testBinding.firebaseMessaging.onMessageOpenedApp.add(
         const RemoteMessage(
-          data: {'lichess.type': 'challengeCreate', 'lichess.challengeId': 'challenging'},
+          data: {'lishogi.type': 'challengeCreate', 'lishogi.challengeId': 'challenging'},
           notification: RemoteNotification(title: 'Challenge', body: 'Play me!'),
         ),
       );
@@ -342,7 +342,7 @@ void main() {
       final responses = collectResponses();
 
       testBinding.firebaseMessaging.onMessageOpenedApp.add(
-        const RemoteMessage(data: {'lichess.type': 'unknown'}),
+        const RemoteMessage(data: {'lishogi.type': 'unknown'}),
       );
       await Future<void>.delayed(Duration.zero);
 

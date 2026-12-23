@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,7 +10,6 @@ import 'package:lichess_mobile/src/model/chat/chat.dart';
 import 'package:lichess_mobile/src/model/chat/chat_mixin.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart' show SoundTheme;
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
@@ -77,10 +76,10 @@ class _RecordingSoundService() implements SoundService {
   }
 
   @override
-  Future<void> playCaptureSound(dynamic variant, {double? volume}) async {}
+  Future<void> playCountdown({required int secondsLeft, required int period}) async {}
 
   @override
-  Future<void> changeTheme(SoundTheme theme, {bool playSound = false}) async {}
+  Future<void> reload({required Sound preview}) async {}
 
   @override
   Future<void> release() async {}
@@ -375,14 +374,14 @@ void main() {
         overrides: {kidModeProvider: kidModeProvider.overrideWith((ref) => false)},
       );
       await _warmKidMode(container);
-      final provider = _makeProvider(initialData: _chatData([]), playerSide: Side.black);
+      final provider = _makeProvider(initialData: _chatData([]), playerSide: Side.gote);
       final notifier = container.read(provider.notifier);
       await container.read(provider.future);
 
       notifier.dispatch(
         SocketEvent(
           topic: 'message',
-          data: _msgData('Black offers draw', username: 'lichess'),
+          data: _msgData('key:xOffersDraw:gote:false', username: 'lishogi'),
         ),
       );
 
@@ -400,15 +399,15 @@ void main() {
         overrides: {kidModeProvider: kidModeProvider.overrideWith((ref) => false)},
       );
       await _warmKidMode(container);
-      // We are Black, so a White draw offer is from the opponent.
-      final provider = _makeProvider(initialData: _chatData([]), playerSide: Side.black);
+      // We are Gote, so a Sente draw offer is from the opponent.
+      final provider = _makeProvider(initialData: _chatData([]), playerSide: Side.gote);
       final notifier = container.read(provider.notifier);
       await container.read(provider.future);
 
       notifier.dispatch(
         SocketEvent(
           topic: 'message',
-          data: _msgData('White offers draw', username: 'lichess'),
+          data: _msgData('key:xOffersDraw:sente:false', username: 'lishogi'),
         ),
       );
 
@@ -429,7 +428,7 @@ void main() {
       // Start with one unread message from the opponent.
       final provider = _makeProvider(
         initialData: _chatData([_msg('hello', username: 'opponent')]),
-        playerSide: Side.white,
+        playerSide: Side.sente,
       );
       final notifier = container.read(provider.notifier);
       await container.read(provider.future);
@@ -438,7 +437,7 @@ void main() {
       notifier.dispatch(
         SocketEvent(
           topic: 'message',
-          data: _msgData('White offers draw', username: 'lichess'),
+          data: _msgData('key:xOffersDraw:sente:false', username: 'lishogi'),
         ),
       );
 
@@ -446,6 +445,27 @@ void main() {
       expect(state.chatState!.messages.length, 2);
       // The existing unread from the opponent must not be cleared.
       expect(state.chatState!.unreadMessages, 1);
+    });
+
+    test('does not count the messages of the server that are about no side', () async {
+      final container = await makeContainer(
+        overrides: {kidModeProvider: kidModeProvider.overrideWith((ref) => false)},
+      );
+      await _warmKidMode(container);
+      final provider = _makeProvider(initialData: _chatData([]), playerSide: Side.sente);
+      final notifier = container.read(provider.notifier);
+      await container.read(provider.future);
+
+      notifier.dispatch(
+        SocketEvent(
+          topic: 'message',
+          data: _msgData('key:takebackPropositionSent::false', username: 'lishogi'),
+        ),
+      );
+
+      final state = container.read(provider).requireValue;
+      expect(state.chatState!.messages.length, 1);
+      expect(state.chatState!.unreadMessages, 0);
     });
 
     test('ignores non-message topics', () async {

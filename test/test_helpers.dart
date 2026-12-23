@@ -1,5 +1,4 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -7,6 +6,7 @@ import 'package:http/http.dart' as http;
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassScrollEdgeEffect;
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 const double _kTestScreenWidth = 390.0;
 const double _kTestScreenHeight = 844.0;
@@ -93,10 +93,10 @@ Future<void> meetsTapTargetGuideline(WidgetTester tester) async {
   }
 }
 
-/// Finds either an interactive [Chessboard] or a [StaticChessboard].
-Finder _anyBoard() => find.byWidgetPredicate((w) => w is Chessboard || w is StaticChessboard);
+/// Finds either an interactive [Shogiboard] or a [StaticShogiboard].
+Finder _anyBoard() => find.byWidgetPredicate((w) => w is Shogiboard || w is StaticShogiboard);
 
-/// Returns the pieces of the first [Chessboard] or [StaticChessboard] found in the widget tree.
+/// Returns the pieces of the first [Shogiboard] or [StaticShogiboard] found in the widget tree.
 ///
 /// Throws a [StateError] if no [PiecesPainter] is found.
 Map<Square, Piece> getBoardPieces(WidgetTester tester) {
@@ -110,7 +110,7 @@ Map<Square, Piece> getBoardPieces(WidgetTester tester) {
   throw StateError('PiecesPainter not found');
 }
 
-/// Returns the [HighlightsPainter] of the first [Chessboard] or [StaticChessboard] found in the widget tree.
+/// Returns the [HighlightsPainter] of the first [Shogiboard] or [StaticShogiboard] found in the widget tree.
 ///
 /// Throws a [StateError] if no [HighlightsPainter] is found.
 HighlightsPainter findBoardHighlightPainter(WidgetTester tester) {
@@ -129,7 +129,7 @@ bool boardHasPiece(WidgetTester tester, Square square, Piece piece) {
   return getBoardPieces(tester)[square] == piece;
 }
 
-/// Returns the valid moves set currently highlighted on the interactive chessboard.
+/// Returns the valid moves set currently highlighted on the interactive board.
 Set<Square> getBoardValidMoves(WidgetTester tester) {
   return findBoardHighlightPainter(tester).interactionNotifier.moveDests;
 }
@@ -139,70 +139,116 @@ Square? getBoardSelectedSquare(WidgetTester tester) {
   return findBoardHighlightPainter(tester).interactionNotifier.selected;
 }
 
-/// Returns the last move currently highlighted on the chessboard, or null if no last move is highlighted.
-Move? getBoardLastMove(WidgetTester tester) {
+/// Returns the last move currently highlighted on the board, or null if no last move is highlighted.
+MoveOrDrop? getBoardLastMove(WidgetTester tester) {
   return findBoardHighlightPainter(tester).interactionNotifier.lastMove;
 }
 
 /// Returns true if the board has a premove highlight set for [move].
-bool boardHasPremove(WidgetTester tester, Move move) {
+bool boardHasPremove(WidgetTester tester, MoveOrDrop move) {
   final p = findBoardHighlightPainter(tester);
   return p.interactionNotifier.premove != null &&
       switch (move) {
         NormalMove(:final from, :final to) =>
-          p.interactionNotifier.premove!.hasSquare(from) &&
-              p.interactionNotifier.premove!.hasSquare(to),
-        DropMove(:final to) => p.interactionNotifier.premove!.hasSquare(to),
+          p.interactionNotifier.premove!.squares.contains(from) &&
+              p.interactionNotifier.premove!.squares.contains(to),
+        DropMove(:final to) => p.interactionNotifier.premove!.to == to,
       };
 }
 
-/// Returns the offset of a square on a board defined by [Rect].
-Offset squareOffset(Square square, Rect boardRect, {Side orientation = Side.white}) {
-  final squareSize = boardRect.width / 8;
-
-  final dx = (orientation == Side.white ? square.file.value : 7 - square.file.value) * squareSize;
-  final dy = (orientation == Side.white ? 7 - square.rank.value : square.rank.value) * squareSize;
-
-  return Offset(dx + boardRect.left + squareSize / 2, dy + boardRect.top + squareSize / 2);
+/// Returns the offset of a square on a board defined by [boardRect].
+Offset squareOffset(Square square, Rect boardRect, {Side orientation = Side.sente}) {
+  final geometry = ShogiboardGeometry(
+    dimensions: dimensions(Rule.shogi),
+    width: boardRect.width,
+    orientation: orientation,
+  );
+  return boardRect.topLeft + geometry.squareRect(square).center;
 }
 
-/// Plays a move on the board.
+/// Plays a move on the board, from and to squares like `7g`.
+///
+/// If the move can promote the piece, the user must choose: see [choosePromotion].
 Future<void> playMove(
   WidgetTester tester,
   String from,
   String to, {
   Rect? boardRect,
-  Side orientation = Side.white,
+  Side orientation = Side.sente,
 }) async {
-  final rect = boardRect ?? tester.getRect(find.byType(Chessboard));
-  await tester.tapAt(squareOffset(Square.fromName(from), rect, orientation: orientation));
+  final rect = boardRect ?? tester.getRect(find.byType(Shogiboard));
+  await tester.tapAt(squareOffset(Square.parse(from)!, rect, orientation: orientation));
   await tester.pump();
-  await tester.tapAt(squareOffset(Square.fromName(to), rect, orientation: orientation));
+  await tester.tapAt(squareOffset(Square.parse(to)!, rect, orientation: orientation));
   await tester.pump();
 }
 
-/// Plays a drop move on the board.
-Future<void> playDropMove(
+/// Touches the promoted or the unpromoted piece shown over the destination [to] of a move.
+Future<void> choosePromotion(
+  WidgetTester tester,
+  String to, {
+  required bool promote,
+  Side orientation = Side.sente,
+}) async {
+  final rect = tester.getRect(find.byType(Shogiboard));
+  final square = Square.parse(to)!;
+  final squareHeight = rect.height / dimensions(Rule.shogi).ranks;
+  final promoted = squareOffset(square, rect, orientation: orientation);
+  // The unpromoted piece is on the square nearer to the middle of the board.
+  final direction = promoted.dy < rect.center.dy ? 1 : -1;
+  await tester.tapAt(promote ? promoted : promoted.translate(0, direction * squareHeight));
+  await tester.pump();
+}
+
+/// The center of the place of [role] in the hand of [side].
+Offset handPieceOffset(WidgetTester tester, Side side, Role role, {Side orientation = Side.sente}) {
+  final hand = find.byWidgetPredicate((widget) => widget is ShogiHand && widget.side == side);
+  final rect = tester.getRect(hand);
+  final roles = handRoles(Rule.shogi);
+  final isHorizontal = rect.width > rect.height;
+  // The strongest pieces are on the right, or next to the middle of the screen.
+  final isReversed = isHorizontal || side != orientation;
+  final index = isReversed ? roles.length - 1 - roles.indexOf(role) : roles.indexOf(role);
+  final position = (index + 0.5) / roles.length;
+  return isHorizontal
+      ? Offset(rect.left + position * rect.width, rect.center.dy)
+      : Offset(rect.center.dx, rect.top + position * rect.height);
+}
+
+/// Drops a piece of the hand of [side] on the square [to].
+Future<void> playDrop(
   WidgetTester tester,
   Side side,
   Role role,
   String to, {
-  Rect? boardRect,
-  Side orientation = Side.white,
+  Side orientation = Side.sente,
 }) async {
-  final rect = boardRect ?? tester.getRect(find.byType(Chessboard));
-  final targetOffset = squareOffset(Square.fromName(to), rect, orientation: orientation);
-  final fromOffset = tester.getCenter(find.byKey(ValueKey('pocket-${side.name}${role.name}')));
-  await tester.dragFrom(fromOffset, targetOffset - fromOffset);
-  await tester.pumpAndSettle();
+  await tester.tapAt(handPieceOffset(tester, side, role, orientation: orientation));
+  await tester.pump();
+  final rect = tester.getRect(find.byType(Shogiboard));
+  await tester.tapAt(squareOffset(Square.parse(to)!, rect, orientation: orientation));
+  await tester.pump();
 }
 
-/// The asset names of every [Image] currently rendered.
-Iterable<String> imageAssetNames(WidgetTester tester) => tester
-    .widgetList<Image>(find.byType(Image))
-    .map((image) => image.image)
-    .whereType<AssetImage>()
-    .map((provider) => provider.assetName);
+/// The center of [square] on the board editor.
+Offset editorSquareOffset(WidgetTester tester, String square, {Side orientation = Side.sente}) =>
+    squareOffset(
+      Square.parse(square)!,
+      tester.getRect(find.byType(ShogiboardEditor)),
+      orientation: orientation,
+    );
+
+/// Drags a piece of the board editor from a square like `7g` to another one.
+Future<void> dragEditorPiece(
+  WidgetTester tester,
+  String from,
+  String to, {
+  Side orientation = Side.sente,
+}) async {
+  final start = editorSquareOffset(tester, from, orientation: orientation);
+  await tester.dragFrom(start, editorSquareOffset(tester, to, orientation: orientation) - start);
+  await tester.pumpAndSettle();
+}
 
 void mockClipboard(String text) {
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger.setMockMethodCallHandler(

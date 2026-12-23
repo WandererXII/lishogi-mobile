@@ -75,7 +75,7 @@ Future<ProviderContainer> pumpTermination(
 }
 
 Future<void> enterCredentials(WidgetTester tester) async {
-  await tester.enterText(find.widgetWithText(TextFormField, 'Username'), 'test');
+  await tester.enterText(find.widgetWithText(TextFormField, 'User Name'), 'test');
   await tester.enterText(find.widgetWithText(TextFormField, 'Password'), 'secret');
   await tester.pump();
 }
@@ -101,13 +101,13 @@ Future<void> submitFromKeyboard(WidgetTester tester, String label) async {
 void main() {
   group('close', () {
     for (final (field, label, message) in const [
-      ('username', 'Username', 'Invalid username or password'),
+      ('username', 'User Name', 'Invalid username or password'),
       ('passwd', 'Password', 'Incorrect password'),
       ('token', 'Authentication code', 'Invalid authentication code'),
     ]) {
       testWidgets('maps the $field error to the $label field', (tester) async {
         final container = await pumpTermination(tester, (request) {
-          if (request.url.path == '/account/close') {
+          if (request.url.path == '/account/closeConfirm') {
             return mockResponse(
               jsonEncode({
                 field: ['Invalid value'],
@@ -139,7 +139,7 @@ void main() {
     ]) {
       testWidgets('shows feedback for HTTP $status with body "$body"', (tester) async {
         await pumpTermination(tester, (request) {
-          if (request.url.path == '/account/close') {
+          if (request.url.path == '/account/closeConfirm') {
             return mockResponse(body, status);
           }
           return mockResponse('', 404);
@@ -159,7 +159,7 @@ void main() {
     ) async {
       final requests = <http.Request>[];
       await pumpTermination(tester, (request) {
-        if (request.url.path == '/account/close') {
+        if (request.url.path == '/account/closeConfirm') {
           requests.add(request);
           return mockResponse('{"token":["Invalid code"]}', 400);
         }
@@ -192,7 +192,7 @@ void main() {
         final requests = <http.Request>[];
         final container = await pumpTermination(tester, (request) {
           requests.add(request);
-          if (request.url.path == '/account/close') {
+          if (request.url.path == '/account/closeConfirm') {
             return mockResponse('', 200);
           }
           if (request.method == 'DELETE' && request.url.path == '/api/token') {
@@ -227,7 +227,7 @@ void main() {
         expect(find.text('Settings'), findsNothing);
         expect(find.text('This account is closed.'), findsOneWidget);
         expect(find.byType(AccountTerminationScreen), findsNothing);
-        expect(requests.where((r) => r.url.path == '/account/close'), hasLength(1));
+        expect(requests.where((r) => r.url.path == '/account/closeConfirm'), hasLength(1));
         expect(requests.where((r) => r.method == 'DELETE' && r.url.path == '/api/token'), isEmpty);
       },
     );
@@ -235,7 +235,7 @@ void main() {
     testWidgets('leaving the screen while the close is pending still signs out', (tester) async {
       final response = Completer<http.Response>();
       final container = await pumpTermination(tester, (request) {
-        if (request.url.path == '/account/close') return response.future;
+        if (request.url.path == '/account/closeConfirm') return response.future;
         return mockResponse('', 404);
       });
       final authSubscription = container.listen(authControllerProvider, (_, _) {});
@@ -258,7 +258,7 @@ void main() {
 
     testWidgets('cancelling the confirmation keeps the field errors', (tester) async {
       await pumpTermination(tester, (request) {
-        if (request.url.path == '/account/close') {
+        if (request.url.path == '/account/closeConfirm') {
           return mockResponse('{"passwd":["Incorrect"]}', 400);
         }
         return mockResponse('', 404);
@@ -284,14 +284,14 @@ void main() {
     testWidgets('kid mode does not hide the close account form', (tester) async {
       await pumpTermination(tester, (_) => mockResponse('', 404), kidMode: true);
 
-      expect(find.widgetWithText(TextFormField, 'Username'), findsOneWidget);
+      expect(find.widgetWithText(TextFormField, 'User Name'), findsOneWidget);
       expect(find.widgetWithText(TextFormField, 'Password'), findsOneWidget);
       expect(find.text('Your account is managed and cannot be closed.'), findsNothing);
     });
 
     testWidgets('a managed-account 404 shows the managed-account message', (tester) async {
       final container = await pumpTermination(tester, (request) {
-        if (request.url.path == '/account/close') {
+        if (request.url.path == '/account/closeConfirm') {
           return mockResponse('', 404);
         }
         return mockResponse('', 404);
@@ -309,7 +309,7 @@ void main() {
     testWidgets('password keyboard submission cannot confirm an incomplete form', (tester) async {
       var requests = 0;
       await pumpTermination(tester, (request) {
-        if (request.url.path == '/account/close') requests++;
+        if (request.url.path == '/account/closeConfirm') requests++;
         return mockResponse('', 400);
       });
 
@@ -322,7 +322,7 @@ void main() {
       expect(find.text('Yes'), findsNothing);
       expect(requests, 0);
 
-      await tester.enterText(find.widgetWithText(TextFormField, 'Username'), 'test');
+      await tester.enterText(find.widgetWithText(TextFormField, 'User Name'), 'test');
       await tester.enterText(find.widgetWithText(TextFormField, 'Password'), '');
       await submitFromKeyboard(tester, 'Password');
       expect(find.text('Yes'), findsNothing);
@@ -335,7 +335,7 @@ void main() {
         final response = Completer<http.Response>();
         var requests = 0;
         await pumpTermination(tester, (request) {
-          if (request.url.path == '/account/close') {
+          if (request.url.path == '/account/closeConfirm') {
             requests++;
             if (tokenRequired && requests == 1) {
               return mockResponse('{"token":["Required"]}', 400);

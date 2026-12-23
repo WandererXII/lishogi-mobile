@@ -9,7 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// The binding instance used in tests.
 TestLichessBinding get testBinding => LichessBinding.instance as TestLichessBinding;
 
-/// Lichess binding for testing.
+/// Binding for testing.
 class TestLichessBinding() extends LichessBinding {
   /// Initialize the binding if necessary, and ensure it is a [TestLichessBinding].
   ///
@@ -72,10 +72,14 @@ class TestLichessBinding() extends LichessBinding {
     _firebaseMessaging = null;
     _sharedPreferences = null;
     numAppStarts = 1;
+    hasFirebase = true;
   }
 
   FakeFirebaseCrashlytics? _firebaseCrashlytics;
   FakeFirebaseMessaging? _firebaseMessaging;
+
+  @override
+  bool hasFirebase = true;
 
   @override
   Future<void> initializeFirebase() async {}

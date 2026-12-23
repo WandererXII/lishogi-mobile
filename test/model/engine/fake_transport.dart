@@ -5,62 +5,55 @@ import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_transport.dart';
 
-/// The `option` declarations a Stockfish-like engine prints during its `uci` handshake.
+/// The `option` declarations Fairy-Stockfish prints during its `usi` handshake.
 ///
 /// Only the ones the app ever sets, which are the only ones option hygiene has to put back.
 const kFakeOptionDeclarations = [
-  'option name Threads type spin default 1 min 1 max 1024',
-  'option name Hash type spin default 16 min 1 max 33554432',
-  'option name MultiPV type spin default 1 min 1 max 256',
-  'option name Skill Level type spin default 20 min -20 max 20',
-  'option name UCI_Chess960 type check default false',
-  'option name UCI_Variant type combo default chess var chess var crazyhouse var atomic',
+  'option name Threads type spin default 1 min 1 max 512',
+  'option name USI_Hash type spin default 16 min 1 max 33554432',
+  'option name USI_MultiPV type spin default 1 min 1 max 500',
+  'option name Skill_Level type spin default 20 min -20 max 20',
+  'option name USI_Variant type combo default shogi var chess var minishogi var shogi',
 ];
 
-/// The `option` declarations LC0 prints during its `uci` handshake, as far as the app cares.
-///
-/// Two differences from [kFakeOptionDeclarations] carry the whole point: there is **no `Hash`**,
-/// and there is no `Temperature` — LC0 accepts that one by name but declares it "pro only", so it
-/// never reaches the handshake.
-const kFakeLc0OptionDeclarations = [
-  'option name Threads type spin default 2 min 1 max 128',
+/// What the plugin has read from the engine before it hands it over: it starts it in UCI, in which
+/// the options have other names.
+const _uciHandshake = [
+  'Fairy-Stockfish 14 by Fabian Fichter',
+  'id name Fairy-Stockfish 14',
+  'option name Hash type spin default 16 min 1 max 33554432',
   'option name MultiPV type spin default 1 min 1 max 500',
-  'option name WeightsFile type string default <autodiscover>',
-  'option name MinibatchSize type spin default 256 min 1 max 1024',
-  'option name UCI_Chess960 type check default false',
+  'option name Skill Level type spin default 20 min -20 max 20',
+  'option name UCI_Variant type combo default chess var chess var minishogi var shogi',
+  'uciok',
 ];
 
 /// An [EngineTransport] that records what was sent to it and lets a test answer by hand.
 ///
-/// This is the seam for testing the UCI protocol itself: no plugin, no isolates, no engine — just
-/// the lines in and the lines out.
+/// This is the seam for testing the USI protocol itself: no plugin, no isolates, no engine — just
+/// the lines in and the lines out. Only the `usi` handshake is answered by itself.
 class FakeTransport({
-  @override final EngineSpec spec = const StockfishSpec.light(),
-  List<String> startupLines = const [
-    'Stockfish 19 by the Stockfish developers',
-    'id name Stockfish 19',
-    ...kFakeOptionDeclarations,
-    'uciok',
-  ],
+  @override final EngineSpec spec = const StockfishSpec.fairy(),
+
+  /// The options the engine declares in its `usi` handshake.
+  final List<String> optionDeclarations = kFakeOptionDeclarations,
 }) implements EngineTransport {
   this {
-    _pending.addAll(startupLines);
     _controller.onListen = () {
       if (_replayed) return;
       _replayed = true;
-      for (final line in _pending) {
-        _controller.add(line);
-      }
-      _pending.clear();
+      _uciHandshake.forEach(_controller.add);
     };
   }
 
-  /// Every command the engine was sent, in order.
+  /// How many times the engine was asked to speak USI.
+  int usiHandshakeCount = 0;
+
+  /// Every command the engine was sent after the handshake, in order.
   final List<String> commands = [];
 
   final _controller = StreamController<String>.broadcast();
   final _death = Completer<EngineFailure?>();
-  final _pending = <String>[];
   bool _replayed = false;
 
   /// The commands sent since the last [takeCommands].
@@ -102,6 +95,11 @@ class FakeTransport({
   @override
   void send(String command) {
     if (isDead) return;
+    if (command == 'usi') {
+      usiHandshakeCount++;
+      ['id name Fairy-Stockfish 14', ...optionDeclarations, 'usiok'].forEach(emit);
+      return;
+    }
     commands.add(command);
   }
 

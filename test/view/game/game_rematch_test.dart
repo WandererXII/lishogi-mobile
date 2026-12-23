@@ -1,8 +1,10 @@
 import 'dart:convert';
 
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -13,45 +15,34 @@ import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../model/game/round_example_data.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
-/// A finished game viewed as white, with configurable correspondence/real-time mode
+/// The round of a finished game viewed as sente, with configurable correspondence/real-time mode
 /// and opponent `onGame` flag.
-String finishedGameFullEvent({required bool opponentOnGame, bool isCorrespondence = true}) =>
-    '''
-{
-  "t": "full",
-  "d": {
-    "game": {
-      "id": "qVChCOTc",
-      "variant": {"key": "standard", "name": "Standard", "short": "Std"},
-      "speed": "${isCorrespondence ? 'correspondence' : 'blitz'}",
-      "perf": "${isCorrespondence ? 'correspondence' : 'blitz'}",
-      "rated": false,
-      "source": "lobby",
-      "status": {"id": 31, "name": "resign"},
-      "winner": "white",
-      "createdAt": 1685698678928,
-      "pgn": "e4 e5"
-    },
-    ${isCorrespondence ? '' : '"clock": {"running": false, "initial": 180, "increment": 2, "white": 150, "black": 140},'}
-    "white": {
-      "user": {"name": "Homer", "id": "homer"},
-      "rating": 1500,
-      "onGame": true
-    },
-    "black": {
-      "user": {"name": "Moe", "id": "moe"},
-      "rating": 1500,
-      "onGame": $opponentOnGame
-    },
-    "youAre": "white",
-    "socket": 0
-  }
-}
-''';
+String finishedGameJson({required bool opponentOnGame, bool isCorrespondence = true}) =>
+    makeRoundJson(
+      const GameId('qVChCOTc'),
+      '7g7f 3c3d',
+      senteUserName: 'Homer',
+      goteUserName: 'Moe',
+      youAre: Side.sente,
+      status: .resign,
+      winner: Side.sente,
+      clock: isCorrespondence
+          ? null
+          : roundTestClock(
+              const ClockConfig(180, increment: 2),
+              sente: const Duration(seconds: 150),
+              gote: const Duration(seconds: 140),
+            ),
+      correspondenceClock: isCorrespondence
+          ? (sente: const Duration(days: 1), gote: const Duration(days: 1), daysPerTurn: 1)
+          : null,
+      gote: {'onGame': opponentOnGame},
+    );
 
 String rematchOfferEvent(String? side, {int version = 1}) => jsonEncode({
   'v': version,
@@ -68,10 +59,12 @@ void main() {
   /// [rematchStatus] for the rematch-of endpoint.
   ({MockClient client, List<String> requestedPaths}) makeRecordingClient({
     int rematchStatus = 200,
+    required String round,
   }) {
     final requestedPaths = <String>[];
     final client = MockClient((request) async {
       requestedPaths.add('${request.method} ${request.url.path}');
+      if (request.url.path == '/$testGameFullId') return await mockResponse(round, 200);
       if (request.url.path == rematchPath) {
         return rematchStatus == 200
             ? http.Response('{"ok":true}', 200)
@@ -87,8 +80,6 @@ void main() {
     WidgetTester tester, {
     required MockClient client,
     required List<String> requestedPaths,
-    required bool opponentOnGame,
-    bool isCorrespondence = true,
     WebSocketChannelFactory? webSocketChannelFactory,
   }) async {
     final app = await makeTestProviderScopeApp(
@@ -105,12 +96,8 @@ void main() {
       },
     );
     await tester.pumpWidget(app);
+    await tester.pump(const Duration(milliseconds: 10));
     await tester.pump(kFakeWebSocketConnectionLag);
-
-    sendServerSocketMessages(testGameSocketUri, [
-      finishedGameFullEvent(opponentOnGame: opponentOnGame, isCorrespondence: isCorrespondence),
-    ]);
-    await tester.pump();
     return requestedPaths;
   }
 
@@ -119,7 +106,9 @@ void main() {
     WidgetTester tester, {
     bool isCorrespondence = false,
   }) async {
-    final (:client, :requestedPaths) = makeRecordingClient();
+    final (:client, :requestedPaths) = makeRecordingClient(
+      round: finishedGameJson(opponentOnGame: true, isCorrespondence: isCorrespondence),
+    );
     final sentSocket = <String>[];
     final factory = ListenableFakeWebSocketChannelFactory(createDefaultFakeWebSocketChannel);
     final sub = factory.outgoingMessages(testGameSocketUri).listen((msg) {
@@ -134,8 +123,6 @@ void main() {
       tester,
       client: client,
       requestedPaths: requestedPaths,
-      opponentOnGame: true,
-      isCorrespondence: isCorrespondence,
       webSocketChannelFactory: factory,
     );
 
@@ -148,13 +135,10 @@ void main() {
 
   group('Correspondence rematch (offline opponent)', () {
     testWidgets('result dialog enables the rematch button and posts a challenge', (tester) async {
-      final (:client, :requestedPaths) = makeRecordingClient();
-      await pumpFinishedGame(
-        tester,
-        client: client,
-        requestedPaths: requestedPaths,
-        opponentOnGame: false,
+      final (:client, :requestedPaths) = makeRecordingClient(
+        round: finishedGameJson(opponentOnGame: false),
       );
+      await pumpFinishedGame(tester, client: client, requestedPaths: requestedPaths);
 
       // The result dialog is shown after kGameEndDialogDelay, then its buttons
       // activate after a further second.
@@ -176,13 +160,11 @@ void main() {
     });
 
     testWidgets('result dialog shows an error snackbar when the challenge fails', (tester) async {
-      final (:client, :requestedPaths) = makeRecordingClient(rematchStatus: 400);
-      await pumpFinishedGame(
-        tester,
-        client: client,
-        requestedPaths: requestedPaths,
-        opponentOnGame: false,
+      final (:client, :requestedPaths) = makeRecordingClient(
+        round: finishedGameJson(opponentOnGame: false),
+        rematchStatus: 400,
       );
+      await pumpFinishedGame(tester, client: client, requestedPaths: requestedPaths);
 
       await tester.pump(kGameEndDialogDelay);
       await tester.pump(const Duration(seconds: 1));
@@ -197,13 +179,11 @@ void main() {
     testWidgets('game menu posts a challenge and shows an error snackbar on failure', (
       tester,
     ) async {
-      final (:client, :requestedPaths) = makeRecordingClient(rematchStatus: 400);
-      await pumpFinishedGame(
-        tester,
-        client: client,
-        requestedPaths: requestedPaths,
-        opponentOnGame: false,
+      final (:client, :requestedPaths) = makeRecordingClient(
+        round: finishedGameJson(opponentOnGame: false),
+        rematchStatus: 400,
       );
+      await pumpFinishedGame(tester, client: client, requestedPaths: requestedPaths);
 
       // Let the auto result dialog appear, then pop it to reach the bottom bar
       // menu underneath.
@@ -229,13 +209,10 @@ void main() {
 
   group('Correspondence rematch (online opponent)', () {
     testWidgets('rematch uses the socket path and does not post a challenge', (tester) async {
-      final (:client, :requestedPaths) = makeRecordingClient();
-      await pumpFinishedGame(
-        tester,
-        client: client,
-        requestedPaths: requestedPaths,
-        opponentOnGame: true,
+      final (:client, :requestedPaths) = makeRecordingClient(
+        round: finishedGameJson(opponentOnGame: true),
       );
+      await pumpFinishedGame(tester, client: client, requestedPaths: requestedPaths);
 
       await tester.pump(kGameEndDialogDelay);
       await tester.pump(const Duration(seconds: 1));
@@ -255,7 +232,7 @@ void main() {
     testWidgets('shows Accept and Decline rematch and sends rematch-yes on accept', (tester) async {
       final (:sentSocket, requestedPaths: _) = await pumpDismissedFinishedGame(tester);
 
-      sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('black')]);
+      sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('gote')]);
       await tester.pumpAndSettle();
 
       await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
@@ -274,7 +251,7 @@ void main() {
     testWidgets('sends rematch-no on decline', (tester) async {
       final (:sentSocket, requestedPaths: _) = await pumpDismissedFinishedGame(tester);
 
-      sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('black')]);
+      sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('gote')]);
       await tester.pumpAndSettle();
 
       await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
@@ -295,10 +272,10 @@ void main() {
         );
 
         sendServerSocketMessages(testGameSocketUri, [
-          rematchOfferEvent('black'),
+          rematchOfferEvent('gote'),
           jsonEncode({
             't': 'crowd',
-            'd': {'white': true, 'black': false},
+            'd': {'sente': true, 'gote': false},
           }),
         ]);
         await tester.pumpAndSettle();
@@ -326,7 +303,7 @@ void main() {
         final showResultFinder = find.widgetWithIcon(BottomBarButton, Icons.info_outline);
         expect(tester.widget<BottomBarButton>(showResultFinder).highlighted, isFalse);
 
-        sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('black', version: 1)]);
+        sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('gote', version: 1)]);
         await tester.pumpAndSettle();
         expect(tester.widget<BottomBarButton>(showResultFinder).highlighted, isTrue);
 
@@ -334,7 +311,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(tester.widget<BottomBarButton>(showResultFinder).highlighted, isFalse);
 
-        sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('black', version: 3)]);
+        sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('gote', version: 3)]);
         await tester.pumpAndSettle();
         expect(tester.widget<BottomBarButton>(showResultFinder).highlighted, isTrue);
 

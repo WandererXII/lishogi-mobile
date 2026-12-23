@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
@@ -14,7 +14,7 @@ import '../test_provider_scope.dart';
 
 const _gameId = GameId('abcdefgh');
 
-const _moves = 'e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4';
+const _moves = '7g7f 3c3d 2g2f 8c8d 2f2e 8d8e 8h7g 4a3b';
 
 /// Remaining clock after each of the [_moves], in centiseconds.
 const _clocks = [12000, 12000, 11800, 11700, 11500, 11000, 11300, 10600];
@@ -28,16 +28,15 @@ Future<Widget> makeTestApp(WidgetTester tester, {List<int> clocks = _clocks}) {
   "rated": true,
   "source": "lobby",
   "variant": "standard",
-  "speed": "bullet",
-  "perf": "bullet",
+  "perf": "realTime",
   "createdAt": 1706185945680,
   "lastMoveAt": 1706186170504,
   "status": "resign",
   "players": {
-    "white": {"user": {"name": "veloce", "id": "veloce"}, "rating": 1789},
-    "black": {"user": {"name": "chabrot", "id": "chabrot"}, "rating": 1810}
+    "sente": {"user": {"name": "veloce", "id": "veloce"}, "rating": 1789},
+    "gote": {"user": {"name": "chabrot", "id": "chabrot"}, "rating": 1810}
   },
-  "winner": "white",
+  "winner": "sente",
   "moves": "$_moves",
   ${clocks.isEmpty ? '' : '"clocks": [${clocks.join(',')}],'}
   "clock": {"initial": 120, "increment": 1, "totalTime": 160}
@@ -50,7 +49,7 @@ Future<Widget> makeTestApp(WidgetTester tester, {List<int> clocks = _clocks}) {
   return makeTestProviderScopeApp(
     tester,
     home: const AnalysisScreen(
-      options: AnalysisOptions.archivedGame(orientation: Side.white, gameId: _gameId),
+      options: AnalysisOptions.archivedGame(orientation: Side.sente, gameId: _gameId),
     ),
     overrides: {
       httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
@@ -107,13 +106,13 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(tester.widget<MoveTimesChart>(find.byType(MoveTimesChart)).params.currentNodePly, 4);
-      // Black's 4th ply: 12000 centis left after their previous move, 11700 after this one, plus
+      // Gote's 4th ply: 12000 centis left after their previous move, 11700 after this one, plus
       // the 1s increment. A whole move time is shown without decimals.
       expect(find.text('4 seconds'), findsOneWidget);
     });
 
     testWidgets('shows the decimals of a move time that is not whole seconds', (tester) async {
-      // Same as [_clocks], but black's 4th ply leaves 11712 centis: 12000 - 11712, plus the 1s
+      // Same as [_clocks], but gote's 4th ply leaves 11712 centis: 12000 - 11712, plus the 1s
       // increment, is 3.88 seconds.
       await tester.pumpWidget(
         await makeTestApp(

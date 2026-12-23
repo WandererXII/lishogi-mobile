@@ -18,7 +18,7 @@ void main() {
     testWidgets('Scrolling down loads next page', (WidgetTester tester) async {
       final requestedPages = <int>[];
       final mockClient = MockClient((request) {
-        if (request.url.path == '/study/all/hot') {
+        if (request.url.path == '/study/all/all/hot') {
           requestedPages.add(int.parse(request.url.queryParameters['page']!));
 
           if (request.url.queryParameters['page'] == '1') {
@@ -61,7 +61,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/study/all/hot') {
+        if (request.url.path == '/study/all/all/hot') {
           return mockResponse(kStudyAllHotPage1Response, 200);
         }
         return mockResponse('', 404);
@@ -106,7 +106,8 @@ void main() {
       final requestedUrls = <String>[];
       final mockClient = MockClient((request) {
         requestedUrls.add(request.url.toString());
-        if (request.url.path == '/study/all/hot' && request.url.queryParameters['page'] == '1') {
+        if (request.url.path == '/study/all/all/hot' &&
+            request.url.queryParameters['page'] == '1') {
           return mockResponse(kStudyAllHotPage1Response, 200);
         } else if (request.url.path == '/study/search') {
           if (request.url.queryParameters['q'] == 'Magnus') {
@@ -181,15 +182,15 @@ void main() {
       expect(find.textContaining('tom-anders'), findsOneWidget);
 
       expect(requestedUrls, [
-        'https://lichess.dev/study/all/hot?page=1',
-        'https://lichess.dev/study/search?page=1&q=Magnus&order=hot',
+        'https://lishogi.org/study/all/all/hot?page=1',
+        'https://lishogi.org/study/search?page=1&q=Magnus',
       ]);
     });
   });
 }
 
 // Output based on the following command (with some modifications):
-// curl -X GET 'https://lichess.dev/study/all/hot' -H "Accept: application/json" 2> /dev/null | jq
+// curl -X GET 'https://lishogi.org/study/all/all/hot' -H "Accept: application/json" 2> /dev/null | jq
 const kStudyAllHotPage1Response = '''
 {
   "paginator": {
@@ -225,7 +226,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -289,7 +289,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "thibault",
-              "flair": "smileys.disguised-face",
               "patron": true,
               "patronColor": 1,
               "id": "thibault"
@@ -306,7 +305,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016933485,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -323,7 +321,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -338,7 +335,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016933188,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -355,7 +351,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -370,7 +365,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016933000,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -387,7 +381,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -402,7 +395,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016932803,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -419,7 +411,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -434,7 +425,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016932628,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -451,7 +441,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -466,7 +455,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016932385,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -483,7 +471,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -498,7 +485,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016932195,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -515,7 +501,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -530,7 +515,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016932070,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -547,7 +531,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -562,7 +545,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1722016931939,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -579,7 +561,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -594,7 +575,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1718628262858,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -608,7 +588,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -623,7 +602,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1718628262852,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -637,7 +615,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -652,7 +629,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1718628262846,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -666,7 +642,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -681,7 +656,6 @@ const kStudyAllHotPage1Response = '''
         "updatedAt": 1718628262840,
         "owner": {
           "name": "AAArmstark",
-          "flair": "activity.lichess-hogger",
           "id": "aaarmstark"
         },
         "chapters": [
@@ -695,7 +669,6 @@ const kStudyAllHotPage1Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"
@@ -746,7 +719,6 @@ const kStudyAllHotPage2Response = '''
           {
             "user": {
               "name": "AAArmstark",
-              "flair": "activity.lichess-hogger",
               "id": "aaarmstark"
             },
             "role": "w"

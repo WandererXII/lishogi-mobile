@@ -1,15 +1,13 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/analysis/analysis_summary.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/model/study/study.dart';
@@ -21,40 +19,40 @@ import 'package:lichess_mobile/src/widgets/variations_bar.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassNavigationShell;
 import 'package:material_ui/material_ui.dart' show TabBarView, TextButton;
 import 'package:mocktail/mocktail.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
+import '../../tree_helpers.dart';
 
 class MockStudyRepository() extends Mock implements StudyRepository;
 
 const testId = StudyId('test-id');
 
+const sentePawn = Piece(side: Side.sente, role: Role.pawn);
+const gotePawn = Piece(side: Side.gote, role: Role.pawn);
+
 StudyChapter makeChapter({
   required StudyChapterId id,
-  Side orientation = Side.white,
+  Side orientation = Side.sente,
   bool gamebook = false,
   StudyChapterFeatures? features,
+  Map<String, String> tags = const {},
 }) {
   return StudyChapter(
     id: id,
-    setup: StudyChapterSetup(
-      id: null,
-      orientation: orientation,
-      variant: Variant.standard,
-      fromFen: null,
-    ),
+    setup: StudyChapterSetup(gameId: null, orientation: orientation, variant: Variant.standard),
     conceal: null,
-    features: features ?? (computer: false, explorer: false),
+    features: features ?? (computer: false),
     gamebook: gamebook,
     practise: false,
+    tags: tags.lock,
   );
 }
 
 Study makeStudy({
   StudyChapter? chapter,
   IList<StudyChapterMeta>? chapters,
-  IList<String?> hints = const IList.empty(),
-  IList<String?> deviationComments = const IList.empty(),
   IMap<UserId, StudyMember>? members,
 }) {
   final effectiveChapter = chapter ?? makeChapter(id: const StudyChapterId('1'));
@@ -66,7 +64,7 @@ Study makeStudy({
     ownerId: null,
     features: (cloneable: false, chat: false, sticky: false),
     topics: const IList.empty(),
-    chapters: chapters ?? IList([StudyChapterMeta(id: effectiveChapter.id, name: '', fen: null)]),
+    chapters: chapters ?? IList([StudyChapterMeta(id: effectiveChapter.id, name: '')]),
     chapter: effectiveChapter,
     members:
         members ??
@@ -76,18 +74,24 @@ Study makeStudy({
             role: '',
           ),
         }),
-    hints: hints,
-    deviationComments: deviationComments,
   );
 }
 
+/// The answer of the server for a [study] whose chapter has the moves of [tree], as
+/// [treeFromText] reads them.
+StudyData makeStudyData(Study study, String tree, {String? sfen}) => StudyData(
+  study: study,
+  tree: treeFromText(tree, sfen: sfen),
+);
+
 void main() {
   group('Study screen', () {
-    testWidgets('shows stalemate on both kings only in the stalemated variation', (tester) async {
+    testWidgets('shows checkmate on the king only in the variation that mates', (tester) async {
       final mockRepository = MockStudyRepository();
-      const pgn = '[FEN "7k/5K2/8/6Q1/8/8/8/8 w - - 0 1"]\n\n1. Qh4+ (1. Qg6) *';
-      when(() => mockRepository.getStudy(id: testId))
-          .thenAnswer((_) async => (makeStudy(), null, pgn));
+      when(() => mockRepository.getStudy(id: testId)).thenAnswer(
+        (_) async =>
+            makeStudyData(makeStudy(), 'G*6b ( G*5b )', sfen: '4k4/9/4P4/9/9/9/9/9/4K4 b G 1'),
+      );
       final app = await makeTestProviderScopeApp(
         tester,
         home: const StudyScreen(options: (id: testId, initialChapter: null)),
@@ -97,28 +101,28 @@ void main() {
       );
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
-      final stalemate = find.image(const AssetImage('assets/images/board-glyphs/stalemate.webp'));
+      final checkmate = find.image(const AssetImage('assets/images/board-glyphs/mate.webp'));
       final variations = find.byType(VariationsBar);
-      expect(stalemate, findsNothing);
-      await tester.tap(find.descendant(of: variations, matching: find.text('Qg6')));
+      expect(checkmate, findsNothing);
+      await tester.tap(find.descendant(of: variations, matching: find.text('G*52')));
       await tester.pumpAndSettle();
-      expect(stalemate, findsNWidgets(2));
+      expect(checkmate, findsOneWidget);
       final glyphs = tester
-          .widget<Chessboard>(find.byType(Chessboard))
+          .widget<Shogiboard>(find.byType(Shogiboard))
           .shapes
           .whereType<CustomShape>();
-      expect(glyphs.map((shape) => shape.orig), unorderedEquals([Square.f7, Square.h8]));
+      expect(glyphs.map((shape) => shape.orig), [Square.parse('5a')]);
       await tester.tap(find.byKey(const ValueKey('goto-previous')));
       await tester.pumpAndSettle();
-      expect(stalemate, findsNothing);
+      expect(checkmate, findsNothing);
     });
 
-    testWidgets('Displays PGN moves and comments', (WidgetTester tester) async {
+    testWidgets('Displays moves and comments', (WidgetTester tester) async {
       final mockRepository = MockStudyRepository();
 
-      when(
-        () => mockRepository.getStudy(id: testId),
-      ).thenAnswer((_) async => (makeStudy(), null, '{root comment} 1. e4 {wow} e5 {such chess}'));
+      when(() => mockRepository.getStudy(id: testId)).thenAnswer(
+        (_) async => makeStudyData(makeStudy(), '{root comment} 7g7f {wow} 3c3d {such shogi}'),
+      );
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -141,10 +145,10 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('root comment'), findsOneWidget);
-      expect(find.text('1. e4'), findsOneWidget);
+      expect(find.text('1. P-76'), findsOneWidget);
       expect(find.textContaining('wow'), findsOneWidget);
-      expect(find.textContaining('e5'), findsOneWidget);
-      expect(find.textContaining('such chess'), findsOneWidget);
+      expect(find.textContaining('P-34'), findsOneWidget);
+      expect(find.textContaining('such shogi'), findsOneWidget);
     });
 
     testWidgets(
@@ -152,7 +156,7 @@ void main() {
       variant: TargetPlatformVariant.only(TargetPlatform.iOS),
       (WidgetTester tester) async {
         final mockRepository = MockStudyRepository();
-        final study = Completer<(Study, AnalysisSummary?, String)>();
+        final study = Completer<StudyData>();
         when(() => mockRepository.getStudy(id: testId)).thenAnswer((_) => study.future);
 
         final app = await makeTestProviderScopeApp(
@@ -178,7 +182,7 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
 
         // The study is loaded after the route is shown.
-        study.complete((makeStudy(), null, '1. e4 e5'));
+        study.complete(makeStudyData(makeStudy(), '7g7f 3c3d'));
         await tester.pumpAndSettle();
 
         // The shell still draws the bar buttons of the route above the navigator.
@@ -193,7 +197,7 @@ void main() {
       final mockRepository = MockStudyRepository();
 
       when(() => mockRepository.getStudy(id: testId))
-          .thenAnswer((_) async => (makeStudy(), null, '1. e4 e5'));
+          .thenAnswer((_) async => makeStudyData(makeStudy(), '7g7f 3c3d'));
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -223,10 +227,9 @@ void main() {
       (WidgetTester tester) async {
         final mockRepository = MockStudyRepository();
         when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-          (_) async => (
+          (_) async => makeStudyData(
             makeStudy(chapter: makeChapter(id: const StudyChapterId('1'), gamebook: true)),
-            null,
-            '{A long introduction} 1. e4 e5',
+            '{A long introduction} 7g7f 3c3d',
           ),
         );
 
@@ -259,29 +262,28 @@ void main() {
       final mockRepository = MockStudyRepository();
 
       final studyChapter1 = makeStudy(
-        chapter: makeChapter(
-          id: const StudyChapterId('1'),
-          features: (computer: false, explorer: false),
-        ),
+        chapter: makeChapter(id: const StudyChapterId('1'), features: (computer: false)),
         chapters: IList(const [
-          StudyChapterMeta(id: StudyChapterId('1'), name: 'Chapter 1', fen: null),
-          StudyChapterMeta(id: StudyChapterId('2'), name: 'Chapter 2', fen: null),
+          StudyChapterMeta(id: StudyChapterId('1'), name: 'Chapter 1'),
+          StudyChapterMeta(id: StudyChapterId('2'), name: 'Chapter 2'),
         ]),
       );
 
       final studyChapter2 = studyChapter1.copyWith(
-        chapter: makeChapter(
-          id: const StudyChapterId('2'),
-          features: (computer: false, explorer: true),
-        ),
+        chapter: makeChapter(id: const StudyChapterId('2'), features: (computer: false)),
       );
 
-      when(() => mockRepository.getStudy(id: testId))
-          .thenAnswer((_) async => (studyChapter1, null, '{pgn 1} 1. e4 {wow} e5 {such chess}'));
+      when(() => mockRepository.getStudy(id: testId)).thenAnswer(
+        (_) async => makeStudyData(studyChapter1, '{moves 1} 7g7f {wow} 3c3d {such shogi}'),
+      );
       when(() => mockRepository.getStudy(id: testId, chapterId: const StudyChapterId('1')))
-          .thenAnswer((_) async => (studyChapter1, null, '{pgn 1} 1. e4 {wow} e5 {such chess}'));
+          .thenAnswer(
+            (_) async => makeStudyData(studyChapter1, '{moves 1} 7g7f {wow} 3c3d {such shogi}'),
+          );
       when(() => mockRepository.getStudy(id: testId, chapterId: const StudyChapterId('2')))
-          .thenAnswer((_) async => (studyChapter2, null, '{pgn 2} 1. e4 {wow} e5 {such chess}'));
+          .thenAnswer(
+            (_) async => makeStudyData(studyChapter2, '{moves 2} 7g7f {wow} 3c3d {such shogi}'),
+          );
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -297,11 +299,8 @@ void main() {
       expect(find.text('1. Chapter 1'), findsOneWidget);
       expect(find.text('2. Chapter 2'), findsNothing);
 
-      expect(find.text('pgn 1'), findsOneWidget);
-      expect(find.text('pgn 2'), findsNothing);
-
-      // First chapter does not allow opening explorer
-      expect(find.bySemanticsLabel(RegExp('Opening explorer & tablebase')), findsNothing);
+      expect(find.text('moves 1'), findsOneWidget);
+      expect(find.text('moves 2'), findsNothing);
 
       // Open chapter selection dialog
       await tester.tap(findByTooltip('2 Chapters'));
@@ -327,14 +326,11 @@ void main() {
       // Wait for chapter to load
       await tester.pumpAndSettle();
 
-      // Second chapter allows opening explorer, so tab should be displayed now.
-      expect(find.bySemanticsLabel(RegExp('Opening explorer & tablebase')), findsOneWidget);
-
       expect(find.text('1. Chapter 1'), findsNothing);
       expect(find.text('2. Chapter 2'), findsOneWidget);
 
-      expect(find.textContaining('pgn 1'), findsNothing);
-      expect(find.textContaining('pgn 2'), findsOneWidget);
+      expect(find.textContaining('moves 1'), findsNothing);
+      expect(find.textContaining('moves 2'), findsOneWidget);
     });
 
     testWidgets('Loads initial chapter if given', (WidgetTester tester) async {
@@ -343,8 +339,8 @@ void main() {
       final studyChapter1 = makeStudy(
         chapter: makeChapter(id: const StudyChapterId('1')),
         chapters: IList(const [
-          StudyChapterMeta(id: StudyChapterId('1'), name: 'Chapter 1', fen: null),
-          StudyChapterMeta(id: StudyChapterId('2'), name: 'Chapter 2', fen: null),
+          StudyChapterMeta(id: StudyChapterId('1'), name: 'Chapter 1'),
+          StudyChapterMeta(id: StudyChapterId('2'), name: 'Chapter 2'),
         ]),
       );
 
@@ -353,7 +349,7 @@ void main() {
       );
 
       when(() => mockRepository.getStudy(id: testId, chapterId: const StudyChapterId('2')))
-          .thenAnswer((_) async => (studyChapter2, null, '{pgn 2}'));
+          .thenAnswer((_) async => makeStudyData(studyChapter2, '{moves 2}'));
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -369,18 +365,17 @@ void main() {
       expect(find.text('1. Chapter 1'), findsNothing);
       expect(find.text('2. Chapter 2'), findsOneWidget);
 
-      expect(find.text('pgn 1'), findsNothing);
-      expect(find.text('pgn 2'), findsOneWidget);
+      expect(find.text('moves 1'), findsNothing);
+      expect(find.text('moves 2'), findsOneWidget);
     });
 
     testWidgets('Can play moves for both sides', (WidgetTester tester) async {
       final mockRepository = MockStudyRepository();
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
-            chapter: makeChapter(id: const StudyChapterId('1'), orientation: Side.black),
+            chapter: makeChapter(id: const StudyChapterId('1'), orientation: Side.gote),
           ),
-          null,
           '',
         ),
       );
@@ -404,27 +399,27 @@ void main() {
       // Wait for study to load
       await tester.pumpAndSettle();
 
-      await playMove(tester, 'e2', 'e4', orientation: Side.black);
+      await playMove(tester, '7g', '7f', orientation: Side.gote);
 
-      expect(boardHasPiece(tester, Square.e2, Piece.whitePawn), isFalse);
-      expect(boardHasPiece(tester, Square.e4, Piece.whitePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('7g')!, sentePawn), isFalse);
+      expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isTrue);
 
-      await playMove(tester, 'e7', 'e5', orientation: Side.black);
+      await playMove(tester, '3c', '3d', orientation: Side.gote);
 
-      expect(boardHasPiece(tester, Square.e5, Piece.blackPawn), isTrue);
-      expect(boardHasPiece(tester, Square.e7, Piece.blackPawn), isFalse);
+      expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3c')!, gotePawn), isFalse);
 
-      expect(find.text('1. e4'), findsOneWidget);
-      expect(find.text('e5'), findsOneWidget);
+      expect(find.text('1. P-76'), findsOneWidget);
+      expect(find.text('2. P-34'), findsOneWidget);
     });
     testWidgets('Variations bar displays variations and can be tapped', (
       WidgetTester tester,
     ) async {
       final mockRepository = MockStudyRepository();
 
-      // Return a study that branches: 1. e4 : e5 and c5
+      // Return a study that branches after 7g7f: 3c3d and 8c8d
       when(() => mockRepository.getStudy(id: testId))
-          .thenAnswer((_) async => (makeStudy(), null, '1. e4 e5 (1... c5)'));
+          .thenAnswer((_) async => makeStudyData(makeStudy(), '7g7f 3c3d ( 8c8d )'));
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -445,40 +440,41 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      // Jump to 1. e4
-      await tester.tap(find.textContaining('e4'));
+      // Jump to 1. P-76
+      await tester.tap(find.textContaining('P-76'));
       await tester.pump();
 
-      // The variations bar should now display both e5 and c5
+      // The variations bar should now display both moves
       expect(find.byType(VariationsBar), findsOneWidget);
 
-      // Look for e5 and c5 specifically inside the VariationsBar
+      // Look for them specifically inside the VariationsBar
       expect(
-        find.descendant(of: find.byType(VariationsBar), matching: find.text('e5')),
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-34')),
         findsOneWidget,
       );
       expect(
-        find.descendant(of: find.byType(VariationsBar), matching: find.text('c5')),
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-84')),
         findsOneWidget,
       );
 
-      // Tap the 'c5' variation inside the VariationsBar widget
-      await tester.tap(find.descendant(of: find.byType(VariationsBar), matching: find.text('c5')));
+      // Tap the second variation inside the VariationsBar widget
+      await tester.tap(
+        find.descendant(of: find.byType(VariationsBar), matching: find.text('P-84')),
+      );
 
       await tester.pump();
 
-      // Verify a black pawn is placed on c5
-      expect(boardHasPiece(tester, Square.c5, Piece.blackPawn), isTrue);
+      // Verify a gote pawn is placed on 8d
+      expect(boardHasPiece(tester, Square.parse('8d')!, gotePawn), isTrue);
     });
 
     testWidgets('Can flip the board', (tester) async {
       final mockRepository = MockStudyRepository();
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
-            chapter: makeChapter(id: const StudyChapterId('1'), orientation: Side.white),
+            chapter: makeChapter(id: const StudyChapterId('1'), orientation: Side.sente),
           ),
-          null,
           '',
         ),
       );
@@ -494,7 +490,7 @@ void main() {
       // Wait for study to load
       await tester.pumpAndSettle();
 
-      expect(tester.widget<Chessboard>(find.byType(Chessboard)).orientation, Side.white);
+      expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).orientation, Side.sente);
 
       await tester.tap(findByTooltip('Menu'));
       await tester.pumpAndSettle(); // Wait for menu to open
@@ -502,38 +498,25 @@ void main() {
       await tester.tap(find.text('Flip board'));
       await tester.pumpAndSettle(); // Wait for board to flip
 
-      expect(tester.widget<Chessboard>(find.byType(Chessboard)).orientation, Side.black);
+      expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).orientation, Side.gote);
     });
 
     testWidgets('Interactive study', (WidgetTester tester) async {
       final mockRepository = MockStudyRepository();
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
             chapter: makeChapter(
               id: const StudyChapterId('1'),
-              orientation: Side.white,
+              orientation: Side.sente,
               gamebook: true,
             ),
           ),
-          null,
-          '''
-[Event "Improve Your Chess Calculation: Candidates| Ex 1: Hard"]
-[Site "https://lichess.org/study/xgZOEizT/OfF4eLmN"]
-[Result "*"]
-[Variant "Standard"]
-[ECO "?"]
-[Opening "?"]
-[Annotator "https://lichess.org/@/RushConnectedPawns"]
-[FEN "r1b2rk1/3pbppp/p3p3/1p6/2qBPP2/P1N2R2/1PPQ2PP/R6K w - - 0 1"]
-[SetUp "1"]
-[UTCDate "2024.10.23"]
-[UTCTime "02:04:11"]
-[ChapterMode "gamebook"]
-
-{ We begin our lecture with an 'easy but not easy' example. White to play and win. }
-1. Nd5!! { Brilliant! You noticed that the queen on c4 was kinda smothered. } (1. Ne2? { Not much to say after ...Qc7. }) 1... exd5 2. Rc3 Qa4 3. Rg3! { A fork, threatening Rg7 & b3. } { [%csl Gg7][%cal Gg3g7,Gd4g7,Gb2b3] } (3. Rxc8?? { Uh-oh! After Rc8, b3, there is the counter-sac Rxc2, which is winning for black!! } 3... Raxc8 4. b3 Rxc2!! 5. Qxc2 Qxd4 \$19) 3... g6 4. b3 \$18 { ...and the queen is trapped. GGs. If this was too hard for you, don't worry, there will be easier examples. } *
-          ''',
+          "{We begin our lecture with an 'easy but not easy' example. Sente to play and win.} "
+          '7g7f !! {Brilliant! You noticed that the bishop was kinda smothered.} '
+          '( 2g2f ? {Not much to say after P-34.} ) '
+          '3c3d 8h2b+ 3a2b B*4e ! {A fork, threatening B-34 & B-63.} 6a5b '
+          "4e3d {...and the pawn is gone. GGs. If this was too hard for you, don't worry, there will be easier examples.}",
         ),
       );
 
@@ -549,17 +532,17 @@ void main() {
       await tester.pumpAndSettle();
 
       const introText =
-          "We begin our lecture with an 'easy but not easy' example. White to play and win.";
+          "We begin our lecture with an 'easy but not easy' example. Sente to play and win.";
 
       expect(find.text(introText), findsOneWidget);
 
       expect(
-        find.text('Brilliant! You noticed that the queen on c4 was kinda smothered.'),
+        find.text('Brilliant! You noticed that the bishop was kinda smothered.'),
         findsNothing,
       );
 
       // Play a wrong move
-      await playMove(tester, 'c3', 'a2');
+      await playMove(tester, '1g', '1f');
       expect(find.text("That's not the move!"), findsOneWidget);
       expect(find.text(introText), findsNothing);
 
@@ -569,18 +552,18 @@ void main() {
       expect(find.text(introText), findsOneWidget);
 
       // Play another wrong move, but this one has an explicit comment
-      await playMove(tester, 'c3', 'e2');
+      await playMove(tester, '2g', '2f');
 
       // If there's an explicit comment, the move is not taken back automatically
       // Verify this by waiting the same duration as above
       await tester.pump(const Duration(seconds: 1));
 
       // Regression test: there was a bug where the opponent's piece could be moved in this state:
-      await playMove(tester, 'c4', 'c7');
-      expect(boardHasPiece(tester, Square.c4, Piece.blackQueen), isTrue);
-      expect(boardHasPiece(tester, Square.c7, Piece.blackQueen), isFalse);
+      await playMove(tester, '3c', '3d');
+      expect(boardHasPiece(tester, Square.parse('3c')!, gotePawn), isTrue);
+      expect(boardHasPiece(tester, Square.parse('3d')!, gotePawn), isFalse);
 
-      expect(find.text('Not much to say after ...Qc7.'), findsOneWidget);
+      expect(find.text('Not much to say after P-34.'), findsOneWidget);
       expect(find.text(introText), findsNothing);
 
       await tester.tap(findByTooltip('Retry'));
@@ -589,10 +572,10 @@ void main() {
       expect(find.text(introText), findsOneWidget);
 
       // Play the correct move
-      await playMove(tester, 'c3', 'd5');
+      await playMove(tester, '7g', '7f');
 
       expect(
-        find.text('Brilliant! You noticed that the queen on c4 was kinda smothered.'),
+        find.text('Brilliant! You noticed that the bishop was kinda smothered.'),
         findsOneWidget,
       );
 
@@ -600,7 +583,7 @@ void main() {
       await tester.pump(const Duration(seconds: 1));
 
       expect(
-        find.text('Brilliant! You noticed that the queen on c4 was kinda smothered.'),
+        find.text('Brilliant! You noticed that the bishop was kinda smothered.'),
         findsOneWidget,
       );
 
@@ -609,7 +592,8 @@ void main() {
 
       expect(find.text('What would you play in this position?'), findsOneWidget);
 
-      await playMove(tester, 'f3', 'c3');
+      await playMove(tester, '8h', '2b');
+      await choosePromotion(tester, '2b', promote: true);
       expect(find.text('Good move'), findsOneWidget);
 
       // No explicit feedback, so opponent move should be played automatically after delay
@@ -617,19 +601,19 @@ void main() {
 
       expect(find.text('What would you play in this position?'), findsOneWidget);
 
-      await playMove(tester, 'c3', 'g3');
-      expect(find.text('A fork, threatening Rg7 & b3.'), findsOneWidget);
+      await playDrop(tester, Side.sente, Role.bishop, '4e');
+      expect(find.text('A fork, threatening B-34 & B-63.'), findsOneWidget);
 
       await tester.tap(findByTooltip('Next'));
       await tester.pump(); // Wait for opponent move to be played
 
       expect(find.text('What would you play in this position?'), findsOneWidget);
 
-      await playMove(tester, 'b2', 'b3');
+      await playMove(tester, '4e', '3d');
 
       expect(
         find.text(
-          "...and the queen is trapped. GGs. If this was too hard for you, don't worry, there will be easier examples.",
+          "...and the pawn is gone. GGs. If this was too hard for you, don't worry, there will be easier examples.",
         ),
         findsOneWidget,
       );
@@ -642,37 +626,33 @@ void main() {
     testWidgets('Interactive study hints and deviation comments', (WidgetTester tester) async {
       final mockRepository = MockStudyRepository();
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
             chapter: makeChapter(
               id: const StudyChapterId('1'),
-              orientation: Side.white,
+              orientation: Side.sente,
               gamebook: true,
             ),
             chapters: IList(const [
-              StudyChapterMeta(id: StudyChapterId('1'), name: 'Chapter 1', fen: null),
-              StudyChapterMeta(id: StudyChapterId('2'), name: 'Chapter 2', fen: null),
+              StudyChapterMeta(id: StudyChapterId('1'), name: 'Chapter 1'),
+              StudyChapterMeta(id: StudyChapterId('2'), name: 'Chapter 2'),
             ]),
-            hints: ['Hint 1', null, null, null, 'Hint 2'].lock,
-            deviationComments: [null, 'Shown if any move other than d4 is played', null, null].lock,
           ),
-          null,
-          '1. e4 (1. d4 {Shown if d4 is played}) e5 2. Nf3 Nc6 3. d4',
+          'hint{Hint 1} 7g7f deviation{Shown if any move other than P-26 is played} '
+          '( 2g2f {Shown if P-26 is played} ) 3c3d 2g2f 8c8d hint{Hint 2} 2f2e',
         ),
       );
       when(() => mockRepository.getStudy(id: testId, chapterId: const StudyChapterId('2')))
           .thenAnswer(
-            (_) async => (
+            (_) async => makeStudyData(
               makeStudy(
                 chapter: makeChapter(
                   id: const StudyChapterId('2'),
-                  orientation: Side.white,
+                  orientation: Side.sente,
                   gamebook: true,
                 ),
-                hints: ['Hint 1'].lock,
               ),
-              null,
-              '1. e4 e5',
+              'hint{Hint 1} 7g7f 3c3d',
             ),
           );
 
@@ -695,16 +675,16 @@ void main() {
       expect(find.text('Hint 1'), findsOneWidget);
       expect(find.text('Get a hint'), findsNothing);
 
-      await playMove(tester, 'e2', 'e3');
-      expect(find.text('Shown if any move other than d4 is played'), findsOneWidget);
+      await playMove(tester, '1g', '1f');
+      expect(find.text('Shown if any move other than P-26 is played'), findsOneWidget);
       await tester.tap(findByTooltip('Retry'));
       await tester.pump(); // Wait for move to be taken back
 
       // Hint should still be shown after incorrect move
       expect(find.text('Hint 1'), findsOneWidget);
 
-      await playMove(tester, 'd2', 'd4');
-      expect(find.text('Shown if d4 is played'), findsOneWidget);
+      await playMove(tester, '2g', '2f');
+      expect(find.text('Shown if P-26 is played'), findsOneWidget);
       await tester.tap(findByTooltip('Retry'));
       await tester.pump(); // Wait for move to be taken back
 
@@ -716,7 +696,7 @@ void main() {
       expect(find.text('Get a hint'), findsNothing);
 
       // Play a wrong move again - generic feedback should be shown
-      await playMove(tester, 'a2', 'a3');
+      await playMove(tester, '1g', '1f');
       expect(find.text("That's not the move!"), findsOneWidget);
       // Wait for wrong move to be taken back
       await tester.pump(const Duration(seconds: 1));
@@ -724,7 +704,7 @@ void main() {
       expect(find.text('What would you play in this position?'), findsOneWidget);
       expect(find.text("That's not the move!"), findsNothing);
 
-      await playMove(tester, 'g1', 'f3');
+      await playMove(tester, '2g', '2f');
       // Wait move and opponent's response to be played
       await tester.pump(const Duration(seconds: 1));
 
@@ -756,12 +736,8 @@ void main() {
       final studyChapter1 = makeStudy(
         chapter: makeChapter(id: const StudyChapterId('1')),
         chapters: IList(const [
-          StudyChapterMeta(id: StudyChapterId('1'), name: 'Legal Chapter', fen: null),
-          StudyChapterMeta(
-            id: StudyChapterId('2'),
-            name: 'Illegal Chapter',
-            fen: '8/8/8/8/8/8/8/8 w - - 0 1',
-          ),
+          StudyChapterMeta(id: StudyChapterId('1'), name: 'Legal Chapter'),
+          StudyChapterMeta(id: StudyChapterId('2'), name: 'Illegal Chapter'),
         ]),
       );
 
@@ -771,23 +747,14 @@ void main() {
 
       // First chapter has a valid position
       when(() => mockRepository.getStudy(id: testId))
-          .thenAnswer((_) async => (studyChapter1, null, '1. e4 e5'));
+          .thenAnswer((_) async => makeStudyData(studyChapter1, '7g7f 3c3d'));
 
       when(() => mockRepository.getStudy(id: testId, chapterId: const StudyChapterId('1')))
-          .thenAnswer((_) async => (studyChapter1, null, '1. e4 e5'));
+          .thenAnswer((_) async => makeStudyData(studyChapter1, '7g7f 3c3d'));
 
       // Second chapter has an illegal position (no pieces on Board)
       when(() => mockRepository.getStudy(id: testId, chapterId: const StudyChapterId('2')))
-          .thenAnswer(
-            (_) async => (
-              studyChapter2,
-              null,
-              '''
-[FEN "8/8/8/8/8/8/8/8 w - - 0 1"]
-{ Random comment } { [%csl Gd5,Ge5,Ge4,Gd4] }
-    ''',
-            ),
-          );
+          .thenAnswer((_) async => StudyData(study: studyChapter2, tree: null));
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -812,10 +779,10 @@ void main() {
       // Second chapter should still load, but with static board
       expect(find.text('2. Illegal Chapter'), findsOneWidget);
 
-      expect(find.byType(Chessboard), findsNothing);
-      expect(find.byType(StaticChessboard), findsOneWidget);
-      final staticBoard = tester.widget<StaticChessboard>(find.byType(StaticChessboard));
-      expect(staticBoard.fen, '8/8/8/8/8/8/8/8 w - - 0 1');
+      expect(find.byType(Shogiboard), findsNothing);
+      expect(find.byType(StaticShogiboard), findsOneWidget);
+      final staticBoard = tester.widget<StaticShogiboard>(find.byType(StaticShogiboard));
+      expect(staticBoard.sfen, kEmptySfen);
 
       // Verify we can navigate back to first chapter
       await tester.tap(findByTooltip('2 Chapters'));
@@ -836,36 +803,21 @@ void main() {
     });
   });
 
-  testWidgets('Displays annotations on the correct square', (WidgetTester tester) async {
+  testWidgets('Displays annotations on the correct square when gote starts', (
+    WidgetTester tester,
+  ) async {
     final mockRepository = MockStudyRepository();
     when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-      (_) async => (
+      (_) async => makeStudyData(
         makeStudy(
           chapter: makeChapter(
             id: const StudyChapterId('1'),
-            orientation: Side.white,
+            orientation: Side.sente,
             gamebook: false,
           ),
         ),
-        null,
-        '''
-[Event "annotation bug test: Chapter 2"]
-[Date "2025.09.28"]
-[Result "*"]
-[Variant "Standard"]
-[ECO "?"]
-[Opening "?"]
-[StudyName "annotation bug test"]
-[ChapterName "Chapter 2"]
-[ChapterURL "https://lichess.org/study/EQWia70B/M289O12T"]
-[Annotator "https://lichess.org/@/yassine00"]
-[FEN "8/8/2k5/8/8/8/8/1K3R2 b - - 5 3"]
-[SetUp "1"]
-[UTCDate "2025.09.28"]
-[UTCTime "14:16:01"]
-
-3... Kd5 4. Rg1!! Kd4 5. Re1 Kc4 6. Rh1?? *
-''',
+        '3c3d 7g7f !! 4a3b 2g2f 8c8d 2f2e ??',
+        sfen: 'lnsgkgsnl/7b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
       ),
     );
 
@@ -881,7 +833,7 @@ void main() {
     await tester.pumpAndSettle();
 
     void expectAnnotations(Iterable<Matcher> annotations) {
-      final board = tester.widget<Chessboard>(find.byType(Chessboard));
+      final board = tester.widget<Shogiboard>(find.byType(Shogiboard));
 
       if (annotations.isEmpty) {
         expect(board.annotations, isEmpty);
@@ -902,9 +854,12 @@ void main() {
     await tester.tap(findByTooltip('Next'));
     await tester.pumpAndSettle();
 
-    // 4. Rg1!!
+    // 7g7f!!
     expectAnnotations([
-      containsPair(Square.g1, predicate<Annotation>((annotation) => annotation.symbol == '!!')),
+      containsPair(
+        Square.parse('7f'),
+        predicate<Annotation>((annotation) => annotation.symbol == '!!'),
+      ),
     ]);
 
     await tester.tap(findByTooltip('Next'));
@@ -923,31 +878,27 @@ void main() {
     await tester.pumpAndSettle(); // Wait for move to be played
 
     // Regression test for https://github.com/lichess-org/mobile/issues/2231
-    // 6. Rh1??
+    // 2f2e??
     expectAnnotations([
-      containsPair(Square.h1, predicate<Annotation>((annotation) => annotation.symbol == '??')),
+      containsPair(
+        Square.parse('2e'),
+        predicate<Annotation>((annotation) => annotation.symbol == '??'),
+      ),
     ]);
   });
 
-  testWidgets('Displays PGN player names and clocks', (WidgetTester tester) async {
+  testWidgets('Displays player names and clocks', (WidgetTester tester) async {
     final mockRepository = MockStudyRepository();
     when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-      (_) async => (
+      (_) async => makeStudyData(
         makeStudy(
           chapter: makeChapter(
             id: const StudyChapterId('1'),
-            orientation: Side.white,
-            gamebook: false,
+            orientation: Side.sente,
+            tags: const {'Sente': 'Magnus', 'Gote': 'Hikaru', 'Result': '1-0'},
           ),
         ),
-        null,
-        '''
-[White "Magnus"]
-[Black "Hikaru"]
-[Result "1-0"]
-
-1. e4 { [%clk 0:10:00] } e5 { [%clk 0:10:00] } 2. Nf3 { [%clk 0:09:50] } 1-0
-''',
+        '7g7f clock=600 3c3d clock=600 2g2f clock=590',
       ),
     );
 
@@ -962,45 +913,31 @@ void main() {
     // Wait for study to load
     await tester.pumpAndSettle();
 
-    await playMove(tester, 'e2', 'e4');
-    await playMove(tester, 'e7', 'e5');
-    await playMove(tester, 'g1', 'f3');
+    await playMove(tester, '7g', '7f');
+    await playMove(tester, '3c', '3d');
+    await playMove(tester, '2g', '2f');
 
-    final whiteFooter = find.byKey(const ValueKey(Side.white));
-    expect(find.descendant(of: whiteFooter, matching: find.text('Magnus')), findsOneWidget);
-    expect(find.descendant(of: whiteFooter, matching: find.text('09:50')), findsOneWidget);
+    final senteFooter = find.byKey(const ValueKey(Side.sente));
+    expect(find.descendant(of: senteFooter, matching: find.text('Magnus')), findsOneWidget);
+    expect(find.descendant(of: senteFooter, matching: find.text('09:50')), findsOneWidget);
 
-    final blackHeader = find.byKey(const ValueKey(Side.black));
-    expect(find.descendant(of: blackHeader, matching: find.text('Hikaru')), findsOneWidget);
-    expect(find.descendant(of: blackHeader, matching: find.text('10:00')), findsOneWidget);
+    final goteHeader = find.byKey(const ValueKey(Side.gote));
+    expect(find.descendant(of: goteHeader, matching: find.text('Hikaru')), findsOneWidget);
+    expect(find.descendant(of: goteHeader, matching: find.text('10:00')), findsOneWidget);
   });
 
-  testWidgets('Displays correct annotation for castling on correct square', (
-    WidgetTester tester,
-  ) async {
+  testWidgets('Displays the annotation of a drop on its square', (WidgetTester tester) async {
     final mockRepository = MockStudyRepository();
     when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-      (_) async => (
+      (_) async => makeStudyData(
         makeStudy(
           chapter: makeChapter(
             id: const StudyChapterId('1'),
-            orientation: Side.white,
+            orientation: Side.sente,
             gamebook: false,
           ),
         ),
-        null,
-        '''
-[Event "Test castling annotations"]
-[Date "2025.09.28"]
-[Result "*"]
-[Variant "Standard"]
-[ECO "?"]
-[Opening "?"]
-[StudyName "Test castling annotations"]
-[FEN "r3kb1r/p2nqppp/5n2/1B2p1B1/4P3/1Q6/PPP2PPP/R3K2R w KQkq - 1 12"]
-
-12. O-O-O!!
-''',
+        '7g7f 3c3d 8h2b+ 3a2b B*4e !!',
       ),
     );
 
@@ -1015,14 +952,19 @@ void main() {
     // Wait for study to load
     await tester.pumpAndSettle();
 
-    await tester.tap(findByTooltip('Next'));
-    await tester.pumpAndSettle(); // Wait for O-O-O move to be played
+    for (var i = 0; i < 5; i++) {
+      await tester.tap(findByTooltip('Next'));
+      await tester.pumpAndSettle();
+    }
 
-    final board = tester.widget<Chessboard>(find.byType(Chessboard));
+    final board = tester.widget<Shogiboard>(find.byType(Shogiboard));
     expect(board.annotations.length, 1);
     expect(
       board.annotations,
-      containsPair(Square.c1, predicate<Annotation>((annotation) => annotation.symbol == '!!')),
+      containsPair(
+        Square.parse('4e'),
+        predicate<Annotation>((annotation) => annotation.symbol == '!!'),
+      ),
     );
   });
 
@@ -1033,15 +975,14 @@ void main() {
       final mockRepository = MockStudyRepository();
 
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
             chapter: makeChapter(
               id: const StudyChapterId('1'),
-              orientation: Side.white,
-              features: (computer: false, explorer: false),
+              orientation: Side.sente,
+              features: (computer: false),
             ),
           ),
-          null,
           '',
         ),
       );
@@ -1068,15 +1009,14 @@ void main() {
       final mockRepository = MockStudyRepository();
 
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
             chapter: makeChapter(
               id: const StudyChapterId('1'),
-              orientation: Side.white,
-              features: (computer: true, explorer: false),
+              orientation: Side.sente,
+              features: (computer: true),
             ),
           ),
-          null,
           '',
         ),
       );
@@ -1110,18 +1050,17 @@ void main() {
       );
 
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
             chapter: makeChapter(
               id: const StudyChapterId('1'),
-              orientation: Side.white,
-              features: (computer: true, explorer: false),
+              orientation: Side.sente,
+              features: (computer: true),
             ),
             members: IMap<UserId, StudyMember>(const {})
                 .add(user.user.id, StudyMember(user: user.user, role: '')),
           ),
-          null,
-          'e4 e5 Nf3 Nc6',
+          '7g7f 3c3d 2g2f 8c8d',
         ),
       );
 
@@ -1155,18 +1094,17 @@ void main() {
       );
 
       when(() => mockRepository.getStudy(id: testId)).thenAnswer(
-        (_) async => (
+        (_) async => makeStudyData(
           makeStudy(
             chapter: makeChapter(
               id: const StudyChapterId('1'),
-              orientation: Side.white,
-              features: (computer: true, explorer: false),
+              orientation: Side.sente,
+              features: (computer: true),
             ),
             members: IMap<UserId, StudyMember>(const {})
                 .add(user.user.id, StudyMember(user: user.user, role: 'w')),
           ),
-          null,
-          'e4 e5 Nf3 Nc6',
+          '7g7f 3c3d 2g2f 8c8d',
         ),
       );
 

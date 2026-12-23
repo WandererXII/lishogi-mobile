@@ -21,7 +21,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/rel/following') {
+        if (request.url.path == '/api/user/testuser/following') {
           return mockResponse('', 200);
         }
         return mockResponse('', 404);
@@ -30,6 +30,7 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const FriendScreen(),
+        authUser: fakeAuthUser,
         overrides: {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
             return FakeHttpClientFactory(() => mockClient);
@@ -54,7 +55,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/rel/following') {
+        if (request.url.path == '/api/user/testuser/following') {
           return mockResponse('', 200);
         }
         return mockResponse('', 404);
@@ -63,6 +64,7 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const FriendScreen(),
+        authUser: fakeAuthUser,
         overrides: {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
             return FakeHttpClientFactory(() => mockClient);
@@ -89,7 +91,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/rel/following') {
+        if (request.url.path == '/api/user/testuser/following') {
           return mockResponse(
             '{"id":"testuser","username":"TestUser","createdAt":1290415680000,"seenAt":1290415680000,"perfs":{}}',
             200,
@@ -112,6 +114,7 @@ void main() {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const FriendScreen(),
+        authUser: fakeAuthUser,
         overrides: {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
             return FakeHttpClientFactory(() => mockClient);
@@ -142,7 +145,7 @@ void main() {
       'CenterLoadingIndicator is hidden and empty state is shown in _Following when no users',
       (WidgetTester tester) async {
         final mockClient = MockClient((request) {
-          if (request.url.path == '/api/rel/following') {
+          if (request.url.path == '/api/user/testuser/following') {
             return mockResponse('', 200);
           }
           return mockResponse('', 404);
@@ -151,6 +154,7 @@ void main() {
         final app = await makeTestProviderScopeApp(
           tester,
           home: const FriendScreen(),
+          authUser: fakeAuthUser,
           overrides: {
             httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
               return FakeHttpClientFactory(() => mockClient);
@@ -186,7 +190,7 @@ void main() {
           '{"id":"alice","username":"Alice","createdAt":1290415680000,"seenAt":1290415680000,"perfs":{}}\n'
           '{"id":"bob","username":"Bob","createdAt":1290415680000,"seenAt":1290415680000,"perfs":{}}';
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/rel/following') {
+        if (request.url.path == '/api/user/testuser/following') {
           return mockResponse(followingBody, 200);
         }
         if (request.url.path == '/api/mobile/profile/alice') {
@@ -195,7 +199,7 @@ void main() {
             200,
           );
         }
-        if (request.method == 'POST' && request.url.path == '/api/rel/unfollow/alice') {
+        if (request.method == 'POST' && request.url.path == '/rel/unfollow/alice') {
           followingBody = '{"id":"bob","username":"Bob","createdAt":1290415680000,"seenAt":1290415680000,"perfs":{}}';
           return mockResponse('', 200);
         }
@@ -247,10 +251,10 @@ void main() {
 
     testWidgets('friend list sort types rearrange the list as expected', (tester) async {
       const followingBody =
-          '{"id":"andy","username":"andy","createdAt":1290415680000,"seenAt":1290415680000,"perfs":{"bullet": {"games": 10, "rating":2100, "rd": 45, "prog": -10}}}\n'
-          '{"id":"bobby","username":"bobby","createdAt":1290156480000,"seenAt":1290156480000,"perfs":{"bullet": {"games": 10, "rating":2900, "rd": 45, "prog": -10}}}\n'
-          '{"id":"candy","username":"candy","createdAt":1281430080000,"seenAt":1281430080000,"perfs":{"bullet": {"games": 10, "rating":2000, "rd": 45, "prog": -10}}}\n'
-          '{"id":"danny","username":"danny","createdAt":1299440080000,"seenAt":1299440080000,"perfs":{"bullet": {"games": 10, "rating":1800, "rd": 45, "prog": -10}}}\n';
+          '{"id":"andy","username":"andy","createdAt":1290415680000,"seenAt":1290415680000,"perfs":{"realTime": {"games": 10, "rating":2100, "rd": 45, "prog": -10}}}\n'
+          '{"id":"bobby","username":"bobby","createdAt":1290156480000,"seenAt":1290156480000,"perfs":{"realTime": {"games": 10, "rating":2900, "rd": 45, "prog": -10}}}\n'
+          '{"id":"candy","username":"candy","createdAt":1281430080000,"seenAt":1281430080000,"perfs":{"realTime": {"games": 10, "rating":2000, "rd": 45, "prog": -10}}}\n'
+          '{"id":"danny","username":"danny","createdAt":1299440080000,"seenAt":1299440080000,"perfs":{"realTime": {"games": 10, "rating":1800, "rd": 45, "prog": -10}}}\n';
       final alphabetical = ['andy', 'bobby', 'candy', 'danny'];
       final ratingAsc = ['danny', 'candy', 'andy', 'bobby'];
       final ratingDesc = ['bobby', 'andy', 'candy', 'danny'];
@@ -265,7 +269,7 @@ void main() {
       }
 
       final mockClient = MockClient((req) {
-        if (req.url.path == '/api/rel/following') {
+        if (req.url.path == '/api/user/testuser/following') {
           return mockResponse(followingBody, 200);
         }
         return mockResponse('', 404);

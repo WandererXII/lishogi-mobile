@@ -1,7 +1,8 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:app_links/app_links.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
@@ -16,18 +17,16 @@ import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
+import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
-import 'package:lichess_mobile/src/model/practice/practice_repository.dart';
-import 'package:lichess_mobile/src/model/practice/practice_structure.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/model/tv/tv_channel.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
@@ -37,12 +36,8 @@ import 'package:lichess_mobile/src/service/app_links_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_game_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_player_results_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_round_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
-import 'package:lichess_mobile/src/view/practice/practice_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
 import 'package:lichess_mobile/src/view/study/study_screen.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
@@ -54,18 +49,33 @@ import 'package:mocktail/mocktail.dart';
 
 import '../example_data.dart';
 import '../model/auth/fake_auth_storage.dart';
-import '../model/game/game_socket_example_data.dart';
+import '../model/game/round_example_data.dart';
+import '../model/puzzle/example_data.dart';
 import '../model/puzzle/mock_server_responses.dart';
 import '../network/fake_http_client_factory.dart';
 import '../network/fake_websocket_channel.dart';
 import '../test_provider_scope.dart';
 
-// Mock response for a cached widget puzzle with a different id than the daily.
-// Built from the daily mock data to share the same valid game/pgn structure.
-final _mockStalePuzzleJson = mockDailyPuzzleResponse.trim().replaceFirst(
-  '"id":"0XqV2"',
-  '"id":"stale1"',
-);
+// Response for a puzzle cached by the widget, with a different id than the daily.
+final _mockStalePuzzleJson = makePuzzleBatchJson([makePuzzle(const PuzzleId('stal1'))]);
+
+/// Answers the requests for the round at [path] with [round].
+Override _roundHttpOverride(
+  String path,
+  String round, {
+  Map<String, String> otherResponses = const {},
+}) {
+  return httpClientFactoryProvider.overrideWith((ref) {
+    return FakeHttpClientFactory(
+      () => MockClient((request) async {
+        final body = request.url.path == path ? round : otherResponses[request.url.path];
+        return body != null
+            ? http.Response(body, 200, headers: {'content-type': 'application/json'})
+            : http.Response('', 404);
+      }),
+    );
+  });
+}
 
 class MockAppLinks() extends Mock implements AppLinks;
 
@@ -179,9 +189,9 @@ void main() {
         return FakeHttpClientFactory(
           () => MockClient((request) async {
             if (request.url.path == '/api/puzzle/daily') {
-              return http.Response(mockDailyPuzzleResponse.trim(), 200);
+              return http.Response(mockDailyPuzzleResponse, 200);
             }
-            if (request.url.path == '/api/puzzle/stale1') {
+            if (request.url.path == '/training/mobile/stal1') {
               if (failStaleFetch) return http.Response('Server error', 500);
               return http.Response(_mockStalePuzzleJson, 200);
             }
@@ -228,14 +238,14 @@ void main() {
     ) async {
       await triggerDailyPuzzleLink(
         tester,
-        'stale1',
+        'stal1',
         overrides: {httpClientFactoryProvider: puzzleHttpOverride()},
       );
       await tester.pumpAndSettle();
       expect(
         tester.widget(find.byType(PuzzleScreen)),
         isA<PuzzleScreen>()
-            .having((s) => s.puzzle?.puzzle.id, 'puzzle id', const PuzzleId('stale1'))
+            .having((s) => s.puzzle?.puzzle.id, 'puzzle id', const PuzzleId('stal1'))
             .having((s) => s.puzzle?.isDailyPuzzle, 'is daily', isNot(true)),
       );
     });
@@ -245,7 +255,7 @@ void main() {
     ) async {
       await triggerDailyPuzzleLink(
         tester,
-        'stale1',
+        'stal1',
         overrides: {httpClientFactoryProvider: puzzleHttpOverride(failStaleFetch: true)},
       );
       await tester.pumpAndSettle();
@@ -301,14 +311,14 @@ void main() {
 
   group('resolveAppLinkUri', () {
     testWidgets('Nothing happens for an empty path', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/');
+      final uri = Uri.parse('https://lishogi.org/');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle(); // Wait for any navigation to complete
       expect(find.text('test link'), findsOneWidget); // Still on the same screen
     });
 
     testWidgets('resolves /study/{id} to StudyScreen route', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/study/p9uY0321');
+      final uri = Uri.parse('https://lishogi.org/study/p9uY0321');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle(); // Wait study screen to load
       expect(
@@ -322,7 +332,7 @@ void main() {
     testWidgets('resolves /study/{id}/{chapter} to StudyScreen route with initial chapter', (
       WidgetTester tester,
     ) async {
-      final uri = Uri.parse('https://lichess.org/study/p9uY0321/abcd1234');
+      final uri = Uri.parse('https://lishogi.org/study/p9uY0321/abcd1234');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle(); // Wait study screen to load
       expect(
@@ -334,7 +344,7 @@ void main() {
     });
 
     testWidgets('resolves /training/{id} to PuzzleScreen route', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/training/61044');
+      final uri = Uri.parse('https://lishogi.org/training/61044');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle(); // Wait puzzle screen to load
       expect(
@@ -348,35 +358,19 @@ void main() {
     testWidgets('resolves bare /training to PuzzleScreen with the mix angle', (
       WidgetTester tester,
     ) async {
-      final uri = Uri.parse('https://lichess.org/training');
+      final uri = Uri.parse('https://lishogi.org/training');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle(); // Wait puzzle screen to load
       expect(
         tester.widget(find.byType(PuzzleScreen)),
         isA<PuzzleScreen>()
             .having((s) => s.puzzleId, 'id', isNull)
-            .having((s) => s.angle, 'angle', const PuzzleTheme(PuzzleThemeKey.mix)),
+            .having((s) => s.angle, 'angle', PuzzleThemeKey.mix),
       );
-    });
-
-    testWidgets('resolves /practice to PracticeScreen route', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/practice');
-      await triggerAppLink(
-        tester,
-        uri,
-        overrides: {
-          // The asset is parsed in an isolate, which pumpAndSettle cannot wait for.
-          practiceStructureProvider: practiceStructureProvider.overrideWith(
-            (ref) => PracticeStructure.fromJson(const {'sections': <dynamic>[]}),
-          ),
-        },
-      );
-      await tester.pumpAndSettle(); // Wait practice screen to load
-      expect(find.byType(PracticeScreen), findsOneWidget);
     });
 
     testWidgets('resolves /analysis to a standalone AnalysisScreen', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/analysis');
+      final uri = Uri.parse('https://lishogi.org/analysis');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle(); // Wait analysis screen to load
       expect(
@@ -389,10 +383,10 @@ void main() {
       );
     });
 
-    testWidgets('does not take /analysis/white for the analysis board', (
+    testWidgets('does not take /analysis/sente for the analysis board', (
       WidgetTester tester,
     ) async {
-      final uri = Uri.parse('https://lichess.org/analysis/white');
+      final uri = Uri.parse('https://lishogi.org/analysis/sente');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
       expect(find.byType(AnalysisScreen), findsNothing);
@@ -401,40 +395,40 @@ void main() {
     testWidgets('resolves bare /editor to BoardEditorScreen with default position', (
       WidgetTester tester,
     ) async {
-      final uri = Uri.parse('https://lichess.org/editor');
+      final uri = Uri.parse('https://lishogi.org/editor');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
       expect(
         tester.widget(find.byType(BoardEditorScreen)),
         isA<BoardEditorScreen>()
-            .having((s) => s.params?.initialFen, 'initialFen', isNull)
-            .having((s) => s.params?.initialOrientation, 'orientation', Side.white),
+            .having((s) => s.params?.initialSfen, 'initialSfen', isNull)
+            .having((s) => s.params?.initialOrientation, 'orientation', Side.sente),
       );
     });
 
     testWidgets('resolves trailing-slash /editor/ to BoardEditorScreen with default position', (
       WidgetTester tester,
     ) async {
-      // /editor/ parses to an empty trailing path segment, so the reconstructed FEN is
+      // /editor/ parses to an empty trailing path segment, so the reconstructed SFEN is
       // empty: it must fall back to the default position rather than fail validation.
-      final uri = Uri.parse('https://lichess.org/editor/?color=black');
+      final uri = Uri.parse('https://lishogi.org/editor/?color=gote');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
-      expect(find.textContaining('Invalid FEN'), findsNothing);
+      expect(find.textContaining('Invalid SFEN'), findsNothing);
       expect(
         tester.widget(find.byType(BoardEditorScreen)),
         isA<BoardEditorScreen>()
-            .having((s) => s.params?.initialFen, 'initialFen', isNull)
-            .having((s) => s.params?.initialOrientation, 'orientation', Side.black),
+            .having((s) => s.params?.initialSfen, 'initialSfen', isNull)
+            .having((s) => s.params?.initialOrientation, 'orientation', Side.gote),
       );
     });
 
-    testWidgets('resolves /editor/{fen} reconstructing the FEN from path segments', (
+    testWidgets('resolves /editor/{sfen} reconstructing the SFEN from path segments', (
       WidgetTester tester,
     ) async {
       // Ranks are split by '/' and metadata spaces are encoded as '_'.
       final uri = Uri.parse(
-        'https://lichess.org/editor/rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR_w_KQkq_-_0_1',
+        'https://lishogi.org/editor/r2gk2n1/7sl/4ppbgp/lpR3pp1/p1p2P2P/1P1+n2PPL/P1P3N2/1BS1GS3/LN2K3G_b_SP2p_87',
       );
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
@@ -442,19 +436,19 @@ void main() {
         tester.widget(find.byType(BoardEditorScreen)),
         isA<BoardEditorScreen>()
             .having(
-              (s) => s.params?.initialFen,
-              'initialFen',
-              'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 1',
+              (s) => s.params?.initialSfen,
+              'initialSfen',
+              'r2gk2n1/7sl/4ppbgp/lpR3pp1/p1p2P2P/1P1+n2PPL/P1P3N2/1BS1GS3/LN2K3G b SP2p 87',
             )
-            .having((s) => s.params?.initialOrientation, 'orientation', Side.white),
+            .having((s) => s.params?.initialOrientation, 'orientation', Side.sente),
       );
     });
 
-    testWidgets('resolves /editor/{fen}?color=black with black orientation', (
+    testWidgets('resolves /editor/{sfen}?color=gote with gote orientation', (
       WidgetTester tester,
     ) async {
       final uri = Uri.parse(
-        'https://lichess.org/editor/rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR_w_KQkq_-_0_1?color=black',
+        'https://lishogi.org/editor/l1g1k2n1/1s4rsl/4ppbgp/1ppp2pp1/p4P2P/1P2+n1PP1/P1P3NGL/SB1G5/LNR1K1S2_w_2p_64?color=gote',
       );
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
@@ -463,27 +457,27 @@ void main() {
         isA<BoardEditorScreen>().having(
           (s) => s.params?.initialOrientation,
           'orientation',
-          Side.black,
+          Side.gote,
         ),
       );
     });
 
     testWidgets(
-      'shows error snackbar but still opens editor with default position for invalid FEN',
+      'shows error snackbar but still opens editor with default position for invalid SFEN',
       (WidgetTester tester) async {
-        final uri = Uri.parse('https://lichess.org/editor/not-a-valid-fen');
+        final uri = Uri.parse('https://lishogi.org/editor/not-a-valid-sfen');
         await triggerAppLink(tester, uri);
         await tester.pumpAndSettle();
-        expect(find.textContaining('Invalid FEN'), findsOneWidget);
+        expect(find.textContaining('Invalid SFEN'), findsOneWidget);
         expect(
           tester.widget(find.byType(BoardEditorScreen)),
-          isA<BoardEditorScreen>().having((s) => s.params?.initialFen, 'initialFen', isNull),
+          isA<BoardEditorScreen>().having((s) => s.params?.initialSfen, 'initialSfen', isNull),
         );
       },
     );
 
     testWidgets('resolves /tournament/{id} to TournamentScreen route', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/tournament/61044');
+      final uri = Uri.parse('https://lishogi.org/tournament/61044');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle(); // Wait tournament screen to load
       expect(
@@ -497,7 +491,7 @@ void main() {
     testWidgets(
       'resolves /tournament/{id}?player={name} to TournamentScreen with initialPlayerId',
       (WidgetTester tester) async {
-        final uri = Uri.parse('https://lichess.org/tournament/spring26?player=realcyberbird');
+        final uri = Uri.parse('https://lishogi.org/tournament/spring26?player=realcyberbird');
         await triggerAppLink(tester, uri);
         await tester.pumpAndSettle();
         expect(
@@ -509,110 +503,11 @@ void main() {
       },
     );
 
-    testWidgets('resolves /broadcast/.../{roundId}#players to players tab', (
-      WidgetTester tester,
-    ) async {
-      final uri = Uri.parse(
-        'https://lichess.org/broadcast/grenke-chess-festival-2026--freestyle-open-a/round-3/ioIYmuar#players',
-      );
-      await triggerAppLink(tester, uri);
-      await tester.pumpAndSettle();
-
-      expect(
-        tester.widget(find.byType(BroadcastRoundScreenLoading)),
-        isA<BroadcastRoundScreenLoading>()
-            .having((s) => s.roundId, 'id', 'ioIYmuar')
-            .having((s) => s.initialTab, 'initialTab', BroadcastRoundTab.players),
-      );
-    });
-
-    testWidgets('resolves /broadcast/.../{roundId}#players/{playerId} to player results screen', (
-      WidgetTester tester,
-    ) async {
-      final uri = Uri.parse(
-        'https://lichess.org/broadcast/grenke-chess-festival-2026--freestyle-open-a/round-3/ioIYmuar#players/250511',
-      );
-      await triggerAppLink(tester, uri);
-      await tester.pumpAndSettle();
-
-      // Top of stack: player results screen
-      expect(
-        tester.widget(find.byType(BroadcastPlayerResultsScreenLoading)),
-        isA<BroadcastPlayerResultsScreenLoading>()
-            .having((s) => s.roundId, 'id', 'ioIYmuar')
-            .having((s) => s.playerId, 'id', '250511'),
-      );
-
-      // Back navigates to the round screen on the players tab
-      await tester.pageBack();
-      await tester.pumpAndSettle();
-
-      expect(
-        tester.widget(find.byType(BroadcastRoundScreenLoading)),
-        isA<BroadcastRoundScreenLoading>()
-            .having((s) => s.roundId, 'id', 'ioIYmuar')
-            .having((s) => s.initialTab, 'initialTab', BroadcastRoundTab.players),
-      );
-    });
-
-    testWidgets(
-      'resolves /broadcast/.../{roundId}#players/{playerId} with percent-encoded non-FIDE playerId',
-      (WidgetTester tester) async {
-        // Players without a FIDE ID use their name as playerId in the URL fragment
-        final uri = Uri.parse(
-          'https://lichess.org/broadcast/tcec-s29-leagues--superfinal/match/RSIGxDYD#players/Stockfish%20dev-20260318-d173a065',
-        );
-        await triggerAppLink(tester, uri);
-        await tester.pumpAndSettle();
-
-        expect(
-          tester.widget(find.byType(BroadcastPlayerResultsScreenLoading)),
-          isA<BroadcastPlayerResultsScreenLoading>()
-              .having((s) => s.roundId, 'id', 'RSIGxDYD')
-              .having((s) => s.playerId, 'id', 'Stockfish dev-20260318-d173a065'),
-        );
-
-        await tester.pageBack();
-        await tester.pumpAndSettle();
-
-        expect(
-          tester.widget(find.byType(BroadcastRoundScreenLoading)),
-          isA<BroadcastRoundScreenLoading>()
-              .having((s) => s.roundId, 'id', 'RSIGxDYD')
-              .having((s) => s.initialTab, 'initialTab', BroadcastRoundTab.players),
-        );
-      },
-    );
-
-    testWidgets('resolves /broadcast/.../{roundId}/{gameId} to two routes (stacking)', (
-      WidgetTester tester,
-    ) async {
-      // Broadcast URLs have many segments: /broadcast/slug/name/roundId/gameId
-      final uri = Uri.parse(
-        'https://lichess.org/broadcast/candidates-2024/round-1/abcde123/zxcvb456',
-      );
-      await triggerAppLink(tester, uri);
-      await tester.pumpAndSettle(); // Wait for navigation to complete
-
-      expect(
-        tester.widget(find.byType(BroadcastGameScreen)),
-        isA<BroadcastGameScreen>().having((s) => s.gameId, 'id', 'zxcvb456'),
-      );
-
-      await tester.pageBack(); // Should have pushed round screen first, game screen on top of it
-      await tester.pumpAndSettle(); // Wait for navigation to complete
-
-      expect(
-        tester.widget(find.byType(BroadcastRoundScreenLoading)),
-        isA<BroadcastRoundScreenLoading>().having((s) => s.roundId, 'id', 'abcde123'),
-      );
-    });
-
     final finishedGame = generateExportedGames(count: 1).first.copyWith(status: GameStatus.draw);
 
     testWidgets('resolves /game/gameid link for finished game', (WidgetTester tester) async {
-      // lichess.org/game/gameid -> Opens analysis at the first move
-      final uri = Uri.parse('https://lichess.org/game/${finishedGame.id.value}');
+      // lishogi.org/game/gameid -> Opens analysis at the first move
+      final uri = Uri.parse('https://lishogi.org/game/${finishedGame.id.value}');
       final mockGameRepository = MockGameRepository();
       when(() => mockGameRepository.getGame(finishedGame.id)).thenAnswer((_) async => finishedGame);
 
@@ -636,8 +531,8 @@ void main() {
     testWidgets('resolves /game/gameid link for finished game with ply fragment', (
       WidgetTester tester,
     ) async {
-      // lichess.org/game/gameid#20 -> Opens analysis at move 20
-      final uri = Uri.parse('https://lichess.org/game/${finishedGame.id.value}#20');
+      // lishogi.org/game/gameid#20 -> Opens analysis at move 20
+      final uri = Uri.parse('https://lishogi.org/game/${finishedGame.id.value}#20');
       final mockGameRepository = MockGameRepository();
       when(() => mockGameRepository.getGame(finishedGame.id)).thenAnswer((_) async => finishedGame);
 
@@ -658,8 +553,8 @@ void main() {
       );
     });
 
-    testWidgets('resolves /game/gameid/black finished game link', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/game/${finishedGame.id.value}/black');
+    testWidgets('resolves /game/gameid/gote finished game link', (WidgetTester tester) async {
+      final uri = Uri.parse('https://lishogi.org/game/${finishedGame.id.value}/gote');
       final mockGameRepository = MockGameRepository();
       when(() => mockGameRepository.getGame(finishedGame.id)).thenAnswer((_) async => finishedGame);
 
@@ -676,15 +571,15 @@ void main() {
         tester.widget(find.byType(AnalysisScreen)),
         isA<AnalysisScreen>()
             .having((s) => s.options.gameId, 'id', finishedGame.id.value)
-            .having((s) => s.options.orientation, 'player color', Side.black),
+            .having((s) => s.options.orientation, 'player color', Side.gote),
       );
     });
 
     testWidgets('resolves legacy /gameid link for finished game with ply fragment', (
       WidgetTester tester,
     ) async {
-      // lichess.org/gameid#20 -> Opens analysis at move 20
-      final uri = Uri.parse('https://lichess.org/${finishedGame.id.value}#20');
+      // lishogi.org/gameid#20 -> Opens analysis at move 20
+      final uri = Uri.parse('https://lishogi.org/${finishedGame.id.value}#20');
       final mockGameRepository = MockGameRepository();
       when(() => mockGameRepository.getGame(finishedGame.id)).thenAnswer((_) async => finishedGame);
 
@@ -702,12 +597,12 @@ void main() {
         isA<AnalysisScreen>()
             .having((s) => s.options.gameId, 'id', finishedGame.id.value)
             .having((s) => s.options.initialMoveCursor, 'move number', 20)
-            .having((s) => s.options.orientation, 'player color', Side.white),
+            .having((s) => s.options.orientation, 'player color', Side.sente),
       );
     });
 
-    testWidgets('resolves legacy /gameid/black finished game link', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/${finishedGame.id.value}/black');
+    testWidgets('resolves legacy /gameid/gote finished game link', (WidgetTester tester) async {
+      final uri = Uri.parse('https://lishogi.org/${finishedGame.id.value}/gote');
       final mockGameRepository = MockGameRepository();
       when(() => mockGameRepository.getGame(finishedGame.id)).thenAnswer((_) async => finishedGame);
 
@@ -724,15 +619,15 @@ void main() {
         tester.widget(find.byType(AnalysisScreen)),
         isA<AnalysisScreen>()
             .having((s) => s.options.gameId, 'id', finishedGame.id.value)
-            .having((s) => s.options.orientation, 'player color', Side.black),
+            .having((s) => s.options.orientation, 'player color', Side.gote),
       );
     });
 
     testWidgets('does not take /training/{color} for a legacy game link', (
       WidgetTester tester,
     ) async {
-      // "training" is a valid game id, and "white" a valid puzzle id
-      final uri = Uri.parse('https://lichess.org/training/white');
+      // "training" is a valid game id, and "sente" a valid puzzle id
+      final uri = Uri.parse('https://lishogi.org/training/sente');
       final mockGameRepository = MockGameRepository();
 
       await triggerAppLink(
@@ -746,7 +641,7 @@ void main() {
 
       expect(
         tester.widget(find.byType(PuzzleScreen)),
-        isA<PuzzleScreen>().having((s) => s.puzzleId, 'id', 'white'),
+        isA<PuzzleScreen>().having((s) => s.puzzleId, 'id', 'sente'),
       );
       verifyNever(() => mockGameRepository.getGame(const GameId('training')));
     });
@@ -754,7 +649,7 @@ void main() {
     testWidgets('does not take a path that is not 8 characters for a legacy game link', (
       WidgetTester tester,
     ) async {
-      final uri = Uri.parse('https://lichess.org/blog');
+      final uri = Uri.parse('https://lishogi.org/about');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
 
@@ -769,12 +664,12 @@ void main() {
       final importedGame = generateExportedGames(count: 1).first.copyWith(
         status: GameStatus.started,
         source: GameSource.import,
-        black: const Player(),
-        white: const Player(),
+        gote: const Player(),
+        sente: const Player(),
       );
       when(() => mockGameRepository.getGame(importedGame.id)).thenAnswer((_) async => importedGame);
 
-      final uri = Uri.parse('https://lichess.org/game/${importedGame.id.value}');
+      final uri = Uri.parse('https://lishogi.org/game/${importedGame.id.value}');
 
       await triggerAppLink(
         tester,
@@ -796,16 +691,28 @@ void main() {
       final mockGameRepository = MockGameRepository();
       final ongoingGame = generateExportedGames(count: 1).first.copyWith(
         status: GameStatus.started,
-        black: const Player(
-          user: LightUser(id: UserId('blackId'), name: 'Black'),
+        gote: const Player(
+          user: LightUser(id: UserId('goteId'), name: 'Gote'),
         ),
-        white: const Player(
-          user: LightUser(id: UserId('whiteId'), name: 'White'),
+        sente: const Player(
+          user: LightUser(id: UserId('senteId'), name: 'Sente'),
+        ),
+      );
+      when(() => mockGameRepository.watchRound(ongoingGame.id, Side.sente)).thenAnswer(
+        (_) async => RoundData.fromJson(
+          jsonDecode(
+            makeRoundJson(
+              ongoingGame.id,
+              '',
+              senteUserName: ongoingGame.sente.user!.name,
+              goteUserName: ongoingGame.gote.user!.name,
+            ),
+          ) as Map<String, dynamic>,
         ),
       );
       when(() => mockGameRepository.getGame(ongoingGame.id)).thenAnswer((_) async => ongoingGame);
 
-      final uri = Uri.parse('https://lichess.org/game/${ongoingGame.id.value}');
+      final uri = Uri.parse('https://lishogi.org/game/${ongoingGame.id.value}');
 
       await triggerAppLink(
         tester,
@@ -816,19 +723,9 @@ void main() {
       );
 
       // First frame mounts the game controller (which opens the game socket),
-      // the lag pump lets it connect before the server sends the full event.
+      // the lag pump lets it connect.
       await tester.pump();
       await tester.pump(kFakeWebSocketConnectionLag);
-
-      sendServerSocketMessages(Uri(path: '/watch/${ongoingGame.id.value}/white/v6'), [
-        makeFullEvent(
-          ongoingGame.id,
-          '',
-          whiteUserName: ongoingGame.white.user!.name,
-          blackUserName: ongoingGame.black.user!.name,
-        ),
-      ]);
-      await tester.pump(); // Process socket message
 
       await tester.pumpAndSettle(); // Wait for TV screen to load
 
@@ -846,11 +743,24 @@ void main() {
       const gameFullId = GameFullId('game0000aaaa');
       final ongoingGame = generateExportedGames(count: 1).first.copyWith(
         status: GameStatus.started,
-        white: Player(
+        sente: Player(
           user: LightUser(id: fakeAuthUser.user.id, name: fakeAuthUser.user.name),
         ),
-        black: const Player(
+        gote: const Player(
           user: LightUser(id: UserId('opponent'), name: 'Opponent'),
+        ),
+      );
+      when(() => mockGameRepository.getRound(gameFullId)).thenAnswer(
+        (_) async => RoundData.fromJson(
+          jsonDecode(
+            makeRoundJson(
+              ongoingGame.id,
+              '',
+              senteUserName: fakeAuthUser.user.name,
+              goteUserName: 'Opponent',
+              youAre: Side.sente,
+            ),
+          ) as Map<String, dynamic>,
         ),
       );
       when(() => mockGameRepository.getGame(ongoingGame.id)).thenAnswer((_) async => ongoingGame);
@@ -859,17 +769,16 @@ void main() {
           OngoingGame(
             id: ongoingGame.id,
             fullId: gameFullId,
-            orientation: Side.white,
-            fen: kInitialFEN,
-            perf: Perf.blitz,
-            speed: Speed.blitz,
+            orientation: Side.sente,
+            sfen: kInitialSfen,
+            perf: Perf.realTime,
             variant: Variant.standard,
             isMyTurn: true,
           ),
         ].lock,
       );
 
-      final uri = Uri.parse('https://lichess.org/game/${ongoingGame.id.value}');
+      final uri = Uri.parse('https://lishogi.org/game/${ongoingGame.id.value}');
 
       await triggerAppLink(
         tester,
@@ -886,15 +795,6 @@ void main() {
       await tester.pump();
       await tester.pump(kFakeWebSocketConnectionLag);
 
-      sendServerSocketMessages(Uri(path: '/play/${gameFullId.value}/v6'), [
-        makeFullEvent(
-          ongoingGame.id,
-          '',
-          whiteUserName: fakeAuthUser.user.name,
-          blackUserName: 'Opponent',
-          youAre: Side.white,
-        ),
-      ]);
       await tester.pump();
       await tester.pumpAndSettle();
 
@@ -909,7 +809,7 @@ void main() {
       AppLinksService? capturedService;
       BuildContext? capturedContext;
 
-      final uri = Uri.parse('https://lichess.org/training/61044');
+      final uri = Uri.parse('https://lishogi.org/training/61044');
 
       final app = await makeTestProviderScopeApp(
         tester,
@@ -958,13 +858,12 @@ void main() {
         ),
         status: ChallengeStatus.created,
         variant: Variant.standard,
-        speed: Speed.blitz,
         timeControl: ChallengeTimeControlType.clock,
-        clock: (increment: Duration.zero, time: Duration(minutes: 5)),
+        clock: ClockConfig(300, increment: 30),
         rated: true,
-        sideChoice: SideChoice.white,
+        sideChoice: SideChoice.sente,
       );
-      final uri = Uri.parse('https://lichess.org/game/${challenge.id.value}');
+      final uri = Uri.parse('https://lishogi.org/game/${challenge.id.value}');
       final mockChallengeRepository = MockChallengeRepository();
       when(() => mockChallengeRepository.show(challenge.id)).thenAnswer((_) async => challenge);
 
@@ -979,7 +878,7 @@ void main() {
       );
       await tester.pumpAndSettle(); // Wait for challenge screen to load
 
-      expect(find.text('Thibault challenges you: ♚ Black • Rated • 5+0'), findsOneWidget);
+      expect(find.text('Thibault challenges you: ☖ Gote • Rated • 5+30'), findsOneWidget);
       expect(find.text('Accept'), findsOneWidget);
       // challenges from link cannot be declined
       expect(find.text('Cancel'), findsOneWidget);
@@ -987,7 +886,7 @@ void main() {
 
     testWidgets('does not resolve legacy /challengeId link', (WidgetTester tester) async {
       const challengeId = ChallengeId('abcdefgh');
-      final uri = Uri.parse('https://lichess.org/${challengeId.value}');
+      final uri = Uri.parse('https://lishogi.org/${challengeId.value}');
       final mockGameRepository = MockGameRepository();
       when(() => mockGameRepository.getGame(const GameId('abcdefgh')))
           .thenThrow(Exception('Not found'));
@@ -1011,7 +910,7 @@ void main() {
     });
 
     testWidgets('resolves /@/user link', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/@/thibault');
+      final uri = Uri.parse('https://lishogi.org/@/thibault');
       final mockUserRepository = MockUserRepository();
       when(() => mockUserRepository.getUser(const UserId('thibault'))).thenAnswer(
         (_) async => const User(id: UserId('thibault'), username: 'Thibault', perfs: IMap.empty()),
@@ -1033,7 +932,7 @@ void main() {
     });
 
     testWidgets('resolves /@/user/tv link', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/@/thibault/tv');
+      final uri = Uri.parse('https://lishogi.org/@/thibault/tv');
       final mockUserRepository = MockUserRepository();
       when(() => mockUserRepository.getUser(const UserId('thibault'))).thenAnswer(
         (_) async => const User(id: UserId('thibault'), username: 'Thibault', perfs: IMap.empty()),
@@ -1046,6 +945,15 @@ void main() {
         tester,
         uri,
         overrides: {
+          httpClientFactoryProvider: _roundHttpOverride(
+            '/${testGame.id.value}/sente',
+            makeRoundJson(
+              testGame.id,
+              '',
+              senteUserName: testGame.sente.user?.name ?? 'Sente',
+              goteUserName: testGame.gote.user?.name ?? 'Gote',
+            ),
+          ),
           userRepositoryProvider: userRepositoryProvider.overrideWith((_) => mockUserRepository),
         },
       );
@@ -1054,16 +962,6 @@ void main() {
       // frame for the game controller to mount and open the game socket.
       await tester.pump();
       await tester.pump();
-
-      sendServerSocketMessages(Uri(path: '/watch/${testGame.id.value}/white/v6'), [
-        makeFullEvent(
-          testGame.id,
-          '',
-          whiteUserName: testGame.white.user?.name ?? 'White',
-          blackUserName: testGame.black.user?.name ?? 'Black',
-        ),
-      ]);
-      await tester.pump(); // Process socket message
 
       await tester.pumpAndSettle(); // Wait for tv screen to load
 
@@ -1074,7 +972,7 @@ void main() {
     });
 
     testWidgets('Shows error snackbar for invalid user', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/@/hikaru');
+      final uri = Uri.parse('https://lishogi.org/@/hikaru');
       final mockUserRepository = MockUserRepository();
       when(() => mockUserRepository.getUser(const UserId('hikaru')))
           .thenThrow(Exception('User not found'));
@@ -1094,52 +992,39 @@ void main() {
     });
 
     testWidgets('Shows tv screen for /tv/<channel> link', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/tv/blitz');
+      final uri = Uri.parse('https://lishogi.org/tv/standard');
       await triggerAppLink(
         tester,
         uri,
         overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(
-              () => MockClient((request) async {
-                if (request.url.path == '/api/tv/channels') {
-                  const body = '''
-                  {
-                    "blitz": {"color": "white", "gameId": "v3pIFdTz", "rating": 2615, "user": {"id": "whitePlayer", "name": "whitePlayer"}}
-                  }''';
-                  return http.Response(body, 200, headers: {'content-type': 'application/json'});
-                }
-                return http.Response('', 404);
-              }),
-            );
-          }),
+          httpClientFactoryProvider: _roundHttpOverride(
+            '/v3pIFdTz/sente',
+            makeRoundJson(
+              const GameId('v3pIFdTz'),
+              '',
+              senteUserName: 'sentePlayer',
+              goteUserName: 'gotePlayer',
+            ),
+            otherResponses: const {
+              '/api/tv/channels': '{"standard": {"color": "sente", "gameId": "v3pIFdTz", "rating": 2615, "user": {"id": "senteplayer", "name": "sentePlayer"}}}',
+            },
+          ),
         },
       );
       // First frame resolves the channel and mounts the game controller, which
-      // opens the game socket; the lag pump lets it connect before the server
-      // sends the full event.
+      // opens the game socket; the lag pump lets it connect.
       await tester.pump();
       await tester.pump(kFakeWebSocketConnectionLag);
-      sendServerSocketMessages(Uri(path: '/watch/v3pIFdTz/white/v6'), [
-        makeFullEvent(
-          const GameId('gameid11'),
-          '',
-          whiteUserName: 'whitePlayer',
-          blackUserName: 'blackPlayer',
-        ),
-      ]);
-      await tester.pump(); // Process socket message
-
       await tester.pumpAndSettle(); // Wait for TV screen to load
 
       expect(
         tester.widget(find.byType(TvScreen)),
-        isA<TvScreen>().having((s) => s.channel, 'channel', TvChannel.blitz),
+        isA<TvScreen>().having((s) => s.channel, 'channel', TvChannel.standard),
       );
     });
 
     testWidgets('does not resolve /tv link without a channel', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/tv');
+      final uri = Uri.parse('https://lishogi.org/tv');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
       expect(find.byType(TvScreen), findsNothing);
@@ -1147,7 +1032,7 @@ void main() {
     });
 
     testWidgets('does not resolve /tv/<invalid> link', (WidgetTester tester) async {
-      final uri = Uri.parse('https://lichess.org/tv/not-a-real-channel');
+      final uri = Uri.parse('https://lishogi.org/tv/not-a-real-channel');
       await triggerAppLink(tester, uri);
       await tester.pumpAndSettle();
 
@@ -1171,7 +1056,7 @@ void main() {
       expect(find.byType(BoardEditorScreen), findsOneWidget);
     });
 
-    testWidgets('does not treat a host prefixed with the lichess host as first-party', (
+    testWidgets('does not treat a host prefixed with the lishogi host as first-party', (
       WidgetTester tester,
     ) async {
       await triggerLinkifyOpen(tester, 'https://$kLichessHost.evil.com/editor');
@@ -1194,9 +1079,9 @@ void main() {
 
   group('start (deep link subscription)', () {
     testWidgets('a cold-start link is handled exactly once', (tester) async {
-      // An invalid-FEN editor link shows a snackbar, and snackbars queue rather
+      // An invalid-SFEN editor link shows a snackbar, and snackbars queue rather
       // than dedup, so a double-handled link surfaces as a duplicate.
-      final coldStartUri = Uri.parse('https://lichess.org/editor/not-a-valid-fen');
+      final coldStartUri = Uri.parse('https://lishogi.org/editor/not-a-valid-sfen');
       final navigatorKey = GlobalKey<NavigatorState>();
 
       final mockAppLinks = MockAppLinks();
@@ -1225,7 +1110,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(BoardEditorScreen), findsOneWidget);
-      expect(find.textContaining('Invalid FEN'), findsOneWidget);
+      expect(find.textContaining('Invalid SFEN'), findsOneWidget);
       verifyNever(() => mockAppLinks.getInitialLink());
 
       // Dismiss the current snackbar; a duplicate would surface behind it.
@@ -1233,7 +1118,7 @@ void main() {
           .firstState<ScaffoldMessengerState>(find.byType(ScaffoldMessenger))
           .removeCurrentSnackBar();
       await tester.pumpAndSettle();
-      expect(find.textContaining('Invalid FEN'), findsNothing);
+      expect(find.textContaining('Invalid SFEN'), findsNothing);
     });
   });
 }

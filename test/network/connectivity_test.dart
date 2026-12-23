@@ -78,7 +78,7 @@ void main() {
     });
 
     test('a failing socket has no say in the status', () async {
-      // A socket that cannot connect is only ever a suspicion: it may be lichess that is down, and
+      // A socket that cannot connect is only ever a suspicion: it may be lishogi that is down, and
       // a check asked for on its word would report offline wherever the probed hosts are blocked
       // but the network is fine. So it neither takes the device offline nor asks anything.
       var checks = 0;
@@ -466,7 +466,7 @@ void main() {
         startOffline(container, async);
 
         network = (offline: false, checkDelay: Duration.zero);
-        container.read(sessionlessClientProvider).get(Uri.parse('https://explorer.lichess.ovh/x'));
+        container.read(sessionlessClientProvider).get(Uri.parse('https://other.example.org/x'));
         async.elapse(const Duration(milliseconds: 100));
 
         expect(container.read(isDeviceOnlineProvider), isTrue);

@@ -88,6 +88,32 @@ void main() {
     expect(find.textContaining('-5'), findsOneWidget);
   });
 
+  testWidgets('The first moves are written in the notation of the user', (tester) async {
+    final mockClient = MockClient((request) {
+      if (request.url.path == '/api/games/user/testuser') {
+        return mockResponse('''
+{"id":"Huk88k3D","rated":false,"variant":"standard","perf":"realTime","createdAt":1673716450321,"lastMoveAt":1673716450321,"status":"resign","players":{"sente":{},"gote":{"user":{"name":"testUser","id":"testuser"}}},"initialSfen":"lnsgkgsn1/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1","moves":"3c3d 7g7f","lastSfen":"lnsgkgsn1/1r5b1/pppppp1pp/6p2/9/2P6/PP1PPPPPP/1B5R1/LNSGKGSNL w - 3"}
+''', 200);
+      }
+      return mockResponse('', 404);
+    });
+
+    final app = await makeTestProviderScopeApp(
+      tester,
+      home: const GameHistoryScreen(user: null, isOnline: true),
+      authUser: fakeAuthUser,
+      overrides: {
+        httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+          (ref) => FakeHttpClientFactory(() => mockClient),
+        ),
+      },
+    );
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('1. P-34 2. P-76'), findsOneWidget);
+  });
+
   testWidgets('A failed load can be retried', (tester) async {
     var failing = true;
     var nbRequests = 0;

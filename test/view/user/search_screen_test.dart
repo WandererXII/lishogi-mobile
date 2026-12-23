@@ -20,7 +20,7 @@ final client = MockClient((request) {
       return mockResponse(johnResponse, 200);
     }
     // Mirror the real server: short terms are rejected.
-    if (term != null && term.length < 4) {
+    if (term != null && term.length < 2) {
       return mockResponse('No search term provided', 400);
     }
     return mockResponse(emptyResponse, 200);
@@ -68,41 +68,48 @@ void main() {
       await tester.pump(const Duration(seconds: 2));
     });
 
-    testWidgets(
-      'should not call autocomplete for terms shorter than 4 characters',
-      variant: kPlatformVariant,
-      (tester) async {
-        final app = await makeTestProviderScopeApp(
-          tester,
-          home: const SearchScreen(),
-          overrides: {
-            lichessClientProvider: lichessClientProvider.overrideWith(
-              (ref) => LichessClient(client, ref),
-            ),
-          },
-        );
+    testWidgets('should not call autocomplete for a single character', variant: kPlatformVariant, (
+      tester,
+    ) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const SearchScreen(),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(client, ref),
+          ),
+        },
+      );
 
-        await tester.pumpWidget(app);
+      await tester.pumpWidget(app);
 
-        await tester.enterText(
-          find.descendant(of: find.byType(PlatformSearchBar), matching: find.byType(EditableText)),
-          'joh',
-        );
+      await tester.enterText(
+        find.descendant(of: find.byType(PlatformSearchBar), matching: find.byType(EditableText)),
+        'j',
+      );
 
-        // await debouce call
-        await tester.pump(const Duration(milliseconds: 300));
+      // await debouce call
+      await tester.pump(const Duration(milliseconds: 300));
 
-        // await response
-        await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      // await response
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
 
-        expect(requests.where((r) => r.url.path == '/api/player/autocomplete'), isEmpty);
-        expect(find.text('Players with "joh"'), findsNothing);
-        expect(find.text('Could not load search results.'), findsNothing);
+      expect(requests.where((r) => r.url.path == '/api/player/autocomplete'), isEmpty);
+      expect(find.text('Players with "j"'), findsNothing);
+      expect(find.text('Could not load search results.'), findsNothing);
 
-        // await debouce call for saving search history
-        await tester.pump(const Duration(seconds: 2));
-      },
-    );
+      // names of lishogi have at least 2 characters
+      await tester.enterText(
+        find.descendant(of: find.byType(PlatformSearchBar), matching: find.byType(EditableText)),
+        'jo',
+      );
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle(const Duration(milliseconds: 100));
+      expect(requests.last.url.queryParameters['term'], 'jo');
+
+      // await debouce call for saving search history
+      await tester.pump(const Duration(seconds: 2));
+    });
 
     testWidgets('should see "no result" when search finds nothing', variant: kPlatformVariant, (
       tester,

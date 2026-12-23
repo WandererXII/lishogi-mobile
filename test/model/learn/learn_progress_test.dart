@@ -1,10 +1,19 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/database.dart';
 import 'package:lichess_mobile/src/model/learn/learn_progress.dart';
 import 'package:lichess_mobile/src/model/learn/learn_stages.dart';
+import 'package:lichess_mobile/src/network/http.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
+import '../../network/fake_http_client_factory.dart';
 import '../../test_container.dart';
+import '../../test_helpers.dart';
+import '../auth/fake_auth_storage.dart';
 
 void main() {
   final rook = learnStageByKey('rook')!;
@@ -12,11 +21,11 @@ void main() {
   group('LearnProgress', () {
     test('keeps the best score', () {
       final progress = LearnProgress.empty
-          .withScore(rook, 0, 550)
-          .withScore(rook, 0, 350)
-          .withScore(rook, 2, 400);
-      expect(progress.levelScore(rook, 0), 550);
-      expect(progress.stageScores(rook), [550, 0, 400, 0, 0, 0]);
+          .withScore(rook, 0, 3)
+          .withScore(rook, 0, 1)
+          .withScore(rook, 2, 2);
+      expect(progress.levelScore(rook, 0), 3);
+      expect(progress.stageScores(rook), [3, 0, 2, 0, 0]);
       expect(progress.completedLevels(rook), 2);
       expect(progress.nextLevelIndex(rook), 1);
       expect(progress.isStageComplete(rook), isFalse);
@@ -25,7 +34,7 @@ void main() {
     test('next level wraps around once the stage is complete', () {
       var progress = LearnProgress.empty;
       for (var i = 0; i < rook.levels.length; i++) {
-        progress = progress.withScore(rook, i, 100);
+        progress = progress.withScore(rook, i, 1);
       }
       expect(progress.isStageComplete(rook), isTrue);
       expect(progress.nextLevelIndex(rook), 0);
@@ -33,9 +42,29 @@ void main() {
 
     test('percent', () {
       expect(LearnProgress.empty.percent, 0);
-      // A started stage with a low rank counts for half of a perfect one.
-      final progress = LearnProgress.empty.withScore(rook, 0, 100);
-      expect(progress.percent, (5 / 180 * 100).round());
+      // Started, however little was done.
+      expect(LearnProgress.empty.withScore(rook, 0, 1).percent, 1);
+
+      var progress = LearnProgress.empty;
+      for (final stage in learnStages) {
+        for (var i = 0; i < stage.levels.length; i++) {
+          progress = progress.withScore(stage, i, 3);
+        }
+      }
+      expect(progress.percent, 100);
+      expect(progress.withScore(rook, 0, 1).percent, 100);
+    });
+
+    test('the stage to resume', () {
+      expect(LearnProgress.empty.resumeStage, isNull);
+      expect(LearnProgress.empty.withScore(rook, 0, 1).resumeStage, rook);
+
+      var progress = LearnProgress.empty;
+      for (var i = 0; i < rook.levels.length; i++) {
+        progress = progress.withScore(rook, i, 3);
+      }
+      // Nothing is in progress: the first stage that is not complete.
+      expect(progress.resumeStage, learnStages.first);
     });
   });
 
@@ -52,18 +81,18 @@ void main() {
       );
 
       final storage = await container.read(learnProgressStorageProvider.future);
-      await storage.saveScore(stageKey: 'rook', levelIndex: 0, score: 550);
-      await storage.saveScore(stageKey: 'rook', levelIndex: 0, score: 300);
-      await storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 400);
+      await storage.saveScore(stageKey: 'rook', levelIndex: 0, score: 3);
+      await storage.saveScore(stageKey: 'rook', levelIndex: 0, score: 1);
+      await storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2);
 
       final progress = await storage.fetch();
-      expect(progress.stageScores(rook), [550, 400, 0, 0, 0, 0]);
+      expect(progress.stageScores(rook), [3, 2, 0, 0, 0]);
 
       final rows = await db.query('learn_progress', orderBy: 'levelId');
       expect(rows.map((r) => r['levelId']), [1, 2], reason: 'level ids start at 1');
 
       await storage.reset();
-      expect((await storage.fetch()).stageScores(rook), [0, 0, 0, 0, 0, 0]);
+      expect((await storage.fetch()).stageScores(rook), [0, 0, 0, 0, 0]);
     });
 
     test('the notifier updates its state', () async {
@@ -78,11 +107,122 @@ void main() {
       );
 
       await container.read(learnProgressProvider.future);
-      await container.read(learnProgressProvider.notifier).saveScore(rook, 3, 500);
-      expect(container.read(learnProgressProvider).value!.levelScore(rook, 3), 500);
+      await container.read(learnProgressProvider.notifier).saveScore(rook, 3, 2);
+      expect(container.read(learnProgressProvider).value!.levelScore(rook, 3), 2);
 
       await container.read(learnProgressProvider.notifier).reset();
       expect(container.read(learnProgressProvider).value!.levelScore(rook, 3), 0);
+    });
+  });
+
+  group('LearnProgress of an account', () {
+    late List<http.Request> posts;
+    late bool isOnline;
+
+    /// What the server answers to `GET /learn`.
+    late Map<String, List<int>> serverScores;
+
+    setUp(() {
+      posts = [];
+      isOnline = true;
+      serverScores = {};
+    });
+
+    Future<ProviderContainer> makeSignedInContainer({
+      required Future<void> Function(LearnProgressStorage storage) seed,
+    }) async {
+      final db = await openAppDatabase(databaseFactoryFfi, inMemoryDatabasePath);
+      await seed(LearnProgressStorage(db));
+      final client = MockClient((request) {
+        if (!isOnline) return mockResponse('', 503);
+        if (request.method == 'POST') {
+          posts.add(request);
+          return mockResponse('{"ok":true}', 200);
+        }
+        if (request.url.path == '/learn') {
+          return mockResponse(
+            jsonEncode({
+              '_id': 'user',
+              'stages': serverScores.map((key, scores) => MapEntry(key, {'scores': scores})),
+            }),
+            200,
+          );
+        }
+        return mockResponse('', 404);
+      });
+      final container = await makeContainer(
+        authUser: fakeAuthUser,
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+            (ref) => FakeHttpClientFactory(() => client),
+          ),
+          databaseProvider: databaseProvider.overrideWith((ref) {
+            ref.onDispose(db.close);
+            return db;
+          }),
+        },
+      );
+      container.listen(learnProgressProvider, (_, _) {});
+      await container.read(learnProgressProvider.future);
+      // The exchange with the server.
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      return container;
+    }
+
+    test('sends the scores it does not have, and shows its own', () async {
+      serverScores = {
+        'rook': [3, 0, 1],
+      };
+      final container = await makeSignedInContainer(
+        seed: (storage) async {
+          await storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2);
+        },
+      );
+
+      expect(posts.map((r) => r.url.path), ['/learn/scores']);
+      expect(posts.single.bodyFields, {
+        'scores[0].stage': 'rook',
+        'scores[0].level': '2',
+        'scores[0].score': '2',
+      });
+      // The answer of the server is authoritative for what it was given.
+      expect(container.read(learnProgressProvider).requireValue.stageScores(rook), [3, 0, 1, 0, 0]);
+
+      posts.clear();
+      await container.read(learnProgressProvider.notifier).saveScore(rook, 3, 1);
+      expect(posts.single.bodyFields['scores[0].level'], '4');
+    });
+
+    test('forgets the scores that were reset on the website', () async {
+      await makeSignedInContainer(
+        seed: (storage) async {
+          await storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2);
+          await storage.markSynced(await storage.fetchUnsynced());
+        },
+      ).then((container) {
+        expect(posts, isEmpty);
+        expect(container.read(learnProgressProvider).requireValue.percent, 0);
+      });
+    });
+
+    test('keeps the scores when offline, and sends them with the next one', () async {
+      isOnline = false;
+      final container = await makeSignedInContainer(
+        seed: (storage) => storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2),
+      );
+      expect(container.read(learnProgressProvider).requireValue.levelScore(rook, 1), 2);
+
+      final notifier = container.read(learnProgressProvider.notifier);
+      await expectLater(notifier.reset(), throwsA(isA<ServerException>()));
+      expect(container.read(learnProgressProvider).requireValue.levelScore(rook, 1), 2);
+
+      isOnline = true;
+      await notifier.saveScore(rook, 0, 3);
+      expect(posts.single.bodyFields, hasLength(6));
+
+      await notifier.reset();
+      expect(posts.last.url.path, '/learn/reset');
+      expect(container.read(learnProgressProvider).requireValue.percent, 0);
     });
   });
 }

@@ -1,5 +1,5 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'dart:convert';
+
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -8,6 +8,7 @@ import 'package:lichess_mobile/src/app.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/chat/chat.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_controller.dart';
@@ -19,11 +20,13 @@ import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:lichess_mobile/src/widgets/board_thumbnail.dart';
+import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../../model/auth/fake_auth_storage.dart';
-import '../../model/game/game_socket_example_data.dart';
+import '../../model/game/round_example_data.dart';
 import '../../network/fake_http_client_factory.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
@@ -35,12 +38,15 @@ String standingPlayersToJson(List<StandingPlayer> players) {
         (player) =>
             '''
       {
+        "id": "${player.user.id}",
         "name": "${player.user.name}",
         "rank": ${player.rank},
         "rating": ${player.rating},
         "score": ${player.score},
+        "withdraw": ${player.withdraw},
         "sheet": {
-          "scores": "${player.sheet.scores.join()}",
+          "scores": [${player.sheet.scores.join(',')}],
+          "total": ${player.score},
           "fire": ${player.sheet.fire}
         }
       }
@@ -54,36 +60,31 @@ String meToJson(TournamentMe? me) {
       ? '''
     "me": {
       "rank": ${me.rank},
-      "fullId": "${me.gameId}",
-      "withdraw": "${me.withdraw}",
+      "gameId": ${me.gameId != null ? '"${me.gameId}"' : null},
+      "fullId": ${me.fullId != null ? '"${me.fullId}"' : null},
+      "withdraw": ${me.withdraw ?? false},
       "pauseDelay": ${me.pauseDelay}
     },
   '''
       : '';
 }
 
-String kFeaturedGame = '''
+const kFeaturedGame = '''
 "featured": {
     "id": "CW8jtJJO",
-    "fen": "r4rk1/pp3p1p/3pq1p1/2p5/3pP3/P2P3P/1PP2PP1/R2Q1RK1 w",
-    "orientation": "white",
-    "color": "white",
-    "lastMove": "e8h8",
-    "white": {
-      "name": "WhiteFeatured",
-      "id": "whitefeatured",
+    "sfen": "r2gk2n1/4p2sl/4+Rp1gp/lp4pp1/p1p1bP2P/1P1+n2PPL/P1P3N2/1BS1GS3/LN2K3G b S2Pp",
+    "color": "sente",
+    "lastMove": "P*5b",
+    "variant": "standard",
+    "sente": {
+      "name": "SenteFeatured",
       "rank": 2,
       "rating": 1278
     },
-    "black": {
-      "name": "BlackFeatured",
-      "id": "blackfeatured",
+    "gote": {
+      "name": "GoteFeatured",
       "rank": 4,
       "rating": 1261
-    },
-    "c": {
-      "white": 148,
-      "black": 151
     }
   }
 ''';
@@ -95,7 +96,11 @@ String makeTournamentJson({
   TournamentMe? me,
   bool isStarted = true,
   bool isPrivate = false,
+  String system = 'arena',
   String featuredGameJson = '',
+
+  /// Other fields, as the start of the JSON object.
+  String extraJson = '',
 }) {
   final verdicts =
       verdictsJson ??
@@ -103,11 +108,11 @@ String makeTournamentJson({
     "verdicts": {
       "list": [
         {
-          "condition": ">= 20 Blitz rated games",
+          "condition": ">= 20 rated games",
           "verdict": "ok"
         },
         {
-          "condition": "Rated <= 1300 in Blitz for the last week",
+          "condition": "Rated <= 1300 for the last week",
           "verdict": "ok"
         }
       ],
@@ -117,10 +122,12 @@ String makeTournamentJson({
 
   return '''
           {
+  $extraJson
   "nbPlayers": $nbPlayers,
   ${meToJson(me)}
   "duels": [ ],
-  "${isStarted ? 'secondsToFinish' : 'secondsToStart'}": 2744,
+  "secondsToStart": ${isStarted ? 0 : 2744},
+  "secondsToFinish": ${isStarted ? 2744 : 6164},
   "isStarted": $isStarted,
   $featuredGameJson
   "standing": {
@@ -131,26 +138,28 @@ String makeTournamentJson({
   "private": $isPrivate,
   "id": "82QbxlJb",
   "socketVersion": 0,
-  "createdBy": "lichess",
+  "createdBy": "lishogi",
   "startsAt": "2025-04-01T17:00:25Z",
-  "system": "arena",
-  "fullName": "<=1300 SuperBlitz Arena",
+  "system": "$system",
+  "fullName": "<=1300 Hourly Arena",
   "minutes": 57,
   "perf": {
-    "key": "blitz",
-    "name": "Blitz",
+    "key": "realTime",
+    "name": "realTime",
     "icon": ")"
   },
   "clock": {
     "limit": 180,
-    "increment": 0
+    "increment": 0,
+    "byoyomi": 10,
+    "periods": 1
   },
   "variant": "standard",
   "rated": true,
   $verdicts
   "schedule": {
     "freq": "hourly",
-    "speed": "superBlitz"
+    "speed": "blitz"
   },
   "maxRating": {
     "rating": 1300
@@ -162,8 +171,7 @@ String makeTournamentJson({
   "chat": {
     "lines": [],
     "writeable": true
-  },
-  "reloadEndpoint": "https://http.lichess.org/tournament/82QbxlJb"
+  }
 }
 ''';
 }
@@ -215,19 +223,14 @@ List<StandingPlayer> makeTestPlayers(int count) => List.generate(count, makeTest
 String makeTeamBattleTournamentJson({
   required List<StandingPlayer> standings,
   required int nbPlayers,
-  required Map<String, (String, String?)> teams,
+  required Map<String, String> teams,
   required int nbLeaders,
   required List<TeamStanding> teamStanding,
   List<String>? joinWith,
   TournamentMe? me,
   String? featuredGameJson,
 }) {
-  final teamsJson = teams.entries
-      .map((entry) {
-        final (name, flair) = entry.value;
-        return '"${entry.key}": ["$name", ${flair != null ? '"$flair"' : 'null'}]';
-      })
-      .join(',');
+  final teamsJson = teams.entries.map((team) => '"${team.key}": "${team.value}"').join(',');
 
   final teamStandingJson = teamStanding
       .map((team) {
@@ -239,7 +242,6 @@ String makeTeamBattleTournamentJson({
             "name": "${player.user.name}",
             "id": "${player.user.id.value}"
             ${player.user.title != null ? ',"title": "${player.user.title}"' : ''}
-            ${player.user.flair != null ? ',"flair": "${player.user.flair}"' : ''}
           },
           "score": ${player.score}
         }''';
@@ -283,13 +285,15 @@ String makeTeamBattleTournamentJson({
   "fullName": "Test Team Battle Arena",
   "minutes": 90,
   "perf": {
-    "key": "blitz",
-    "name": "Blitz",
+    "key": "realTime",
+    "name": "realTime",
     "icon": ")"
   },
   "clock": {
     "limit": 180,
-    "increment": 0
+    "increment": 0,
+    "byoyomi": 10,
+    "periods": 1
   },
   "variant": "standard",
   "rated": true,
@@ -312,8 +316,7 @@ String makeTeamBattleTournamentJson({
   "chat": {
     "lines": [],
     "writeable": true
-  },
-  "reloadEndpoint": "https://http.lichess.org/tournament/testTeamBattle"
+  }
 }
 ''';
 }
@@ -325,7 +328,7 @@ void main() {
     ) async {
       final SemanticsHandle handle = tester.ensureSemantics();
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb') {
           return mockResponse(
             makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 11),
             200,
@@ -356,7 +359,7 @@ void main() {
 
     testWidgets('Displays tournament data and standings', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb') {
           return mockResponse(
             makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 13),
             200,
@@ -384,10 +387,13 @@ void main() {
       // Wait for tournament data to load
       await tester.pump();
 
-      expect(find.text('<=1300 SuperBlitz Arena'), findsOneWidget);
+      expect(find.text('<=1300 Hourly Arena'), findsOneWidget);
+      // The time before the end.
+      expect(find.text('45:44 '), findsOneWidget);
+      expect(find.text('Starting in'), findsNothing);
 
-      expect(find.text('>= 20 Blitz rated games'), findsOneWidget);
-      expect(find.text('Rated <= 1300 in Blitz for the last week'), findsOneWidget);
+      expect(find.text('>= 20 rated games'), findsOneWidget);
+      expect(find.text('Rated <= 1300 for the last week'), findsOneWidget);
       // Description should be hidden by default, but expandable
       expect(find.text('Description'), findsOneWidget);
       expect(find.text('This is a test tournament. Have fun playing!'), findsNothing);
@@ -430,7 +436,7 @@ void main() {
       const tournamentId = TournamentId('82QbxlJb');
 
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb') {
           return mockResponse(
             makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 11),
             200,
@@ -454,37 +460,125 @@ void main() {
       await tester.pump();
 
       await tester.dragUntilVisible(
-        find.text('BlackFeatured'),
+        find.text('GoteFeatured'),
         find.byType(ListView),
         const Offset(0, -250),
       );
 
-      expect(find.text('BlackFeatured'), findsOneWidget);
-      expect(find.text('WhiteFeatured'), findsOneWidget);
+      expect(find.text('GoteFeatured'), findsOneWidget);
+      expect(find.text('SenteFeatured'), findsOneWidget);
       expect(
-        tester.widget<StaticChessboard>(find.byType(StaticChessboard)).fen,
-        isNot(kEmptyBoardFEN),
+        tester.widget<StaticShogiboard>(find.byType(StaticShogiboard)).sfen,
+        isNot(kEmptySfen),
       );
       expect(find.byType(BoardThumbnail), findsOneWidget);
 
       // Pretend all the pieces are gone to check that the board is updated
       sendServerSocketMessages(TournamentController.socketUri(tournamentId), [
-        '{"t": "fen", "d": {"id": "CW8jtJJO", "fen": "$kEmptyBoardFEN", "lm": "e2e4", "wc": 0, "bc": 0}  }',
+        '{"t": "sfen", "d": {"id": "CW8jtJJO", "sfen": "$kEmptySfen", "lm": "7g7f"}  }',
       ]);
 
       // Wait for board to update
       await tester.pumpAndSettle();
 
       expect(find.byType(BoardThumbnail), findsOneWidget);
-      expect(tester.widget<StaticChessboard>(find.byType(StaticChessboard)).fen, kEmptyBoardFEN);
+      expect(tester.widget<StaticShogiboard>(find.byType(StaticShogiboard)).sfen, kEmptySfen);
+    });
+
+    testWidgets('Lists the games of a round-robin tournament', (WidgetTester tester) async {
+      final json =
+          jsonDecode(makeTournamentJson(standings: const [], nbPlayers: 3)) as Map<String, dynamic>
+            ..['system'] = 'robin'
+            ..['standing'] = {
+              'players': [
+                for (final (order, name) in ['Akira', 'Botan', 'Chika'].indexed)
+                  {
+                    'id': name.toLowerCase(),
+                    'name': name,
+                    'patron': false,
+                    'order': order,
+                    'rating': 1500 + order,
+                    'score': 2 - order,
+                    'magicScore': 0,
+                  },
+              ],
+              'arrangements': [
+                {
+                  'id': 'arr1',
+                  'user1': {'id': 'akira'},
+                  'user2': {'id': 'botan'},
+                  'color': 'sente',
+                  'gameId': 'game0001',
+                  'status': 31,
+                  'winner': 'botan',
+                  'plies': 90,
+                },
+                {
+                  'id': 'arr2',
+                  'user1': {'id': 'akira'},
+                  'user2': {'id': 'chika'},
+                  'color': 'gote',
+                  'gameId': 'game0002',
+                  'status': 20,
+                },
+              ],
+            };
+      final gamePaths = <String>[];
+      final mockClient = MockClient((request) {
+        final path = request.url.path;
+        if (path == '/tournament/82QbxlJb') return mockResponse(jsonEncode(json), 200);
+        if (path == '/game0002') {
+          gamePaths.add(path);
+          return mockResponse('{"game": {"id": "game0002"}, "player": {"id": "gote"}}', 200);
+        }
+        gamePaths.add(path);
+        return mockResponse('', 404);
+      });
+
+      final app = await makeTestProviderScopeApp(
+        tester,
+        authUser: const AuthUser(
+          user: LightUser(id: UserId('akira'), name: 'Akira'),
+          token: 'test-token',
+        ),
+        home: const TournamentScreen(id: TournamentId('82QbxlJb')),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(mockClient, ref),
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pump();
+
+      final finished = find.widgetWithText(ListTile, 'Akira – Botan');
+      await tester.dragUntilVisible(finished, find.byType(ListView), const Offset(0, -250));
+      expect(find.descendant(of: finished, matching: find.text('0–1')), findsOneWidget);
+
+      final ongoing = find.widgetWithText(ListTile, 'Akira – Chika');
+      expect(ongoing, findsOneWidget);
+      expect(find.descendant(of: ongoing, matching: find.textContaining('–1')), findsNothing);
+      expect(
+        find.descendant(of: ongoing, matching: find.text('Playing right now')),
+        findsOneWidget,
+      );
+
+      // Akira plays gote: the server says so with the id of the player.
+      await tester.tap(ongoing);
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(GameScreen), findsOneWidget);
+      expect(gamePaths, contains('/game0002'));
+      expect(gamePaths, contains('/game0002gote'));
     });
 
     testWidgets('Can join tournament', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb/join') {
+        if (request.url.path == '/tournament/82QbxlJb/join') {
           return mockResponse('', 200);
         }
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb' &&
+            !request.url.queryParameters.containsKey('partial')) {
           return mockResponse(
             makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 12),
             200,
@@ -495,11 +589,11 @@ void main() {
         } else if (request.url.path == '/tournament/82QbxlJb/standing/2') {
           return mockResponse(makeStandingJson(standings: makeTestPlayers(2), page: 2), 200);
         }
-        if (request.url.path == '/https%253A//http.lichess.org/tournament/82QbxlJb' &&
+        if (request.url.path == '/tournament/82QbxlJb' &&
             request.url.queryParameters['partial'] == 'true') {
           return mockResponse(
             makeReloadedTournamentJson(
-              me: (gameId: null, pauseDelay: null, rank: 11, withdraw: null),
+              me: (gameId: null, fullId: null, pauseDelay: null, rank: 11, withdraw: null),
               standings: makeTestPlayers(10),
               page: 1,
               nbPlayers: 12,
@@ -558,12 +652,12 @@ void main() {
       testWidgets('${isStarted ? 'Shows' : 'Hides'} pairing status for a joined '
           '${isStarted ? 'started' : 'scheduled'} tournament', (WidgetTester tester) async {
         final mockClient = MockClient((request) {
-          if (request.url.path == '/api/tournament/82QbxlJb') {
+          if (request.url.path == '/tournament/82QbxlJb') {
             return mockResponse(
               makeTournamentJson(
                 standings: makeTestPlayers(10),
                 nbPlayers: 11,
-                me: (gameId: null, pauseDelay: null, rank: 11, withdraw: null),
+                me: (gameId: null, fullId: null, pauseDelay: null, rank: 11, withdraw: null),
                 isStarted: isStarted,
               ),
               200,
@@ -598,9 +692,144 @@ void main() {
       });
     }
 
+    for (final (:name, :system, :isStarted, :isIn, :extra, :button, :isEnabled, :status) in [
+      (
+        name: 'pause in an arena',
+        system: 'arena',
+        isStarted: true,
+        isIn: true,
+        extra: '"nbActivePlayers": 1,',
+        button: 'Pause',
+        isEnabled: true,
+        status: 'Waiting for more players to start pairing...',
+      ),
+      (
+        name: 'withdraw before the start',
+        system: 'robin',
+        isStarted: false,
+        isIn: true,
+        extra: '',
+        button: 'Withdraw',
+        isEnabled: true,
+        status: null,
+      ),
+      (
+        name: 'not leave a round-robin that is started',
+        system: 'robin',
+        isStarted: true,
+        isIn: true,
+        extra: '',
+        button: null,
+        isEnabled: false,
+        status: null,
+      ),
+      (
+        name: 'ask to join',
+        system: 'organized',
+        isStarted: true,
+        isIn: false,
+        extra: '"candidatesOnly": true,',
+        button: 'Ask to join',
+        isEnabled: true,
+        status: null,
+      ),
+      (
+        name: 'withdraw when waiting for approval',
+        system: 'organized',
+        isStarted: true,
+        isIn: false,
+        extra: '"candidatesOnly": true, "isCandidate": true,',
+        button: 'Withdraw',
+        isEnabled: true,
+        status: 'Waiting for approval',
+      ),
+      (
+        name: 'not join when refused',
+        system: 'organized',
+        isStarted: true,
+        isIn: false,
+        extra: '"candidatesOnly": true, "isDenied": true,',
+        button: 'Denied',
+        isEnabled: false,
+        status: null,
+      ),
+      (
+        name: 'not join when it is full',
+        system: 'robin',
+        isStarted: false,
+        isIn: false,
+        extra: '"isFull": true,',
+        button: 'Full',
+        isEnabled: false,
+        status: null,
+      ),
+      (
+        name: 'not join when it is closed',
+        system: 'robin',
+        isStarted: false,
+        isIn: false,
+        extra: '"isClosed": true,',
+        button: 'Closed',
+        isEnabled: false,
+        status: null,
+      ),
+    ]) {
+      testWidgets('Can $name', (tester) async {
+        final mockClient = MockClient(
+          (request) => request.url.path == '/tournament/82QbxlJb'
+              ? mockResponse(
+                  makeTournamentJson(
+                    standings: makeTestPlayers(3),
+                    nbPlayers: 3,
+                    system: system,
+                    isStarted: isStarted,
+                    extraJson: extra,
+                    me: isIn
+                        ? (gameId: null, fullId: null, pauseDelay: null, rank: 1, withdraw: null)
+                        : null,
+                  ),
+                  200,
+                )
+              : mockResponse('', 404),
+        );
+        final app = await makeTestProviderScopeApp(
+          tester,
+          home: const TournamentScreen(id: TournamentId('82QbxlJb')),
+          authUser: fakeAuthUser,
+          overrides: {
+            lichessClientProvider: lichessClientProvider.overrideWith(
+              (ref) => LichessClient(mockClient, ref),
+            ),
+          },
+        );
+        await tester.pumpWidget(app);
+        await tester.pump();
+
+        for (final label in [
+          'Join',
+          'Pause',
+          'Withdraw',
+          'Ask to join',
+          'Denied',
+          'Full',
+          'Closed',
+        ]) {
+          expect(find.text(label), label == button ? findsOneWidget : findsNothing);
+        }
+        if (button != null) {
+          final widget = tester.widget<BottomBarButton>(
+            find.ancestor(of: find.text(button), matching: find.byType(BottomBarButton)),
+          );
+          expect(widget.onTap, isEnabled ? isNotNull : isNull);
+        }
+        if (status != null) expect(find.text(status), findsOneWidget);
+        expect(find.textContaining('Stand by'), findsNothing);
+      });
+    }
+
     testWidgets('Cannot join tournament if not logged in', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb') {
           return mockResponse(
             makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 12),
             200,
@@ -631,9 +860,9 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        expect(request.url.path, isNot('/api/tournament/82QbxlJb/join'));
+        expect(request.url.path, isNot('/tournament/82QbxlJb/join'));
 
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb') {
           return mockResponse(
             makeTournamentJson(
               verdictsJson: '"verdicts": {"list": [], "accepted": false},',
@@ -677,25 +906,32 @@ void main() {
       const gameId = GameFullId('1234567890ab');
 
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb/join') {
+        if (request.url.path == '/tournament/82QbxlJb/join') {
           return mockResponse('', 200);
         }
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb' &&
+            !request.url.queryParameters.containsKey('partial')) {
           return mockResponse(
             makeTournamentJson(
-              me: (gameId: null, pauseDelay: null, rank: 11, withdraw: null),
+              me: (gameId: null, fullId: null, pauseDelay: null, rank: 11, withdraw: null),
               standings: makeTestPlayers(10),
               nbPlayers: 12,
             ),
             200,
           );
         }
-        if (request.url.path == '/https%253A//http.lichess.org/tournament/82QbxlJb' &&
+        if (request.url.path == '/tournament/82QbxlJb' &&
             request.url.queryParameters['partial'] == 'true') {
           if (request.url.queryParameters['page'] == '1') {
             return mockResponse(
               makeReloadedTournamentJson(
-                me: (gameId: gameId, pauseDelay: null, rank: 11, withdraw: null),
+                me: (
+                  gameId: gameId.gameId,
+                  fullId: gameId,
+                  pauseDelay: null,
+                  rank: 11,
+                  withdraw: null,
+                ),
                 standings: makeTestPlayers(10),
                 page: 1,
                 nbPlayers: 12,
@@ -703,6 +939,18 @@ void main() {
               200,
             );
           }
+        }
+        if (request.url.path == '/$gameId') {
+          return mockResponse(
+            makeRoundJson(
+              gameId.gameId,
+              '',
+              senteUserName: 'tom-anders',
+              goteUserName: 'Steven',
+              youAre: .sente,
+            ),
+            200,
+          );
         }
         return mockResponse('', 404);
       });
@@ -735,16 +983,8 @@ void main() {
       await tester.pump();
 
       expect(find.byType(GameScreen), findsOneWidget);
-      // wait for socket connection
+      // Wait for the game to load
       await tester.pump(kFakeWebSocketConnectionLag);
-      sendServerSocketMessages(GameController.socketUri(gameId), [
-        makeFullEvent(
-          gameId.gameId,
-          '',
-          whiteUserName: authUser.user.name,
-          blackUserName: 'Steven',
-        ),
-      ]);
       await tester.pump();
       expect(find.text('Steven'), findsOneWidget);
     });
@@ -762,9 +1002,21 @@ void main() {
         const gameId = GameFullId('1234567890ab');
 
         final mockClient = MockClient((request) {
-          if (request.url.path == '/api/tournament/82QbxlJb') {
+          if (request.url.path == '/tournament/82QbxlJb') {
             return mockResponse(
               makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 11),
+              200,
+            );
+          }
+          if (request.url.path == '/$gameId') {
+            return mockResponse(
+              makeRoundJson(
+                gameId.gameId,
+                '',
+                senteUserName: 'tom-anders',
+                goteUserName: 'Steven',
+                youAre: .sente,
+              ),
               200,
             );
           }
@@ -797,9 +1049,6 @@ void main() {
         navigator.push(GameScreen.buildRoute(source: const ExistingGameSource(gameId)));
         await tester.pump();
         await tester.pump(kFakeWebSocketConnectionLag);
-        sendServerSocketMessages(GameController.socketUri(gameId), [
-          makeFullEvent(gameId.gameId, '', whiteUserName: 'White', blackUserName: 'Black'),
-        ]);
         await tester.pump();
 
         expect(find.byType(GameScreen), findsOneWidget);
@@ -833,24 +1082,43 @@ void main() {
         const gameId = GameFullId('1234567890ab');
 
         final mockClient = MockClient((request) {
-          if (request.url.path == '/api/tournament/82QbxlJb') {
+          if (request.url.path == '/tournament/82QbxlJb' &&
+              !request.url.queryParameters.containsKey('partial')) {
             return mockResponse(
               makeTournamentJson(
-                me: (gameId: null, pauseDelay: null, rank: 11, withdraw: null),
+                me: (gameId: null, fullId: null, pauseDelay: null, rank: 11, withdraw: null),
                 standings: makeTestPlayers(10),
                 nbPlayers: 12,
               ),
               200,
             );
           }
-          if (request.url.path == '/https%253A//http.lichess.org/tournament/82QbxlJb' &&
+          if (request.url.path == '/tournament/82QbxlJb' &&
               request.url.queryParameters['partial'] == 'true') {
             return mockResponse(
               makeReloadedTournamentJson(
-                me: (gameId: gameId, pauseDelay: null, rank: 11, withdraw: null),
+                me: (
+                  gameId: gameId.gameId,
+                  fullId: gameId,
+                  pauseDelay: null,
+                  rank: 11,
+                  withdraw: null,
+                ),
                 standings: makeTestPlayers(10),
                 page: 1,
                 nbPlayers: 12,
+              ),
+              200,
+            );
+          }
+          if (request.url.path == '/$gameId') {
+            return mockResponse(
+              makeRoundJson(
+                gameId.gameId,
+                '',
+                senteUserName: 'tom-anders',
+                goteUserName: 'Steven',
+                youAre: .sente,
               ),
               200,
             );
@@ -926,7 +1194,7 @@ void main() {
   });
   testWidgets('Shows player details when tapping on a player', (WidgetTester tester) async {
     final mockClient = MockClient((request) {
-      if (request.url.path == '/api/tournament/82QbxlJb') {
+      if (request.url.path == '/tournament/82QbxlJb') {
         return mockResponse(makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 11), 200);
       }
       if (request.url.path == '/tournament/82QbxlJb/player/player0') {
@@ -995,7 +1263,7 @@ void main() {
   testWidgets('Numbers games from the total when fewer pairings are shown', (tester) async {
     final playerResponse = testTournamentPlayerResponse.replaceFirst('"game": 3', '"game": 62');
     final mockClient = MockClient((request) {
-      if (request.url.path == '/api/tournament/82QbxlJb') {
+      if (request.url.path == '/tournament/82QbxlJb') {
         return mockResponse(makeTournamentJson(standings: makeTestPlayers(10), nbPlayers: 11), 200);
       }
       if (request.url.path == '/tournament/82QbxlJb/player/player0') {
@@ -1029,16 +1297,12 @@ void main() {
   group('Team Battle Tournament', () {
     testWidgets('displays team battle info and standings', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/testTeamBattle') {
+        if (request.url.path == '/tournament/testTeamBattle') {
           return mockResponse(
             makeTeamBattleTournamentJson(
               standings: makeTestPlayers(10),
               nbPlayers: 15,
-              teams: {
-                'team-one': ('Team one', 'nature.fire'),
-                'team-two': ('Team two', null),
-                'team-three': ('Team three', 'nature.eagle'),
-              },
+              teams: {'team-one': 'Team one', 'team-two': 'Team two', 'team-three': 'Team three'},
               nbLeaders: 5,
               teamStanding: [
                 TeamStanding(
@@ -1055,11 +1319,7 @@ void main() {
                       score: 85,
                     ),
                     TeamPlayer(
-                      user: LightUser(
-                        id: UserId.fromUserName('player7'),
-                        name: 'Player7',
-                        flair: 'nature.fire',
-                      ),
+                      user: LightUser(id: UserId.fromUserName('player7'), name: 'Player7'),
                       score: 75,
                     ),
                   ]),
@@ -1077,7 +1337,7 @@ void main() {
                       user: LightUser(
                         id: UserId.fromUserName('player5'),
                         name: 'Player5',
-                        title: 'FM',
+                        title: 'PRO',
                       ),
                       score: 80,
                     ),
@@ -1096,7 +1356,7 @@ void main() {
                       user: LightUser(
                         id: UserId.fromUserName('player6'),
                         name: 'Player6',
-                        title: 'IM',
+                        title: 'LP',
                       ),
                       score: 78,
                     ),
@@ -1126,8 +1386,7 @@ void main() {
       await tester.pump();
 
       // Verify team battle specific info is shown
-      expect(find.text('Battle of 3 teams'), findsOneWidget);
-      expect(find.text('5 leaders per team'), findsOneWidget);
+      expect(find.text('Battle of 3 teams and 5 leaders'), findsOneWidget);
 
       // Verify team standings are shown
       expect(find.text('Team one'), findsOneWidget);
@@ -1140,16 +1399,12 @@ void main() {
 
     testWidgets('shows team selection dialog when joining', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/testTeamBattle') {
+        if (request.url.path == '/tournament/testTeamBattle') {
           return mockResponse(
             makeTeamBattleTournamentJson(
               standings: makeTestPlayers(10),
               nbPlayers: 15,
-              teams: {
-                'team-one': ('Team one', 'nature.fire'),
-                'team-two': ('Team two', null),
-                'team-three': ('Team three', 'nature.eagle'),
-              },
+              teams: {'team-one': 'Team one', 'team-two': 'Team two', 'team-three': 'Team three'},
               nbLeaders: 5,
               teamStanding: [
                 TeamStanding(
@@ -1191,7 +1446,7 @@ void main() {
             200,
           );
         }
-        if (request.url.path == '/api/tournament/testTeamBattle/join') {
+        if (request.url.path == '/tournament/testTeamBattle/join') {
           return mockResponse('', 200);
         }
         return mockResponse('', 404);
@@ -1234,12 +1489,12 @@ void main() {
 
     testWidgets('shows snackbar when user has no participating teams', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/testTeamBattle') {
+        if (request.url.path == '/tournament/testTeamBattle') {
           return mockResponse(
             makeTeamBattleTournamentJson(
               standings: makeTestPlayers(10),
               nbPlayers: 15,
-              teams: {'team-one': ('Team one', 'nature.fire'), 'team-two': ('Team two', null)},
+              teams: {'team-one': 'Team one', 'team-two': 'Team two'},
               nbLeaders: 5,
               teamStanding: [
                 TeamStanding(
@@ -1294,12 +1549,12 @@ void main() {
     });
     testWidgets('displays team details when tapping on a team', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/testTeamBattle') {
+        if (request.url.path == '/tournament/testTeamBattle') {
           return mockResponse(
             makeTeamBattleTournamentJson(
               standings: makeTestPlayers(10),
               nbPlayers: 15,
-              teams: {'team-one': ('Team one', 'nature.fire'), 'team-two': ('Team two', null)},
+              teams: {'team-one': 'Team one', 'team-two': 'Team two'},
               nbLeaders: 5,
               teamStanding: [
                 TeamStanding(
@@ -1396,24 +1651,24 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/testTeamBattle') {
+        if (request.url.path == '/tournament/testTeamBattle') {
           return mockResponse(
             makeTeamBattleTournamentJson(
               standings: makeTestPlayers(10),
               nbPlayers: 15,
               teams: {
-                'team-one': ('Team one', null),
-                'team-two': ('Team two', null),
-                'team-three': ('Team three', null),
-                'team-four': ('Team four', null),
-                'team-five': ('Team five', null),
-                'team-six': ('Team six', null),
-                'team-seven': ('Team seven', null),
-                'team-eight': ('Team eight', null),
-                'team-nine': ('Team nine', null),
-                'team-ten': ('Team ten', null),
-                'team-eleven': ('Team eleven', null),
-                'team-twelve': ('Team twelve', null),
+                'team-one': 'Team one',
+                'team-two': 'Team two',
+                'team-three': 'Team three',
+                'team-four': 'Team four',
+                'team-five': 'Team five',
+                'team-six': 'Team six',
+                'team-seven': 'Team seven',
+                'team-eight': 'Team eight',
+                'team-nine': 'Team nine',
+                'team-ten': 'Team ten',
+                'team-eleven': 'Team eleven',
+                'team-twelve': 'Team twelve',
               },
               nbLeaders: 5,
               teamStanding: [
@@ -1529,7 +1784,7 @@ void main() {
       WidgetTester tester,
     ) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb') {
           return mockResponse(
             makeTournamentJson(
               standings: [],
@@ -1571,12 +1826,13 @@ void main() {
       await tester.pump();
 
       // Verify entry code dialog appears
-      expect(find.text('Tournament entry code'), findsOneWidget);
+      expect(find.text('Password'), findsOneWidget);
     });
 
     testWidgets('successfully joins with correct entry code', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb' &&
+            !request.url.queryParameters.containsKey('partial')) {
           return mockResponse(
             makeTournamentJson(
               standings: [],
@@ -1592,18 +1848,18 @@ void main() {
             200,
           );
         }
-        if (request.url.path == '/api/tournament/82QbxlJb/join') {
+        if (request.url.path == '/tournament/82QbxlJb/join') {
           if (request.body == 'password=correctEntryCode') {
             return mockResponse('{}', 200);
           } else {
             return mockResponse('{"error": "Wrong entry code"}', 400);
           }
         }
-        if (request.url.path == '/https%253A//http.lichess.org/tournament/82QbxlJb' &&
+        if (request.url.path == '/tournament/82QbxlJb' &&
             request.url.queryParameters['partial'] == 'true') {
           return mockResponse(
             makeReloadedTournamentJson(
-              me: (gameId: null, pauseDelay: null, rank: 1, withdraw: null),
+              me: (gameId: null, fullId: null, pauseDelay: null, rank: 1, withdraw: null),
               standings: [],
               page: 1,
               nbPlayers: 6,
@@ -1656,7 +1912,7 @@ void main() {
 
     testWidgets('shows error for incorrect entry code', (WidgetTester tester) async {
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/tournament/82QbxlJb') {
+        if (request.url.path == '/tournament/82QbxlJb') {
           return mockResponse(
             makeTournamentJson(
               standings: [],
@@ -1672,7 +1928,7 @@ void main() {
             200,
           );
         }
-        if (request.url.path == '/api/tournament/82QbxlJb/join') {
+        if (request.url.path == '/tournament/82QbxlJb/join') {
           if (request.body == 'password=correctEntryCode') {
             return mockResponse('{}', 200);
           } else {
@@ -1713,7 +1969,7 @@ void main() {
       await tester.pump();
 
       // Verify error message appears
-      expect(find.text('Incorrect entry code.'), findsOneWidget);
+      expect(find.text('Incorrect password'), findsOneWidget);
 
       // Verify still not joined
       expect(find.text('Join'), findsOneWidget);
@@ -1741,7 +1997,7 @@ const testTournamentPlayerResponse = '''
   "pairings": [
     {
       "id": "3CRj4xh2",
-      "color": "white",
+      "color": "sente",
       "op": {
         "name": "Opponent1",
         "rating": 1800
@@ -1753,7 +2009,7 @@ const testTournamentPlayerResponse = '''
     },
     {
       "id": "ibw09iwJ",
-      "color": "black",
+      "color": "gote",
       "op": {
         "name": "Opponent2",
         "rating": 2100
@@ -1764,7 +2020,7 @@ const testTournamentPlayerResponse = '''
     },
     {
       "id": "ItAtgOBU",
-      "color": "black",
+      "color": "gote",
       "op": {
         "name": "Opponent3",
         "rating": 2700

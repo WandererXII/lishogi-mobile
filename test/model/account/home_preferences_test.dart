@@ -6,7 +6,7 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/account/home_preferences.dart';
 import 'package:lichess_mobile/src/model/account/home_widgets.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 
 void main() {
   group('HomePrefs', () {
@@ -18,7 +18,7 @@ void main() {
     test('serialization round-trip preserves new fields', () {
       final prefs = HomePrefs(
         disabledWidgets: IList(const [HomeEditableWidget.quickPairing]),
-        disabledTimeControls: IList(const [TimeIncrement(60, 0), TimeIncrement(300, 0)]),
+        disabledTimeControls: IList(const [ClockConfig(60), ClockConfig(300)]),
         customButtonEnabled: false,
       );
 
@@ -26,8 +26,8 @@ void main() {
       final restored = HomePrefs.fromJson(json);
 
       expect(restored.disabledTimeControls.length, 2);
-      expect(restored.disabledTimeControls, contains(const TimeIncrement(60, 0)));
-      expect(restored.disabledTimeControls, contains(const TimeIncrement(300, 0)));
+      expect(restored.disabledTimeControls, contains(const ClockConfig(60)));
+      expect(restored.disabledTimeControls, contains(const ClockConfig(300)));
       expect(restored.customButtonEnabled, isFalse);
     });
 
@@ -53,7 +53,7 @@ void main() {
       const prefs = HomePrefs(disabledWidgets: IListConst([]));
 
       final updated = prefs.copyWith(
-        disabledTimeControls: IList(const [TimeIncrement(60, 0), TimeIncrement(300, 0)]),
+        disabledTimeControls: IList(const [ClockConfig(60), ClockConfig(300)]),
         customButtonEnabled: false,
       );
 
@@ -64,11 +64,11 @@ void main() {
     test('removing a single control from disabled list re-enables it', () {
       final prefs = HomePrefs(
         disabledWidgets: const IListConst([]),
-        disabledTimeControls: IList(const [TimeIncrement(60, 0)]),
+        disabledTimeControls: IList(const [ClockConfig(60)]),
       );
 
       final updated = prefs.copyWith(
-        disabledTimeControls: prefs.disabledTimeControls.remove(const TimeIncrement(60, 0)),
+        disabledTimeControls: prefs.disabledTimeControls.remove(const ClockConfig(60)),
       );
       expect(updated.disabledTimeControls, isEmpty);
     });

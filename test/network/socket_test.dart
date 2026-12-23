@@ -71,8 +71,8 @@ void main() {
   group('lichessWSUri', () {
     test('builds a secure URI for a host without a port', () {
       expect(
-        lichessWSUri('/socket/v5', host: 'socket1.lichess.org').toString(),
-        'wss://socket1.lichess.org/socket/v5',
+        lichessWSUri('/socket/v5', host: 'socket1.lishogi.org').toString(),
+        'wss://socket1.lishogi.org/socket/v5',
       );
     });
 
@@ -1036,11 +1036,11 @@ void main() {
 
       // An ackable message (e.g. a move) sent before the connection is open must
       // be sent as soon as it opens, not only after the ack-resend delay.
-      socketClient.send('move', {'u': 'e2e4'}, ackable: true);
+      socketClient.send('usi', {'u': '7g7f'}, ackable: true);
 
       final expectation = expectLater(
         fakeChannel.sentMessagesExceptPing,
-        emitsThrough('{"t":"move","d":{"u":"e2e4","a":1}}'),
+        emitsThrough('{"t":"usi","d":{"u":"7g7f","a":1}}'),
       );
 
       await socketClient.connect();
@@ -1061,7 +1061,7 @@ void main() {
         fakeChannel.sentMessagesExceptPing.listen(sent.add);
 
         // Sent while disconnected: queued and also tracked in _acks.
-        socketClient.send('move', {'u': 'e2e4'}, ackable: true);
+        socketClient.send('usi', {'u': '7g7f'}, ackable: true);
 
         // Let enough time pass that the ack is older than the resend cutoff
         // (2500ms), so _resendAcks() would otherwise resend it on connect.
@@ -1073,7 +1073,7 @@ void main() {
 
         // It is sent exactly once on reconnect (by the flush), not twice (flush
         // + _resendAcks).
-        expect(sent.where((m) => m == '{"t":"move","d":{"u":"e2e4","a":1}}').length, 1);
+        expect(sent.where((m) => m == '{"t":"usi","d":{"u":"7g7f","a":1}}').length, 1);
 
         socketClient.close();
       });
@@ -1406,7 +1406,7 @@ void main() {
     });
   });
 
-  test('takes the version of a full event, where it is in the stream', () {
+  test('takes the version of a state fetched again', () {
     fakeAsync((async) {
       final fakeChannel = FakeWebSocketChannel(defaultSocketUri);
 
@@ -1426,23 +1426,21 @@ void main() {
 
       async.elapse(kFakeWebSocketConnectionLag);
 
-      // The server restarted and lost the game's history: its versions start again, lower. The
-      // move right behind the full event comes before any listener sees it.
-      sendServerSocketMessages(defaultSocketUri, [
-        '{"t":"full","d":{"socket":3}}',
-        '{"t":"move","v":4,"d":"data"}',
-      ]);
+      // The server restarted and lost the history of the game: its versions start again, lower.
+      expect(socketClient.setVersion(3), isTrue, reason: 'the socket was past the state');
+      sendServerSocketMessages(defaultSocketUri, ['{"t":"usi","v":4,"d":"data"}']);
       async.flushMicrotasks();
       expect(socketClient.version, 4);
-      expect(events, ['full null', 'move 4']);
+      expect(events, ['usi 4']);
 
-      // Events held behind a gap are replayed once a full event closes it.
-      sendServerSocketMessages(defaultSocketUri, ['{"t":"move","v":7,"d":"data"}']);
+      // Events held behind a gap are replayed once the fetched state closes it.
+      sendServerSocketMessages(defaultSocketUri, ['{"t":"usi","v":7,"d":"data"}']);
       async.elapse(const Duration(milliseconds: 400));
-      sendServerSocketMessages(defaultSocketUri, ['{"t":"full","d":{"socket":6}}']);
+      expect(events, ['usi 4']);
+      expect(socketClient.setVersion(6), isFalse);
       async.flushMicrotasks();
       expect(socketClient.version, 7);
-      expect(events, ['full null', 'move 4', 'full null', 'move 7']);
+      expect(events, ['usi 4', 'usi 7']);
 
       async.elapse(const Duration(seconds: 3));
       expect(onEventGapFailureCalled, 0);
@@ -1538,7 +1536,7 @@ void main() {
     test('gives a reused client the event gap callback of the last caller', () async {
       final container = await makeContainer();
       final pool = container.read(socketPoolProvider);
-      final route = Uri(path: '/watch/abcdefgh/white/v6');
+      final route = Uri(path: '/watch/abcdefgh/sente/v6');
 
       var calls = '';
       final client = pool.open(route, onEventGapFailure: () => calls += 'first');

@@ -192,7 +192,7 @@ class FakeWebSocketChannel(
     if (data is! String) {
       return false;
     }
-    if (data == 'p') {
+    if (data == 'null') {
       return true;
     }
     final json = jsonDecode(data);

@@ -1,102 +1,91 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
+import 'package:lichess_mobile/src/model/common/eval.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 
-import 'fake_external_engines.dart';
-
-Position position(String fen) => Chess.fromSetup(Setup.parseFen(fen));
+LocalEval _localEval({required int depth, bool threatMode = false}) => LocalEval(
+  position: Variant.standard.initialPosition,
+  depth: depth,
+  nodes: 1000,
+  pvs: const IListConst([]),
+  millis: 1000,
+  searchTime: const Duration(seconds: 1),
+  threatMode: threatMode,
+);
 
 void main() {
   group('threatModePosition', () {
-    test('clears en passant after a white double pawn push', () {
-      final afterE4 = Chess.initial.play(const NormalMove(from: .e2, to: .e4));
-      expect(afterE4.epSquare, Square.e3);
+    test('gives the turn to the other side, and keeps the hands', () {
+      const sfen = 'lnsgkgsnl/1r7/pppppp1pp/6p2/9/2P6/PP1PPPPPP/7R1/LNSGKGSNL w Bb 5';
+      final threat = threatModePosition(positionFromSfen(sfen));
 
-      final threat = threatModePosition(afterE4);
-
-      expect(threat.turn, Side.white);
-      expect(threat.fen, 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2');
-      expect(threat.epSquare, isNull);
-      expect(threat.isLegal(const NormalMove(from: .d2, to: .e3)), isFalse);
+      expect(threat.turn, Side.sente);
+      expect(threat.sfen, sfen.replaceFirst(' w ', ' b '));
+      expect(threat.isLegal(MoveOrDrop.parse('B*5e')!), isTrue);
     });
   });
 
-  group('hasNonStandardMaterial', () {
-    test('the initial position is standard material', () {
-      expect(hasNonStandardMaterial(Chess.initial), isFalse);
-    });
-
-    test('more than 32 pieces is not standard material', () {
-      expect(
-        hasNonStandardMaterial(
-          position('rnbqkbnr/pppppppp/8/8/8/4N3/PPPPPPPP/RNBQKBNR w KQkq - 0 1'),
-        ),
-        isTrue,
-      );
-    });
-
-    test('more than eight pawns on either side is not standard material', () {
-      expect(hasNonStandardMaterial(position('4k3/8/8/8/8/P7/PPPPPPPP/4K3 w - - 0 1')), isTrue);
-      expect(hasNonStandardMaterial(position('4k3/pppppppp/p7/8/8/8/8/4K3 w - - 0 1')), isTrue);
-    });
-
-    test('a promoted piece paid for with a pawn is standard material', () {
-      // Eight white pieces beyond the king, one of them a second queen that came from a promotion.
-      expect(hasNonStandardMaterial(position('4k3/8/8/8/8/8/PPPPPPP1/QQ2K3 w - - 0 1')), isFalse);
-    });
-
-    test('a third knight with no pawn spent on it is standard material', () {
-      // A knight can be promoted to, and with no pawns left there is a promotion to account for it.
-      expect(hasNonStandardMaterial(position('nnnk4/8/8/8/8/8/8/4KNNN w - - 0 1')), isFalse);
-    });
-
-    test('a third knight beside a full set of pawns is not standard material', () {
-      expect(
-        hasNonStandardMaterial(position('nnnk4/pppppppp/8/8/8/8/PPPPPPPP/4KNNN w - - 0 1')),
-        isTrue,
-      );
-    });
-
-    test('a promotion too many for the pawns left is not standard material', () {
-      // Eight pawns and a second queen: the queen had nothing to be promoted from.
-      expect(hasNonStandardMaterial(position('4k3/8/8/8/8/8/PPPPPPPP/QQ2K3 w - - 0 1')), isTrue);
-    });
-
-    test('two bishops on the same colour count as a promotion', () {
-      // Light-squared bishops on f1 and h3, so one of them is promoted, and eight pawns to pay
-      // for it are one too many.
-      expect(hasNonStandardMaterial(position('4k3/8/8/8/8/7B/PPPPPPPP/4KB2 w - - 0 1')), isTrue);
-    });
-
-    test('a bishop pair on opposite colours is standard material', () {
-      expect(hasNonStandardMaterial(position('4k3/8/8/8/8/8/PPPPPPPP/2B1KB2 w - - 0 1')), isFalse);
-    });
-
-    test('material is judged for both sides', () {
-      expect(hasNonStandardMaterial(position('qqqqk3/pppppppp/8/8/8/8/8/4K3 w - - 0 1')), isTrue);
+  group('engineName', () {
+    test('is the one of the engine, not the one of lishogi', () {
+      expect(Variant.standard.engineName, 'shogi');
+      expect(Variant.minishogi.engineName, 'minishogi');
     });
   });
 
-  group('engineShortLabel', () {
-    test('reads the version from the engine name', () {
-      expect(engineShortLabel('Stockfish 19'), 'SF 19');
-      expect(engineShortLabel('Stockfish 19.1'), 'SF 19');
+  group('isSearchable', () {
+    test('accepts games, handicaps and tsume', () {
+      for (final sfen in [
+        kInitialSfen,
+        // Handicap of a rook, a bishop and two lances
+        '1nsgkgsn1/9/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
+        // Promoted pieces, and all the rest in the hands
+        '4k4/9/9/4+P4/4+N4/9/9/9/4K4 b 2R2B4G4S3N4L17P 1',
+        // Tsume: sente has no king
+        '4k4/9/4P4/9/9/9/9/9/9 b 2G2r2b2g4s4n4l17p 1',
+      ]) {
+        expect(positionFromSfen(sfen).isSearchable, isTrue, reason: sfen);
+      }
     });
 
-    test('names Fairy-Stockfish without its version', () {
-      expect(engineShortLabel('Fairy-Stockfish 14.0.1'), 'Fairy SF');
+    test('refuses positions the engine cannot take', () {
+      for (final (reason, sfen) in [
+        ('no king', '9/4r4/9/9/9/9/9/4R4/9 b G 1'),
+        ('two kings of a side', '4k4/9/9/9/9/9/4K4/9/4K4 b G 1'),
+        ('two pawns on a file', '4k4/9/9/4P4/9/4P4/9/9/4K4 b G 1'),
+        ('pawn that cannot move', 'P3k4/9/9/9/9/9/9/9/4K4 b G 1'),
+        ('three rooks', '4k4/9/9/9/9/9/9/9/4K4 b 2Rr 1'),
+        ('a promoted rook too many', '4k4/9/9/9/8+R/9/9/9/4K4 b 2R 1'),
+        ('nineteen pawns', '4k4/9/9/9/9/9/4P4/9/4K4 b 18P 1'),
+      ]) {
+        expect(positionFromSfen(sfen).isSearchable, isFalse, reason: reason);
+      }
+    });
+  });
+
+  group('pickBestEval', () {
+    const serverEval = ExternalEval(cp: 12, mate: null);
+
+    test('prefers the threat the user asked to see', () {
+      final threat = _localEval(depth: 5, threatMode: true);
+      expect(
+        pickBestEval(localEval: threat, savedEval: _localEval(depth: 30), serverEval: serverEval),
+        threat,
+      );
     });
 
-    test('returns null for a name it cannot read', () {
-      expect(engineShortLabel(null), isNull);
-      expect(engineShortLabel('Lc0 v0.32.1'), isNull);
+    test('prefers the better of the saved and the running evaluation', () {
+      final shallow = _localEval(depth: 10);
+      final deep = _localEval(depth: 20);
+      expect(pickBestEval(localEval: deep, savedEval: shallow, serverEval: null), deep);
+      expect(pickBestEval(localEval: shallow, savedEval: deep, serverEval: null), deep);
     });
 
-    test('labels an external engine by its short name', () {
-      final spec = ExternalEngineSpec(testExternalEngine.copyWith(name: 'Stockfish 17'));
-
-      expect(engineShortLabel('Stockfish 17', spec: spec), 'Stockfis…');
+    test('shows the evaluation of the server until there is a local one', () {
+      expect(pickBestEval(localEval: null, savedEval: null, serverEval: serverEval), serverEval);
+      final local = _localEval(depth: 1);
+      expect(pickBestEval(localEval: local, savedEval: null, serverEval: serverEval), local);
     });
   });
 }

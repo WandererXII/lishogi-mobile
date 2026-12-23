@@ -4,12 +4,9 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_game.dart';
-import 'package:lichess_mobile/src/model/broadcast/broadcast.dart';
-import 'package:lichess_mobile/src/model/broadcast/broadcast_repository.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
-import 'package:lichess_mobile/src/model/message/message.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tv/tv_repository.dart';
 import 'package:lichess_mobile/src/model/user/streamer.dart';
@@ -87,25 +84,41 @@ void main() {
 
       final mockClient = MockClient((request) {
         requestsCount++;
-        if (request.url.path == '/api/mobile/watch') {
-          return mockResponse(watchEndpointResponse, 200);
+        if (request.url.path == '/api/mobile/home') {
+          return mockResponse(homeEndpointResponse, 200);
         }
         return mockResponse('', 404);
       });
 
       final aggregator = await mockClientAggregator(mockClient);
 
-      final broadcastUri = Uri(path: '/api/broadcast/top', queryParameters: {'page': '1'});
-      final tvUri = Uri(path: '/api/tv/channels');
+      final [account, recentGames, challenges, inbox] = await Future.wait([
+        aggregator.readJson(
+          Uri(path: '/api/account', queryParameters: {'playban': '1'}),
+          atomicMapper: User.fromServerJson,
+        ),
+        aggregator.readNdJsonList(
+          Uri(path: '/api/games/user/testuser'),
+          mapper: LightExportedGame.fromServerJson,
+        ),
+        aggregator.readJson(
+          Uri(path: '/challenge'),
+          atomicMapper: (json) {
+            final listPick = pick(json).required();
+            final inward = listPick('in').asListOrEmpty(Challenge.fromPick);
+            final outward = listPick('out').asListOrEmpty(Challenge.fromPick);
 
-      final [broadcasts, channels] = await Future.wait([
-        aggregator.readJson(broadcastUri, atomicMapper: broadcastListFromServerJson),
-        aggregator.readJson(tvUri, atomicMapper: tvChannelsFromServerJson),
+            return (inward: inward.lock, outward: outward.lock);
+          },
+        ),
+        aggregator.readInt(Uri(path: '/inbox/unread-count')),
       ]);
 
       expect(requestsCount, 1);
-      expect(broadcasts, isA<BroadcastList>());
-      expect(channels, isA<TvChannels>());
+      expect(account, isA<User>());
+      expect(recentGames, isA<IList<LightExportedGame>>());
+      expect(challenges, isA<ChallengesList>());
+      expect(inbox, 5);
     });
 
     test('supported uris will not aggregate if group has less than half of target group', () async {
@@ -153,6 +166,43 @@ void main() {
       expect(ongoingGames, isA<IList<OngoingGame>>());
     });
 
+    test('asks again after a failure', () async {
+      var isDown = true;
+      var count = 2;
+      final mockClient = MockClient(
+        (request) => request.url.path != '/api/mobile/home'
+            ? mockResponse('', 404)
+            : isDown
+            ? mockResponse('', 502)
+            : mockResponse(
+                '{"account": {}, "ongoingGames": {}, "challenges": {}, "tournaments": {}, '
+                '"inbox": $count}',
+                200,
+              ),
+      );
+      final aggregator = await mockClientAggregator(mockClient);
+      Future<int> refresh({bool withTournaments = false}) async {
+        final [inbox as int, ...] = await Future.wait<Object>([
+          aggregator.readInt(Uri(path: '/inbox/unread-count')),
+          aggregator.readJson(Uri(path: '/challenge'), atomicMapper: (json) => json),
+          aggregator.readJson(Uri(path: '/api/account/playing'), atomicMapper: (json) => json),
+          aggregator.readJson(Uri(path: '/api/account'), atomicMapper: (json) => json),
+          if (withTournaments)
+            aggregator.readJson(Uri(path: '/tournament/featured'), atomicMapper: (json) => json),
+        ]);
+        return inbox;
+      }
+
+      // Neither the same requests nor others wait for the ones that failed.
+      await expectLater(refresh(), throwsA(isA<ServerException>()));
+      await expectLater(refresh(withTournaments: true), throwsA(isA<ServerException>()));
+      isDown = false;
+      expect(await refresh(), 2);
+      count = 3;
+      // Requests grouped otherwise bring newer data.
+      expect(await refresh(withTournaments: true), 3);
+    });
+
     test('aggregates watch endpoint', () async {
       int requestsCount = 0;
 
@@ -166,18 +216,15 @@ void main() {
 
       final aggregator = await mockClientAggregator(mockClient);
 
-      final broadcastUri = Uri(path: '/api/broadcast/top', queryParameters: {'page': '1'});
       final tvUri = Uri(path: '/api/tv/channels');
-      final streamerUri = Uri(path: '/api/streamer/live');
+      final streamerUri = Uri(path: '/streamer/live');
 
-      final [broadcasts, channels, streamers] = await Future.wait([
-        aggregator.readJson(broadcastUri, atomicMapper: broadcastListFromServerJson),
+      final [channels, streamers] = await Future.wait([
         aggregator.readJson(tvUri, atomicMapper: tvChannelsFromServerJson),
         aggregator.readJsonList(streamerUri, mapper: Streamer.fromServerJson),
       ]);
 
       expect(requestsCount, 1);
-      expect(broadcasts, isA<BroadcastList>());
       expect(channels, isA<TvChannels>());
       expect(streamers, isA<IList<Streamer>>());
     });
@@ -198,7 +245,7 @@ void main() {
       final accountUri = Uri(path: '/api/account', queryParameters: {'playban': '1'});
       final ongoingGamesUri = Uri(path: '/api/account/playing');
       final recentGamesUri = Uri(path: '/api/games/user/testuser');
-      final challengesUri = Uri(path: '/api/challenge');
+      final challengesUri = Uri(path: '/challenge');
       final tournamentsUri = Uri(path: '/tournament/featured');
       final inboxUri = Uri(path: '/inbox/unread-count');
 
@@ -244,12 +291,7 @@ void main() {
           atomicMapper: (Map<String, dynamic> json) =>
               pick(json, 'featured').asTournamentListOrThrow(),
         ),
-        aggregator.readJson(
-          inboxUri,
-          atomicMapper: (Map<String, dynamic> json) {
-            return (unread: json['unread'] as int, lichess: json['lichess'] as bool? ?? false);
-          },
-        ),
+        aggregator.readInt(inboxUri),
       ]);
 
       expect(requestsCount, 1);
@@ -258,106 +300,42 @@ void main() {
       expect(recentGames, isA<IList<LightExportedGame>>());
       expect(challenges, isA<ChallengesList>());
       expect(tournaments, isA<IList<LightTournament>>());
-      expect(inbox, isA<UnreadMessages>());
+      expect(inbox, 5);
     });
   });
 }
 
 const watchEndpointResponse = '''
 {
-  "broadcast": {
-    "active": [
-      {
-          "group": "Chennai Grandmasters Chess 2025",
-          "round": {
-              "createdAt": 1754493403483,
-              "id": "lQ2hM0zG",
-              "name": "Round 2",
-              "ongoing": true,
-              "rated": true,
-              "slug": "round-2",
-              "startsAt": 1754645400000,
-              "url": "https://lichess.org/broadcast/chennai-grandmasters-chess-2025--masters/round-2/lQ2hM0zG"
-          },
-          "tour": {
-              "createdAt": 1754493069659,
-              "dates": [
-                  1754559000000,
-                  1755239400000
-              ],
-              "id": "AT6gq5Uq",
-              "image": "https://image.lichess1.org/display?fmt=webp&h=400&op=thumbnail&path=relay:AT6gq5Uq:fKNqk30j.webp&w=800&sig=a1771f12984ee59439dd6edd4c15ed3c980e34c5",
-              "info": {
-                  "fideTC": "standard",
-                  "format": "10-player round-robin",
-                  "location": "Chennai, India",
-                  "players": "Arjun, Giri, Keymer, Vidit, Van Foreest, Liang",
-                  "standings": "https://s3.chess-results.com/tnrWZ.aspx?art=1&turdet=YES&SNode=S0&tno=1230063",
-                  "tc": "90 min + 30 sec / move",
-                  "timeZone": "Asia/Kolkata",
-                  "website": "https://chennaigrandmasters.com/"
-              },
-              "name": "Chennai Grandmasters Chess 2025 | Masters",
-              "slug": "chennai-grandmasters-chess-2025--masters",
-              "tier": 5,
-              "url": "https://lichess.org/broadcast/chennai-grandmasters-chess-2025--masters/AT6gq5Uq"
-          }
-      }
-    ],
-    "past": {
-      "currentPage": 1,
-      "currentPageResults": []
-    }
-  },
   "tv": {
-    "best": {
-        "color": "white",
+    "standard": {
+        "color": "sente",
         "gameId": "H4DPx15L",
-        "rating": 2954,
-        "user": {
-            "id": "chessisnotfair",
-            "name": "Chessisnotfair",
-            "title": "GM"
-        }
+        "rating": 2454,
+        "user": {"id": "shogiisfair", "name": "Shogiisfair", "title": "PRO"}
     },
-    "blitz": {
-        "color": "white",
+    "computer": {
+        "color": "sente",
         "gameId": "v3pIFdTz",
-        "rating": 2615,
-        "user": {
-            "id": "gemivuk",
-            "name": "gemivuk",
-            "title": "GM"
-        }
-    },
-    "bullet": {
-        "color": "white",
-        "gameId": "H4DPx15L",
-        "rating": 2954,
-        "user": {
-            "id": "chessisnotfair",
-            "name": "Chessisnotfair",
-            "title": "GM"
-        }
+        "rating": 2115,
+        "user": {"id": "gemivuk", "name": "gemivuk"}
     }
   },
   "streamers": [
     {
-        "flair": "activity.lichess",
-        "id": "lichess",
-        "name": "Lichess",
+        "id": "lishogi",
+        "name": "Lishogi",
         "patron": true,
-        "patronColor": 1,
         "stream": {
-            "lang": "en",
+            "lang": "ja",
             "service": "twitch",
-            "status": "ALMATY REGION OPEN 2025 ROUND 5"
+            "status": "Shogi with viewers"
         },
         "streamer": {
-            "headline": "The home of official Lichess content",
-            "image": "https://image.lichess1.org/display?fmt=webp&h=350&op=thumbnail&path=lichess:streamer:lichess:1IVq6jmE.jpg&w=350&sig=3466a874f301d17d6216e4b1d677e6c3ec9fe07e",
-            "name": "Lichess",
-            "twitch": "https://www.twitch.tv/lichessdotorg"
+            "headline": "The home of official Lishogi content",
+            "image": "https://lishogi1.org/image/streamer.webp",
+            "name": "Lishogi",
+            "twitch": "https://www.twitch.tv/lishogi"
         }
     }
   ]
@@ -373,21 +351,20 @@ const homeEndpointResponse = '''
     "seenAt": 1290415680000,
     "title": "GM",
     "patron": true,
-    "patronColor": 1,
     "perfs": {
-      "blitz": {
+      "realTime": {
         "games": 2340,
         "rating": 1681,
         "rd": 30,
         "prog": 10
       },
-      "rapid": {
+      "minishogi": {
         "games": 2340,
         "rating": 1677,
         "rd": 30,
         "prog": 10
       },
-      "classical": {
+      "chushogi": {
         "games": 2340,
         "rating": 1618,
         "rd": 30,
@@ -395,12 +372,11 @@ const homeEndpointResponse = '''
       }
     },
     "profile": {
-      "country": "France",
+      "country": "FR",
       "location": "Lille",
       "bio": "test bio",
       "firstName": "John",
       "lastName": "Doe",
-      "fideRating": 1800,
       "links": "http://test.com"
     }
   },
@@ -408,11 +384,11 @@ const homeEndpointResponse = '''
     {
       "gameId": "rCRw1AuO",
       "fullId": "rCRw1AuOvonq",
-      "color": "black",
-      "fen": "r1bqkbnr/pppp2pp/2n1pp2/8/8/3PP3/PPPB1PPP/RN1QKBNR w KQkq - 2 4",
+      "color": "gote",
+      "sfen": "3gk2n1/7sl/1s1rppbgp/lp1p2pp1/p1p2P2P/1P2+n1PPL/P1P3N2/SB1G1S2G/LN1RK4 b 2p 75",
       "hasMoved": true,
       "isMyTurn": false,
-      "lastMove": "b8c6",
+      "lastMove": "6b6c",
       "opponent": {
         "id": "philippe",
         "rating": 1790,
@@ -422,7 +398,6 @@ const homeEndpointResponse = '''
       "rated": false,
       "secondsLeft": 1209600,
       "source": "friend",
-      "speed": "correspondence",
       "variant": {
         "key": "standard",
         "name": "Standard"
@@ -430,15 +405,13 @@ const homeEndpointResponse = '''
     }
   ],
   "recentGames": [
-    {"id":"Huk88k3D","rated":false,"variant":"fromPosition","speed":"blitz","perf":"blitz","createdAt":1673716450321,"lastMoveAt":1673716450321,"status":"noStart","players":{"white":{"user":{"name":"MightyNanook","id":"mightynanook"},"rating":1116,"provisional":true},"black":{"user":{"name":"Thibault","patron":true,"id":"thibault"},"rating":1772}},"initialFen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1","winner":"black","tournament":"ZZQ9tunK","clock":{"initial":300,"increment":0,"totalTime":300},"lastFen":"rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w - - 0 1"},
-    {"id":"g2bzFol8","rated":true,"variant":"standard","speed":"blitz","perf":"blitz","createdAt":1673553626465,"lastMoveAt":1673553936657,"status":"resign","players":{"white":{"user":{"name":"SchallUndRausch","id":"schallundrausch"},"rating":1751,"ratingDiff":-5},"black":{"user":{"name":"Thibault","patron":true,"id":"thibault"},"rating":1767,"ratingDiff":5}},"winner":"black","clock":{"initial":180,"increment":2,"totalTime":260},"lastFen":"r7/pppk4/4p1B1/3pP3/6Pp/q1P1P1nP/P1QK1r2/R5R1 w - - 1 1"},
-    {"id":"9WLmxmiB","rated":true,"variant":"standard","speed":"blitz","perf":"blitz","createdAt":1673553299064,"lastMoveAt":1673553615438,"status":"resign","players":{"white":{"user":{"name":"Dr-Alaakour","id":"dr-alaakour"},"rating":1806,"ratingDiff":5},"black":{"user":{"name":"Thibault","patron":true,"id":"thibault"},"rating":1772,"ratingDiff":-5}},"winner":"white","clock":{"initial":180,"increment":0,"totalTime":180},"lastFen":"2b1Q1k1/p1r4p/1p2p1p1/3pN3/2qP4/P4R2/1P3PPP/4R1K1 b - - 0 1"}
+    {"id":"Huk88k3D","rated":false,"variant":"standard","perf":"realTime","createdAt":1673716450321,"lastMoveAt":1673716450321,"status":"noStart","players":{"sente":{"user":{"name":"MightyNanook","id":"mightynanook"},"rating":1116,"provisional":true},"gote":{"user":{"name":"Thibault","patron":true,"id":"thibault"},"rating":1772}},"initialSfen":"lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1","winner":"gote","tournament":"ZZQ9tunK","clock":{"initial":300,"increment":0,"byoyomi":0,"periods":1,"totalTime":300},"lastSfen":"lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1"},
+    {"id":"g2bzFol8","rated":true,"variant":"standard","perf":"realTime","createdAt":1673553626465,"lastMoveAt":1673553936657,"status":"resign","players":{"sente":{"user":{"name":"SchallUndRausch","id":"schallundrausch"},"rating":1751,"ratingDiff":-5},"gote":{"user":{"name":"Thibault","patron":true,"id":"thibault"},"rating":1767,"ratingDiff":5}},"winner":"gote","clock":{"initial":180,"increment":2,"byoyomi":0,"periods":1,"totalTime":260},"lastSfen":"r2gk2n1/7sl/2+R1pp1gp/lp4pp1/p1p1bP2P/1P1+n2PPL/P1P3N2/1BS1GS3/LN2K3G b SP2p 89"},
+    {"id":"9WLmxmiB","rated":true,"variant":"standard","perf":"realTime","createdAt":1673553299064,"lastMoveAt":1673553615438,"status":"resign","players":{"sente":{"user":{"name":"Dr-Alaakour","id":"dr-alaakour"},"rating":1806,"ratingDiff":5},"gote":{"user":{"name":"Thibault","patron":true,"id":"thibault"},"rating":1772,"ratingDiff":-5}},"winner":"sente","clock":{"initial":180,"increment":0,"byoyomi":0,"periods":1,"totalTime":180},"lastSfen":"l2gk1sn1/2s3g1l/1r2ppb1p/1ppp2pp1/p4P3/1P2P1PPP/PSPP+n1G2/RB5S1/LN1GK2NL w - 40"}
   ],
-  "challenges": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lichess.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard", "short": "Std" }, "rated": true, "speed": "rapid", "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" }, "color": "random", "finalColor": "black", "perf": { "icon": "", "name": "Rapid" }, "direction": "out" } ], "out": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lichess.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard", "short": "Std" }, "rated": true, "speed": "rapid", "timeControl": { "type": "clock", "limit": 600, "increment": 0, "show": "10+0" }, "color": "random", "finalColor": "black", "perf": { "icon": "", "name": "Rapid" }, "direction": "out" } ] },
+  "challenges": {"in": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lishogi.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard" }, "rated": true, "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" }, "color": "random", "finalColor": "gote", "perf": { "icon": "", "name": "realTime" }, "direction": "out" } ], "out": [ { "socketVersion": 0, "id": "H9fIRZUk", "url": "https://lishogi.org/game/H9fIRZUk", "status": "created", "challenger": { "id": "bot1", "name": "Bot1", "rating": 1500, "title": "BOT", "provisional": true, "online": true, "lag": 4 }, "destUser": { "id": "bobby", "name": "Bobby", "rating": 1635, "title": "GM", "provisional": true, "online": true, "lag": 4 }, "variant": { "key": "standard", "name": "Standard" }, "rated": true, "timeControl": { "type": "clock", "limit": 600, "increment": 0, "byoyomi": 30, "periods": 1, "show": "10|30" }, "color": "random", "finalColor": "gote", "perf": { "icon": "", "name": "realTime" }, "direction": "out" } ] },
   "tournaments": {"featured": []},
-  "inbox": {
-    "unread": 5
-  }
+  "inbox": 5
 }
 ''';
 
@@ -450,21 +423,20 @@ const accountResponse = '''
     "seenAt": 1290415680000,
     "title": "GM",
     "patron": true,
-    "patronColor": 1,
     "perfs": {
-      "blitz": {
+      "realTime": {
         "games": 2340,
         "rating": 1681,
         "rd": 30,
         "prog": 10
       },
-      "rapid": {
+      "correspondence": {
         "games": 2340,
         "rating": 1677,
         "rd": 30,
         "prog": 10
       },
-      "classical": {
+      "minishogi": {
         "games": 2340,
         "rating": 1618,
         "rd": 30,
@@ -472,12 +444,11 @@ const accountResponse = '''
       }
     },
     "profile": {
-      "country": "France",
+      "country": "FR",
       "location": "Lille",
       "bio": "test bio",
       "firstName": "John",
       "lastName": "Doe",
-      "fideRating": 1800,
       "links": "http://test.com"
     }
 }
@@ -489,11 +460,11 @@ const ongoingGameResponse = '''
     {
       "gameId": "rCRw1AuO",
       "fullId": "rCRw1AuOvonq",
-      "color": "black",
-      "fen": "r1bqkbnr/pppp2pp/2n1pp2/8/8/3PP3/PPPB1PPP/RN1QKBNR w KQkq - 2 4",
+      "color": "gote",
+      "sfen": "l1g1k2n1/1s4gsl/3rppb1p/1ppp2pp1/p4P2P/1P2+n1PP1/PSP3NGL/2RG3S1/LNB1K4 b 2p 57",
       "hasMoved": true,
       "isMyTurn": false,
-      "lastMove": "b8c6",
+      "lastMove": "7c6c",
       "opponent": {
         "id": "philippe",
         "rating": 1790,
@@ -503,7 +474,6 @@ const ongoingGameResponse = '''
       "rated": false,
       "secondsLeft": 1209600,
       "source": "friend",
-      "speed": "correspondence",
       "variant": {
         "key": "standard",
         "name": "Standard"

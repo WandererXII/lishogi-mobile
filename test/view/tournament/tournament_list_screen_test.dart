@@ -31,10 +31,7 @@ void main() {
       await tester.pump();
 
       // Should display ongoing tournaments by default
-      expect(find.text('<=2000 SuperBlitz Arena'), findsOneWidget);
-
-      // Should display supported variants
-      expect(find.text('Hourly Crazyhouse Arena'), findsOneWidget);
+      expect(find.text('<=2000 Arena'), findsOneWidget);
 
       // Should display team battle tournaments
       expect(find.text('Team Battle Arena'), findsOneWidget);
@@ -42,197 +39,152 @@ void main() {
       await tester.tap(find.text('Completed'));
       // Wait for tab switch animation
       await tester.pumpAndSettle();
-      expect(find.text('Hourly Bullet Arena'), findsOneWidget);
+      expect(find.text('Daily Arena'), findsOneWidget);
 
       await tester.tap(find.text('Upcoming'));
       // Wait for tab switch animation
       await tester.pumpAndSettle();
-      expect(find.text('Hourly UltraBullet Arena'), findsOneWidget);
+      expect(find.text('Weekly Arena'), findsOneWidget);
     });
   });
 }
 
-// curl -X GET 'https://lichess.org/api/tournament' -H "Accept: application/json" 2> /dev/null | jq | sed 's/≤/<=/g'
+/// The tournaments the server features, whatever their status.
 const kTournamentApiResponse = '''
 {
-  "created": [
-    {
-      "id": "xpUhjARA",
-      "createdBy": "lichess",
-      "system": "arena",
-      "minutes": 27,
-      "clock": {
-        "limit": 15,
-        "increment": 0
-      },
-      "rated": true,
-      "fullName": "Hourly UltraBullet Arena",
-      "nbPlayers": 1,
-      "variant": {
-        "key": "standard",
-        "short": "Std",
-        "name": "Standard"
-      },
-      "startsAt": 1741595400000,
-      "finishesAt": 1741597020000,
-      "status": 10,
-      "perf": {
-        "key": "ultraBullet",
-        "name": "UltraBullet",
-        "position": 4,
-        "icon": "{"
-      },
-      "secondsToStart": 1075,
-      "schedule": {
-        "freq": "hourly",
-        "speed": "ultraBullet"
-      }
-    }
-  ],
-  "started": [
+  "featured": [
     {
       "id": "JX6S5Xjz",
-      "createdBy": "lichess",
+      "createdBy": "lishogi",
       "system": "arena",
       "minutes": 57,
       "clock": {
         "limit": 180,
-        "increment": 0
+        "increment": 0,
+        "byoyomi": 10,
+        "periods": 1
       },
       "rated": true,
-      "fullName": "<=2000 SuperBlitz Arena",
+      "fullName": "<=2000 Arena",
       "nbPlayers": 252,
       "variant": {
         "key": "standard",
-        "short": "Std",
         "name": "Standard"
       },
       "startsAt": 1741593600000,
       "finishesAt": 1741597020000,
       "status": 20,
       "perf": {
-        "key": "blitz",
-        "name": "Blitz",
-        "position": 1,
-        "icon": ")"
+        "icon": "C",
+        "key": "realTime",
+        "name": "Real time"
       },
       "hasMaxRating": true,
-      "maxRating": {
-        "rating": 2000
-      },
-      "minRatedGames": {
-        "nb": 20
-      },
       "schedule": {
         "freq": "hourly",
-        "speed": "superBlitz"
+        "speed": "blitz"
       }
     },
     {
-      "id": "agTCjeIk",
-      "createdBy": "lichess",
-      "system": "arena",
-      "minutes": 27,
       "clock": {
+        "increment": 0,
         "limit": 60,
-        "increment": 0
+        "byoyomi": 10,
+        "periods": 1
       },
-      "rated": true,
-      "fullName": "Hourly Crazyhouse Arena",
-      "nbPlayers": 34,
-      "variant": {
-        "key": "crazyhouse",
-        "short": "Crazy",
-        "name": "Crazyhouse"
-      },
+      "createdBy": "lishogi",
       "startsAt": 1741593602500,
       "finishesAt": 1741595222500,
-      "status": 20,
+      "fullName": "Team Battle Arena",
+      "id": "aG14a2eI",
+      "minutes": 27,
+      "nbPlayers": 0,
       "perf": {
-        "key": "crazyhouse",
-        "name": "Crazyhouse",
-        "position": 5
+        "icon": "C",
+        "key": "realTime",
+        "name": "Real time"
       },
-      "schedule": {
-        "freq": "hourly",
-        "speed": "bullet"
+      "rated": true,
+      "status": 20,
+      "system": "arena",
+      "teamBattle": {
+        "teams": [
+          "teamId1",
+          "teamId2"
+        ],
+        "nbLeaders": 2
+      },
+      "variant": {
+        "key": "standard",
+        "name": "Standard"
       }
     },
     {
-        "clock": {
-            "increment": 0,
-            "limit": 60
-        },
-        "createdBy": "lichess",
-        "startsAt": 1741593602500,
-        "finishesAt": 1741595222500,
-        "fullName": "Team Battle Arena",
-        "id": "aG14a2eI",
-        "minRatedGames": {
-            "nb": 20
-        },
-        "minutes": 27,
-        "nbPlayers": 0,
-        "perf": {
-            "icon": "T",
-            "key": "bullet",
-            "name": "Bullet",
-            "position": 0
-        },
-        "rated": true,
-        "secondsToStart": 18997,
-        "status": 10,
-        "system": "arena",
-        "teamBattle": {
-          "teams": ["teamId1", "teamId2"],
-          "nbLeaders": 2
-        },
-        "variant": {
-            "key": "standard",
-            "name": "Standard",
-            "short": "Std"
-        }
-    }
-  ],
-  "finished": [
+      "id": "xpUhjARA",
+      "createdBy": "lishogi",
+      "system": "arena",
+      "minutes": 27,
+      "clock": {
+        "limit": 15,
+        "increment": 0,
+        "byoyomi": 10,
+        "periods": 1
+      },
+      "rated": true,
+      "fullName": "Weekly Arena",
+      "nbPlayers": 1,
+      "variant": {
+        "key": "standard",
+        "name": "Standard"
+      },
+      "startsAt": 1741595400000,
+      "finishesAt": 1741597020000,
+      "status": 10,
+      "perf": {
+        "icon": "C",
+        "key": "realTime",
+        "name": "Real time"
+      },
+      "secondsToStart": 1075,
+      "schedule": {
+        "freq": "hourly",
+        "speed": "blitz"
+      }
+    },
     {
       "id": "cQMTzBpL",
-      "createdBy": "lichess",
+      "createdBy": "lishogi",
       "system": "arena",
       "minutes": 27,
       "clock": {
         "limit": 60,
-        "increment": 0
+        "increment": 0,
+        "byoyomi": 10,
+        "periods": 1
       },
       "rated": true,
-      "fullName": "Hourly Bullet Arena",
+      "fullName": "Daily Arena",
       "nbPlayers": 216,
       "variant": {
         "key": "standard",
-        "short": "Std",
         "name": "Standard"
       },
       "startsAt": 1741591820000,
       "finishesAt": 1741593440000,
       "status": 30,
       "perf": {
-        "key": "bullet",
-        "name": "Bullet",
-        "position": 0,
-        "icon": "T"
-      },
-      "minRatedGames": {
-        "nb": 20
+        "icon": "C",
+        "key": "realTime",
+        "name": "Real time"
       },
       "schedule": {
         "freq": "hourly",
-        "speed": "bullet"
+        "speed": "blitz"
       },
       "winner": {
+        "id": "kurald_galain",
         "name": "Kurald_Galain",
-        "patron": true,
-        "patronColor": 1,
-        "id": "kurald_galain"
+        "title": null
       }
     }
   ]

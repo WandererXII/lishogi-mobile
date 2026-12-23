@@ -1,7 +1,9 @@
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/game/game_controller.dart';
+import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/game/game_body.dart' show kGameEndDialogDelay;
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
@@ -9,83 +11,64 @@ import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../model/game/round_example_data.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
+
 // Reuse the tournament JSON fixtures. Imported with a prefix so the two `main`
 // declarations don't clash.
 import '../tournament/tournament_screen_test.dart' as tournament_fixtures;
 
 const _gameId = GameFullId('qVChCOTcHSeW');
-const _shortGameId = 'qVChCOTc';
 // The id baked into [tournament_fixtures.makeTournamentJson].
 const _tournamentId = TournamentId('82QbxlJb');
 
-/// A finished, rated blitz game that is part of an ongoing arena tournament,
-/// viewed as white. A finished game makes [GameResultDialog] appear on load, and
-/// the ongoing tournament (`secondsLeft > 0`) makes its "Back to tournament"
-/// button show.
-String finishedTournamentGameEvent() =>
-    '''
-{
-  "t": "full",
-  "d": {
-    "game": {
-      "id": "$_shortGameId",
-      "variant": {"key": "standard", "name": "Standard", "short": "Std"},
-      "speed": "blitz",
-      "perf": "blitz",
-      "rated": true,
-      "source": "arena",
-      "status": {"id": 31, "name": "resign"},
-      "winner": "white",
-      "createdAt": 1685698678928,
-      "pgn": "e4 e5"
-    },
-    "white": {
-      "user": {"name": "Homer", "id": "homer"},
-      "rating": 1500,
-      "onGame": true
-    },
-    "black": {
-      "user": {"name": "Moe", "id": "moe"},
-      "rating": 1500,
-      "onGame": true
-    },
-    "clock": {
-      "running": false,
-      "initial": 180,
-      "increment": 0,
-      "white": 120.00,
-      "black": 90.00,
-      "emerg": 30,
-      "moretime": 15
-    },
-    "youAre": "white",
-    "tournament": {
-      "id": "${_tournamentId.value}",
-      "name": "Test Arena",
-      "secondsLeft": 3600,
-      "berserkable": true
-    },
-    "socket": 0
-  }
-}
-''';
+/// The round of a rated game that is part of an ongoing arena tournament, viewed as sente.
+///
+/// A finished game makes the [GameResultDialog] appear on load, and the ongoing tournament makes its
+/// "Back to tournament" button show.
+String tournamentGameJson({required bool isFinished, TournamentFormat format = .arena}) =>
+    makeRoundJson(
+      _gameId.gameId,
+      '7g7f 3c3d',
+      senteUserName: 'Homer',
+      goteUserName: 'Moe',
+      youAre: Side.sente,
+      source: 'arena',
+      rated: true,
+      status: isFinished ? .resign : .started,
+      winner: isFinished ? Side.sente : null,
+      clock: roundTestClock(
+        const ClockConfig(180),
+        running: !isFinished,
+        sente: const Duration(seconds: 120),
+        gote: const Duration(seconds: 90),
+      ),
+      tournament: TournamentMeta(
+        id: _tournamentId,
+        name: 'Test Arena',
+        format: format,
+        clock: (timeLeft: const Duration(hours: 1), at: DateTime.now()),
+        berserkable: true,
+      ),
+    );
 
-/// The game of [finishedTournamentGameEvent], still being played: white to move.
-String ongoingTournamentGameEvent() => finishedTournamentGameEvent()
-    .replaceFirst(
-      '"status": {"id": 31, "name": "resign"},',
-      '"status": {"id": 20, "name": "started"},',
-    )
-    .replaceFirst('"winner": "white",', '')
-    .replaceFirst('"running": false,', '"running": true,');
-
-/// A [MockClient] that serves the tournament so the pushed/existing
+/// A [MockClient] that serves the game, and the tournament so the pushed/existing
 /// [TournamentScreen] can load.
-MockClient tournamentMockClient() => MockClient((request) {
-  if (request.url.path == '/api/tournament/${_tournamentId.value}') {
+MockClient tournamentMockClient({
+  bool isGameFinished = true,
+  TournamentFormat format = .arena,
+  List<String>? posts,
+}) => MockClient((request) {
+  if (request.method == 'POST') {
+    posts?.add(request.url.path);
+    return mockResponse('', 200);
+  }
+  if (request.url.path == '/$_gameId') {
+    return mockResponse(tournamentGameJson(isFinished: isGameFinished, format: format), 200);
+  }
+  if (request.url.path == '/tournament/${_tournamentId.value}') {
     return mockResponse(
       tournament_fixtures.makeTournamentJson(
         standings: tournament_fixtures.makeTestPlayers(10),
@@ -97,15 +80,47 @@ MockClient tournamentMockClient() => MockClient((request) {
   return mockResponse('', 404);
 });
 
-/// Sends the finished-game event and pumps until the result dialog is shown.
+/// Lets the finished game load and pumps until the result dialog is shown.
 Future<void> showResultDialog(WidgetTester tester) async {
+  await tester.pump(const Duration(milliseconds: 10));
   await tester.pump(kFakeWebSocketConnectionLag);
-  sendServerSocketMessages(GameController.socketUri(_gameId), [finishedTournamentGameEvent()]);
-  await tester.pump(); // process the socket message
   await tester.pump(kGameEndDialogDelay); // show the result dialog
 }
 
 void main() {
+  for (final format in TournamentFormat.values) {
+    final isArena = format == .arena;
+    testWidgets('Can${isArena ? '' : 'not'} pause after a game of a tournament: ${format.name}', (
+      tester,
+    ) async {
+      final posts = <String>[];
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const GameScreen(source: ExistingGameSource(_gameId)),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(tournamentMockClient(format: format, posts: posts), ref),
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+
+      await showResultDialog(tester);
+
+      expect(find.widgetWithText(FilledButton, 'Back to tournament'), findsOneWidget);
+      final button = find.widgetWithText(FilledButton, 'Pause');
+      expect(button, isArena ? findsOneWidget : findsNothing);
+      if (!isArena) return;
+
+      await tester.tap(button);
+      await tester.pump(); // start the push transition
+      await tester.pump(const Duration(milliseconds: 400)); // complete it
+
+      expect(posts, ['/tournament/${_tournamentId.value}/withdraw']);
+      expect(find.byType(TournamentScreen), findsOneWidget);
+    });
+  }
+
   testWidgets('Back to tournament pushes a fresh tournament screen when opened from outside it', (
     tester,
   ) async {
@@ -225,7 +240,7 @@ void main() {
       home: const Scaffold(body: SizedBox.shrink()),
       overrides: {
         lichessClientProvider: lichessClientProvider.overrideWith(
-          (ref) => LichessClient(tournamentMockClient(), ref),
+          (ref) => LichessClient(tournamentMockClient(isGameFinished: false), ref),
         ),
       },
     );
@@ -240,9 +255,8 @@ void main() {
     navigator.push(GameScreen.buildRoute(source: const ExistingGameSource(_gameId)));
     await tester.pump();
 
+    await tester.pump(const Duration(milliseconds: 10));
     await tester.pump(kFakeWebSocketConnectionLag);
-    sendServerSocketMessages(GameController.socketUri(_gameId), [ongoingTournamentGameEvent()]);
-    await tester.pump();
 
     await tester.tap(find.byIcon(Icons.menu).hitTestable());
     await tester.pump(const Duration(seconds: 1));

@@ -58,7 +58,7 @@ void main() {
       async.flushMicrotasks();
 
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
-        '{"t":"announce","d":{"msg":"Lichess will restart"}}',
+        '{"t":"announce","d":{"msg":"Lishogi will restart"}}',
       ]);
 
       async.flushMicrotasks();
@@ -66,7 +66,7 @@ void main() {
       verify(
         () => notificationDisplayMock.show(
           id: AnnounceNotification.notificationId,
-          title: 'Lichess will restart',
+          title: 'Lishogi will restart',
           body: null,
           notificationDetails: any(named: 'notificationDetails'),
           payload: any(named: 'payload'),
@@ -97,7 +97,7 @@ void main() {
       async.flushMicrotasks();
 
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
-        '{"t":"announce","d":{"msg":"Lichess will restart"}}',
+        '{"t":"announce","d":{"msg":"Lishogi will restart"}}',
       ]);
 
       async.flushMicrotasks();
@@ -144,7 +144,7 @@ void main() {
 
       final date = DateTime.now().add(const Duration(minutes: 5));
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
-        '{"t":"announce","d":{"msg":"Lichess will restart","date":"${date.toIso8601String()}"}}',
+        '{"t":"announce","d":{"msg":"Lishogi will restart","date":"${date.toIso8601String()}"}}',
       ]);
 
       async.flushMicrotasks();
@@ -152,7 +152,7 @@ void main() {
       verify(
         () => notificationDisplayMock.show(
           id: AnnounceNotification.notificationId,
-          title: 'Lichess will restart',
+          title: 'Lishogi will restart',
           body: any(named: 'body'),
           notificationDetails: any(named: 'notificationDetails'),
           payload: any(named: 'payload'),
@@ -192,7 +192,7 @@ void main() {
 
       final expiredDate = DateTime.now().subtract(const Duration(minutes: 1));
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
-        '{"t":"announce","d":{"msg":"Lichess will restart","date":"${expiredDate.toIso8601String()}"}}',
+        '{"t":"announce","d":{"msg":"Lishogi will restart","date":"${expiredDate.toIso8601String()}"}}',
       ]);
 
       async.flushMicrotasks();
@@ -331,7 +331,7 @@ void main() {
       async.flushMicrotasks();
 
       sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
-        '{"t":"announce","d":{"msg":"Lichess will restart"}}',
+        '{"t":"announce","d":{"msg":"Lishogi will restart"}}',
       ]);
 
       async.flushMicrotasks();
@@ -347,7 +347,7 @@ void main() {
       ).called(1);
 
       // simulate the user tapping the dismiss action button
-      const notification = AnnounceNotification('Lichess will restart');
+      const notification = AnnounceNotification('Lishogi will restart');
       NotificationService.onDidReceiveNotificationResponse(
         NotificationResponse(
           notificationResponseType: NotificationResponseType.selectedNotificationAction,

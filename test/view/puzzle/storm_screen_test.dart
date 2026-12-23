@@ -1,20 +1,23 @@
-import 'dart:async';
+import 'dart:convert';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart' show TargetPlatform;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
+import 'package:lichess_mobile/src/model/puzzle/storm_controller.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_history_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/storm_screen.dart';
+import 'package:shogiground/shogiground.dart';
 
+import '../../model/auth/fake_auth_storage.dart';
+import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
@@ -50,7 +53,7 @@ void main() {
       handle.dispose();
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
 
-    testWidgets('Load puzzle and play white pieces', (tester) async {
+    testWidgets('Load puzzle and play sente pieces', (tester) async {
       final app = await makeTestProviderScopeApp(
         tester,
         home: const StormScreen(),
@@ -64,8 +67,8 @@ void main() {
 
       await tester.pumpWidget(app);
 
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(find.text('You play the white pieces in all puzzles'), findsWidgets);
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(find.text('Sente to play'), findsWidgets);
     }, variant: kPlatformVariant);
 
     testWidgets('Play one puzzle', (tester) async {
@@ -82,30 +85,35 @@ void main() {
 
       await tester.pumpWidget(app);
 
-      // before the first move is played, puzzle is not interactable
-      expect(boardHasPiece(tester, Square.h5, Piece.whiteRook), isTrue);
-      await tester.tapAt(squareOffset(Square.h5, tester.getRect(find.byType(Chessboard))));
-      await tester.pump();
-      expect(getBoardSelectedSquare(tester), isNull);
+      // the last move of the opponent is shown and the puzzle can be played right away
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('3c5e'));
+      expect(
+        boardHasPiece(tester, Square.parse('7c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
 
-      // wait for first move to be played
-      await tester.pump(const Duration(seconds: 1));
-
-      expect(boardHasPiece(tester, Square.g8, Piece.blackKing), isTrue);
-
-      await playMove(tester, 'h5', 'h7', orientation: Side.white);
+      await playMove(tester, '7c', '5c');
 
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
-      expect(boardHasPiece(tester, Square.h7, Piece.whiteRook), isTrue);
-      expect(boardHasPiece(tester, Square.d1, Piece.blackQueen), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5c')!, const Piece(side: .sente, role: .dragon)),
+        isTrue,
+      );
+      expect(
+        boardHasPiece(tester, Square.parse('5b')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
 
-      await playMove(tester, 'e3', 'g1', orientation: Side.white);
+      await playDrop(tester, .sente, .silver, '4b');
 
       await tester.pump(const Duration(milliseconds: 500));
 
       // should have loaded next puzzle
-      expect(boardHasPiece(tester, Square.h6, Piece.blackKing), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5g')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
     }, variant: kPlatformVariant);
 
     testWidgets('plays a premove once the opponent has replied', (tester) async {
@@ -122,76 +130,158 @@ void main() {
 
       await tester.pumpWidget(app);
 
-      // wait for first move to be played
-      await tester.pump(const Duration(seconds: 1));
-
-      await playMove(tester, 'h5', 'h7', orientation: Side.white);
+      await playMove(tester, '7c', '5c');
 
       // premove the last solution move while waiting for the opponent's reply
-      await playMove(tester, 'e3', 'g1', orientation: Side.white);
-      expect(boardHasPremove(tester, const NormalMove(from: Square.e3, to: Square.g1)), isTrue);
+      await playDrop(tester, .sente, .silver, '4b');
+      expect(boardHasPremove(tester, MoveOrDrop.parse('S*4b')!), isTrue);
 
-      // the opponent replies Qd1+, the premove Bg1 is played and solves the puzzle, so the next
+      // the opponent drops a pawn on 5b, the predrop on 4b is played and solves the puzzle, so the next
       // one is loaded
       await tester.pump(const Duration(milliseconds: 500));
       await tester.pumpAndSettle();
 
-      expect(boardHasPiece(tester, Square.h6, Piece.blackKing), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5g')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
     }, variant: kPlatformVariant);
 
-    for (final showRatings in [...ShowRatings.values, null]) {
-      testWidgets('shows end run result (${showRatings ?? 'loading/error'})', (tester) async {
-        final preference = Completer<ShowRatings>();
-        final app = await makeTestProviderScopeApp(
-          tester,
-          home: const StormScreen(),
-          overrides: {
-            stormProvider: stormProvider.overrideWith((ref) => mockStromRun),
-            lichessClientProvider: lichessClientProvider.overrideWith(
-              (ref) => LichessClient(client, ref),
+    testWidgets('shows end run result', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const StormScreen(),
+        overrides: {
+          stormProvider: stormProvider.overrideWith((ref) => mockStromRun),
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(client, ref),
+          ),
+        },
+      );
+
+      await tester.pumpWidget(app);
+
+      await playMove(tester, '7c', '5c');
+
+      await tester.pump(const Duration(milliseconds: 500));
+      await playDrop(tester, .sente, .silver, '4b');
+
+      await tester.pump(const Duration(milliseconds: 500));
+      // should have loaded next puzzle
+      expect(
+        boardHasPiece(tester, Square.parse('5g')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
+
+      await tester.tap(find.text('End run'));
+      // the result screen is pushed 200ms after the run ends
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+
+      expect(find.text('1 puzzles solved'), findsOneWidget);
+      expect(find.byType(PuzzleHistoryPreview), findsOneWidget);
+      expect(
+        find.descendant(of: find.byType(PuzzleHistoryPreview), matching: find.text('900')),
+        findsOneWidget,
+      );
+    }, variant: kPlatformVariant);
+
+    testWidgets('saves a run signed by the server, whose last puzzle counts', (tester) async {
+      final runs = <Map<String, String>>[];
+      final channelFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      addTearDown(channelFactory.dispose);
+      final route = Uri(path: kDefaultSocketRoute);
+      channelFactory.outgoingMessages(route).listen((message) {
+        final json = jsonDecode(message as String) as Map<String, dynamic>;
+        if (json['t'] != 'sk1') return;
+        // As lila-ws does: the signature, hidden with the pad of the client.
+        final [key, pad] = (json['d'] as String).split('!');
+        final signature = 'signed-$key';
+        sendServerSocketMessages(route, [
+          jsonEncode({
+            't': 'sk1',
+            'd': String.fromCharCodes([
+              for (final (i, char) in signature.codeUnits.indexed) char ^ pad.codeUnitAt(i),
+            ]),
+          }),
+        ]);
+      });
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const StormScreen(),
+        authUser: fakeAuthUser,
+        overrides: {
+          stormProvider: stormProvider.overrideWith((ref) => mockStromRun.copyWith(key: 'k3y')),
+          webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith(
+            (_) => channelFactory,
+          ),
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(
+              MockClient((request) {
+                if (request.url.path != '/storm') return mockResponse('', 404);
+                runs.add(request.bodyFields);
+                return mockResponse('{"saved":true,"newHigh":{"key":"week","prev":2}}', 200);
+              }),
+              ref,
             ),
-            showRatingsPrefProvider: showRatingsPrefProvider.overrideWith((ref) {
-              if (showRatings != null) return showRatings;
-              return preference.future;
-            }),
-          },
-        );
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pump(const Duration(milliseconds: 100));
 
-        await tester.pumpWidget(app);
+      await playMove(tester, '7c', '5c');
+      await tester.pump(kStormSignDelay);
+      await playDrop(tester, .sente, .silver, '4b');
+      await tester.pump(const Duration(milliseconds: 500));
+      await playDrop(tester, .gote, .gold, '5h', orientation: .gote);
+      await tester.pump(const Duration(milliseconds: 500));
+      await playDrop(tester, .sente, .gold, '5b');
+      // The result screen comes a moment after the end.
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.pumpAndSettle();
 
-        // wait for first move to be played
-        await tester.pump(const Duration(seconds: 1));
+      expect(find.text('3 puzzles solved'), findsOneWidget);
+      expect(find.textContaining('not saved'), findsNothing);
+      final run = runs.single;
+      expect(run['signed'], 'signed-k3y');
+      expect(run['score'], '3');
+      expect(run['puzzles'], '3');
+      expect(run['moves'], '4');
+      // One for each move of the player.
+      expect(run['combo'], '4');
+    });
 
-        await playMove(tester, 'h5', 'h7', orientation: Side.white);
+    testWidgets('says that a run ended before it was signed is not saved', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const StormScreen(),
+        authUser: fakeAuthUser,
+        overrides: {
+          stormProvider: stormProvider.overrideWith((ref) => mockStromRun.copyWith(key: 'k3y')),
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) =>
+                LichessClient(MockClient((request) => mockResponse('{"saved":false}', 200)), ref),
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
 
-        await tester.pump(const Duration(milliseconds: 500));
-        await playMove(tester, 'e3', 'g1', orientation: Side.white);
+      await playMove(tester, '7c', '5c');
+      await tester.pump(const Duration(milliseconds: 500));
+      await playDrop(tester, .sente, .silver, '4b');
+      await tester.pump(const Duration(milliseconds: 500));
+      await tester.tap(find.text('End run'));
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
 
-        await tester.pump(const Duration(milliseconds: 500));
-        // should have loaded next puzzle
-        expect(boardHasPiece(tester, Square.h6, Piece.blackKing), isTrue);
-
-        await tester.tap(find.text('End run'));
-        // the result screen is pushed 200ms after the run ends
-        await tester.pump(const Duration(milliseconds: 300));
-        await tester.pumpAndSettle();
-
-        expect(find.text('1 puzzles solved'), findsOneWidget);
-        expect(find.byType(PuzzleHistoryPreview), findsOneWidget);
-        final rating = find.descendant(
-          of: find.byType(PuzzleHistoryPreview),
-          matching: find.text('900'),
-        );
-        if (showRatings == null) {
-          expect(rating, findsNothing);
-          preference.completeError(StateError('Could not load rating preference'));
-          await tester.pumpAndSettle();
-          expect(rating, findsNothing);
-        } else {
-          expect(rating, showRatings == .no ? findsNothing : findsOneWidget);
-        }
-      }, variant: kPlatformVariant);
-    }
+      expect(
+        find.text('This run was not saved: it ended before it could be verified.'),
+        findsOneWidget,
+      );
+    });
 
     testWidgets('play wrong move', (tester) async {
       final app = await makeTestProviderScopeApp(
@@ -209,10 +299,13 @@ void main() {
 
       await tester.pump(const Duration(seconds: 1));
 
-      await playMove(tester, 'h5', 'h6');
+      await playMove(tester, '7c', '6c');
 
       await tester.pump(const Duration(milliseconds: 500));
-      expect(boardHasPiece(tester, Square.h6, Piece.blackKing), isTrue);
+      expect(
+        boardHasPiece(tester, Square.parse('5g')!, const Piece(side: .gote, role: .pawn)),
+        isTrue,
+      );
     });
 
     testWidgets('new run resets the clock', (tester) async {
@@ -232,7 +325,7 @@ void main() {
       // wait 1 second for first move to be played
       await tester.pump(const Duration(seconds: 1));
 
-      await playMove(tester, 'h5', 'h7', orientation: Side.white);
+      await playMove(tester, '7c', '5c');
       await tester.pump(const Duration(seconds: 3));
       expect(find.text('02:57'), findsOneWidget);
 
@@ -257,9 +350,9 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pump(const Duration(seconds: 1));
 
-      await playMove(tester, 'h5', 'h7', orientation: Side.white);
+      await playMove(tester, '7c', '5c');
       await tester.pump(const Duration(milliseconds: 500));
-      await playMove(tester, 'e3', 'g1', orientation: Side.white);
+      await playDrop(tester, .sente, .silver, '4b');
       await tester.pump(const Duration(milliseconds: 500));
 
       await tester.tap(find.text('End run'));
@@ -268,8 +361,8 @@ void main() {
       await tester.tap(find.text('Play again'));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsOneWidget);
-      expect(find.textContaining('You play the'), findsWidgets);
+      expect(find.byType(Shogiboard), findsOneWidget);
+      expect(find.text('Sente to play'), findsWidgets);
     });
   });
 }
@@ -278,20 +371,21 @@ PuzzleStormResponse get mockStromRun => PuzzleStormResponse(
   puzzles: IList([
     LitePuzzle(
       id: const PuzzleId('5ech9'),
-      fen: 'r6k/ppp2p1p/3q1pr1/4p2R/7Q/4B3/PPP3PP/7K b - - 2 28',
-      solution: IList(const ['h8g8', 'h5h7', 'd6d1', 'e3g1']),
+      sfen: 'r2gk2n1/7sl/2+R1pp1gp/lp4pp1/p1p1bP2P/1P1+n2PPL/P1P3N2/1BS1GS3/LN2K3G b SP2p 89',
+      lastMove: MoveOrDrop.parse('3c5e'),
+      solution: IList(const ['7c5c', 'P*5b', 'S*4b']),
       rating: 900,
     ),
     LitePuzzle(
       id: const PuzzleId('H73YL'),
-      fen: '8/1R4pp/7k/2rppB2/b5PP/8/5P2/6K1 b - - 0 34',
-      solution: IList(const ['g7g6', 'g4g5', 'h6h5', 'b7h7']),
+      sfen: '4k4/9/9/9/9/9/4p4/9/4K4 w g 1',
+      solution: IList(const ['G*5h']),
       rating: 920,
     ),
     LitePuzzle(
       id: const PuzzleId('qADto'),
-      fen: 'r1b3k1/ppq2pp1/1n1p1n1p/3p4/3P4/2PBR3/PP1Q1PPP/4R1K1 b - - 5 15',
-      solution: IList(const ['b6c4', 'e3e8', 'f6e8', 'e1e8']),
+      sfen: '4k4/9/4P4/9/9/9/9/9/4K4 b G 1',
+      solution: IList(const ['G*5b']),
       rating: 920,
     ),
   ]),

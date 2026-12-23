@@ -16,7 +16,7 @@ import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
 final client = MockClient((request) {
-  if (request.url.path == '/api/user/${fakeUser.id}/perf/${testPerf.name}') {
+  if (request.url.path == '/@/${fakeUser.id}/perf/${testPerf.name}') {
     return mockResponse(userPerfStatsResponse, 200);
   }
   if (request.url.path == '/api/user/${fakeUser.id}/rating-history') {
@@ -26,7 +26,7 @@ final client = MockClient((request) {
 });
 
 final zeroGamesClient = MockClient((request) {
-  if (request.url.path == '/api/user/${fakeUser.id}/perf/${testPerf.name}') {
+  if (request.url.path == '/@/${fakeUser.id}/perf/${testPerf.name}') {
     return mockResponse(userPerfStatsZeroGamesResponse, 200);
   }
   if (request.url.path == '/api/user/${fakeUser.id}/rating-history') {
@@ -176,7 +176,7 @@ void main() {
   });
 }
 
-const testPerf = Perf.rapid;
+const testPerf = Perf.realTime;
 final userPerfStatsZeroGamesResponse =
     '''
 {
@@ -288,7 +288,7 @@ final userPerfStatsResponse =
     "worstLosses": {
       "results": [
         {
-          "opRating": 1300,
+          "opInt": 1300,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -298,7 +298,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1303,
+          "opInt": 1303,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -308,7 +308,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1309,
+          "opInt": 1309,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -318,7 +318,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1310,
+          "opInt": 1310,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -328,7 +328,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1321,
+          "opInt": 1321,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -340,13 +340,13 @@ final userPerfStatsResponse =
       ]
     },
     "perfType": {
-      "key": "rapid",
+      "key": "realTime",
       "name": "testOpponentName"
     },
     "bestWins": {
       "results": [
         {
-          "opRating": 1553,
+          "opInt": 1553,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -356,7 +356,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1532,
+          "opInt": 1532,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -366,7 +366,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1509,
+          "opInt": 1509,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -376,7 +376,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1496,
+          "opInt": 1496,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -386,7 +386,7 @@ final userPerfStatsResponse =
           "gameId": "ABcDeFgH"
         },
         {
-          "opRating": 1496,
+          "opInt": 1496,
           "opId": {
             "id": "testOpponent",
             "name": "testOpponentName",
@@ -448,7 +448,7 @@ final userPerfStatsResponse =
 const userRatingHistoryResponse = '''
 [
   {
-    "name": "Bullet",
+    "name": "realTime",
     "points": [
       [
         2016,
@@ -459,11 +459,11 @@ const userRatingHistoryResponse = '''
     ]
   },
   {
-    "name": "Blitz",
+    "name": "realTime",
     "points": []
   },
   {
-    "name": "Rapid",
+    "name": "realTime",
     "points": []
   },
   {

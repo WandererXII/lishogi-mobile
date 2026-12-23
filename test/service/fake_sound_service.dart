@@ -1,5 +1,3 @@
-import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
 
 class FakeSoundService() implements SoundService {
@@ -7,10 +5,10 @@ class FakeSoundService() implements SoundService {
   Future<void> play(Sound sound, {double? volume}) async {}
 
   @override
-  Future<void> playCaptureSound(Variant variant, {double? volume}) async {}
+  Future<void> playCountdown({required int secondsLeft, required int period}) async {}
 
   @override
-  Future<void> changeTheme(SoundTheme theme, {bool playSound = false}) async {}
+  Future<void> reload({required Sound preview}) async {}
 
   @override
   Future<void> release() async {}

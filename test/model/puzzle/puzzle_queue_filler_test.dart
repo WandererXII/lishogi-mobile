@@ -1,14 +1,11 @@
 import 'dart:io';
 
-import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
@@ -19,6 +16,7 @@ import 'package:mocktail/mocktail.dart';
 
 import '../../test_container.dart';
 import '../../test_helpers.dart';
+import 'example_data.dart';
 
 // The offline queue length is a logged-in-only feature, so the fill runs for a
 // real user id. Anonymous behaviour is covered by its own no-op test.
@@ -40,7 +38,7 @@ class _FakePuzzlePreferences(final int _nbOfflinePuzzles) extends PuzzlePreferen
 
 void main() {
   setUpAll(() {
-    registerFallbackValue(const PuzzleTheme(PuzzleThemeKey.mix));
+    registerFallbackValue(PuzzleThemeKey.mix);
   });
 
   Future<ProviderContainer> makeTestContainer(MockClient mockClient, {int nbOfflinePuzzles = 100}) {
@@ -62,7 +60,7 @@ void main() {
       // the cap must be filled with several sequential select requests.
       int nbReq = 0;
       final mockClient = MockClient((request) {
-        if (request.method == 'GET' && request.url.path == '/api/puzzle/batch/mix') {
+        if (request.method == 'GET' && request.url.path == '/training/mobile/mix') {
           nbReq++;
           // distinct id per request so each pass appends a new puzzle
           return mockResponse(_batchOf1.replaceFirst('"20yWT"', '"pz$nbReq"'), 200);
@@ -85,7 +83,7 @@ void main() {
     test('only fetches the deficit when the queue is partially full', () async {
       int nbReq = 0;
       final mockClient = MockClient((request) {
-        if (request.method == 'GET' && request.url.path == '/api/puzzle/batch/mix') {
+        if (request.method == 'GET' && request.url.path == '/training/mobile/mix') {
           nbReq++;
           // request 1 needs nb=2 (queue 1 -> 3); serve two new puzzles at once
           return mockResponse(_batchOf2, 200);
@@ -97,7 +95,7 @@ void main() {
       final storage = await container.read(puzzleBatchStorageProvider.future);
       await storage.save(
         userId: _user,
-        data: _makePuzzleBatch(unsolved: [const PuzzleId('pId3')]),
+        data: makePuzzleBatch(unsolved: [const PuzzleId('pId3')]),
       );
 
       await container.read(puzzleQueueFillerProvider.notifier).fill(userId: _user);
@@ -118,7 +116,7 @@ void main() {
       final storage = await container.read(puzzleBatchStorageProvider.future);
       await storage.save(
         userId: _user,
-        data: _makePuzzleBatch(unsolved: [const PuzzleId('pId3')]),
+        data: makePuzzleBatch(unsolved: [const PuzzleId('pId3')]),
       );
 
       await container.read(puzzleQueueFillerProvider.notifier).fill(userId: _user);
@@ -131,7 +129,7 @@ void main() {
     test('stops when the server runs out of puzzles', () async {
       int nbReq = 0;
       final mockClient = MockClient((request) {
-        if (request.url.path == '/api/puzzle/batch/mix') {
+        if (request.url.path == '/training/mobile/mix') {
           nbReq++;
           // first request yields one puzzle, then the server is exhausted
           return mockResponse(nbReq == 1 ? _batchOf1 : '{"puzzles":[]}', 200);
@@ -160,7 +158,7 @@ void main() {
       final storage = await container.read(puzzleBatchStorageProvider.future);
       await storage.save(
         userId: _user,
-        data: _makePuzzleBatch(unsolved: [const PuzzleId('pId3')]),
+        data: makePuzzleBatch(unsolved: [const PuzzleId('pId3')]),
       );
 
       // must not throw
@@ -175,7 +173,7 @@ void main() {
       int nbPost = 0;
       final mockClient = MockClient((request) {
         if (request.method == 'POST') nbPost++;
-        if (request.method == 'GET' && request.url.path == '/api/puzzle/batch/mix') {
+        if (request.method == 'GET' && request.url.path == '/training/mobile/mix') {
           return mockResponse(_batchOf2, 200);
         }
         return mockResponse('', 404);
@@ -196,7 +194,7 @@ void main() {
     test('single-flight: a second concurrent fill is a no-op', () async {
       int nbReq = 0;
       final mockClient = MockClient((request) async {
-        if (request.method == 'GET' && request.url.path == '/api/puzzle/batch/mix') {
+        if (request.method == 'GET' && request.url.path == '/training/mobile/mix') {
           nbReq++;
           await Future<void>.delayed(const Duration(milliseconds: 20));
           return await mockResponse(_batchOf1.replaceFirst('"20yWT"', '"pz$nbReq"'), 200);
@@ -224,10 +222,10 @@ void main() {
       // kFixedOfflineQueueLength, even when the setting (here the override) asks for more:
       // per-angle queues would otherwise multiply into enough offline solves to blow the server's
       // solve rate limit.
-      const nonMixAngle = PuzzleTheme(PuzzleThemeKey.advancedPawn);
+      const nonMixAngle = PuzzleThemeKey.strikingPawn;
       int nbReq = 0;
       final mockClient = MockClient((request) {
-        if (request.method == 'GET' && request.url.path == '/api/puzzle/batch/advancedPawn') {
+        if (request.method == 'GET' && request.url.path == '/training/mobile/strikingPawn') {
           nbReq++;
           return mockResponse(_batchOf1.replaceFirst('"20yWT"', '"pz$nbReq"'), 200);
         }
@@ -240,7 +238,7 @@ void main() {
       await storage.save(
         userId: _user,
         angle: nonMixAngle,
-        data: _makePuzzleBatch(
+        data: makePuzzleBatch(
           unsolved: [for (var i = 0; i < kFixedOfflineQueueLength - 1; i++) PuzzleId('p$i')],
         ),
       );
@@ -272,7 +270,7 @@ void main() {
       final storage = await container.read(puzzleBatchStorageProvider.future);
       await storage.save(
         userId: _user,
-        data: _makePuzzleBatch(
+        data: makePuzzleBatch(
           unsolved: [const PuzzleId('pId3')],
           solved: [const PuzzleSolution(id: PuzzleId('done'), win: true, rated: true)],
         ),
@@ -313,7 +311,7 @@ void main() {
       container = await makeTestContainer(
         nbOfflinePuzzles: 3,
         MockClient((request) async {
-          if (request.method == 'GET' && request.url.path == '/api/puzzle/batch/mix') {
+          if (request.method == 'GET' && request.url.path == '/training/mobile/mix') {
             // Simulate a solve landing while the request is in flight: the
             // seeded puzzle 'seed' is now solved, unsolved is emptied.
             final storage = await container.read(puzzleBatchStorageProvider.future);
@@ -332,7 +330,7 @@ void main() {
       final storage = await container.read(puzzleBatchStorageProvider.future);
       await storage.save(
         userId: _user,
-        data: _makePuzzleBatch(unsolved: [const PuzzleId('seed')]),
+        data: makePuzzleBatch(unsolved: [const PuzzleId('seed')]),
       );
 
       await container.read(puzzleQueueFillerProvider.notifier).fill(userId: _user);
@@ -377,40 +375,9 @@ void main() {
   });
 }
 
-const _batchOf1 = '''
-{"puzzles":[{"game":{"id":"PrlkCqOv","perf":{"key":"rapid","name":"Rapid"},"rated":true,"players":[{"userId":"silverjo","name":"silverjo (1777)","color":"white"},{"userId":"robyarchitetto","name":"Robyarchitetto (1742)","color":"black"}],"pgn":"e4 Nc6","clock":"5+8"},"puzzle":{"id":"20yWT","rating":1859,"plays":551,"initialPly":93,"solution":["a6a7","b2a2","c4c2","a2a7","d7a7"],"themes":["endgame","long","advantage","advancedPawn"]}}]}
-''';
+final _batchOf1 = makePuzzleBatchJson([makePuzzle(const PuzzleId('20yWT'))]);
 
-const _batchOf2 = '''
-{"puzzles":[{"game":{"id":"PrlkCqOv","perf":{"key":"rapid","name":"Rapid"},"rated":true,"players":[{"userId":"silverjo","name":"silverjo (1777)","color":"white"},{"userId":"robyarchitetto","name":"Robyarchitetto (1742)","color":"black"}],"pgn":"e4 Nc6","clock":"5+8"},"puzzle":{"id":"20yWT","rating":1859,"plays":551,"initialPly":93,"solution":["a6a7","b2a2","c4c2","a2a7","d7a7"],"themes":["endgame"]}},{"game":{"id":"0lwkiJbZ","perf":{"key":"classical","name":"Classical"},"rated":true,"players":[{"userId":"nirdosh","name":"nirdosh (2035)","color":"white"},{"userId":"burn_it_down","name":"burn_it_down (2139)","color":"black"}],"pgn":"d4 Nf6","clock":"15+15"},"puzzle":{"id":"7H5EV","rating":1852,"plays":410,"initialPly":84,"solution":["e8c8","d7d4","e4d4"],"themes":["endgame","short","advantage"]}}]}
-''';
-
-PuzzleBatch _makePuzzleBatch({
-  required List<PuzzleId> unsolved,
-  List<PuzzleSolution> solved = const [],
-}) {
-  return PuzzleBatch(
-    solved: IList([for (final solution in solved) solution]),
-    unsolved: IList([
-      for (final id in unsolved)
-        Puzzle(
-          puzzle: PuzzleData(
-            id: id,
-            rating: 1988,
-            plays: 5,
-            initialPly: 23,
-            solution: IList(const ['a6a7', 'b2a2', 'c4c2']),
-            themes: ISet(const ['endgame', 'advantage']),
-          ),
-          game: const PuzzleGame(
-            id: GameId('PrlkCqOv'),
-            perf: Perf.blitz,
-            rated: true,
-            white: PuzzleGamePlayer(side: Side.white, name: 'user1'),
-            black: PuzzleGamePlayer(side: Side.black, name: 'user2'),
-            pgn: 'e4 Nc6 Bc4 e6 a3 g6 Nf3 Bg7 c3 Nge7 d3 O-O Be3 Na5 Ba2 b6 Qd2',
-          ),
-        ),
-    ]),
-  );
-}
+final _batchOf2 = makePuzzleBatchJson([
+  makePuzzle(const PuzzleId('20yWT')),
+  makePuzzle(const PuzzleId('7H5EV')),
+]);

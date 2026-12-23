@@ -2,6 +2,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 
 void main() {
+  test('A closed account has only an id and a name', () {
+    final user = User.fromServerJson(const {'id': 'sora', 'username': 'Sora', 'closed': true});
+    expect(user.disabled, isTrue);
+    expect(user.perfs, isEmpty);
+  });
+
   group('accountInitials', () {
     test('are those of the first two words of the real name', () {
       expect(accountInitials(username: 'kupggs', realName: 'Ian Martin'), 'IM');

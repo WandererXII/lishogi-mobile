@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/engine/practice_analyser.dart';
@@ -22,10 +22,10 @@ import 'fake_engine.dart';
 Future<void> settleEvals() =>
     Future<void>.delayed(kEngineEvalEmissionThrottleDelay * 2, () => Future<void>.value());
 
-const _context = EvaluationContext(
-  id: StringId('practice'),
+final _context = EvaluationContext(
+  id: const StringId('practice'),
   variant: Variant.standard,
-  initialPosition: Chess.initial,
+  initialPosition: Variant.standard.initialPosition,
 );
 
 /// A [Ref] to build the analyser on, which is all it uses the container for.
@@ -33,17 +33,15 @@ final refProvider = Provider<Ref>((ref) => ref, name: 'TestRefProvider');
 
 /// The analyser under test, running on [container]'s evaluator.
 ///
-/// The network lookups it races the search with go nowhere here: nothing answers the `evalGet` on
-/// the fake socket, and the mock HTTP client has no tablebase entry to give.
+/// The cloud lookup it races the search with goes nowhere here: nothing answers the `evalGet` on the
+/// fake socket.
 PracticeAnalyser makeAnalyser(
   ProviderContainer container, {
   PositionEvaluator Function()? evaluator,
-  bool alwaysRequestCloudEvals = false,
   void Function(Position position, ClientEval eval) onEval = ignoreEval,
 }) => PracticeAnalyser(
   ref: container.read(refProvider),
   evaluator: evaluator ?? () => readEvaluator(container),
-  alwaysRequestCloudEvals: alwaysRequestCloudEvals,
   onEval: onEval,
 );
 
@@ -64,7 +62,7 @@ Future<ProviderContainer> cloudEvalContainer({required int depth}) => makeContai
                   'knodes': '119234',
                   'depth': '$depth',
                   'pvs': [
-                    {'moves': 'e2e4 e7e5 g1f3', 'cp': '23'},
+                    {'moves': '7g7f 3c3d 2g2f', 'cp': '23'},
                   ],
                 },
               };
@@ -100,16 +98,17 @@ EvalWork makeWork({IList<Step> steps = const IListConst<Step>([])}) => EvalWork(
   searchTime: kPracticeMaxSearchTime,
   multiPv: 2,
   threatMode: false,
-  initialPosition: Chess.initial,
+  initialPosition: Variant.standard.initialPosition,
   steps: steps,
 );
 
-/// The work for the position after 1. e4, which is a different position to analyse.
-EvalWork makeWorkAfterE4() {
-  const move = NormalMove(from: Square.e2, to: Square.e4);
-  final (position, san) = Chess.initial.makeSan(move);
+/// The work for the position after 7g7f, which is a different position to analyse.
+EvalWork makeWorkAfterFirstMove() {
+  final (position, playedMove) = Variant.standard.initialPosition.playMove(
+    MoveOrDrop.parse('7g7f')!,
+  );
   return makeWork(
-    steps: IList([Step(position: position, sanMove: SanMove(san, move))]),
+    steps: IList([Step(position: position, playedMove: playedMove)]),
   );
 }
 
@@ -138,13 +137,13 @@ void main() {
       // The whole point: the player's thinking time is engine time, so a usable eval is not the
       // end of the search.
       expect(analyser.isAnalysing, isTrue);
-      expect(analyser.evalFor(Chess.initial)?.depth, kPracticeUsableDepth);
+      expect(analyser.evalFor(Variant.standard.initialPosition)?.depth, kPracticeUsableDepth);
 
       engine.emitDepthRange(toDepth: kPracticeTargetDepth);
       await settleEvals();
 
       expect(analyser.isAnalysing, isFalse);
-      expect(analyser.evalFor(Chess.initial)?.depth, kPracticeTargetDepth);
+      expect(analyser.evalFor(Variant.standard.initialPosition)?.depth, kPracticeTargetDepth);
       expect(engine.stopCount, 1);
     });
 
@@ -158,21 +157,27 @@ void main() {
       // A device too slow to get anywhere within its search time: a couple of plies, then the
       // engine stops on its own.
       engine.emitDepthRange(toDepth: kPracticeUsableDepth - 2);
-      engine.emit('bestmove e2e4 ponder e7e5');
+      engine.emit('bestmove 7g7f ponder 3c3d');
       await settleEvals();
 
-      expect(analyser.evalFor(Chess.initial)!.depth, lessThan(kPracticeUsableDepth));
+      expect(
+        analyser.evalFor(Variant.standard.initialPosition)!.depth,
+        lessThan(kPracticeUsableDepth),
+      );
 
       analyser.resumeIfUnfinished();
       await settleEvals();
 
       // Searched again rather than left with nothing to show for the position.
-      expect(engine.requestedPositions, [Chess.initial.fen, Chess.initial.fen]);
+      expect(engine.requestedPositions, [
+        Variant.standard.initialPosition.sfen,
+        Variant.standard.initialPosition.sfen,
+      ]);
       expect(analyser.isAnalysing, isTrue);
 
       engine.emitDepthRange(toDepth: kPracticeUsableDepth);
       await settleEvals();
-      expect(analyser.evalFor(Chess.initial)!.depth, kPracticeUsableDepth);
+      expect(analyser.evalFor(Variant.standard.initialPosition)!.depth, kPracticeUsableDepth);
     });
 
     test('the engine going quiet is what starts an unfinished search again', () async {
@@ -182,22 +187,19 @@ void main() {
 
       analyser.analyse(makeWork());
       await settleEvals();
-      engine.emit('bestmove e2e4 ponder e7e5');
+      engine.emit('bestmove 7g7f ponder 3c3d');
       await settleEvals();
 
       // The edge the owner passes on, rather than one it has to pick out itself: both of them
       // hold this subscription for the evaluator's sake anyway.
-      const searching = (
-        engine: null,
-        engineSpec: null,
-        eval: null,
-        isComputing: true,
-        currentWork: null,
-      );
+      const searching = (engine: null, eval: null, isComputing: true, currentWork: null);
       analyser.onEvaluatorStateChanged(searching, PositionEvaluator.defaultState);
       await settleEvals();
 
-      expect(engine.requestedPositions, [Chess.initial.fen, Chess.initial.fen]);
+      expect(engine.requestedPositions, [
+        Variant.standard.initialPosition.sfen,
+        Variant.standard.initialPosition.sfen,
+      ]);
     });
 
     test('the restarts already spent go with the engine', () async {
@@ -208,7 +210,7 @@ void main() {
       analyser.analyse(makeWork());
       await settleEvals();
       for (var i = 0; i < 6; i++) {
-        engine.emit('bestmove e2e4 ponder e7e5');
+        engine.emit('bestmove 7g7f ponder 3c3d');
         await settleEvals();
         analyser.resumeIfUnfinished();
         await settleEvals();
@@ -220,7 +222,7 @@ void main() {
       analyser.yieldEngine();
       analyser.analyse(makeWork());
       await settleEvals();
-      engine.emit('bestmove e2e4 ponder e7e5');
+      engine.emit('bestmove 7g7f ponder 3c3d');
       await settleEvals();
       analyser.resumeIfUnfinished();
       await settleEvals();
@@ -236,13 +238,13 @@ void main() {
       analyser.analyse(makeWork());
       await settleEvals();
       engine.emitDepthRange(toDepth: kPracticeUsableDepth);
-      engine.emit('bestmove e2e4 ponder e7e5');
+      engine.emit('bestmove 7g7f ponder 3c3d');
       await settleEvals();
 
       analyser.resumeIfUnfinished();
       await settleEvals();
 
-      expect(engine.requestedPositions, [Chess.initial.fen]);
+      expect(engine.requestedPositions, [Variant.standard.initialPosition.sfen]);
     });
 
     test('it gives up on a position it cannot get a usable eval for', () async {
@@ -255,7 +257,7 @@ void main() {
 
       // However often the search ends short, the engine is not left running on a loop.
       for (var i = 0; i < 6; i++) {
-        engine.emit('bestmove e2e4 ponder e7e5');
+        engine.emit('bestmove 7g7f ponder 3c3d');
         await settleEvals();
         analyser.resumeIfUnfinished();
         await settleEvals();
@@ -277,7 +279,10 @@ void main() {
       expect(readEvaluator(container).currentWork, isNull);
 
       var completed = false;
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(milliseconds: 100));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(milliseconds: 100),
+      );
       unawaited(wait.then((_) => completed = true));
 
       await Future<void>.delayed(const Duration(milliseconds: 300));
@@ -298,12 +303,12 @@ void main() {
       await settleEvals();
 
       var completed = false;
-      final waiting = analyser.usableEval(Chess.initial, timeout: const Duration(seconds: 5)).then((
-        eval,
-      ) {
-        completed = true;
-        return eval;
-      });
+      final waiting = analyser
+          .usableEval(Variant.standard.initialPosition, timeout: const Duration(seconds: 5))
+          .then((eval) {
+            completed = true;
+            return eval;
+          });
       await settleEvals();
       expect(completed, isFalse, reason: 'the analysis is not deep enough yet');
 
@@ -327,13 +332,13 @@ void main() {
       ClientEval? deep;
       unawaited(
         analyser
-            .usableEval(Chess.initial, timeout: const Duration(seconds: 5))
+            .usableEval(Variant.standard.initialPosition, timeout: const Duration(seconds: 5))
             .then((eval) => shallow = eval),
       );
       unawaited(
         analyser
             .usableEval(
-              Chess.initial,
+              Variant.standard.initialPosition,
               minDepth: kPracticeUsableDepth + 3,
               timeout: const Duration(seconds: 5),
             )
@@ -364,7 +369,7 @@ void main() {
 
       // A slow device may never reach the depth; the shallow eval is still worth having.
       final eval = await analyser.usableEval(
-        Chess.initial,
+        Variant.standard.initialPosition,
         timeout: const Duration(milliseconds: 100),
       );
 
@@ -380,7 +385,10 @@ void main() {
       await settleEvals();
 
       var completed = false;
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(milliseconds: 100));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(milliseconds: 100),
+      );
       unawaited(wait.then((_) => completed = true));
 
       // Long past the caller's own deadline, but the engine has not said a word: it may still be
@@ -407,9 +415,9 @@ void main() {
 
       // Another position, whose search has said nothing yet. Nothing is starting up any more, so
       // the wait is the caller's to bound rather than kPracticeEngineStartWait's.
-      analyser.analyse(makeWorkAfterE4());
+      analyser.analyse(makeWorkAfterFirstMove());
       final wait = analyser.usableEval(
-        makeWorkAfterE4().position,
+        makeWorkAfterFirstMove().position,
         timeout: const Duration(milliseconds: 100),
       );
 
@@ -431,19 +439,22 @@ void main() {
       // The server answers long before a cold engine has loaded its network, and too shallow to
       // serve the wait. None of the starting up that is still to come is search time either.
       analyser.offer(
-        Chess.initial,
-        const CloudEval(
-          position: Chess.initial,
+        Variant.standard.initialPosition,
+        CloudEval(
+          position: Variant.standard.initialPosition,
           depth: kPracticeUsableDepth - 5,
           nodes: 0,
-          pvs: IListConst([
-            PvData(moves: IListConst(['e2e4']), cp: 23),
+          pvs: const IListConst([
+            PvData(moves: IListConst(['7g7f']), cp: 23),
           ]),
         ),
       );
 
       var completed = false;
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(milliseconds: 100));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(milliseconds: 100),
+      );
       unawaited(wait.then((_) => completed = true));
 
       await Future<void>.delayed(const Duration(milliseconds: 400));
@@ -464,7 +475,10 @@ void main() {
       await settleEvals();
 
       var completed = false;
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(milliseconds: 100));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(milliseconds: 100),
+      );
       unawaited(wait.then((_) => completed = true));
 
       // The opponent takes the engine, so nothing is searching this position any more and there is
@@ -486,7 +500,10 @@ void main() {
       await settleEvals();
 
       // A generous deadline, so that only the engine being given up can end this.
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(seconds: 30));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(seconds: 30),
+      );
       analyser.yieldEngine();
 
       // What the search had reached, which is the best there is now that it is over.
@@ -502,12 +519,15 @@ void main() {
       await settleEvals();
 
       var completed = false;
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(milliseconds: 100));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(milliseconds: 100),
+      );
       unawaited(wait.then((_) => completed = true));
 
       // The engine goes to another position, and speaks about that one: a wait on the position
       // left behind is not waiting for an engine to start, it is waiting for nothing.
-      analyser.analyse(makeWorkAfterE4());
+      analyser.analyse(makeWorkAfterFirstMove());
       await settleEvals();
       engine.emitDepthRange(toDepth: kPracticeUsableDepth);
       await settleEvals();
@@ -546,20 +566,19 @@ void main() {
       engine.emitDepthRange(toDepth: kPracticeUsableDepth);
       await settleEvals();
 
-      // What a tablebase entry that lists no moves comes to, and a cloud eval whose variation
-      // came back empty: deeper than the search will ever get, and no use for a hint or for the
+      // What a cloud eval whose variation came back empty comes to: deeper than the search will ever get, and no use for a hint or for the
       // opponent's reply.
       analyser.offer(
-        Chess.initial,
-        const CloudEval(
-          position: Chess.initial,
+        Variant.standard.initialPosition,
+        CloudEval(
+          position: Variant.standard.initialPosition,
           depth: 99,
           nodes: 0,
-          pvs: IListConst([PvData(moves: IListConst([]), cp: 0)]),
+          pvs: const IListConst([PvData(moves: IListConst([]), cp: 0)]),
         ),
       );
 
-      expect(analyser.evalFor(Chess.initial)?.bestMove, isNotNull);
+      expect(analyser.evalFor(Variant.standard.initialPosition)?.bestMove, isNotNull);
       expect(analyser.isAnalysing, isTrue, reason: 'the search still has a move to find');
     });
 
@@ -574,12 +593,12 @@ void main() {
       // It arrives first, before the engine has said anything: deep enough to end the search on
       // any other reading, and still no move to play.
       analyser.offer(
-        Chess.initial,
-        const CloudEval(
-          position: Chess.initial,
+        Variant.standard.initialPosition,
+        CloudEval(
+          position: Variant.standard.initialPosition,
           depth: 99,
           nodes: 0,
-          pvs: IListConst([PvData(moves: IListConst([]), cp: 0)]),
+          pvs: const IListConst([PvData(moves: IListConst([]), cp: 0)]),
         ),
       );
 
@@ -601,18 +620,21 @@ void main() {
       await settleEvals();
 
       var completed = false;
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(seconds: 5));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(seconds: 5),
+      );
       unawaited(wait.then((_) => completed = true));
 
       // Deeper than the search will ever get, and no use to whoever is waiting: the hint it would
       // unlock and the opponent's reply are both read off the move it does not have.
       analyser.offer(
-        Chess.initial,
-        const CloudEval(
-          position: Chess.initial,
+        Variant.standard.initialPosition,
+        CloudEval(
+          position: Variant.standard.initialPosition,
           depth: 99,
           nodes: 0,
-          pvs: IListConst([PvData(moves: IListConst([]), cp: 0)]),
+          pvs: const IListConst([PvData(moves: IListConst([]), cp: 0)]),
         ),
       );
       await settleEvals();
@@ -639,7 +661,7 @@ void main() {
       await settleEvals();
       expect(evaluator.currentWork, work);
 
-      // The opponent needs the engine — on a variant it is the same one.
+      // The opponent needs the engine, which is the same one.
       analyser.yieldEngine();
       expect(analyser.isAnalysing, isFalse);
       expect(evaluator.currentWork, isNull);
@@ -663,21 +685,21 @@ void main() {
       engine.emitDepthRange(toDepth: kPracticeUsableDepth - 2);
       await settleEvals();
 
-      // A cloud eval, or a tablebase lookup: deeper than the search would ever get.
+      // A cloud eval: deeper than the search would ever get.
       analyser.offer(
-        Chess.initial,
-        const CloudEval(
-          position: Chess.initial,
+        Variant.standard.initialPosition,
+        CloudEval(
+          position: Variant.standard.initialPosition,
           depth: 40,
           nodes: 0,
-          pvs: IListConst([
-            PvData(moves: IListConst(['e2e4']), cp: 20),
+          pvs: const IListConst([
+            PvData(moves: IListConst(['7g7f']), cp: 20),
           ]),
         ),
       );
 
       expect(analyser.isAnalysing, isFalse);
-      expect(analyser.evalFor(Chess.initial)?.depth, 40);
+      expect(analyser.evalFor(Variant.standard.initialPosition)?.depth, 40);
       expect(engine.stopCount, 1);
     });
 
@@ -693,7 +715,7 @@ void main() {
       expect(engine.requestedPositions, hasLength(1));
 
       // What a takeback and a replay come back to: there is nothing left to learn about it.
-      analyser.analyse(makeWorkAfterE4());
+      analyser.analyse(makeWorkAfterFirstMove());
       await settleEvals();
       expect(engine.requestedPositions, hasLength(2));
 
@@ -701,12 +723,12 @@ void main() {
       await settleEvals();
 
       expect(engine.requestedPositions, hasLength(2));
-      expect(analyser.evalFor(Chess.initial)?.depth, kPracticeTargetDepth);
+      expect(analyser.evalFor(Variant.standard.initialPosition)?.depth, kPracticeTargetDepth);
     });
 
     test('a cloud eval beats the local search and ends it', () async {
       final container = await cloudEvalContainer(depth: 36);
-      final analyser = makeAnalyser(container, alwaysRequestCloudEvals: true);
+      final analyser = makeAnalyser(container);
       addTearDown(analyser.dispose);
 
       analyser.analyse(makeWork());
@@ -716,8 +738,8 @@ void main() {
 
       await waitFor(() => !analyser.isAnalysing);
 
-      expect(analyser.evalFor(Chess.initial), isA<CloudEval>());
-      expect(analyser.evalFor(Chess.initial)?.depth, 36);
+      expect(analyser.evalFor(Variant.standard.initialPosition), isA<CloudEval>());
+      expect(analyser.evalFor(Variant.standard.initialPosition)?.depth, 36);
       expect(analyser.isAnalysing, isFalse);
     }, skip: kPracticeCloudEvalsEnabled ? null : 'this build asks the server for nothing');
 
@@ -733,7 +755,7 @@ void main() {
 
       analyser.clear();
 
-      expect(analyser.evalFor(Chess.initial), isNull);
+      expect(analyser.evalFor(Variant.standard.initialPosition), isNull);
       expect(analyser.isAnalysing, isFalse);
     });
 
@@ -747,7 +769,10 @@ void main() {
       engine.emitDepthRange(toDepth: kPracticeUsableDepth - 3);
       await settleEvals();
 
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(seconds: 5));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(seconds: 5),
+      );
 
       // The player retries. What the search reached belongs to the attempt that was, and handing
       // it to a wait from that attempt would judge the same move by it all over again.
@@ -758,15 +783,15 @@ void main() {
 
     test('a cloud eval still in flight does not land in the cache that replaced it', () async {
       final container = await cloudEvalContainer(depth: 36);
-      final analyser = makeAnalyser(container, alwaysRequestCloudEvals: true);
+      final analyser = makeAnalyser(container);
       addTearDown(analyser.dispose);
 
       analyser.analyse(makeWork());
       // A retry, before the round trip is back: what it answers is about the game that was.
       analyser.clear();
 
-      await waitFor(() => analyser.evalFor(Chess.initial) != null);
-      expect(analyser.evalFor(Chess.initial), isNull);
+      await waitFor(() => analyser.evalFor(Variant.standard.initialPosition) != null);
+      expect(analyser.evalFor(Variant.standard.initialPosition), isNull);
     }, skip: kPracticeCloudEvalsEnabled ? null : 'this build asks the server for nothing');
 
     test('a disposed analyser starts nothing and keeps nobody waiting', () async {
@@ -783,7 +808,10 @@ void main() {
 
       // A wait registered now would be one nothing is left to end: the waits that were running
       // have been completed by the disposal already.
-      final wait = analyser.usableEval(Chess.initial, timeout: const Duration(seconds: 5));
+      final wait = analyser.usableEval(
+        Variant.standard.initialPosition,
+        timeout: const Duration(seconds: 5),
+      );
       expect(await wait, isNull);
     });
 
@@ -797,7 +825,7 @@ void main() {
           // What a listener on the state an eval is reported into can do: move the analysis on.
           if (!moved && eval.depth >= kPracticeTargetDepth) {
             moved = true;
-            analyser.analyse(makeWorkAfterE4());
+            analyser.analyse(makeWorkAfterFirstMove());
           }
         },
       );

@@ -1,11 +1,13 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'dart:math';
+
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 import '../test_provider_scope.dart';
 
@@ -27,7 +29,7 @@ void main() {
                     body: Padding(
                       padding: EdgeInsets.symmetric(horizontal: sideMargin),
                       child: GameLayout(
-                        orientation: Side.white,
+                        orientation: Side.sente,
                         boardParams: boardParams,
                         topTable: const SizedBox(height: 100, child: Text('Top table')),
                         bottomTable: const SizedBox(height: 100, child: Text('Bottom table')),
@@ -44,50 +46,50 @@ void main() {
       await tester.pumpWidget(app);
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
     }
 
     final interactiveParams = GameBoardParams.interactive(
-      variant: Variant.standard,
-      position: Chess.initial,
-      playerSide: PlayerSide.white,
+      position: Variant.standard.initialPosition,
+      playerSide: PlayerSide.sente,
       onMove: (_, {viaDragAndDrop}) {},
     );
-    const readonlyParams = GameBoardParams.readonly(
-      variant: Variant.standard,
-      position: Chess.initial,
-    );
+    final readonlyParams = GameBoardParams.readonly(position: Variant.standard.initialPosition);
 
     testWidgets('does not pop the screen when the drag starts on an interactive board', (
       tester,
     ) async {
       await pushBoardScreen(tester, interactiveParams);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
+      final boardRect = tester.getRect(find.byType(Shogiboard));
       await tester.dragFrom(Offset(boardRect.left + 5, boardRect.center.dy), const Offset(300, 0));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('pops the screen when the drag starts on a non-interactive board', (tester) async {
       await pushBoardScreen(tester, readonlyParams);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
+      final boardRect = tester.getRect(find.byType(Shogiboard));
       await tester.dragFrom(Offset(boardRect.left + 5, boardRect.center.dy), const Offset(300, 0));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsNothing);
+      expect(find.byType(Shogiboard), findsNothing);
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('pops the screen when the drag starts outside of the board', (tester) async {
       await pushBoardScreen(tester, interactiveParams);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
-      await tester.dragFrom(Offset(5, boardRect.top - 20), const Offset(300, 0));
+      // The hands belong to the board.
+      final handsTop = tester
+          .widgetList<ShogiHand>(find.byType(ShogiHand))
+          .map((hand) => tester.getRect(find.byWidget(hand)).top)
+          .reduce(min);
+      await tester.dragFrom(Offset(5, handsTop - 20), const Offset(300, 0));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsNothing);
+      expect(find.byType(Shogiboard), findsNothing);
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('does not pop the screen when the drag starts beside an interactive board', (
@@ -95,12 +97,12 @@ void main() {
     ) async {
       await pushBoardScreen(tester, interactiveParams, sideMargin: 12);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
+      final boardRect = tester.getRect(find.byType(Shogiboard));
       expect(boardRect.left, greaterThanOrEqualTo(12));
       await tester.dragFrom(Offset(5, boardRect.center.dy), const Offset(300, 0));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsOneWidget);
+      expect(find.byType(Shogiboard), findsOneWidget);
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('pops the screen when the drag starts beside a non-interactive board', (
@@ -108,11 +110,11 @@ void main() {
     ) async {
       await pushBoardScreen(tester, readonlyParams, sideMargin: 12);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
+      final boardRect = tester.getRect(find.byType(Shogiboard));
       await tester.dragFrom(Offset(5, boardRect.center.dy), const Offset(300, 0));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsNothing);
+      expect(find.byType(Shogiboard), findsNothing);
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
 
     testWidgets('pops the screen when the drag starts beside an inset board, above it', (
@@ -120,11 +122,15 @@ void main() {
     ) async {
       await pushBoardScreen(tester, interactiveParams, sideMargin: 12);
 
-      final boardRect = tester.getRect(find.byType(Chessboard));
-      await tester.dragFrom(Offset(5, boardRect.top - 20), const Offset(300, 0));
+      // The hands belong to the board.
+      final handsTop = tester
+          .widgetList<ShogiHand>(find.byType(ShogiHand))
+          .map((hand) => tester.getRect(find.byWidget(hand)).top)
+          .reduce(min);
+      await tester.dragFrom(Offset(5, handsTop - 20), const Offset(300, 0));
       await tester.pumpAndSettle();
 
-      expect(find.byType(Chessboard), findsNothing);
+      expect(find.byType(Shogiboard), findsNothing);
     }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
   });
 }

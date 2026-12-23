@@ -31,7 +31,7 @@ final _accounts = {
   for (final a in [fakeAuthUser, _bobby]) a.token: a.user,
 };
 
-final _realNames = {fakeAuthUser.token: 'Test User', _bobby.token: 'Robert Smith'};
+final _realNames = {fakeAuthUser.token: ('Test', 'User'), _bobby.token: ('Robert', 'Smith')};
 
 /// Answers each request as the account owning the token it is signed with.
 ///
@@ -60,12 +60,9 @@ Future<Widget> _makeApp(
                 return mockResponse(
                   '{"id":"${user.id}","username":"${user.name}","createdAt":1290415680000,'
                   '"seenAt":1290415680000,"perfs":{},"kid":${kidTokens.contains(account.key)},'
-                  '"profile":{"realName":"${_realNames[account.key]}"}}',
+                  '"profile":{"firstName":"${_realNames[account.key]?.$1}","lastName":"${_realNames[account.key]?.$2}"}}',
                   200,
                 );
-              case '/api/token/test':
-                final token = request.body;
-                return mockResponse('{"$token":{"userId":"x"}}', 200);
               default:
                 return mockResponse('', 404);
             }

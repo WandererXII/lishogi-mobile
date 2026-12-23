@@ -1,24 +1,24 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/analysis/forecast.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 
 void main() {
-  final kingsPawn = UciPath.fromUciMoves(['e2e4']);
-  final kingsPawnGame = UciPath.fromUciMoves(['e2e4', 'e7e5']);
-  final kingsKnight = UciPath.fromUciMoves(['e2e4', 'e7e5', 'g1f3']);
-  final queensPawn = UciPath.fromUciMoves(['d2d4']);
-  final queensPawnGame = UciPath.fromUciMoves(['d2d4', 'd7d5']);
-  final sicilian = UciPath.fromUciMoves(['e2e4', 'c7c5']);
-  final centerGame = UciPath.fromUciMoves(['e2e4', 'e7e5', 'd2d4']);
+  final bishopPawn = UsiPath.fromUsiMoves(['7g7f']);
+  final bishopLines = UsiPath.fromUsiMoves(['7g7f', '3c3d']);
+  final staticRook = UsiPath.fromUsiMoves(['7g7f', '3c3d', '2g2f']);
+  final rookPawn = UsiPath.fromUsiMoves(['2g2f']);
+  final rookPawns = UsiPath.fromUsiMoves(['2g2f', '8c8d']);
+  final rookReply = UsiPath.fromUsiMoves(['7g7f', '8c8d']);
+  final closedLine = UsiPath.fromUsiMoves(['7g7f', '3c3d', '6g6f']);
 
   group('adding a line', () {
-    void expectNoCollision(Forecast forecast, UciPath firstPath, UciPath secondPath) => expect(
+    void expectNoCollision(Forecast forecast, UsiPath firstPath, UsiPath secondPath) => expect(
       forecast.add(firstPath).add(secondPath),
       forecast.copyWith(lines: [secondPath, firstPath].lock),
     );
 
-    void expectCollision(Forecast forecast, UciPath firstPath, UciPath secondPath) => expect(
+    void expectCollision(Forecast forecast, UsiPath firstPath, UsiPath secondPath) => expect(
       forecast.add(firstPath).add(secondPath),
       forecast.copyWith(lines: [secondPath].lock),
     );
@@ -27,13 +27,13 @@ void main() {
       expect(
         Forecast(
           onMyTurn: false,
-          lines: [queensPawnGame, kingsPawnGame].lock,
-        ).add(UciPath.join(kingsPawnGame, UciPath.fromUciMoves(['g1f3', 'b8c6']))),
+          lines: [rookPawns, bishopLines].lock,
+        ).add(UsiPath.join(bishopLines, UsiPath.fromUsiMoves(['2g2f', '4c4d']))),
         Forecast(
           onMyTurn: false,
           lines: [
-            UciPath.join(kingsPawnGame, UciPath.fromUciMoves(['g1f3', 'b8c6'])),
-            queensPawnGame,
+            UsiPath.join(bishopLines, UsiPath.fromUsiMoves(['2g2f', '4c4d'])),
+            rookPawns,
           ].lock,
         ),
       );
@@ -42,54 +42,54 @@ void main() {
     group("on the current player's turn:", () {
       const forecast = Forecast(onMyTurn: true, lines: IList.empty());
       test('single-ply forecasts cannot collide', () {
-        expectNoCollision(forecast, kingsPawn, queensPawn);
-        expectNoCollision(forecast, queensPawn, kingsPawn);
+        expectNoCollision(forecast, bishopPawn, rookPawn);
+        expectNoCollision(forecast, rookPawn, bishopPawn);
       });
       test('forecasts with the first divergence on an even index >= 2 collide', () {
-        expectCollision(forecast, centerGame, kingsKnight);
-        expectCollision(forecast, kingsKnight, centerGame);
+        expectCollision(forecast, closedLine, staticRook);
+        expectCollision(forecast, staticRook, closedLine);
       });
     });
 
     group("on the other player's turn:", () {
       const forecast = Forecast(onMyTurn: false, lines: IList.empty());
       test('forecasts with the first divergence on an odd index collide', () {
-        expectCollision(forecast, kingsPawnGame, sicilian);
+        expectCollision(forecast, bishopLines, rookReply);
       });
       test('forecasts with a divergence on an even ply do not collide', () {
-        expectNoCollision(forecast, queensPawnGame, kingsPawnGame);
-        expectNoCollision(forecast, kingsPawnGame, queensPawnGame);
+        expectNoCollision(forecast, rookPawns, bishopLines);
+        expectNoCollision(forecast, bishopLines, rookPawns);
       });
     });
   });
 
   group('isCandidate', () {
-    final forecastWithKingsPawnGame = Forecast(onMyTurn: true, lines: [kingsPawnGame].lock);
+    final forecastWithBishopLines = Forecast(onMyTurn: true, lines: [bishopLines].lock);
 
     test('prefixes of existing lines are not candidates', () {
-      expect(forecastWithKingsPawnGame.isCandidate(kingsPawnGame), false);
+      expect(forecastWithBishopLines.isCandidate(bishopLines), false);
     });
     test('extensions of existing lines are candidates', () {
-      expect(forecastWithKingsPawnGame.isCandidate(kingsKnight), true);
+      expect(forecastWithBishopLines.isCandidate(staticRook), true);
     });
     test('divergent lines are candidates', () {
-      expect(forecastWithKingsPawnGame.isCandidate(queensPawnGame), true);
+      expect(forecastWithBishopLines.isCandidate(rookPawns), true);
     });
     test('empty lines are not candidates', () {
-      expect(forecastWithKingsPawnGame.isCandidate(UciPath.empty), false);
+      expect(forecastWithBishopLines.isCandidate(UsiPath.empty), false);
     });
     group("on the current player's turn", () {
       test('single-ply lines are candidates', () {
-        expect(forecastWithKingsPawnGame.isCandidate(queensPawn), true);
+        expect(forecastWithBishopLines.isCandidate(rookPawn), true);
       });
     });
     group("on the other player's turn", () {
-      final forecastNotMyTurn = forecastWithKingsPawnGame.copyWith(onMyTurn: false);
+      final forecastNotMyTurn = forecastWithBishopLines.copyWith(onMyTurn: false);
       test('single-ply lines are not candidates', () {
-        expect(forecastNotMyTurn.isCandidate(queensPawn), false);
+        expect(forecastNotMyTurn.isCandidate(rookPawn), false);
       });
       test('double-ply lines are candidates', () {
-        expect(forecastNotMyTurn.isCandidate(queensPawnGame), true);
+        expect(forecastNotMyTurn.isCandidate(rookPawns), true);
       });
     });
   });

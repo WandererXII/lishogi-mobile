@@ -4,16 +4,16 @@ import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 
 void main() {
   group('EngineBudget', () {
-    test('gives every engine the same table, whatever it is for', () {
+    test('gives the engine half the budget', () {
       const budget = EngineBudget(maxMemoryInMb: 300, maxCores: 4);
       expect(budget.engineHash, 150);
     });
 
-    test('two resident engines never ask for more than the budget', () {
+    test('never asks for more than half the budget', () {
       for (final memory in [25, 64, 128, 200, 300, 512, 1200, 4096]) {
         final budget = EngineBudget(maxMemoryInMb: memory, maxCores: 4);
         expect(
-          budget.engineHash * kMaxResidentEngines,
+          budget.engineHash * 2,
           lessThanOrEqualTo(memory < 32 ? 32 : memory),
           reason: 'memory=$memory',
         );
@@ -32,22 +32,17 @@ void main() {
       expect(big.engineHash, kMaxHashPerEngineInMb);
     });
 
-    test('the evaluator leaves at least half the cores to the UI', () {
+    test('an offline game leaves at least half the cores to the UI', () {
       // It searches while the board is being touched and animated, so saturating the device shows
       // up as dropped frames in the move animation.
       for (final cores in [1, 2, 3, 4, 7, 8]) {
         final budget = EngineBudget(maxMemoryInMb: 300, maxCores: cores);
-        expect(budget.offlineEvalThreads, greaterThanOrEqualTo(1));
-        expect(budget.offlineEvalThreads, lessThanOrEqualTo(cores - budget.offlineEvalThreads + 1));
+        expect(budget.offlineThreads, greaterThanOrEqualTo(1));
+        expect(budget.offlineThreads, lessThanOrEqualTo(cores - budget.offlineThreads + 1));
       }
 
-      expect(const EngineBudget(maxMemoryInMb: 300, maxCores: 7).offlineEvalThreads, 3);
-      expect(const EngineBudget(maxMemoryInMb: 300, maxCores: 1).offlineEvalThreads, 1);
-    });
-
-    test('an opponent on its own engine gets the threads its level asks for', () {
-      const budget = EngineBudget(maxMemoryInMb: 300, maxCores: 3);
-      expect(budget.offlineOpponentThreads(sharesEngineWithEvaluator: false, threads: 2), 2);
+      expect(const EngineBudget(maxMemoryInMb: 300, maxCores: 7).offlineThreads, 3);
+      expect(const EngineBudget(maxMemoryInMb: 300, maxCores: 1).offlineThreads, 1);
     });
 
     test('cores are clamped but never split: one engine searches at a time', () {
@@ -66,7 +61,7 @@ void main() {
       expect(engineMaxMemoryFor(2048), 128);
     });
 
-    test('a small device still leaves both resident engines a usable table', () {
+    test('a small device still gives the engine a usable table', () {
       final budget = EngineBudget(maxMemoryInMb: engineMaxMemoryFor(2048), maxCores: 4);
       expect(budget.engineHash, 64);
     });
