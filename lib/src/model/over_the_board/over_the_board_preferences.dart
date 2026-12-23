@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/local_game_clock.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 
 part 'over_the_board_preferences.freezed.dart';
@@ -25,14 +25,7 @@ class OverTheBoardPreferencesNotifier()
   OverTheBoardPrefs get defaults => OverTheBoardPrefs.defaults;
 
   @override
-  OverTheBoardPrefs fromJson(Map<String, dynamic> json) {
-    final migratedJson = Map<String, dynamic>.of(json);
-    if (migratedJson['timeControlType'] == 'realTime' ||
-        migratedJson['timeControlType'] == 'increment') {
-      migratedJson['timeControlType'] = 'clock';
-    }
-    return OverTheBoardPrefs.fromJson(migratedJson);
-  }
+  OverTheBoardPrefs fromJson(Map<String, dynamic> json) => OverTheBoardPrefs.fromJson(json);
 
   @override
   OverTheBoardPrefs build() {
@@ -43,16 +36,12 @@ class OverTheBoardPreferencesNotifier()
     return save(state.copyWith(flipPiecesAfterMove: !state.flipPiecesAfterMove));
   }
 
-  Future<void> toggleSymmetricPieces() {
-    return save(state.copyWith(symmetricPieces: !state.symmetricPieces));
-  }
-
   Future<void> setTimeControlType(TimeControlType type) {
     return save(state.copyWith(timeControlType: type));
   }
 
-  Future<void> setTimeIncrement(TimeIncrement timeIncrement) {
-    return save(state.copyWith(timeIncrement: timeIncrement));
+  Future<void> setClockConfig(ClockConfig clockConfig) {
+    return save(state.copyWith(clockConfig: clockConfig));
   }
 
   Future<void> toggleBlindfoldMode() {
@@ -62,21 +51,19 @@ class OverTheBoardPreferencesNotifier()
 
 @Freezed(fromJson: true, toJson: true)
 sealed class const OverTheBoardPrefs._() with _$OverTheBoardPrefs implements Serializable {
-  static const _defaultTimeIncrement = TimeIncrement(300, 3);
+  static const _defaultClockConfig = ClockConfig(300, byoyomi: 10);
 
   const factory({
     required bool flipPiecesAfterMove,
-    required bool symmetricPieces,
     @Default(TimeControlType.unlimited) TimeControlType timeControlType,
-    @Default(OverTheBoardPrefs._defaultTimeIncrement) TimeIncrement timeIncrement,
+    @Default(OverTheBoardPrefs._defaultClockConfig) ClockConfig clockConfig,
     @Default(false) bool blindfoldMode,
   }) = _OverTheBoardPrefs;
 
   static const defaults = OverTheBoardPrefs(
     flipPiecesAfterMove: false,
-    symmetricPieces: false,
     timeControlType: TimeControlType.unlimited,
-    timeIncrement: _defaultTimeIncrement,
+    clockConfig: _defaultClockConfig,
     blindfoldMode: false,
   );
 

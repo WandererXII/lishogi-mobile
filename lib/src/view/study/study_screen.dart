@@ -1,12 +1,12 @@
-import 'package:chessground/chessground.dart';
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
+import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
@@ -15,7 +15,6 @@ import 'package:lichess_mobile/src/model/study/study_preferences.dart';
 import 'package:lichess_mobile/src/model/study/study_repository.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/game_share_service.dart';
-import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
@@ -26,20 +25,22 @@ import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
 import 'package:lichess_mobile/src/view/analysis/server_analysis.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
-import 'package:lichess_mobile/src/view/explorer/explorer_view.dart';
 import 'package:lichess_mobile/src/view/study/study_bottom_bar.dart';
 import 'package:lichess_mobile/src/view/study/study_chapters_sheet.dart';
 import 'package:lichess_mobile/src/view/study/study_gamebook.dart';
 import 'package:lichess_mobile/src/view/study/study_tree_view.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
+import 'package:lichess_mobile/src/widgets/node_shapes.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shogiground/shogiground.dart';
 
 final _logger = Logger('StudyScreen');
 
@@ -74,16 +75,9 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
         centerTitle: false,
         compactButtons: true,
         title: switch (asyncState) {
-          AsyncData(value: final studyState) => Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              if (studyState.variant != Variant.standard &&
-                  studyState.variant != Variant.fromPosition) ...[
-                Icon(studyState.variant.icon),
-                const SizedBox(width: 5.0),
-              ],
-              Flexible(child: AppBarTitleText(studyState.currentChapterTitle, maxLines: 2)),
-            ],
+          AsyncData(value: final studyState) => AppBarTitleText(
+            studyState.currentChapterTitle,
+            maxLines: 2,
           ),
           AsyncError() => null,
           _ => Shimmer(
@@ -116,7 +110,9 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
                 if (isLoggedIn)
                   ContextMenuAction(
                     icon: studyState.study.liked ? Icons.favorite : Icons.favorite_border,
-                    label: studyState.study.liked ? 'Stop liking' : context.l10n.studyLike,
+                    label: studyState.study.liked
+                        ? context.l10n.mobileUnlike
+                        : context.l10n.studyLike,
                     onPressed: () {
                       ref.read(studyControllerProvider(widget.options).notifier).toggleLike();
                     },
@@ -164,52 +160,33 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
       ),
       if (!state.gamebookActive) ...[
         ContextMenuAction(
-          label: context.l10n.studyStudyPgn,
+          label: 'KIF: ${context.l10n.studyMenu}',
           onPressed: () async {
             try {
-              final pgn = await ref.read(studyRepositoryProvider).getStudyPgn(state.study.id);
+              final kif = await ref.read(studyRepositoryProvider).getStudyKif(state.study.id);
               if (mounted) {
-                launchShareDialog(context, ShareParams(text: pgn));
+                launchShareDialog(context, ShareParams(text: kif));
               }
             } catch (e) {
               if (mounted) {
-                showSnackBar(context, 'Failed to get PGN', type: SnackBarType.error);
+                showSnackBar(context, 'Failed to get KIF', type: SnackBarType.error);
               }
             }
           },
         ),
         ContextMenuAction(
-          label: context.l10n.studyChapterPgn,
+          label: context.l10n.mobileChapterMoves,
           onPressed: () {
-            launchShareDialog(context, ShareParams(text: state.pgn));
+            launchShareDialog(
+              context,
+              ShareParams(
+                text: ref
+                    .read(studyControllerProvider(widget.options).notifier)
+                    .makeUsiLine(state.currentPath),
+              ),
+            );
           },
         ),
-        if (state.currentPosition != null)
-          ContextMenuAction(
-            label: context.l10n.positionAsImage,
-            onPressed: () async {
-              try {
-                final image = await ref
-                    .read(gameShareServiceProvider)
-                    .screenshotPosition(state.pov, state.currentPosition!.fen, state.lastMove);
-                if (mounted) {
-                  launchShareDialog(
-                    context,
-                    ShareParams(
-                      files: [image],
-                      subject: context.l10n.puzzleFromGameLink(
-                        lichessUri('/study/${state.study.id}').toString(),
-                      ),
-                    ),
-                  );
-                }
-              } catch (e) {
-                if (mounted) {
-                  showSnackBar(context, 'Failed to get GIF', type: SnackBarType.error);
-                }
-              }
-            },
-          ),
         ContextMenuAction(
           label: 'GIF',
           onPressed: () async {
@@ -243,24 +220,20 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
 class const _PlaceholderBody({required final Widget child}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final boardPrefs = ref.watch(boardPreferencesProvider);
     return DefaultTabController(
       length: 1,
       child: AnalysisLayout(
-        pov: Side.white,
-        sideToMove: null,
-        boardBuilder: (context, boardSize, borderRadius) => StaticChessboard(
-          size: boardSize,
-          settings: StaticChessboardSettings.fromBoardSettings(
-            boardPrefs
-                .toBoardSettings(Variant.standard, appBrightness: Theme.of(context).brightness)
-                .copyWith(
-                  borderRadius: borderRadius,
-                  boxShadow: borderRadius != null ? boardShadows : const <BoxShadow>[],
-                ),
-          ),
-          orientation: Side.white,
-          fen: kEmptyFEN,
+        pov: Side.sente,
+        boardBuilder: (context, layout, borderRadius) => StaticBoardWidget(
+          layout: layout,
+          settings: ref
+              .watchBoardSettings(context)
+              .copyWith(
+                borderRadius: borderRadius,
+                boxShadow: borderRadius != null ? boardShadows : const <BoxShadow>[],
+              ),
+          orientation: .sente,
+          sfen: kEmptySfen,
         ),
         smallBoard: isSmallBoardByDefault(context),
         children: [Center(child: child)],
@@ -283,11 +256,7 @@ class _TabbedBodyState() extends State<_TabbedBody> with TickerProviderStateMixi
   bool? _smallBoard;
 
   void _initTabs() {
-    tabs = [
-      if (widget.studyState.isOpeningExplorerAvailable) AnalysisTab.explorer,
-      AnalysisTab.moves,
-      if (widget.studyState.isServerAnalysisAllowed) AnalysisTab.summary,
-    ];
+    tabs = [AnalysisTab.moves, if (widget.studyState.isServerAnalysisAllowed) AnalysisTab.summary];
 
     _tabController = TabController(
       vsync: this,
@@ -359,10 +328,9 @@ class const _Body({
       return DefaultTabController(
         length: 1,
         child: AnalysisLayout(
-          pov: Side.white,
-          sideToMove: null,
-          boardBuilder: (context, boardSize, borderRadius) => SizedBox.square(
-            dimension: boardSize,
+          pov: Side.sente,
+          boardBuilder: (context, layout, borderRadius) => SizedBox.fromSize(
+            size: layout.size,
             child: Center(
               child: Text(context.l10n.mobileUnsupportedVariant(variant.label(context.l10n))),
             ),
@@ -386,13 +354,13 @@ class const _Body({
         ? StudyGamebook(options)
         : StudyTreeView(options, showTopDivider: tabs.length == 1);
 
-    final playerWidgets = playerWidgetsFromPgnHeaders(
-      pgnHeaders: studyState.pgnHeaders,
-      sideToMove: studyState.currentPosition?.turn ?? Side.white,
-      whiteClock: studyState.currentPosition?.turn == Side.white
+    final playerWidgets = playerWidgetsFromTags(
+      tags: studyState.currentChapter.tags,
+      sideToMove: studyState.currentPosition?.turn ?? Side.sente,
+      senteClock: studyState.currentPosition?.turn == Side.sente
           ? studyState.clocks?.parentClock
           : studyState.clocks?.clock,
-      blackClock: studyState.currentPosition?.turn == Side.black
+      goteClock: studyState.currentPosition?.turn == Side.gote
           ? studyState.clocks?.parentClock
           : studyState.clocks?.clock,
     );
@@ -400,12 +368,11 @@ class const _Body({
     return AnalysisLayout(
       tabController: tabController,
       pov: pov,
-      sideToMove: studyState.currentPosition?.turn,
-      boardBuilder: (context, boardSize, borderRadius) =>
-          StudyAnalysisBoard(options: options, boardSize: boardSize, boardRadius: borderRadius),
+      boardBuilder: (context, layout, borderRadius) =>
+          StudyAnalysisBoard(options: options, layout: layout, boardRadius: borderRadius),
       smallBoard: smallBoard,
-      boardHeader: pov == Side.white ? playerWidgets.black : playerWidgets.white,
-      boardFooter: pov == Side.white ? playerWidgets.white : playerWidgets.black,
+      boardHeader: pov == Side.sente ? playerWidgets.gote : playerWidgets.sente,
+      boardFooter: pov == Side.sente ? playerWidgets.sente : playerWidgets.gote,
       engineGaugeBuilder:
           isComputerAnalysisAllowed && showEvaluationGauge && engineGaugeParams != null
           ? (context) {
@@ -429,41 +396,21 @@ class const _Body({
         onToggleSmallBoard: onToggleSmallBoard,
       ),
       bottomBarOverContent: true,
-      pockets: studyState.currentPosition?.pockets,
       tabs: tabs,
       children: tabs.map((tab) {
         switch (tab) {
-          case AnalysisTab.explorer:
-            if (studyState.isOpeningExplorerAvailable && studyState.currentNode.position != null) {
-              return ExplorerView(
-                pov: pov,
-                position: studyState.currentNode.position!,
-                opening: explorerOpening(
-                  context,
-                  variant: studyState.variant,
-                  isRootNode: studyState.currentNode.isRoot,
-                  nodeOpening: studyState.currentNode.opening,
-                  branchOpening: studyState.currentBranchOpening,
-                ),
-                onMoveSelected: (move) {
-                  ref.read(studyControllerProvider(options).notifier).onUserMove(move);
-                },
-                isComputerAnalysisAllowed: true,
-              );
-            } else {
-              return const Center(child: Text('Opening explorer not available.'));
-            }
           case AnalysisTab.summary:
             switch (studyState.chapterServerAnalysisStatus) {
               case ChapterServerAnalysisStatus.canRequest || ChapterServerAnalysisStatus.available:
                 return ServerAnalysisSummary(
                   serverAnalysisSource: studyState.serverAnalysisSource,
                   playersAnalysis: studyState.playersAnalysis,
-                  pgnHeaders: studyState.pgnHeaders,
+                  result: AnalysisGameResult.fromTag(studyState.currentChapter.tags.get('Result')),
+                  senteName: playerWidgets.sente?.player.name,
+                  goteName: playerWidgets.gote?.player.name,
                   acplChartParams: studyState.acplChartData != null
                       ? (
                           acplChartData: studyState.acplChartData!,
-                          division: studyState.analysisSummary?.division,
                           rootPly: studyState.root!.position.ply,
                           currentNodePly: studyState.currentPosition!.ply,
                           isOnMainline: studyState.isOnMainline,
@@ -493,23 +440,9 @@ class const _Body({
   }
 }
 
-extension on PgnCommentShape {
-  Shape get chessground {
-    final shapeColor = switch (color) {
-      CommentShapeColor.green => ShapeColor.green,
-      CommentShapeColor.red => ShapeColor.red,
-      CommentShapeColor.blue => ShapeColor.blue,
-      CommentShapeColor.yellow => ShapeColor.yellow,
-    };
-    return from != to
-        ? Arrow(color: shapeColor.color, orig: from, dest: to)
-        : Circle(color: shapeColor.color, orig: from);
-  }
-}
-
 class const StudyAnalysisBoard({
   required final StudyOptions options,
-  required super.boardSize,
+  required super.layout,
   super.boardRadius,
 }) extends AnalysisBoard {
   @override
@@ -545,7 +478,7 @@ class _StudyAnalysisBoardState()
   bool get showEndgameGlyphs => analysisState.currentNode.children.isEmpty;
 
   @override
-  void onUserMove(Move move) {
+  void onUserMove(MoveOrDrop move) {
     ref.read(studyControllerProvider(widget.options).notifier).onUserMove(move);
   }
 
@@ -554,8 +487,7 @@ class _StudyAnalysisBoardState()
       (context: analysisState.evaluationContext, path: analysisState.currentPath);
 
   @override
-  String computeFen(StudyState state) =>
-      state.currentPosition?.board.fen ?? state.study.currentChapterMeta.fen ?? kInitialFEN;
+  String computeSfen(StudyState state) => state.currentPosition?.sfen ?? kEmptySfen;
 
   @override
   ISet<Shape> get extraShapes {
@@ -564,8 +496,10 @@ class _StudyAnalysisBoardState()
         !analysisState.gamebookActive &&
         analysisState.currentNode.children.length > 1;
 
-    final pgnShapes = ISet(analysisState.pgnShapes.map((shape) => shape.chessground));
-    final boardPrefs = ref.watch(boardPreferencesProvider);
+    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
+    final chapterShapes = analysisState.currentNode.shapes
+        .expand((shape) => shape.toBoardShapes(pieceAssets))
+        .toISet();
 
     final variationArrows = ISet<Shape>(
       showVariationArrows
@@ -575,7 +509,7 @@ class _StudyAnalysisBoardState()
                     move: move,
                     color: Colors.white.withValues(alpha: i == 0 ? 0.9 : 0.5),
                     sideToMove: analysisState.currentPosition!.turn,
-                    pieceAssets: boardPrefs.pieceSet.assets,
+                    pieceAssets: pieceAssets,
                   ),
                 )
                 .flattened
@@ -583,7 +517,7 @@ class _StudyAnalysisBoardState()
           : [],
     );
 
-    return pgnShapes.union(variationArrows);
+    return chapterShapes.union(variationArrows);
   }
 
   @override

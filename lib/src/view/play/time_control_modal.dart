@@ -1,27 +1,23 @@
 import 'package:collection/collection.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
-import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
-import 'package:lichess_mobile/src/styles/lichess_icons.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
-import 'package:lichess_mobile/src/widgets/non_linear_slider.dart';
+import 'package:lichess_mobile/src/widgets/clock_config_setting.dart';
 import 'package:lichess_mobile/src/widgets/platform_choice_chip.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const TimeControlModal({
-  required final TimeIncrement timeIncrement,
-  required final ValueSetter<TimeIncrement> onSelected,
-  final bool excludeUltraBullet = false,
+  required final ClockConfig clockConfig,
+  required final ValueSetter<ClockConfig> onSelected,
   super.key,
 }) extends StatelessWidget {
   static const _horizontalPadding = EdgeInsets.symmetric(horizontal: 16.0);
-  static const _sectionSpacing = SizedBox(height: 16.0);
 
   @override
   Widget build(BuildContext context) {
-    void onSelected(TimeIncrement choice) {
+    void onSelected(ClockConfig choice) {
       Navigator.pop(context);
       this.onSelected(choice);
     }
@@ -36,24 +32,10 @@ class const TimeControlModal({
             mainAxisSize: MainAxisSize.min,
             children: [
               SettingsSectionTitle(context.l10n.timeControl),
-              Text.rich(
-                TextSpan(
-                  text: context.l10n.minutesPerSide,
-                  style: Theme.of(context).textTheme.labelSmall
-                      ?.copyWith(color: textShade(context, 0.7)),
-                  children: [
-                    TextSpan(
-                      text: ' + ',
-                      style: Theme.of(context).textTheme.labelLarge
-                          ?.copyWith(color: textShade(context, 0.7)),
-                    ),
-                    TextSpan(
-                      text: context.l10n.incrementInSeconds,
-                      style: Theme.of(context).textTheme.labelSmall
-                          ?.copyWith(color: textShade(context, 0.7)),
-                    ),
-                  ],
-                ),
+              Text(
+                '${context.l10n.minutesPerSide} | ${context.l10n.byoyomiInSeconds}',
+                style: Theme.of(context).textTheme.labelSmall
+                    ?.copyWith(color: textShade(context, 0.7)),
               ),
             ],
           ),
@@ -66,53 +48,10 @@ class const TimeControlModal({
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                _SectionChoices(
-                  timeIncrement,
-                  choices: [
-                    if (!excludeUltraBullet) const TimeIncrement(0, 1),
-                    const TimeIncrement(60, 0),
-                    const TimeIncrement(60, 1),
-                    const TimeIncrement(120, 1),
-                  ],
-                  title: _SectionTitle(title: context.l10n.bullet, icon: LichessIcons.bullet),
-                  onSelected: onSelected,
-                ),
-                _sectionSpacing,
-                _SectionChoices(
-                  timeIncrement,
-                  choices: const [
-                    TimeIncrement(180, 0),
-                    TimeIncrement(180, 2),
-                    TimeIncrement(300, 0),
-                    TimeIncrement(300, 3),
-                  ],
-                  title: _SectionTitle(title: context.l10n.blitz, icon: LichessIcons.blitz),
-                  onSelected: onSelected,
-                ),
-                _sectionSpacing,
-                _SectionChoices(
-                  timeIncrement,
-                  choices: const [
-                    TimeIncrement(600, 0),
-                    TimeIncrement(600, 5),
-                    TimeIncrement(900, 0),
-                    TimeIncrement(900, 10),
-                  ],
-                  title: _SectionTitle(title: context.l10n.rapid, icon: LichessIcons.rapid),
-                  onSelected: onSelected,
-                ),
-                _sectionSpacing,
-                _SectionChoices(
-                  timeIncrement,
-                  choices: const [
-                    TimeIncrement(1500, 0),
-                    TimeIncrement(1800, 0),
-                    TimeIncrement(1800, 20),
-                    TimeIncrement(3600, 0),
-                  ],
-                  title: _SectionTitle(title: context.l10n.classical, icon: LichessIcons.classical),
-                  onSelected: onSelected,
-                ),
+                for (final (index, choices) in ClockConfig.presets.slices(3).indexed) ...[
+                  if (index > 0) const SizedBox(height: 8.0),
+                  _Choices(clockConfig, choices: choices, onSelected: onSelected),
+                ],
               ],
             ),
           ),
@@ -124,80 +63,22 @@ class const TimeControlModal({
             child: Theme(
               data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
               child: ExpansionTile(
-                initiallyExpanded: timeIncrement.isCustom,
+                initiallyExpanded: clockConfig.isCustom,
                 title: _SectionTitle(title: context.l10n.custom, icon: Icons.tune),
                 tilePadding: EdgeInsets.zero,
                 minTileHeight: 0,
                 children: [
                   Builder(
                     builder: (context) {
-                      TimeIncrement custom = timeIncrement;
+                      ClockConfig custom = clockConfig;
                       return StatefulBuilder(
                         builder: (context, setState) {
                           return Column(
                             children: [
-                              ListTile(
+                              ClockConfigSetting(
+                                value: custom,
                                 contentPadding: EdgeInsets.zero,
-                                title: Text.rich(
-                                  TextSpan(
-                                    text: '${context.l10n.minutesPerSide}: ',
-                                    children: [
-                                      TextSpan(
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18,
-                                        ),
-                                        text: clockLabelInMinutes(custom.time),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                subtitle: NonLinearSlider(
-                                  value: custom.time,
-                                  values: kAvailableTimesInSeconds,
-                                  labelBuilder: clockLabelInMinutes,
-                                  onChange: (num value) {
-                                    setState(() {
-                                      custom = TimeIncrement(value.toInt(), custom.increment);
-                                    });
-                                  },
-                                  onChangeEnd: (num value) {
-                                    setState(() {
-                                      custom = TimeIncrement(value.toInt(), custom.increment);
-                                    });
-                                  },
-                                ),
-                              ),
-                              ListTile(
-                                contentPadding: EdgeInsets.zero,
-                                title: Text.rich(
-                                  TextSpan(
-                                    text: '${context.l10n.incrementInSeconds}: ',
-                                    children: [
-                                      TextSpan(
-                                        style: const TextStyle(
-                                          fontWeight: FontWeight.bold,
-                                          fontSize: 18,
-                                        ),
-                                        text: custom.increment.toString(),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                                subtitle: NonLinearSlider(
-                                  value: custom.increment,
-                                  values: kAvailableIncrementsInSeconds,
-                                  onChange: (num value) {
-                                    setState(() {
-                                      custom = TimeIncrement(custom.time, value.toInt());
-                                    });
-                                  },
-                                  onChangeEnd: (num value) {
-                                    setState(() {
-                                      custom = TimeIncrement(custom.time, value.toInt());
-                                    });
-                                  },
-                                ),
+                                onChanged: (value) => setState(() => custom = value),
                               ),
                               FilledButton(
                                 onPressed: custom.isInfinite ? null : () => onSelected(custom),
@@ -219,11 +100,10 @@ class const TimeControlModal({
   }
 }
 
-class const _SectionChoices(
-  final TimeIncrement selected, {
-  required final _SectionTitle title,
-  required final List<TimeIncrement> choices,
-  required final void Function(TimeIncrement choice) onSelected,
+class const _Choices(
+  final ClockConfig selected, {
+  required final List<ClockConfig> choices,
+  required final void Function(ClockConfig choice) onSelected,
 }) extends StatelessWidget {
   static const spacing = SizedBox(width: 8.0);
 
@@ -248,23 +128,7 @@ class const _SectionChoices(
         .flattened
         .toList();
 
-    if (choices.length < 4) {
-      final placeHolders = [
-        const [SizedBox(width: 10)],
-        for (int i = choices.length; i < 4; i++)
-          [const Expanded(child: spacing), if (i < 3) spacing],
-      ];
-      choiceWidgets.addAll(placeHolders.flattened);
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        title,
-        const SizedBox(height: 4),
-        Row(children: choiceWidgets),
-      ],
-    );
+    return Row(children: choiceWidgets);
   }
 }
 
@@ -280,8 +144,8 @@ class const _ChoiceChip({
       // Fills the width of its column, like the Material chip.
       return PlatformChoiceChip(
         label: Center(
-          // The pill's horizontal padding leaves little room in a quarter of a narrow screen:
-          // shrink a long label (30+20) rather than wrapping it.
+          // The pill's horizontal padding leaves little room in a third of a narrow screen:
+          // shrink a long label (15|60) rather than wrapping it.
           child: FittedBox(
             fit: BoxFit.scaleDown,
             child: DefaultTextStyle.merge(style: Styles.timeControl, child: label),

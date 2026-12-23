@@ -2,11 +2,12 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 
 part 'forecast.freezed.dart';
 part 'forecast.g.dart';
@@ -15,18 +16,18 @@ const kMaxForecastPlies = 30;
 
 /// Contains the current set of conditional premoves ("forecast") in a correspondence game.
 ///
-/// Most logic is based on ForecastCtrl from lichobile
+/// The lines are checked as the server and `ui/analyse/src/forecast` do.
 @Freezed(fromJson: true, toJson: true)
 sealed class const Forecast._() with _$Forecast {
-  const factory({required bool onMyTurn, required IList<UciPath> lines}) = _Forecast;
+  const factory({required bool onMyTurn, required IList<UsiPath> lines}) = _Forecast;
 
   /// Two forecasts are considered to collide if the current player cannot theoretically play both of them.
-  /// For example, for black, 1. e4 e5 and 1. e4 c5 are colliding forecasts, as black cannot play both e5 and c5
-  /// in response to e4. However, for white, 1. e4 e5 and 1. e4 c5 are not colliding forecasts.
+  /// For example, for gote, 7g7f 3c3d and 7g7f 8c8d are colliding forecasts, as gote cannot play both
+  /// 3c3d and 8c8d in response to 7g7f. However, for sente they are not colliding forecasts.
   ///
   /// If it is the current player's turn, divergences on the first forecasted move are not considered to collide.
-  /// For example, 2. e4 and 2. d4 are not collisions on white's turn.
-  bool _collides(UciPath lhs, UciPath rhs) {
+  /// For example, 7g7f and 2g2f are not collisions on sente's turn.
+  bool _collides(UsiPath lhs, UsiPath rhs) {
     for (var i = 0; i < min(lhs.size, rhs.size); i++) {
       if (lhs[i] != rhs[i]) {
         if (onMyTurn) {
@@ -41,12 +42,12 @@ sealed class const Forecast._() with _$Forecast {
     return false;
   }
 
-  bool _isLongEnough(UciPath path) {
+  bool _isLongEnough(UsiPath path) {
     return path.size >= (onMyTurn ? 1 : 2);
   }
 
   /// Returns the given line forecast steps, truncated to a reasonable length and ending with the viewing player's move.
-  UciPath _truncate(UciPath path) {
+  UsiPath _truncate(UsiPath path) {
     final requiredPlyMod = onMyTurn ? 1 : 0;
 
     // must end with player move
@@ -54,7 +55,7 @@ sealed class const Forecast._() with _$Forecast {
   }
 
   /// Returns whether the given path is part of a new candidate premove line that is not a prefix of the other saved conditional premove lines.
-  bool isCandidate(UciPath path) {
+  bool isCandidate(UsiPath path) {
     final forecastCandidate = _truncate(path);
     if (!_isLongEnough(forecastCandidate)) {
       return false;
@@ -64,7 +65,7 @@ sealed class const Forecast._() with _$Forecast {
   }
 
   @useResult
-  Forecast add(UciPath newLine) {
+  Forecast add(UsiPath newLine) {
     final candidate = _truncate(newLine);
     if (!isCandidate(candidate)) {
       return this;
@@ -77,15 +78,15 @@ sealed class const Forecast._() with _$Forecast {
   }
 
   @useResult
-  Forecast remove(UciPath line) {
+  Forecast remove(UsiPath line) {
     return copyWith(lines: lines.remove(line));
   }
 
-  IList<UciPath> linesStartingWith(Move move) =>
-      lines.where((line) => line.head == UciCharPair.fromMove(move)).toIList();
+  IList<UsiPath> linesStartingWith(MoveOrDrop move) =>
+      lines.where((line) => line.head == UsiCharPair.fromMove(move)).toIList();
 
   @useResult
-  Forecast playMove(Move move) {
+  Forecast playMove(MoveOrDrop move) {
     return copyWith(
       lines: linesStartingWith(move)
           .map((line) => line.tail)
@@ -103,9 +104,9 @@ sealed class const Forecast._() with _$Forecast {
               .map(
                 (branch) => {
                   'ply': branch.position.ply,
-                  'uci': branch.sanMove.move.uci,
-                  'san': branch.sanMove.san,
-                  'fen': branch.position.fen,
+                  'usi': branch.playedMove.move.usi,
+                  'sfen': branch.position.sfen,
+                  if (branch.playedMove.isCheck) 'check': true,
                 },
               )
               .toList(growable: false),

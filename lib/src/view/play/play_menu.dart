@@ -49,7 +49,7 @@ class const PlayMenu({
                 );
               },
               leading: const Icon(Icons.person),
-              title: Text(context.l10n.challengeAFriend),
+              title: Text(context.l10n.playWithAFriend),
             ),
             ListTile(
               enabled: connectionStatus == LichessConnectionStatus.online,
@@ -68,8 +68,8 @@ class const PlayMenu({
                 Navigator.of(context).popUntil((route) => route is! PopupRoute);
                 navigator.push(TournamentListScreen.buildRoute());
               },
-              leading: const Icon(LichessIcons.tournament_cup),
-              title: Text(context.l10n.arenaArenaTournaments),
+              leading: const Icon(LichessIcons.trophy),
+              title: Text(context.l10n.tournaments),
             ),
             ListTile(
               onTap: () {
@@ -78,7 +78,7 @@ class const PlayMenu({
                 navigator.pushHidingTabBar(OfflineComputerGameScreen.buildRoute());
               },
               leading: const Icon(Icons.memory),
-              title: Text(context.l10n.playAgainstComputer),
+              title: Text(context.l10n.playWithTheMachine),
             ),
             ListTile(
               onTap: () {

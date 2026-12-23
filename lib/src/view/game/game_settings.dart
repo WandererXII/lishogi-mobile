@@ -1,6 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_preferences.dart';
@@ -45,14 +44,6 @@ class const GameSettings({required final GameFullId id, super.key}) extends Cons
                         ref.read(gameControllerProvider(id).notifier).toggleMoveConfirmation();
                       },
                     ),
-                  if (data.prefs?.autoQueen == AutoQueen.always)
-                    SwitchSettingTile(
-                      title: Text(context.l10n.preferencesPromoteToQueenAutomatically),
-                      value: data.canAutoQueen,
-                      onChanged: (value) {
-                        ref.read(gameControllerProvider(id).notifier).toggleAutoQueen();
-                      },
-                    ),
                   SwitchSettingTile(
                     title: Text(context.l10n.preferencesZenMode),
                     value: data.isZenModeEnabled,
@@ -73,7 +64,7 @@ class const GameSettings({required final GameFullId id, super.key}) extends Cons
               },
             ),
             SwitchSettingTile(
-              title: Text(context.l10n.preferencesBlindfold),
+              title: Text(context.l10n.mobileBlindfold),
               value: gamePrefs.blindfoldMode ?? false,
               onChanged: (value) {
                 ref.read(gamePreferencesProvider.notifier).toggleBlindfoldMode();

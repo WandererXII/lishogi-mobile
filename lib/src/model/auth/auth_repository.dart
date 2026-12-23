@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_appauth/flutter_appauth.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' show Client;
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/auth/auth_user.dart';
 import 'package:lichess_mobile/src/model/auth/bearer.dart';
@@ -30,18 +31,6 @@ class const SignInCancelledException() implements Exception {
   String toString() => 'Sign-in was cancelled.';
 }
 
-/// Thrown when the server rate-limits one of the email login requests (429).
-class const EmailLoginRateLimitException() implements Exception {
-  @override
-  String toString() => 'Too many email login requests.';
-}
-
-/// Thrown when the submitted login code is unknown, expired, or already used (404).
-class const InvalidEmailLoginCodeException() implements Exception {
-  @override
-  String toString() => 'Invalid or expired email login code.';
-}
-
 /// A provider for [FlutterAppAuth].
 final appAuthProvider = Provider<FlutterAppAuth>((Ref ref) {
   return const FlutterAppAuth();
@@ -56,7 +45,7 @@ class AuthRepository(final Ref _ref, final FlutterAppAuth _appAuth) {
   final Logger _log = Logger('AuthRepository');
   LichessClient get _client => _ref.read(lichessClientProvider);
 
-  /// Sign in with Lichess using OAuth 2.0 PKCE using the system browser.
+  /// Sign in with Lishogi using OAuth 2.0 PKCE using the system browser.
   Future<AuthUser> signIn() async {
     final AuthorizationTokenResponse authResp;
     try {
@@ -85,71 +74,6 @@ class AuthRepository(final Ref _ref, final FlutterAppAuth _appAuth) {
     if (token == null) {
       throw Exception('Access token not found.');
     }
-
-    return await _fetchAuthUser(token);
-  }
-
-  /// Asks lichess to email a 6 character login code for the [username] account to [email].
-  ///
-  /// Throws an [EmailLoginRateLimitException] if the request is rate-limited.
-  Future<void> requestEmailLoginCode({required String username, required String email}) async {
-    final url = lichessUri('/auth/mobile-code/email');
-    // The sessionless client is used on purpose: this endpoint is unauthenticated, and its 429
-    // responses are deliberate rate limiting that must not be retried like [lichessClientProvider]
-    // does.
-    final response = await _ref
-        .read(sessionlessClientProvider)
-        .post(url, body: {'email': email, 'username': username});
-
-    if (response.statusCode == 429) {
-      throw const EmailLoginRateLimitException();
-    }
-    if (response.statusCode >= 400) {
-      throw ServerException(
-        response.statusCode,
-        'Could not request an email login code: ${response.statusCode}',
-        url,
-        null,
-      );
-    }
-  }
-
-  /// Exchanges the login [code] received by [email] for an OAuth token on the [username] account,
-  /// and fetches the account it belongs to.
-  ///
-  /// Throws an [InvalidEmailLoginCodeException] if the code is unknown, expired, or already used,
-  /// and an [EmailLoginRateLimitException] if the request is rate-limited.
-  Future<AuthUser> signInWithEmailCode({
-    required String username,
-    required String email,
-    required String code,
-  }) async {
-    final url = lichessUri('/auth/mobile-code/bearer');
-    final response = await _ref
-        .read(sessionlessClientProvider)
-        .post(url, body: {'email': email, 'username': username, 'code': code});
-
-    switch (response.statusCode) {
-      case 429:
-        throw const EmailLoginRateLimitException();
-      case 404:
-        throw const InvalidEmailLoginCodeException();
-    }
-    if (response.statusCode >= 400) {
-      throw ServerException(
-        response.statusCode,
-        'Could not exchange the email login code: ${response.statusCode}',
-        url,
-        null,
-      );
-    }
-
-    final token = response.body.trim();
-    if (token.isEmpty) {
-      throw Exception('Access token not found.');
-    }
-
-    _log.fine('Got a token from the email login code');
 
     return await _fetchAuthUser(token);
   }
@@ -188,11 +112,26 @@ class AuthRepository(final Ref _ref, final FlutterAppAuth _appAuth) {
   }
 
   /// Check if the given authUser token is valid.
-  Future<bool> checkToken(AuthUser authUser) async {
-    final client = _ref.read(sessionlessClientProvider);
-    final data = await client
-        .postReadJson(lichessUri('/api/token/test'), mapper: (json) => json, body: authUser.token)
-        .timeout(const Duration(seconds: 5));
-    return data[authUser.token] != null;
+  Future<bool> checkToken(AuthUser authUser) =>
+      isTokenValid(_ref.read(sessionlessClientProvider), authUser.token);
+}
+
+/// Asks the server for the account of [token], which it refuses if the token expired or was revoked.
+///
+/// Throws if the server does not give an answer.
+Future<bool> isTokenValid(Client client, String token) async {
+  final url = lichessUri('/api/account');
+  final response = await client
+      .get(url, headers: {'Authorization': 'Bearer ${signBearerToken(token)}'})
+      .timeout(const Duration(seconds: 5));
+  if (response.statusCode == 401) return false;
+  if (response.statusCode >= 400) {
+    throw ServerException(
+      response.statusCode,
+      'Could not check the token: ${response.statusCode}',
+      url,
+      null,
+    );
   }
+  return true;
 }

@@ -1,187 +1,126 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
-import 'package:lichess_mobile/src/model/learn/learn_assert.dart';
-import 'package:lichess_mobile/src/model/learn/learn_position.dart';
 import 'package:meta/meta.dart';
 
 /// A translated string, resolved when displayed.
 typedef LearnText = String Function(AppLocalizations l10n);
 
+/// A move or drop in a level, with the side that made it.
+///
+/// Sides do not always alternate: the player moves alone in most levels.
+typedef LearnMove = ({MoveOrDrop move, Side side});
+
+/// Something that depends on what was played in a level so far.
+typedef LearnEvaluation<T> = T Function(LearnLevel level, IList<LearnMove> moves);
+
+/// The success or failure condition of a level.
+typedef LearnAssert = LearnEvaluation<bool>;
+
 /// The color of a [LearnShape].
 enum LearnBrush() {
   green,
-  paleGreen,
   red,
-  yellow,
-  blue,
 }
 
-/// An arrow or a circle drawn on the board as a hint.
+/// What a [LearnShape] points at.
+sealed class const LearnTarget();
+
+/// A square of the board.
+@immutable
+final class const LearnSquare(final Square square) extends LearnTarget {
+  @override
+  bool operator ==(Object other) => other is LearnSquare && other.square == square;
+
+  @override
+  int get hashCode => square.hashCode;
+}
+
+/// A piece in the hand of the player.
+@immutable
+final class const LearnHandPiece(final Role role) extends LearnTarget {
+  @override
+  bool operator ==(Object other) => other is LearnHandPiece && other.role == role;
+
+  @override
+  int get hashCode => role.hashCode;
+}
+
+/// An arrow, a circle or a short text drawn over the board as a hint.
 @immutable
 class const LearnShape({
-  required final Square orig,
+  required final LearnTarget orig,
+
+  /// The end of the arrow. Without it this is a circle, or the [label].
   final Square? dest,
-  required final LearnBrush brush,
+  final LearnBrush brush = .green,
+
+  /// A digit shown on the square instead of a circle.
+  final String? label,
 }) {
   @override
   bool operator ==(Object other) =>
-      other is LearnShape && other.orig == orig && other.dest == dest && other.brush == brush;
+      other is LearnShape &&
+      other.orig == orig &&
+      other.dest == dest &&
+      other.brush == brush &&
+      other.label == label;
 
   @override
-  int get hashCode => Object.hash(orig, dest, brush);
-}
-
-/// An arrow for a UCI string such as `'e2e4'`.
-LearnShape arrow(String uci, [LearnBrush brush = .paleGreen]) => LearnShape(
-  orig: Square.fromName(uci.substring(0, 2)),
-  dest: Square.fromName(uci.substring(2, 4)),
-  brush: brush,
-);
-
-/// A circle for a square name such as `'e4'`.
-LearnShape circle(String square, [LearnBrush brush = .green]) =>
-    LearnShape(orig: Square.fromName(square), brush: brush);
-
-/// One scripted move of a [LearnLevel] scenario, with the hints shown once it is played.
-@immutable
-class const ScenarioStep(
-  final String uci, {
-  final IList<LearnShape> shapes = const IListConst([]),
-}) {
-  NormalMove get move => NormalMove.fromUci(uci);
-}
-
-/// Whether an opponent capture after the player's move fails the level.
-enum DetectCapture() {
-  /// Captures are allowed.
-  none,
-
-  /// A capture fails the level unless the player can take back on the same square.
-  unprotected,
-
-  /// Any capture fails the level.
-  any,
+  int get hashCode => Object.hash(orig, dest, brush, label);
 }
 
 /// A single exercise of a [LearnStage].
-@immutable
-class const LearnLevel({
+///
+/// It has the shape of the stage definitions of lishogi. The stars to collect are given as a
+/// space-separated list of squares.
+class LearnLevel({
   required final LearnText goal,
 
-  /// The starting position, without the apples.
-  required final LearnPosition position,
+  /// The starting position, without the obstacles.
+  required final String sfen,
 
-  /// The side the player plays.
-  ///
-  /// Usually the side to move, except in levels where the opponent's scripted move comes first.
-  required final Side color,
-
-  /// The par, used for scoring only.
+  /// The number of moves it takes to get the perfect score.
   required final int nbMoves,
+  required final LearnAssert success,
+  final LearnAssert? failure,
+  String obstacles = '',
+
+  /// The scripted moves of both sides.
+  ///
+  /// The ones of the opponent are played by the app as long as the player follows the script.
+  final IList<LearnMove> scenario = const IListConst([]),
+  final LearnEvaluation<List<LearnShape>>? shapes,
+
+  /// The squares to emphasize.
+  final LearnEvaluation<List<Square>>? highlights,
+
+  /// The move by which the opponent shows why the player failed.
+  final LearnEvaluation<MoveOrDrop?>? failureReply,
+
+  /// Whether the player can make moves that leave the king in check, or drop a pawn where it is not
+  /// allowed.
+  final bool offerIllegalMoves = false,
+
+  /// A help text displayed over the board. Tapping it completes the level.
+  final LearnText? text,
+}) {
+  /// The side of the player.
+  final Side side = sfen.contains(' b') ? Side.sente : Side.gote;
 
   /// The squares holding stars to collect.
-  required final ISet<Square> apples,
-
-  /// Whether the apple squares are left empty.
-  ///
-  /// By default an enemy pawn is placed under each apple, so that moving onto it is a capture. That
-  /// also means apples block pawns and can be attacked, which the king levels do not want.
-  required final bool emptyApples,
-  required final IList<LearnShape> shapes,
-
-  /// The scripted moves, alternating between the player and the opponent from the side to move.
-  required final IList<ScenarioStep> scenario,
-
-  /// Success predicate. Collecting every apple when null.
-  required final LearnAssert? success,
-  required final LearnAssert? failure,
-  required final DetectCapture detectCapture,
-
-  /// Number of captures needed to complete the level, used for the maximum score.
-  required final int captures,
-  required final bool explainPromotion,
-
-  /// Whether the level waits for the player to go to the next one once complete.
-  required final bool nextButton,
-
-  /// Whether the player may make moves that leave their king in check, which fails the level.
-  required final bool offerIllegalMove,
-
-  /// Whether captures score points.
-  required final bool pointsForCapture,
-
-  /// Whether captures score the value of the piece taken instead of a fixed amount.
-  required final bool showPieceValues,
-
-  /// Whether the opponent makes a random move after the player fails.
-  required final bool showFailureFollowUp,
-
-  /// A rank, from 1 to 8, emphasized on the board.
-  required final int? highlightedRank,
-}) {
-  /// Builds a level from the same shape as the lichess.org stage definitions.
-  ///
-  /// [apples] is a space-separated list of square names. [color] defaults to the side to move of
-  /// [fen], and [detectCapture] to [DetectCapture.unprotected] unless the level has apples.
-  factory parse({
-    required LearnText goal,
-    required String fen,
-    required int nbMoves,
-    String apples = '',
-    Side? color,
-    DetectCapture? detectCapture,
-    bool emptyApples = false,
-    List<LearnShape> shapes = const [],
-    List<ScenarioStep> scenario = const [],
-    LearnAssert? success,
-    LearnAssert? failure,
-    int captures = 0,
-    bool explainPromotion = false,
-    bool nextButton = false,
-    bool offerIllegalMove = false,
-    bool pointsForCapture = false,
-    bool showPieceValues = false,
-    bool showFailureFollowUp = false,
-    int? highlightedRank,
-  }) {
-    final position = LearnPosition.fromFen(fen);
-    return LearnLevel(
-      goal: goal,
-      position: position,
-      color: color ?? position.turn,
-      nbMoves: nbMoves,
-      apples: apples.isEmpty
-          ? const ISetConst({})
-          : apples.split(' ').map(Square.fromName).toISet(),
-      emptyApples: emptyApples,
-      shapes: shapes.lock,
-      scenario: scenario.lock,
-      success: success,
-      failure: failure,
-      detectCapture: detectCapture ?? (apples.isEmpty ? .unprotected : .none),
-      captures: captures,
-      explainPromotion: explainPromotion,
-      nextButton: nextButton,
-      offerIllegalMove: offerIllegalMove,
-      pointsForCapture: pointsForCapture,
-      showPieceValues: showPieceValues,
-      showFailureFollowUp: showFailureFollowUp,
-      highlightedRank: highlightedRank,
-    );
-  }
+  final ISet<Square> obstacles = obstacles.isEmpty
+      ? const ISetConst({})
+      : parseSquares(obstacles).toISet();
 }
 
 /// A lesson of the learn feature, made of several levels.
 @immutable
 class const LearnStage({
-  /// The key under which progress is stored, shared with lichess.org.
+  /// The key under which progress is stored, also by the server.
   required final String key,
   required final LearnText title,
   required final LearnText subtitle,
-
-  /// The name of the stage illustration, from `assets/images/learn/`.
-  required final String image,
   required final LearnText intro,
   required final LearnText complete,
   required final IList<LearnLevel> levels,
@@ -194,3 +133,13 @@ class const LearnCategory({
   required final LearnText name,
   required final IList<LearnStage> stages,
 });
+
+/// The squares of a space-separated list of square names.
+Iterable<Square> parseSquares(String squares) =>
+    squares.split(' ').map((name) => Square.parse(name)!);
+
+/// A script of alternating moves, beginning with a move of [first].
+IList<LearnMove> scenario(List<String> usis, {required Side first}) => [
+  for (final (i, usi) in usis.indexed)
+    (move: MoveOrDrop.parse(usi)!, side: i.isEven ? first : first.opposite),
+].lock;

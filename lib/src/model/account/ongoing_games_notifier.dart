@@ -1,10 +1,11 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_game.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 
@@ -34,22 +35,23 @@ class OngoingGamesNotifier() extends AsyncNotifier<IList<OngoingGame>> {
       return;
     }
 
-    final me = game.youAre ?? Side.white;
+    final me = game.youAre ?? Side.sente;
     final newGame = OngoingGame(
       id: game.id,
       fullId: id,
       orientation: me,
-      fen: game.lastPosition.fen,
+      sfen: game.lastPosition.sfen,
       perf: game.meta.perf,
-      speed: game.meta.speed,
       variant: game.meta.variant,
       opponent: game.opponent?.user,
       isMyTurn: game.isMyTurn,
       opponentRating: game.opponent?.rating,
       opponentAiLevel: game.opponent?.aiLevel,
+      opponentAiCode: game.opponent?.aiCode,
       lastMove: game.lastMove,
       secondsLeft:
-          game.clock?.forSide(me).inSeconds ?? game.correspondenceClock?.forSide(me).inSeconds,
+          game.clock?.forSide(me).timeLeft.inSeconds ??
+          game.correspondenceClock?.forSide(me).inSeconds,
     );
     state = AsyncData(
       state.requireValue.replace(index, newGame).sort((a, b) {

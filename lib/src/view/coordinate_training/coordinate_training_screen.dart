@@ -1,21 +1,20 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_controller.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_preferences.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/coordinate_training/coordinate_display.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/filter.dart';
@@ -23,6 +22,7 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const CoordinateTrainingScreen({super.key}) extends StatelessWidget {
   static Route<dynamic> buildRoute() {
@@ -98,108 +98,47 @@ class _BodyState() extends ConsumerState<_Body> {
 
     return SafeArea(
       bottom: false,
-      child: Column(
-        children: [
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final aspectRatio = constraints.biggest.aspectRatio;
-
-                final isTablet = isTabletOrLarger(context);
-                final direction = aspectRatio > 1 ? Axis.horizontal : Axis.vertical;
-                // Like the analysis board, the board never spans the whole screen width.
-                final boardPadding = isTablet || direction == Axis.horizontal
-                    ? const EdgeInsets.all(kTabletBoardTableSidePadding)
-                    : isShortVerticalScreen(context)
-                    ? const EdgeInsets.symmetric(horizontal: kShortScreenBoardSideMargin)
-                    : const EdgeInsets.symmetric(horizontal: kPhoneBoardSideMargin);
-                final boardSize = constraints.biggest.shortestSide - boardPadding.horizontal;
-
-                return Flex(
-                  direction: direction,
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.max,
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    Padding(
-                      padding: boardPadding,
-                      child: Column(
-                        children: [
-                          _TimeBar(
-                            maxWidth: boardSize,
-                            timeFractionElapsed: trainingState.timeFractionElapsed,
-                            color: trainingState.lastGuess == Guess.incorrect
-                                ? context.lichessColors.red
-                                : context.lichessColors.green,
-                          ),
-                          _TrainingBoard(
-                            boardSize: boardSize,
-                            orientation: trainingState.orientation,
-                            squareHighlights: squareHighlights,
-                            onGuess: _onGuess,
-                          ),
-                        ],
-                      ),
-                    ),
-                    if (trainingState.trainingActive)
-                      _ScoreAndTrainingButton(
-                        scoreSize: boardSize / 8,
-                        score: trainingState.score,
-                        button: FilledButton.tonal(
-                          onPressed: ref
-                              .read(coordinateTrainingControllerProvider.notifier)
-                              .abortTraining,
-                          child: const Text('Abort Training'),
-                        ),
-                      )
-                    else if (trainingState.lastScore != null)
-                      _ScoreAndTrainingButton(
-                        scoreSize: boardSize / 8,
-                        score: trainingState.lastScore!,
-                        button: FilledButton(
-                          onPressed: () {
-                            ref
-                                .read(coordinateTrainingControllerProvider.notifier)
-                                .startTraining(trainingPrefs.timeChoice.duration);
-                          },
-                          child: Text(context.l10n.coordinatesStartTraining),
-                        ),
-                      )
-                    else
-                      Expanded(
-                        child: Center(
-                          child: FilledButton(
-                            onPressed: () {
-                              ref
-                                  .read(coordinateTrainingControllerProvider.notifier)
-                                  .startTraining(trainingPrefs.timeChoice.duration);
-                            },
-                            child: Text(context.l10n.coordinatesStartTraining),
-                          ),
-                        ),
-                      ),
-                  ],
-                );
-              },
+      child: BoardTableLayout(
+        hasHands: false,
+        minBottomHeight: 160.0,
+        boardBuilder: (layout) => Column(
+          mainAxisSize: .min,
+          crossAxisAlignment: .start,
+          children: [
+            _TrainingBoard(
+              layout: layout,
+              orientation: trainingState.orientation,
+              squareHighlights: squareHighlights,
+              onGuess: _onGuess,
             ),
-          ),
-          if (!trainingState.trainingActive)
-            BottomBar(
-              cupertinoGlass: true,
-              children: [
-                BottomBarButton(
-                  label: context.l10n.menu,
-                  onTap: () => _coordinateTrainingSettingsBuilder(context),
-                  icon: Icons.tune,
-                ),
-                BottomBarButton(
-                  icon: Icons.info_outline,
-                  label: context.l10n.aboutX('Coordinate Training'),
-                  onTap: () => _showCoordinateTrainingInfo(context),
-                ),
-              ],
+            _TimeBar(
+              maxWidth: layout.boardWidth,
+              timeFractionElapsed: trainingState.timeFractionElapsed,
+              color: trainingState.lastGuess == Guess.incorrect
+                  ? context.lichessColors.red
+                  : context.lichessColors.green,
             ),
-        ],
+          ],
+        ),
+        bottom: const _ScoreAndTrainingButton(),
+        side: const _ScoreAndTrainingButton(),
+        bottomBar: trainingState.trainingActive
+            ? null
+            : BottomBar(
+                cupertinoGlass: true,
+                children: [
+                  BottomBarButton(
+                    label: context.l10n.menu,
+                    onTap: () => _coordinateTrainingSettingsBuilder(context),
+                    icon: Icons.tune,
+                  ),
+                  BottomBarButton(
+                    icon: Icons.info_outline,
+                    label: context.l10n.aboutX('Coordinate Training'),
+                    onTap: () => _showCoordinateTrainingInfo(context),
+                  ),
+                ],
+              ),
       ),
     );
   }
@@ -231,7 +170,7 @@ class const _TimeBar({
       alignment: Alignment.centerLeft,
       child: SizedBox(
         width: maxWidth * (timeFractionElapsed ?? 0.0),
-        height: 15.0,
+        height: 12.0,
         child: ColoredBox(color: color),
       ),
     );
@@ -247,17 +186,17 @@ class const _CoordinateTrainingMenu() extends ConsumerWidget {
       children: [
         ListSection(
           materialFilledCard: true,
-          header: SettingsSectionTitle(context.l10n.preferencesDisplay),
+          header: SettingsSectionTitle(context.l10n.preferencesGameDisplay),
           children: [
             SwitchSettingTile(
-              title: Text(context.l10n.coordinatesShowCoordinates),
+              title: Text(context.l10n.preferencesBoardCoordinates),
               value: trainingPrefs.showCoordinates,
               onChanged: ref
                   .read(coordinateTrainingPreferencesProvider.notifier)
                   .setShowCoordinates,
             ),
             SwitchSettingTile(
-              title: const Text('Show Pieces'),
+              title: Text(context.l10n.mobileShowPieces),
               value: trainingPrefs.showPieces,
               onChanged: ref.read(coordinateTrainingPreferencesProvider.notifier).setShowPieces,
             ),
@@ -268,29 +207,38 @@ class const _CoordinateTrainingMenu() extends ConsumerWidget {
   }
 }
 
-class const _ScoreAndTrainingButton({
-  required final double scoreSize,
-  required final int score,
-  required final Widget button,
-}) extends ConsumerWidget {
+class const _ScoreAndTrainingButton() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final trainingState = ref.watch(coordinateTrainingControllerProvider);
+    final timeChoice = ref.watch(
+      coordinateTrainingPreferencesProvider.select((prefs) => prefs.timeChoice),
+    );
+    final controller = ref.read(coordinateTrainingControllerProvider.notifier);
+    final score = trainingState.trainingActive ? trainingState.score : trainingState.lastScore;
 
-    return Expanded(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: [
+    return Column(
+      mainAxisAlignment: .spaceEvenly,
+      children: [
+        if (score != null)
           _Score(
             score: score,
-            size: scoreSize,
+            size: 48.0,
             color: trainingState.lastGuess == Guess.incorrect
                 ? context.lichessColors.red
                 : context.lichessColors.green,
           ),
-          button,
-        ],
-      ),
+        if (trainingState.trainingActive)
+          FilledButton.tonal(
+            onPressed: controller.abortTraining,
+            child: Text(context.l10n.mobileAbortTraining),
+          )
+        else
+          FilledButton(
+            onPressed: () => controller.startTraining(timeChoice.duration),
+            child: Text(context.l10n.coordinatesStartTraining),
+          ),
+      ],
     );
   }
 }
@@ -365,7 +313,7 @@ class const SettingsBottomSheet() extends ConsumerWidget {
 }
 
 class const _TrainingBoard({
-  required final double boardSize,
+  required final BoardLayout layout,
   required final Side orientation,
   required final void Function(Square) onGuess,
   required final IMap<Square, SquareHighlight> squareHighlights,
@@ -377,7 +325,6 @@ class const _TrainingBoard({
 class _TrainingBoardState() extends ConsumerState<_TrainingBoard> {
   @override
   Widget build(BuildContext context) {
-    final boardPrefs = ref.watch(boardPreferencesProvider);
     final trainingPrefs = ref.watch(coordinateTrainingPreferencesProvider);
     final trainingState = ref.watch(coordinateTrainingControllerProvider);
 
@@ -386,19 +333,16 @@ class _TrainingBoardState() extends ConsumerState<_TrainingBoard> {
         Stack(
           alignment: Alignment.center,
           children: [
-            StaticChessboard(
-              size: widget.boardSize,
-              fen: trainingPrefs.showPieces ? kInitialFEN : kEmptyFEN,
+            StaticShogiboard(
+              width: widget.layout.boardWidth,
+              sfen: trainingPrefs.showPieces ? kInitialSfen : kEmptySfen,
               squareHighlights: widget.squareHighlights.unlock,
               orientation: widget.orientation,
-              settings: StaticChessboardSettings.fromBoardSettings(
-                boardPrefs
-                    .toBoardSettings(Variant.standard, appBrightness: Theme.of(context).brightness)
-                    .copyWith(
-                      enableCoordinates: trainingPrefs.showCoordinates,
-                      borderRadius: Styles.boardBorderRadius,
-                      boxShadow: boardShadows,
-                    ),
+              settings: StaticShogiboardSettings.fromBoardSettings(
+                ref
+                    .watchBoardSettings(context)
+                    .forPlay(context)
+                    .copyWith(enableCoordinates: trainingPrefs.showCoordinates),
               ),
               onTouchedSquare: (square) {
                 if (trainingState.trainingActive && trainingPrefs.mode == TrainingMode.findSquare) {
@@ -439,19 +383,19 @@ Future<void> _showCoordinateTrainingInfo(BuildContext context) {
             child: Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(text: '${context.l10n.coordinatesKnowingTheChessBoard}\n'),
-                  TextSpan(text: '  • ${context.l10n.coordinatesMostChessCourses}\n'),
-                  TextSpan(text: '  • ${context.l10n.coordinatesTalkToYourChessFriends}\n'),
+                  TextSpan(text: '${context.l10n.coordinatesKnowingTheShogiBoard}\n'),
+                  TextSpan(text: '  • ${context.l10n.coordinatesMostShogiCourses}\n'),
+                  TextSpan(text: '  • ${context.l10n.coordinatesTalkToYourShogiFriends}\n'),
                   TextSpan(
                     text: '  • ${context.l10n.coordinatesYouCanAnalyseAGameMoreEffectively}\n',
                   ),
                   const TextSpan(text: '\n'),
                   TextSpan(
-                    text: '${context.l10n.coordinatesFindSquare}\n',
+                    text: '${context.l10n.mobileCoordinatesFindSquare}\n',
                     style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
-                  TextSpan(text: '${context.l10n.coordinatesACoordinateAppears}\n'),
-                  TextSpan(text: '${context.l10n.coordinatesYouHaveThirtySeconds}\n'),
+                  TextSpan(text: '${context.l10n.coordinatesASquareNameAppears}\n'),
+                  TextSpan(text: '${context.l10n.mobileCoordinatesYouHaveThirtySeconds}\n'),
                 ],
               ),
             ),

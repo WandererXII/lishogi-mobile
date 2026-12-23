@@ -1,5 +1,6 @@
+import 'package:dartshogi/dartshogi.dart' show MoveOrDrop;
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 
 part 'practice_comment.freezed.dart';
 part 'practice_comment.g.dart';
@@ -15,13 +16,13 @@ const kMistakeThreshold = 0.24;
 
 /// Winning chances threshold above which a position is considered winning.
 ///
-/// 0.5 corresponds to roughly +200cp (+2.0 pawns advantage).
+/// 0.5 corresponds to roughly +1570cp.
 const kWinningThreshold = 0.5;
 
 /// The verdict for a player's move in practice mode.
 ///
 /// Based on the winning chances difference between the position before and after the move.
-/// Thresholds loosely adapted from lila practice mode.
+/// Thresholds loosely adapted from the practice mode of lishogi.
 enum MoveVerdict() {
   /// The move is good (shift < [kGoodMoveThreshold] or no better move exists).
   goodMove,
@@ -82,12 +83,9 @@ sealed class const PracticeComment._() with _$PracticeComment {
     required MoveVerdict verdict,
 
     /// The move suggestion to display as an alternative to the move played.
-    SanMove? moveSuggestion,
+    @MoveConverter() MoveOrDrop? moveSuggestion,
 
     /// The evaluation string after the move (e.g., "+0.5", "-1.2", "#3").
     String? evalAfter,
-
-    /// Whether the move is a book move (found in the master database).
-    @Default(false) bool isBookMove,
   }) = _PracticeComment;
 }

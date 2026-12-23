@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:app_links/app_links.dart';
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,11 +12,10 @@ import 'package:lichess_mobile/src/model/account/ongoing_games_notifier.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
@@ -29,12 +28,8 @@ import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_game_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_player_results_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_round_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
-import 'package:lichess_mobile/src/view/practice/practice_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
 import 'package:lichess_mobile/src/view/study/study_screen.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
@@ -101,9 +96,9 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
     if (uri.scheme == 'file' || uri.scheme == 'content') {
       return;
     }
-    // Shared PGN deeplinks (from the iOS Share Extension) are handled natively by
-    // SharePlugin, which reads the PGN from the shared App Group container.
-    if (uri.scheme == kLichessCustomUriSchemeName && uri.host == 'shared-pgn') {
+    // Deeplinks for shared games (from the iOS Share Extension) are handled natively by
+    // SharePlugin, which reads the text from the shared App Group container.
+    if (uri.scheme == kLichessCustomUriSchemeName && uri.host == 'shared-game') {
       return;
     }
     if (uri.scheme == kLichessCustomUriSchemeName && uri.host == 'open-web') {
@@ -148,31 +143,6 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
             initialChapter: chapter != null ? StudyChapterId(chapter) : null,
           )),
         ];
-      case 'broadcast':
-        final id = appLinkUri.pathSegments.getOrNull(3);
-        if (id == null || id.isEmpty) return null;
-        final roundId = BroadcastRoundId(id);
-        if (appLinkUri.pathSegments.length > 4) {
-          final gameId = BroadcastGameId(appLinkUri.pathSegments[4]);
-          return [
-            BroadcastRoundScreenLoading.buildRoute(roundId, initialTab: BroadcastRoundTab.boards),
-            BroadcastGameScreen.buildRoute(roundId: roundId, gameId: gameId),
-          ];
-        } else {
-          final fragment = appLinkUri.fragment;
-          final tab = BroadcastRoundTab.tabOrNullFromString(fragment.split('/').first);
-          if (tab == BroadcastRoundTab.players && fragment.length > 'players/'.length) {
-            final playerId = Uri.decodeComponent(fragment.substring('players/'.length));
-            return [
-              BroadcastRoundScreenLoading.buildRoute(
-                roundId,
-                initialTab: BroadcastRoundTab.players,
-              ),
-              BroadcastPlayerResultsScreenLoading.buildRoute(roundId, playerId),
-            ];
-          }
-          return [BroadcastRoundScreenLoading.buildRoute(roundId, initialTab: tab)];
-        }
       case 'tournament':
         final id = appLinkUri.pathSegments.getOrNull(1);
         if (id == null || id.isEmpty) return null;
@@ -184,37 +154,30 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
         final id = appLinkUri.pathSegments.getOrNull(1);
         return [
           PuzzleScreen.buildRoute(
-            angle: const PuzzleTheme(PuzzleThemeKey.mix),
+            angle: PuzzleThemeKey.mix,
             puzzleId: id != null ? PuzzleId(id) : null,
             openCasual: id != null,
           ),
         ];
-      case 'practice' when appLinkUri.pathSegments.length == 1:
-        return [PracticeScreen.buildRoute()];
       case 'analysis' when appLinkUri.pathSegments.length == 1:
         return [
           AnalysisScreen.buildRoute(const AnalysisOptions.standalone(variant: Variant.standard)),
         ];
       case 'editor':
-        final orientation = appLinkUri.queryParameters['color'] == 'black'
-            ? Side.black
-            : Side.white;
-        final fen = appLinkUri.pathSegments.sublist(1).join('/').replaceAll('_', ' ').trim();
-        String? initialFen;
-        if (fen.isNotEmpty) {
-          try {
-            Setup.parseFen(fen);
-            initialFen = fen;
-          } catch (_) {
-            if (context.mounted) {
-              showSnackBar(context, 'Invalid FEN: $fen', type: SnackBarType.error);
-            }
+        final orientation = appLinkUri.queryParameters['color'] == 'gote' ? Side.gote : Side.sente;
+        final sfen = appLinkUri.pathSegments.sublist(1).join('/').replaceAll('_', ' ').trim();
+        String? initialSfen;
+        if (sfen.isNotEmpty) {
+          if (tryPositionFromSfen(sfen) != null) {
+            initialSfen = sfen;
+          } else if (context.mounted) {
+            showSnackBar(context, 'Invalid SFEN: $sfen', type: SnackBarType.error);
           }
         }
         return [
           BoardEditorScreen.buildRoute((
             initialVariant: Variant.standard,
-            initialFen: initialFen,
+            initialSfen: initialSfen,
             initialOrientation: orientation,
           )),
         ];
@@ -262,7 +225,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
         final gameRoutes = await _tryResolveGameLink(context, appLinkUri);
         if (gameRoutes != null) return gameRoutes;
       // Legacy /gameid link, which lila still redirects to /game/gameid. It comes after the other
-      // cases so that a known route such as /training/white is never taken for a game.
+      // cases so that a known route such as /training/sente is never taken for a game.
       case _ when _isLegacyGameLink(appLinkUri):
         return await _tryResolveGameLink(
           context,
@@ -273,7 +236,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
     return null;
   }
 
-  /// Handles an `org.lichess.mobile://open-web?url=...` link (e.g. from the platform widget)
+  /// Handles an `org.lishogi.mobile://open-web?url=...` link (e.g. from the platform widget)
   /// by opening the encoded URL in the platform in-app browser.
   void _handleOpenWebLink(Uri uri) {
     final target = uri.queryParameters['url'];
@@ -286,8 +249,8 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
   }
 
   /// Opens the native daily-puzzle screen (same path as tapping the daily-puzzle
-  /// card on the puzzle tab) in response to `org.lichess.mobile://training/daily`
-  /// or `org.lichess.mobile://training/daily/{id}` deeplinks emitted by the iOS
+  /// card on the puzzle tab) in response to `org.lishogi.mobile://training/daily`
+  /// or `org.lishogi.mobile://training/daily/{id}` deeplinks emitted by the iOS
   /// home-screen widget.
   ///
   /// Always fetches the current daily puzzle first (cached, so no extra request
@@ -317,10 +280,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
         }
       }
       if (!context.mounted) return;
-      final route = PuzzleScreen.buildRoute(
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
-        puzzle: puzzle,
-      );
+      final route = PuzzleScreen.buildRoute(angle: PuzzleThemeKey.mix, puzzle: puzzle);
       await _pushDeepLinkRoute(
         Navigator.of(context, rootNavigator: true),
         route,
@@ -351,7 +311,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
   /// Whether [appLinkUri] is a legacy `/gameid` or `/gameid/{color}` game link.
   static bool _isLegacyGameLink(Uri appLinkUri) => switch (appLinkUri.pathSegments) {
     // The length check comes first because the GameId constructor asserts it.
-    [final id] || [final id, 'black' || 'white'] => id.length == 8 && GameId(id).isValid,
+    [final id] || [final id, 'gote' || 'sente'] => id.length == 8 && GameId(id).isValid,
     _ => false,
   };
 
@@ -372,7 +332,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
                 source: ExistingGameSource(ongoing.fullId),
                 loadingPosition: (
                   variant: ongoing.variant,
-                  fen: ongoing.fen,
+                  sfen: ongoing.sfen,
                   orientation: ongoing.orientation,
                   lastMove: ongoing.lastMove,
                 ),
@@ -387,7 +347,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
       if (!context.mounted) return null;
 
       final game = await ref.read(gameRepositoryProvider).getGame(gameId);
-      final orientation = appLinkUri.pathSegments.getOrNull(2) == 'black' ? Side.black : Side.white;
+      final orientation = appLinkUri.pathSegments.getOrNull(2) == 'gote' ? Side.gote : Side.sente;
       final int ply = int.tryParse(appLinkUri.fragment) ?? 0;
 
       if (!context.mounted) return null;
@@ -486,7 +446,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
   static const kLichessLinkifiers = [UrlLinkifier(), EmailLinkifier(), UserTagLinkifier()];
 
   /// Whether [url] is an http(s) URL whose parsed authority is exactly
-  /// [kLichessHost] — a prefix match would accept hosts like `lichess.dev.evil.com`.
+  /// [kLichessHost] — a prefix match would accept hosts like `lishogi.org.evil.com`.
   static bool _isFirstPartyUrl(String url) {
     final uri = Uri.tryParse(url);
     if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) return false;

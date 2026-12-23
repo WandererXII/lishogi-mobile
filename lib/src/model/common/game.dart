@@ -1,14 +1,14 @@
 import 'package:lichess_mobile/l10n/l10n.dart';
 
-/// Represents the choice of a side as a player: white, black or random.
+/// Represents the choice of a side as a player: sente, gote or random.
 enum SideChoice() {
-  white,
+  sente,
   random,
-  black;
+  gote;
 
   String label(AppLocalizations l10n) => switch (this) {
-    SideChoice.white => l10n.white,
+    SideChoice.sente => l10n.sente,
     SideChoice.random => l10n.randomColor,
-    SideChoice.black => l10n.black,
+    SideChoice.gote => l10n.gote,
   };
 }

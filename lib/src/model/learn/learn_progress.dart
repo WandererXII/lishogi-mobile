@@ -1,10 +1,15 @@
+import 'dart:async';
+
 import 'package:collection/collection.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/db/database.dart';
+import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level.dart';
+import 'package:lichess_mobile/src/model/learn/learn_repository.dart';
 import 'package:lichess_mobile/src/model/learn/learn_score.dart';
 import 'package:lichess_mobile/src/model/learn/learn_stages.dart';
+import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -15,7 +20,7 @@ import 'package:sqflite/sqflite.dart';
 class const LearnProgress(final IMap<String, IMap<int, int>> _scores) {
   static const empty = LearnProgress(IMapConst({}));
 
-  /// The best score of the level at [levelIndex] of [stage], or 0 if it was not completed.
+  /// The most stars won in the level at [levelIndex] of [stage], or 0 if it was not completed.
   int levelScore(LearnStage stage, int levelIndex) => _scores[stage.key]?[levelIndex] ?? 0;
 
   /// The scores of each level of [stage], 0 for levels not completed.
@@ -51,18 +56,15 @@ class const LearnProgress(final IMap<String, IMap<int, int>> _scores) {
         learnStages.firstWhereOrNull((stage) => !isStageComplete(stage));
   }
 
-  /// The overall progress, from 0 to 100, computed as on lichess.org.
+  /// The overall progress, from 0 to 100.
+  ///
+  /// It is 0 without any star and 100 with all of them only.
   int get percent {
-    var total = 0;
-    for (final stage in learnStages) {
-      if (!isStageStarted(stage)) continue;
-      total += switch (learnStageRank(stage, stageScores(stage))) {
-        1 => 10,
-        2 => 8,
-        _ => 5,
-      };
-    }
-    return (total / (learnStages.length * 10) * 100).round();
+    final max = learnStages.fold(0, (sum, stage) => sum + stage.levels.length) * kLearnMaxScore;
+    final total = learnStages.fold(0, (sum, stage) => sum + stageScore(stage));
+    if (total <= 0) return 0;
+    if (total >= max) return 100;
+    return (total / max * 100).round().clamp(1, 99);
   }
 
   /// Returns a copy with [score] for the level, if it improves on the saved one.
@@ -90,7 +92,7 @@ class const LearnProgressStorage(final Database _db) {
     final scores = <String, Map<int, int>>{};
     for (final row in rows) {
       final stageKey = row['stageKey']! as String;
-      // Level ids start at 1, as on lichess.org.
+      // Level ids start at 1, as on the server.
       final levelIndex = (row['levelId']! as int) - 1;
       (scores[stageKey] ??= {})[levelIndex] = row['score']! as int;
     }
@@ -121,35 +123,133 @@ class const LearnProgressStorage(final Database _db) {
     });
   }
 
+  /// The scores that the server does not have yet.
+  Future<IList<LearnScore>> fetchUnsynced() async {
+    final rows = await _db.query(
+      _tableName,
+      columns: ['stageKey', 'levelId', 'score'],
+      where: 'syncedAt IS NULL',
+    );
+    return [
+      for (final row in rows)
+        (
+          stageKey: row['stageKey']! as String,
+          levelIndex: (row['levelId']! as int) - 1,
+          score: row['score']! as int,
+        ),
+    ].lock;
+  }
+
+  /// Marks [scores] as known by the server, but for the levels improved in the meantime.
+  Future<void> markSynced(IList<LearnScore> scores) async {
+    final batch = _db.batch();
+    for (final (:stageKey, :levelIndex, :score) in scores) {
+      batch.update(
+        _tableName,
+        {'syncedAt': DateTime.now().toIso8601String()},
+        where: 'stageKey = ? AND levelId = ? AND score = ?',
+        whereArgs: [stageKey, levelIndex + 1, score],
+      );
+    }
+    await batch.commit(noResult: true);
+  }
+
+  /// Replaces what the server had by [scores], and keeps the better ones it does not have yet.
+  Future<void> replaceSynced(IList<LearnScore> scores) async {
+    final now = DateTime.now().toIso8601String();
+    await _db.transaction((txn) async {
+      final batch = txn.batch()..delete(_tableName, where: 'syncedAt IS NOT NULL');
+      for (final (:stageKey, :levelIndex, :score) in scores) {
+        batch
+          ..delete(
+            _tableName,
+            where: 'stageKey = ? AND levelId = ? AND score <= ?',
+            whereArgs: [stageKey, levelIndex + 1, score],
+          )
+          ..insert(_tableName, {
+            'stageKey': stageKey,
+            'levelId': levelIndex + 1,
+            'score': score,
+            'lastModified': now,
+            'syncedAt': now,
+          }, conflictAlgorithm: ConflictAlgorithm.ignore);
+      }
+      await batch.commit(noResult: true);
+    });
+  }
+
   Future<void> reset() async {
     await _db.delete(_tableName);
   }
 }
 
-/// The learn progress, loaded from local storage.
+/// The learn progress, loaded from local storage, then from the account if the user is signed in.
 final learnProgressProvider = AsyncNotifierProvider<LearnProgressNotifier, LearnProgress>(
   LearnProgressNotifier.new,
   name: 'LearnProgressProvider',
 );
 
 class LearnProgressNotifier() extends AsyncNotifier<LearnProgress> {
+  static final _logger = Logger('LearnProgress');
+
+  /// The last exchange with the server. They are made one after the other, so that none brings back
+  /// what another one has just changed.
+  Future<void> _lastExchange = Future.value();
+
   @override
   Future<LearnProgress> build() async {
+    final isSignedIn = ref.watch(authControllerProvider.select((user) => user != null));
     final storage = await ref.watch(learnProgressStorageProvider.future);
-    return await storage.fetch();
+    final progress = await storage.fetch();
+    if (isSignedIn) unawaited(_sync(storage));
+    return progress;
   }
 
   /// Saves [score] for the level at [levelIndex] of [stage], if it improves on the saved one.
   Future<void> saveScore(LearnStage stage, int levelIndex, int score) async {
-    final current = await future;
-    state = AsyncData(current.withScore(stage, levelIndex, score));
+    await future;
     final storage = await ref.read(learnProgressStorageProvider.future);
     await storage.saveScore(stageKey: stage.key, levelIndex: levelIndex, score: score);
+    if (!ref.mounted) return;
+    state = AsyncData(state.requireValue.withScore(stage, levelIndex, score));
+    if (_isSignedIn) await _exchange(() => _push(storage));
   }
 
+  /// Forgets the scores, also those of the account.
+  ///
+  /// Throws and keeps them if the server cannot be reached.
   Future<void> reset() async {
     final storage = await ref.read(learnProgressStorageProvider.future);
+    await _lastExchange;
+    if (_isSignedIn) await ref.read(learnRepositoryProvider).reset();
     await storage.reset();
     state = const AsyncData(LearnProgress.empty);
   }
+
+  bool get _isSignedIn => ref.read(authControllerProvider) != null;
+
+  Future<void> _sync(LearnProgressStorage storage) => _exchange(() async {
+    await _push(storage);
+    await storage.replaceSynced(await ref.read(learnRepositoryProvider).getScores());
+    final progress = await storage.fetch();
+    if (ref.mounted) state = AsyncData(progress);
+  });
+
+  Future<void> _push(LearnProgressStorage storage) async {
+    final scores = await storage.fetchUnsynced();
+    if (scores.isEmpty) return;
+    await ref.read(learnRepositoryProvider).saveScores(scores);
+    await storage.markSynced(scores);
+  }
+
+  /// Runs [exchange] after the previous one. What fails is sent again with the next one.
+  Future<void> _exchange(Future<void> Function() exchange) =>
+      _lastExchange = _lastExchange.then((_) async {
+        if (!ref.mounted) return;
+        try {
+          await exchange();
+        } catch (e, st) {
+          _logger.warning('Could not sync the learn progress', e, st);
+        }
+      });
 }

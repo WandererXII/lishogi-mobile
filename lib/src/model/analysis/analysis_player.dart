@@ -1,10 +1,10 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'analysis_player.freezed.dart';
 
-/// A simple player representation for analysis from PGN headers.
+/// A player of the game in the chapter of a study, or of a game played on this device.
 ///
 /// Unlike `Player` from `package:lichess_mobile/src/model/game/player.dart`,
 /// this doesn't require user accounts or full game context.
@@ -13,19 +13,19 @@ sealed class const AnalysisPlayer._() with _$AnalysisPlayer {
   const factory({required String name, required Side side, String? title, int? rating}) =
       _AnalysisPlayer;
 
-  /// Creates an AnalysisPlayer from PGN headers for the given side.
+  /// Reads the player of the given side from the tags of a chapter.
   ///
   /// Returns null if the player name is not available or is just a placeholder.
-  static AnalysisPlayer? fromPgnHeaders(IMap<String, String> pgnHeaders, Side side) {
-    final nameKey = side == .white ? 'White' : 'Black';
-    final titleKey = side == .white ? 'WhiteTitle' : 'BlackTitle';
-    final eloKey = side == .white ? 'WhiteElo' : 'BlackElo';
+  static AnalysisPlayer? fromTags(IMap<String, String> tags, Side side) {
+    final nameKey = side == .sente ? 'Sente' : 'Gote';
+    final titleKey = side == .sente ? 'SenteTitle' : 'GoteTitle';
+    final eloKey = side == .sente ? 'SenteElo' : 'GoteElo';
 
-    final name = pgnHeaders.get(nameKey);
+    final name = tags.get(nameKey);
     if (name == null || name == '?') return null;
 
-    final title = pgnHeaders.get(titleKey);
-    final eloStr = pgnHeaders.get(eloKey);
+    final title = tags.get(titleKey);
+    final eloStr = tags.get(eloKey);
     final rating = eloStr != null ? int.tryParse(eloStr) : null;
 
     return AnalysisPlayer(name: name, side: side, title: title, rating: rating);

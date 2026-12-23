@@ -13,6 +13,10 @@ extension DurationExtensions on Duration {
     }
   }
 
+  /// Returns a countdown that fits in an app bar: only the days if there are some, or H:MM:SS.
+  String toCountdown(AppLocalizations l10n) =>
+      inDays > 0 ? l10n.nbDays(inDays) : toHoursMinutesSeconds();
+
   /// Returns the duration formatted as a comma-separated list of localised
   /// day / hour / minute parts, matching lila's `translateDuration` in
   /// `modules/coreI18n/src/main/i18n.scala`.

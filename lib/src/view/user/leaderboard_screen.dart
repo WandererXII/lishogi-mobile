@@ -16,7 +16,7 @@ import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Create a Screen with Top 10 players for each Lichess Variant
+/// Create a Screen with Top 10 players for each variant
 class const LeaderboardScreen({super.key}) extends StatelessWidget {
   static Route<dynamic> buildRoute() {
     return buildScreenRoute(screen: const LeaderboardScreen());
@@ -39,19 +39,7 @@ class const _Body() extends ConsumerWidget {
     return leaderboard.when(
       data: (data) {
         final List<Widget> list = [
-          _Leaderboard(data.bullet, Perf.bullet),
-          _Leaderboard(data.blitz, Perf.blitz),
-          _Leaderboard(data.rapid, Perf.rapid),
-          _Leaderboard(data.classical, Perf.classical),
-          _Leaderboard(data.ultrabullet, Perf.ultraBullet),
-          _Leaderboard(data.crazyhouse, Perf.crazyhouse),
-          _Leaderboard(data.chess960, Perf.chess960),
-          _Leaderboard(data.kingOfThehill, Perf.kingOfTheHill),
-          _Leaderboard(data.threeCheck, Perf.threeCheck),
-          _Leaderboard(data.atomic, Perf.atomic),
-          _Leaderboard(data.horde, Perf.horde),
-          _Leaderboard(data.antichess, Perf.antichess),
-          _Leaderboard(data.racingKings, Perf.racingKings),
+          for (final perf in data.keys) _Leaderboard(data[perf]!.unlockView, perf),
         ];
 
         return SingleChildScrollView(
@@ -111,7 +99,7 @@ class const _Progress(final int rating, final int progress) extends StatelessWid
         Text(rating.toString(), maxLines: 1),
         const SizedBox(width: 5),
         Icon(
-          progress > 0 ? LichessIcons.arrow_full_upperright : LichessIcons.arrow_full_lowerright,
+          progress > 0 ? LichessIcons.upRight : LichessIcons.downRight,
           size: 16,
           color: progress > 0 ? context.lichessColors.green : context.lichessColors.red,
         ),

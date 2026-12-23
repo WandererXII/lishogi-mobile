@@ -69,7 +69,7 @@ dropped, so keep it cheap:
 - Screens that don't scroll (board screens) pass `extendBodyBehindAppBar: false` to
   `PlatformScaffold`, with a glass `BottomBar` below the content.
 - A list with pinned slivers (sticky headers) also uses `extendBodyBehindAppBar: false`, with the
-  headers painting the bar background (`broadcast_list_screen.dart`).
+  headers painting the bar background.
 - Pull to refresh: `HapticRefreshIndicator`, never `RefreshIndicator`.
 
 ## Package caveats (shared widgets)

@@ -4,7 +4,7 @@ import 'dart:ui' show Locale;
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:json_annotation/json_annotation.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:logging/logging.dart';
 
 final _logger = Logger('JsonUtils');
@@ -66,35 +66,26 @@ class const LocaleConverter() implements JsonConverter<Locale?, Map<String, dyna
   }
 }
 
-extension UciExtension on Pick {
-  /// Matches a UciCharPair from a string.
-  UciCharPair asUciCharPairOrThrow() {
+extension UsiExtension on Pick {
+  /// Matches a UsiCharPair from a string.
+  UsiCharPair asUsiCharPairOrThrow() {
     final value = required().asStringOrThrow();
-    return UciCharPair.fromStringId(value);
+    return UsiCharPair.fromStringId(value);
   }
 
-  UciCharPair? asUciCharPairOrNull() {
+  UsiCharPair? asUsiCharPairOrNull() {
     if (value == null) return null;
     try {
-      return asUciCharPairOrThrow();
+      return asUsiCharPairOrThrow();
     } catch (_) {
       return null;
     }
   }
 
-  /// Matches a UciPath from a string.
-  UciPath asUciPathOrThrow() {
+  /// Matches a UsiPath from a string.
+  UsiPath asUsiPathOrThrow() {
     final value = required().asStringOrThrow();
-    return UciPath(value);
-  }
-
-  UciPath? asUciPathOrNull() {
-    if (value == null) return null;
-    try {
-      return asUciPathOrThrow();
-    } catch (_) {
-      return null;
-    }
+    return UsiPath(value);
   }
 }
 
@@ -178,6 +169,7 @@ extension TimeExtension on Pick {
     throw PickException.fromPick(this, "can't be casted to Duration");
   }
 
+  /// Matches a Duration from centiseconds
   Duration? asDurationFromCentiSecondsOrNull() {
     if (value == null) return null;
     try {

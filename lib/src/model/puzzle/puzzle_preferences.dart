@@ -1,7 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
@@ -80,12 +79,11 @@ const kFixedOfflineQueueLength = kServerPuzzleBatchCap;
 
 /// Whether the configurable offline-queue size ([PuzzlePrefs.nbOfflinePuzzles]) applies to [angle].
 /// Where it doesn't, the queue stays at [kFixedOfflineQueueLength].
-bool isConfigurableOfflineQueueAngle(PuzzleAngle angle) =>
-    angle == const PuzzleTheme(PuzzleThemeKey.mix);
+bool isConfigurableOfflineQueueAngle(PuzzleThemeKey angle) => angle == PuzzleThemeKey.mix;
 
 /// The offline-queue length for [angle]: the configurable [nbOfflinePuzzles] where
 /// [isConfigurableOfflineQueueAngle] allows it, otherwise the fixed [kFixedOfflineQueueLength].
-int offlineQueueLengthForAngle(PuzzleAngle angle, int nbOfflinePuzzles) =>
+int offlineQueueLengthForAngle(PuzzleThemeKey angle, int nbOfflinePuzzles) =>
     isConfigurableOfflineQueueAngle(angle) ? nbOfflinePuzzles : kFixedOfflineQueueLength;
 
 @Freezed(fromJson: true, toJson: true)
@@ -94,9 +92,7 @@ sealed class PuzzlePrefs with _$PuzzlePrefs implements Serializable {
     required UserId? id,
     required PuzzleDifficulty difficulty,
 
-    /// If `true`, will show next puzzle after successful completion. This has
-    /// no effect on puzzle streaks, which always show next puzzle. Defaults to
-    /// `false`.
+    /// If `true`, will show next puzzle after successful completion. Defaults to `false`.
     @Default(false) bool autoNext,
 
     /// If `true`, the puzzle will be rated for logged in users.

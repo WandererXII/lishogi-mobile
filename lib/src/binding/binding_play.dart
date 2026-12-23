@@ -1,8 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/foundation.dart';
-import 'package:lichess_mobile/firebase_options.dart';
-import 'package:lichess_mobile/firebase_options_dev.dart' as firebase_dev;
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/binding/crashlytics.dart';
 
@@ -12,18 +10,17 @@ class PlayLichessBinding() extends LichessBindingBase {
     return LichessBinding.ensureInitialized(() => PlayLichessBinding());
   }
 
+  /// The options of the Firebase project, null as long as Lishogi has none.
+  static const FirebaseOptions? _firebaseOptions = null;
+
+  @override
+  bool get hasFirebase => _firebaseOptions != null;
+
   @override
   Future<void> initializeFirebase() async {
-    // Debug builds use the lichess-dev Firebase project, while release and profile builds use
-    // the production Firebase project. As a result, debug builds cannot receive FCM notifications
-    // from lichess.org.
-    //
-    // To test notifications, target a server configured to use the lichess-dev Firebase project,
-    // such as lichess.dev or preview.lichess.app.
-    final options = kDebugMode
-        ? firebase_dev.DefaultFirebaseOptions.currentPlatform
-        : DefaultFirebaseOptions.currentPlatform;
-    await Firebase.initializeApp(options: options);
+    if (!hasFirebase) return;
+
+    await Firebase.initializeApp(options: _firebaseOptions);
 
     if (kReleaseMode) {
       FlutterError.onError = firebaseCrashlytics.recordFlutterFatalError;
@@ -39,5 +36,6 @@ class PlayLichessBinding() extends LichessBindingBase {
   }
 
   @override
-  Crashlytics get firebaseCrashlytics => PlayCrashlytics(FirebaseCrashlytics.instance);
+  Crashlytics get firebaseCrashlytics =>
+      hasFirebase ? PlayCrashlytics(FirebaseCrashlytics.instance) : const NoOpCrashlytics();
 }

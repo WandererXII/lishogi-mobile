@@ -1,11 +1,10 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 
 part 'ongoing_game.freezed.dart';
@@ -16,19 +15,20 @@ sealed class const OngoingGame._() with _$OngoingGame {
     required GameId id,
     required GameFullId fullId,
     required Side orientation,
-    required String fen,
+    required String sfen,
     required Perf perf,
-    required Speed speed,
     required Variant variant,
     LightUser? opponent,
     required bool isMyTurn,
     int? opponentRating,
     int? opponentAiLevel,
-    Move? lastMove,
+    String? opponentAiCode,
+    MoveOrDrop? lastMove,
     int? secondsLeft,
   }) = _OngoingGame;
 
-  bool get isRealTime => speed != Speed.correspondence;
+  /// Whether the game has a clock, which its perf tells for the standard variant.
+  bool get isRealTime => perf != Perf.correspondence;
 
   factory fromServerJson(Map<String, dynamic> json) {
     return _ongoingGameFromPick(pick(json).required());
@@ -51,14 +51,15 @@ OngoingGame _ongoingGameFromPick(RequiredPick pick) {
     id: GameId(pick('gameId').asStringOrThrow()),
     fullId: GameFullId(pick('fullId').asStringOrThrow()),
     orientation: pick('color').asSideOrThrow(),
-    fen: pick('fen').asStringOrThrow(),
-    lastMove: pick('lastMove').asUciMoveOrNull(),
+    sfen: pick('sfen').asStringOrThrow(),
+    // Empty before the first move.
+    lastMove: pick('lastMove').asUsiMoveOrNull(),
     perf: pick('perf').asPerfOrThrow(),
-    speed: pick('speed').asSpeedOrThrow(),
     variant: pick('variant').asVariantOrThrow(),
     opponent: pick('opponent').asLightUserOrNull(),
     opponentRating: pick('opponent', 'rating').asIntOrNull(),
-    opponentAiLevel: pick('opponent', 'aiLevel').asIntOrNull(),
+    opponentAiLevel: pick('opponent', 'ai').asIntOrNull(),
+    opponentAiCode: pick('opponent', 'aiCode').asStringOrNull(),
     secondsLeft: pick('secondsLeft').asIntOrNull(),
     isMyTurn: pick('isMyTurn').asBoolOrThrow(),
   );

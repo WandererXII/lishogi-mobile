@@ -8,6 +8,7 @@ import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
+import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/lobby/lobby_repository.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -93,6 +94,9 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
       }
     }
 
+    // The user can cancel before the seek is sent: it must not be created then.
+    if (completer.isCompleted) return await completer.future;
+
     try {
       await LobbyRepository(lichessClient).createSeek(actualSeek, sri: sri);
     } catch (e, st) {
@@ -144,10 +148,8 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
     try {
       final socketPool = ref.read(socketPoolProvider);
       final socketClient = socketPool.open(
-        Uri(
-          path: '/challenge/${challenge.id}/socket/v5',
-          queryParameters: {'v': challenge.socketVersion.toString()},
-        ),
+        Uri(path: '/challenge/${challenge.id}/socket/v5'),
+        version: challenge.socketVersion,
       );
 
       _challengeConnection = (
@@ -166,10 +168,14 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
           if (event.topic == 'reload') {
             try {
               final updatedChallenge = await challengeRepository.show(challenge.id);
-              if (updatedChallenge.gameFullId != null) {
-                completer.complete(
-                  ChallengeResponseAccepted(gameFullId: updatedChallenge.gameFullId!),
-                );
+              if (completer.isCompleted) return;
+              if (updatedChallenge.status == ChallengeStatus.accepted) {
+                // The game has the id of the challenge.
+                final gameFullId =
+                    updatedChallenge.gameFullId ??
+                    await ref.read(gameRepositoryProvider).getFullId(GameId(challenge.id.value));
+                if (completer.isCompleted) return;
+                completer.complete(ChallengeResponseAccepted(gameFullId: gameFullId));
               } else if (updatedChallenge.status == ChallengeStatus.declined) {
                 completer.complete(
                   ChallengeResponseDeclined(
@@ -221,10 +227,8 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
 
       final socketPool = ref.read(socketPoolProvider);
       final socketClient = socketPool.open(
-        Uri(
-          path: '/challenge/${challenge.id}/socket/v5',
-          queryParameters: {'v': challenge.socketVersion.toString()},
-        ),
+        Uri(path: '/challenge/${challenge.id}/socket/v5'),
+        version: challenge.socketVersion,
       );
 
       _correspondenceChallengeConnection = (
@@ -276,14 +280,10 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
   Future<void> cancelSeek() async {
     if (_lobbyConnection == null) return;
     _log.info('Cancelling game creation');
-    try {
-      await LobbyRepository(lichessClient).cancelSeek(sri: sri);
-      if (_lobbyConnection != null && _lobbyConnection!.$2.isCompleted == false) {
-        _lobbyConnection!.$2.complete(const GameSeekCancelled());
-      }
-    } catch (e, st) {
-      _log.warning('Failed to cancel seek: $e', e, st);
-      rethrow;
+    // Nothing to cancel on a socket that is down: the server drops the hook of a socket that left.
+    ref.read(socketPoolProvider).currentClient.send('cancel', null, noRetry: true);
+    if (_lobbyConnection?.$2 case final completer? when !completer.isCompleted) {
+      completer.complete(const GameSeekCancelled());
     }
   }
 

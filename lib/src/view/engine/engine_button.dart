@@ -3,10 +3,8 @@ import 'dart:math' as math;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
-import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine_repository.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
@@ -26,10 +24,9 @@ class const EngineButton({
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(engineEvaluationPreferencesProvider);
-    final (:engine, :engineSpec, eval: localEval, :isComputing, currentWork: _) = ref.watch(
+    final (:engine, eval: localEval, :isComputing, currentWork: _) = ref.watch(
       engineEvaluationProvider(filters),
     );
-    final chosenExternalEngine = ref.watch(chosenExternalEngineProvider(filters.context));
     final eval = pickBestClientEval(localEval: localEval, savedEval: savedEval);
 
     final colorScheme = ColorScheme.of(context);
@@ -51,8 +48,6 @@ class const EngineButton({
 
     final badge = !prefs.isEnabled
         ? null
-        : engineSpec is ExternalEngineSpec
-        ? 'EXT'
         : eval is CloudEval
         ? 'CLOUD'
         : null;
@@ -101,7 +96,9 @@ class const EngineButton({
                               _ =>
                                 eval?.depth != null
                                     ? Text('${math.min(99, eval!.depth)}', style: iconTextStyle)
-                                    : loadingIndicator,
+                                    : isComputing
+                                    ? loadingIndicator
+                                    : Text('-', style: iconTextStyle),
                             }
                     : const SizedBox.shrink(),
               ),
@@ -111,10 +108,6 @@ class const EngineButton({
       ),
     );
 
-    final engineLabel =
-        engineShortLabel(engine?.value, spec: engineSpec) ??
-        chosenExternalEngine?.shortName ??
-        prefs.enginePref.shortLabel;
     final engineLabelStyle = TextStyle(fontSize: 10, fontWeight: FontWeight.w700, color: textColor);
 
     return PlatformPopover(
@@ -134,11 +127,7 @@ class const EngineButton({
                 spacing: 6.0,
                 children: [
                   chip,
-                  // The net size goes on its own line, to keep the capsule narrow.
-                  Text(
-                    engineLabel.replaceFirst(' $lightNetSizeMB', '\n$lightNetSizeMB'),
-                    style: engineLabelStyle.copyWith(height: 1.1),
-                  ),
+                  Text(kEngineShortName, style: engineLabelStyle.copyWith(height: 1.1)),
                 ],
               ),
             )
@@ -152,7 +141,7 @@ class const EngineButton({
                   onLongPress: showPopover,
                   icon: chip,
                 ),
-                Positioned(bottom: -6, child: Text(engineLabel, style: engineLabelStyle)),
+                Positioned(bottom: -6, child: Text(kEngineShortName, style: engineLabelStyle)),
               ],
             ),
     );
@@ -340,7 +329,7 @@ class const _EnginePopup({
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (:engine, :engineSpec, currentWork: work, eval: localEval, :isComputing) = ref.watch(
+    final (engine: _, currentWork: work, eval: localEval, :isComputing) = ref.watch(
       engineEvaluationProvider(filters),
     );
     final bool canGoDeeper =
@@ -365,19 +354,13 @@ class const _EnginePopup({
 
     final knps = isComputing ? ', ${localEval?.knps.round()}kn/s' : '';
 
-    final externalEngine = switch (engineSpec) {
-      ExternalEngineSpec(:final engine) => engine,
-      null => ref.watch(chosenExternalEngineProvider(filters.context)),
-      _ => null,
-    };
-    final displayName = externalEngine?.name ?? engineDisplayName(engine?.value, spec: engineSpec);
-
     return ListTile(
       contentPadding: const EdgeInsets.only(left: 16.0),
-      leading: externalEngine != null
-          ? const Icon(Icons.computer, size: 44)
-          : Image.asset('assets/images/stockfish/icon.webp', width: 44, height: 44),
-      title: Text(displayName),
+      leading: CustomPaint(
+        size: const Size.square(36),
+        painter: MicroChipPainter(ColorScheme.of(context).primary),
+      ),
+      title: const Text(kEngineDisplayName),
       subtitle: currentEval != null ? Text(context.l10n.depthX('${currentEval.depth}$knps')) : null,
       trailing: canGoDeeper
           ? IconButton(

@@ -1,9 +1,7 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
-import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level_state.dart';
 import 'package:lichess_mobile/src/model/learn/learn_progress.dart';
@@ -16,14 +14,16 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/learn/learn_screen.dart';
 import 'package:lichess_mobile/src/view/settings/sound_toggle_button.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/glass_modal.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 /// Plays the levels of a learn stage.
 class const LearnStageScreen({required final LearnStage stage, super.key}) extends ConsumerWidget {
@@ -59,16 +59,17 @@ class const _Body({required final LearnStage stage}) extends ConsumerStatefulWid
 }
 
 class _BodyState() extends ConsumerState<_Body> {
-  late final ChessboardController _boardController;
+  late final ShogiboardController _boardController;
 
   @override
   void initState() {
     super.initState();
     final provider = learnStageControllerProvider(widget.stage);
-    _boardController = ChessboardController(game: _gameData(ref.read(provider).level));
+    _boardController = ShogiboardController(game: _gameData(ref.read(provider).level));
     ref.listenManual(provider.select((s) => s.level), (prev, level) {
       // A new level replaces the position without animation.
-      final isNewLevel = prev?.level != level.level || level.nbMoves < (prev?.nbMoves ?? 0);
+      final isNewLevel =
+          prev?.level != level.level || level.moves.length < (prev?.moves.length ?? 0);
       _boardController.updatePosition(_gameData(level), animate: !isNewLevel, resetPremove: true);
     });
   }
@@ -80,14 +81,16 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 
   GameData _gameData(LearnLevelState level) => GameData(
-    fen: level.displayFen,
+    rule: level.position.rule,
+    sfen: level.displayPosition.sfen,
     playerSide: level.isPlayerTurn
-        ? (level.level.color == Side.white ? PlayerSide.white : PlayerSide.black)
+        ? (level.level.side == Side.sente ? PlayerSide.sente : PlayerSide.gote)
         : PlayerSide.none,
-    sideToMove: level.position.turn,
-    validMoves: level.playerDests,
+    sideToMove: level.level.side,
+    validMoves: level.playerMoveDests,
+    validDrops: level.playerDropDests,
     lastMove: level.lastMove,
-    kingSquareInCheck: level.checkSquare,
+    checks: level.checks,
   );
 
   @override
@@ -95,58 +98,25 @@ class _BodyState() extends ConsumerState<_Body> {
     final provider = learnStageControllerProvider(widget.stage);
     final state = ref.watch(provider);
     final controller = ref.read(provider.notifier);
-    final boardPrefs = ref.watch(boardPreferencesProvider);
 
     return Stack(
       children: [
         SafeArea(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              final isTablet = isTabletOrLarger(context);
-              final isLandscape = constraints.biggest.aspectRatio > 1;
-              // Like the analysis board, the board never spans the whole screen width.
-              final boardPadding = isTablet || isLandscape
-                  ? const EdgeInsets.all(kTabletBoardTableSidePadding)
-                  : isShortVerticalScreen(context)
-                  ? const EdgeInsets.symmetric(horizontal: kShortScreenBoardSideMargin)
-                  : const EdgeInsets.symmetric(horizontal: kPhoneBoardSideMargin);
-              final boardSize = constraints.biggest.shortestSide - boardPadding.horizontal;
-
-              final settings = boardPrefs
-                  .toBoardSettings(Variant.standard, appBrightness: Theme.of(context).brightness)
-                  .copyWith(
-                    enablePremoves: false,
-                    autoQueenPromotion: false,
-                    borderRadius: Styles.boardBorderRadius,
-                    boxShadow: boardShadows,
-                  );
-
-              final board = _LearnBoard(
-                size: boardSize,
-                level: state.level,
-                controller: _boardController,
-                settings: settings,
-                onMove: (move) {
-                  if (move is NormalMove) controller.onUserMove(move);
-                },
-              );
-
-              final table = _Table(state: state);
-
-              return isLandscape
-                  ? Row(
-                      children: [
-                        Padding(padding: boardPadding, child: board),
-                        Expanded(child: table),
-                      ],
-                    )
-                  : Column(
-                      children: [
-                        Padding(padding: boardPadding, child: board),
-                        Expanded(child: table),
-                      ],
-                    );
-            },
+          child: BoardTableLayout(
+            minBottomHeight: 160.0,
+            boardBuilder: (layout) => _LearnBoard(
+              layout: layout,
+              level: state.level,
+              controller: _boardController,
+              settings: ref
+                  .watchBoardSettings(context)
+                  .forPlay(context)
+                  .copyWith(enablePremoves: false),
+              onMove: controller.onUserMove,
+              onTextTapped: controller.onTextTapped,
+            ),
+            bottom: _Table(state: state),
+            side: _Table(state: state),
           ),
         ),
         if (state.starting)
@@ -161,88 +131,112 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 }
 
-/// The board, with the apples and hints of the level.
+/// The board, with the stars and hints of the level.
 class const _LearnBoard({
-  required final double size,
+  required final BoardLayout layout,
   required final LearnLevelState level,
-  required final ChessboardController controller,
-  required final ChessboardSettings settings,
-  required final void Function(Move move) onMove,
+  required final ShogiboardController controller,
+  required final ShogiboardSettings settings,
+  required final void Function(MoveOrDrop move) onMove,
+  required final VoidCallback onTextTapped,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final orientation = level.level.color;
-    final borderWidth = settings.border?.width ?? 0.0;
-    final squareSize = (size - borderWidth * 2) / 8;
+    final text = level.isPlaying ? level.level.text : null;
 
-    Offset squareOffset(Square square) {
-      final x = orientation == Side.white ? square.file : 7 - square.file;
-      final y = orientation == Side.white ? 7 - square.rank : square.rank;
-      return Offset(borderWidth + x * squareSize, borderWidth + y * squareSize);
-    }
-
-    final highlightedRank = level.level.highlightedRank;
-    final threat = level.threatSquare;
-
-    return SizedBox.square(
-      dimension: size,
-      child: Stack(
-        children: [
-          BoardWidget(
-            size: size,
-            orientation: orientation,
-            controller: controller,
-            settings: settings,
-            onMove: (move, {viaDragAndDrop}) => onMove(move),
-            shapes: {
-              ...level.shapes.map(_toBoardShape),
-              for (final apple in level.apples)
-                CustomShape(orig: apple, scale: 0.8, child: const _Apple()),
-            },
-            annotations: threat != null
-                ? {threat: const Annotation(symbol: '!', color: LichessColors.red)}
-                : const {},
-          ),
-          if (highlightedRank != null)
-            Positioned(
-              left: borderWidth,
-              top: squareOffset(Square.fromCoords(File.a, Rank.values[highlightedRank - 1])).dy,
-              width: squareSize * 8,
-              height: squareSize,
-              child: IgnorePointer(
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: Border.all(color: LichessColors.green, width: 3.0),
-                    color: LichessColors.green.withValues(alpha: 0.15),
+    return BoardWidget(
+      layout: layout,
+      orientation: level.level.side,
+      controller: controller,
+      settings: settings,
+      onMove: (move, {viaDragAndDrop}) => onMove(move),
+      shapes: {
+        for (final square in level.highlights)
+          CustomShape(orig: square, child: const _SquareHighlight()),
+        for (final star in level.obstacles)
+          CustomShape(orig: star, scale: 0.8, child: const _Star()),
+        for (final shape in level.shapes) ?_toBoardShape(shape),
+      },
+      handHighlights: {
+        for (final shape in level.shapes)
+          if (shape.orig case LearnHandPiece(:final role))
+            Piece(side: level.level.side, role: role): _brushColor(shape.brush),
+      },
+      boardOverlay: text != null
+          ? GestureDetector(
+              onTap: onTextTapped,
+              child: Card(
+                child: Padding(
+                  padding: Styles.bodyPadding,
+                  child: Column(
+                    mainAxisSize: .min,
+                    spacing: 16.0,
+                    children: [
+                      Text(text(context.l10n), textAlign: .center),
+                      FilledButton(onPressed: onTextTapped, child: Text(context.l10n.learnNext)),
+                    ],
                   ),
                 ),
               ),
-            ),
-        ],
-      ),
+            )
+          : null,
     );
   }
 }
 
-Shape _toBoardShape(LearnShape shape) {
-  final color = switch (shape.brush) {
-    LearnBrush.green => ShapeColor.green.color,
-    LearnBrush.paleGreen => ShapeColor.green.color.withValues(alpha: 0.4),
-    LearnBrush.red => ShapeColor.red.color,
-    LearnBrush.yellow => ShapeColor.yellow.color,
-    LearnBrush.blue => ShapeColor.blue.color,
+Color _brushColor(LearnBrush brush) => switch (brush) {
+  .green => ShapeColor.green.color,
+  .red => ShapeColor.red.color,
+};
+
+/// The shape to draw on the board, if [shape] is not only about a piece in hand.
+///
+/// The destination of a drop is circled, the piece in hand is highlighted next to the board.
+Shape? _toBoardShape(LearnShape shape) {
+  final color = _brushColor(shape.brush);
+  return switch (shape) {
+    LearnShape(orig: LearnSquare(:final square), :final label?) => CustomShape(
+      orig: square,
+      child: _Label(label),
+    ),
+    LearnShape(orig: LearnSquare(:final square), :final dest?) => Arrow(
+      color: color,
+      orig: square,
+      dest: dest,
+    ),
+    LearnShape(orig: LearnSquare(:final square)) => Circle(color: color, orig: square),
+    LearnShape(orig: LearnHandPiece(), :final dest?) => Circle(color: color, orig: dest),
+    LearnShape(orig: LearnHandPiece()) => null,
   };
-  final dest = shape.dest;
-  return dest != null
-      ? Arrow(color: color, orig: shape.orig, dest: dest)
-      : Circle(color: color, orig: shape.orig);
+}
+
+/// Emphasizes a square of the board.
+class const _SquareHighlight() extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) =>
+      ColoredBox(color: LichessColors.green.withValues(alpha: 0.35));
+}
+
+/// A short text over a square.
+class const _Label(final String text) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => FittedBox(
+    child: Text(
+      text,
+      style: const TextStyle(
+        color: LichessColors.green,
+        fontWeight: .bold,
+        shadows: [Shadow(color: Colors.white, blurRadius: 3.0)],
+      ),
+    ),
+  );
 }
 
 /// A star to collect.
 ///
 /// Scaled to the box the board gives it, so it must stay `const`: [CustomShape] compares its child
 /// by equality to decide whether the shape layer changed.
-class const _Apple() extends StatelessWidget {
+class const _Star() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const FittedBox(
@@ -267,7 +261,7 @@ class const _Table({required final LearnStageState state}) extends ConsumerWidge
     final progress = ref.watch(learnProgressProvider).value ?? LearnProgress.empty;
 
     final Widget result;
-    if (level.failed) {
+    if (level.isFailed) {
       result = Column(
         children: [
           Text(
@@ -283,7 +277,7 @@ class const _Table({required final LearnStageState state}) extends ConsumerWidge
           ),
         ],
       );
-    } else if (level.completed) {
+    } else if (level.isCompleted) {
       result = Column(
         children: [
           Text(
@@ -292,10 +286,7 @@ class const _Table({required final LearnStageState state}) extends ConsumerWidge
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 12.0),
-          if (level.level.nextButton)
-            FilledButton(onPressed: controller.next, child: Text(l10n.learnNext))
-          else
-            LearnStars(rank: learnLevelRank(level.level, level.score), size: 32.0),
+          LearnStars(level.score!, size: 32.0),
         ],
       );
     } else {
@@ -306,15 +297,6 @@ class const _Table({required final LearnStageState state}) extends ConsumerWidge
             style: Styles.callout.copyWith(fontSize: 18.0),
             textAlign: TextAlign.center,
           ),
-          if (level.level.explainPromotion && _isPawnAboutToPromote(level)) ...[
-            const SizedBox(height: 12.0),
-            Text(l10n.learnPawnPromotion, style: Styles.title),
-            Text(
-              '${l10n.learnYourPawnReachedTheEndOfTheBoard} '
-              '${l10n.learnItNowPromotesToAStrongerPiece} ${l10n.learnSelectThePieceYouWant}',
-              textAlign: TextAlign.center,
-            ),
-          ],
         ],
       );
     }
@@ -338,7 +320,7 @@ class const _Table({required final LearnStageState state}) extends ConsumerWidge
         AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: KeyedSubtree(
-            key: ValueKey((state.levelIndex, level.failed, level.completed)),
+            key: ValueKey((state.levelIndex, level.isFailed, level.isCompleted)),
             child: result,
           ),
         ),
@@ -348,25 +330,17 @@ class const _Table({required final LearnStageState state}) extends ConsumerWidge
           spacing: 8.0,
           runSpacing: 8.0,
           children: [
-            for (final (index, lvl) in state.stage.levels.indexed)
+            for (final index in Iterable<int>.generate(state.stage.levels.length))
               _LevelChip(
                 number: index + 1,
                 isCurrent: index == state.levelIndex,
-                rank: progress.levelScore(state.stage, index) > 0
-                    ? learnLevelRank(lvl, progress.levelScore(state.stage, index))
-                    : null,
+                stars: progress.levelScore(state.stage, index),
                 onTap: () => controller.goToLevel(index),
               ),
           ],
         ),
       ],
     );
-  }
-
-  bool _isPawnAboutToPromote(LearnLevelState level) {
-    final color = level.level.color;
-    final seventh = SquareSet.fromRank(color == Side.white ? Rank.seventh : Rank.second);
-    return level.position.board.piecesOf(color, Role.pawn).isIntersected(seventh);
   }
 }
 
@@ -390,7 +364,9 @@ String _congrats(AppLocalizations l10n, int levelIndex) {
 class const _LevelChip({
   required final int number,
   required final bool isCurrent,
-  required final LearnRank? rank,
+
+  /// The stars won, 0 if the level is not completed.
+  required final int stars,
   required final VoidCallback onTap,
 }) extends StatelessWidget {
   @override
@@ -399,7 +375,7 @@ class const _LevelChip({
     return Material(
       color: isCurrent
           ? colorScheme.primaryContainer
-          : rank != null
+          : stars > 0
           ? colorScheme.secondaryContainer
           : colorScheme.surfaceContainerHighest,
       shape: const StadiumBorder(),
@@ -412,10 +388,7 @@ class const _LevelChip({
             padding: const EdgeInsets.symmetric(horizontal: 10.0),
             child: Center(
               widthFactor: 1.0,
-              child: switch (rank) {
-                final rank? => LearnStars(rank: rank, size: 14.0),
-                null => Text('$number'),
-              },
+              child: stars > 0 ? LearnStars(stars, size: 14.0) : Text('$number'),
             ),
           ),
         ),
@@ -507,7 +480,7 @@ class const _StageComplete({required final LearnStage stage}) extends ConsumerWi
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        LearnStars(rank: learnStageRank(stage, progress.stageScores(stage)), size: 48.0),
+        LearnStars(learnStageStars(progress.stageScores(stage)), size: 48.0),
         const SizedBox(height: 16.0),
         Text(l10n.learnStageXComplete('${stageIndex + 1}'), style: Styles.title),
         const SizedBox(height: 8.0),
@@ -521,7 +494,7 @@ class const _StageComplete({required final LearnStage stage}) extends ConsumerWi
                 Navigator.of(context).pushReplacement(LearnStageScreen.buildRoute(next)),
             icon: const Icon(Icons.chevron_right),
             iconAlignment: IconAlignment.end,
-            label: Text(l10n.learnNextX(next.title(l10n))),
+            label: Text('${l10n.learnNext}: ${next.title(l10n)}'),
           ),
         const SizedBox(height: 8.0),
         OutlinedButton.icon(

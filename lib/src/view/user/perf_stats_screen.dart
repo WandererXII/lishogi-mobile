@@ -1,7 +1,7 @@
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
@@ -68,7 +68,7 @@ class const _Title({required final User user, required final Perf perf}) extends
   Widget build(BuildContext context) {
     final allPerfs = Perf.values
         .where((element) {
-          if ([perf, Perf.storm, Perf.streak, Perf.fromPosition].contains(element)) {
+          if ([perf, Perf.storm].contains(element)) {
             return false;
           }
           final p = user.perfs[element];
@@ -493,7 +493,7 @@ class _ExpandableCardState() extends State<_ExpandableCard> {
                 onPressed: () => setState(() => _expanded = !_expanded),
                 iconAlignment: .end,
                 icon: Icon(_expanded ? Icons.expand_less : Icons.expand_more),
-                label: Text(_expanded ? context.l10n.less : context.l10n.more),
+                label: Text(_expanded ? context.l10n.mobileLess : context.l10n.more),
               ),
             ),
           ],
@@ -664,7 +664,7 @@ class const _GameListWidget({
                 Navigator.of(context).pushHidingTabBar(
                   AnalysisScreen.buildRoute(
                     AnalysisOptions.archivedGame(
-                      orientation: user.id == gameData.white.user?.id ? Side.white : Side.black,
+                      orientation: user.id == gameData.sente.user?.id ? Side.sente : Side.gote,
                       gameId: gameData.id,
                       initialMoveCursor: 0,
                     ),

@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
@@ -21,15 +21,15 @@ abstract class const OverTheBoardGame._()
   factory fromJson(Map<String, dynamic> json) => _$OverTheBoardGameFromJson(json);
 
   @override
-  Player get white => Player(
+  Player get sente => Player(
     onGame: true,
-    user: LightUser(id: UserId(Side.white.name), name: Side.white.name.capitalize()),
+    user: LightUser(id: UserId(Side.sente.name), name: Side.sente.name.capitalize()),
   );
 
   @override
-  Player get black => Player(
+  Player get gote => Player(
     onGame: true,
-    user: LightUser(id: UserId(Side.black.name), name: Side.black.name.capitalize()),
+    user: LightUser(id: UserId(Side.gote.name), name: Side.gote.name.capitalize()),
   );
 
   @override
@@ -38,19 +38,18 @@ abstract class const OverTheBoardGame._()
   @override
   IList<ExternalEval>? get evals => null;
 
-  bool get abortable => playable && lastPosition.fullmoves <= 1;
+  bool get abortable => playable && !bothPlayersHavePlayed;
 
   bool get resignable => playable && !abortable;
-  bool get drawable => playable && lastPosition.fullmoves >= 2;
+  bool get drawable => playable && bothPlayersHavePlayed;
 
   @Assert('steps.isNotEmpty')
   factory({
     required StringId id,
     @JsonKey(fromJson: stepsFromJson, toJson: stepsToJson) required IList<GameStep> steps,
     required GameMeta meta,
-    required String? initialFen,
+    required String? initialSfen,
     required GameStatus status,
     Side? winner,
-    bool? isThreefoldRepetition,
   }) = _OverTheBoardGame;
 }

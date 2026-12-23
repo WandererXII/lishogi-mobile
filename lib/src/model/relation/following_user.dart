@@ -1,6 +1,5 @@
 import 'package:deep_pick/deep_pick.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 
 part 'following_user.freezed.dart';
@@ -13,18 +12,8 @@ sealed class FollowingUser with _$FollowingUser {
 }
 
 FollowingUser _$FollowingUserFromPick(RequiredPick pick) {
-  final name = pick('name').asStringOrThrow();
-  final id = name.toLowerCase();
-
   return FollowingUser(
-    user: LightUser(
-      id: UserId(id),
-      name: name,
-      title: pick('title').asStringOrNull(),
-      flair: pick('flair').asStringOrNull(),
-      patronColor: pick('patronColor').asIntOrNull(),
-      isOnline: pick('online').asBoolOrFalse(),
-    ),
+    user: pick.asLightUserOrThrow(),
     seenAt: pick('seenAt').letOrNull((p) => p.asDateTimeOrNull()),
     playing: pick('playing').asBoolOrFalse(),
   );

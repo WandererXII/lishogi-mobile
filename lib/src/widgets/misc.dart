@@ -13,9 +13,9 @@ class const AppBarLichessTitle({super.key, final double iconSize = 24}) extends 
         children: [
           WidgetSpan(
             alignment: .bottom,
-            child: Icon(LichessIcons.logo_lichess, size: iconSize),
+            child: Icon(LichessIcons.logo, size: iconSize),
           ),
-          const TextSpan(text: ' lichess'),
+          const TextSpan(text: ' lishogi'),
           TextSpan(
             text: '.org',
             style: TextStyle(color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.7)),
@@ -77,12 +77,12 @@ class _LichessMessageState() extends State<LichessMessage> {
   }
 
   void _handleTap() {
-    launchUrl(Uri.parse('https://lichess.org/features'));
+    launchUrl(Uri.parse('https://lishogi.org/features'));
   }
 
   @override
   Widget build(BuildContext context) {
-    final trans = context.l10n.xIsAFreeYLibreOpenSourceChessServer('Lichess', context.l10n.really);
+    final trans = context.l10n.xIsAFreeYLibreOpenSourceShogiServer('Lishogi', context.l10n.really);
     final regexp = RegExp(r'''^([^(]*\()([^)]*)(\).*)$''');
     final match = regexp.firstMatch(trans);
     final List<TextSpan> spans = [];

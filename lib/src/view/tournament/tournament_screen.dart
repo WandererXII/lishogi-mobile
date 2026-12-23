@@ -1,19 +1,19 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:dartchess/dartchess.dart' hide File;
+import 'package:dartshogi/dartshogi.dart' hide File;
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/constants.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/game_history.dart';
+import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_controller.dart';
@@ -30,16 +30,15 @@ import 'package:lichess_mobile/src/theme.dart';
 import 'package:lichess_mobile/src/utils/duration.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/utils/lichess_assets.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/auth/sign_in_error.dart';
-import 'package:lichess_mobile/src/view/auth/sign_in_options.dart';
 import 'package:lichess_mobile/src/view/chat/chat_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
+import 'package:lichess_mobile/src/view/tournament/tournament_l10n.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
 import 'package:lichess_mobile/src/view/watch/tv_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -49,7 +48,6 @@ import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
-import 'package:lichess_mobile/src/widgets/network_image.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
 import 'package:lichess_mobile/src/widgets/rich_link_text.dart';
@@ -181,11 +179,17 @@ class const _Body({required final TournamentId id, required final TournamentStat
     // On iOS the app bar actions leave too little room for the title, so it heads the body.
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
     final timeLeft = state.tournament.timeToStart ?? state.tournament.timeToFinish;
-    final showPairingStatus =
-        authUser != null &&
-        state.joined &&
-        state.tournament.isStarted == true &&
-        state.tournament.isFinished != true;
+    final status = authUser == null
+        ? null
+        : state.tournament.isCandidate
+        ? (text: context.l10n.waitingForApproval, color: context.lichessColors.primary)
+        : !state.isWaitingForPairing
+        ? null
+        : state.tournament.pairingsClosed
+        ? (text: context.l10n.tournamentPairingsAreNowClosed, color: context.lichessColors.primary)
+        : (state.tournament.nbActivePlayers ?? state.tournament.nbPlayers) > 1
+        ? (text: context.l10n.standByX(authUser.user.name), color: context.lichessColors.green)
+        : (text: context.l10n.waitingForPlayersToPair, color: context.lichessColors.green);
 
     final standingWidgets = [
       if (state.tournament.teamStanding != null) ...[
@@ -196,7 +200,9 @@ class const _Body({required final TournamentId id, required final TournamentStat
     ];
 
     final tournamentSecondaryInfoWidgets = [
-      if (state.tournament.isStarted != true && state.tournament.isFinished != true)
+      if (!state.tournament.isArena)
+        _Arrangements(state: state)
+      else if (state.tournament.isStarted != true && state.tournament.isFinished != true)
         _TournamentHelp(state: state)
       else if (state.tournament.isFinished == true)
         _TournamentCompleteWidget(state: state)
@@ -204,9 +210,7 @@ class const _Body({required final TournamentId id, required final TournamentStat
         _FeaturedGame(state.tournament.featuredGame!, state.isSpectator),
     ];
 
-    final bottomSheetSpacer = showPairingStatus
-        ? const SizedBox(height: 35)
-        : const SizedBox.shrink();
+    final bottomSheetSpacer = status != null ? const SizedBox(height: 35) : const SizedBox.shrink();
 
     return FocusDetector(
       // Navigation is handled by the route callbacks of the screen state; this covers what they
@@ -241,14 +245,14 @@ class const _Body({required final TournamentId id, required final TournamentStat
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (state.tournament.timeToStart != null)
-                      Text(context.l10n.startingIn, style: const TextStyle(fontSize: 14)),
+                      Text(context.l10n.mobileStartingIn, style: const TextStyle(fontSize: 14)),
                     CountdownClockBuilder(
                       timeLeft: timeLeft.$1,
                       clockUpdatedAt: timeLeft.$2,
                       active: true,
                       tickInterval: const Duration(seconds: 1),
                       builder: (BuildContext context, Duration timeLeft) => Text(
-                        '${timeLeft.toHoursMinutesSeconds()} ',
+                        '${timeLeft.toCountdown(context.l10n)} ',
                         style: const TextStyle(
                           fontSize: 16.0,
                           fontFeatures: [FontFeature.tabularFigures()],
@@ -313,21 +317,17 @@ class const _Body({required final TournamentId id, required final TournamentStat
             },
           ),
         ),
-        bottomSheet: showPairingStatus
+        bottomSheet: status != null
             ? Material(
                 child: Container(
                   height: 35,
                   width: double.infinity,
-                  color: state.tournament.pairingsClosed
-                      ? context.lichessColors.primary
-                      : context.lichessColors.green,
+                  color: status.color,
                   child: Padding(
                     padding: Styles.horizontalBodyPadding,
                     child: Center(
                       child: Text(
-                        state.tournament.pairingsClosed
-                            ? context.l10n.arenaTournamentPairingsAreNowClosed
-                            : context.l10n.standByX(authUser.user.name),
+                        status.text,
                         style: const TextStyle(color: Colors.white),
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -360,24 +360,21 @@ class const _TournamentInfoCard({required final Tournament tournament}) extends 
               const SizedBox(height: 10),
               _Verdicts(tournament.verdicts),
             ],
-            if (!tournament.berserkable) ...[
+            if (tournament.isArena && !tournament.berserkable) ...[
               const SizedBox(height: 10),
               Text.rich(
                 TextSpan(
                   children: [
-                    const WidgetSpan(child: Icon(LichessIcons.body_cut, size: 16)),
+                    const WidgetSpan(child: Icon(LichessIcons.berserk, size: 16)),
                     TextSpan(text: ' ${context.l10n.arenaNoBerserkAllowed}'),
                   ],
                 ),
               ),
             ],
-            if (tournament.description?.trim().isNotEmpty == true ||
-                tournament.payouts?.trim().isNotEmpty == true) ...[
+            if (tournament.description case final description?
+                when description.trim().isNotEmpty) ...[
               const SizedBox(height: 10),
-              _ExpandableDescription(
-                description: tournament.description,
-                payouts: tournament.payouts,
-              ),
+              _ExpandableDescription(description: description),
             ],
           ],
         ),
@@ -416,8 +413,8 @@ class const _TournamentHelp({required final TournamentState state}) extends Stat
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // show a famous chess quote if available
-          if (state.tournament.quote != null)
+          // show a saying about shogi if available
+          if (state.tournament.proverb != null)
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 32.0),
               child: Column(
@@ -432,7 +429,7 @@ class const _TournamentHelp({required final TournamentState state}) extends Stat
                       ),
                     ),
                     child: Text(
-                      state.tournament.quote!.text,
+                      state.tournament.proverb!.japanese,
                       style: const TextStyle(fontStyle: FontStyle.italic),
                     ),
                   ),
@@ -440,7 +437,7 @@ class const _TournamentHelp({required final TournamentState state}) extends Stat
                   Align(
                     alignment: Alignment.centerRight,
                     child: Text(
-                      '\u2014 ${state.tournament.quote!.author}',
+                      state.tournament.proverb!.english,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                   ),
@@ -500,7 +497,7 @@ class const _TournamentHelp({required final TournamentState state}) extends Stat
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(context.l10n.arenaHowArePlayersPaired, style: Styles.sectionTitle),
+                Text(context.l10n.arenaHowDoesPairingWork, style: Styles.sectionTitle),
                 const SizedBox(height: 10),
                 Text(context.l10n.arenaHowDoesPairingWorkAnswer),
               ],
@@ -528,69 +525,7 @@ class const _TournamentHelp({required final TournamentState state}) extends Stat
                 const SizedBox(height: 6),
                 Text(context.l10n.arenaDrawingWithinNbMoves(10)),
                 const SizedBox(height: 6),
-                Text(context.l10n.arenaDrawStreakStandard('30')),
-                const SizedBox(height: 6),
-                Text(context.l10n.arenaDrawStreakVariants),
-                DataTable(
-                  dataRowMinHeight: 40,
-                  dataRowMaxHeight: 70,
-                  columns: [
-                    DataColumn(label: Text(context.l10n.arenaVariant)),
-                    DataColumn(
-                      label: Expanded(
-                        child: Text(
-                          context.l10n.arenaMinimumGameLength,
-                          maxLines: 3,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ),
-                    ),
-                  ],
-                  rows: [
-                    DataRow(
-                      cells: [
-                        DataCell(
-                          Text(
-                            _variantLabels(context, [
-                              Variant.standard,
-                              Variant.chess960,
-                              Variant.horde,
-                            ]),
-                          ),
-                        ),
-                        const DataCell(Text('30')),
-                      ],
-                    ),
-                    DataRow(
-                      cells: [
-                        DataCell(
-                          Text(
-                            _variantLabels(context, [
-                              Variant.antichess,
-                              Variant.crazyhouse,
-                              Variant.kingOfTheHill,
-                            ]),
-                          ),
-                        ),
-                        const DataCell(Text('20')),
-                      ],
-                    ),
-                    DataRow(
-                      cells: [
-                        DataCell(
-                          Text(
-                            _variantLabels(context, [
-                              Variant.threeCheck,
-                              Variant.atomic,
-                              Variant.racingKings,
-                            ]),
-                          ),
-                        ),
-                        const DataCell(Text('10')),
-                      ],
-                    ),
-                  ],
-                ),
+                Text(context.l10n.arenaDrawStreak('30')),
               ],
             ),
           ),
@@ -600,13 +535,7 @@ class const _TournamentHelp({required final TournamentState state}) extends Stat
   }
 }
 
-String _variantLabels(BuildContext context, Iterable<Variant> variants) =>
-    variants.map((variant) => variant.label(context.l10n)).join(', ');
-
-class const _ExpandableDescription({
-  required final String? description,
-  required final String? payouts,
-}) extends ConsumerWidget {
+class const _ExpandableDescription({required final String description}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return ExpansionTile(
@@ -619,38 +548,17 @@ class const _ExpandableDescription({
       expandedCrossAxisAlignment: .start,
       expandedAlignment: .centerLeft,
       children: [
-        if (payouts?.trim().isNotEmpty == true) ...[
-          const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: .start,
-            children: [
-              Semantics(
-                link: true,
-                child: GestureDetector(
-                  onTap: () => ref
-                      .read(appLinksServiceProvider)
-                      .onLinkifyOpen(context, UrlElement('/page/lichess-prizes')),
-                  child: Text('Prizes', style: Styles.linkStyle(context)),
-                ),
-              ),
-              const Text(': '),
-              Expanded(child: Text(payouts!)),
-            ],
-          ),
-        ],
-        if (description?.trim().isNotEmpty == true) ...[
-          MarkdownBody(
-            data: description!,
-            styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
-                .copyWith(a: Styles.linkStyle(context)),
-            softLineBreak: true,
-            onTapLink: (text, url, title) {
-              if (url != null) {
-                ref.read(appLinksServiceProvider).onLinkifyOpen(context, UrlElement(url));
-              }
-            },
-          ),
-        ],
+        MarkdownBody(
+          data: description,
+          styleSheet: MarkdownStyleSheet.fromTheme(Theme.of(context))
+              .copyWith(a: Styles.linkStyle(context)),
+          softLineBreak: true,
+          onTapLink: (text, url, title) {
+            if (url != null) {
+              ref.read(appLinksServiceProvider).onLinkifyOpen(context, UrlElement(url));
+            }
+          },
+        ),
       ],
     );
   }
@@ -675,14 +583,14 @@ class const _TeamStanding(final TournamentState state) extends ConsumerWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          const Padding(
-            padding: EdgeInsets.all(16.0),
-            child: Text('Team Standings', style: Styles.sectionTitle),
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(context.l10n.mobileTeamStandings, style: Styles.sectionTitle),
           ),
           ...teamStanding.map(
             (team) => _TeamStandingTile(
               team: team,
-              teamInfo: teamBattle.teams[team.id],
+              teamName: teamBattle.teams[team.id],
               nbLeaders: teamBattle.nbLeaders,
               tournamentId: state.id,
             ),
@@ -706,7 +614,7 @@ class const _TeamStanding(final TournamentState state) extends ConsumerWidget {
 
 class const _TeamStandingTile({
   required final TeamStanding team,
-  required final TeamInfo? teamInfo,
+  required final String? teamName,
   required final int nbLeaders,
   required final TournamentId tournamentId,
 }) extends ConsumerWidget {
@@ -717,25 +625,10 @@ class const _TeamStandingTile({
       visualDensity: .compact,
       tileColor: team.rank.isEven ? context.lichessTheme.rowEven : context.lichessTheme.rowOdd,
       leading: Text(team.rank.toString().padLeft(2).padRight(3), textAlign: .center),
-      title: Row(
-        children: [
-          Flexible(
-            child: Text(
-              teamInfo?.name ?? team.id.value,
-              style: const TextStyle(fontWeight: .bold),
-              overflow: .ellipsis,
-            ),
-          ),
-          if (teamInfo?.flair != null) ...[
-            const SizedBox(width: 8.0),
-            HttpNetworkImageWidget(
-              lichessFlairSrc(teamInfo!.flair!),
-              errorBuilder: (_, _, _) => kEmptyWidget,
-              width: 16.0,
-              height: 16.0,
-            ),
-          ],
-        ],
+      title: Text(
+        teamName ?? team.id.value,
+        style: const TextStyle(fontWeight: .bold),
+        overflow: .ellipsis,
       ),
       subtitle: team.players.isNotEmpty
           ? Text.rich(
@@ -782,11 +675,13 @@ class const _Standing(final TournamentState state) extends ConsumerWidget {
       clipBehavior: Clip.hardEdge,
       child: Column(
         children: [
-          _StandingControls(state: state),
-          ...List.generate(
-            10,
-            (i) => standing.players.getOrNull(i),
-          ).nonNulls.map((player) => _StandingPlayer(player: player, state: state)),
+          if (state.tournament.isArena) _StandingControls(state: state),
+          // The other formats have only one page, with all the players.
+          for (final player
+              in state.tournament.isArena
+                  ? standing.players.take(kStandingsPageSize)
+                  : standing.players)
+            _StandingPlayer(player: player, state: state),
         ],
       ),
     );
@@ -821,7 +716,7 @@ class const _StandingPlayer({
         children: [
           Visibility.maintain(
             visible: player.sheet.fire,
-            child: Icon(LichessIcons.blitz, size: 15, color: context.lichessColors.brag),
+            child: Icon(LichessIcons.streak, size: 15, color: context.lichessColors.brag),
           ),
           Text(
             player.score.toString().padLeft(2),
@@ -916,10 +811,10 @@ class const _TournamentInfo(final Tournament tournament) extends StatelessWidget
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '${tournament.meta.timeIncrement.display} • ${tournament.meta.perf.label(context.l10n)} • ${context.l10n.nbMinutes(tournament.meta.duration.inMinutes)}',
+                '${tournament.meta.timeControlLabel(context.l10n)} • ${tournament.meta.perf.label(context.l10n)} • ${tournament.meta.durationLabel(context.l10n)}',
               ),
               Text(
-                '${tournament.meta.rated ? context.l10n.rated : context.l10n.casual} • ${context.l10n.arenaArena}',
+                '${tournament.meta.rated ? context.l10n.rated : context.l10n.casual} • ${tournament.meta.format.label}',
               ),
               const SizedBox(height: 5),
             ],
@@ -941,8 +836,12 @@ class const _TeamInfo(final TeamBattleData teamBattle) extends StatelessWidget {
           child: Column(
             crossAxisAlignment: .start,
             children: [
-              Text(context.l10n.teamBattleOfNbTeams(teamBattle.teams.length)),
-              Text(context.l10n.teamNbLeadersPerTeam(teamBattle.nbLeaders)),
+              Text(
+                context.l10n.teamBattleOfXTeamsYLeaders(
+                  teamBattle.teams.length.toString(),
+                  teamBattle.nbLeaders.toString(),
+                ),
+              ),
             ],
           ),
         ),
@@ -995,45 +894,120 @@ class const _Verdicts(final Verdicts verdicts) extends ConsumerWidget {
   }
 }
 
+/// The games to play in a tournament that is not an arena.
+class const _Arrangements({required final TournamentState state}) extends ConsumerWidget {
+  /// Opens the game of [arrangement]: to play it, to watch it, or to look at it afterwards.
+  Future<void> _openGame(
+    BuildContext context,
+    WidgetRef ref,
+    Arrangement arrangement, {
+    required LightUser? player,
+  }) async {
+    final Arrangement(:gameId, :side, :user1, :user2, :isOngoing) = arrangement;
+    if (gameId == null) return;
+    final navigator = Navigator.of(context);
+    final myId = ref.read(authControllerProvider)?.user.id;
+    if (isOngoing && myId != null && (myId == user1 || myId == user2)) {
+      try {
+        final fullId = await ref.read(gameRepositoryProvider).getFullId(gameId);
+        if (!context.mounted) return;
+        navigator.pushHidingTabBar(GameScreen.buildRoute(source: ExistingGameSource(fullId)));
+      } catch (_) {
+        if (!context.mounted) return;
+        showSnackBar(context, 'Could not load the game', type: SnackBarType.error);
+      }
+    } else if (isOngoing && player != null) {
+      navigator.pushHidingTabBar(
+        TvScreen.buildRoute(gameId: gameId, orientation: side ?? Side.sente, user: player),
+      );
+    } else {
+      navigator.pushHidingTabBar(
+        AnalysisScreen.buildRoute(
+          AnalysisOptions.archivedGame(orientation: side ?? Side.sente, gameId: gameId),
+        ),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final arrangements = state.tournament.arrangements;
+    if (arrangements.isEmpty) return const SizedBox.shrink();
+    final players = {
+      for (final player in state.tournament.standing?.players ?? const <StandingPlayer>[])
+        player.user.id: player.user,
+    };
+    String nameOf(UserId? id) => players[id]?.name ?? id?.value ?? '?';
+
+    return Card(
+      clipBehavior: .hardEdge,
+      child: Column(
+        crossAxisAlignment: .stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(context.l10n.games, style: Styles.sectionTitle),
+          ),
+          for (final arrangement in arrangements)
+            if (arrangement case Arrangement(
+              :final user1,
+              :final user2,
+              :final name,
+              :final winner,
+              :final gameId,
+              :final scheduledAt,
+              :final isOngoing,
+            ))
+              ListTile(
+                title: Text('${nameOf(user1)} – ${nameOf(user2)}'),
+                subtitle: switch ([
+                  ?name,
+                  if (isOngoing)
+                    context.l10n.playingRightNow
+                  else if (scheduledAt != null && gameId == null)
+                    DateFormat.yMMMd().add_Hm().format(scheduledAt.toLocal()),
+                ]) {
+                  [] => null,
+                  final details => Text(details.join(' • ')),
+                },
+                trailing: gameId != null && !isOngoing
+                    ? Text(switch (winner) {
+                        null => '½–½',
+                        final winner => winner == user1 ? '1–0' : '0–1',
+                      })
+                    : null,
+                onTap: gameId != null
+                    ? () => _openGame(context, ref, arrangement, player: players[user1])
+                    : null,
+              ),
+        ],
+      ),
+    );
+  }
+}
+
 class const _FeaturedGame(final FeaturedGame featuredGame, final bool isSpectator)
     extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final boardSize = constraints.maxWidth;
-
         return BoardThumbnail(
-          size: boardSize,
+          width: constraints.maxWidth,
           orientation: featuredGame.orientation,
-          fen: featuredGame.fen,
+          sfen: featuredGame.sfen,
           header: _FeaturedGamePlayer(game: featuredGame, side: featuredGame.orientation.opposite),
           footer: _FeaturedGamePlayer(game: featuredGame, side: featuredGame.orientation),
           lastMove: featuredGame.lastMove,
           onTap: isSpectator
               ? () {
-                  // If game is finished, go to analysis board
-                  if (!featuredGame.active) {
-                    Navigator.of(context).pushHidingTabBar(
-                      AnalysisScreen.buildRoute(
-                        AnalysisOptions.archivedGame(
-                          orientation: featuredGame.orientation,
-                          gameId: featuredGame.id,
-                        ),
-                      ),
-                    );
-                  } else {
-                    // If game is still in progress, go to TV view
-                    Navigator.of(context).pushHidingTabBar(
-                      TvScreen.buildRoute(
-                        gameId: featuredGame.id,
-                        orientation: featuredGame.orientation,
-                        user: featuredGame.orientation == Side.white
-                            ? featuredGame.white.user
-                            : featuredGame.black.user,
-                      ),
-                    );
-                  }
+                  Navigator.of(context).pushHidingTabBar(
+                    TvScreen.buildRoute(
+                      gameId: featuredGame.id,
+                      orientation: featuredGame.orientation,
+                      user: featuredGame.playerOf(featuredGame.orientation).user,
+                    ),
+                  );
                 }
               : null,
         );
@@ -1047,17 +1021,6 @@ class const _FeaturedGamePlayer({required final FeaturedGame game, required fina
   @override
   Widget build(BuildContext context) {
     final player = game.playerOf(side);
-
-    final isOurTurn =
-        game.fen.endsWith(' w') && side == Side.white ||
-        game.fen.endsWith(' b') && side == Side.black;
-
-    // See https://github.com/lichess-org/lila/blob/974e1fbd9af0a9d125cec3008d4e72ec09834cf3/ui/lib/src/clock.ts#L13
-    final clockActive =
-        isOurTurn &&
-        (side == Side.white
-            ? !game.fen.contains('PPPPPPPP/RNBQKBNR')
-            : !game.fen.startsWith('rnbqkbnr/pppppppp'));
 
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5.0),
@@ -1080,28 +1043,10 @@ class const _FeaturedGamePlayer({required final FeaturedGame game, required fina
               ],
             ),
           ),
-          const SizedBox(width: 5),
-          if (game.active)
-            CountdownClockBuilder(
-              timeLeft: game.clockOf(side)!,
-              active: clockActive,
-              builder: (context, timeLeft) => Text(
-                timeLeft.toHoursMinutesSeconds(),
-                style: TextStyle(
-                  color: clockActive ? Colors.orange[900] : null,
-                  fontFeatures: const [FontFeature.tabularFigures()],
-                ),
-              ),
-            )
-          else
-            Text(
-              game.winner == side
-                  ? '1'
-                  : game.winner == side.opposite
-                  ? '0'
-                  : '½',
-              style: const TextStyle().copyWith(fontWeight: FontWeight.bold),
-            ),
+          if (player.berserk == true) ...[
+            const SizedBox(width: 5),
+            const Icon(LichessIcons.berserk, size: 16),
+          ],
         ],
       ),
     );
@@ -1159,25 +1104,25 @@ class const _TournamentCompleteWidget({required final TournamentState state})
                 ),
                 DataRow(
                   cells: [
-                    DataCell(Text(context.l10n.whiteWins, style: _headerStyle)),
-                    DataCell(Text('${stats.whiteWinRate}%', style: _valueStyle)),
+                    DataCell(Text(context.l10n.xWins(context.l10n.sente), style: _headerStyle)),
+                    DataCell(Text('${stats.senteWinRate}%', style: _valueStyle)),
                   ],
                 ),
                 DataRow(
                   cells: [
-                    DataCell(Text(context.l10n.blackWins, style: _headerStyle)),
-                    DataCell(Text('${stats.blackWinRate}%', style: _valueStyle)),
+                    DataCell(Text(context.l10n.xWins(context.l10n.gote), style: _headerStyle)),
+                    DataCell(Text('${stats.goteWinRate}%', style: _valueStyle)),
                   ],
                 ),
                 DataRow(
                   cells: [
-                    DataCell(Text(context.l10n.drawRate, style: _headerStyle)),
+                    DataCell(Text(context.l10n.mobileDrawRate, style: _headerStyle)),
                     DataCell(Text('${stats.drawRate}%', style: _valueStyle)),
                   ],
                 ),
                 DataRow(
                   cells: [
-                    DataCell(Text(context.l10n.arenaBerserkRate, style: _headerStyle)),
+                    DataCell(Text(context.l10n.berserkRate, style: _headerStyle)),
                     DataCell(Text('${stats.berserkRate}%', style: _valueStyle)),
                   ],
                 ),
@@ -1189,7 +1134,7 @@ class const _TournamentCompleteWidget({required final TournamentState state})
               builder: (context, isLoading, fetchData) {
                 return ListTile(
                   leading: const Icon(Icons.download),
-                  title: Text(context.l10n.downloadAllGames),
+                  title: Text(context.l10n.exportGames),
                   enabled: !isLoading,
                   onTap: () async {
                     final file = await fetchData();
@@ -1198,7 +1143,7 @@ class const _TournamentCompleteWidget({required final TournamentState state})
                         context,
                         ShareParams(
                           fileNameOverrides: [
-                            'lichess_tournament_${state.tournament.startsAt}.${state.tournament.id}.pgn',
+                            'lishogi_tournament_${state.tournament.startsAt}.${state.tournament.id}.kif',
                           ],
                           files: [XFile(file.path, mimeType: 'text/plain')],
                         ),
@@ -1223,7 +1168,7 @@ class const _TournamentCompleteWidget({required final TournamentState state})
                           context,
                           ShareParams(
                             fileNameOverrides: [
-                              'lichess_tournament_${state.tournament.startsAt}.${state.tournament.id}_${authUser.user.name}.pgn',
+                              'lishogi_tournament_${state.tournament.startsAt}.${state.tournament.id}_${authUser.user.name}.kif',
                             ],
                             files: [XFile(file.path, mimeType: 'text/plain')],
                           ),
@@ -1244,7 +1189,7 @@ class const _TournamentCompleteWidget({required final TournamentState state})
   Future<File> _downloadGames(WidgetRef ref, [LightUser? player]) async {
     final tempDir = await getTemporaryDirectory();
     final file = File(
-      '${tempDir.path}/lichess_tournament${state.tournament.startsAt != null ? '_${_dateFormat.format(state.tournament.startsAt!)}' : ''}_${state.tournament.id}${player?.name != null ? '_${player?.name}' : ''}.pgn',
+      '${tempDir.path}/lishogi_tournament${state.tournament.startsAt != null ? '_${_dateFormat.format(state.tournament.startsAt!)}' : ''}_${state.tournament.id}${player?.name != null ? '_${player?.name}' : ''}.kif',
     );
     final res = await ref
         .read(tournamentRepositoryProvider)
@@ -1265,18 +1210,78 @@ class const _BottomBar(final TournamentState state) extends ConsumerStatefulWidg
 class _BottomBarState() extends ConsumerState<_BottomBar> {
   bool joinOrLeaveInProgress = false;
 
+  /// Joins the tournament, after a question about the team or the password if needed, or leaves.
+  Future<void> _joinOrLeave() async {
+    final TournamentState(:tournament, :canLeave, :hasJoined) = widget.state;
+    TeamId? teamId;
+    String? entryCode;
+    if (!canLeave) {
+      final teamBattle = tournament.meta.teamBattle;
+      if (teamBattle?.joinWith case final teams?) {
+        if (teams.isEmpty) {
+          showSnackBar(
+            context,
+            'None of your teams are participating in this tournament',
+            type: SnackBarType.error,
+          );
+          return;
+        }
+        // The team cannot be changed afterwards.
+        teamId = teams.length == 1 || hasJoined
+            ? teams.first
+            : await _showTeamSelectionDialog(context, teamBattle!);
+        if (teamId == null) return;
+      } else if (tournament.private && !hasJoined) {
+        entryCode = await _showEntryCodeDialog(context);
+        if (entryCode == null || entryCode.isEmpty) return;
+      }
+    }
+    if (!mounted) return;
+    // Until the server says over the socket that the players changed.
+    setState(() => joinOrLeaveInProgress = true);
+    try {
+      await ref
+          .read(tournamentControllerProvider(widget.state.id).notifier)
+          .joinOrLeave(teamId: teamId, entryCode: entryCode);
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => joinOrLeaveInProgress = false);
+      showSnackBar(
+        context,
+        entryCode != null && e is ServerException && e.statusCode == 400
+            ? context.l10n.incorrectPassword
+            : canLeave
+            ? 'Could not leave the tournament'
+            : 'Could not join the tournament',
+        type: SnackBarType.error,
+      );
+    }
+  }
+
+  String _joinLabel(AppLocalizations l10n) {
+    final TournamentState(:tournament, :hasJoined) = widget.state;
+    if (tournament.isDenied) return l10n.denied;
+    if (hasJoined) return l10n.join;
+    if (tournament.isFull) return l10n.tourFull;
+    if (tournament.isClosed) return l10n.tourClosed;
+    return tournament.candidatesOnly ? l10n.askToJoin : l10n.join;
+  }
+
   @override
   Widget build(BuildContext context) {
     final authUser = ref.watch(authControllerProvider);
     final signInState = ref.watch(signInMutation);
     final kidModeAsync = ref.watch(kidModeProvider);
+    final isPause =
+        widget.state.tournament.isStarted == true && !widget.state.tournament.isCandidate;
 
     ref.listen(signInMutation, (_, next) => showSignInErrorSnackBar(context, next));
 
     ref.listen(
-      tournamentControllerProvider(widget.state.id).select((value) => value.value?.joined),
-      (prevJoined, joined) {
-        if (prevJoined != joined) {
+      tournamentControllerProvider(widget.state.id)
+          .select((value) => (value.value?.joined, value.value?.tournament.isCandidate)),
+      (previous, current) {
+        if (previous != current) {
           setState(() {
             joinOrLeaveInProgress = false;
           });
@@ -1293,102 +1298,23 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
         if (widget.state.tournament.isFinished != true && authUser != null)
           if (joinOrLeaveInProgress)
             const Center(child: CircularProgressIndicator.adaptive())
-          else
+          else if (widget.state.canLeave)
             BottomBarButton(
-              label: widget.state.joined ? context.l10n.pause : context.l10n.join,
-              icon: widget.state.joined ? Icons.pause : Icons.play_arrow,
+              label: isPause ? context.l10n.pause : context.l10n.withdraw,
+              icon: isPause ? Icons.pause : Icons.logout,
               showLabel: true,
-              prominent: !widget.state.joined,
-              onTap: widget.state.canJoin
-                  ? () async {
-                      final teamBattle = widget.state.tournament.meta.teamBattle;
-
-                      // If user is joining a team battle tournament
-                      if (!widget.state.joined &&
-                          teamBattle != null &&
-                          teamBattle.joinWith != null) {
-                        // Check if user has no teams participating
-                        if (teamBattle.joinWith!.isEmpty) {
-                          showSnackBar(
-                            context,
-                            'None of your teams are participating in this tournament',
-                            type: SnackBarType.error,
-                          );
-                          return;
-                        }
-                        // Only one team available or if the user previously joined, join directly
-                        if (teamBattle.joinWith!.length == 1 ||
-                            (widget.state.tournament.me != null)) {
-                          setState(() {
-                            joinOrLeaveInProgress = true;
-                          });
-
-                          ref
-                              .read(tournamentControllerProvider(widget.state.id).notifier)
-                              .joinOrPause(teamId: teamBattle.joinWith!.first);
-                          return;
-                        }
-
-                        final selectedTeamId = await _showTeamSelectionDialog(context, teamBattle);
-
-                        if (selectedTeamId == null) {
-                          return; // User cancelled
-                        }
-                        if (!mounted) return;
-                        setState(() {
-                          joinOrLeaveInProgress = true;
-                        });
-
-                        ref
-                            .read(tournamentControllerProvider(widget.state.id).notifier)
-                            .joinOrPause(teamId: selectedTeamId);
-                      } else if (!widget.state.joined &&
-                          widget.state.tournament.private &&
-                          !widget.state.hasJoined) {
-                        // Joining a private tournament
-                        final entryCode = await _showEntryCodeDialog(context);
-                        if (entryCode == null || entryCode.isEmpty) {
-                          return;
-                        }
-                        if (!mounted) return;
-                        setState(() {
-                          joinOrLeaveInProgress = true;
-                        });
-
-                        try {
-                          await ref
-                              .read(tournamentControllerProvider(widget.state.id).notifier)
-                              .joinOrPause(entryCode: entryCode);
-                        } catch (e) {
-                          if (!mounted) return;
-                          setState(() {
-                            joinOrLeaveInProgress = false;
-                          });
-                          if (e is ServerException && e.statusCode == 400) {
-                            // Invalid entry code
-                            if (!context.mounted) return;
-                            showSnackBar(
-                              context,
-                              context.l10n.teamIncorrectEntryCode,
-                              type: SnackBarType.error,
-                            );
-                          } else {
-                            rethrow;
-                          }
-                        }
-                      } else {
-                        // Normal join/pause flow
-                        setState(() {
-                          joinOrLeaveInProgress = true;
-                        });
-
-                        ref
-                            .read(tournamentControllerProvider(widget.state.id).notifier)
-                            .joinOrPause();
-                      }
-                    }
-                  : null,
+              onTap: _joinOrLeave,
             )
+          else if (!widget.state.joined)
+            BottomBarButton(
+              label: _joinLabel(context.l10n),
+              icon: Icons.play_arrow,
+              showLabel: true,
+              prominent: true,
+              onTap: widget.state.canJoin ? _joinOrLeave : null,
+            )
+          else
+            const SizedBox.shrink()
         else if (widget.state.tournament.isFinished != true)
           BottomBarButton(
             label: context.l10n.signIn,
@@ -1396,7 +1322,7 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
             icon: Icons.login,
             onTap: switch (signInState) {
               MutationPending() => null,
-              _ => () => showSignInOptions(context, ref),
+              _ => () => startSignIn(ref),
             },
           ),
       ],
@@ -1482,29 +1408,19 @@ class const _TournamentPlayerDetails({
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final tournamentState = ref.watch(tournamentControllerProvider(tournamentId));
-    final teamInfo = player.teamId != null
+    final teamName = player.teamId != null
         ? tournamentState.value?.tournament.meta.teamBattle?.teams[player.teamId!]
         : null;
     return ListView(
       padding: const EdgeInsets.all(16).add(MediaQuery.paddingOf(context)),
       children: [
-        if (teamInfo != null)
+        if (teamName != null)
           Padding(
             padding: const EdgeInsets.only(bottom: 16.0),
-            child: Row(
-              mainAxisAlignment: .center,
-              children: [
-                Text(teamInfo.name, style: const TextStyle(fontWeight: .w500, fontSize: 14)),
-                const SizedBox(width: 8.0),
-                if (teamInfo.flair != null) ...[
-                  HttpNetworkImageWidget(
-                    lichessFlairSrc(teamInfo.flair!),
-                    errorBuilder: (_, _, _) => kEmptyWidget,
-                    width: 20.0,
-                    height: 20.0,
-                  ),
-                ],
-              ],
+            child: Text(
+              teamName,
+              textAlign: .center,
+              style: const TextStyle(fontWeight: .w500, fontSize: 14),
             ),
           ),
         Card(
@@ -1516,7 +1432,7 @@ class const _TournamentPlayerDetails({
                   label: context.l10n.stormScore,
                   value: '${player.score}',
                   prefix: player.fire
-                      ? Icon(LichessIcons.blitz, size: 15, color: context.lichessColors.brag)
+                      ? Icon(LichessIcons.streak, size: 15, color: context.lichessColors.brag)
                       : null,
                 ),
                 if (player.performance != null)
@@ -1532,7 +1448,7 @@ class const _TournamentPlayerDetails({
                       value: '${((player.stats.win / player.stats.game) * 100).round()}%',
                     ),
                   _StatRow(
-                    label: context.l10n.arenaBerserkRate,
+                    label: context.l10n.berserkRate,
                     value: '${((player.stats.berserk / player.stats.game) * 100).round()}%',
                   ),
                 ],
@@ -1613,8 +1529,7 @@ class const _PairingTile({
         ? context.lichessColors.brag
         : pairing.win == true
         ? context.lichessColors.green
-        : pairing.status == GameStatus.draw ||
-              pairing.status == GameStatus.insufficientMaterialClaim
+        : pairing.status == GameStatus.draw || pairing.status == GameStatus.repetition
         ? null
         : context.lichessColors.red;
 
@@ -1657,7 +1572,7 @@ class const _PairingTile({
           if (pairing.berserk)
             const Padding(
               padding: EdgeInsets.only(right: 8.0),
-              child: Icon(LichessIcons.body_cut, size: 20),
+              child: Icon(LichessIcons.berserk, size: 20),
             ),
           SideIndicator(side: pairing.color, size: 20),
           SizedBox(
@@ -1680,7 +1595,10 @@ int _calculateAverageOpponentRating(TournamentPlayer player) {
   if (player.pairings.isEmpty) {
     return 0;
   }
-  final totalRating = player.pairings.fold(0, (sum, pairing) => sum + pairing.opponentRating);
+  final totalRating = player.pairings.fold(
+    0,
+    (sum, pairing) => sum + (pairing.opponentRating ?? 0),
+  );
   return (totalRating / player.pairings.length).round();
 }
 
@@ -1713,32 +1631,18 @@ void _showTeamDetails(BuildContext context, TournamentId tournamentId, TeamId te
   );
 }
 
-/// The title of the team details sheet: the name and flair of the team.
+/// The title of the team details sheet: the name of the team.
 class const _TournamentTeamDetailsTitle({
   required final TournamentId tournamentId,
   required final TeamId teamId,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final teamInfo = ref.watch(
+    final teamName = ref.watch(
       tournamentControllerProvider(tournamentId)
           .select((s) => s.value?.tournament.meta.teamBattle?.teams[teamId]),
     );
-    return Row(
-      mainAxisSize: .min,
-      children: [
-        Flexible(child: Text(teamInfo?.name ?? teamId.value, overflow: .ellipsis)),
-        if (teamInfo?.flair != null) ...[
-          const SizedBox(width: 8),
-          HttpNetworkImageWidget(
-            lichessFlairSrc(teamInfo!.flair!),
-            errorBuilder: (_, _, _) => kEmptyWidget,
-            width: 24.0,
-            height: 24.0,
-          ),
-        ],
-      ],
-    );
+    return Text(teamName ?? teamId.value, overflow: .ellipsis);
   }
 }
 
@@ -1832,7 +1736,7 @@ class const _TeamPlayerTile({
           if (player.fire)
             Padding(
               padding: const EdgeInsets.only(right: 8.0),
-              child: Icon(LichessIcons.blitz, size: 15, color: context.lichessColors.brag),
+              child: Icon(LichessIcons.streak, size: 15, color: context.lichessColors.brag),
             ),
           Text(
             player.score.toString().padLeft(2),
@@ -1858,7 +1762,7 @@ Future<TeamId?> _showTeamSelectionDialog(BuildContext context, TeamBattleData te
     context: context,
     builder: (context) {
       return PlatformAlertDialog(
-        title: Text(context.l10n.arenaPickYourTeam),
+        title: Text(context.l10n.teamPickYourTeam),
         content: Column(
           mainAxisSize: .min,
           crossAxisAlignment: .start,
@@ -1866,14 +1770,14 @@ Future<TeamId?> _showTeamSelectionDialog(BuildContext context, TeamBattleData te
             Padding(
               padding: const EdgeInsets.only(bottom: 16.0),
               child: Text(
-                context.l10n.arenaWhichTeamWillYouRepresentInThisBattle,
+                context.l10n.teamWhichTeam,
                 style: TextStyle(fontSize: 14, color: textShade(context, 0.7)),
               ),
             ),
             ...teamBattle.joinWith!.map((teamId) {
-              final teamInfo = teamBattle.teams[teamId];
+              final teamName = teamBattle.teams[teamId];
               return ListTile(
-                title: Text(teamInfo?.name ?? teamId.value),
+                title: Text(teamName ?? teamId.value),
                 onTap: () => Navigator.of(context).pop(teamId),
               );
             }),
@@ -1898,7 +1802,7 @@ Future<String?> _showEntryCodeDialog(BuildContext context) {
     context: context,
     builder: (context) {
       return PlatformAlertDialog(
-        title: Text(context.l10n.tournamentEntryCode),
+        title: Text(context.l10n.password),
         content: TextField(controller: controller, autofocus: true),
         actions: [
           TextButton(
@@ -1941,7 +1845,7 @@ class const _AllTeamsScreen({
             final team = teams[index];
             return _TeamStandingTile(
               team: team,
-              teamInfo: teamBattle.teams[team.id],
+              teamName: teamBattle.teams[team.id],
               nbLeaders: teamBattle.nbLeaders,
               tournamentId: tournamentId,
             );

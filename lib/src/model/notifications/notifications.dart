@@ -1,7 +1,5 @@
 import 'dart:convert';
 
-import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -28,21 +26,17 @@ enum NotificationChannel(final Importance importance) {
   challenge(.high), // only real time challenges get high importance
   corresChallengeAccept(.defaultImportance),
   corresChallengeCreate(.defaultImportance),
-  announce(.defaultImportance),
-  broadcast(.defaultImportance),
-  recap(.defaultImportance);
+  announce(.defaultImportance);
 
   /// The localized name of the channel, shown in the system notification settings.
   String label(AppLocalizations l10n) => switch (this) {
     playban => 'Playban',
-    newMessage => l10n.preferencesNotifyDirectMessage,
+    newMessage => l10n.mobileNewDirectMessage,
     corresGameUpdate ||
     corresChallengeAccept ||
-    corresChallengeCreate => l10n.preferencesNotifyGameEvent,
-    announce => 'Lichess Announcements',
-    challenge => l10n.preferencesNotifyChallenge,
-    broadcast => l10n.broadcastBroadcasts,
-    recap => 'Annual recap',
+    corresChallengeCreate => l10n.mobileCorrespondenceGameUpdates,
+    announce => 'Lishogi Announcements',
+    challenge => l10n.challenges,
   };
 
   /// The notification priority matching the channel [importance].
@@ -84,7 +78,7 @@ sealed class const FcmMessage() {
   RemoteNotification? get notification;
 
   factory fromRemoteMessage(RemoteMessage message) {
-    final messageType = message.data['lichess.type'] as String?;
+    final messageType = message.data['lishogi.type'] as String?;
 
     if (messageType == null) {
       return UnhandledFcmMessage(message.data);
@@ -95,8 +89,8 @@ sealed class const FcmMessage() {
         case 'gameDrawOffer':
         case 'gameMove':
         case 'gameFinish':
-          final gameFullId = message.data['lichess.fullId'] as String?;
-          final round = message.data['lichess.round'] as String?;
+          final gameFullId = message.data['lishogi.fullId'] as String?;
+          final round = message.data['lishogi.round'] as String?;
           if (gameFullId != null) {
             final fullId = GameFullId(gameFullId);
             final game = round != null
@@ -111,14 +105,14 @@ sealed class const FcmMessage() {
             return MalformedFcmMessage(message.data);
           }
         case 'newMessage':
-          final conversationId = message.data['lichess.threadId'] as String?;
+          final conversationId = message.data['lishogi.threadId'] as String?;
           if (conversationId != null) {
             return NewMessageFcmMessage(UserId(conversationId), notification: message.notification);
           } else {
             return MalformedFcmMessage(message.data);
           }
         case 'challengeCreate':
-          final challengeId = message.data['lichess.challengeId'] as String?;
+          final challengeId = message.data['lishogi.challengeId'] as String?;
           if (challengeId != null) {
             return CorresChallengeCreateFcmMessage(
               ChallengeId(challengeId),
@@ -128,50 +122,14 @@ sealed class const FcmMessage() {
             return MalformedFcmMessage(message.data);
           }
         case 'challengeAccept':
-          final challengeId = message.data['lichess.challengeId'] as String?;
-          final fullId = message.data['lichess.fullId'] as String?;
+          final challengeId = message.data['lishogi.challengeId'] as String?;
+          final fullId = message.data['lishogi.fullId'] as String?;
           if (challengeId != null && fullId != null) {
             return CorresChallengeAcceptFcmMessage(
               ChallengeId(challengeId),
               GameFullId(fullId),
               notification: message.notification,
             );
-          } else {
-            return MalformedFcmMessage(message.data);
-          }
-        case 'broadcast':
-          final rawUrl = message.data['lichess.url'] as String?;
-          if (rawUrl == null) return MalformedFcmMessage(message.data);
-          final url = Uri.tryParse(rawUrl);
-          switch (url) {
-            case Uri(pathSegments: ['broadcast', _, _, final roundId]):
-              return BroadcastRoundFcmMessage(
-                BroadcastRoundId(roundId),
-                notification: message.notification,
-              );
-            case Uri(
-              pathSegments: ['broadcast', _, _, final roundId, final gameId],
-              queryParameters: {'pov': final pov},
-            ):
-              final side = Side.values.firstWhereOrNull((s) => s.name == pov);
-              if (side == null) {
-                return MalformedFcmMessage(message.data);
-              }
-
-              return BroadcastPlayerFollowFcmMessage(
-                BroadcastRoundId(roundId),
-                BroadcastGameId(gameId),
-                side,
-                notification: message.notification,
-              );
-            case _:
-              return MalformedFcmMessage(message.data);
-          }
-        case 'recap':
-          final rawYear = message.data['lichess.year'] as String?;
-          final year = rawYear == null ? null : int.tryParse(rawYear);
-          if (year != null) {
-            return RecapFcmMessage(year, notification: message.notification);
           } else {
             return MalformedFcmMessage(message.data);
           }
@@ -195,9 +153,6 @@ sealed class const FcmMessage() {
     final CorresChallengeAcceptFcmMessage m => CorresChallengeAcceptedNotification.fromFcmMessage(
       m,
     ),
-    final BroadcastRoundFcmMessage m => BroadcastRoundNotification.fromFcmMessage(m),
-    final BroadcastPlayerFollowFcmMessage m => BroadcastPlayerFollowNotification.fromFcmMessage(m),
-    final RecapFcmMessage m => RecapNotification.fromFcmMessage(m),
     UnhandledFcmMessage() || MalformedFcmMessage() => null,
   };
 }
@@ -233,34 +188,11 @@ class const CorresChallengeCreateFcmMessage(
 /// An [FcmMessage] sent when a correspondence challenge is accepted.
 ///
 /// The server sends it for any challenge without a clock (correspondence or unlimited), never for
-/// real time challenges, and only when the challenger plays white.
+/// real time challenges, and only when the challenger plays sente.
 @immutable
 class const CorresChallengeAcceptFcmMessage(
   final ChallengeId id,
   final GameFullId fullId, {
-  @override required final RemoteNotification? notification,
-}) extends FcmMessage;
-
-/// An [FcmMessage] sent when a broadcast round a user subscribed to starts.
-@immutable
-class const BroadcastRoundFcmMessage(
-  final BroadcastRoundId roundId, {
-  @override required final RemoteNotification? notification,
-}) extends FcmMessage;
-
-/// An [FcmMessage] sent when a followed player starts a broadcast game.
-@immutable
-class const BroadcastPlayerFollowFcmMessage(
-  final BroadcastRoundId roundId,
-  final BroadcastGameId gameId,
-  final Side pov, {
-  @override required final RemoteNotification? notification,
-}) extends FcmMessage;
-
-/// An [FcmMessage] sent when the year-end recap is ready.
-@immutable
-class const RecapFcmMessage(
-  final int year, {
   @override required final RemoteNotification? notification,
 }) extends FcmMessage;
 
@@ -359,12 +291,6 @@ sealed class const LocalNotification() {
         return CorresChallengeCreatedNotification.fromJson(json);
       case 'announce':
         return AnnounceNotification.fromJson(json);
-      case 'broadcastRound':
-        return BroadcastRoundNotification.fromJson(json);
-      case 'broadcastPlayerFollow':
-        return BroadcastPlayerFollowNotification.fromJson(json);
-      case 'recap':
-        return RecapNotification.fromJson(json);
       default:
         throw ArgumentError('Unknown notification payload type: $type');
     }
@@ -521,7 +447,7 @@ class const CorresGameUpdateNotification(
 /// A notification for the acceptance of a correspondence challenge.
 ///
 /// Shown from a [CorresChallengeAcceptFcmMessage]. The server only sends it for challenges without
-/// a clock (correspondence or unlimited), and only when the challenger plays white: otherwise the
+/// a clock (correspondence or unlimited), and only when the challenger plays sente: otherwise the
 /// opponent moves first and the challenger gets a [CorresGameUpdateNotification] instead.
 class const CorresChallengeAcceptedNotification(
   final GameFullId fullId,
@@ -795,152 +721,4 @@ class const ChallengeNotification(final Challenge challenge) extends LocalNotifi
           DarwinNotificationCategoryOption.hiddenPreviewShowTitle,
         },
       );
-}
-
-/// A notification for when a broadcast round starts.
-///
-/// This notification is shown when a broadcast round the user subscribed to starts.
-class const BroadcastRoundNotification(
-  final BroadcastRoundId roundId,
-  final String _title,
-  final String _body,
-) extends LocalNotification {
-  factory fromJson(Map<String, dynamic> json) {
-    final roundId = BroadcastRoundId(json['roundId'] as String);
-    final title = json['title'] as String;
-    final body = json['body'] as String;
-    return BroadcastRoundNotification(roundId, title, body);
-  }
-
-  factory fromFcmMessage(BroadcastRoundFcmMessage broadcast) {
-    return BroadcastRoundNotification(
-      broadcast.roundId,
-      broadcast.notification?.title ?? '',
-      broadcast.notification?.body ?? '',
-    );
-  }
-
-  @override
-  NotificationChannel get channel => .broadcast;
-
-  @override
-  String get payloadType => 'broadcastRound';
-
-  @override
-  int get id => roundId.hashCode;
-
-  @override
-  Map<String, dynamic> get _concretePayload => {
-    'roundId': roundId.value,
-    'title': _title,
-    'body': _body,
-  };
-
-  @override
-  String title(_) => _title;
-
-  @override
-  String? body(_) => _body;
-
-  @override
-  NotificationDetails details(AppLocalizations l10n) => NotificationDetails(
-    android: _androidDetails(l10n),
-    iOS: DarwinNotificationDetails(threadIdentifier: channelId),
-  );
-}
-
-/// A notification for when a followed player starts a broadcast game.
-///
-/// This notification is shown when a FIDE player followed by the user begins a game in a broadcast.
-class const BroadcastPlayerFollowNotification(
-  final BroadcastRoundId roundId,
-  final BroadcastGameId gameId,
-  final Side pov,
-  final String _title,
-  final String _body,
-) extends LocalNotification {
-  factory fromJson(Map<String, dynamic> json) {
-    final roundId = BroadcastRoundId(json['roundId'] as String);
-    final gameId = BroadcastGameId(json['gameId'] as String);
-    final pov = Side.values.byName(json['pov'] as String);
-    final title = json['title'] as String;
-    final body = json['body'] as String;
-    return BroadcastPlayerFollowNotification(roundId, gameId, pov, title, body);
-  }
-
-  factory fromFcmMessage(BroadcastPlayerFollowFcmMessage broadcast) {
-    return BroadcastPlayerFollowNotification(
-      broadcast.roundId,
-      broadcast.gameId,
-      broadcast.pov,
-      broadcast.notification?.title ?? '',
-      broadcast.notification?.body ?? '',
-    );
-  }
-
-  @override
-  NotificationChannel get channel => .broadcast;
-
-  @override
-  String get payloadType => 'broadcastPlayerFollow';
-
-  @override
-  int get id => gameId.hashCode;
-
-  @override
-  Map<String, dynamic> get _concretePayload => {
-    'roundId': roundId.value,
-    'gameId': gameId.value,
-    'pov': pov.name,
-    'title': _title,
-    'body': _body,
-  };
-
-  @override
-  String title(_) => _title;
-
-  @override
-  String? body(_) => _body;
-
-  @override
-  NotificationDetails details(AppLocalizations l10n) => NotificationDetails(
-    android: _androidDetails(l10n),
-    iOS: DarwinNotificationDetails(threadIdentifier: channelId),
-  );
-}
-
-/// A notification for the year-end recap
-///
-/// This notification is shown when the year-end recap is received from the server
-class const RecapNotification(final int year) extends LocalNotification {
-  factory fromJson(Map<String, dynamic> json) {
-    final year = json['year'] as int;
-    return RecapNotification(year);
-  }
-
-  factory fromFcmMessage(RecapFcmMessage message) {
-    return RecapNotification(message.year);
-  }
-
-  @override
-  NotificationChannel get channel => .recap;
-
-  @override
-  String get payloadType => 'recap';
-
-  @override
-  int get id => year.hashCode;
-
-  @override
-  Map<String, dynamic> get _concretePayload => {'year': year};
-
-  @override
-  String title(AppLocalizations l10n) => l10n.recapRecapReady(year.toString());
-
-  @override
-  String body(AppLocalizations l10n) => l10n.recapAwaitQuestion;
-
-  @override
-  NotificationDetails details(AppLocalizations l10n) =>
-      NotificationDetails(android: _androidDetails(l10n));
 }

@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/view/game/game_result_dialog.dart';
-import 'package:lichess_mobile/src/widgets/pgn.dart';
+import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/variations_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -13,8 +13,8 @@ class const AnalysisTreeView(final AnalysisOptions options) extends ConsumerWidg
 
     final analysisState = ref.watch(ctrlProvider).requireValue;
     final prefs = ref.watch(analysisPreferencesProvider);
-    // enable computer analysis takes effect here only if it's a lichess game
-    final enableServerAnalysis = !options.isLichessGameAnalysis || prefs.enableServerAnalysis;
+    // enable computer analysis takes effect here only if it's a game of the server
+    final enableServerAnalysis = !options.isServerGameAnalysis || prefs.enableServerAnalysis;
     final currentNode =
         analysisState.root.branchesOn(analysisState.currentPath).lastOrNull ?? analysisState.root;
     return MovesWithVariationsBar(
@@ -26,16 +26,15 @@ class const AnalysisTreeView(final AnalysisOptions options) extends ConsumerWidg
         padding: EdgeInsets.only(bottom: bottomPadding),
         child: Column(
           children: [
-            DebouncedPgnTreeView(
+            DebouncedGameTreeView(
               root: analysisState.root,
               currentPath: analysisState.currentPath,
               livePath: analysisState.pathToLiveMove,
-              pgnRootComments: analysisState.pgnRootComments,
               notifier: ref.read(ctrlProvider.notifier),
               // Avoid overlap with the divider of the analysis tab bar
               showTopDivider: false,
               shouldShowComputerAnalysis: enableServerAnalysis,
-              shouldShowComments: enableServerAnalysis && prefs.showPgnComments,
+              shouldShowComments: enableServerAnalysis && prefs.showComments,
               shouldShowAnnotations: enableServerAnalysis && prefs.showAnnotations,
               premovePaths: analysisState.forecast?.lines,
               displayMode: prefs.inlineNotation ? .inlineNotation : .twoColumn,

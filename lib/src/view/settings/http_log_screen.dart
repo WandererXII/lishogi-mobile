@@ -124,7 +124,7 @@ class _HttpLogListState() extends ConsumerState<_HttpLogList> {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(context.l10n.nothingToSeeHere),
+            Text(context.l10n.mobileNothingToSeeHere),
             TextButton(onPressed: widget.onRefresh, child: const Text('Tap to refresh')),
           ],
         ),

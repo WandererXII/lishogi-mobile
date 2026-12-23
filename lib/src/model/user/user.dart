@@ -18,16 +18,12 @@ sealed class const LightUser._() with _$LightUser {
     required UserId id,
     required String name,
     String? title,
-    String? flair,
 
-    /// A color code selected by the patron user.
-    ///
-    /// Ranges from 1 to 10, higher is better.
-    int? patronColor,
+    /// The code of the country the user chose to show.
+    String? countryCode,
+    @Default(false) bool isPatron,
     bool? isOnline,
   }) = _LightUser;
-
-  bool get isPatron => patronColor != null;
 
   bool get isBot => title == 'BOT';
 
@@ -52,8 +48,8 @@ extension LightUserExtension on Pick {
         id: id,
         name: name,
         title: requiredPick('title').asStringOrNull(),
-        flair: requiredPick('flair').asStringOrNull(),
-        patronColor: requiredPick('patronColor').asIntOrNull(),
+        countryCode: requiredPick('countryCode').asStringOrNull(),
+        isPatron: requiredPick('patron').asBoolOrFalse(),
         isOnline: requiredPick('online').asBoolOrNull(),
       );
     }
@@ -81,14 +77,10 @@ sealed class const User._() with _$User {
     required UserId id,
     required String username,
     String? title,
-    String? flair,
-    bool? isPatron,
-    int? patronColor,
+    String? countryCode,
+    @Default(false) bool isPatron,
     bool? disabled,
     bool? tosViolation,
-
-    /// If true it means a BOT account is verified and can be featured
-    bool? verified,
     DateTime? createdAt,
     DateTime? seenAt,
     required IMap<Perf, UserPerf> perfs,
@@ -104,7 +96,7 @@ sealed class const User._() with _$User {
   }) = _User;
 
   LightUser get lightUser =>
-      LightUser(id: id, name: username, title: title, patronColor: patronColor, flair: flair);
+      LightUser(id: id, name: username, title: title, isPatron: isPatron, countryCode: countryCode);
 
   bool get isBot => title == 'BOT';
 
@@ -116,11 +108,11 @@ sealed class const User._() with _$User {
       id: pick('id').asUserIdOrThrow(),
       username: pick('username').asStringOrThrow(),
       title: pick('title').asStringOrNull(),
-      flair: pick('flair').asStringOrNull(),
-      patronColor: pick('patronColor').asIntOrNull(),
-      disabled: pick('disabled').asBoolOrNull(),
+      countryCode: pick('countryCode').asStringOrNull(),
+      isPatron: pick('patron').asBoolOrFalse(),
+      // A closed account is given with its id, its name and `closed` only.
+      disabled: pick('disabled').asBoolOrNull() ?? pick('closed').asBoolOrNull(),
       tosViolation: pick('tosViolation').asBoolOrNull(),
-      verified: pick('verified').asBoolOrNull(),
       createdAt: pick('createdAt').asDateTimeFromMillisecondsOrNull(),
       seenAt: pick('seenAt').asDateTimeFromMillisecondsOrNull(),
       playTime: pick('playTime').letOrNull(PlayTime.fromPick),
@@ -129,7 +121,7 @@ sealed class const User._() with _$User {
       perfs: IMap({
         for (final entry in receivedPerfsMap.entries)
           if (Perf.nameMap.containsKey(entry.key))
-            Perf.nameMap.get(entry.key)!: (['storm', 'streak'].contains(entry.key))
+            Perf.nameMap.get(entry.key)!: entry.key == 'storm'
                 ? UserPerf.fromJsonStreak(entry.value)
                 : UserPerf.fromJson(entry.value),
       }),
@@ -303,8 +295,9 @@ sealed class UserActivityScore with _$UserActivityScore {
     required int win,
     required int loss,
     required int draw,
-    required int ratingBefore,
-    required int ratingAfter,
+
+    /// Null if no rated game was played.
+    ({int before, int after})? rating,
   }) = _UserActivityScore;
 
   factory fromJson(Map<String, dynamic> json) => UserActivityScore.fromPick(pick(json).required());
@@ -313,8 +306,9 @@ sealed class UserActivityScore with _$UserActivityScore {
     win: pick('win').asIntOrThrow(),
     loss: pick('loss').asIntOrThrow(),
     draw: pick('draw').asIntOrThrow(),
-    ratingBefore: pick('rp', 'before').asIntOrThrow(),
-    ratingAfter: pick('rp', 'after').asIntOrThrow(),
+    rating: pick('rp').letOrNull(
+      (rating) => (before: rating('before').asIntOrThrow(), after: rating('after').asIntOrThrow()),
+    ),
   );
 }
 
@@ -329,7 +323,6 @@ sealed class const UserActivity._() with _$UserActivity {
     UserActivityTournament? bestTournament,
     int? tournamentNb,
     UserActivityScore? puzzles,
-    UserActivityStreak? streak,
     UserActivityStreak? storm,
     IMap<Perf, UserActivityScore>? correspondenceEnds,
     int? correspondenceMovesNb,
@@ -343,7 +336,6 @@ sealed class const UserActivity._() with _$UserActivity {
       tournamentNb == null &&
       bestTournament == null &&
       puzzles == null &&
-      streak == null &&
       storm == null &&
       correspondenceEnds == null &&
       correspondenceMovesNb == null &&

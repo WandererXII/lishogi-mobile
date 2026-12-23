@@ -5,11 +5,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
@@ -21,9 +20,6 @@ part 'game_seek.g.dart';
 
 /// A seek is a request to play a game with a specific time control, variant,
 /// and rating range.
-///
-/// See corresponding API docs:
-/// https://lichess.org/api#tag/Board/operation/apiBoardSeek
 @Freezed(fromJson: true, toJson: true)
 sealed class const GameSeek._() with _$GameSeek {
   @Assert(
@@ -32,7 +28,7 @@ sealed class const GameSeek._() with _$GameSeek {
   )
   @Assert('clock != null || days != null', 'Either clock or days must be set')
   const factory({
-    (Duration time, Duration increment)? clock,
+    ClockConfig? clock,
     int? days,
     required bool rated,
     Variant? variant,
@@ -45,22 +41,16 @@ sealed class const GameSeek._() with _$GameSeek {
   }) = _GameSeek;
 
   /// Construct a fast pairing game seek from a predefined time control.
-  factory fastPairing(TimeIncrement setup, AuthUser? authUser) {
-    return GameSeek(
-      clock: (Duration(seconds: setup.time), Duration(seconds: setup.increment)),
-      rated: authUser != null,
-    );
+  factory fastPairing(ClockConfig setup, AuthUser? authUser) {
+    return GameSeek(clock: setup, rated: authUser != null && setup.allowsRated);
   }
 
   /// Construct a game seek from saved [GameSetupPrefs], using all the custom params.
   factory custom(GameSetupPrefs setup, User? account) {
     return GameSeek(
-      clock: (
-        Duration(seconds: setup.timeIncrement.time),
-        Duration(seconds: setup.timeIncrement.increment),
-      ),
-      rated: account != null && setup.customRated,
-      variant: setup.customVariant,
+      clock: setup.clockConfig,
+      rated: account != null && setup.customRated && setup.clockConfig.allowsRated,
+      variant: Variant.standard,
       ratingRange: account != null ? setup.realTimeRatingRange(account) : null,
     );
   }
@@ -69,8 +59,8 @@ sealed class const GameSeek._() with _$GameSeek {
   factory correspondence(GameSetupPrefs setup, User? account) {
     return GameSeek(
       days: setup.customDaysPerTurn,
-      rated: account != null && setup.customVariant == Variant.standard && setup.customRated,
-      variant: setup.customVariant,
+      rated: account != null && setup.customRated,
+      variant: Variant.standard,
       ratingRange: account != null ? setup.correspondenceRatingRange(account) : null,
     );
   }
@@ -79,9 +69,8 @@ sealed class const GameSeek._() with _$GameSeek {
   /// the same time control, variant and rated status.
   factory newOpponentFromGame(PlayableGame game, GameSetupPrefs setup) {
     return GameSeek(
-      clock: game.meta.clock != null
-          ? (game.meta.clock!.initial, game.meta.clock!.increment)
-          : null,
+      clock: game.meta.clock?.config,
+      days: game.meta.daysPerTurn,
       rated: game.meta.rated,
       variant: game.meta.variant,
       ratingDelta: game.source == GameSource.lobby ? setup.customRatingDelta : null,
@@ -95,28 +84,30 @@ sealed class const GameSeek._() with _$GameSeek {
     final userPerf = user.perfs[perf];
     if (userPerf == null) return this;
     if (userPerf.provisional == true) return this;
-    final min = math.max(0, userPerf.rating + ratingDelta!.$1);
+    final min = math.max(kMinRating, userPerf.rating + ratingDelta!.$1);
     final max = userPerf.rating + ratingDelta!.$2;
     final range = (min, max);
     return copyWith(ratingRange: range, ratingDelta: null);
   }
 
-  TimeIncrement? get timeIncrement =>
-      clock != null ? TimeIncrement(clock!.$1.inSeconds, clock!.$2.inSeconds) : null;
+  Perf get perf => Perf.of(variant ?? Variant.standard, hasClock: clock != null);
 
-  Perf get perf => Perf.fromVariantAndSpeed(
-    variant ?? Variant.standard,
-    timeIncrement != null ? Speed.fromTimeIncrement(timeIncrement!) : Speed.correspondence,
-  );
-
-  Map<String, String> get requestBody => {
-    if (clock != null) 'time': (clock!.$1.inSeconds / 60).toString(),
-    if (clock != null) 'increment': clock!.$2.inSeconds.toString(),
-    if (days != null) 'days': days.toString(),
-    'rated': rated.toString(),
-    if (variant != null) 'variant': variant!.name,
-    if (ratingRange != null) 'ratingRange': '${ratingRange!.$1}-${ratingRange!.$2}',
-  };
+  /// The fields of the lobby form of the server, which wants all of them whatever the time mode.
+  Map<String, String> get requestBody {
+    final clock = this.clock ?? const ClockConfig(600);
+    return {
+      'variant': (variant ?? Variant.standard).id.toString(),
+      'timeMode': this.clock != null ? '1' : '2',
+      'time': (clock.time / 60).toString(),
+      'increment': clock.increment.toString(),
+      'byoyomi': clock.byoyomi.toString(),
+      'periods': clock.totalPeriods.toString(),
+      'days': (days ?? 2).toString(),
+      'mode': rated ? '1' : '0',
+      if (ratingRange != null) 'ratingRange': '${ratingRange!.$1}-${ratingRange!.$2}',
+      'color': 'random',
+    };
+  }
 
   factory fromJson(Map<String, dynamic> json) => _$GameSeekFromJson(json);
 }

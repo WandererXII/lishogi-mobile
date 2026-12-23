@@ -32,13 +32,13 @@ Future<void> main() async {
 // Custom device presets shown in the DevTools device picker.
 final _classicIosPreset = DevicePreset.fromJson({
   ...DevicePresets.iPhone16.toJson(),
-  'id': 'lichess-ios-classic',
-  'name': 'Lichess iOS <26 (iPhone 16)',
+  'id': 'lishogi-ios-classic',
+  'name': 'Lishogi iOS <26 (iPhone 16)',
 });
 final _classicIpadPreset = DevicePreset.fromJson({
   ...DevicePresets.iPad10.toJson(),
-  'id': 'lichess-ipados-classic',
-  'name': 'Lichess iPadOS <26 (iPad 10th gen)',
+  'id': 'lishogi-ipados-classic',
+  'name': 'Lishogi iPadOS <26 (iPad 10th gen)',
 });
 
 /// Connects the DevTools device picker to the app's platform designs.

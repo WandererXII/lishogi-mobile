@@ -44,8 +44,8 @@ class AnalysisPreferences() extends Notifier<AnalysisPrefs> with PreferencesStor
     return save(state.copyWith(showAnnotations: !state.showAnnotations));
   }
 
-  Future<void> togglePgnComments() {
-    return save(state.copyWith(showPgnComments: !state.showPgnComments));
+  Future<void> toggleComments() {
+    return save(state.copyWith(showComments: !state.showComments));
   }
 
   Future<void> toggleShowBestMoveArrow() {
@@ -67,7 +67,7 @@ sealed class const AnalysisPrefs._()
     @JsonKey(defaultValue: false) required bool showEngineLines,
     required bool showBestMoveArrow,
     required bool showAnnotations,
-    required bool showPgnComments,
+    required bool showComments,
     @JsonKey(defaultValue: false) required bool inlineNotation,
   }) = _AnalysisPrefs;
 
@@ -77,7 +77,7 @@ sealed class const AnalysisPrefs._()
     showEngineLines: false,
     showBestMoveArrow: true,
     showAnnotations: true,
-    showPgnComments: true,
+    showComments: true,
     inlineNotation: false,
   );
 

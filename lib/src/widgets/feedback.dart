@@ -55,12 +55,12 @@ class const SocketPingRatingListTile({final Uri? socketUri, super.key}) extends 
               style: TextStyle(color: ColorScheme.of(context).onSurface.withValues(alpha: 0.7)),
             )
           : Text(
-              context.l10n.noNetwork,
+              context.l10n.offline,
               style: TextStyle(color: ColorScheme.of(context).onSurface.withValues(alpha: 0.7)),
             ),
       enabled: ping.averageLag > Duration.zero,
       onTap: () {
-        launchUrl(Uri.parse('https://lichess.org/lag'));
+        launchUrl(Uri.parse('https://lishogi.org/lag'));
       },
     );
   }

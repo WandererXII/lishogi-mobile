@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 
@@ -30,42 +30,42 @@ class ClockToolPreferences()
     return fetch();
   }
 
-  /// Sets both clocks to the same [timeIncrement] and remembers it as the last
+  /// Sets both clocks to the same [clockConfig] and remembers it as the last
   /// global choice (used to seed the global clock settings modal).
-  Future<void> setTimeIncrement(TimeIncrement timeIncrement) {
+  Future<void> setClockConfig(ClockConfig clockConfig) {
     return save(
       state.copyWith(
-        timeIncrement: timeIncrement,
-        topTimeIncrement: timeIncrement,
-        bottomTimeIncrement: timeIncrement,
+        clockConfig: clockConfig,
+        topClockConfig: clockConfig,
+        bottomClockConfig: clockConfig,
       ),
     );
   }
 
-  Future<void> setTopTimeIncrement(TimeIncrement timeIncrement) {
-    return save(state.copyWith(topTimeIncrement: timeIncrement));
+  Future<void> setTopClockConfig(ClockConfig clockConfig) {
+    return save(state.copyWith(topClockConfig: clockConfig));
   }
 
-  Future<void> setBottomTimeIncrement(TimeIncrement timeIncrement) {
-    return save(state.copyWith(bottomTimeIncrement: timeIncrement));
+  Future<void> setBottomClockConfig(ClockConfig clockConfig) {
+    return save(state.copyWith(bottomClockConfig: clockConfig));
   }
 }
 
 @Freezed(fromJson: true, toJson: true)
 sealed class const ClockToolPrefs._() with _$ClockToolPrefs implements Serializable {
   const factory({
-    /// The last time increment chosen from the global settings modal (which sets
+    /// The last time control chosen from the global settings modal (which sets
     /// both clocks at once). Used to seed that modal's sliders, so that editing a
     /// single clock does not change what the global modal shows.
-    required TimeIncrement timeIncrement,
-    required TimeIncrement topTimeIncrement,
-    required TimeIncrement bottomTimeIncrement,
+    required ClockConfig clockConfig,
+    required ClockConfig topClockConfig,
+    required ClockConfig bottomClockConfig,
   }) = _ClockToolPrefs;
 
   static const defaults = ClockToolPrefs(
-    timeIncrement: TimeIncrement(600, 0),
-    topTimeIncrement: TimeIncrement(600, 0),
-    bottomTimeIncrement: TimeIncrement(600, 0),
+    clockConfig: ClockConfig(600, byoyomi: 30),
+    topClockConfig: ClockConfig(600, byoyomi: 30),
+    bottomClockConfig: ClockConfig(600, byoyomi: 30),
   );
 
   factory fromJson(Map<String, dynamic> json) {

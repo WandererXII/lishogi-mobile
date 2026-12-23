@@ -8,6 +8,9 @@ class FdroidLichessBinding() extends LichessBindingBase {
   }
 
   @override
+  bool get hasFirebase => false;
+
+  @override
   Future<void> initializeFirebase() async {}
 
   @override

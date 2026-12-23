@@ -12,9 +12,10 @@ files; other agents should read the relevant one before working in that area):
 
 ## Project Overview
 
-Lichess Mobile is the Flutter (3.38.0+, Dart 3.10.0+) iOS/Android app for lichess.org, using
-Riverpod for state management, Freezed for immutable data classes, code generation (data classes,
-JSON, localization), Firebase (Crashlytics, messaging) and Stockfish via `multistockfish`.
+Lishogi Mobile is the Flutter (3.38.0+, Dart 3.10.0+) iOS/Android app for lishogi.org, forked from
+Lichess Mobile: the package and many classes keep the `Lichess` name. It uses Riverpod for state
+management, Freezed for immutable data classes, code generation (data classes, JSON, localization),
+dartshogi for the rules, shogiground for the board and Fairy-Stockfish via `multistockfish`.
 
 ## Development Setup
 
@@ -22,8 +23,8 @@ JSON, localization), Firebase (Crashlytics, messaging) and Stockfish via `multis
 flutter pub get
 dart run build_runner build   # required before first run; or `watch`
 
-# Run (uses lichess.dev by default); custom server, without scheme (https:// or ws://):
-flutter run --dart-define=LICHESS_HOST=localhost:8080 --dart-define=LICHESS_WS_HOST=localhost:8080
+# Run (uses lishogi.org by default); custom server, without scheme (https:// or ws://):
+flutter run --dart-define=LISHOGI_HOST=localhost:8080 --dart-define=LISHOGI_WS_HOST=localhost:8080
 # Android with local lila-docker: first `adb reverse tcp:8080 tcp:8080`
 ```
 
@@ -70,13 +71,15 @@ if formatting is wrong. `dart format lib/src test` formats everything.
 
 **CRITICAL**: Never manually edit `lib/l10n/app_*.arb` files - they are generated.
 
+The strings of the site (all modules but `mobile`) are copied from lishogi with
+`scripts/update-site-translations.sh`: prefer its keys, listed in `translation/source`, to new ones.
 To add a mobile-specific string, edit `translation/source/mobile.xml`, then run
 `./scripts/gen-translations.sh` (runs `gen-arb.mjs`, `flutter gen-l10n`, `gen-widget-strings.mjs`).
 Mobile strings get a `mobile` prefix ("foo" becomes `mobileFoo` in Dart).
 
 - Start with hardcoded English text for new features; add translations once the feature is stable.
-- Don't translate non-critical error messages (e.g., "could not load XY") or brand names ("Puzzle
-  Storm", "Puzzle Streak").
+- Don't translate non-critical error messages (e.g., "could not load XY") or brand names ("Tsume
+  Storm").
 
 ## Architecture
 

@@ -1,6 +1,9 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
-import 'package:lichess_mobile/src/widgets/pgn.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
+import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassButton, LiquidRoundedRectangle;
@@ -14,7 +17,7 @@ const double _kGlassSpacing = 8.0;
 
 /// A bar showing the variations branching out of the current position, if there is more than one variation.
 ///
-/// Each variation is shown as a button with the move SAN, and if annotations are enabled, the move
+/// Each variation is shown as a button with its move, and if annotations are enabled, the move
 /// annotation is also shown (e.g. "!" or "?")
 ///
 /// With liquid glass ([useLiquidGlass]), the buttons are thick, tinted glass capsules, the mainline
@@ -24,11 +27,11 @@ const double _kGlassSpacing = 8.0;
 class const VariationsBar({
   super.key,
   required final ViewNode currentNode,
-  required final UciPath currentPath,
+  required final UsiPath currentPath,
   required final bool showAnnotations,
-  required final void Function(UciPath) onJump,
-}) extends StatelessWidget {
-  static const maxVarSize = 55;
+  required final void Function(UsiPath) onJump,
+}) extends ConsumerWidget {
+  static const maxVarSize = 64;
 
   /// The number of variation buttons in a row of a bar of [width].
   static int _crossAxisCount(double width, {required bool glass}) =>
@@ -41,7 +44,8 @@ class const VariationsBar({
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final notation = ref.watch(moveNotationProvider);
     final variations = currentNode.children;
 
     if (variations.length <= 1) {
@@ -72,11 +76,9 @@ class const VariationsBar({
                     ? theme.colorScheme.onPrimaryContainer
                     : theme.colorScheme.onSecondaryContainer;
 
-                final annotation = showAnnotations && child.nags != null && child.nags!.isNotEmpty
-                    ? moveAnnotationChar(child.nags!)
-                    : '';
-
-                final displayText = '${child.sanMove.san}$annotation';
+                final annotation = showAnnotations ? glyphsText(child.glyphs) : '';
+                final move = moveText(notation, currentNode.position, child.playedMove.move);
+                final displayText = '$move$annotation';
                 final label = FittedBox(
                   fit: .scaleDown,
                   child: Text(displayText, style: TextStyle(fontSize: 14, color: textColor)),
@@ -153,9 +155,9 @@ class const VariationsBar({
 /// bar below it. Otherwise, it is laid out below them.
 class const MovesWithVariationsBar({
   required final ViewNode currentNode,
-  required final UciPath currentPath,
+  required final UsiPath currentPath,
   required final bool showAnnotations,
-  required final void Function(UciPath) onJump,
+  required final void Function(UsiPath) onJump,
 
   /// Builds the scroll view of the moves, which applies [bottomPadding] to scroll clear of the bars
   /// floating over it.

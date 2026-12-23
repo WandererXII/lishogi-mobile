@@ -9,7 +9,13 @@ class AppLocalizationsId extends AppLocalizations {
   AppLocalizationsId([String locale = 'id']) : super(locale);
 
   @override
-  String get mobileAcceptDraw => 'Terima seri?';
+  String get mobileAbortTraining => 'Abort training';
+
+  @override
+  String get mobileAbout => 'Tentang';
+
+  @override
+  String get mobileAcceptRematch => 'Accept rematch';
 
   @override
   String get mobileAccount => 'Akun';
@@ -18,7 +24,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileAccountPreferences => 'Preferensi akun';
 
   @override
-  String get mobileAccountPreferencesHelp => 'Preferensi ini berlaku untuk akun Lichess Anda dan dipakai di semua perangkat.';
+  String get mobileAccountPreferencesHelp => 'Preferensi ini berlaku untuk akun Lishogi Anda dan dipakai di semua perangkat.';
+
+  @override
+  String get mobileAddAccount => 'Add account';
 
   @override
   String get mobileAddToStudy => 'Tambahkan ke studi';
@@ -30,42 +39,102 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileAllowTakebacksAndHints => 'Izinkan tarik langkah dan petunjuk';
 
   @override
-  String get mobileAppLogs => 'Log aplikasi';
+  String get mobileAmoledBlack => 'Amoled hitam';
 
   @override
-  String get mobileAmoledBlack => 'Amoled hitam';
+  String get mobileAnalyseImport => 'Open on the analysis board';
+
+  @override
+  String get mobileAppLogs => 'Log aplikasi';
 
   @override
   String get mobileAreYouSure => 'Yakin?';
 
   @override
-  String mobileAreYouSureDownloadNnue(String param) {
-    return 'Yakin ingin mengunduh berkas NNUE ($param)?';
-  }
+  String get mobileBackgroundImage => 'Background image';
+
+  @override
+  String get mobileBlindfold => 'Menutup mata';
+
+  @override
+  String get mobileBoardHighlights => 'Sorotan papan (langkah terakhir dan skak)';
 
   @override
   String get mobileBoardPositionLandscape => 'Posisi papan di mode lanskap';
 
   @override
+  String get mobileBoardReset => 'Kembalikan warna ke pengaturan semula';
+
+  @override
   String get mobileBoardSettings => 'Pengaturan papan';
 
   @override
-  String get mobileBronsteinDelay => 'Penundaan Bronstein';
+  String get mobileBotCannotChat => 'Bot accounts cannot send nor receive messages.';
+
+  @override
+  String get mobileCalculatingMoves => 'Menghitung langkah...';
+
+  @override
+  String get mobileCanBeDisabledDuringGame => 'Dapat dimatikan selama permainan pada menu papan';
+
+  @override
+  String get mobileCancelRematchOffer => 'Batalkan tawaran permainan ulang';
 
   @override
   String get mobileCancelTakebackOffer => 'Batalkan tawaran tarik langkah';
 
   @override
+  String get mobileCannotFilterByUnstableRating => 'It is not possible to filter by rating because your rating is not stable.\nPlaying rated games will increase stability.';
+
+  @override
   String get mobileChallengeCreated => 'Tantangan dibuat: Anda akan diberi tahu saat permainan dimulai.\nAnda bisa membukanya dari tab Beranda.';
+
+  @override
+  String get mobileChallengeDeclineCasual => 'Tolong tantang aku dengan permainan yang santai.';
+
+  @override
+  String get mobileChallengeDeclineGeneric => 'Saya tidak menerima tantangan saat ini.';
+
+  @override
+  String get mobileChallengeDeclineLater => 'Bukan waktu yang bagus untukku, mungkin lain kali.';
+
+  @override
+  String get mobileChallengeDeclineNoBot => 'Saya tidak menerima tantangan dari bot.';
+
+  @override
+  String get mobileChallengeDeclineOnlyBot => 'Saya hanya menerima tantangan dari bot.';
+
+  @override
+  String get mobileChallengeDeclineRated => 'Tolong tantang aku dengan permainan di rating.';
+
+  @override
+  String get mobileChallengeDeclineStandard => 'Saya tidak menerima tantangan variasi sekarang.';
+
+  @override
+  String get mobileChallengeDeclineTimeControl => 'Saya tidak menerima tantangan dengan waktu permainan seperti ini.';
+
+  @override
+  String get mobileChallengeDeclineTooFast => 'Kecepatan waktu terlalu cepat untukku, harap tantang lagi dengan waktu permainan yang lebih lambat.';
+
+  @override
+  String get mobileChallengeDeclineTooSlow => 'Kecepatan waktu terlalu lama untukku, harap tantang lagi dengan waktu permainan yang lebih cepat.';
+
+  @override
+  String get mobileChallengeDeclineVariant => 'Saya tidak ingin bermain variasi ini sekarang.';
 
   @override
   String get mobileChallengeFromPosition => 'Tantangan dari posisi';
 
   @override
-  String get mobileChapterName => 'Nama bab';
+  String mobileChallengeX(String param) {
+    return 'Challenge $param';
+  }
 
   @override
-  String get mobileChessEngine => 'Mesin catur';
+  String get mobileChapterMoves => 'Chapter moves (USI)';
+
+  @override
+  String get mobileChapterName => 'Nama bab';
 
   @override
   String get mobileChooseCustomBackground => 'Pilih latar belakang kustom';
@@ -77,21 +146,61 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'Kode berlaku selama 5 menit dan hanya bisa dipakai satu kali.';
+  String get mobileCloseAccountForeverLabel => 'Close forever: make it impossible to reopen';
 
   @override
-  String get mobileCodeFieldLabel => 'Kode';
+  String get mobileCloseAccountForeverWarning => 'Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.';
 
   @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Kode terdiri dari $param karakter.';
-  }
+  String get mobileCloseYourAccount => 'close your account';
+
+  @override
+  String get mobileCollapseVariations => 'Tutup variasi';
+
+  @override
+  String get mobileColorBlue => 'Blue';
+
+  @override
+  String get mobileColorGreen => 'Green';
+
+  @override
+  String get mobileColorRed => 'Red';
+
+  @override
+  String get mobileColorYellow => 'Yellow';
+
+  @override
+  String get mobileComputerAnalysisDisabled => 'Analisis komputer nonaktif';
+
+  @override
+  String get mobileConversationBlocked => 'This conversation is blocked.';
+
+  @override
+  String get mobileCoordinatesFindSquare => 'Cari petak';
+
+  @override
+  String get mobileCoordinatesNameSquare => 'Menamai petak';
+
+  @override
+  String get mobileCoordinatesYouHaveThirtySeconds => 'You have 30 seconds to correctly map as many squares as possible!';
 
   @override
   String get mobileCopied => 'Disalin.';
 
   @override
+  String get mobileCopyMainLine => 'Copy main line (USI)';
+
+  @override
+  String get mobileCopyToClipboard => 'Salin ke papan klip';
+
+  @override
+  String get mobileCopyVariation => 'Copy variation (USI)';
+
+  @override
   String get mobileCorrespondenceClearSavedMove => 'Hapus langkah tersimpan';
+
+  @override
+  String get mobileCorrespondenceGameUpdates => 'Update permainan korespondensi';
 
   @override
   String get mobileCustomizeButton => 'Sesuaikan';
@@ -103,13 +212,36 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileCustomizeHomeTipDismiss => 'Tutup';
 
   @override
-  String get mobileDeleteAllLogsConfirmation => 'Apakah anda ingin menghapus semua log?';
-
-  @override
   String get mobileDangerZone => 'Zona Berbahaya';
 
   @override
+  String get mobileDeclineRematch => 'Decline rematch';
+
+  @override
+  String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
+
+  @override
+  String get mobileDeleteAccountWarning => 'Once you delete your account, it\'s removed from Lishogi and our administrators won\'t be able to bring it back for you.';
+
+  @override
+  String get mobileDeleteAllLogsConfirmation => 'Apakah anda ingin menghapus semua log?';
+
+  @override
+  String get mobileDeleteConversation => 'Delete conversation';
+
+  @override
+  String get mobileDeleteConversationConfirm => 'Are you sure you want to delete this conversation?';
+
+  @override
   String get mobileDeleteYourAccount => 'Hapus akun anda';
+
+  @override
+  String get mobileDimBoard => 'Dim board in dark mode';
+
+  @override
+  String mobileDimBoardHint(String param) {
+    return 'Not available while “$param” is on';
+  }
 
   @override
   String get mobileDisplayModeCompact => 'Ringkas';
@@ -118,13 +250,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileDisplayModeDetailed => 'Terperinci';
 
   @override
-  String get mobileDoYouAcceptChallenge => 'Apakah Anda menerima tantangan ini?';
+  String get mobileDownloadAnnotated => 'Unduh versi anotasi';
 
   @override
   String get mobileDownloadMyGames => 'Unduh permainan saya';
 
   @override
+  String get mobileDownloadRaw => 'Unduh mentah';
+
+  @override
+  String get mobileDoYouAcceptChallenge => 'Apakah Anda menerima tantangan ini?';
+
+  @override
+  String get mobileDrawRate => 'Persentase imbang';
+
+  @override
+  String get mobileEnable => 'Aktifkan';
+
+  @override
+  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
+
+  @override
+  String get mobileEngineSettings => 'Engine settings';
+
+  @override
+  String get mobileEvenGame => 'Even game';
+
+  @override
   String get mobileFeedbackButton => 'Masukan';
+
+  @override
+  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
 
   @override
   String get mobileFilters => 'Filter';
@@ -134,6 +290,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mobileFlipPiecesAfterMove => 'Balik buah dan info lawan setelah langkah';
+
+  @override
+  String get mobileFollowUs => 'To get updates, follow us on social media.';
+
+  @override
+  String get mobileGameAsGIF => 'Simpan sebagai GIF';
+
+  @override
+  String get mobileGameInformation => 'Game information';
 
   @override
   String get mobileGetFeedbackOnMoves => 'Dapatkan masukan untuk langkah Anda';
@@ -158,7 +323,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileGoodMoveButThereIsBetter => 'Langkah bagus, tapi masih ada yang lebih baik';
 
   @override
+  String get mobileGoOnlineForPuzzles => 'No more puzzles. Go online to get more.';
+
+  @override
   String get mobileHello => 'Halo';
+
+  @override
+  String get mobileHideEvaluation => 'Hide evaluation';
 
   @override
   String get mobileHomeTab => 'Beranda';
@@ -167,15 +338,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileHttpLogs => 'Log jaringan';
 
   @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Jika ada akun yang cocok dengan $param1, kode $param2 karakter telah dikirim ke sana. Periksa kotak masuk Anda dan masukkan kode di bawah.';
-  }
+  String get mobileInlineNotation => 'Notasi inline';
 
   @override
-  String get mobileInvalidOrExpiredLoginCode => 'Kode ini tidak valid atau sudah kedaluwarsa.';
+  String get mobileInvalidGame => 'This is not a valid position or game.';
+
+  @override
+  String get mobileKidModeIsEnabled => 'Kid mode is enabled.';
+
+  @override
+  String get mobileLess => 'Less';
+
+  @override
+  String get mobileLoadPosition => 'Panggil posisi';
 
   @override
   String get mobileLocalDatabaseSize => 'Ukuran basis data lokal';
+
+  @override
+  String get mobileManagedAccountCannotBeClosed => 'Akun Anda dikelola, dan tidak dapat ditutup.';
 
   @override
   String get mobileMoveOnRelease => 'Langkah saat dilepas';
@@ -184,16 +365,42 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileMoveOnReleaseSubtitle => 'Saat menggerakkan buah dengan mengetuk, langkah dijalankan ketika Anda mengangkat jari, sehingga Anda bisa menggeser jari untuk mengubah petak tujuan.';
 
   @override
+  String get mobileMovesCopied => 'Moves copied.';
+
+  @override
   String get mobileMustBeLoggedIn => 'Anda harus masuk untuk melihat halaman ini.';
 
   @override
   String get mobileNbOfflinePuzzles => 'Teka-teki Offline';
 
   @override
+  String get mobileNewDirectMessage => 'New direct message';
+
+  @override
   String get mobileNewGame => 'Permainan baru';
 
   @override
+  String get mobileNextChapter => 'Bab selanjutnya';
+
+  @override
+  String get mobileNextGame => 'Go to the next game';
+
+  @override
   String get mobileNextMistake => 'Kesalahan berikutnya';
+
+  @override
+  String get mobileNoInternet => 'No internet connection.';
+
+  @override
+  String mobileNoMessagesFromX(String param) {
+    return '$param doesn’t accept new messages.';
+  }
+
+  @override
+  String get mobileNoPracticeClock => 'Practice mode is played without a clock.';
+
+  @override
+  String get mobileNoPuzzlesToReplay => 'No more puzzles to replay.';
 
   @override
   String get mobileNoSearchResults => 'Tidak ada hasil';
@@ -202,13 +409,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileNotFollowingAnyUser => 'Anda tidak mengikuti pengguna mana pun.';
 
   @override
+  String get mobileNothingToSeeHere => 'Tidak ada yang bisa dilihat untuk saat ini.';
+
+  @override
   String get mobileOkButton => 'Oke';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Penjelajah Pembukaan tidak tersedia secara offline.';
+  String get mobileOngoing => 'Sedang berlangsung';
 
   @override
-  String get mobileOrImportPgnFile => 'Atau impor berkas PGN';
+  String get mobileOnlyExistingConversations => 'Khusus percakapan yang ada';
+
+  @override
+  String get mobileOrLetYourOpponentScanQrCode => 'Atau minta lawan Anda memindai kode QR ini';
 
   @override
   String get mobileOverTheBoard => 'Di atas papan';
@@ -217,55 +430,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobilePasteFromClipboard => 'Tempel dari papan klip';
 
   @override
-  String get mobilePerfShortAntichess => 'Antichess';
+  String get mobilePasteGameHere => 'Paste a position (SFEN) or moves (USI), for example:';
 
   @override
-  String get mobilePerfShortAtomic => 'Atomic';
-
-  @override
-  String get mobilePerfShortBlitz => 'Kilat';
-
-  @override
-  String get mobilePerfShortBullet => 'Peluru';
-
-  @override
-  String get mobilePerfShortChess960 => '960';
-
-  @override
-  String get mobilePerfShortClassical => 'Klasik';
+  String get mobilePasteSfenHere => 'Paste the SFEN text here';
 
   @override
   String get mobilePerfShortCorrespondence => 'Kores.';
 
   @override
-  String get mobilePerfShortCrazyhouse => 'Crazy';
-
-  @override
-  String get mobilePerfShortFromPosition => 'Dari Pos.';
-
-  @override
-  String get mobilePerfShortHorde => 'Horde';
-
-  @override
-  String get mobilePerfShortKingOfTheHill => 'KotH';
-
-  @override
   String get mobilePerfShortPuzzle => 'Teka-teki';
 
   @override
-  String get mobilePerfShortRacingKings => 'Racing';
+  String get mobilePlayerJoined => 'Joined the game';
 
   @override
-  String get mobilePerfShortRapid => 'Cepat';
-
-  @override
-  String get mobilePerfShortThreeCheck => '3check';
-
-  @override
-  String get mobilePerfShortUltraBullet => 'Ultra';
-
-  @override
-  String get mobilePgnCopied => 'PGN disalin.';
+  String get mobilePlayerLeft => 'Left the game';
 
   @override
   String mobilePlayersMatchingSearchTerm(String param) {
@@ -282,13 +462,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobilePracticeMode => 'Mode latihan';
 
   @override
+  String get mobilePracticeSettings => 'Practice settings';
+
+  @override
   String get mobilePrefMagnifyDraggedPiece => 'Memperbesar buah saat diseret';
 
   @override
   String get mobilePreviousPage => 'Sebelumnya';
 
   @override
+  String get mobilePuzzleDownVote => 'Bad puzzle!';
+
+  @override
   String get mobilePuzzleHistoryDescription => 'Tinjau kembali percobaan teka-teki Anda sebelumnya.';
+
+  @override
+  String get mobilePuzzleNoPuzzlesToShow => 'Tidak ada apa apa, silahkan mainkan taktik terlebih dahulu!';
+
+  @override
+  String get mobilePuzzlesTab => 'Teka-teki';
 
   @override
   String get mobilePuzzleStormConfirmEndRun => 'Ingin mengakhiri sesi ini?';
@@ -297,19 +489,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobilePuzzleStormFilterNothingToShow => 'Tidak ada yang ditampilkan, silakan ubah filter';
 
   @override
-  String get mobilePuzzleStormNothingToShow => 'Tidak ada yang ditampilkan. Mainkan beberapa putaran Puzzle Storm.';
+  String get mobilePuzzleStormNothingToShow => 'Tidak ada yang ditampilkan. Mainkan beberapa putaran Tsume Storm.';
 
   @override
   String get mobilePuzzleStormSubtitle => 'Pecahkan sebanyak mungkin teka-teki dalam 3 menit.';
 
   @override
-  String get mobilePuzzleThemesSubtitle => 'Mainkan teka-teki dari pembukaan favorit anda, atau pilih tema.';
+  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
-  String get mobilePuzzlesTab => 'Teka-teki';
+  String get mobilePuzzleUpVote => 'Great puzzle!';
 
   @override
-  String get mobileRateThisApp => 'Beri nilai aplikasi ini';
+  String get mobileQuickPairing => 'Pencarian cepat';
+
+  @override
+  String get mobileRecentGames => 'Permainan terkini';
 
   @override
   String get mobileRecentSearches => 'Pencarian terbaru';
@@ -318,13 +513,42 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileRemoveBookmark => 'Hapus penanda';
 
   @override
+  String get mobileReport => 'Report';
+
+  @override
+  String mobileResignAsX(String param) {
+    return 'Are you sure you want to resign as $param?';
+  }
+
+  @override
+  String get mobileResignTheGame => 'Menyerah dari permainan';
+
+  @override
+  String get mobileResult => 'Result';
+
+  @override
+  String get mobileResume => 'Lanjutkan';
+
+  @override
+  String get mobileSearchTime => 'Search time';
+
+  @override
+  String get mobileSearchTimeDescription => 'Set time to evaluate fresh positions';
+
+  @override
   String get mobileSelectAStudy => 'Pilih studi';
 
   @override
-  String get mobileSendMeACode => 'Kirimkan saya kode';
+  String get mobileServerAnalysis => 'Analisis Server';
 
   @override
-  String get mobileServerAnalysis => 'Analisis Server';
+  String get mobileServerDown => 'Lishogi is down. We expect to be back very soon. Thanks for your patience.';
+
+  @override
+  String get mobileServerMaintenance => 'Lishogi is undergoing scheduled maintenance. We expect to be back very soon.';
+
+  @override
+  String get mobileSessionExpired => 'Your session has expired, please sign in again.';
 
   @override
   String get mobileSettingsClockPosition => 'Posisi jam';
@@ -357,9 +581,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileSettingsImmersiveModeSubtitle => 'Sembunyikan UI sistem saat bermain. Gunakan ini jika Anda terganggu oleh gestur navigasi sistem di tepi layar. Berlaku untuk layar permainan dan teka-teki.';
 
   @override
-  String get mobileSettingsMaterialDifferenceCapturedPieces => 'Buah yang dimakan';
-
-  @override
   String get mobileSettingsPickAnImage => 'Pilih gambar';
 
   @override
@@ -384,7 +605,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Ketuk dua petak';
 
   @override
-  String get mobileSettingsPreferencesSaved => 'Preferensi Anda telah disimpan di akun Lichess Anda. Preferensi ini akan disinkronkan di semua perangkat Anda.';
+  String get mobileSettingsPreferencesSaved => 'Preferensi Anda telah disimpan di akun Lishogi Anda. Preferensi ini akan disinkronkan di semua perangkat Anda.';
 
   @override
   String get mobileSettingsShapeDrawing => 'Menggambar bentuk';
@@ -408,19 +629,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileShareChallengeUrl => 'Bagikan URL tantangan';
 
   @override
-  String get mobileShareGamePGN => 'Bagikan PGN';
-
-  @override
   String get mobileShareGameURL => 'Bagikan URL permainan';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Bagikan PGN analisis lokal';
+  String get mobileShareMoves => 'Share moves (USI)';
 
   @override
-  String get mobileSharePositionAsFEN => 'Bagikan posisi sebagai FEN';
+  String get mobileSharePositionAsSfen => 'Share position as SFEN';
 
   @override
   String get mobileSharePuzzle => 'Bagikan teka-teki ini';
+
+  @override
+  String get mobileShogiEngine => 'Shogi engine';
 
   @override
   String get mobileShowComments => 'Tampilkan komentar';
@@ -432,16 +653,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileShowEvaluationGauge => 'Tampilkan bilah evaluasi';
 
   @override
+  String get mobileShowPassword => 'Show password';
+
+  @override
+  String get mobileShowPieces => 'Show pieces';
+
+  @override
   String get mobileShowResult => 'Tampilkan hasil';
 
   @override
-  String get mobileSignInWithBrowser => 'Masuk melalui browser';
-
-  @override
-  String get mobileSignInWithEmail => 'Masuk dengan email';
-
-  @override
-  String get mobileSimpleDelay => 'Penundaan sederhana';
+  String get mobileShowVariationArrows => 'Tampilkan variasi panah';
 
   @override
   String get mobileSmallBoard => 'Papan kecil';
@@ -453,19 +674,77 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileSortFriends => 'Urutkan teman';
 
   @override
+  String mobileSpectatorsX(String param) {
+    return 'Spectators ($param)';
+  }
+
+  @override
+  String get mobileStartingIn => 'Menyatakan dalam';
+
+  @override
   String get mobileStopShowingThreat => 'Berhenti menampilkan ancaman';
+
+  @override
+  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
+
+  @override
+  String mobileStormBonusItem(String param1, String param2) {
+    return '$param1 moves: +${param2}s';
+  }
+
+  @override
+  String get mobileStormBonusTitle => 'Bonus values:';
+
+  @override
+  String get mobileStormComboBar => 'Combo bar';
+
+  @override
+  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
+
+  @override
+  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
+
+  @override
+  String get mobileStormThisMonth => 'Bulan ini';
+
+  @override
+  String get mobileStormThisWeek => 'Minggu ini';
+
+  @override
+  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
+
+  @override
+  String get mobileStudiesOffline => 'Studies are not available offline.';
+
+  @override
+  String get mobileStudyYouCompletedThisLesson => 'Selamat. Anda telah menyelesaikan pelajaran ini.';
+
+  @override
+  String get mobileSwitchAccount => 'Switch account';
 
   @override
   String get mobileSystemColors => 'Warna sistem';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase tidak tersedia saat offline.';
+  String get mobileTakeback => 'Langkah Batal';
+
+  @override
+  String get mobileTeamStandings => 'Team standings';
 
   @override
   String get mobileTheme => 'Tema';
 
   @override
-  String get mobileToBeAnnounced => 'Akan diumumkan';
+  String get mobileThreads => 'Threads';
+
+  @override
+  String get mobileThreadsDescription => 'More threads will use more battery for better analysis';
+
+  @override
+  String get mobileTimeagoRightNow => 'sekarang';
+
+  @override
+  String get mobileToggleGlyphAnnotations => 'Alihkan anotasi langkah';
 
   @override
   String get mobileTooManyLoginAttempts => 'Terlalu banyak percobaan. Silakan coba lagi nanti.';
@@ -474,7 +753,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileTournamentCompleted => 'Selesai';
 
   @override
+  String get mobileTournamentFAQ => 'Arena Turnamen FAQ';
+
+  @override
   String get mobileTournamentJumpToMyPage => 'Lompat ke halaman saya';
+
+  @override
+  String get mobileUnlike => 'Stop liking';
+
+  @override
+  String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
   String mobileUnsupportedVariant(String param) {
@@ -482,7 +770,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get mobileUseSymmetricPieces => 'Gunakan buah simetris';
+  String get mobileVariantNotSupported => 'This variant is not supported yet.';
 
   @override
   String get mobileViewGame => 'Lihat Permainan';
@@ -497,10 +785,165 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileWatchTab => 'Tonton';
 
   @override
-  String get mobileWeWillEmailYouCode => 'Kami akan mengirim kode masuk ke email Anda.';
+  String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';
+
+  @override
+  String mobileWouldYouLikeToXInstead(String param) {
+    return 'Would you like to $param instead?';
+  }
 
   @override
   String get mobileYouCannotChallengeYourself => 'Anda tidak bisa menantang diri sendiri';
+
+  @override
+  String mobileNbFriendsOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count teman online',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dimainkan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbToReplay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count dapat diulang',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalam $count hari',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalam $count jam',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalam $count menit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalam $count bulan',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalam $count detik',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'dalam $count minggu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hari yang lalu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count jam yang lalu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count menit yang lalu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count menit tersisa',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bulan yang lalu',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minggu yang lalu',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get activityActivity => 'Aktivitas';
@@ -509,29 +952,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get activityHostedALiveStream => 'Host streaming langsung';
 
   @override
-  String activityRankedInSwissTournament(String param1, String param2) {
-    return 'Peringkat #$param1 di $param2';
-  }
-
-  @override
-  String get activitySignedUp => 'Daftarkan untuk lichess.org';
+  String get activitySignedUp => 'Daftarkan untuk lishogi.org';
 
   @override
   String activitySupportedNbMonths(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Mendukung lichess.org untuk $count bulan sebagai $param2',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityPracticedNbPositions(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Dipraktekkan $count posisi di $param2',
+      other: 'Mendukung lishogi.org untuk $count bulan sebagai $param2',
     );
     return '$_temp0';
   }
@@ -597,17 +1025,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String activityCompletedNbVariantGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Completed $count $param2 correspondence games',
-      one: 'Completed $count $param2 correspondence game',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String activityFollowedNbPlayers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -668,21 +1085,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String activityRankedInTournament(int count, String param2, String param3, String param4) {
+  String activityRankedInTournament(int count, String param1, String param2, String param4) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Peringkat #$count (atas $param2%) dengan $param3 permainan di $param4',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompetedInNbSwissTournaments(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Sudah mengikuti $count turnamen swiss',
+      other: 'Peringkat #$param1 (atas $param2%) dengan $count permainan di $param4',
     );
     return '$_temp0';
   }
@@ -701,13 +1108,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get arenaArena => 'Arena';
 
   @override
-  String get arenaArenaTournaments => 'Arena turnamen';
-
-  @override
   String get arenaIsItRated => 'Apakah ini di-rating?';
-
-  @override
-  String get arenaWillBeNotified => 'Anda akan diberitahu ketika turnamen dimulai, sehingga aman untuk bermain di tab lain sambil menunggu.';
 
   @override
   String get arenaIsRated => 'Turnamen ini berperingkat dan akan mempengaruhi peringkat Anda.';
@@ -725,7 +1126,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get arenaHowAreScoresCalculatedAnswer => 'Menang memiliki nilai dasar 2 poin, remis: 1 poin, dan kalah bernilai 0 poin. Jika Anda memenangkan dua pertandingan berturut-turut, Anda akan mulai tahap nilai ganda, diwakili oleh sebuah ikon api. Permainan berikut akan terus bernilai poin ganda sampai Anda gagal untuk memenangkan permainan. Yang menang akan bernilai 4 poin, remis: 2 poin, dan kalah akan tetap tidak ada poin. Misalnya, dua menang, diikuti oleh seri akan bernilai 6 poin: 2 + 2 + (2 x 1)';
 
   @override
-  String get arenaBerserk => 'Tempat beruntun';
+  String get arenaBerserk => 'Arena Berserk';
 
   @override
   String get arenaBerserkAnswer => 'Ketika seorang pemain mengklik tombol Berserk pada awal permainan, mereka kehilangan setengah dari mereka jam waktu, tapi menang bernilai satu nilai turnamen tambahan. Berserk dengan waktu kontrol berjenjang juga membatalkan kenaikan berjenjang tersebut. (1 + 2 pengecualian, itu memberikan 1 + 0) Berserk ini tidak tersedia untuk game dengan waktu nol awal (0 + 1, 0 + 2). Berserk hanya ada nilai tambahan jika Anda bermain minimal 7 langkah dalam permainan.';
@@ -737,7 +1138,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get arenaHowIsTheWinnerDecidedAnswer => 'Para pemain dengan poin terbanyak di akhir turnamen pada saat selesai sesuai batas waktu yang turnamen yang akan diumumkan sebagai para pemenang.';
 
   @override
-  String get arenaHowArePlayersPaired => 'Bagaimana para pemain dipasangkan?';
+  String get arenaHowDoesPairingWork => 'Bagaimana cara pairing para pemain?';
 
   @override
   String get arenaHowDoesPairingWorkAnswer => 'Pada awal turnamen, pemain yang dipasangkan berdasarkan rating mereka. Segera setelah Anda menyelesaikan permainan, kembali ke lobi turnamen: Anda akan kemudian dipasangkan dengan pemain yang dekat dengan peringkat Anda. Hal ini memastikan waktu tunggu minimal, namun Anda tidak mungkin menghadapi semua pemain di turnamen. Bermain cepat dan kembali ke lobi untuk bermain lebih banyak permainan dan menang lebih banyak poin.';
@@ -763,148 +1164,70 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String arenaDrawStreakStandard(String param) {
-    return 'Draw streaks: When a player has consecutive draws in an arena, only the first draw will result in a point or draws lasting more than $param moves in standard games. The draw streak can only be broken by a win, not a loss or a draw.';
+  String arenaDrawStreak(String param) {
+    return 'Draw streaks: When a player has consecutive draws in an arena, only the first draw will result in a point, or draws lasting more than $param moves. The draw streak can only be broken by a win, not a loss or a draw.';
   }
-
-  @override
-  String get arenaDrawStreakVariants => 'The minimum game length for drawn games to award points differs by variant. The table below lists the threshold for each variant.';
-
-  @override
-  String get arenaVariant => 'Variasi permainan';
-
-  @override
-  String get arenaMinimumGameLength => 'Minimum game length';
-
-  @override
-  String get arenaHistory => 'Riwayat Arena';
-
-  @override
-  String get arenaNewTeamBattle => 'Pertempuran Tim Baru';
-
-  @override
-  String get arenaStartDate => 'Start date';
-
-  @override
-  String get arenaEntryConditions => 'Entry conditions';
-
-  @override
-  String get arenaCustomStartDate => 'Tanggal mulai khusus';
-
-  @override
-  String get arenaCustomStartDateHelp => 'Dalam zona waktu lokal Anda sendiri. Ini akan menimpa pengaturan \"Waktu sebelum turnamen dimulai\"';
-
-  @override
-  String get arenaAllowBerserk => 'Izinkan Berserk';
-
-  @override
-  String get arenaAllowBerserkHelp => 'Biarkan pemain memotong waktu jam mereka untuk mendapatkan sebuah poin ekstra';
-
-  @override
-  String get arenaAllowChatHelp => 'Biarkan pemain berdiskusi dalam sebuah ruang obrol';
-
-  @override
-  String get arenaArenaStreaks => 'Streak arena';
-
-  @override
-  String get arenaArenaStreaksHelp => 'Setelah 2 kemenangan, secar berurutan akan mendapatkan 4 poin alih-alih 2.';
 
   @override
   String get arenaNoBerserkAllowed => 'No Berserk allowed';
 
   @override
-  String get arenaNoArenaStreaks => 'Arena tanpa beruntun';
+  String get arenaNoArenaStreaks => 'No Arena streaks';
 
   @override
-  String get arenaAveragePerformance => 'Performa rata-rata';
+  String get arenaAveragePerformance => 'Average performance';
 
   @override
-  String get arenaAverageScore => 'Skor rata-rata';
+  String get arenaAverageScore => 'Average score';
 
   @override
-  String get arenaMyTournaments => 'Turnamen saya';
+  String get arenaHowManyPlayersCanJoin => 'How many players can join?';
 
   @override
-  String get arenaEditTournament => 'Sunting turnamen';
-
-  @override
-  String get arenaEditTeamBattle => 'Sunting pertandingan tim';
-
-  @override
-  String get arenaDefenderLabel => 'Defender:';
-
-  @override
-  String get arenaPickYourTeam => 'Pilih tim Anda';
-
-  @override
-  String get arenaWhichTeamWillYouRepresentInThisBattle => 'Tim mana yang akan Anda wakili dalam pertarungan ini?';
-
-  @override
-  String get arenaYouMustJoinOneOfTheseTeamsToParticipate => 'Anda harus bergabung dengan salah satu tim berikut untuk berpartisipasi!';
-
-  @override
-  String get arenaCreated => 'Dibuat';
-
-  @override
-  String get arenaRecentlyPlayed => 'Baru saja dimainkan';
-
-  @override
-  String get arenaBestResults => 'Hasil terbaik';
-
-  @override
-  String get arenaTournamentStats => 'Statistik turnamen';
-
-  @override
-  String get arenaRankAverageHelp => 'Your rank average represents your typical finishing position, relative to the total number of players in each tournament.\nThis is a measure of your tournament placement, not your general rating.\n\nFor example, a rank average of 3% means you typically finish in the top 3% (such as 30th place out of 1,000 players).';
-
-  @override
-  String get arenaMedians => 'median';
-
-  @override
-  String arenaAllAveragesAreX(String param) {
-    return 'All averages on this page are $param.';
+  String arenaHowManyPlayersCanJoinAnswerDefault(String param) {
+    return 'By default, a tournament of this format can be joined by $param players.';
   }
 
   @override
-  String get arenaTotal => 'Total';
-
-  @override
-  String get arenaPointsAvg => 'Poin rata-rata';
-
-  @override
-  String get arenaPointsSum => 'Jumlah Points';
-
-  @override
-  String get arenaRankAvg => 'Peringkat rata-rata';
-
-  @override
-  String get arenaTournamentWinners => 'Pemenang turnamen';
-
-  @override
-  String get arenaTournamentShields => 'Tournament shields';
-
-  @override
-  String get arenaOnlyTitled => 'Hanya pemain yang memiliki gelar';
-
-  @override
-  String get arenaOnlyTitledHelp => 'Diperlukan sebuah gelar resmi untuk mengikuti turnamen';
-
-  @override
-  String get arenaTournamentPairingsAreNowClosed => 'The tournament pairings are now closed.';
-
-  @override
-  String get arenaBerserkRate => 'Berserk rate';
-
-  @override
-  String get arenaLeaguesAndStreamerBattles => 'Leagues & Streamer Battles';
-
-  @override
-  String get arenaAllowBotAccounts => 'Allow bot accounts';
-
-  @override
-  String arenaAllowBotAccountsDescription(String param) {
-    return 'Let <a href=\'$param\' target=\'_blank\'>bots</a> join the tournament and play with their engines. This often repels human players.';
+  String arenaHowManyPlayersCanJoinAnswer(String param) {
+    return 'This tournament can be joined by $param players.';
   }
+
+  @override
+  String get arenaHowManyPlayersCanJoinDenied => 'After the tournament starts, players who are kicked out still count toward the total player limit.';
+
+  @override
+  String get arenaDefender => 'Defender';
+
+  @override
+  String get arenaBerserkHelp => 'Let players halve their clock time to gain an extra point';
+
+  @override
+  String get arenaStreaks => 'Streaks';
+
+  @override
+  String get arenaStreaksHelp => 'After 2 wins, consecutive wins grant 4 points instead of 2.';
+
+  @override
+  String get arenaBerserked => 'Berserk';
+
+  @override
+  String get arenaGoBerserk => 'GO BERSERK!';
+
+  @override
+  String get arenaHalfTheTime => 'Half the time';
+
+  @override
+  String get arenaFullMainTime => 'Full main time';
+
+  @override
+  String get arenaNoIncrement => 'no increment';
+
+  @override
+  String get arenaNoByoyomi => 'no byoyomi';
+
+  @override
+  String get arenaBonusPoint => 'bonus point';
 
   @override
   String arenaDrawingWithinNbMoves(int count) {
@@ -921,465 +1244,19 @@ class AppLocalizationsId extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Lihat semua $count tim',
+      other: 'View all $count teams',
     );
     return '$_temp0';
   }
 
   @override
-  String get broadcastBroadcasts => 'Siaran';
-
-  @override
-  String get broadcastMyBroadcasts => 'My broadcasts';
-
-  @override
-  String get broadcastLiveBroadcasts => 'Siaran turnamen langsung';
-
-  @override
-  String get broadcastBroadcastCalendar => 'Broadcast calendar';
-
-  @override
-  String get broadcastNewBroadcast => 'Siaran langsung baru';
-
-  @override
-  String get broadcastSubscribedBroadcasts => 'Subscribed broadcasts';
-
-  @override
-  String get broadcastAboutBroadcasts => 'About broadcasts';
-
-  @override
-  String get broadcastHowToUseLichessBroadcasts => 'How to use Lichess Broadcasts.';
-
-  @override
-  String get broadcastTheNewRoundHelp => 'The new round will have the same members and contributors as the previous one.';
-
-  @override
-  String get broadcastAddRound => 'Tambakan ronde';
-
-  @override
-  String get broadcastOngoing => 'Sedang berlangsung';
-
-  @override
-  String get broadcastUpcoming => 'Akan datang';
-
-  @override
-  String get broadcastRoundName => 'Nama ronde';
-
-  @override
-  String get broadcastTournamentName => 'Nama turnamen';
-
-  @override
-  String get broadcastTournamentDescription => 'Deskripsi singkat turnamen';
-
-  @override
-  String get broadcastFullDescription => 'Keterangan acara secara penuh';
-
-  @override
-  String broadcastFullDescriptionHelp(String param1, String param2) {
-    return 'Deskripsi panjang opsional dari siaran. $param1 tersedia. Panjangnya harus kurang dari $param2 karakter.';
-  }
-
-  @override
-  String get broadcastSourceSingleUrl => 'PGN Source URL';
-
-  @override
-  String get broadcastSourceUrlHelp => 'URL yang akan di-polling oleh Lichess untuk mendapatkan pembaruan PGN. Itu harus dapat diakses publik dari Internet.';
-
-  @override
-  String get broadcastSourceGameIds => 'Up to 64 Lichess game IDs, separated by spaces.';
-
-  @override
-  String broadcastStartDateTimeZone(String param) {
-    return 'Start date in the tournament local timezone: $param';
-  }
-
-  @override
-  String get broadcastStartDateHelp => 'Opsional, jika Anda tahu kapan acara dimulai';
-
-  @override
-  String get broadcastCurrentGameUrl => 'Tautan permainan ini';
-
-  @override
-  String get broadcastDownloadAllRounds => 'Unduh semua ronde';
-
-  @override
-  String get broadcastShareThisBroadcastByUrl => 'Share this broadcast by URL';
-
-  @override
-  String get broadcastDownloadPgn => 'Download PGN';
-
-  @override
-  String get broadcastResetRound => 'Atur ulang ronde ini';
-
-  @override
-  String get broadcastDeleteRound => 'Hapus ronde ini';
-
-  @override
-  String get broadcastPermanentlyDeleteRound => 'Permanently delete this round and all its games?';
-
-  @override
-  String get broadcastDeleteAllGamesOfThisRound => 'Delete all games of this round. The source will need to be active in order to re-create them.';
-
-  @override
-  String get broadcastEditRoundStudy => 'Edit round study';
-
-  @override
-  String get broadcastDeleteTournament => 'Delete this tournament';
-
-  @override
-  String get broadcastPermanentlyDeleteTournament => 'Permanently delete this tournament, including all rounds and games?';
-
-  @override
-  String get broadcastShowScores => 'Show player scores based on game results';
-
-  @override
-  String get broadcastReplacePlayerTags => 'Optional: replace player names, ratings and titles';
-
-  @override
-  String get broadcastFideFederations => 'FIDE federations';
-
-  @override
-  String get broadcastTop10Rating => 'Top 10 rating';
-
-  @override
-  String get broadcastFidePlayers => 'FIDE players';
-
-  @override
-  String get broadcastFidePlayerNotFound => 'FIDE player not found';
-
-  @override
-  String get broadcastFideProfile => 'FIDE profile';
-
-  @override
-  String get broadcastFederation => 'Federation';
-
-  @override
-  String get broadcastAge => 'Age';
-
-  @override
-  String get broadcastUnrated => 'Unrated';
-
-  @override
-  String get broadcastRecentTournaments => 'Recent tournaments';
-
-  @override
-  String get broadcastOpenLichess => 'Open in Lichess';
-
-  @override
-  String get broadcastTeams => 'Teams';
-
-  @override
-  String get broadcastBoards => 'Boards';
-
-  @override
-  String get broadcastOverview => 'Overview';
-
-  @override
-  String get broadcastSubscribeTitle => 'Subscribe to be notified when each round starts. You can toggle bell or push notifications for broadcasts in your account preferences.';
-
-  @override
-  String get broadcastUploadImage => 'Upload tournament image';
-
-  @override
-  String get broadcastNoBoardsYet => 'No boards yet. These will appear once games are uploaded.';
-
-  @override
-  String get broadcastNoPlayersYet => 'No players yet. They will appear once games are uploaded.';
-
-  @override
-  String broadcastBoardsCanBeLoaded(String param) {
-    return 'Boards can be loaded with a source or via the $param';
-  }
-
-  @override
-  String broadcastStartsAfter(String param) {
-    return 'Starts after $param';
-  }
-
-  @override
-  String get broadcastStartVerySoon => 'The broadcast will start very soon.';
-
-  @override
-  String get broadcastNotYetStarted => 'The broadcast has not yet started.';
-
-  @override
-  String get broadcastOfficialWebsite => 'Official website';
-
-  @override
-  String get broadcastOfficialStandings => 'Official standings';
-
-  @override
-  String get broadcastRegulations => 'Regulations';
-
-  @override
-  String broadcastIframeHelp(String param) {
-    return 'Find more options on the $param.';
-  }
-
-  @override
-  String get broadcastWebmastersPage => 'Webmasters page';
-
-  @override
-  String get broadcastEmbedThisBroadcast => 'Embed this broadcast in your website';
-
-  @override
-  String get broadcastRatingDiff => 'Rating diff';
-
-  @override
-  String get broadcastGamesThisTournament => 'Games in this tournament';
-
-  @override
-  String get broadcastScore => 'Score';
-
-  @override
-  String get broadcastStandingsDisclaimer => 'Standings are calculated using broadcasted games and may differ from official results.';
-
-  @override
-  String get broadcastAllTeams => 'All teams';
-
-  @override
-  String get broadcastTournamentFormat => 'Tournament format';
-
-  @override
-  String get broadcastTournamentLocation => 'Event location';
-
-  @override
-  String get broadcastTopPlayers => 'Top players';
-
-  @override
-  String get broadcastTimezone => 'Time zone';
-
-  @override
-  String get broadcastFideRatingCategory => 'FIDE rating category';
-
-  @override
-  String get broadcastOptionalDetails => 'Optional details';
-
-  @override
-  String get broadcastPastBroadcasts => 'Past broadcasts';
-
-  @override
-  String get broadcastAllBroadcastsByMonth => 'View all broadcasts by month';
-
-  @override
-  String get broadcastBackToLiveMove => 'Back to live move';
-
-  @override
-  String get broadcastSinceHideResults => 'Since you chose to hide the results, all the preview boards are empty to avoid spoilers.';
-
-  @override
-  String get broadcastLiveboard => 'Live board';
-
-  @override
-  String get broadcastCommunityBroadcast => 'Community broadcast';
-
-  @override
-  String broadcastCreatedAndManagedBy(String param) {
-    return 'Created and managed by $param.';
-  }
-
-  @override
-  String get broadcastMatchPoints => 'Match Points';
-
-  @override
-  String get broadcastGamePoints => 'Game Points';
-
-  @override
-  String get broadcastMatches => 'Matches';
-
-  @override
-  String get broadcastMatchHistory => 'Match History';
-
-  @override
-  String get broadcastTeamResults => 'Team Results';
-
-  @override
-  String broadcastTermsAutomaticallyTranslated(String param) {
-    return 'The following term(s) will be automatically translated: $param.';
-  }
-
-  @override
-  String broadcastRoundX(String param) {
-    return 'Round $param';
-  }
-
-  @override
-  String get broadcastDefaultRoundNameHelp => 'Keeping the default name will automatically translate it to all other languages.';
-
-  @override
-  String get broadcastOpenTournament => 'Open';
-
-  @override
-  String get broadcastWomenTournament => 'Women';
-
-  @override
-  String get broadcastMenTournament => 'Men';
-
-  @override
-  String get broadcastGirlsTournament => 'Girls';
-
-  @override
-  String get broadcastBoysTournament => 'Boys';
-
-  @override
-  String broadcastOpenUnderXAgeTournament(String param) {
-    return 'Open U$param';
-  }
-
-  @override
-  String broadcastGirlsUnderXAgeTournament(String param) {
-    return 'Girls U$param';
-  }
-
-  @override
-  String broadcastBoysUnderXAgeTournament(String param) {
-    return 'Boys U$param';
-  }
-
-  @override
-  String get broadcastQuarterfinals => 'Quarterfinals';
-
-  @override
-  String get broadcastSemifinals => 'Semifinals';
-
-  @override
-  String get broadcastFinals => 'Finals';
-
-  @override
-  String get broadcastTiebreaks => 'Tiebreaks';
-
-  @override
-  String broadcastGameX(String param) {
-    return 'Game $param';
-  }
-
-  @override
-  String get broadcastKnockouts => 'Knockouts';
-
-  @override
-  String get broadcastPinPlayer => 'Pin player';
-
-  @override
-  String broadcastUnderXAgeTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String broadcastUnderXEloTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String get broadcastMentionPositionInChat => 'Mention this position in chat';
-
-  @override
-  String broadcastNbBroadcasts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count broadcasts',
-      one: '$count broadcast',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String broadcastNbViewers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count viewers',
-      one: '$count viewer',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String challengeChallengesX(String param1) {
-    return 'Tantangan: $param1';
-  }
-
-  @override
-  String get challengeChallengeToPlay => 'Menantang ke permainan';
-
-  @override
-  String get challengeChallengeDeclined => 'Tantangan ditolak';
-
-  @override
-  String get challengeChallengeAccepted => 'Tantangan diterima!';
-
-  @override
-  String get challengeChallengeCanceled => 'Tantangan dibatalkan.';
-
-  @override
-  String get challengeRegisterToSendChallenges => 'Harap mendaftar untuk mengirim tantangan.';
-
-  @override
-  String challengeYouCannotChallengeX(String param) {
-    return 'Anda tidak dapat menantang $param.';
-  }
-
-  @override
-  String challengeXDoesNotAcceptChallenges(String param) {
-    return '$param tidak menerima tantangan.';
-  }
-
-  @override
-  String challengeYourXRatingIsTooFarFromY(String param1, String param2) {
-    return 'Rating $param1 Anda terlalu jauh dari $param2.';
-  }
-
-  @override
-  String challengeCannotChallengeDueToProvisionalXRating(String param) {
-    return 'Dilarang menantang orang lain dikarenakan rating $param masih sementara.';
-  }
-
-  @override
-  String challengeXOnlyAcceptsChallengesFromFriends(String param) {
-    return '$param hanya menerima tantangan dari teman.';
-  }
-
-  @override
-  String get challengeDeclineGeneric => 'Saya tidak menerima tantangan saat ini.';
-
-  @override
-  String get challengeDeclineLater => 'Bukan waktu yang bagus untukku, mungkin lain kali.';
-
-  @override
-  String get challengeDeclineTooFast => 'Kecepatan waktu terlalu cepat untukku, harap tantang lagi dengan waktu permainan yang lebih lambat.';
-
-  @override
-  String get challengeDeclineTooSlow => 'Kecepatan waktu terlalu lama untukku, harap tantang lagi dengan waktu permainan yang lebih cepat.';
-
-  @override
-  String get challengeDeclineTimeControl => 'Saya tidak menerima tantangan dengan waktu permainan seperti ini.';
-
-  @override
-  String get challengeDeclineRated => 'Tolong tantang aku dengan permainan di rating.';
-
-  @override
-  String get challengeDeclineCasual => 'Tolong tantang aku dengan permainan yang santai.';
-
-  @override
-  String get challengeDeclineStandard => 'Saya tidak menerima tantangan variasi sekarang.';
-
-  @override
-  String get challengeDeclineVariant => 'Saya tidak ingin bermain variasi ini sekarang.';
-
-  @override
-  String get challengeDeclineNoBot => 'Saya tidak menerima tantangan dari bot.';
-
-  @override
-  String get challengeDeclineOnlyBot => 'Saya hanya menerima tantangan dari bot.';
-
-  @override
-  String get challengeInviteLichessUser => 'Atau undang pengguna Lichess lain:';
+  String get coachAlphabetical => 'Alphabetical';
 
   @override
   String get contactContact => 'Kontak';
 
   @override
-  String get contactContactLichess => 'Kontak Lichess';
+  String get contactContactLishogi => 'Contact Lishogi';
 
   @override
   String get coordinatesCoordinates => 'Koordinat';
@@ -1388,70 +1265,30 @@ class AppLocalizationsId extends AppLocalizations {
   String get coordinatesCoordinateTraining => 'Latihan koordinat';
 
   @override
-  String coordinatesAverageScoreAsWhiteX(String param) {
-    return 'Skor rata-rata putih: $param';
+  String coordinatesAverageScoreAsXY(String param1, String param2) {
+    return 'Skor rata-rata $param1: $param2';
   }
 
   @override
-  String coordinatesAverageScoreAsBlackX(String param) {
-    return 'Skor rata-rata hitam: $param';
-  }
+  String get coordinatesKnowingTheShogiBoard => 'Knowing the shogiboard coordinates is a very important shogi skill:';
 
   @override
-  String get coordinatesKnowingTheChessBoard => 'Mengetahui koordinat papan catur adalah kemampuan catur yang sangat penting:';
+  String get coordinatesMostShogiCourses => 'All shogi courses and exercises use some kind of a shogi notation. You can pick between the Japanese one and the western one.';
 
   @override
-  String get coordinatesMostChessCourses => 'Kebanyakan program catur dan latihan menggunakan notasi aljabar secara ekstensif.';
-
-  @override
-  String get coordinatesTalkToYourChessFriends => 'Itu membuatnya lebih mudah untuk berbicara dengan teman-teman catur Anda, karena Anda berdua memahami \"bahasa catur\".';
+  String get coordinatesTalkToYourShogiFriends => 'It makes it easier to talk to your shogi friends, since you both understand the \'language of shogi\'.';
 
   @override
   String get coordinatesYouCanAnalyseAGameMoreEffectively => 'Anda dapat menganalisis permainan lebih efektif jika Anda tidak perlu untuk mencari nama-nama kotak.';
 
   @override
-  String get coordinatesACoordinateAppears => 'A coordinate appears on the board and you must click on the corresponding square.';
-
-  @override
-  String get coordinatesASquareIsHighlightedExplanation => 'A square is highlighted on the board and you must enter its coordinate (e.g. \"e4\").';
-
-  @override
-  String get coordinatesYouHaveThirtySeconds => 'You have 30 seconds to correctly map as many squares as possible!';
-
-  @override
-  String get coordinatesGoAsLongAsYouWant => 'Go as long as you want, there is no time limit!';
-
-  @override
-  String get coordinatesShowCoordinates => 'Tampilkan koordinat';
-
-  @override
-  String get coordinatesShowCoordsOnAllSquares => 'Coordinates on every square';
-
-  @override
-  String get coordinatesShowPieces => 'Tampilkan buah';
+  String get coordinatesASquareNameAppears => 'A coordinate appears on the board and you must click on the corresponding square. You have 30 seconds to correctly map as many squares as possible!';
 
   @override
   String get coordinatesStartTraining => 'Mulai latihan';
 
   @override
-  String get coordinatesFindSquare => 'Cari petak';
-
-  @override
-  String get coordinatesNameSquare => 'Menamai petak';
-
-  @override
-  String get coordinatesPracticeOnlySomeFilesAndRanks => 'Practice only some files & ranks';
-
-  @override
-  String get coordinatesEnterTheCoordinate => 'Enter the coordinate';
-
-  @override
-  String coordinatesPressEnterToStart(String param) {
-    return 'Press $param to start';
-  }
-
-  @override
-  String get learnLearnChess => 'Materi pelajaran catur';
+  String get learnLearnShogi => 'Learn shogi';
 
   @override
   String get learnByPlaying => 'dengan bermain!';
@@ -1471,7 +1308,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnPlay => 'main!';
 
   @override
-  String get learnChessPieces => 'Buah catur';
+  String get learnShogiPieces => 'Shogi pieces';
+
+  @override
+  String get learnTheIntroduction => 'Introduction';
+
+  @override
+  String get learnIntroBasics => 'Let\'s learn some basics.';
+
+  @override
+  String get learnIntroIntro => 'Your journey begins here.';
+
+  @override
+  String get learnClickHereAfterYouveChosen => 'Click here or make a move after you\'ve chosen the piece design you like.';
+
+  @override
+  String get learnChoosePieceDesign => 'It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.\nTo do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.';
+
+  @override
+  String get learnPromotionZone => 'When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.';
+
+  @override
+  String get learnSenteGoesFirst => 'In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.';
+
+  @override
+  String get learnIntroCompleteTwo => 'You now know some basics! Now learn how individual pieces move.';
 
   @override
   String get learnTheRook => 'Benteng';
@@ -1486,13 +1347,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnRookGoal => 'Klik di rook\nuntuk membawanya ke bintang!';
 
   @override
+  String get learnGrabAllTheStarsRemember => 'Grab all the stars! Remember, look outside of the board.';
+
+  @override
+  String get learnRookPromotion => 'The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.';
+
+  @override
+  String get learnRookSummary => 'The rook can go up, down, left or right as much as it wants.';
+
+  @override
+  String get learnDragonSummaryTwo => 'The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.';
+
+  @override
   String get learnGrabAllTheStars => 'Ambil semua bintang!';
 
   @override
   String get learnTheFewerMoves => 'Semakin sedikit gerakan yang Anda lakukan,\nsemakin banyak poin yang kamu menangkan!';
-
-  @override
-  String get learnUseTwoRooks => 'Gunakan dua rooks\nuntuk mempercepat segalanya!';
 
   @override
   String get learnRookComplete => 'Selamat! Anda telah berhasil menguasai benteng.';
@@ -1507,22 +1377,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnBishopIntro => 'Selanjutnya kita akan belajar bagaimana cara mengarahkan langkah bidak gajah!';
 
   @override
-  String get learnYouNeedBothBishops => 'Satu gajah di petak terang,\nsatu gajah di petak gelap.\nAnda membutuhkan keduanya!';
+  String get learnEhThereIsNoPiece => 'Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.';
+
+  @override
+  String get learnBishopPromotion => 'Promoting your bishop will make it stronger, it will turn into a piece called \"the horse\".';
+
+  @override
+  String get learnBishopSummary => 'The bishop moves in any diagonal direction.';
+
+  @override
+  String get learnHorseSummary => 'The promoted bishop moves also diagonally, but it can also go one square up, down, left or right as well.';
 
   @override
   String get learnBishopComplete => 'Selamat! Anda bisa memerintahkan gajah.';
-
-  @override
-  String get learnTheQueen => 'Menteri';
-
-  @override
-  String get learnQueenCombinesRookAndBishop => 'Menteri = benteng + gajah';
-
-  @override
-  String get learnQueenIntro => 'Memasuki bagian catur yang paling kuat. Yang Mulia sang Menteri!';
-
-  @override
-  String get learnQueenComplete => 'Selamat! Menteri tidak mempunyai rahasia untuk Anda.';
 
   @override
   String get learnTheKing => 'Raja';
@@ -1537,7 +1404,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnTheKingIsSlow => 'Sang raja bergerak lambat.';
 
   @override
-  String get learnLastOne => 'Yang terakhir!';
+  String get learnKingSummary => 'King can move in any direction, but only by one sqaure.';
 
   @override
   String get learnKingComplete => 'Anda sekarang bisa memerintah komandan!';
@@ -1555,7 +1422,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnKnightsHaveAFancyWay => 'Ksatria memiliki cara yang bagus\nmelompat-lompat!';
 
   @override
-  String get learnKnightsCanJumpOverObstacles => 'Kuda dapat meloncati rintangan!\nLolosi dan hilangkan bintang-bintang!';
+  String get learnKnightSummary => 'The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.';
+
+  @override
+  String get learnPknightSummary => 'Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.';
+
+  @override
+  String get learnKnightPromotion => 'The knight can also be promoted. His movements change a lot after that, so pay attention.';
 
   @override
   String get learnKnightComplete => 'Selamat! Anda telah menguasai ksatria.';
@@ -1573,37 +1446,79 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnPawnsMoveOneSquareOnly => 'Pion bergerak satu kotak saja. \nTapi apabila mereka sampai diujung papan, maka mereka menjelma menjadi buah yg lebih kuat!';
 
   @override
-  String get learnMostOfTheTimePromotingToAQueenIsBest => 'Seringkali promosi menjadi menteri adalah yang terbaik.\nTapi kadangkala menjadi kuda lebih berguna!';
-
-  @override
-  String get learnPawnsMoveForward => 'Pion bergerak maju, tapi makan secara diagonal!';
-
-  @override
-  String get learnCaptureThenPromote => 'Makan, lalu promosikan!';
-
-  @override
-  String get learnUseAllThePawns => 'Gunakan semua pion! Tidak perlu untuk mempromosikan.';
-
-  @override
-  String get learnAPawnOnTheSecondRank => 'Pion pada lajur kedua dapat dipindahkan 2 petak sekaligus!';
-
-  @override
-  String get learnGrabAllTheStarsNoNeedToPromote => 'Ambil semua bintang! Tidak perlu untuk mempromosikan.';
+  String get learnPawnPromotion => 'Promosi pion';
 
   @override
   String get learnPawnComplete => 'Selamat! Pion tidak punya rahasia untuk Anda.';
 
   @override
-  String get learnPawnPromotion => 'Promosi pion';
+  String get learnPawnSummary => 'The pawn is a rather straightforward piece to understand.';
 
   @override
-  String get learnYourPawnReachedTheEndOfTheBoard => 'Pion Anda mencapai akhir dari papan!';
+  String get learnTokinSummary => 'You should already be familiar with this pattern by now.';
 
   @override
-  String get learnItNowPromotesToAStrongerPiece => 'Sekarang mempromosikan ke bagian yang lebih kuat.';
+  String get learnTheLance => 'The lance';
 
   @override
-  String get learnSelectThePieceYouWant => 'Pilih buah yang Anda mau!';
+  String get learnItMovesStraightForward => 'It can go only forward.';
+
+  @override
+  String get learnLanceIntro => 'Use it wisely.';
+
+  @override
+  String get learnLancesAreStraighforward => 'Just move forward as much as you can, this should be easy for you.';
+
+  @override
+  String get learnLancePromotion => 'After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.';
+
+  @override
+  String get learnLanceSummary => 'Moves forward, this is really easy.';
+
+  @override
+  String get learnPlanceSummaryTwo => 'The promoted lance moves the same as the gold general.';
+
+  @override
+  String get learnLanceComplete => 'Great job!';
+
+  @override
+  String get learnTheGold => 'The gold general';
+
+  @override
+  String get learnItMovesInAnyDirectionExceptDiagonallyBack => 'The gold general moves in any direction EXCEPT diagonally back.';
+
+  @override
+  String get learnGoldIntro => 'The gold general movements might be a bit harder to remember at first, but you can surely do it.';
+
+  @override
+  String get learnGoldDoesntPromote => 'The gold general together with the king is the only piece you CAN\'T promote.';
+
+  @override
+  String get learnGoldSummary => 'Try to remember these moves, many pieces move the same after they are promoted.';
+
+  @override
+  String get learnGoldComplete => 'Congratulations! You got this.';
+
+  @override
+  String get learnTheSilver => 'The silver general';
+
+  @override
+  String get learnItMovesEitherForwardOrDiagonallyBack => 'The silver general moves either forward or diagonally back.';
+
+  @override
+  String get learnSilverIntro => 'Another piece with unusual movements, but this is the last one. Promise!';
+
+  @override
+  String get learnSilverPromotion => 'When you promote the silver general his movements are the same as the gold general.';
+
+  @override
+  String get learnSilverSummary => 'You will surely remember these moves with some practice.';
+
+  @override
+  String get learnPsilverSummary => 'Same as the gold general, you will see this a lot.';
+
+  @override
+  String get learnSilverComplete => 'Congratulations! You are on a roll.';
 
   @override
   String get learnFundamentals => 'Dasar-dasar';
@@ -1618,13 +1533,28 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnCaptureIntro => 'Kenali potongan yang tidak terjaga lawan, dan tangkap mereka!';
 
   @override
-  String get learnTakeTheBlackPieces => 'Makan buah hitam!';
-
-  @override
-  String get learnTakeTheBlackPiecesAndDontLoseYours => 'Ambil potongan hitamnya!\nDan jangan sampai kehilangan milikmu.';
+  String get learnTakeTheEnemyPiecesAndDontLoseYours => 'Take the enemy pieces!\nAnd don\'t lose yours.';
 
   @override
   String get learnCaptureComplete => 'Selamat! Sekarang Anda tahu bertarung dengan buah-buah catur!';
+
+  @override
+  String get learnPieceDrops => 'Piece drops';
+
+  @override
+  String get learnReuseCapturedPieces => 'Reuse captured pieces!';
+
+  @override
+  String get learnDropIntro => 'Once again, capture all the opponent\'s pieces, without losing yours!';
+
+  @override
+  String get learnCapturedPiecesCanBeDropped => 'Captured pieces can be dropped back on the board on your turn!';
+
+  @override
+  String get learnDropLimitations => 'You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.\nTake the enemy pieces!';
+
+  @override
+  String get learnYouCannotHaveTwoUnpromotedPawns => 'You cannot have two unpromoted pawns in the same file.';
 
   @override
   String get learnProtection => 'Proteksi';
@@ -1645,19 +1575,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnNoEscape => 'Tidak ada jalan keluar, tapi Anda dapat mempertahankan!';
 
   @override
+  String get learnMakeSureAllSafe => 'Make sure all your pieces are safe!';
+
+  @override
+  String get learnDontForgetYouCanDropToDefend => 'Don’t forget you can drop pieces to defend!';
+
+  @override
   String get learnDontLetThemTakeAnyUndefendedPiece => 'Jangan biarkan mereka mengambil buah-buah yang tak terlindungi!';
-
-  @override
-  String get learnCombat => 'Pertempuran';
-
-  @override
-  String get learnCaptureAndDefendPieces => 'Makan dan pertahankan buah';
-
-  @override
-  String get learnCombatIntro => 'Seorang prajurit yang baik tahu serangan dan pertahanan!';
-
-  @override
-  String get learnCombatComplete => 'Selamat! Sekarang Anda tahu bertarung dengan buah-buah catur!';
 
   @override
   String get learnCheckInOne => 'Skak dalam 1 langkah';
@@ -1684,6 +1608,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnOutOfCheckIntro => 'Anda di skak! Anda harus menghindar atau blokir serangannya.';
 
   @override
+  String get learnIfYourKingIsAttacked => 'If your king is attacked, you must deal with the attack.';
+
+  @override
   String get learnEscapeWithTheKing => 'Meloloskan diri dengan raja!';
 
   @override
@@ -1693,10 +1620,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnYouCanGetOutOfCheckByTaking => 'Anda bisa menghindari dari skak dengan mengambil buah yang menyerang.';
 
   @override
-  String get learnThisKnightIsCheckingThroughYourDefenses => 'Kuda ini melakukan skak menembus pertahanan Anda!';
+  String get learnGetOutOfCheck => 'Get out of check!';
 
   @override
-  String get learnEscapeOrBlock => 'Melarikan diri dengan raja atau memblokir serangan!';
+  String get learnWatchOutForYourOpponentsReply => 'Watch out for your opponent\'s reply!';
 
   @override
   String get learnOutOfCheckComplete => 'Selamat! Raja Anda tidak akan pernah bisa diambil, pastikan Anda dapat menangkal serangan!';
@@ -1711,7 +1638,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnMateInOneIntro => 'Anda menang apabila lawan tidak dapat menghindari skak.';
 
   @override
+  String get learnToWinInShogi => 'To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.';
+
+  @override
+  String get learnDropsCommonDeliverMate => 'Drops are a very common way to deliver mate.';
+
+  @override
   String get learnAttackYourOpponentsKing => 'Menyerang Raja lawan Anda dengan cara yang tidak dapat dipertahankan!';
+
+  @override
+  String get learnChooseYourPieceCarefully => 'Choose your piece carefully!';
+
+  @override
+  String get learnMateWithADroppedPawnIs => 'Mate with a dropped pawn is illegal - in a real game you would be forfeited!';
+
+  @override
+  String get learnMateWithAPushedPawnIs => 'Mate with a pushed pawn is fine.';
 
   @override
   String get learnMateInOneComplete => 'Selamat! Itu adalah cara Anda menang catur permainan!';
@@ -1732,103 +1674,52 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnThisIsTheInitialPosition => 'Ini adalah posisi awal dari setiap permainan catur! Membuat setiap langkah untuk melanjutkan.';
 
   @override
-  String get learnFirstPlaceTheRooks => 'Pertama-tama tempatkan kedua benteng!! \nMereka adai sudut-sudut.';
+  String get learnFirstPlaceTheKing => 'There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank’s center square.\n';
 
   @override
-  String get learnThenPlaceTheKnights => 'Kemudian tempat kedua kuda! Mereka ada disebelah benteng.';
+  String get learnDropAGold => 'Drop a gold on the left side of the king, then place another gold on the right.';
 
   @override
-  String get learnPlaceTheBishops => 'Tempatkan para gajah!\nMereka ada disebelah kuda.';
+  String get learnThenPlaceASilver => 'Then place the silver next to the left-side gold, and a silver beside the right gold.';
 
   @override
-  String get learnPlaceTheQueen => 'Tempatkan menteri! Dia berada di kotak warnanya sendiri.';
+  String get learnDropTheKnights => 'Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.';
 
   @override
-  String get learnPlaceTheKing => 'Tempatkan raja! Sebelah kanan dari menteri.';
+  String get learnDropTheLances => 'Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.';
 
   @override
-  String get learnPawnsFormTheFrontLine => 'Pion membentuk garis depan. Buat langkah apa saja untuk melanjutkan.';
+  String get learnPlaceTheBishopThenRook => 'Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.';
+
+  @override
+  String get learnPlaceThePawns => 'Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.';
+
+  @override
+  String get learnPushingThe3rdPawn => 'Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.';
 
   @override
   String get learnBoardSetupComplete => 'Selamat! Anda tahu cara memasang papan catur.';
 
   @override
-  String get learnCastling => 'Castling';
+  String get learnRepetition => 'Repetition';
 
   @override
-  String get learnEnPassant => 'En passant';
+  String get learnFourfoldRepetitionIsADrawExcept => 'Fourfold repetition is a draw, EXCEPT...';
 
   @override
-  String get learnTheSpecialKingMove => 'Raja khusus bergerak';
+  String get learnRepetitionIntro => 'Fourfold repetition is a draw Perpetual check is a loss.';
 
   @override
-  String get learnCastlingIntro => 'Bawa raja anda ke tempat aman, dan siapkan benteng anda untuk menyerang!';
+  String get learnIfTheSamePositionOccurs => 'If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.';
 
   @override
-  String get learnCastleKingSide => 'Gerakkan raja anda dua kotak untuk rokade ke sisi raja!';
+  String get learnPerpetualCheckIsALoss => 'But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.';
 
   @override
-  String get learnCastleQueenSide => 'Gerakkan raja anda dua kotak untuk rokade panjang!';
+  String get learnBoardFlippedFindBestMove => 'The board was just flipped. What is the best move here?';
 
   @override
-  String get learnTheKnightIsInTheWay => 'Kuda menghalangi! Pindahkan lalu rokade ke sisi raja.';
-
-  @override
-  String get learnCastleKingSideMovePiecesFirst => 'Rokade ke sisi raja! Anda perlu memindahkan bidak lain terlebih dahulu.';
-
-  @override
-  String get learnCastleQueenSideMovePiecesFirst => 'Rokade panjang! Anda perlu memindahkan bidak lain terlebih dahulu.';
-
-  @override
-  String get learnYouCannotCastleIfMoved => 'Anda tidak bisa rokade bila\nraja sudah bergerak\natau benteng sudah bergerak.';
-
-  @override
-  String get learnYouCannotCastleIfAttacked => 'Anda tidak bisa rokade bila raja diserang di jalur tersebut. Halangi skak lalu rokade!';
-
-  @override
-  String get learnFindAWayToCastleKingSide => 'Temukan cara untuk rokade ke sisi raja!';
-
-  @override
-  String get learnFindAWayToCastleQueenSide => 'Temukan cara untuk rokade panjang!';
-
-  @override
-  String get learnCastlingComplete => 'Selamat! Kamu hampir pasti bisa rokade di setiap permainan.';
-
-  @override
-  String get learnTheSpecialPawnMove => 'Gerakan khusus pion';
-
-  @override
-  String get learnEnPassantIntro => 'Saat pion lawan digerakkan dua kotak, anda bisa mengambilnya seperti bila dia digerakkan satu kotak.';
-
-  @override
-  String get learnBlackJustMovedThePawnByTwoSquares => 'Hitam baru saja menggerakkan pion sejauh dua kotak! Ambil dengan en passant.';
-
-  @override
-  String get learnEnPassantOnlyWorksImmediately => 'En passant hanya berlaku sesaat setelah lawan menggerakkan pionnya.';
-
-  @override
-  String get learnEnPassantOnlyWorksOnFifthRank => 'En passant hanya bekerja\nJika pion Anda berada di peringkat 5.';
-
-  @override
-  String get learnTakeAllThePawnsEnPassant => 'Ambil semua pion dengan en passant!';
-
-  @override
-  String get learnEnPassantComplete => 'Selamat! Anda bisa mengambil dengan en passant sekarang.';
-
-  @override
-  String get learnStalemate => 'Jalan buntu';
-
-  @override
-  String get learnTheGameIsADraw => 'Permainan berakhir remis';
-
-  @override
-  String get learnStalemateIntro => 'Bila pemain tidak di cek dan tidak memiliki langkah hukum, itu adalah jalan buntu. Permainan ditarik: tidak ada yang menang, tidak ada yang kalah.';
-
-  @override
-  String get learnStalemateGoal => 'Untuk jalan buntu hitam:\n- Hitam tidak bisa bergerak kemana-mana\n- Tidak ada cek disana.';
-
-  @override
-  String get learnStalemateComplete => 'Selamat! Lebih baik buntu dari pada checkmated!';
+  String get learnRepetitionComplete => 'The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.';
 
   @override
   String get learnAdvanced => 'Maju';
@@ -1840,67 +1731,58 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnEvaluatePieceStrength => 'Menilai kekuatan bidak';
 
   @override
-  String get learnPieceValueIntro => 'Bidak dengan mobilitas tinggi memiliki nilai lebih tinggi!\nMenteri= 9\nBenteng = 5\nGajah = 3\nKuda = 3\nPion = 1\nRaja tak ternilai harganya! Kehilangan raja berarti kekalahan.';
+  String get learnPieceValueIntroNew => 'Pieces with high mobility have a higher value.\nThe king is priceless! Losing it means losing the game.';
 
   @override
-  String get learnQueenOverBishop => 'Ambil bidak dengan nilai tertinggi! Menteri > Gajah';
+  String get learnPawnsAreTheLeastValuable => 'Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.\nTake the most valuable piece.';
 
   @override
-  String get learnPieceValueExchange => 'Take the piece with the highest value!\nDo not exchange\na higher valued piece for a less valuable one.';
+  String get learnKnightSilverGold => 'Knight < Silver < Gold\nTake the most valuable piece without losing your own.';
 
   @override
-  String get learnPieceValueLegal => 'Ambil bagiannya\ndengan nilai tertinggi!\nPastikan langkah Anda legal!';
+  String get learnGoldBishopRook => 'Gold < Bishop < Rook\nTake the most valuable piece.';
 
   @override
-  String get learnTakeThePieceWithTheHighestValue => 'Ambil bagian\ndengan nilai tertinggi!';
+  String get learnTakeAllThePiecesStartingFromTheMost => 'Take all the pieces in order, starting from the most valuable until the least valuable!';
 
   @override
-  String get learnPieceValueComplete => 'Selamat! Anda sudah tahu nilai bidak!\nMenteri = 9\nBenteng = 5\nGajah = 3\nKuda = 3\nPion = 1';
+  String get learnAnExchangeIs => 'An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?';
 
   @override
-  String get learnCheckInTwo => 'Skak dalam dua langkah';
+  String get learnTheOpponentJustGaveAway => 'The opponent just gave away his valuable rook for free! Do you take it?';
 
   @override
-  String get learnTwoMovesToGiveCheck => 'Dua langkah menuju skak';
+  String get learnYourKingsValueIsInfinite => 'The king\'s value is infinite, compared to a rook. What is the best move here?';
 
   @override
-  String get learnCheckInTwoIntro => 'Temukan kombinasi yang tepat dalam dua langkah untuk skak raja lawan!';
+  String get learnTwoGeneralsAreBetter => 'Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.';
 
   @override
-  String get learnCheckInTwoGoal => 'Ancam raja lawan dalam dua langkah!';
+  String get learnRememberWhichPieceIsTheMostValuable => 'Do you remember which piece is the most valuable?';
 
   @override
-  String get learnCheckInTwoComplete => 'Selamat! Anda telah skak lawan Anda, memaksa mereka melindungi rajanya!';
+  String get learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined => 'The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!';
 
   @override
   String get learnWhatNext => 'Apa selanjutnya?';
 
   @override
-  String get learnYouKnowHowToPlayChess => 'Anda tahu bagaimana cara bermain catur, selamat! Apakah anda ingin menjadi pemain yang lebih hebat?';
+  String get learnYouKnowHowToPlayShogi => 'You know how to play shogi, congratulations! Do you want to become a stronger player?';
 
   @override
   String get learnRegister => 'Daftar';
 
   @override
-  String get learnGetAFreeLichessAccount => 'Dapatkan akun Lichess gratis';
-
-  @override
-  String get learnPractice => 'Latihan';
-
-  @override
-  String get learnLearnCommonChessPositions => 'Belajar posisi umum catur';
-
-  @override
-  String get learnPuzzles => 'Teka teki';
+  String get learnGetAFreeLishogiAccount => 'Get a free Lishogi account';
 
   @override
   String get learnExerciseYourTacticalSkills => 'Latih keterampilan taktis anda';
 
   @override
-  String get learnVideos => 'Video';
+  String get learnShogiResources => 'Shogi resources';
 
   @override
-  String get learnWatchInstructiveChessVideos => 'Tonton video catur instruktif';
+  String get learnCuratedShogiResources => 'See our curated list of shogi resources';
 
   @override
   String get learnPlayPeople => 'Orang bermain';
@@ -1961,11 +1843,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnNext => 'Berikutnya';
 
   @override
-  String learnNextX(String param) {
-    return 'Selanjutnya: $param';
-  }
-
-  @override
   String get learnBackToMenu => 'Kembali ke menu';
 
   @override
@@ -1975,343 +1852,202 @@ class AppLocalizationsId extends AppLocalizations {
   String get learnRetry => 'Coba lagi';
 
   @override
+  String get learnFailedToSaveScore => 'Failed to save your score';
+
+  @override
+  String get learnFailedToResetProgress => 'Failed to reset your progress';
+
+  @override
   String get patronDonate => 'Donasi';
 
   @override
-  String get patronLichessPatron => 'Patron Lichess';
+  String get patronLishogiPatron => 'Penyokong Lishogi';
 
   @override
-  String get patronBecomePatron => 'Menjadi Penyokong Lichess';
+  String get patronBecomePatron => 'Menjadi Penyokong Lishogi';
 
   @override
   String perfStatPerfStats(String param) {
-    return '$param statistik';
+    return '$param stats';
   }
 
   @override
-  String get perfStatViewTheGames => 'Lihat permainan';
+  String get perfStatViewTheGames => 'View the games';
 
   @override
-  String get perfStatProvisional => 'penyisihan';
+  String get perfStatProvisional => 'provisional';
 
   @override
-  String get perfStatNotEnoughRatedGames => 'Tidak mencukupi permainan dirating yang telah dimainkan untuk mendapatkan rating yang dapat diandalkan.';
+  String get perfStatNotEnoughRatedGames => 'Not enough rated games have been played to establish a reliable rating.';
 
   @override
   String perfStatProgressOverLastXGames(String param) {
-    return 'Kemajuan dalam permainan $param terakhir kali:';
+    return 'Progression over the last $param games:';
   }
 
   @override
   String perfStatRatingDeviation(String param) {
-    return 'Selisih rating: $param.';
+    return 'Rating deviation: $param.';
   }
 
   @override
-  String perfStatRatingDeviationTooltip(String param1, String param2, String param3) {
-    return 'Nilai rendah berarti ratingnya lebih stabil. Diatas $param1, ratingnya dipertimbangkan sebagai provisonal. Untuk dimasukkan dalam rangking, nilai ini harus berada dibawah $param2 (catur standar) atau $param3 (variasi).';
+  String perfStatRatingDeviationHelp(String param) {
+    return 'Lower value means the rating is more stable. Above $param, the rating is considered provisional.';
   }
 
   @override
-  String get perfStatTotalGames => 'Total permainan';
+  String get perfStatTotalGames => 'Total games';
 
   @override
-  String get perfStatRatedGames => 'Permainan di-rating';
+  String get perfStatRatedGames => 'Rated games';
 
   @override
-  String get perfStatTournamentGames => 'Permainan turnamen';
+  String get perfStatTournamentGames => 'Tournament games';
 
   @override
-  String get perfStatBerserkedGames => 'Permainan saat mengamuk';
+  String get perfStatBerserkedGames => 'Berserked games';
 
   @override
-  String get perfStatTimeSpentPlaying => 'Waktu bermain';
+  String get perfStatTimeSpentPlaying => 'Time spent playing';
 
   @override
-  String get perfStatAverageOpponent => 'Rata-rata lawan';
+  String get perfStatAverageOpponent => 'Average opponent';
 
   @override
-  String get perfStatVictories => 'Kemenangan';
+  String get perfStatVictories => 'Victories';
 
   @override
-  String get perfStatDefeats => 'Kalah';
+  String get perfStatDefeats => 'Defeats';
 
   @override
-  String get perfStatDisconnections => 'Koneksi terputus';
+  String get perfStatDisconnections => 'Disconnections';
 
   @override
-  String get perfStatNotEnoughGames => 'Permainan yang dimainkan tidak mencukupi';
+  String get perfStatNotEnoughGames => 'Not enough games played';
 
   @override
   String perfStatHighestRating(String param) {
-    return 'Rating tertinggi: $param';
+    return 'Highest rating: $param';
   }
 
   @override
   String perfStatLowestRating(String param) {
-    return 'Rating terendah: $param';
+    return 'Lowest rating: $param';
   }
 
   @override
   String perfStatFromXToY(String param1, String param2) {
-    return 'dari $param1 ke $param2';
+    return 'from $param1 to $param2';
   }
 
   @override
-  String get perfStatWinningStreak => 'Kemenangan beruntun';
+  String get perfStatWinningStreak => 'Winning streak';
 
   @override
-  String get perfStatLosingStreak => 'Kekalahan beruntun';
+  String get perfStatLosingStreak => 'Losing streak';
 
   @override
   String perfStatLongestStreak(String param) {
-    return 'Beruntun terpanjang: $param';
+    return 'Longest streak: $param';
   }
 
   @override
   String perfStatCurrentStreak(String param) {
-    return 'Beruntun saat ini: $param';
+    return 'Current streak: $param';
   }
 
   @override
-  String get perfStatBestRated => 'Kemenangan dirating terbaik';
+  String get perfStatBestRated => 'Best rated victories';
 
   @override
-  String get perfStatGamesInARow => 'Permainan yang dimainkan berturut-turut';
+  String get perfStatWorstRated => 'Worst rated defeats';
 
   @override
-  String get perfStatLessThanOneHour => 'Kurang dari satu jam antar permainan';
+  String get perfStatGamesInARow => 'Games played in a row';
 
   @override
-  String get perfStatMaxTimePlaying => 'Maksimal waktu bermain';
+  String get perfStatLessThanOneHour => 'Less than one hour between games';
 
   @override
-  String get perfStatNow => 'sekarang';
+  String get perfStatMaxTimePlaying => 'Max time spent playing';
 
   @override
-  String get practiceMakesPerfect => 'makes your chess perfect';
+  String get perfStatNow => 'now';
 
   @override
-  String get practiceSignUpToSaveYourProgress => 'Sign up to save your progress';
+  String get piecesPawn => 'Pawn';
 
   @override
-  String get practiceSecHeadCheckmates => 'Checkmates';
+  String get piecesLance => 'Lance';
 
   @override
-  String get practiceSecHeadFundamentalTactics => 'Fundamental tactics';
+  String get piecesKnight => 'Knight';
 
   @override
-  String get practiceSecHeadAdvancedTactics => 'Advanced tactics';
+  String get piecesSilver => 'Silver';
 
   @override
-  String get practiceSecHeadPawnEndgames => 'Pawn Endgames';
+  String get piecesGold => 'Gold';
 
   @override
-  String get practiceSecHeadRookEndgames => 'Rook Endgames';
+  String get piecesBishop => 'Bishop';
 
   @override
-  String get practiceStNamPieceCheckmatesI => 'Piece Checkmates I';
+  String get piecesRook => 'Rook';
 
   @override
-  String get practiceStNamCheckmatePatternsI => 'Checkmate Patterns I';
+  String get piecesKing => 'King';
 
   @override
-  String get practiceStNamCheckmatePatternsII => 'Checkmate Patterns II';
+  String get piecesTokin => 'Tokin';
 
   @override
-  String get practiceStNamCheckmatePatternsIII => 'Checkmate Patterns III';
+  String get piecesPromotedlance => 'Promoted lance';
 
   @override
-  String get practiceStNamCheckmatePatternsIV => 'Checkmate Patterns IV';
+  String get piecesPromotedknight => 'Promoted knight';
 
   @override
-  String get practiceStNamPieceCheckmatesII => 'Piece Checkmates II';
+  String get piecesPromotedsilver => 'Promoted silver';
 
   @override
-  String get practiceStNamKnightAndBishopMate => 'Knight & Bishop Mate';
+  String get piecesHorse => 'Horse';
 
   @override
-  String get practiceStNamThePin => 'The Pin';
+  String get piecesDragon => 'Dragon';
 
   @override
-  String get practiceStNamTheSkewer => 'The Skewer';
+  String get preferencesPreferences => 'Preferensi';
 
   @override
-  String get practiceStNamTheFork => 'The Fork';
+  String get preferencesGameDisplay => 'Game display';
 
   @override
-  String get practiceStNamDiscoveredAttacks => 'Discovered Attacks';
+  String get preferencesBoardLayout => 'Game board layout';
 
   @override
-  String get practiceStNamDoubleCheck => 'Double Check';
+  String get preferencesDefaultBoardLayout => 'Default';
 
   @override
-  String get practiceStNamOverloadedPieces => 'Overloaded Pieces';
+  String get preferencesClearHands => 'Hide ghosts of pieces in hand';
 
   @override
-  String get practiceStNamZwischenzug => 'Zwischenzug';
-
-  @override
-  String get practiceStNamXRay => 'X-Ray';
-
-  @override
-  String get practiceStNamZugzwang => 'Zugzwang';
-
-  @override
-  String get practiceStNamInterference => 'Interference';
-
-  @override
-  String get practiceStNamGreekGift => 'Greek Gift';
-
-  @override
-  String get practiceStNamDeflection => 'Deflection';
-
-  @override
-  String get practiceStNamAttraction => 'Attraction';
-
-  @override
-  String get practiceStNamUnderpromotion => 'Underpromotion';
-
-  @override
-  String get practiceStNamDesperado => 'Desperado';
-
-  @override
-  String get practiceStNamCounterCheck => 'Counter Check';
-
-  @override
-  String get practiceStNamUndermining => 'Undermining';
-
-  @override
-  String get practiceStNamClearance => 'Clearance';
-
-  @override
-  String get practiceStNamKeySquares => 'Key Squares';
-
-  @override
-  String get practiceStNamOpposition => 'Opposition';
-
-  @override
-  String get practiceStNam7thRankRookPawn => '7th-Rank Rook Pawn';
-
-  @override
-  String get practiceStNamBasicRookEndgames => 'Basic Rook Endgames';
-
-  @override
-  String get practiceStNamIntermediateRookEndings => 'Intermediate Rook Endings';
-
-  @override
-  String get practiceStNamPracticalRookEndings => 'Practical Rook Endings';
-
-  @override
-  String get practiceStDesBasicCheckmates => 'Basic checkmates';
-
-  @override
-  String get practiceStDesRecognizeThePatterns => 'Recognize the patterns';
-
-  @override
-  String get practiceStDesChallengingCheckmates => 'Challenging checkmates';
-
-  @override
-  String get practiceStDesInteractiveLesson => 'Interactive lesson';
-
-  @override
-  String get practiceStDesPinItToWinIt => 'Pin it to win it';
-
-  @override
-  String get practiceStDesYumSkewers => 'Yum - skewers!';
-
-  @override
-  String get practiceStDesUseTheForkLuke => 'Use the fork, Luke';
-
-  @override
-  String get practiceStDesIncludingDiscoveredChecks => 'Including discovered checks';
-
-  @override
-  String get practiceStDesAVeryPowerfulTactic => 'A very powerful tactic';
-
-  @override
-  String get practiceStDesTheyHaveTooMuchWork => 'They have too much work';
-
-  @override
-  String get practiceStDesInBetweenMoves => 'In-between moves';
-
-  @override
-  String get practiceStDesAttackingThroughAnEnemyPiece => 'Attacking through an enemy piece';
-
-  @override
-  String get practiceStDesBeingForcedToMove => 'Being forced to move';
-
-  @override
-  String get practiceStDesInterposeAPieceToGreatEffect => 'Interpose a piece to great effect';
-
-  @override
-  String get practiceStDesStudyTheGreekGiftSacrifice => 'Study the greek gift sacrifice';
-
-  @override
-  String get practiceStDesDistractingADefender => 'Distracting a defender';
-
-  @override
-  String get practiceStDesLureAPieceToABadSquare => 'Lure a piece to a bad square';
-
-  @override
-  String get practiceStDesPromoteButNotToAQueen => 'Promote - but not to a queen!';
-
-  @override
-  String get practiceStDesAPieceIsLostButItCanStillHelp => 'A piece is lost, but it can still help';
-
-  @override
-  String get practiceStDesRespondToACheckWithACheck => 'Respond to a check with a check';
-
-  @override
-  String get practiceStDesRemoveTheDefendingPiece => 'Remove the defending piece';
-
-  @override
-  String get practiceStDesGetOutOfTheWay => 'Get out of the way!';
-
-  @override
-  String get practiceStDesReachAKeySquare => 'Reach a key square';
-
-  @override
-  String get practiceStDesTakeTheOpposition => 'Take the opposition';
-
-  @override
-  String get practiceStDesVersusAQueen => 'Versus a Queen';
-
-  @override
-  String get practiceStDesAndPassiveRookVsRook => 'And Passive Rook vs Rook';
-
-  @override
-  String get practiceStDesLucenaAndPhilidor => 'Lucena and Philidor';
-
-  @override
-  String get practiceStDesBroadenYourKnowledge => 'Broaden your knowledge';
-
-  @override
-  String get practiceStDesRookEndingsWithSeveralPawns => 'Rook endings with several pawns';
-
-  @override
-  String get preferencesPreferences => 'Pengaturan';
-
-  @override
-  String get preferencesDisplay => 'Tampilan';
-
-  @override
-  String get preferencesPrivacy => 'Privasi';
-
-  @override
-  String get preferencesNotifications => 'Notifikasi';
+  String get preferencesHandsBackground => 'Show background behind pieces in hand';
 
   @override
   String get preferencesPieceAnimation => 'Animasi Buah Catur';
 
   @override
-  String get preferencesMaterialDifference => 'Perbedaan materi';
+  String get preferencesBoardHighlightsLastDests => 'Board highlights - last move/drop';
 
   @override
-  String get preferencesBoardHighlights => 'Sorotan papan (langkah terakhir dan skak)';
+  String get preferencesBoardHighlightsCheck => 'Board highlights - check';
 
   @override
-  String get preferencesPieceDestinations => 'Jejak buah catur (langkah sah dan pra-langkah)';
+  String get preferencesPieceDestinations => 'Jejak buah catur (langkah sah dan premove)';
+
+  @override
+  String get preferencesDropDestinations => 'Drop destinations (valid drops and predrops)';
 
   @override
   String get preferencesBoardCoordinates => 'Koordinat Papan (A-H, 1-8)';
@@ -2320,25 +2056,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get preferencesMoveListWhilePlaying => 'Daftar langkah ketika bermain';
 
   @override
-  String get preferencesPgnPieceNotation => 'Catatan langkah';
+  String get preferencesColorName => 'Name used for individual players';
 
   @override
-  String get preferencesChessPieceSymbol => 'Simbol bidak catur';
+  String get preferencesDisplayTouchSquareOverlay => 'Square highlight overlay on touch devices';
 
   @override
-  String get preferencesPgnLetter => 'Huruf (K, Q, R, B, N)';
-
-  @override
-  String get preferencesZenMode => 'Mode Zen';
-
-  @override
-  String get preferencesShowPlayerRatings => 'Munculkan rating pemain';
-
-  @override
-  String get preferencesShowFlairs => 'Tunjukkan bakat bermainmu';
-
-  @override
-  String get preferencesExplainShowPlayerRatings => 'Ini dapat menyembunyikan rating dari website, agar membantu fokus ke catur. Permainan tetap dapat dinilai, ini hanya untuk apa yang Anda lihat.';
+  String get preferencesZenMode => 'Moda Zen';
 
   @override
   String get preferencesDisplayBoardResizeHandle => 'Tampilkan pengubah ukuran papan catur';
@@ -2347,22 +2071,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get preferencesOnlyOnInitialPosition => 'Hanya di posisi awal';
 
   @override
-  String get preferencesInGameOnly => 'Hanya di dalam permainan';
-
-  @override
-  String get preferencesExceptInGame => 'Kecuali dalam game';
-
-  @override
-  String get preferencesChessClock => 'Jam catur';
+  String get preferencesShogiClock => 'Shogi clock';
 
   @override
   String get preferencesTenthsOfSeconds => 'Sepersepuluh detik';
 
   @override
   String get preferencesWhenTimeRemainingLessThanTenSeconds => 'Ketika waktu tersisa < 10 detik';
-
-  @override
-  String get preferencesHorizontalGreenProgressBars => 'Indikator horisontal perkembangan warna hijau';
 
   @override
   String get preferencesSoundWhenTimeGetsCritical => 'Bersuara ketika waktu hampir habis';
@@ -2395,25 +2110,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get preferencesInCasualGamesOnly => 'Hanya pada permainan santai (tanpa di-rating)';
 
   @override
-  String get preferencesPromoteToQueenAutomatically => 'Otomatis promosikan Menteri';
-
-  @override
-  String get preferencesExplainPromoteToQueenAutomatically => 'Hold the ctrl key while promoting to temporarily disable auto-promotion';
-
-  @override
-  String get preferencesWhenPremoving => 'Ketika pra-langkah';
-
-  @override
-  String get preferencesClaimDrawOnThreefoldRepetitionAutomatically => 'Langsung Remis pada pengulangan ketiga kali';
-
-  @override
-  String get preferencesWhenTimeRemainingLessThanThirtySeconds => 'Ketika waktu tersisa < 30 detik';
-
-  @override
   String get preferencesMoveConfirmation => 'Konfirmasi langkah';
-
-  @override
-  String get preferencesExplainCanThenBeTemporarilyDisabled => 'Dapat dimatikan selama permainan pada menu papan';
 
   @override
   String get preferencesInCorrespondenceGames => 'Pada partai korespondensi';
@@ -2425,160 +2122,55 @@ class AppLocalizationsId extends AppLocalizations {
   String get preferencesConfirmResignationAndDrawOffers => 'Mengonfirmasi tawaran menyerah dan remis';
 
   @override
-  String get preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook => 'Metode rokade';
-
-  @override
-  String get preferencesCastleByMovingTwoSquares => 'Memindahkan raja dua kotak';
-
-  @override
-  String get preferencesCastleByMovingOntoTheRook => 'Memindahkan raja ke benteng';
-
-  @override
   String get preferencesInputMovesWithTheKeyboard => 'Melangkah dengan menggunakan keyboard';
-
-  @override
-  String get preferencesInputMovesWithVoice => 'INPUT BERGERAK DENGAN SUARA ANDA';
-
-  @override
-  String get preferencesSnapArrowsToValidMoves => 'Arahkan panah ke arah yang benar';
-
-  @override
-  String get preferencesSayGgWpAfterLosingOrDrawing => 'Ucapkan \"Good game, well played\" apabila kalah atau seri';
-
-  @override
-  String get preferencesYourPreferencesHaveBeenSaved => 'Pengaturan telah disimpan.';
 
   @override
   String get preferencesScrollOnTheBoardToReplayMoves => 'Gulir pada papan untuk mengulang gerakan';
 
   @override
-  String get preferencesCorrespondenceEmailNotification => 'Email harian yang berisi daftar permainan korespondensi anda';
+  String get preferencesWesternNotation => 'Western notation';
 
   @override
-  String get preferencesNotifyStreamStart => 'Streamer memulai siaran';
+  String get preferencesJapaneseNotation => 'Japanese notatation';
 
   @override
-  String get preferencesNotifyDirectMessage => 'New direct message';
+  String get preferencesKitaoKawasakiNotation => 'Kitao-Kawasaki notation';
 
   @override
-  String get preferencesNotifyForumMentions => 'Forum mentions';
+  String get preferencesKifNotation => 'Kif notation';
 
   @override
-  String get preferencesNotifyStudyInvites => 'Study invites';
+  String get preferencesYorozuyaNotation => 'Yorozuya notation';
 
   @override
-  String get preferencesNotifyGameEvent => 'Update permainan korespondensi';
+  String get preferencesYourPreferencesHaveBeenSaved => 'Preferensi telah disimpan.';
 
   @override
-  String get preferencesNotifyChallenge => 'Tantangan';
+  String get preferencesSmallMoves => 'Small moves';
 
   @override
-  String get preferencesNotifyTournamentStartReminders => 'Tournaments start reminders';
+  String get preferencesTraditional => 'Traditional';
 
   @override
-  String get preferencesNotifyBroadcasts => 'Broadcasts';
+  String get preferencesAudibleClocks => 'Clocks allowed to make sounds';
 
   @override
-  String get preferencesNotifyTimeAlarm => 'Waktu korespondensi akan habis';
+  String get preferencesSystemSound => 'System';
 
   @override
-  String get preferencesNotifyBell => 'Notifikasi bel didalam Lichess';
+  String get preferencesMyClock => 'My clock';
 
   @override
-  String get preferencesNotifyPush => 'Notifikasi perangkat saat anda tidak di Lichess';
+  String get preferencesMyAndOpponentClock => 'My and my opponent\'s clock';
 
   @override
-  String get preferencesNotifyWeb => 'Browser';
+  String get preferencesAllClocks => 'All clocks';
 
   @override
-  String get preferencesNotifyDevice => 'Perangkat';
+  String get preferencesNoFlags => 'Hide all flags';
 
   @override
-  String get preferencesBellNotificationSound => 'Suara pemberitahuan';
-
-  @override
-  String get preferencesBlindfold => 'Menutup mata';
-
-  @override
-  String get preferencesShowClockOnTheLeft => 'Show on the left on mobile devices';
-
-  @override
-  String get preferencesInlineNotation => 'Inline notation';
-
-  @override
-  String get preferencesShowMainlineAnalysis => 'Show mainline analysis';
-
-  @override
-  String get preferencesShowBestMoveArrows => 'Show best move arrows';
-
-  @override
-  String get preferencesShowManeuverArrows => 'Show maneuver arrows';
-
-  @override
-  String get preferencesShowGauge => 'Show evaluation gauge';
-
-  @override
-  String get preferencesShowMoveAnnotationsOnBoard => 'Show move annotations';
-
-  @override
-  String get preferencesShowVariationArrows => 'Show variation arrows';
-
-  @override
-  String get preferencesShowLiveGlyphs => 'Live engine annotations';
-
-  @override
-  String get preferencesShowUndefendedPieces => 'Show undefended pieces';
-
-  @override
-  String get preferencesShowPinnedPieces => 'Show pinned pieces';
-
-  @override
-  String get preferencesShowCheckableKing => 'Show checkable king';
-
-  @override
-  String get preferencesShowTrappedPieces => 'Show trapped pieces';
-
-  @override
-  String get preferencesDisclosureMode => 'Enable variation hiding';
-
-  @override
-  String get preferencesGeneralSettings => 'General';
-
-  @override
-  String get preferencesMoveListSettings => 'Move list';
-
-  @override
-  String get preferencesBoardSettings => 'Board';
-
-  @override
-  String get preferencesAnalysisSettings => 'Analysis settings';
-
-  @override
-  String get preferencesManeuverArrowsHelp => 'Sequence of engine moves for one piece';
-
-  @override
-  String get preferencesHoverOverSettingLabelsForHelp => 'Hover over setting labels for help';
-
-  @override
-  String get preferencesNetwork => 'Network';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingDirectRouting => 'You are currently using direct routing.';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingCdnRouting => 'You are currently using Content Delivery Network (CDN) routing.';
-
-  @override
-  String get preferencesFrequentDisconnectsAdvice => 'If you have frequent disconnects, try changing the routing.';
-
-  @override
-  String get preferencesUseDirectRouting => 'Use direct routing';
-
-  @override
-  String get preferencesUseCdnRouting => 'Use CDN routing';
-
-  @override
-  String get puzzlePuzzles => 'Teka-teki';
+  String get preferencesNoRanks => 'Hide all ranks';
 
   @override
   String get puzzlePuzzleThemes => 'Tema teka-teki';
@@ -2593,16 +2185,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleMotifs => 'Tema';
 
   @override
-  String get puzzleAdvanced => 'Lanjut';
-
-  @override
   String get puzzleLengths => 'Panjang';
 
   @override
   String get puzzleMates => 'Mat';
-
-  @override
-  String get puzzleMateThemes => 'Mate themes';
 
   @override
   String get puzzleGoals => 'Tujuan';
@@ -2611,25 +2197,20 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleOrigin => 'Asal';
 
   @override
-  String get puzzleSpecialMoves => 'Langkah spesial';
-
-  @override
   String get puzzleDidYouLikeThisPuzzle => 'Apakah anda menyukai teka-teki ini?';
 
   @override
-  String get puzzleUpVote => 'Great puzzle!';
+  String get puzzleVoteToLoadNextOne => 'Isi untuk memanggil yang satunya lagi!';
 
   @override
-  String get puzzleDownVote => 'Bad puzzle!';
+  String puzzleYourPuzzleRatingX(String param) {
+    return 'Your puzzle rating: $param';
+  }
 
   @override
-  String get puzzleYourPuzzleRatingWillNotChange => 'Your puzzle rating will not change. Note that puzzles are not a competition. Your rating helps select the most appropriate puzzles for your skill level.';
-
-  @override
-  String get puzzleFindTheBestMoveForWhite => 'Temukan langkah terbaik putih.';
-
-  @override
-  String get puzzleFindTheBestMoveForBlack => 'Temukan langkah terbaik hitam.';
+  String puzzleFindTheBestMoveForX(String param) {
+    return 'Find the best move for $param.';
+  }
 
   @override
   String get puzzleToGetPersonalizedPuzzles => 'Untuk mendapatkan teka-teki yang diatur:';
@@ -2643,13 +2224,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzlePuzzleOfTheDay => 'Teka-teki hari ini';
 
   @override
-  String get puzzleDailyPuzzle => 'Teka-teki harian';
-
-  @override
   String get puzzleClickToSolve => 'Klik untuk jawabannya';
-
-  @override
-  String get puzzleGoodMove => 'Langkah bagus';
 
   @override
   String get puzzleBestMove => 'Langkah Baik!';
@@ -2662,21 +2237,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get puzzlePuzzleComplete => 'Teka-teki terselesaikan!';
-
-  @override
-  String get puzzleByOpenings => 'By openings';
-
-  @override
-  String get puzzlePuzzlesByOpenings => 'Puzzles by openings';
-
-  @override
-  String get puzzleOpeningsYouPlayedTheMost => 'Openings you played the most in rated games';
-
-  @override
-  String get puzzleUseFindInPage => 'Use \"Find in page\" in the browser menu to find your favourite opening!';
-
-  @override
-  String get puzzleUseCtrlF => 'Use Ctrl+f to find your favourite opening!';
 
   @override
   String get puzzleNotTheMove => 'Itu bukan langkahnya!';
@@ -2693,8 +2253,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleHidden => 'tersembunyi';
 
   @override
-  String puzzleFromGameLink(String param) {
-    return 'Dari game $param';
+  String puzzlePuzzleSource(String param) {
+    return 'Source: $param';
   }
 
   @override
@@ -2719,13 +2279,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleHardest => 'Paling sulit';
 
   @override
-  String get puzzleExample => 'Contoh';
-
-  @override
   String get puzzleAddAnotherTheme => 'Tambah tema lainnya';
-
-  @override
-  String get puzzleNextPuzzle => 'Teka-teki selanjutnya';
 
   @override
   String get puzzleJumpToNextPuzzleImmediately => 'Lompat ke teka-teki berikutnya segera';
@@ -2734,10 +2288,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzlePuzzleDashboard => 'Beranda Teka-teki';
 
   @override
+  String get puzzlePuzzleDashboardSubtitle => 'Train, analyse, improve';
+
+  @override
   String get puzzleImprovementAreas => 'Area Penyempurnaan';
 
   @override
+  String get puzzleImprovementAreasSubtitle => 'Train these to optimize your progress!';
+
+  @override
   String get puzzleStrengths => 'Kekuatan';
+
+  @override
+  String get puzzleStrengthsSubtitle => 'You perform the best in these themes';
 
   @override
   String get puzzleHistory => 'Riwayat teka-teki';
@@ -2749,50 +2312,110 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleFailed => 'gagal';
 
   @override
-  String get puzzleStreakDescription => 'Pecahkan teka-teki yang semakin sulit dan bangun kemenangan beruntun. Tidak ada jam, jadi luangkan waktu Anda. Satu langkah salah, dan permainan berakir! Tapi Anda dapat melewati gerakan per sesi.';
+  String get puzzleFromMyGames => 'From my games';
 
   @override
-  String puzzleYourStreakX(String param) {
-    return 'Garis Anda: $param';
+  String get puzzleLookupOfPlayer => 'Lookup puzzles from a player\'s games';
+
+  @override
+  String puzzleFromXGames(String param) {
+    return 'Puzzles from $param\' games';
   }
 
   @override
-  String get puzzleStreakSkipExplanation => 'Lewati gerakan ini untuk mempertahankan garis Anda! Hanya bekerja sekali per pertandingan.';
+  String get puzzleSubmissions => 'Puzzle submissions';
 
   @override
-  String get puzzleContinueTheStreak => 'Lanjutkan garisnya';
+  String get puzzleSearchPuzzles => 'Search puzzles';
 
   @override
-  String get puzzleNewStreak => 'Garis baru';
-
-  @override
-  String get puzzleFromMyGames => 'Dari permainan saya';
-
-  @override
-  String get puzzleLookupOfPlayer => 'Cari teka-teki dari sebuah permainan pemain';
-
-  @override
-  String get puzzleSearchPuzzles => 'Cari teka-teki';
-
-  @override
-  String get puzzleFromMyGamesNone => 'Anda tidak memiliki teka-teki dalam database, tetapi Lichess masih sangat mencintai Anda.\nMainkan permainan cepat dan klasik untuk meningkatkan kesempatan Anda agar sebuah teka-teki dari Anda dapat ditambahkan!';
-
-  @override
-  String get puzzlePuzzleDashboardDescription => 'Latih, analisis, meningkat';
-
-  @override
-  String puzzlePercentSolved(String param) {
-    return '$param selesai';
+  String puzzleFromXGamesFound(String param1, String param2) {
+    return '$param1 puzzles found in $param2 games';
   }
 
   @override
-  String get puzzleNoPuzzlesToShow => 'Tidak ada apa apa, silahkan mainkan taktik terlebih dahulu!';
+  String get puzzleMarkedForDeletion => 'This puzzle is marked for deletion';
 
   @override
-  String get puzzleImprovementAreasDescription => 'Latih ini untuk mengoptimisasi kemajuan anda!';
+  String get puzzleNothingToShow => 'Nothing to show.';
 
   @override
-  String get puzzleStrengthDescription => 'Performa anda baik di tema-tema ini';
+  String get puzzlePlayMorePuzzles => 'Nothing to show, go play some more puzzles!';
+
+  @override
+  String get puzzlePlayPuzzlesFirst => 'Nothing to show, go play some puzzles first!';
+
+  @override
+  String get puzzleMetricPlayed => 'played';
+
+  @override
+  String get puzzleMetricPerformance => 'performance';
+
+  @override
+  String get puzzleMetricSolved => 'solved';
+
+  @override
+  String get puzzleMetricToReplay => 'to replay';
+
+  @override
+  String get puzzleSubmitNewPuzzles => 'Submit new puzzles';
+
+  @override
+  String get puzzleSubmitIntro => 'If you found an interesting position and want to share the problem with others, you can submit it here.';
+
+  @override
+  String get puzzleSubmitOneSolution => 'A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.';
+
+  @override
+  String get puzzleSubmitQueue => 'Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.';
+
+  @override
+  String get puzzleSubmitRejection => 'Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.';
+
+  @override
+  String get puzzleSubmitAuthorship => 'Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.';
+
+  @override
+  String get puzzlePuzzlesInSfen => 'Puzzles in SFEN format';
+
+  @override
+  String puzzleOneSfenPerLineX(String param) {
+    return 'One SFEN per line (max $param)';
+  }
+
+  @override
+  String get puzzleSource => 'Source';
+
+  @override
+  String get puzzleSourceHelp => 'Optional - will be shown next to the puzzle';
+
+  @override
+  String puzzleTooManySubmittedX(String param) {
+    return 'You can submit at most $param positions per day. Try again later.';
+  }
+
+  @override
+  String get puzzleNoPuzzlesFromGames => 'You have no puzzles in the database, but Lishogi still loves you very much.';
+
+  @override
+  String get puzzleNoSubmissions => 'You have not submitted any puzzles, but you can always change that.';
+
+  @override
+  String get puzzlePlayerGames => 'Player games';
+
+  @override
+  String get puzzlePlayerGamesDescription => 'Lookup puzzles generated from your games, or from another player\'s games.';
+
+  @override
+  String get puzzleNoMorePuzzles => 'No more puzzles available! Try another theme.';
+
+  @override
+  String get puzzleUnknownAuthor => 'Unknown author';
+
+  @override
+  String puzzleReplayingXPuzzles(String param) {
+    return 'Replaying $param puzzles';
+  }
 
   @override
   String puzzlePlayedXTimes(int count) {
@@ -2805,61 +2428,37 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String puzzleNbPointsBelowYourPuzzleRating(int count) {
+  String puzzleSubmissionsBeingVerified(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count poin dibawah rating teka-teki Anda',
+      other: 'Puzzles you have submitted are being verified ($count puzzles in queue). Thank you!',
+      one: 'Puzzles you have submitted are being verified ($count puzzle in queue). Thank you!',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzleNbPointsAboveYourPuzzleRating(int count) {
+  String puzzleNbSubmittedByX(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count poin diatas rating teka-teki Anda',
+      other: '$count puzzles submitted by $param2',
+      one: '$count puzzle submitted by $param2',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzlePuzzlesFoundInUserGames(int count, String param2) {
+  String puzzleNbInQueue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count puzzles found in games by $param2',
-      one: 'One puzzle found in games by $param2',
+      other: '$count puzzles in queue',
+      one: '$count puzzle in queue',
     );
     return '$_temp0';
   }
-
-  @override
-  String puzzleNbPlayed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dimainkan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String puzzleNbToReplay(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count dapat diulang',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get puzzleThemeAdvancedPawn => 'Pion terdepan';
-
-  @override
-  String get puzzleThemeAdvancedPawnDescription => 'Satu pion anda jauh dalam posisi lawan, mungkin mengancam untuk melakukan promosi.';
 
   @override
   String get puzzleThemeAdvantage => 'Keuntungan';
@@ -2868,106 +2467,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleThemeAdvantageDescription => 'Raih kesempatan Anda untuk mendapatkan keuntungan yang besar. (200cp ≤ eval ≤ 600cp)';
 
   @override
-  String get puzzleThemeAnastasiaMate => 'Skakmat Anastasia';
-
-  @override
-  String get puzzleThemeAnastasiaMateDescription => 'Kuda dan benteng bekerja sama untuk menjebak raja lawan di antara sisi papan dan bidak kawan di sisi lain.';
-
-  @override
-  String get puzzleThemeArabianMate => 'Skakmat Arab';
-
-  @override
-  String get puzzleThemeArabianMateDescription => 'Bidak kuda dan benteng bekerja sama untuk menjebak raja lawan di sudut papan.';
-
-  @override
-  String get puzzleThemeAttackingF2F7 => 'Menyerang f2 atau f7';
-
-  @override
-  String get puzzleThemeAttackingF2F7Description => 'Sebuah serangan memfokuskan pada pion f2 atau f7, seperti pembukaan fried liver.';
-
-  @override
-  String get puzzleThemeAttraction => 'Pikatan';
-
-  @override
-  String get puzzleThemeAttractionDescription => 'Sebuah pertukaran atau pengorbanan yang mendorong atau memaksa bidak lawan ke kotak yang memungkinkan taktik tindak lanjut.';
-
-  @override
-  String get puzzleThemeBackRankMate => 'Mat Baris Terakhir';
-
-  @override
-  String get puzzleThemeBackRankMateDescription => 'Skakmat raja di kandang sendiri, ketika terjebak oleh bidaknya sendiri.';
-
-  @override
-  String get puzzleThemeBalestraMate => 'Balestra mate';
-
-  @override
-  String get puzzleThemeBalestraMateDescription => 'A bishop delivers the checkmate, while a queen blocks the remaining escape squares';
-
-  @override
-  String get puzzleThemeBlindSwineMate => 'Blind Swine mate';
-
-  @override
-  String get puzzleThemeBlindSwineMateDescription => 'Two rooks team up to mate the king in an area of 2 by 2 squares.';
-
-  @override
-  String get puzzleThemeBishopEndgame => 'Babak akhir gajah';
-
-  @override
-  String get puzzleThemeBishopEndgameDescription => 'Babak akhir dengan hanya gajah dan pion.';
-
-  @override
-  String get puzzleThemeBodenMate => 'Skakmat Boden';
-
-  @override
-  String get puzzleThemeBodenMateDescription => 'Dua bidak gajah yang menyerang dengan diagonal berselang-seling mengantarkan raja skakmat karena terhalang oleh bidaknya sendiri, biasanya benteng dan pion.';
-
-  @override
-  String get puzzleThemeCastling => 'Rokade';
-
-  @override
-  String get puzzleThemeCastlingDescription => 'Letakkan posisi raja aman, dan manfaatkan benteng untuk menyerang.';
-
-  @override
-  String get puzzleThemeCapturingDefender => 'Memakan pelindung';
-
-  @override
-  String get puzzleThemeCapturingDefenderDescription => 'Memakan bidak yang sangat penting untuk menjaga bidak lain, memungkinkan bagian yang sekarang tidak terlindungi untuk ditangkap pada langkah berikut.';
-
-  @override
-  String get puzzleThemeCollinearMove => 'Collinear move';
-
-  @override
-  String get puzzleThemeCollinearMoveDescription => 'Two opposing pieces face each other, and one slides along the line of attack without capturing the enemy piece.';
-
-  @override
-  String get puzzleThemeCornerMate => 'Corner mate';
-
-  @override
-  String get puzzleThemeCornerMateKnightDeliversDescription => 'Confine the king to the corner using a rook or queen, and use a knight to deliver the checkmate.';
-
-  @override
   String get puzzleThemeCrushing => 'Hancurkan';
 
   @override
   String get puzzleThemeCrushingDescription => 'Temukan kesalahan lawan untuk mendapat keuntungan yang besar. (eval ≥ 600cp)';
-
-  @override
-  String get puzzleThemeDiscoveredCheck => 'Discovered check';
-
-  @override
-  String get puzzleThemeDiscoveredCheckDescription => 'Move a piece to reveal a check from a hidden attacking piece, which often leads to a decisive advantage.';
-
-  @override
-  String get puzzleThemeDoubleBishopMate => 'Skakmat gajah ganda';
-
-  @override
-  String get puzzleThemeDoubleBishopMateDescription => 'Dua bidak gajah yang menyerang pada diagonal yang bersebelahan mengantarkan sekakmat pada raja yang terhalang bidaknya sendiri.';
-
-  @override
-  String get puzzleThemeDovetailMate => 'Skatmat Dovetail';
-
-  @override
-  String get puzzleThemeDovetailMateDescription => 'Menteri skakmat disebelah raja, yang dua petak melarikan dirinya terhambat oleh bidak kawan.';
 
   @override
   String get puzzleThemeEquality => 'Kesetaraan';
@@ -2976,154 +2479,22 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleThemeEqualityDescription => 'Kembali dari posisi kalah dan amankan seri atau posisi seimbang. (eval ≤ 200cp)';
 
   @override
-  String get puzzleThemeKingsideAttack => 'Serangan raja';
-
-  @override
-  String get puzzleThemeKingsideAttackDescription => 'Serangan raja lawan, setelah mereka berada di sisi raja.';
-
-  @override
-  String get puzzleThemeClearance => 'Pembersihan';
-
-  @override
-  String get puzzleThemeClearanceDescription => 'Sebuah gerakan, seringkali dengan tempo, file atau diagonal untuk ide taktis lanjutan.';
-
-  @override
-  String get puzzleThemeDefensiveMove => 'Gerakan bertahan';
-
-  @override
-  String get puzzleThemeDefensiveMoveDescription => 'Sebuah gerakan presisi atau urutan gerakan yang dibutuhkan untuk menghindari kerugian material atau keunggulan lain.';
-
-  @override
-  String get puzzleThemeDeflection => 'Defleksi';
-
-  @override
-  String get puzzleThemeDeflectionDescription => 'Gerakan yang mengalihkan perhatian bidak lawan dari tugas lain yang dilakukan, seperti menjaga kotak kunci. Kadang juga disebut \"overloading\".';
-
-  @override
-  String get puzzleThemeDiscoveredAttack => 'Menemukan serangan';
-
-  @override
-  String get puzzleThemeDiscoveredAttackDescription => 'Menggerakan bidak(seperti kuda), yang sebelumnya memblokir serangan oleh bidak jarak jauh(seperti benteng) keluar dari bidak itu.';
-
-  @override
-  String get puzzleThemeDoubleCheck => 'Skak ganda';
-
-  @override
-  String get puzzleThemeDoubleCheckDescription => 'Skak dengan dua bidak bersamaan, sebagai hasil dari serangan tarik dimana bidak yang bergerak dan bidak yang terungkap menyerang raja lawan bersamaan.';
-
-  @override
   String get puzzleThemeEndgame => 'Akhir permainan';
 
   @override
-  String get puzzleThemeEndgameDescription => 'Sebuah taktik selama fase akhir permainan.';
-
-  @override
-  String get puzzleThemeEnPassant => 'En passant';
-
-  @override
-  String get puzzleThemeEnPassantAdjacentCaptureDescription => 'A tactic involving the en passant rule, where a pawn can capture an opposing pawn that has just moved next to it with its initial two-square move.';
-
-  @override
-  String get puzzleThemeEpauletteMate => 'Epaulette mate';
-
-  @override
-  String get puzzleThemeEpauletteMateDescription => 'Two adjacent escape squares for a checked king are occupied by other pieces.';
-
-  @override
-  String get puzzleThemeExposedKing => 'Raja tak terlindung';
-
-  @override
-  String get puzzleThemeExposedKingDescription => 'Sebuah taktik melibatkan raja dan beberapa bidak penjaga yang dimana sering berujung sekakmat.';
+  String get puzzleThemeEndgameDescription => 'A tactic during the last phase of the game.';
 
   @override
   String get puzzleThemeFork => 'Fork';
 
   @override
-  String get puzzleThemeForkOpposingPiecesDescription => 'A move where a piece attacks two or more opposing pieces simultaneously.';
-
-  @override
-  String get puzzleThemeHangingPiece => 'Bidak tak terjaga';
-
-  @override
-  String get puzzleThemeHangingPieceDescription => 'Sebuah taktik dimana bidak lawan tidak dipertahankan atau kurang cukup pertahanan sehingga dapat dimakan dengan aman.';
-
-  @override
-  String get puzzleThemeHookMate => 'Sekakmat kait';
-
-  @override
-  String get puzzleThemeHookMateOpposingPawnDescription => 'Checkmate using a rook, knight, and pawn, where an opposing pawn blocks the king\'s escape.';
-
-  @override
-  String get puzzleThemeInterference => 'Gangguan';
-
-  @override
-  String get puzzleThemeInterferenceDescription => 'Menggerakan sebuah bidak diantara dua bidak lawan agar menghilangkan pertahanan satu atau kedua bidak lasan, contohnya sebuah kuda pada kotak yang aman diantara dua benteng.';
-
-  @override
-  String get puzzleThemeIntermezzo => 'Selingan';
-
-  @override
-  String get puzzleThemeIntermezzoDescription => 'Daripada memainkan gerakan yang disangka, mainkan terlebih dulu gerakan lain yang mengancam sehingga mewajibkan lawan untuk membalas. Juga disebut \"Zwischenzug\" atau \"Di antara\".';
-
-  @override
-  String get puzzleThemeKillBoxMate => 'Kotak pembunuh kawan';
-
-  @override
-  String get puzzleThemeKillBoxMateDescription => 'Rokok berada di samping raja musuh dan didukung oleh ratu yang juga menghalangi petak pelarian raja. Benteng dan ratu menangkap raja musuh dalam \"kotak pembunuh\" 3x3.';
-
-  @override
-  String get puzzleThemePillsburysMate => 'Pillsbury\'s mate';
-
-  @override
-  String get puzzleThemePillsburyMateRookAndBishopDescription => 'A rook delivers checkmate to the king, while a bishop helps confine it.';
-
-  @override
-  String get puzzleThemeMorphysMate => 'Morphy\'s mate';
-
-  @override
-  String get puzzleThemeMorphyMateBishopAndRookDescription => 'A bishop delivers checkmate to the king, while a rook helps confine it.';
-
-  @override
-  String get puzzleThemeSwallowstailMate => 'Swallow\'s tail mate';
-
-  @override
-  String get puzzleThemeSwallowstailMateDescription => 'A checkmate pattern that visually resembles the appearance of a swallow’s tail, similar to a V shape.';
-
-  @override
-  String get puzzleThemeTriangleMate => 'Triangle mate';
-
-  @override
-  String get puzzleThemeTriangleMateDescription => 'The queen and rook, one square away from the enemy king, are on the same rank or file, separated by one square, forming a triangle.';
-
-  @override
-  String get puzzleThemeVukovicMate => 'Teman Vukovic';
-
-  @override
-  String get puzzleThemeVukovicMateDescription => 'Benteng dan kuda bekerja sama untuk mengawinkan raja. Benteng memberikan mate sambil didukung oleh bidak ketiga, dan kuda digunakan untuk memblokir petak pelarian raja.';
-
-  @override
-  String get puzzleThemeKnightEndgame => 'Babak akhir kuda';
-
-  @override
-  String get puzzleThemeKnightEndgameDescription => 'Babak akhir dengan hanya kuda dan pion.';
+  String get puzzleThemeForkDescription => 'A move where the moved piece attacks two opponent pieces at once.';
 
   @override
   String get puzzleThemeLong => 'Puzzle Panjang';
 
   @override
   String get puzzleThemeLongDescription => 'Tiga gerakan untuk menang.';
-
-  @override
-  String get puzzleThemeMaster => 'Permainan master';
-
-  @override
-  String get puzzleThemeMasterDescription => 'Puzzle dari seri pemain bergelar.';
-
-  @override
-  String get puzzleThemeMasterVsMaster => 'Game Master vs Master';
-
-  @override
-  String get puzzleThemeMasterVsMasterDescription => 'Puzzle dari permainan antara dua pemain bergelar.';
 
   @override
   String get puzzleThemeMate => 'Skakmat';
@@ -3138,28 +2509,28 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleThemeMateIn1Description => 'Berikan skakmat dalam satu gerakan.';
 
   @override
-  String get puzzleThemeMateIn2 => 'Mati dalam 2 Langkah';
-
-  @override
-  String get puzzleThemeMateIn2Description => 'Berikan skakmat dalam dua gerakan.';
-
-  @override
   String get puzzleThemeMateIn3 => 'Mati dalam 3 Langkah';
 
   @override
   String get puzzleThemeMateIn3Description => 'Berikan skatmat dalam tiga gerakan.';
 
   @override
-  String get puzzleThemeMateIn4 => 'Mati dalam 4 Langkah';
-
-  @override
-  String get puzzleThemeMateIn4Description => 'Berikan skakmat dalam empat gerakan.';
-
-  @override
   String get puzzleThemeMateIn5 => 'Mati dalam 5 langkah atau lebih';
 
   @override
   String get puzzleThemeMateIn5Description => 'Temukan urutan panjang skatmat.';
+
+  @override
+  String get puzzleThemeMateIn7 => 'Mate in 7';
+
+  @override
+  String get puzzleThemeMateIn7Description => 'Deliver checkmate in seven moves.';
+
+  @override
+  String get puzzleThemeMateIn9 => 'Mate in 9 or more';
+
+  @override
+  String get puzzleThemeMateIn9Description => 'Figure out a long mating sequence.';
 
   @override
   String get puzzleThemeMiddlegame => 'Setengah permainan';
@@ -3180,64 +2551,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleThemeOpeningDescription => 'Taktik selama fase pertama permainan.';
 
   @override
-  String get puzzleThemeOperaMate => 'Opera mate';
-
-  @override
-  String get puzzleThemeOperaMateDescription => 'Check the king with a rook and use a bishop to defend the rook.';
-
-  @override
-  String get puzzleThemePawnEndgame => 'Babak akhir pion';
-
-  @override
-  String get puzzleThemePawnEndgameDescription => 'Babak akhir hanya dengan pion.';
-
-  @override
   String get puzzleThemePin => 'Pin';
 
   @override
   String get puzzleThemePinDescription => 'Taktik meliputi pin, dimana bidak tidak dapat bergerak tanpa membuka serangan pada bidak yang bernilai lebih tinggi.';
 
   @override
-  String get puzzleThemePromotion => 'Promosi';
-
-  @override
-  String get puzzleThemePromotePawnToQueenRookOrMinor => 'Promote one of your pawns to a queen, rook or minor piece.';
-
-  @override
-  String get puzzleThemeQueenEndgame => 'Babak akhir menteri';
-
-  @override
-  String get puzzleThemeQueenEndgameDescription => 'Babak akhir hanya dengan menteri dan pion.';
-
-  @override
-  String get puzzleThemeQueenRookEndgame => 'Menteri dan Benteng';
-
-  @override
-  String get puzzleThemeQueenRookEndgameDescription => 'Permainan Akhir hanya dengan menteri, benteng, dan pion.';
-
-  @override
-  String get puzzleThemeQueensideAttack => 'Serangan sisi menteri';
-
-  @override
-  String get puzzleThemeQueensideAttackDescription => 'Serangan raja lawan, setelah lawan rokade panjang.';
-
-  @override
-  String get puzzleThemeQuietMove => 'Gerakan tenang';
-
-  @override
-  String get puzzleThemeQuietMoveDescription => 'Sebuah gerakan yang tidak melakukan sekak maupun memakan, dan tidak memberi ancaman memakan langsung, namun mempersiapkan ancaman tersembunyi yang tidak dapat dihindari pada gerakan selanjutnya.';
-
-  @override
-  String get puzzleThemeRookEndgame => 'Permainan Akhir benteng';
-
-  @override
-  String get puzzleThemeRookEndgameDescription => 'Babak akhir dengan hanya benteng dan pion.';
-
-  @override
   String get puzzleThemeSacrifice => 'Sacrifice';
 
   @override
-  String get puzzleThemeSacrificeDescription => 'Sebuah taktik yang melibatkan menyerahkan material dalam jangka pendek, untuk meraih keuntungan kembali setelah urutan gerakan yang terpaksa.';
+  String get puzzleThemeSacrificeDescription => 'A tactic involving giving up material in the short-term, to gain an advantage again after a forced sequence of moves.';
 
   @override
   String get puzzleThemeShort => 'Teka-teki pendek';
@@ -3246,34 +2569,34 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleThemeShortDescription => 'Dua gerakan untuk menang.';
 
   @override
-  String get puzzleThemeSkewer => 'Tusukan';
+  String get puzzleThemeHealthyMix => 'Campuran baik';
 
   @override
-  String get puzzleThemeSkewerDescription => 'Sebuah motif melibatkan sebuah bidak berharga yang diserang bergerak sehingga mengizinkan bidak bernilai lebih rendah dibelakangnya dimakan atau diserang, yang merupakan kebalikan dari sebuah pin.';
+  String get puzzleThemeHealthyMixDescription => 'Sedikit dari segalanya. Anda tidak tahu apa yang akan terjadi, jadi Anda tetap siap untuk apapun! Sama seperti permainan sebenarnya.';
 
   @override
-  String get puzzleThemeSmotheredMate => 'Sekakmat kepung';
+  String get puzzleThemeTsume => 'Tsume';
 
   @override
-  String get puzzleThemeSmotheredMateDescription => 'Sebuah sekakmat yang diraih oleh sebuah kuda yang dimana raja tidak dapat bergerak karena terkepung oleh bidaknya sendiri.';
+  String get puzzleThemeTsumeDescription => 'Your goal is to checkmate your opponent. Every move you make has to be a check.';
 
   @override
-  String get puzzleThemeSuperGM => 'Permainan super GM';
+  String get puzzleThemeStrikingPawn => 'Striking pawn';
 
   @override
-  String get puzzleThemeSuperGMDescription => 'Teka-teki dari permainan yang dimainkan oleh pemain terbaik di seluruh dunia.';
+  String get puzzleThemeStrikingPawnDescription => 'A tactitc involving dropping a pawn in front of opponent\'s piece and attacking it.';
 
   @override
-  String get puzzleThemeTrappedPiece => 'Bidak yang terperangkap';
+  String get puzzleThemeJoiningPawn => 'Joining pawn';
 
   @override
-  String get puzzleThemeTrappedPieceDescription => 'Bidak tidak bisa lolos dari penangkapan karena gerakannya dibatasi.';
+  String get puzzleThemeJoiningPawnDescription => 'A tactic in which a pawn is sacrificially dropped in front of opponent\'s piece.';
 
   @override
-  String get puzzleThemeUnderPromotion => 'Dalam Promosi';
+  String get puzzleThemeEdgeAttack => 'Edge attack';
 
   @override
-  String get puzzleThemeUnderPromotionDescription => 'Promosi ke kuda, gajah, atau benteng.';
+  String get puzzleThemeEdgeAttackDescription => 'A tactic involving attacking opponent\'s first or ninth file.';
 
   @override
   String get puzzleThemeVeryLong => 'Teka-teki yang sangat panjang';
@@ -3282,41 +2605,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzleThemeVeryLongDescription => 'Empat gerakan atau lebih untuk menang.';
 
   @override
-  String get puzzleThemeXRayAttack => 'Serangan Sinar-X';
+  String get puzzleThemeLishogiGames => 'From Lishogi games';
 
   @override
-  String get puzzleThemeXRayAttackDescription => 'Bidak menyerang atau mempertahankan kotak, melalui bidak musuh.';
+  String get puzzleThemeLishogiGamesDescription => 'Puzzles generated from games played on Lishogi.';
 
   @override
-  String get puzzleThemeZugzwang => 'Zugzwang';
+  String get puzzleThemeOtherSources => 'From other sources';
 
   @override
-  String get puzzleThemeZugzwangDescription => 'Musuh dibatasi gerakan yang dapat mereka lakukan, dan semua gerakan memperburuk posisi mereka.';
-
-  @override
-  String get puzzleThemeMix => 'Campuran baik';
-
-  @override
-  String get puzzleThemeMixDescription => 'Sedikit dari segalanya. Anda tidak tahu apa yang akan terjadi, jadi Anda tetap siap untuk apapun! Sama seperti permainan sebenarnya.';
-
-  @override
-  String get puzzleThemePlayerGames => 'Permainan pemain';
-
-  @override
-  String get puzzleThemePlayerGamesDescription => 'Mengambil taktik yang dihasilkan dari permainan anda, atau pemain lain.';
-
-  @override
-  String puzzleThemePuzzleDownloadInformation(String param) {
-    return 'Taktik-taktik ini ada di domain publik, dan dapat di download dari $param.';
-  }
-
-  @override
-  String get recapAwaitQuestion => 'What have you been up to this year?';
-
-  @override
-  String recapRecapReady(String param) {
-    return 'Your $param recap is ready!';
-  }
+  String get puzzleThemeOtherSourcesDescription => 'Many thanks to everyone who submitted or allowed Lishogi to use these puzzles!';
 
   @override
   String get searchSearch => 'Cari';
@@ -3328,57 +2626,31 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsCloseAccount => 'Tutup akun';
 
   @override
-  String get settingsManagedAccountCannotBeClosed => 'Akun Anda dikelola, dan tidak dapat ditutup.';
+  String get settingsClosingIsDefinitive => 'Menghapus akun tidak dapat dibatalkan. Apakah anda yakin?';
 
   @override
   String get settingsCantOpenSimilarAccount => 'Anda tidak akan diizinkan untuk membuka akun baru dengan nama yang sama, meskipun besar-kecil hurufnya berbeda.';
 
   @override
-  String get settingsCancelKeepAccount => 'Batalkan dan simpan akun saya';
+  String get settingsChangedMindDoNotCloseAccount => 'Saya akan berubah, jangan tutup akun saya';
 
   @override
-  String get settingsCloseAccountAreYouSure => 'Apakah Anda yakin ingin menutup akun Anda?';
+  String get settingsCloseAccountExplanation => 'Apakah Anda yakin ingin menutup akun Anda? Menutup akun Anda adalah keputusan permanen. Anda tidak akan PERNAH bisa MASUK lagi.';
 
   @override
   String get settingsThisAccountIsClosed => 'Akun ini telah ditutup.';
 
   @override
-  String get settingsWereSorryToSeeYouGo => 'We\'re sorry to see you go.';
+  String get shogi => 'Sogi';
 
   @override
-  String get settingsCloseAccountForeverLabel => 'Close forever: make it impossible to reopen';
+  String get playWithAFriend => 'Bermain dengan teman';
 
   @override
-  String get settingsCloseAccountForeverWarning => 'Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.';
+  String get playWithTheMachine => 'Bermain melawan komputer';
 
   @override
-  String get settingsDeleteYourAccount => 'Delete your account';
-
-  @override
-  String get settingsDeleteAccountWarning => 'Once you delete your account, it\'s removed from Lichess and our administrators won\'t be able to bring it back for you.';
-
-  @override
-  String settingsWouldYouLikeToXInstead(String param) {
-    return 'Would you like to $param instead?';
-  }
-
-  @override
-  String get settingsCloseYourAccount => 'close your account';
-
-  @override
-  String get settingsDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
-
-  @override
-  String get challengeAFriend => 'Tantang teman';
-
-  @override
-  String get playAgainstComputer => 'Bermain lawan komputer';
-
-  @override
-  String get gameMode => 'Mode bermain';
-
-  @override
-  String get createLobbyGame => 'Create lobby game';
+  String get playOtherPlayers => 'Play other players';
 
   @override
   String get toInviteSomeoneToPlayGiveThisUrl => 'Undang yang lain dengan memberikan URL berikut';
@@ -3390,36 +2662,32 @@ class AppLocalizationsId extends AppLocalizations {
   String get waitingForOpponent => 'Menunggu lawan';
 
   @override
-  String get orLetYourOpponentScanQrCode => 'Atau minta lawan Anda memindai kode QR ini';
-
-  @override
-  String get reusableChallengeUrl => 'Reusable challenge URL';
-
-  @override
-  String get permanentLinkForAnyoneToChallengeYou => 'Tautan permanen bagi siapa saja untuk menantang Anda dengan pengaturan yang tepat ini.';
-
-  @override
   String get waiting => 'Menunggu';
 
   @override
   String get yourTurn => 'Giliran Anda';
 
   @override
-  String aiNameLevelAiLevel(String param1, String param2) {
-    return '$param1 level $param2';
+  String defeatedAiNameAiLevel(String param1, String param2) {
+    return 'Defeated $param1 level $param2';
   }
 
   @override
   String get level => 'Level';
 
   @override
-  String get strength => 'Kekuatan';
+  String levelX(String param) {
+    return 'Level $param';
+  }
 
   @override
   String get toggleTheChat => 'Ganti tampilan obrolan';
 
   @override
-  String get chat => 'Mengobrol';
+  String get chat => 'Obrolan';
+
+  @override
+  String get page => 'Page';
 
   @override
   String get resign => 'Menyerah';
@@ -3431,16 +2699,78 @@ class AppLocalizationsId extends AppLocalizations {
   String get stalemate => 'Langkah buntu';
 
   @override
+  String get resignation => 'Resignation';
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get impasse => 'Impasse';
+
+  @override
+  String get repetition => 'Repetition';
+
+  @override
+  String get perpetualCheck => 'Perpetual check';
+
+  @override
+  String get royalsLost => 'All royal pieces lost';
+
+  @override
+  String get bareKing => 'Bare king';
+
+  @override
+  String get lionCaptured => 'The lion was captured';
+
+  @override
+  String get tryRule => 'Try rule';
+
+  @override
+  String get illegalMove => 'Illegal move';
+
+  @override
+  String xPlayedY(String param1, String param2) {
+    return '$param1 played $param2';
+  }
+
+  @override
+  String xIsPlayingY(String param1, String param2) {
+    return '$param1 is playing $param2';
+  }
+
+  @override
+  String xWon(String param) {
+    return '$param won!';
+  }
+
+  @override
+  String xLost(String param) {
+    return '$param lost!';
+  }
+
+  @override
+  String get gameWasDraw => 'Game was a draw!';
+
+  @override
+  String get winnerIsNotYetDecided => 'Winner is not yet decided.';
+
+  @override
+  String get gote => 'Gote';
+
+  @override
   String get white => 'Putih';
+
+  @override
+  String get sente => 'Sente';
 
   @override
   String get black => 'Hitam';
 
   @override
-  String get asWhite => 'sebagai putih';
+  String get shitate => 'Shitate';
 
   @override
-  String get asBlack => 'sebagai hitam';
+  String get uwate => 'Uwate';
 
   @override
   String get randomColor => 'Warna acak';
@@ -3449,40 +2779,23 @@ class AppLocalizationsId extends AppLocalizations {
   String get createAGame => 'Mulai permainan baru';
 
   @override
-  String get createTheGame => 'Membuat permainannya';
+  String xIsVictorious(String param) {
+    return '$param menang';
+  }
 
   @override
-  String get whiteIsVictorious => 'Putih menang';
-
-  @override
-  String get blackIsVictorious => 'Hitam menang';
-
-  @override
-  String get youPlayTheWhitePieces => 'Anda bermain sebagai putih';
-
-  @override
-  String get youPlayTheBlackPieces => 'Anda bermain sebagai hitam';
+  String youPlayAsX(String param) {
+    return 'You play as $param';
+  }
 
   @override
   String get itsYourTurn => 'Giliran Anda!';
 
   @override
-  String get cheatDetected => 'Kecurangan Terdeteksi';
+  String get cheatDetected => 'Curang Terdeteksi';
 
   @override
-  String get kingInTheCenter => 'Raja berada di tengah';
-
-  @override
-  String get threeChecks => 'Tiga kali skak';
-
-  @override
-  String get raceFinished => 'Balapan telah berakhir';
-
-  @override
-  String get variantEnding => 'Akhir sesuai aturan variasi';
-
-  @override
-  String get newOpponent => 'Lawan baru';
+  String get newOpponent => 'Penantang baru';
 
   @override
   String get yourOpponentWantsToPlayANewGameWithYou => 'Lawan Anda ingin bermain lagi dengan Anda';
@@ -3491,13 +2804,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get joinTheGame => 'Ikuti permainan';
 
   @override
-  String get whitePlays => 'Putih melangkah';
+  String get registeredJoinTheGame => 'Only registered users can join games from other registered users';
 
   @override
-  String get blackPlays => 'Hitam melangkah';
+  String get outsideYourRating => 'Your rating is outside the allowed range for this game';
 
   @override
-  String get opponentLeftChoices => 'Lawan Anda meninggalkan permainan. Anda bisa klaim kemenangan, menyatakan remis, atau menunggunya.';
+  String get gameWasNotCreated => 'Game was not created';
+
+  @override
+  String get gamesOutsideYourRatingRange => 'Show games outside your rating range';
+
+  @override
+  String xPlays(String param) {
+    return '$param to play';
+  }
+
+  @override
+  String get opponentLeftChoices => 'Pemain lainnya telah meninggalkan permainan. Anda bisa klaim kemenangan, menyatakan remis, atau menunggunya.';
 
   @override
   String get forceResignation => 'Klaim menang';
@@ -3506,49 +2830,79 @@ class AppLocalizationsId extends AppLocalizations {
   String get forceDraw => 'Nyatakan remis';
 
   @override
-  String get talkInChat => 'Silakan mengobrol dengan sopan!';
+  String get talkInChat => 'Silahkan mengobrol dengan sopan';
 
   @override
-  String get theFirstPersonToComeOnThisUrlWillPlayWithYou => 'Orang pertama yang membuka URL ini akan bermain dengan Anda.';
+  String get playersCannotSeeMessagesDuringGame => 'Players cannot see your messages during the game!';
 
   @override
-  String get whiteResigned => 'Putih menyerah';
+  String get noTeamAdsInChat => 'Please don\'t advertise teams in the chat.';
 
   @override
-  String get blackResigned => 'Hitam menyerah';
+  String get voiceChat => 'Voice chat';
 
   @override
-  String get whiteLeftTheGame => 'Putih meninggalkan permainan';
+  String get theFirstPersonToComeOnThisUrlWillPlayWithYou => 'Orang pertama yang datang ke URL ini akan bermain dengan Anda';
 
   @override
-  String get blackLeftTheGame => 'Hitam meninggalkan permainan';
+  String xResigned(String param) {
+    return '$param menyerah';
+  }
 
   @override
-  String get whiteDidntMove => 'Putih tidak melangkah';
+  String xLeftTheGame(String param) {
+    return '$param meninggalkan permainan';
+  }
 
   @override
-  String get blackDidntMove => 'Hitam tidak melangkah';
+  String xDidntMove(String param) {
+    return '$param tidak melangkah';
+  }
 
   @override
-  String get whiteAborted => 'White aborted the game';
+  String xPlayedIllegalMove(String param) {
+    return '$param played an illegal move';
+  }
 
   @override
-  String get blackAborted => 'Black aborted the game';
+  String playbanWarningAbort(String param) {
+    return 'Warning, $param. Aborting too many games will result in a temporary ban.';
+  }
 
   @override
-  String get requestAComputerAnalysis => 'Minta analisis komputer';
+  String playbanWarningNoStart(String param) {
+    return 'Warning, $param. Failing to start games will result in a temporary ban.';
+  }
 
   @override
-  String get computerAnalysis => 'Analisis komputer';
+  String playbanWarningRageQuit(String param) {
+    return 'Warning, $param. Leaving games without resigning will result in a temporary ban.';
+  }
 
   @override
-  String get computerAnalysisAvailable => 'Analisis komputer tersedia';
+  String playbanWarningSitting(String param) {
+    return 'Warning, $param. Letting time run out instead of resigning will result in a temporary ban.';
+  }
 
   @override
-  String get computerAnalysisDisabled => 'Analisis komputer nonaktif';
+  String playbanWarningSandbag(String param) {
+    return 'Warning, $param. Losing games on purpose will result in a ban.';
+  }
 
   @override
-  String get analysis => 'Papan analisis';
+  String get requestAComputerAnalysis => 'Minta analisa komputer';
+
+  @override
+  String get computerAnalysis => 'Analisa komputer';
+
+  @override
+  String get computerAnalysisAvailable => 'Analisa komputer tersedia';
+
+  @override
+  String get analysis => 'Papan analisa';
+
+  @override
+  String get analysisDescription => 'Analyse shogi positions and variations on an interactive shogi board';
 
   @override
   String depthX(String param) {
@@ -3556,19 +2910,22 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get serverAnalysis => 'Server analysis';
+
+  @override
   String get usingServerAnalysis => 'Menggunakan server analisa';
 
   @override
-  String get loadingEngine => 'Memuat komputer...';
+  String get loadingEngine => 'Memuat...';
 
   @override
-  String get calculatingMoves => 'Menghitung langkah...';
+  String get engineFailedToLoad => 'Engine failed to load';
 
   @override
-  String get engineFailed => 'Gagal memuat komputer';
+  String get cloudAnalysis => 'Analisis Cloud';
 
   @override
-  String get cloudAnalysis => 'Analisis cloud';
+  String get localAnalysis => 'Local analysis';
 
   @override
   String get goDeeper => 'Lihat lebih detail';
@@ -3592,34 +2949,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get deleteFromHere => 'Hapus dari sini';
 
   @override
-  String get collapseVariations => 'Tutup variasi';
-
-  @override
-  String get expandVariations => 'Buka variasi';
-
-  @override
   String get forceVariation => 'Paksakan variasi';
 
   @override
-  String get copyVariationPgn => 'Salin Variasi dalam PGN';
-
-  @override
-  String get copyMainLinePgn => 'Salin PGN jalur utama';
-
-  @override
   String get move => 'Langkah';
-
-  @override
-  String get variantLoss => 'Kekalahan variasi';
-
-  @override
-  String get variantWin => 'Kemenangan variasi';
-
-  @override
-  String get insufficientMaterial => 'Bidak tidak mencukupi';
-
-  @override
-  String get pawnMove => 'Langkah pion';
 
   @override
   String get capture => 'Makan';
@@ -3628,22 +2961,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get close => 'Tutup';
 
   @override
-  String get winning => 'Kemenangan';
-
-  @override
-  String get losing => 'Kekalahan';
-
-  @override
-  String get drawn => 'Langkah remis';
-
-  @override
   String get unknown => 'Tak diketahui';
-
-  @override
-  String get database => 'Basis Data';
-
-  @override
-  String get whiteDrawBlack => 'Putih / Remis / Hitam';
 
   @override
   String averageRatingX(String param) {
@@ -3651,75 +2969,25 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String minRatingX(String param) {
-    return 'Minimum rating of $param';
-  }
-
-  @override
-  String maxRatingX(String param) {
-    return 'Peringkat maksimum $param';
-  }
-
-  @override
-  String get recentGames => 'Permainan terkini';
-
-  @override
-  String get topGames => 'Permaninan kelas atas';
-
-  @override
-  String masterDbExplanation(String param1, String param2, String param3) {
-    return 'Permainan OTB dua juta $param1 + FIDE dinilai pemain dari tahun $param2 untuk $param3';
-  }
-
-  @override
-  String get dtzWithRounding => 'DTZ50\" dengan pembulatan, berdasarkan jumlah dari langkah setengah sampai ada langkah makan atau langkah pion';
-
-  @override
   String get noGameFound => 'Permainan tidak ditemukan';
 
   @override
-  String get maxDepthReached => 'Kedalaman maksimal tercapai!';
+  String get pageNotFound => 'Page not found';
 
   @override
-  String get maybeIncludeMoreGamesFromThePreferencesMenu => 'Apakah ingin memasukan Permainan lainnya dari menu preferensi?';
+  String get returnToHomepage => 'Return to homepage';
 
   @override
-  String get openings => 'Pembukaan';
+  String get kif => 'KIF';
 
   @override
-  String get openingExplorer => 'Penjelajah pembukaan';
+  String get csa => 'CSA';
 
   @override
-  String get openingEndgameExplorer => 'Penjelajah pembukaan/babak akhir';
+  String get importKif => 'Import KIF';
 
   @override
-  String xOpeningExplorer(String param) {
-    return 'Menjelajahi pembukaan $param';
-  }
-
-  @override
-  String get playFirstOpeningEndgameExplorerMove => 'Saya';
-
-  @override
-  String get winPreventedBy50MoveRule => 'Tidak bisa menang karena peraturan 50 langkah';
-
-  @override
-  String get lossSavedBy50MoveRule => 'Kekalahan terhindari karena peraturan 50 langkah';
-
-  @override
-  String get winOr50MovesByPriorMistake => 'Saya1';
-
-  @override
-  String get lossOr50MovesByPriorMistake => 'Saya2';
-
-  @override
-  String get unknownDueToRounding => 'Saya';
-
-  @override
-  String get allSet => 'Semua siap!';
-
-  @override
-  String get importPgn => 'Impor PGN';
+  String get importCsa => 'Import CSA';
 
   @override
   String get delete => 'Hapus';
@@ -3737,55 +3005,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get byCPL => 'Secara CPL';
 
   @override
-  String get enable => 'Aktifkan';
-
-  @override
   String get bestMoveArrow => 'Panah Langkah terbaik';
 
   @override
-  String get showVariationArrows => 'Tampilkan variasi panah';
-
-  @override
-  String get visualMotifs => 'Visual motifs';
-
-  @override
-  String get undefendedPieces => 'Undefended pieces';
-
-  @override
-  String get pinnedPieces => 'Pinned pieces';
-
-  @override
-  String get checkableKing => 'Checkable king';
+  String get evaluationGauge => 'Mengukur evaluasi';
 
   @override
   String get multipleLines => 'Beberapa variasi';
-
-  @override
-  String get multipleLinesDescription => 'Set number of evaluation lines and move arrows on the board';
-
-  @override
-  String get searchTime => 'Search time';
-
-  @override
-  String get searchTimeDescription => 'Set time to evaluate fresh positions';
-
-  @override
-  String get threads => 'Threads';
-
-  @override
-  String get threadsDescription => 'Set this below your CPU\'s thread count, the ticks mark a good safe choice';
-
-  @override
-  String get threadsDescriptionMobile => 'More threads will use more battery for better analysis';
 
   @override
   String get cpus => 'CPU';
 
   @override
   String get memory => 'Memori';
-
-  @override
-  String get memoryDescription => 'Higher values may improve performance';
 
   @override
   String get infiniteAnalysis => 'Menganalisa tanpa ada batasan';
@@ -3797,10 +3029,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get blunder => 'Blunder';
 
   @override
+  String get blunders => 'Blunders';
+
+  @override
   String get mistake => 'Kesalahan';
 
   @override
+  String get mistakes => 'Mistakes';
+
+  @override
   String get inaccuracy => 'Ketidaktelitian';
+
+  @override
+  String get inaccuracies => 'Inaccuracies';
 
   @override
   String get moveTimes => 'Waktu gerak';
@@ -3809,48 +3050,28 @@ class AppLocalizationsId extends AppLocalizations {
   String get flipBoard => 'Putar papan catur';
 
   @override
-  String get toggleLocalEngine => 'Toggle local engine';
-
-  @override
-  String get engineSettings => 'Engine settings';
-
-  @override
-  String get engine => 'Engine';
-
-  @override
-  String get enginesFromStrongestToWeakest => 'Engines from strongest to weakest';
-
-  @override
-  String get illegalPosition => 'Illegal position';
-
-  @override
-  String get threefoldRepetition => 'Pengulangan 3x posisi yang sama';
-
-  @override
-  String get claimADraw => 'Klaim remis';
-
-  @override
-  String get drawClaimed => 'Hasil imbang diklaim';
-
-  @override
   String get offerDraw => 'Tawarkan remis';
+
+  @override
+  String get offerAdjournment => 'Offer adjournment';
+
+  @override
+  String get offerResumption => 'Offer resumption';
+
+  @override
+  String get acceptResumption => 'Accept resumption';
 
   @override
   String get draw => 'Remis';
 
   @override
-  String get drawByMutualAgreement => 'Remis atas keputusan bersama';
+  String get gameAdjourned => 'Game was adjourned';
 
   @override
-  String get fiftyMovesWithoutProgress => '50 langkah tanpa kemajuan';
+  String get gameResumed => 'Game was resumed';
 
   @override
   String get currentGames => 'Permainan saat ini';
-
-  @override
-  String joinedX(String param) {
-    return 'Bergabung $param';
-  }
 
   @override
   String get viewInFullSize => 'Lihat dalam ukuran penuh';
@@ -3860,9 +3081,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get signIn => 'Masuk';
-
-  @override
-  String get rememberMe => 'Ingat Saya';
 
   @override
   String get youNeedAnAccountToDoThat => 'Anda perlu mendaftar untuk melakukannya';
@@ -3880,6 +3098,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get forum => 'Forum';
 
   @override
+  String get forumDescription => 'Shogi discussions and feedback about Lishogi development';
+
+  @override
   String xPostedInForumY(String param1, String param2) {
     return '$param1 postingan dalam topik $param2';
   }
@@ -3892,9 +3113,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get friends => 'Teman';
-
-  @override
-  String get otherPlayers => 'pemain lainnya';
 
   @override
   String get discussions => 'Diskusi';
@@ -3913,9 +3131,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get variants => 'Variasi permainan';
-
-  @override
-  String get variantsDescription => 'Cara lain untuk bermain';
 
   @override
   String get timeControl => 'Kontrol waktu';
@@ -3957,16 +3172,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get changeUsernameDescription => 'Ganti nama pengguna Anda. Ini hanya diperbolehkan mengubah huruf besar-kecil nama pengguna Anda.';
 
   @override
-  String get signupUsernameHint => 'Pastikan username Anda senonoh. Anda tidak dapat menggantinya lagi dan akun dengan username tidak senonoh akan di tutup!';
-
-  @override
-  String get signupEmailPromise => 'We will only send you emails about your account and never share your email.';
-
-  @override
   String get password => 'Kata sandi';
-
-  @override
-  String get showPassword => 'Show password';
 
   @override
   String get changePassword => 'Ganti kata sandi';
@@ -3981,95 +3187,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get passwordReset => 'Reset kata sandi';
 
   @override
-  String get forgotPassword => 'Lupa kata sandi?';
-
-  @override
-  String get error_weakPassword => 'Password ini terlalu umum dan mudah ditebak.';
-
-  @override
-  String get error_namePassword => 'Mohon tidak menggunakan username sebagai password.';
-
-  @override
-  String get blankedPassword => 'Anda telah menggunakan password di website lain, dan website itu telah jebol. Untuk memastikan keamanan akun Lichess anda, kami haruskan untuk menyetel password baru. Terimakasih atas pengertiannya.';
-
-  @override
-  String get youAreLeavingLichess => 'Anda akan keluar dari Lichess';
-
-  @override
-  String get neverTypeYourPassword => 'Jangan pernah memasukkan password Lichess di tempat lain!';
-
-  @override
-  String proceedToX(String param) {
-    return 'Melanjutkan ke $param';
-  }
-
-  @override
-  String get passwordSuggestion => 'Jangan gunakan password yang disarankan orang lain. Mereka akan menggunakannya untuk mengambil akun anda.';
-
-  @override
-  String get emailSuggestion => 'Jangan gunakan email yang disarankan orang lain. Mereka akan menggunakannya untuk mengambil akun anda.';
-
-  @override
-  String get emailConfirmHelp => 'Bantuan untuk email konfirmasi';
-
-  @override
-  String get emailConfirmNotReceived => 'Tidak mendapat email konfirmasi setelah registrasi?';
-
-  @override
-  String get whatSignupUsername => 'Username apa yang Anda gunakan saat sign up?';
-
-  @override
-  String usernameNotFound(String param) {
-    return 'Kami tidak dapat menemukan user dengan nama ini: $param.';
-  }
-
-  @override
-  String get usernameCanBeUsedForNewAccount => 'Anda dapat menggunakan username ini untuk membuat akun baru';
-
-  @override
-  String emailSent(String param) {
-    return 'Kami telah mengirim email ke $param.';
-  }
-
-  @override
-  String get emailCanTakeSomeTime => 'Dapat membutuhkan beberapa waktu hingga sampai.';
-
-  @override
-  String get refreshInboxAfterFiveMinutes => 'Tunggu 5 menit dan refresh kotak masuk Anda.';
-
-  @override
-  String get checkSpamOrJunkFolder => 'If you do not receive a confirmation email, check your Spam or Junk folder. Be sure to indicate messages from lichess.org as safe and \"not spam\", so you can stay informed of important communications.';
-
-  @override
-  String sendEmailForAccountVerification(String param) {
-    return 'If you can\'t find your confirmation email, send an email to $param and we\'ll confirm your account for you.';
-  }
-
-  @override
-  String accountConfirmed(String param) {
-    return 'User $param berhasil dikonfirmasi.';
-  }
-
-  @override
-  String accountCanLogin(String param) {
-    return 'Anda sekarang dapat masuk sebagai $param.';
-  }
-
-  @override
-  String get accountConfirmationEmailNotNeeded => 'Anda tidak butuh email konfirmasi.';
-
-  @override
-  String accountClosed(String param) {
-    return 'Akun $param telah ditutup.';
-  }
-
-  @override
-  String accountRegisteredWithoutEmail(String param) {
-    return 'Akun $param diregistrasi tanpa email.';
-  }
+  String get loginByEmail => 'Log in by email';
 
   @override
   String get rank => 'Peringkat';
+
+  @override
+  String get rankGrade => 'Rank';
 
   @override
   String rankX(String param) {
@@ -4080,16 +3204,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get gamesPlayed => 'Permainan yang telah dimainkan';
 
   @override
-  String get ok => 'Oke';
+  String get confirm => 'Confirm';
 
   @override
   String get cancel => 'Batal';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get start => 'Start';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get timeOut => 'Time out';
 
   @override
   String get drawOfferSent => 'Tawaran remis terkirim';
@@ -4098,19 +3222,75 @@ class AppLocalizationsId extends AppLocalizations {
   String get drawOfferAccepted => 'Tawaran remis diterima';
 
   @override
-  String get whiteOffersDraw => 'Putih menawarkan remis';
+  String get drawOfferCanceled => 'Tawaran remis dibatalkan';
 
   @override
-  String get blackOffersDraw => 'Hitam menawarkan remis';
+  String get adjournmentOfferSent => 'Adjournment offer sent';
 
   @override
-  String get whiteDeclinesDraw => 'Putih menolak remis';
+  String get adjournmentOfferCanceled => 'Adjournment offer cancelled';
 
   @override
-  String get blackDeclinesDraw => 'Hitam menolak remis';
+  String get adjournmentOfferAccepted => 'Adjournment offer accepted';
+
+  @override
+  String get resumptionOfferSent => 'Resumption offer sent';
+
+  @override
+  String get resumptionOfferCanceled => 'Resumption offer cancelled';
+
+  @override
+  String xOffersDraw(String param) {
+    return '$param menawarkan remis';
+  }
+
+  @override
+  String xDeclinesDraw(String param) {
+    return '$param menolak remis';
+  }
 
   @override
   String get yourOpponentOffersADraw => 'Lawan anda menawar remis';
+
+  @override
+  String xOffersAdjournment(String param) {
+    return '$param offers adjournment';
+  }
+
+  @override
+  String xDeclinesAdjournment(String param) {
+    return '$param declines adjournment';
+  }
+
+  @override
+  String get yourOpponentOffersAnAdjournment => 'Your opponent offers an adjournment';
+
+  @override
+  String xOffersResumption(String param) {
+    return '$param proposes resumption';
+  }
+
+  @override
+  String xDeclinesResumption(String param) {
+    return '$param declines resumption';
+  }
+
+  @override
+  String get yourOpponentProposesResumption => 'Your opponent proposes resumption';
+
+  @override
+  String xGetsMoreTime(String param) {
+    return '$param gets more time';
+  }
+
+  @override
+  String get lishogiHasBeenUpdated => 'Lishogi has been updated! Sorry for the inconvenience.';
+
+  @override
+  String get makeASealedMove => 'Make a move, that will be played after the game is resumed';
+
+  @override
+  String get waitingForASealedMove => 'Waiting for the opponent to make a sealed move';
 
   @override
   String get accept => 'Terima';
@@ -4128,22 +3308,63 @@ class AppLocalizationsId extends AppLocalizations {
   String get finished => 'Selesai';
 
   @override
+  String finishesX(String param) {
+    return 'berakhir dalam $param';
+  }
+
+  @override
   String get abortGame => 'Batalkan permainan';
 
   @override
   String get gameAborted => 'Permainan dibatalkan';
 
   @override
+  String get rules => 'Rules';
+
+  @override
   String get standard => 'Standar';
 
   @override
-  String get customPosition => 'Posisi kustom';
+  String get minishogi => 'Minishogi';
+
+  @override
+  String get chushogi => 'Chushogi';
+
+  @override
+  String get annanshogi => 'Annanshogi';
+
+  @override
+  String get kyotoshogi => 'Kyotoshogi';
+
+  @override
+  String get checkshogi => 'Checkshogi';
+
+  @override
+  String get dobutsu => 'Dobutsu';
+
+  @override
+  String get standardDescription => 'Standard rules of shogi';
+
+  @override
+  String get minishogiDescription => 'Same rules as standard shogi, but played on a smaller 5x5 board';
+
+  @override
+  String get chushogiDescription => 'The most popular historical variant of shogi played on a 12x12 board';
+
+  @override
+  String get kyotoshogiDescription => 'Modern variant of shogi with alternating unique promotions on a 5x5 board';
+
+  @override
+  String get annanshogiDescription => 'Variant similar to standard shogi, where pieces move like friendly pieces behind them';
+
+  @override
+  String get checkshogiDescription => 'Just like standard shogi, but first to check opponent\'s king wins';
+
+  @override
+  String get dobutsuDescription => 'A beginner-friendly shogi variant on a very small board';
 
   @override
   String get unlimited => 'Tak terbatas';
-
-  @override
-  String get unlimitedDescription => 'Take all the time you need';
 
   @override
   String get mode => 'Mode';
@@ -4161,9 +3382,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get ratedTournament => 'Di-rating';
 
   @override
-  String get thisGameIsRated => 'Permainan ini di-rating';
-
-  @override
   String get rematch => 'Ulang pertandingan';
 
   @override
@@ -4179,9 +3397,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get rematchOfferDeclined => 'Tawaran permainan ulang ditolak';
 
   @override
-  String get cancelRematchOffer => 'Batalkan tawaran permainan ulang';
-
-  @override
   String get viewRematch => 'Lihat permainan ulang';
 
   @override
@@ -4194,6 +3409,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get inbox => 'Kotak Masuk';
 
   @override
+  String get streamerManager => 'Manajer stream';
+
+  @override
+  String get coachManager => 'Coach manager';
+
+  @override
   String get chatRoom => 'Ruang Ngobrol';
 
   @override
@@ -4201,9 +3422,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get youHaveBeenTimedOut => 'Waktu Anda telah habis.';
-
-  @override
-  String get spectatorRoom => 'Ruang penonton';
 
   @override
   String get composeMessage => 'Tulis pesan';
@@ -4218,52 +3436,40 @@ class AppLocalizationsId extends AppLocalizations {
   String get incrementInSeconds => 'Kenaikan dalam detik';
 
   @override
-  String get freeOnlineChess => 'Catur online gratis!';
+  String get byoyomiInSeconds => 'Byoyomi in seconds';
+
+  @override
+  String get numberOfPeriods => 'Number of periods';
+
+  @override
+  String get freeOnlineShogi => 'Sogi online gratis!';
 
   @override
   String get exportGames => 'Ekspor Permainan';
 
   @override
-  String get ratingFilter => 'Filter rating';
+  String get export => 'Export';
 
   @override
-  String get thisAccountViolatedTos => 'Akun ini melanggar Ketentuan Layanan Lichess';
+  String get ratingRange => 'Batasan rating';
 
   @override
-  String get openingExplorerAndTablebase => 'Penjelajah pembukaan & tablebase';
-
-  @override
-  String get takeback => 'Langkah Batal';
+  String get thisAccountViolatedTos => 'Akun ini melanggar Ketentuan Layanan Lishogi';
 
   @override
   String get proposeATakeback => 'Ajukan langkah batal';
 
   @override
-  String get whiteProposesTakeback => 'PUTIH MENGUSULKAN PENGAMBILALIHAN';
-
-  @override
-  String get blackProposesTakeback => 'Black proposes takeback';
-
-  @override
   String get takebackPropositionSent => 'Penawaran untuk langkah batal terkirim';
 
   @override
-  String get whiteDeclinesTakeback => 'White menolak pengembalian';
+  String get takebackPropositionDeclined => 'Penawaran untuk langkah batal ditolak';
 
   @override
-  String get blackDeclinesTakeback => 'Black menolak pengembalian';
+  String get takebackPropositionAccepted => 'Penawaran untuk langkah batal diterima';
 
   @override
-  String get whiteAcceptsTakeback => 'White menerima pengembalian';
-
-  @override
-  String get blackAcceptsTakeback => 'Hitam menerima pengembalian';
-
-  @override
-  String get whiteCancelsTakeback => 'White membatalkan pengambilan kembali';
-
-  @override
-  String get blackCancelsTakeback => 'Pembatalan hitam takevack';
+  String get takebackPropositionCanceled => 'Penawaran untuk langkah batal dibatalkan';
 
   @override
   String get yourOpponentProposesATakeback => 'Musuh anda menawarkan langkah batal';
@@ -4275,7 +3481,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get tournament => 'Turnamen';
 
   @override
+  String get tournamentLeaderboard => 'Tournament leaderboard';
+
+  @override
   String get tournaments => 'Turnamen';
+
+  @override
+  String get myTournaments => 'My tournaments';
 
   @override
   String get tournamentPoints => 'Poin Turnamen';
@@ -4287,18 +3499,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get backToTournament => 'Kembali ke turnamen';
 
   @override
-  String get noDrawBeforeSwissLimit => 'Anda tidak dapat menawarkan remis sebelum 30 langkah dimainkan di pertandingan Swiss.';
-
-  @override
   String get thematic => 'Bertema';
 
   @override
   String yourPerfRatingIsProvisional(String param) {
     return 'Rating Anda ($param) bersifat sementara';
   }
-
-  @override
-  String get cannotFilterByUnstableRating => 'It is not possible to filter by rating because your rating is not stable.\nPlaying rated games will increase stability.';
 
   @override
   String yourPerfRatingIsTooHigh(String param1, String param2) {
@@ -4342,6 +3548,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get siteDescription => 'Permainan Catur gratis. Main Catur sekarang dengan antarmuka yang bersih. Tanpa registrasi, tanpa iklan, dan tanpa plugin tambahan. Bermain catur lawan komputer, teman atau lawan manusia secara acak.';
 
   @override
+  String get shogiDescription => 'Shogi, also known as \"将棋\" in Japanese, is a two-player strategy board game that has been played in Japan for centuries. It is often referred to as \"Japanese chess\" due to its similarities to the Western game of chess, but has unique features that make it a distinct game in its own right.';
+
+  @override
+  String learnShogiHereX(String param) {
+    return 'If you are not familiar with the rules of shogi, check out - $param.';
+  }
+
+  @override
   String xJoinedTeamY(String param1, String param2) {
     return '$param1 bergabung tim $param2';
   }
@@ -4350,9 +3564,6 @@ class AppLocalizationsId extends AppLocalizations {
   String xCreatedTeamY(String param1, String param2) {
     return '$param1 membuat tim $param2';
   }
-
-  @override
-  String get startedStreaming => 'memulai streaming';
 
   @override
   String xStartedStreaming(String param) {
@@ -4381,28 +3592,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get leaderboard => 'Peringkat Terbaik';
 
   @override
-  String get positionAsImage => 'Position as image';
+  String get leaderboards => 'Leaderboards';
 
   @override
-  String get gameAsGIF => 'Simpan sebagai GIF';
+  String get bestPlayersInVariousCategories => 'Best players in various categories';
 
   @override
-  String get playerNames => 'Player names';
+  String topXPlayersInY(String param1, String param2) {
+    return 'Top $param1 best players in $param2, sorted by rating';
+  }
 
   @override
-  String get moveAnnotations => 'Move annotations';
+  String get pasteTheKifCsaStringHere => 'Paste the KIF or CSA text here';
 
   @override
-  String get pasteTheFenStringHere => 'Paste string FEN di sini';
+  String get orUploadKifCsaFile => 'Or upload a KIF/CSA file';
 
   @override
-  String get pasteThePgnStringHere => 'Paste string PGN di sini';
-
-  @override
-  String get orUploadPgnFile => 'Atau muat berkas PGN';
-
-  @override
-  String get selectImage => 'Select image';
+  String get fromPosition => 'Dari posisi';
 
   @override
   String get continueFromHere => 'Lanjutkan dari sini';
@@ -4414,13 +3621,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get importGame => 'Masukkan permainan';
 
   @override
-  String get importGameExplanation => 'Ketika menyalin PGN permainan Anda dapat putar-ulang di browser analisis komputer, obrolan permainan dan URL yand dapat di bagi.';
+  String get importCategory => 'Import';
 
   @override
-  String get importGameDataPrivacyWarning => 'Berkas PGN ini bisa diakses oleh publik. Untuk mengimpor pertandingan dengan privasi, gunakan study.';
+  String get importedGame => 'Game was imported.';
 
   @override
-  String get thisIsAChessCaptcha => 'Ini adalah CAPTCHA catur.';
+  String importedByX(String param) {
+    return 'Imported by $param';
+  }
+
+  @override
+  String get importGameKifCsaExplanation => 'Paste a game KIF or CSA to get a browsable replay, computer analysis, game chat and shareable URL.';
+
+  @override
+  String get thisIsAShogiCaptcha => 'This is a shogi CAPTCHA.';
 
   @override
   String get clickOnTheBoardToMakeYourMove => 'Klik pada papan untuk melangkah  dan buktikan bahwa anda asli manusia.';
@@ -4432,10 +3647,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get notACheckmate => 'Bukan skakmat';
 
   @override
-  String get whiteCheckmatesInOneMove => 'Putih skakmat dalam satu langkah';
-
-  @override
-  String get blackCheckmatesInOneMove => 'Hitam skakmat dalam satu langkah';
+  String xCheckmatesInOneMove(String param) {
+    return '$param skakmat dalam satu langkah';
+  }
 
   @override
   String get retry => 'Mengulang';
@@ -4444,12 +3658,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get reconnecting => 'Menyambung ulang';
 
   @override
-  String get noNetwork => 'Offline';
-
-  @override
-  String friendsOnlineAndPlaying(String param1, String param2) {
-    return 'Friends online: $param1\nFriends playing: $param2';
-  }
+  String get noFriendsOnline => 'No friends online';
 
   @override
   String get favoriteOpponents => 'Lawan Favorit';
@@ -4461,17 +3670,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get following => 'Mengikuti';
 
   @override
+  String get followingList => 'Following';
+
+  @override
+  String get followers => 'Followers';
+
+  @override
+  String get allYouFollow => 'All players you follow';
+
+  @override
   String get unfollow => 'Tidak mengikuti';
-
-  @override
-  String followX(String param) {
-    return 'Ikuti $param';
-  }
-
-  @override
-  String unfollowX(String param) {
-    return 'Stop mengikuti $param';
-  }
 
   @override
   String get block => 'Blokir';
@@ -4483,12 +3691,21 @@ class AppLocalizationsId extends AppLocalizations {
   String get unblock => 'Buka blokir';
 
   @override
+  String get thanksForReport => 'Thanks for the report';
+
+  @override
+  String get reportedSomeoneBanned => 'Someone you reported was banned';
+
+  @override
+  String get moderatorsReportReview => 'The moderators will review it very soon, and take appropriate action.';
+
+  @override
+  String get blockSuggestions => 'In the meantime, you can block this user:';
+
+  @override
   String xStartedFollowingY(String param1, String param2) {
     return '$param1 mulai mengikuti $param2';
   }
-
-  @override
-  String get less => 'Less';
 
   @override
   String get more => 'Lainnya';
@@ -4502,6 +3719,15 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get challengeToPlay => 'Challenge to a game';
+
+  @override
+  String get viewChallenge => 'View challenge';
+
+  @override
+  String get noChallenges => 'No challenges';
+
+  @override
   String get player => 'Pemain';
 
   @override
@@ -4509,9 +3735,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get graph => 'Grafik';
-
-  @override
-  String get required => 'Dibutuhkan.';
 
   @override
   String get openTournaments => 'Turnamen terbuka';
@@ -4523,7 +3746,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get winner => 'Pemenang';
 
   @override
-  String get standings => 'Klasemen';
+  String get standing => 'Klasemen';
 
   @override
   String get createANewTournament => 'Buat turnamen baru';
@@ -4544,13 +3767,25 @@ class AppLocalizationsId extends AppLocalizations {
   String get inappropriateNameWarning => 'Nama apapun yang bahkan sedikit tidak pantas akan mengakibatkan akun Anda ditutup.';
 
   @override
-  String get emptyTournamentName => 'Biarkan kosong untuk nama turnamen setelah pengacakan Grandmaster.';
+  String get emptyTournamentAnimalName => 'Leave empty to name the tournament after a random animal.';
 
   @override
   String get makePrivateTournament => 'Jadikan turnamen pribadi, dan batasi akses dengan kata sandi';
 
   @override
   String get join => 'Gabung';
+
+  @override
+  String get askToJoin => 'Ask to join';
+
+  @override
+  String get waitingForApproval => 'Waiting for approval';
+
+  @override
+  String get pause => 'Jeda';
+
+  @override
+  String get denied => 'Denied';
 
   @override
   String get withdraw => 'Keluar';
@@ -4565,7 +3800,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get losses => 'Kalah';
 
   @override
-  String get startingIn => 'Menyatakan dalam';
+  String get tournamentPairingsAreNowClosed => 'Pairing pemain sudah ditutup.';
 
   @override
   String standByX(String param) {
@@ -4573,19 +3808,16 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get pause => 'Jeda';
-
-  @override
-  String get resume => 'Lanjutkan';
-
-  @override
-  String get stop => 'Stop';
+  String get waitingForPlayersToPair => 'Waiting for more players to start pairing...';
 
   @override
   String get youArePlaying => 'Anda bermain!';
 
   @override
   String get winRate => 'Rating kemenangan';
+
+  @override
+  String get berserkRate => 'Rating berserk';
 
   @override
   String get performance => 'Prestasi';
@@ -4597,13 +3829,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get movesPlayed => 'Langkah yang dijalankan';
 
   @override
-  String get whiteWins => 'Putih Menang';
-
-  @override
-  String get blackWins => 'Hitam Menang';
-
-  @override
-  String get drawRate => 'Persentase imbang';
+  String xWins(String param) {
+    return '$param wins';
+  }
 
   @override
   String get draws => 'Remis';
@@ -4615,21 +3843,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get boardEditor => 'Edit Papan';
 
   @override
-  String get setTheBoard => 'Atur papan';
+  String get editorDescription => 'Load shogi positions or create your own shogi position on a shogi board editor';
 
   @override
-  String get popularOpenings => 'Pembuka populer';
+  String get handicaps => 'Handicaps';
 
   @override
-  String get endgamePositions => 'Posisi akhir permainan';
-
-  @override
-  String chess960StartPosition(String param) {
-    return 'Posisi awal Catur960: $param';
-  }
-
-  @override
-  String get randomChess960Position => 'Random Chess960 position';
+  String get handicap => 'Handicap';
 
   @override
   String get startPosition => 'Posisi Awal';
@@ -4638,7 +3858,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get clearBoard => 'Bersihkan papan';
 
   @override
-  String get loadPosition => 'Panggil posisi';
+  String fillXHand(String param) {
+    return 'Fill hand of $param';
+  }
 
   @override
   String get isPrivate => 'Pribadi';
@@ -4649,17 +3871,9 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String profileCompletion(String param) {
-    return 'Kelengkapan profil $param';
+  String gameCompletionRate(String param) {
+    return 'Game completion rate: $param';
   }
-
-  @override
-  String xRating(String param) {
-    return 'peringkat $param';
-  }
-
-  @override
-  String get ifNoneLeaveEmpty => 'Jika tidak ada, biarkan kosong';
 
   @override
   String get profile => 'Profil';
@@ -4668,46 +3882,34 @@ class AppLocalizationsId extends AppLocalizations {
   String get editProfile => 'Ubah profil';
 
   @override
-  String get realName => 'Nama asli';
+  String get firstName => 'Nama depan';
 
   @override
-  String get setFlair => 'Sunting flair anda';
-
-  @override
-  String get flair => 'Flair';
-
-  @override
-  String get youCanHideFlair => 'Terdapat setting untuk menyembunyikan semua flair pengguna pada seluruh situs.';
+  String get lastName => 'Nama Belakang';
 
   @override
   String get biography => 'Biografi';
 
   @override
-  String get countryRegion => 'Negara atau wilayah';
-
-  @override
-  String get thankYou => 'Terima Kasih!';
+  String get country => 'Country';
 
   @override
   String get socialMediaLinks => 'Tautan sosial media';
 
   @override
-  String get oneUrlPerLine => 'Satu tautan per baris.';
+  String get watchLishogiTV => 'Nonton Lishogi TV';
 
   @override
-  String get inlineNotation => 'Notasi inline';
+  String get watchLishogiTVDescription => 'Sit back, relax, and watch the best Lishogi players compete on Lishogi TV';
 
   @override
-  String get makeAStudy => 'Untuk keperluan menyimpan dan membagi file, pertimbangkan untuk membuat sebuah study.';
-
-  @override
-  String get clearLocalData => 'Clear local data';
-
-  @override
-  String get previouslyOnLichessTV => 'Sebelumnya di Lichess TV';
+  String get previouslyOnLishogiTV => 'Sebelumnya di Lishogi TV';
 
   @override
   String get onlinePlayers => 'Pemain online';
+
+  @override
+  String get onlineBots => 'Online bots';
 
   @override
   String get activePlayers => 'Pemain aktif';
@@ -4716,7 +3918,24 @@ class AppLocalizationsId extends AppLocalizations {
   String get bewareTheGameIsRatedButHasNoClock => 'Awas, permainan ini pake rating namun tanpa pake waktu!';
 
   @override
+  String get goodMove => 'Good move';
+
+  @override
+  String get brilliantMove => 'Brilliant move';
+
+  @override
+  String get bestMove => 'Best move!';
+
+  @override
   String get success => 'Berhasil';
+
+  @override
+  String get thankYou => 'Terima Kasih!';
+
+  @override
+  String fromGameLink(String param) {
+    return 'From game $param';
+  }
 
   @override
   String get automaticallyProceedToNextGameAfterMoving => 'Otomatis memproses permainan berikutnya setelah melangkah';
@@ -4728,22 +3947,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get puzzles => 'Taktik';
 
   @override
-  String get onlineBots => 'Bot daring';
+  String get reportPuzzle => 'Report puzzle';
 
   @override
-  String get aboutBotsOnLichess => 'About bots on Lichess';
+  String get reportPuzzleReason => 'Why should the puzzle be removed?';
 
   @override
-  String get featuredBots => 'Featured bots';
-
-  @override
-  String get tryPlayingTheseInnovativeChessEngines => 'Try playing these innovative chess engines! They are our favourites.';
-
-  @override
-  String get communityBots => 'Community bots';
-
-  @override
-  String get moreChessEnginesCreatedByTheLichessCommunity => 'More chess engines created by the Lichess community. They are hosted by their creators, and might not always be online.';
+  String get tournamentWinners => 'Pemenang turnamen';
 
   @override
   String get name => 'Nama';
@@ -4752,28 +3962,19 @@ class AppLocalizationsId extends AppLocalizations {
   String get description => 'Keterangan';
 
   @override
-  String get descPrivate => 'Deskripsi pribadi';
-
-  @override
-  String get descPrivateHelp => 'Teks yang hanya bisa dilihat oleh anggota tim. Jika ditetapkan, akan menggantikan deskripsi publik untuk anggota tim.';
-
-  @override
   String get no => 'Tidak';
 
   @override
   String get yes => 'Ya';
 
   @override
-  String get website => 'Situs Web';
-
-  @override
-  String get mobile => 'Mobile';
-
-  @override
   String get help => 'Bantuan:';
 
   @override
   String get createANewTopic => 'Buat topik baru';
+
+  @override
+  String get yourTeamBoards => 'Your team boards';
 
   @override
   String get topics => 'Topik';
@@ -4785,9 +3986,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get lastPost => 'Posting terbaru';
 
   @override
-  String get views => 'Penampilan';
-
-  @override
   String get replies => 'Jawaban';
 
   @override
@@ -4797,16 +3995,32 @@ class AppLocalizationsId extends AppLocalizations {
   String get reply => 'Jawab';
 
   @override
-  String get reopen => 'Reopen';
-
-  @override
-  String get quote => 'Quote';
-
-  @override
-  String get postEdited => 'edited';
-
-  @override
   String get message => 'Pesan';
+
+  @override
+  String xIsTyping(String param) {
+    return '$param is typing...';
+  }
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get thisConversationIsBlocked => 'This conversation is blocked.';
+
+  @override
+  String xDoesNotAcceptNewMessages(String param) {
+    return '$param doesn\'t accept new messages.';
+  }
+
+  @override
+  String get messageTooLong => 'The message is too long.';
+
+  @override
+  String get messageNotSent => 'Your message was not sent.';
+
+  @override
+  String get tooManyMessagesNotSent => 'You are sending too many messages. Your message was not sent.';
 
   @override
   String get createTheTopic => 'Buat topik';
@@ -4821,7 +4035,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get reason => 'Alasan';
 
   @override
+  String get whatIsIheMatter => 'Apa masalahnya?';
+
+  @override
   String get cheat => 'Cheat';
+
+  @override
+  String get insult => 'Penghinaan';
 
   @override
   String get troll => 'Jebakan';
@@ -4830,13 +4050,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get other => 'Lainnya';
 
   @override
-  String get reportCheatBoostHelp => 'Tempel link permainan yang bersangkutan dan jelaskan hal tidak benar yang dilakukan pengguna ini. Jangan hanya menulis \"ia curang\", tetapi beri tahu kami mengapa Anda bisa merasa demikian.';
+  String get reportDescriptionHelp => 'Paste link berikut ke dalam permainan dan jelaskan apa masalah tentang pengguna ini.';
 
   @override
-  String get reportUsernameHelp => 'Jelaskan kenapa nama pengguna ini menyinggung. Jangan hanya mengatakan \"menyinggung/tidak pantas\", tapi katakan mengapa berkesimpulan seperti itu, khususnya apabila umpatan tersebut terselubung, bukan dalam bahasa inggris, slang, ataupun referensi sejarah/budaya.';
-
-  @override
-  String get processReportFasterInEnglish => 'We can process your report faster if you write in English.';
+  String get error_provideOneCheatedGameLink => 'Harap berikan setidaknya satu tautan ke permainan yang curang.';
 
   @override
   String by(String param) {
@@ -4844,15 +4061,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String importedByX(String param) {
-    return 'Diimpor oleh $param';
-  }
-
-  @override
   String get thisTopicIsNowClosed => 'Topik ini ditutup.';
-
-  @override
-  String get blog => 'Blog';
 
   @override
   String get notes => 'Catatan';
@@ -4861,10 +4070,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get typePrivateNotesHere => 'Ketik pesan pribadi di sini';
 
   @override
-  String get writeAPrivateNoteAboutThisUser => 'Tulis catatan pribadi tentang pengguna ini';
+  String get writeAPrivateNoteAboutThisUser => 'Write a private note about this user';
 
   @override
-  String get noNoteYet => 'Belum ada catatan';
+  String get noNoteYet => 'No note yet';
 
   @override
   String get invalidUsernameOrPassword => 'Username dan atau password salah';
@@ -4874,18 +4083,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get invalidAuthenticationCode => 'Kode autentikasi salah';
-
-  @override
-  String get clearField => 'Clear field';
-
-  @override
-  String get orSeparator => 'Or';
-
-  @override
-  String get logInByEmail => 'Log in by email';
-
-  @override
-  String get emailLoginInstructions => 'We will send you an email containing a link to log you in.';
 
   @override
   String get emailMeALink => 'Emailkan ke saya sebuah link';
@@ -4900,22 +4097,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get newPasswordAgain => 'Password baru (lagi)';
 
   @override
-  String get newPasswordsDontMatch => 'Kata sandi baru tidak cocok';
-
-  @override
-  String get newPasswordStrength => 'Kekuatan Kata Sandi';
-
-  @override
   String get clockInitialTime => 'Waktu awal';
 
   @override
   String get clockIncrement => 'Kenaikan waktu';
 
   @override
-  String get privacy => 'Privasi';
+  String get clockByoyomi => 'Clock byoyomi';
 
   @override
-  String get privacyPolicy => 'Kebijakan privasi';
+  String get privacy => 'Privasi';
 
   @override
   String get letOtherPlayersFollowYou => 'Biarkan pengguna lain mengikuti anda';
@@ -4942,13 +4133,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get slow => 'Lambat';
 
   @override
+  String get compact => 'Compact';
+
+  @override
   String get insideTheBoard => 'Di dalam papan';
 
   @override
   String get outsideTheBoard => 'Di luar papan';
 
   @override
-  String get allSquaresOfTheBoard => 'All squares';
+  String get edgeOfTheBoard => 'Edge of the board';
 
   @override
   String get onSlowGames => 'Pada catur klasik';
@@ -4960,12 +4154,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get never => 'Tidak pernah';
 
   @override
-  String get defeatOnly => 'Defeat only';
-
-  @override
-  String get drawAndDefeat => 'Draw and defeat';
-
-  @override
   String xCompetesInY(String param1, String param2) {
     return '$param1 berkompetisi dalam $param2';
   }
@@ -4974,7 +4162,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get victory => 'Berhasil';
 
   @override
+  String get youWon => 'You won';
+
+  @override
   String get defeat => 'Kalah';
+
+  @override
+  String get youLost => 'You lost';
+
+  @override
+  String xVsY(String param1, String param2) {
+    return '$param1 vs $param2';
+  }
 
   @override
   String victoryVsYInZ(String param1, String param2, String param3) {
@@ -4998,6 +4197,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get starting => 'Mulai:';
 
   @override
+  String get ending => 'Ending:';
+
+  @override
   String get allInformationIsPublicAndOptional => 'Semua informasi bersifat publik jika dikehendaki.';
 
   @override
@@ -5008,6 +4210,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get human => 'Manusia';
+
+  @override
+  String get bots => 'Bots';
 
   @override
   String get computer => 'Komputer';
@@ -5028,9 +4233,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyMenu => 'Studi';
 
   @override
-  String get practice => 'Latihan';
-
-  @override
   String get community => 'Komunitas';
 
   @override
@@ -5040,7 +4242,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get increment => 'Kenaikan';
 
   @override
-  String get error_unknown => 'Nilai tidak valid';
+  String get byoyomi => 'Byoyomi';
+
+  @override
+  String get periods => 'Periods';
 
   @override
   String get error_required => 'Isian di sini diperlukan';
@@ -5058,50 +4263,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get error_email_different => 'Ini sudah menjadi alamat e-mail Anda';
 
   @override
-  String error_minLength(String param) {
-    return 'Panjang minimum adalah $param';
-  }
-
-  @override
-  String error_maxLength(String param) {
-    return 'Panjang maksimum adalah $param';
-  }
-
-  @override
-  String error_min(String param) {
-    return 'Harus lebih besar atau sama dengan $param';
-  }
-
-  @override
-  String error_max(String param) {
-    return 'Harus kurang atau sama dengan $param';
-  }
-
-  @override
   String ifRatingIsPlusMinusX(String param) {
     return 'Jika ratingnya ± $param';
   }
-
-  @override
-  String get ifRegistered => 'Telah terdaftar';
-
-  @override
-  String get onlyExistingConversations => 'Khusus percakapan yang ada';
 
   @override
   String get onlyFriends => 'Hanya teman';
 
   @override
   String get menu => 'Menu';
-
-  @override
-  String get castling => 'Rokade';
-
-  @override
-  String get whiteCastlingKingside => 'Putih O-O';
-
-  @override
-  String get blackCastlingKingside => 'Hitam O-O';
 
   @override
   String tpTimeSpentPlaying(String param) {
@@ -5120,19 +4290,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get watch => 'Tonton';
 
   @override
-  String get videoLibrary => 'Pustaka Video';
-
-  @override
   String get streamersMenu => 'Penonton';
 
   @override
-  String get mobileApp => 'Aplikasi Mobile';
-
-  @override
   String get webmasters => 'Webmaster';
-
-  @override
-  String get about => 'Tentang';
 
   @override
   String aboutX(String param) {
@@ -5140,36 +4301,35 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String xIsAFreeYLibreOpenSourceChessServer(String param1, String param2) {
-    return '$param1 adalah server catur yang ($param2) gratis, tanpa iklan, dan sumber terbuka.';
+  String xIsAFreeYLibreOpenSourceShogiServer(String param1, String param2) {
+    return '$param1 is a free ($param2), libre, no-ads, open source shogi server.';
   }
 
   @override
   String get really => 'benar-benar';
 
   @override
-  String get lichessUpdates => 'Lichess feed';
-
-  @override
   String get contribute => 'Kontribusi';
-
-  @override
-  String get changelog => 'Changelog';
 
   @override
   String get termsOfService => 'Ketentuan Layanan (ToS)';
 
   @override
-  String get titleVerification => 'Verifikasi gelar';
-
-  @override
   String get sourceCode => 'Kode Sumber';
 
   @override
-  String get blockAds => 'Block ads';
+  String get simultaneousExhibitions => 'Eksibisi Simultan';
 
   @override
-  String get simultaneousExhibitions => 'Eksibisi Simultan';
+  String xSimul(String param) {
+    return '$param simul';
+  }
+
+  @override
+  String get simulComplete => 'Simul complete';
+
+  @override
+  String get backToSimul => 'Back to simul';
 
   @override
   String get host => 'Penyedia';
@@ -5180,16 +4340,13 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get yourPendingSimuls => 'Simul anda yang tertunda';
-
-  @override
   String get createdSimuls => 'Membuat Simultan baru';
 
   @override
   String get hostANewSimul => 'Penyedia Simultan baru';
 
   @override
-  String get signUpToHostOrJoinASimul => 'Daftar untuk membuat atau bergabung pada simul';
+  String get yourPendingSimuls => 'Your pending simuls';
 
   @override
   String get noSimulFound => 'Simultan tidak ada';
@@ -5216,10 +4373,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get aboutSimulSettings => 'Simultan selalu sederhana, tanding ulang, langkah balik dan tambahan waktu tidak diijinkan.';
 
   @override
-  String get create => 'Buat baru';
-
-  @override
-  String get creatingASimul => 'Creating a simul lets you play against multiple opponents at the same time.';
+  String get whenCreateSimul => 'Ketika anda membuat Simultan, anda akan bertemu banyak lawan dalam satu saat.';
 
   @override
   String get simulVariantsHint => 'Jika anda memilih banyak varian, setiap pemain bisa memilih yang dimainkan.';
@@ -5231,28 +4385,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get simulAddExtraTime => 'Anda bisa menambah waktu pada jam anda untuk membantu simultan anda';
 
   @override
-  String get extraClockTimeForHost => 'Extra clock time for the host:';
+  String get simulHostExtraTime => 'Penyedia waktu tambahan';
 
   @override
-  String get simulAddExtraTimePerPlayer => 'Tambahkan waktu awal kepada jam anda untuk setiap pemain yang bergabung ke simul.';
+  String get numberOfByoyomiPeriods => 'Number of byoyomi periods';
 
   @override
-  String get simulHostExtraTimePerPlayer => 'Waktu tambahan tuan rumah setiap pemain baru simul';
+  String get hostColorForEachGame => 'Host colour for each game';
 
   @override
-  String get lichessTournaments => 'Turnamen Lichess';
+  String get onlyMembersOfTeam => 'Hanya anggota dari tim';
 
   @override
-  String get tournamentFAQ => 'Arena Turnamen FAQ';
+  String get noRestriction => 'No Restriction';
 
   @override
-  String get timeBeforeTournamentStarts => 'Waktu sebelum turnamen dimulai';
+  String get estimatedStart => 'Estimated start time';
+
+  @override
+  String get simulDescription => 'Deskripsi simulasi';
+
+  @override
+  String get anythingTellParticipants => 'Anything you want to tell the participants?';
+
+  @override
+  String get lishogiTournaments => 'Lishogi tournaments';
+
+  @override
+  String get tournamentShields => 'Tournament shields';
 
   @override
   String get averageCentipawnLoss => 'Rata-rata poin kekalahan';
-
-  @override
-  String get accuracy => 'Akurasi';
 
   @override
   String get keyboardShortcuts => 'Tombol pintas keyboard';
@@ -5264,46 +4427,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get keyGoToStartOrEnd => 'Ke awal/akhir';
 
   @override
-  String get keyGoToPreviousOrNextLine => 'go to previous/next line';
-
-  @override
-  String get keyCycleSelectedVariation => 'Cycle selected variation';
-
-  @override
   String get keyShowOrHideComments => 'Tampilkan/sembunyikan komentar';
 
   @override
-  String get keyShowOrHideCurrentVariation => 'show/hide current variation';
-
-  @override
   String get keyEnterOrExitVariation => 'masuk/keluar dari variasi';
-
-  @override
-  String get keyPreviousBranch => 'Cabang sebelumnya';
-
-  @override
-  String get keyNextBranch => 'Cabang selanjutnya';
-
-  @override
-  String get toggleVariationArrows => 'Alihkan panah variasi';
-
-  @override
-  String get cyclePreviousOrNextVariation => 'Siklus variasi sebelum/selanjutnya';
-
-  @override
-  String get toggleGlyphAnnotations => 'Alihkan anotasi langkah';
-
-  @override
-  String get togglePositionAnnotations => 'Alihkan anotasi posisi';
-
-  @override
-  String get toggleObservationAnnotations => 'Alihkan anotasi observasi';
-
-  @override
-  String get variationArrowsInfo => 'Variation arrows let you navigate without using the move list.';
-
-  @override
-  String get playSelectedMove => 'mainkan gerakan terpilih';
 
   @override
   String get newTournament => 'Turnamen baru';
@@ -5327,8 +4454,8 @@ class AppLocalizationsId extends AppLocalizations {
   String get returnToTournamentsHomepage => 'Kembali ke laman turnamen';
 
   @override
-  String weeklyPerfTypeRatingDistribution(String param) {
-    return 'Distribusi rating $param bulanan';
+  String monthlyPerfTypeRatingDistribution(String param) {
+    return 'Monthly $param rating distribution';
   }
 
   @override
@@ -5344,11 +4471,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String userIsBetterThanPercentOfPerfTypePlayers(String param1, String param2, String param3) {
     return '$param1 lebih baik daripada $param2 dari $param3 pemain.';
-  }
-
-  @override
-  String betterThanPercentPlayers(String param1, String param2) {
-    return 'Anda lebih baik $param1 dari $param2 pemain lainnya';
   }
 
   @override
@@ -5372,23 +4494,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get weHaveSentYouAnEmailClickTheLink => 'Kami telah mengirim Anda sebuah email. Buka link di dalam email untuk mengaktivasi akun Anda.';
 
   @override
+  String get ifYourEmailMatchesWeHaveSentYouALink => 'If your email address matches an eligible account, we\'ve sent you an email with a link.';
+
+  @override
   String get ifYouDoNotSeeTheEmailCheckOtherPlaces => 'Jika anda tidak melihat surel, cek tempat-tempat lain; seperti junk, spam, sosial, atau berkas lainnya';
-
-  @override
-  String get ifYouDoNotGetTheEmail => 'Bila anda tidak mendapatkan dalam 5 menit:';
-
-  @override
-  String get checkAllEmailFolders => 'Periksa semua folder sampah, spam, dan folder lainnya';
-
-  @override
-  String verifyYourAddress(String param) {
-    return 'Buktikan bahwa $param adalah email anda';
-  }
-
-  @override
-  String weHaveSentYouAnEmailTo(String param) {
-    return 'Kami telah mengirim surel kepada $param. Klik tautan di dalam surel untuk mengubah kata sandi anda.';
-  }
 
   @override
   String byRegisteringYouAgreeToBeBoundByOur(String param) {
@@ -5396,83 +4505,36 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String readAboutOur(String param) {
-    return 'Baca tentang $param kami.';
-  }
+  String get networkLagBetweenYouAndLishogi => 'Hambatan jaringan antara anda dan Lishogi.';
 
   @override
-  String get networkLagBetweenYouAndLichess => 'Hambatan jaringan antara anda dan lichess.';
-
-  @override
-  String get timeToProcessAMoveOnLichessServer => 'Waktu untuk memproses suatu langkah dalam server lichess';
-
-  @override
-  String get downloadAnnotated => 'Unduh versi anotasi';
-
-  @override
-  String get downloadRaw => 'Unduh mentah';
+  String get timeToProcessAMoveOnLishogiServer => 'Waktu untuk memproses suatu langkah dalam server Lishogi';
 
   @override
   String get downloadImported => 'Unduh permainan yang telah dimasukkan';
 
   @override
-  String get downloadMyGames => 'Download my games';
-
-  @override
-  String get downloadAllGames => 'Unduh semua permainan';
-
-  @override
-  String get downloadResults => 'Download results';
-
-  @override
-  String get crosstable => 'Napak tilas';
-
-  @override
   String get youCanAlsoScrollOverTheBoardToMoveInTheGame => 'Anda juga bisa menggunakan scroll untuk bergerak dalam permainan.';
-
-  @override
-  String get scrollOverComputerVariationsToPreviewThem => 'Letakkan mouse diatas variasi komputer untuk meninjau hal tersebut.';
 
   @override
   String get analysisShapesHowTo => 'Tekan shift+klik atau klik-kanan untuk menggambar lingkaran dan panah di papan.';
 
   @override
-  String get primaryColorArrowsHowTo => 'Ctrl or shift = red; command, alt, or meta = blue; a key from each = yellow.';
-
-  @override
   String get letOtherPlayersMessageYou => 'Memperbolehkan pemain lain mengirim pesan untuk Anda';
-
-  @override
-  String get receiveForumNotifications => 'Menerima notifikasi ketika disebut/mention dalam forum';
 
   @override
   String get shareYourInsightsData => 'Berbagi data permainan anda';
 
   @override
-  String get withNobody => 'Tidak dengan siapapun';
-
-  @override
-  String get withFriends => 'Dengan teman';
-
-  @override
-  String get withEverybody => 'Dengan semua orang';
-
-  @override
   String get kidMode => 'Mode anak';
-
-  @override
-  String get kidModeIsEnabled => 'Kid mode is enabled.';
 
   @override
   String get kidModeExplanation => 'Ini adalah tentang keselamatan. Dalam modus anak, semua situs komunikasi dinonaktifkan. Mengaktifkan ini untuk anak-anak Anda dan sekolah siswa, untuk melindungi mereka dari pengguna internet yang lain.';
 
   @override
-  String inKidModeTheLichessLogoGetsIconX(String param) {
-    return 'Dalam modus anak, lichess logo mendapat ikon $param, sehingga Anda tahu anak-anak Anda aman.';
+  String inKidModeTheLishogiLogoGetsIconX(String param) {
+    return 'Dalam modus anak, Lishogi logo mendapat ikon $param, sehingga Anda tahu anak-anak Anda aman.';
   }
-
-  @override
-  String get askYourChessTeacherAboutLiftingKidMode => 'Akun anda dimanjemen. Tanya pelatih catur anda untuk menghapus mode anak-anak.';
 
   @override
   String get enableKidMode => 'Mengaktifkan mode anak';
@@ -5484,30 +4546,27 @@ class AppLocalizationsId extends AppLocalizations {
   String get security => 'Keamanan';
 
   @override
-  String activeSessionsDescription(String param1, String param2) {
-    return 'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to <a href=\'$param1\'>check your recovery email address</a> and <a href=\'$param2\'>change your password</a>.';
+  String alternativelyYouCanX(String param) {
+    return 'Alternatively you can $param.';
   }
-
-  @override
-  String get sessions => 'Sesi';
 
   @override
   String get revokeAllSessions => 'mencabut semua sesi';
 
   @override
-  String get playChessEverywhere => 'Bermain catur dimanapun';
+  String get features => 'Features';
+
+  @override
+  String get builtForTheLoveOfShogiNotMoney => 'Built for the love of shogi, not money';
 
   @override
   String get everybodyGetsAllFeaturesForFree => 'Semua pengguna mendapatkan seluruh fitur dengan gratis';
 
   @override
+  String get correspondenceShogi => 'Correspondence shogi';
+
+  @override
   String get viewTheSolution => 'Lihat jawaban';
-
-  @override
-  String get noChallenges => 'Tidak ada tantangan.';
-
-  @override
-  String get browserNotificationsDenied => 'Notification popups disabled by browser setting';
 
   @override
   String xHostsY(String param1, String param2) {
@@ -5525,19 +4584,21 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get like => 'Like';
-
-  @override
-  String get liked => 'Liked';
-
-  @override
-  String get quickPairing => 'Pencarian cepat';
+  String xCreatesStudyY(String param1, String param2) {
+    return '$param1 creates study $param2';
+  }
 
   @override
   String get lobby => 'Ruang Lobi';
 
   @override
+  String get presets => 'Presets';
+
+  @override
   String get anonymous => 'Tanpa Nama';
+
+  @override
+  String get anonymousUser => 'Anonymous';
 
   @override
   String yourScore(String param) {
@@ -5548,13 +4609,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get language => 'Bahasa';
 
   @override
-  String get allLanguages => 'Semua bahasa';
-
-  @override
   String get background => 'Latar';
-
-  @override
-  String get theme => 'Theme';
 
   @override
   String get light => 'Terang';
@@ -5563,52 +4618,49 @@ class AppLocalizationsId extends AppLocalizations {
   String get dark => 'Gelap';
 
   @override
-  String get picture => 'Picture';
+  String get systemBackground => 'System';
 
   @override
-  String get deviceTheme => 'Tema perangkat';
+  String get transparent => 'Tembus pandang';
 
   @override
-  String get roundness => 'Roundness';
-
-  @override
-  String get backgroundImage => 'Background image';
+  String get customTheme => 'Custom theme';
 
   @override
   String get backgroundImageUrl => 'URL gambar latar belakang:';
 
   @override
-  String get imageOpacity => 'Image opacity';
+  String get backgroundColor => 'Background colour:';
 
   @override
-  String get board => 'Papan';
+  String get gridColor => 'Grid colour:';
 
   @override
-  String get size => 'Ukuran';
+  String get gridWidth => 'Grid width:';
 
   @override
-  String get opacity => 'Transparansi';
+  String get board => 'Board';
 
   @override
-  String get brightness => 'Kecerahan';
+  String get grid => 'Grid';
 
   @override
-  String get contrast => 'Contrast';
+  String get gridSlim => 'Slim';
 
   @override
-  String get hue => 'Rona';
+  String get gridThick => 'Thick';
 
   @override
-  String get boardReset => 'Kembalikan warna ke pengaturan semula';
+  String get gridVeryThick => 'Very thick';
+
+  @override
+  String get hands => 'Hands';
+
+  @override
+  String get boardTheme => 'Tema Papan';
 
   @override
   String get pieceSet => 'Susunan buah catur';
-
-  @override
-  String get showLess => 'Show less';
-
-  @override
-  String get showMore => 'Show more';
 
   @override
   String get embedInYourWebsite => 'Salin dalam website Anda';
@@ -5629,19 +4681,42 @@ class AppLocalizationsId extends AppLocalizations {
   String get usernameUnacceptable => 'Nama pengguna ini tidak dapat diterima.';
 
   @override
-  String get playChessInStyle => 'Bermain catur dengan gaya';
+  String get directlySupportLishogi => 'Mendukung Lishogi secara langsung';
 
   @override
-  String get chessBasics => 'Dasar-dasar permainan catur';
+  String get shogiBasics => 'Shogi basics';
 
   @override
   String get coaches => 'Pelatih';
 
   @override
-  String get invalidPgn => 'PGN tidak valid';
+  String get invalidNotation => 'Invalid notation';
 
   @override
-  String get invalidFen => 'FEN tidak valid';
+  String get invalidSfen => 'Invalid SFEN';
+
+  @override
+  String error_minLength(String param) {
+    return 'Panjang minimum adalah $param';
+  }
+
+  @override
+  String error_maxLength(String param) {
+    return 'Panjang maksimum adalah $param';
+  }
+
+  @override
+  String error_min(String param) {
+    return 'Harus lebih besar atau sama dengan $param';
+  }
+
+  @override
+  String error_max(String param) {
+    return 'Harus kurang atau sama dengan $param';
+  }
+
+  @override
+  String get error_unknown => 'Nilai tidak valid';
 
   @override
   String get custom => 'Atur';
@@ -5650,18 +4725,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get notifications => 'Notifikasi';
 
   @override
-  String notificationsX(String param1) {
-    return 'Pemberitahuan: $param1';
-  }
+  String get challenges => 'Challenges';
 
   @override
-  String perfRatingLabel(String param) {
-    return 'Rating: $param.';
-  }
-
-  @override
-  String yourRatingIsX(String param) {
-    return 'Rating anda adalah $param';
+  String perfRatingX(String param) {
+    return 'Rating: $param';
   }
 
   @override
@@ -5684,9 +4752,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get resumePractice => 'Lanjutkan latihan';
 
   @override
-  String get drawByFiftyMoves => 'Permainan remis karena aturan 50 langkah.';
-
-  @override
   String get theGameIsADraw => 'Permainan ini menarik.';
 
   @override
@@ -5705,10 +4770,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get evaluatingYourMove => 'Mengevaluasi langkah anda ...';
 
   @override
-  String get whiteWinsGame => 'Putih menang';
-
-  @override
-  String get blackWinsGame => 'Hitam menang';
+  String xWinsGame(String param) {
+    return '$param wins';
+  }
 
   @override
   String get learnFromYourMistakes => 'Pelajaran dari kesalahanmu';
@@ -5723,15 +4787,17 @@ class AppLocalizationsId extends AppLocalizations {
   String get next => 'Selanjutnya';
 
   @override
+  String get prev => 'Previous';
+
+  @override
   String xWasPlayed(String param) {
-    return '$param sedang dimainkan';
+    return '$param sedang diamainkan';
   }
 
   @override
-  String get findBetterMoveForWhite => 'Temukan langkah yang lebih baik untuk warna putih';
-
-  @override
-  String get findBetterMoveForBlack => 'Temukan langkah yang lebih baik untuk warna hitam';
+  String findBetterMoveForX(String param) {
+    return 'Find a better move for $param';
+  }
 
   @override
   String get resumeLearning => 'Lanjutkan materi';
@@ -5740,10 +4806,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get youCanDoBetter => 'Kamu bisa melakukan lebih baik';
 
   @override
-  String get tryAnotherMoveForWhite => 'Coba langkah lain untuk putih';
-
-  @override
-  String get tryAnotherMoveForBlack => 'Coba langkah lain untuk hitam';
+  String tryAnotherMoveForX(String param) {
+    return 'Try another move for $param';
+  }
 
   @override
   String get solution => 'Solusi';
@@ -5752,37 +4817,53 @@ class AppLocalizationsId extends AppLocalizations {
   String get waitingForAnalysis => 'Tunggu untuk menganalisa';
 
   @override
-  String get noMistakesFoundForWhite => 'Tidak ditemukan kesalahan untuk putih';
+  String noMistakesFoundForX(String param) {
+    return 'No mistakes found for $param';
+  }
 
   @override
-  String get noMistakesFoundForBlack => 'Tidak ditemukan kesalahan untuk hitam';
-
-  @override
-  String get doneReviewingWhiteMistakes => 'Selesai mempelajari kesalahan putih';
-
-  @override
-  String get doneReviewingBlackMistakes => 'Selesai mempelajari kesalahan hitam';
+  String doneReviewingXMistakes(String param) {
+    return 'Done reviewing $param mistakes';
+  }
 
   @override
   String get doItAgain => 'Lakukan lagi';
 
   @override
-  String get reviewWhiteMistakes => 'Review kesalahan putih';
-
-  @override
-  String get reviewBlackMistakes => 'Review kesalahan hitam';
+  String reviewXMistakes(String param) {
+    return 'Review $param mistakes';
+  }
 
   @override
   String get advantage => 'Keuntungan';
 
   @override
-  String get opening => 'Pembuka';
+  String get registerToSendChallenges => 'Please register to send challenges.';
 
   @override
-  String get middlegame => 'Setengah permainan';
+  String youCannotChallengeX(String param) {
+    return 'You cannot challenge $param.';
+  }
 
   @override
-  String get endgame => 'Akhir permainan';
+  String xDoesNotAcceptChallenges(String param) {
+    return '$param does not accept challenges.';
+  }
+
+  @override
+  String yourXRatingIsTooFarFromY(String param1, String param2) {
+    return 'Your $param1 rating is too far from $param2.';
+  }
+
+  @override
+  String cannotChallengeDueToProvisionalXRating(String param) {
+    return 'Cannot challenge due to provisional $param rating.';
+  }
+
+  @override
+  String xOnlyAcceptsChallengesFromFriends(String param) {
+    return '$param only accepts challenges from friends.';
+  }
 
   @override
   String get conditionalPremoves => 'Syarat pra-langkah';
@@ -5802,27 +4883,21 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String challengeX(String param) {
-    return 'Challenge $param';
-  }
-
-  @override
-  String get showUnreadLichessMessage => 'Anda telah menerima pesan pribadi dari Lichess.';
-
-  @override
-  String get readTheMessage => 'Read the message';
-
-  @override
   String get sorry => 'Maaf :(';
 
   @override
   String get weHadToTimeYouOutForAWhile => 'Kami harus mengatur waktu Anda untuk sementara waktu.';
 
   @override
+  String timeoutExpires(String param) {
+    return 'Batas waktu berakhir $param lagi.';
+  }
+
+  @override
   String get why => 'Mengapa?';
 
   @override
-  String get pleasantChessExperience => 'Kami bertujuan dan menjaga untuk memberikan pengalaman catur yang menyenangkan bagi semua orang.';
+  String get pleasantShogiExperience => 'We aim to provide a pleasant shogi experience for everyone.';
 
   @override
   String get goodPractice => 'Untuk itu, kami harus memastikan bahwa semua pemain harus mengikuti perlakuan yang baik.';
@@ -5846,7 +4921,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get temporaryInconvenience => 'Kami mohon maaf atas ketidaknyamanan ini,';
 
   @override
-  String get wishYouGreatGames => 'dan doakan Anda untuk mendapatkan pengalaman bermain yang hebat di lichess.org.';
+  String get wishYouGreatGames => 'dan doakan Anda untuk mendapatkan pengalaman bermain yang hebat di lishogi.org.';
 
   @override
   String get thankYouForReading => 'Terima kasih sudah membacanya!';
@@ -5864,8 +4939,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get agreementNice => 'Saya menyetujui bahwa saya akan selalu bersikap baik kepada pemain lain.';
 
   @override
-  String agreementMultipleAccounts(String param) {
-    return 'Saya setuju untuk tidak membuat banyak akun (kecuali untuk alasan yang tertera di $param).';
+  String get agreementAccount => 'I agree that I will not create multiple accounts.';
+
+  @override
+  String get agreementPolicy => 'Saya menyetujui bahwa saya akan mengikuti semua kebijakan yang ada di Lishogi.';
+
+  @override
+  String agreeWithX(String param) {
+    return 'I agree with: $param';
   }
 
   @override
@@ -5875,37 +4956,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get edit => 'Ubah';
 
   @override
-  String get ultraBullet => 'UltraBullet';
+  String get veryFastShogi => 'Very fast shogi';
 
   @override
-  String get bullet => 'Peluru';
-
-  @override
-  String get blitz => 'Blitz';
-
-  @override
-  String get rapid => 'Cepat';
-
-  @override
-  String get classical => 'Klasikal';
-
-  @override
-  String get ultraBulletDesc => 'Sangat-sangat cepat: kurang dari 30 detik';
-
-  @override
-  String get bulletDesc => 'Sangat cepat: kurang dari 3 menit';
-
-  @override
-  String get blitzDesc => 'Permainan cepat: 3 hingga 8 menit';
-
-  @override
-  String get rapidDesc => 'Permainan rapid: 8 hingga 25 menit';
-
-  @override
-  String get classicalDesc => 'Permainan klasikal: 25 menit atau lebih';
-
-  @override
-  String get correspondenceDesc => 'Permainan korespondensi: satu atau beberapa hari dalam satu langkah';
+  String get fastShogi => 'Fast shogi';
 
   @override
   String get puzzleDesc => 'Pelatih taktik catur';
@@ -5938,17 +4992,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get tryTheContactPage => 'silakan lihat laman kontak';
 
   @override
-  String makeSureToRead(String param1) {
-    return 'Pastilkan membaca $param1';
-  }
-
-  @override
-  String get theForumEtiquette => 'etika forum';
-
-  @override
-  String get pleaseBeNiceInTheForum => 'Please be nice in the forum.';
-
-  @override
   String get thisTopicIsArchived => 'Topik ini sudah diarsipkan dan tidak dapat dibalas.';
 
   @override
@@ -5971,351 +5014,1300 @@ class AppLocalizationsId extends AppLocalizations {
   String get unsubscribe => 'Berhenti berlangganan';
 
   @override
-  String mentionedYouInX(String param1) {
-    return 'membahas anda di \"$param1\".';
+  String get notationSystem => 'Notation';
+
+  @override
+  String get invadingPieces => 'Invading pieces';
+
+  @override
+  String get enteringKing => 'Entering king';
+
+  @override
+  String get totalImpasseValue => 'Total value';
+
+  @override
+  String get postGameStudy => 'Post-game study';
+
+  @override
+  String get postGameStudies => 'Post-game studies';
+
+  @override
+  String get postGameStudyExplanation => 'Post-game studies are listed in their own category and allow directly offering rematch or seeking a new game.';
+
+  @override
+  String get postGameStudiesOfGame => 'Post-game studies of this game';
+
+  @override
+  String get studyWithOpponent => 'Study with opponent';
+
+  @override
+  String get studyOfPlayers => 'Study of players';
+
+  @override
+  String get studyWith => 'Study with:';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get standardStudy => 'Standard study';
+
+  @override
+  String welcomeToX(String param) {
+    return 'Welcome to $param!';
   }
 
   @override
-  String xMentionedYouInY(String param1, String param2) {
-    return '$param1 membahas anda di \"$param2\".';
+  String get hangOn => 'Hang on!';
+
+  @override
+  String gameInProgressWithX(String param) {
+    return 'You have a game in progress with $param.';
   }
 
   @override
-  String invitedYouToX(String param1) {
-    return 'mengundang anda ke \"$param1\".';
+  String get or => 'or';
+
+  @override
+  String get gameInProgressDescription => 'You can\'t start a new game until this one is finished.';
+
+  @override
+  String get challengeDeclined => 'Challenge declined';
+
+  @override
+  String get challengeAccepted => 'Challenge accepted';
+
+  @override
+  String get challengeCanceled => 'Challenge canceled';
+
+  @override
+  String get challengeCorrespondenceDescription => 'Correspondence challenges stay active, even when you leave this page.';
+
+  @override
+  String get openChallenge => 'Open challenge';
+
+  @override
+  String get challengeDescription => 'Join the challenge or watch the game';
+
+  @override
+  String challengeFromX(String param) {
+    return 'Challenge from $param';
   }
 
   @override
-  String xInvitedYouToY(String param1, String param2) {
-    return '$param1 mengundang ke \"$param2\".';
+  String xChallengesY(String param1, String param2) {
+    return '$param1 challenges $param2';
   }
 
   @override
-  String get youAreNowPartOfTeam => 'Anda sekarang bagian dalam tim.';
-
-  @override
-  String youHaveJoinedTeamX(String param1) {
-    return 'Anda sudah bergabung \"$param1\".';
+  String pressXtoFocus(String param) {
+    return 'Press $param to focus';
   }
 
   @override
-  String get congratsYouWon => 'Selamat, kamu menang!';
-
-  @override
-  String gameVsX(String param1) {
-    return 'Game vs $param1';
+  String pressXtoSubmit(String param) {
+    return 'Press $param to submit';
   }
 
   @override
-  String resVsX(String param1, String param2) {
-    return '$param1 vs $param2';
-  }
+  String get clickGame => 'Click to replay, analyse, and discuss the game!';
 
   @override
-  String get lostAgainstTOSViolator => 'Anda kalah dari seseorang yang melanggar TOS Lichess';
+  String get analyse => 'Analyse';
 
   @override
-  String refundXpointsTimeControlY(String param1, String param2) {
-    return 'Pengembalian dana: $param1 $param2 poin rating.';
-  }
-
-  @override
-  String get timeAlmostUp => 'Waktu hampir habis!';
-
-  @override
-  String get clickToRevealEmailAddress => '[Klik untuk memunculkan alamat email]';
-
-  @override
-  String get download => 'Unduh';
-
-  @override
-  String get coachManager => 'Manajer pelatih';
-
-  @override
-  String get streamerManager => 'Manajer stream';
-
-  @override
-  String get cancelTournament => 'Batalkan turnamen';
-
-  @override
-  String get tournDescription => 'Deskripsi turnamen';
-
-  @override
-  String get tournDescriptionHelp => 'Adakah sesuatu yang spesial yang Anda ingin katakan kepada peserta? Coba buat pendek saja. Tautan Markdown tersedia: [name] (https://url)';
-
-  @override
-  String get ratedFormHelp => 'Permainan dinilai \ndan berdampak pada peringkat pemain';
-
-  @override
-  String get onlyMembersOfTeam => 'Hanya anggota dari tim';
-
-  @override
-  String get noRestriction => 'Tidak ada pembatasan';
-
-  @override
-  String get minimumRatedGames => 'Permainan di nilai minimum';
-
-  @override
-  String get minimumAccountAge => 'Minimum account age';
-
-  @override
-  String get titledPlayersBypassRestriction => 'Titled players bypass this restriction.';
-
-  @override
-  String get minimumRating => 'Peringkat minimum';
-
-  @override
-  String get maximumWeeklyRating => 'Peringkat mingguan maksimum';
-
-  @override
-  String positionInputHelp(String param) {
-    return 'Tempelkan sebuah FEN yang valid untuk memulai setiap game dari posisi yang diberikan.\nIni hanya berfungsi untuk game standar, bukan yang dengan variasi.\nAnda dapat menggunakan $param untuk menghasilkan sebuah posisi FEN, lalu tempel di sini.\nKosongkan untuk memulai permainan dari posisi awal yang normal.';
-  }
-
-  @override
-  String get cancelSimul => 'Batalkan simulasi';
-
-  @override
-  String get simulHostcolor => 'Pilih warna untuk setiap permainan';
-
-  @override
-  String get estimatedStart => 'Waktu estimasi mulai';
-
-  @override
-  String simulFeatured(String param) {
-    return 'Tersedia di $param';
-  }
-
-  @override
-  String simulFeaturedHelp(String param) {
-    return 'Tampilkan simulasi Anda ke semua orang pada $param. Nonaktifkan untuk simulasi pribadi.';
-  }
-
-  @override
-  String get simulDescription => 'Deskripsi simulasi';
-
-  @override
-  String get simulDescriptionHelp => 'Adakah sesuatu yang ingin Anda sampaikan pada peserta?';
-
-  @override
-  String youCanFormatTextUsing(String param) {
-    return 'You can format text using $param.';
-  }
-
-  @override
-  String get embedsAvailable => 'Paste a game URL or a study chapter URL to embed it.';
-
-  @override
-  String get inYourLocalTimezone => 'Di zona waktu lokal Anda';
-
-  @override
-  String get tournChat => 'Obrolan turnamen';
-
-  @override
-  String get noChat => 'Tanpa obrolan';
-
-  @override
-  String get onlyTeamLeaders => 'Hanya pemimpin tim';
-
-  @override
-  String get onlyTeamMembers => 'Hanya anggota tim';
-
-  @override
-  String get moveListNavigation => 'Move list navigation';
-
-  @override
-  String get mouseTricks => 'Trik pada tetikus/mouse';
-
-  @override
-  String get toggleLocalAnalysis => 'Nyala / mati analisa komputer lokal';
-
-  @override
-  String get toggleAllAnalysis => 'Nyala / mati semua analisa komputer';
-
-  @override
-  String get playComputerMove => 'Langkahkan gerakan terbaik komputer';
-
-  @override
-  String get analysisOptions => 'Setelan analisa';
-
-  @override
-  String get focusChat => 'Fokus pada kotak obroloan';
-
-  @override
-  String get showHelpDialog => 'Tampilkan halaman bantuan ini';
-
-  @override
-  String get reopenYourAccount => 'Buka kembali akun Anda';
-
-  @override
-  String get reopenYourAccountDescription => 'If you closed your account, but have since changed your mind, you get a chance of getting your account back.';
-
-  @override
-  String get emailAssociatedToaccount => 'Alamat e-mail yang terkait dengan akun ini';
-
-  @override
-  String get sentEmailWithLink => 'Kami telah mengirimkan Anda email dengan tautan.';
-
-  @override
-  String get tournamentEntryCode => 'Kode masuk turnamen';
-
-  @override
-  String get hangOn => 'Tunggu sebentar!';
-
-  @override
-  String gameInProgress(String param) {
-    return 'Permainan anda dengan $param masih sedang berlangsung.';
-  }
-
-  @override
-  String get abortTheGame => 'Batalkan permainan';
-
-  @override
-  String get resignTheGame => 'Menyerah dari permainan';
-
-  @override
-  String get youCantStartNewGame => 'You can\'t start a new game while it\'s your turn.';
-
-  @override
-  String get since => 'Sejak';
-
-  @override
-  String get until => 'Hingga';
-
-  @override
-  String get lichessDbExplanation => 'Partai diambil dari semua pemain rated Lichess';
-
-  @override
-  String get switchSides => 'Tukar Sisi';
-
-  @override
-  String get closingAccountWithdrawAppeal => 'Menutup akun anda akan menarik permohonan banding';
-
-  @override
-  String get ourEventTips => 'Tips dari kami terkait penyelenggaraan acara';
-
-  @override
-  String get instructions => 'Instruksi';
-
-  @override
-  String get showMeEverything => 'Tunjukkan semuanya';
-
-  @override
-  String get lichessPatronInfo => 'Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us!';
-
-  @override
-  String get nothingToSeeHere => 'Tidak ada yang bisa dilihat untuk saat ini.';
-
-  @override
-  String get stats => 'Statistik';
-
-  @override
-  String get accessibility => 'Aksesibilitas';
-
-  @override
-  String get enableBlindMode => 'Enable blind mode';
-
-  @override
-  String get disableBlindMode => 'Disable blind mode';
-
-  @override
-  String get copyToClipboard => 'Salin ke papan klip';
-
-  @override
-  String get online => 'online';
-
-  @override
-  String get offline => 'offline';
-
-  @override
-  String get search => 'Pencarian';
-
-  @override
-  String get clearSearch => 'Bersihkan pencarian';
-
-  @override
-  String searchInX(String param) {
-    return 'Search in \"$param\"';
-  }
-
-  @override
-  String thereAreNoResultsForX(String param) {
-    return 'No results for \"$param\"';
-  }
-
-  @override
-  String get tags => 'Label';
-
-  @override
-  String get enPassant => 'En passant';
-
-  @override
-  String get settings => 'Settings';
-
-  @override
-  String get verifyingYourDevice => 'Verifying your device...';
-
-  @override
-  String get chessOpenings => 'Chess openings';
-
-  @override
-  String get boards => 'Boards';
-
-  @override
-  String get write => 'Write';
+  String get back => 'Back';
 
   @override
   String get preview => 'Preview';
 
   @override
-  String get done => 'Done';
+  String get variantNotSupported => 'Variant not supported';
+
+  @override
+  String get readyToPlay => 'Ready to play';
+
+  @override
+  String get generalShogiDiscussionForum => 'General Shogi Discussion';
+
+  @override
+  String get gameAnalysisForum => 'Game Analysis';
+
+  @override
+  String get lishogiFeedbackForum => 'Lishogi Feedback';
+
+  @override
+  String get offTopicDiscussionForum => 'Off-Topic Discussion';
+
+  @override
+  String get kickPlayer => 'Kick player';
+
+  @override
+  String get managePlayers => 'Manage players';
+
+  @override
+  String get notReversible => 'Not reversible';
+
+  @override
+  String get shareMainlineUrl => 'Share mainline URL';
+
+  @override
+  String get tourCreated => 'Created';
+
+  @override
+  String get tourRecent => 'Recently played';
+
+  @override
+  String get tourFormat => 'Format';
+
+  @override
+  String get tourUpcoming => 'Upcoming';
+
+  @override
+  String get bestResults => 'Best results';
+
+  @override
+  String get stats => 'Stats';
+
+  @override
+  String get dateStartedNewest => 'Date started (newest)';
+
+  @override
+  String get timeAlmostUp => 'Time is almost up!';
+
+  @override
+  String gameAgainstX(String param) {
+    return 'Game vs $param';
+  }
+
+  @override
+  String get pageReload => 'Page needs to be reloaded';
+
+  @override
+  String get acceptPlayersStartSimul => 'Once you\'ve accepted two or more players, you can start the simul.';
+
+  @override
+  String get acceptRandomCandidate => 'Accept random candidate';
+
+  @override
+  String get simulIsFull => 'Full';
+
+  @override
+  String get exploreSiteAndHaveFun => 'Explore the site and have fun :)';
+
+  @override
+  String get hakoiriMusumeExplanation => 'Help the king escape through the bottom opening of the board by sliding the pieces.';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String xJoinedTheGame(String param) {
+    return '$param joined the game';
+  }
+
+  @override
+  String get connectingToTheGame => 'Connecting to the game';
+
+  @override
+  String bestMoveWasX(String param) {
+    return 'Best move was $param';
+  }
+
+  @override
+  String get mateCreatedDescription => 'Checkmate is now unavoidable';
+
+  @override
+  String get mateDelayedDescription => 'Not the best checkmate sequence';
+
+  @override
+  String get mateLostDescription => 'Lost forced checkmate sequence';
+
+  @override
+  String get dotSymbol => '.';
+
+  @override
+  String get colonSymbol => ':';
+
+  @override
+  String get tournamentCandidates => 'Tournament candidates';
+
+  @override
+  String get kickedAndDeniedPlayers => 'Kicked and denied players';
+
+  @override
+  String get noPlayersJoinedYet => 'No players joined yet';
+
+  @override
+  String get tourClosed => 'Closed';
+
+  @override
+  String get proMode => 'Professional mode';
+
+  @override
+  String get proModeDescription => 'Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed';
+
+  @override
+  String get icon => 'Icon';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get ranks => 'Ranks';
+
+  @override
+  String get youRankedUp => 'You ranked up!';
+
+  @override
+  String get ranksAfterStable => 'Ranks are awarded only after stable rating is reached.';
+
+  @override
+  String get oneUrlPerLine => 'One URL per line.';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translationUnavailable => 'Translation unavailable';
+
+  @override
+  String get newPlayerIntro => 'Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.';
+
+  @override
+  String get newPlayerRegisterCta => 'Create an account to unlock all features';
+
+  @override
+  String get newPlayerPreferences => 'Customize the look and feel of the site - piece sets, boards, notation, sounds and more.';
+
+  @override
+  String get newPlayerLearn => 'Learn how each piece moves, understand the basic rules, and practice with guided lessons.';
+
+  @override
+  String get newPlayerPlayPeople => 'Play rated or casual games against other players, or challenge your friends.';
+
+  @override
+  String get newPlayerPlayAi => 'Practice against the computer and choose a difficulty that matches your level.';
+
+  @override
+  String get newPlayerTournaments => 'Play in shogi tournaments against other players or organize your own tournaments.';
+
+  @override
+  String get newPlayerPuzzles => 'Improve your skills by solving shogi puzzles.';
+
+  @override
+  String get newPlayerStudies => 'Studies and lessons created by the community - or create and share your own.';
+
+  @override
+  String get allLanguages => 'All languages';
+
+  @override
+  String get begForDonations => 'Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.';
+
+  @override
+  String get chooseFileOrDrag => 'Choose a file or drag it here';
+
+  @override
+  String get profilePicture => 'Picture';
+
+  @override
+  String get documentation => 'Documentation';
+
+  @override
+  String get lishogiUsername => 'Lishogi username';
+
+  @override
+  String get nothingHere => 'Nothing here, yet.';
+
+  @override
+  String mentionedYouInX(String param) {
+    return 'mentioned you in « $param ».';
+  }
+
+  @override
+  String xMentionedYouInY(String param1, String param2) {
+    return '$param1 mentioned you in « $param2 ».';
+  }
+
+  @override
+  String invitedYouToX(String param) {
+    return 'invited you to « $param ».';
+  }
+
+  @override
+  String xInvitedYouToY(String param1, String param2) {
+    return '$param1 invited you to « $param2 ».';
+  }
+
+  @override
+  String get youAreNowPartOfTeam => 'You are now part of the team.';
+
+  @override
+  String youHaveJoinedTeamX(String param) {
+    return 'You have joined « $param ».';
+  }
+
+  @override
+  String get tournamentComingUp => 'Tournament you signed up for is coming up';
+
+  @override
+  String get doNotForget => 'Do not forget!';
+
+  @override
+  String adjournedGameWithX(String param) {
+    return 'Adjourned game with $param';
+  }
+
+  @override
+  String get lostAgainstCheater => 'You lost to a cheater';
+
+  @override
+  String refundXPointsPerfY(String param1, String param2) {
+    return 'Refund: $param1 $param2 rating points.';
+  }
+
+  @override
+  String get noNotifications => 'No notifications.';
+
+  @override
+  String get browserNoNotificationPopups => 'Browser does not support notification popups';
+
+  @override
+  String get notificationPopupsDisabled => 'Notification popups disabled by browser setting';
+
+  @override
+  String get failedToLoadNotifications => 'Failed to load notifications';
+
+  @override
+  String get failedToClearNotifications => 'Failed to clear notifications';
+
+  @override
+  String get failedToLoadChallenges => 'Failed to load challenges';
+
+  @override
+  String get failedToDeclineChallenge => 'Failed to decline the challenge';
+
+  @override
+  String get failedToCancelChallenge => 'Failed to cancel the challenge';
+
+  @override
+  String get failedToUpdateSubscription => 'Failed to update the subscription';
+
+  @override
+  String get failedToSaveCategories => 'Failed to save categories';
+
+  @override
+  String get imageStillUploading => 'The image is still uploading, please wait before saving.';
+
+  @override
+  String get copyUrl => 'Copy URL';
+
+  @override
+  String get orInviteLishogiUser => 'Or invite a Lishogi user';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get dragToResize => 'Drag to resize';
+
+  @override
+  String get noPlayerFound => 'No player found';
+
+  @override
+  String get failure => 'Failure';
+
+  @override
+  String get counters => 'Counters';
+
+  @override
+  String get highlights => 'Highlights';
+
+  @override
+  String get aboutHeading => 'About';
+
+  @override
+  String get navigation => 'Navigation';
+
+  @override
+  String get enableBlindMode => 'Accessibility: Enable blind mode';
+
+  @override
+  String get disableBlindMode => 'Accessibility: Disable blind mode';
+
+  @override
+  String get reportSpamOrOffensiveLanguage => 'Report spam or offensive language';
+
+  @override
+  String get userNotFound => 'User not found';
+
+  @override
+  String get poorConnection => 'Poor connection';
+
+  @override
+  String get decentConnection => 'Decent connection';
+
+  @override
+  String get goodConnection => 'Good connection';
+
+  @override
+  String get excellentConnection => 'Excellent connection';
+
+  @override
+  String xChampion(String param) {
+    return '$param Champion!';
+  }
+
+  @override
+  String xTopTwo(String param) {
+    return '$param Top 2!';
+  }
+
+  @override
+  String xTopThree(String param) {
+    return '$param Top 3 player!';
+  }
+
+  @override
+  String xTopTen(String param) {
+    return '$param Top 10 player!';
+  }
+
+  @override
+  String congratulationsRatingThreshold(String param) {
+    return 'Congratulations for breaking the $param rating threshold!';
+  }
+
+  @override
+  String get titleVerificationReason => 'To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.';
+
+  @override
+  String titleVerificationContact(String param) {
+    return 'Please contact us by email at $param. You can also contact a moderator on lishogi.org.';
+  }
+
+  @override
+  String get gotItThanks => 'Got it, thanks!';
+
+  @override
+  String get noOfficialTitle => 'I don\'t have an official title';
+
+  @override
+  String get closedAccount => 'CLOSED';
+
+  @override
+  String get emailUsage => 'We will only use it for your account, such as signup confirmation, login links and password reset.';
+
+  @override
+  String get magicLinkExplanation => 'We will send you an email containing a link to log you in.';
+
+  @override
+  String almostThereX(String param1, String param2) {
+    return 'Almost there, $param1! Now check your email ($param2) for signup confirmation.';
+  }
+
+  @override
+  String get clickHereForHelp => 'Click here for help';
+
+  @override
+  String get torExitNode => 'Tor exit node';
+
+  @override
+  String get oops => 'Oops';
+
+  @override
+  String get torCannotSignup => 'Sorry, you can\'t sign up to Lishogi through Tor!';
+
+  @override
+  String get torPlayAnonymously => 'You can play, train and use almost all Lishogi features as an anonymous user.';
+
+  @override
+  String get notReceivingIt => 'Not receiving it?';
+
+  @override
+  String get makeSureEmailIsCorrect => 'Make sure your email address is correct:';
+
+  @override
+  String get changeIt => 'Change it';
+
+  @override
+  String get waitUpToFiveMinutes => 'Wait up to 5 minutes.';
+
+  @override
+  String get emailMayTakeAWhile => 'Depending on your email provider, it can take a while to arrive.';
+
+  @override
+  String get stillNotGettingIt => 'Still not getting it?';
+
+  @override
+  String get didYouMakeSureEmailIsCorrect => 'Did you make sure your email address is correct?';
+
+  @override
+  String get didYouWaitFiveMinutes => 'Did you wait 5 minutes?';
+
+  @override
+  String ifSoX(String param) {
+    return 'If so, $param.';
+  }
+
+  @override
+  String get proceedToHelpPage => 'proceed to this page to solve the issue';
+
+  @override
+  String get mustAgreeToPolicies => 'You must agree to the Lishogi policies listed below:';
+
+  @override
+  String get newPasswordsDontMatch => 'The new passwords don\'t match';
+
+  @override
+  String get signupFailed => 'Sign up failed. Please try again.';
+
+  @override
+  String get waitFewSecondsAndTryAgain => 'Please wait a few seconds and try again.';
+
+  @override
+  String get formExpired => 'This form has expired. Please try again.';
+
+  @override
+  String get linkInvalidOrExpired => 'This link is invalid or has expired. Please request a new one.';
+
+  @override
+  String get linkInvalidOrOtherAccount => 'This link is no longer valid, or is for a different account.';
+
+  @override
+  String get usernameAlreadyChanged => 'You have already changed your username';
+
+  @override
+  String get pleaseWaitBeforeTryingAgain => 'Please wait some time before trying again.';
+
+  @override
+  String errorOccurredX(String param) {
+    return 'Error occurred - $param';
+  }
+
+  @override
+  String get reopenYourAccount => 'Reopen your account';
+
+  @override
+  String get reopenAccountIntro => 'If you closed your account, but have since changed your mind, you can reopen it here.';
+
+  @override
+  String get reopenAccountConditions => 'You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.';
+
+  @override
+  String get reopenAccountCaptcha => 'Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.';
+
+  @override
+  String get emailOfTheAccount => 'Email address associated with the account';
+
+  @override
+  String get noAccountWithUsername => 'No account found with this username.';
+
+  @override
+  String get accountAlreadyActive => 'This account is already active.';
+
+  @override
+  String loggedInDevicesX(String param1, String param2) {
+    return 'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to $param1 and $param2.';
+  }
+
+  @override
+  String get checkYourRecoveryEmail => 'check your recovery email address';
+
+  @override
+  String get changeYourPassword => 'change your password';
+
+  @override
+  String get currentSession => 'CURRENT';
+
+  @override
+  String thirdPartyAppPermissionsX(String param) {
+    return 'Third party application with permissions: $param';
+  }
+
+  @override
+  String get thirdPartyAppPublicData => 'Third party application using only public data.';
+
+  @override
+  String lastUsedX(String param) {
+    return 'Last used $param';
+  }
+
+  @override
+  String get revoke => 'Revoke';
+
+  @override
+  String get failedToRevokeAccess => 'Failed to revoke access';
+
+  @override
+  String get emailConfirmHelp => 'Help with email confirmation';
+
+  @override
+  String get didNotReceiveConfirmation => 'You signed up, but didn\'t receive your confirmation email?';
+
+  @override
+  String get whatUsernameDidYouCreate => 'What username did you create?';
+
+  @override
+  String noUserByNameX(String param) {
+    return 'We couldn\'t find any user by this name: $param.';
+  }
+
+  @override
+  String youCanUseItToX(String param) {
+    return 'You can use it to $param.';
+  }
+
+  @override
+  String get createNewAccount => 'create a new account';
+
+  @override
+  String emailSentToX(String param) {
+    return 'We have sent an email to $param.';
+  }
+
+  @override
+  String get emailTakesTime => 'It can take some time to arrive.';
+
+  @override
+  String get waitTenMinutes => 'Wait 10 minutes and refresh your email inbox.';
+
+  @override
+  String get checkSpamFolder => 'Also check your spam folder, it might end up there. If so, mark it as NOT spam.';
+
+  @override
+  String get sendUsThisEmail => 'If everything else fails, then send us this email:';
+
+  @override
+  String copyAndSendToX(String param) {
+    return 'Copy and paste the above text and send it to $param';
+  }
+
+  @override
+  String get weWillComeBackToYou => 'We will come back to you shortly to help you complete your signup.';
+
+  @override
+  String userXIsConfirmed(String param) {
+    return 'The user $param is successfully confirmed.';
+  }
+
+  @override
+  String youCanX(String param) {
+    return 'You can $param.';
+  }
+
+  @override
+  String loginRightNowAsX(String param) {
+    return 'login right now as $param';
+  }
+
+  @override
+  String get noConfirmationNeeded => 'You do not need a confirmation email.';
+
+  @override
+  String accountXIsClosed(String param) {
+    return 'The account $param is closed.';
+  }
+
+  @override
+  String accountXHasNoEmail(String param) {
+    return 'The account $param doesn\'t have an email.';
+  }
+
+  @override
+  String visitTheX(String param) {
+    return 'Visit the $param.';
+  }
+
+  @override
+  String get contactPage => 'contact page';
+
+  @override
+  String youOrXTooManyGames(String param) {
+    return 'You or $param have too many ongoing games.';
+  }
+
+  @override
+  String alreadyPlayingX(String param) {
+    return 'You are already playing $param';
+  }
+
+  @override
+  String get failedToCreateRematch => 'Sorry, couldn\'t create the rematch.';
+
+  @override
+  String get thereIsAGameInProgress => 'There is a game in progress!';
+
+  @override
+  String get accessDenied => '403 - Access denied!';
+
+  @override
+  String get notAuthorizedToAccessPage => 'You tried to visit a page you\'re not authorized to access.';
+
+  @override
+  String get simultaneousExhibition => 'Simultaneous exhibition';
+
+  @override
+  String get simulLabel => 'SIMUL';
+
+  @override
+  String nbWinsShort(String param) {
+    return '$param W';
+  }
+
+  @override
+  String nbDrawsShort(String param) {
+    return '$param D';
+  }
+
+  @override
+  String nbLossesShort(String param) {
+    return '$param L';
+  }
+
+  @override
+  String nbOngoingShort(String param) {
+    return '$param ongoing';
+  }
+
+  @override
+  String get aboutSimulImageAlt => 'Simul IRL with Bobby Fischer';
+
+  @override
+  String get postEdited => 'edited';
+
+  @override
+  String get deleteTopic => 'Delete topic';
+
+  @override
+  String get deleteTopicConfirm => 'Delete the whole topic with all its replies?';
+
+  @override
+  String get postErased => 'erased';
+
+  @override
+  String xReactedWithY(String param1, String param2) {
+    return '$param1 reacted with $param2';
+  }
+
+  @override
+  String get cannotPostToCategory => 'You cannot post to this category';
+
+  @override
+  String postLengthXToY(String param1, String param2) {
+    return 'A post must have between $param1 and $param2 characters.';
+  }
+
+  @override
+  String get postNoLongerExists => 'Post no longer exists.';
+
+  @override
+  String get notAuthorizedToEditPost => 'You are not authorized to modify this post.';
+
+  @override
+  String get postCannotBeEdited => 'Post can no longer be edited';
+
+  @override
+  String get editWasNotSaved => 'Your edit was not saved:';
+
+  @override
+  String get tooManyRequests => 'Too many requests. Try again later.';
+
+  @override
+  String get failedToDeletePost => 'Failed to delete the post';
+
+  @override
+  String get failedToReact => 'Failed to send forum post reaction';
+
+  @override
+  String get importFailed => 'The game could not be imported, please try again later.';
+
+  @override
+  String get tooManyImports => 'Too many games imported, please try again later.';
+
+  @override
+  String get invalidClock => 'Invalid clock';
+
+  @override
+  String get variantTimeControlUnavailable => 'Can\'t play that time control with this variant';
+
+  @override
+  String get noRatedUnlimited => 'Can\'t create rated unlimited in lobby';
+
+  @override
+  String get invalidHandicap => 'Invalid handicap';
+
+  @override
+  String get chooseColorForHandicap => 'Choose a colour for a handicap game';
+
+  @override
+  String get invalidCharacters => 'Invalid characters';
+
+  @override
+  String get mustNotContainLishogi => 'Must not contain \"lishogi\"';
+
+  @override
+  String get atLeastOneVariant => 'At least one variant';
+
+  @override
+  String get customPositionOneVariant => 'Custom position allowed only with one variant';
+
+  @override
+  String get customPositionInvalid => 'Custom position is not valid';
+
+  @override
+  String get tooManySimuls => 'Too many simuls created, please try again later.';
+
+  @override
+  String get dateMustBeInFuture => 'The date must be set in the future';
+
+  @override
+  String get tooManyTournaments => 'Too many tournaments created, please try again later.';
+
+  @override
+  String get newTeamBattle => 'New Team Battle';
+
+  @override
+  String get entryConditions => 'Entry conditions';
+
+  @override
+  String get askToJoinHelp => 'Players can only join after you approve their request';
+
+  @override
+  String get maxPlayers => 'Max players allowed to join';
+
+  @override
+  String get maxPlayersHelp => 'Cannot be higher than format default';
+
+  @override
+  String get minimumRatedGames => 'Minimum rated games';
+
+  @override
+  String get minimumRating => 'Minimum rating';
+
+  @override
+  String get maximumWeeklyRating => 'Maximum weekly rating';
+
+  @override
+  String get ratedTournamentHelp => 'Games are rated and impact players ratings';
+
+  @override
+  String get tournamentChatHelp => 'Let players discuss in a chat room';
+
+  @override
+  String get positionHelp => 'Paste a valid SFEN to start every game from a given position.';
+
+  @override
+  String positionHelpEditorX(String param) {
+    return 'You can use the $param to generate a SFEN position, then paste it here.';
+  }
+
+  @override
+  String get positionHelpEditorLink => 'board editor';
+
+  @override
+  String get positionHelpEmpty => 'Leave empty to start games from the normal initial position.';
+
+  @override
+  String get leaveEmptyToStartNow => 'Leave empty to start now';
+
+  @override
+  String get tournamentDescriptionHelp => 'Anything special you want to tell the participants? Try to keep it short.';
+
+  @override
+  String get cannotReceiveChallenges => 'You cannot receive challenges from all users';
+
+  @override
+  String get notOrganizedByLishogi => 'This tournament is NOT organized by Lishogi.';
+
+  @override
+  String get notResponsibleForPrizes => 'If it has prizes, Lishogi is NOT responsible for paying them.';
+
+  @override
+  String get tourFinishInFuture => 'Finish date needs to be in the future';
+
+  @override
+  String get tourVariantLocked => 'Can\'t change variant after players have joined';
+
+  @override
+  String get tourClockLocked => 'Can\'t change clock control after players have joined';
+
+  @override
+  String get tourRatedLocked => 'Can\'t change rated mode after players have joined';
+
+  @override
+  String get tourProModeLocked => 'Can\'t change to professional mode after players have joined';
+
+  @override
+  String get tourFormatLocked => 'Can\'t change format after tournament is created';
+
+  @override
+  String get tourCandidatesLocked => 'Can\'t change tournament from \'candidates only\' to open, if candidates list is not empty';
+
+  @override
+  String get tourDurationLocked => 'Can\'t change tournament duration after tournament ends';
+
+  @override
+  String get tourInvalidPosition => 'Invalid starting position';
+
+  @override
+  String get tourInvalidDuration => 'Provide valid duration';
+
+  @override
+  String get tourEndTooEarly => 'End date needs to come at least 20 minutes after start date';
+
+  @override
+  String get tourCannotBeRated => 'Games with this time control cannot be rated';
+
+  @override
+  String get tourNoArenaCorrespondence => 'Cannot have correspondence in arena format';
+
+  @override
+  String get tourDurationTooShort => 'Increase tournament duration, or decrease game clock';
+
+  @override
+  String get tourDurationTooLong => 'Reduce tournament duration';
+
+  @override
+  String get tourTeamBattleArenaOnly => 'Team battle supports only arena format';
+
+  @override
+  String get tourTeamBattleNoCandidates => 'Team battle doesn\'t support candidates only option';
+
+  @override
+  String get tourInvalidMaxPlayers => 'Invalid max players - limit must be less than format default (faq) and greater than 1';
+
+  @override
+  String get tourInvalidRatings => 'Invalid ratings';
+
+  @override
+  String xTournamentStats(String param) {
+    return '$param tournament stats';
+  }
+
+  @override
+  String get rankAvgExplanation => 'The rank avg is a percentage of your ranking. Lower is better.';
+
+  @override
+  String get rankAvgExample => 'For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.';
+
+  @override
+  String averagesAreX(String param) {
+    return 'All averages on this page are $param.';
+  }
+
+  @override
+  String get medians => 'medians';
+
+  @override
+  String get pointsAvg => 'Points avg';
+
+  @override
+  String get pointsSum => 'Points sum';
+
+  @override
+  String get rankAvg => 'Rank avg';
+
+  @override
+  String get totalRow => 'Total';
+
+  @override
+  String xHasNotCreatedTournaments(String param) {
+    return '$param hasn\'t created any tournament yet!';
+  }
+
+  @override
+  String xHasNotPlayedTournaments(String param) {
+    return '$param hasn\'t played in any tournament yet!';
+  }
+
+  @override
+  String xHasNotJoinedTournaments(String param) {
+    return '$param hasn\'t joined any tournament yet!';
+  }
+
+  @override
+  String xUpcomingTournaments(String param) {
+    return '$param upcoming tournaments';
+  }
+
+  @override
+  String gameWithXIsOver(String param) {
+    return 'Your game with $param is over.';
+  }
+
+  @override
+  String xPlayedAMove(String param) {
+    return '$param played a move';
+  }
+
+  @override
+  String get takebackOffer => 'Takeback offer';
+
+  @override
+  String xProposesTakeback(String param) {
+    return '$param proposes a takeback';
+  }
+
+  @override
+  String get drawOffer => 'Draw offer';
+
+  @override
+  String aboutToLoseOnTimeAgainstX(String param) {
+    return 'You are about to lose on time against $param';
+  }
+
+  @override
+  String xChallengesYou(String param) {
+    return '$param challenges you!';
+  }
+
+  @override
+  String xAcceptsYourChallenge(String param) {
+    return '$param accepts your challenge!';
+  }
+
+  @override
+  String get navigateMoveTree => 'Navigate the move tree';
+
+  @override
+  String get analysisOptions => 'Analysis options';
+
+  @override
+  String get toggleLocalAnalysis => 'Toggle local computer analysis';
+
+  @override
+  String get toggleAllAnalysis => 'Toggle all computer analysis';
+
+  @override
+  String get computerArrows => 'Computer arrows';
+
+  @override
+  String get playComputerBestMove => 'Play computer best move';
+
+  @override
+  String get focusChat => 'Focus chat';
+
+  @override
+  String get showHelpDialog => 'Show this help dialog';
+
+  @override
+  String get studyActions => 'Study actions';
+
+  @override
+  String get mouseTricks => 'Mouse tricks';
+
+  @override
+  String cannotImportNotationX(String param) {
+    return 'Cannot import notation - $param';
+  }
+
+  @override
+  String get failedToSavePremoves => 'Failed to save conditional premoves. Reload the page to check the saved ones.';
+
+  @override
+  String get moveAnnotation => 'Move annotation';
+
+  @override
+  String get noEngineSupported => 'No engine supported';
+
+  @override
+  String get cannotAnalysePosition => 'Cannot analyse this position';
+
+  @override
+  String get cloud => 'Cloud';
+
+  @override
+  String fileSizeLimitX(String param) {
+    return 'File size must not exceed ${param}MB.';
+  }
+
+  @override
+  String get onlyJpgAndPng => 'Only JPG and PNG images are allowed.';
+
+  @override
+  String get uploadFailed => 'Upload failed. Please try again.';
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String uploadHintX(String param) {
+    return 'JPG, PNG; Max ${param}MB';
+  }
+
+  @override
+  String get uploadCoverImage => 'Upload cover image';
+
+  @override
+  String get coverImagePreview => 'Cover image preview';
+
+  @override
+  String get removeImage => 'Remove image';
+
+  @override
+  String unknownCommandX(String param) {
+    return 'Unknown command: \"$param\". Type /help for the list of commands';
+  }
+
+  @override
+  String get cliCommands => 'Commands';
+
+  @override
+  String get globalHotkeys => 'Global hotkeys';
+
+  @override
+  String get watchSomeonePlay => 'Watch someone play';
+
+  @override
+  String get challengeSomeone => 'Challenge someone to play';
+
+  @override
+  String get changeBackgroundTheme => 'Change the background theme';
+
+  @override
+  String get watchSomeoneStream => 'Watch someone stream';
+
+  @override
+  String get searchForUser => 'Search for a user';
+
+  @override
+  String get typeACommand => 'Type a command';
+
+  @override
+  String get focusChatInput => 'Focus the chat input';
+
+  @override
+  String get closeModals => 'Close modals like this one';
+
+  @override
+  String get clickToExpand => 'Click to expand';
+
+  @override
+  String get blocking => 'Blocking...';
+
+  @override
+  String get failedToBlock => 'Failed to block';
+
+  @override
+  String get failedToSavePreference => 'Failed to save preference';
+
+  @override
+  String get failedToLoadPage => 'Failed to load the page. Please try again.';
+
+  @override
+  String get fontColor => 'Font:';
+
+  @override
+  String colorNumberX(String param) {
+    return 'Color #$param:';
+  }
+
+  @override
+  String get notSupportedByBrowser => 'Your browser does not support this';
+
+  @override
+  String get helpTranslateLishogi => 'Help translate Lishogi';
+
+  @override
+  String keyboardX(String param) {
+    return 'Keyboard: $param';
+  }
+
+  @override
+  String get imageUrlHint => 'Use https:// or // and fewer than 350 bytes.';
+
+  @override
+  String get currentTournamentRank => 'Current tournament rank';
+
+  @override
+  String get voiceChatRequiresMediaDevices => 'Voice chat requires navigator.mediaDevices';
+
+  @override
+  String get voiceChatOff => 'off';
+
+  @override
+  String get voiceChatConnecting => 'connecting';
+
+  @override
+  String get voiceChatOn => 'on';
+
+  @override
+  String get voiceChatFailed => 'failed';
+
+  @override
+  String get searchTournamentPlayers => 'Search tournament players';
+
+  @override
+  String get tournamentIsStarting => 'Turnamen sudah dimulai';
+
+  @override
+  String cannotChallengeX(String param) {
+    return 'Cannot challenge player - $param';
+  }
+
+  @override
+  String get tourFull => 'Full';
+
+  @override
+  String get waitingToRejoin => 'Waiting to be able to re-join the tournament';
+
+  @override
+  String get openJoining => 'Open joining';
+
+  @override
+  String get closeJoining => 'Close joining';
+
+  @override
+  String get topGames => 'Permaninan kelas atas';
+
+  @override
+  String maxGamesReachedX(String param) {
+    return 'Maximum number of games reached: $param';
+  }
+
+  @override
+  String currentPerfRating(String param1, String param2) {
+    return 'Current $param1 rating: $param2.';
+  }
+
+  @override
+  String get initialPosition => 'Initial position';
+
+  @override
+  String get tourNotInProgress => 'The tournament is not in progress';
+
+  @override
+  String get arrangementHasGame => 'This pairing already has a game';
+
+  @override
+  String get arrangementPlayerLeft => 'One of the players has left the tournament';
+
+  @override
+  String get failedToCreateChallenge => 'Couldn\'t create the challenge';
 
   @override
   String opponentLeftCounter(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Lawan Anda meninggalkan permainan. Anda dapat mengklaim kemenangan dalam $count detik.',
+      other: 'Lawanmu telah meninggalkan permainan. Anda dapat mengklaim kemenangan dalam $count detik.',
     );
     return '$_temp0';
   }
 
   @override
-  String mateInXHalfMoves(int count) {
+  String nbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Mati $count di pertengahan langkah',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberBlunders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Blunder',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberMistakes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Kesalahan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberInaccuracies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Ketidaktepatan',
+      other: '$count moves',
     );
     return '$_temp0';
   }
@@ -6336,16 +6328,6 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other: 'Lihat semua $count Permainan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String ratingXOverYGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count rating dengan $param2 pertandingan',
     );
     return '$_temp0';
   }
@@ -6381,16 +6363,6 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String nbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count menit',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String rankIsUpdatedEveryNbMinutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6416,6 +6388,17 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count kali bermain dengan anda',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xGetsNbMoreSeconds(int count, String param1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$param1 gets $count more seconds',
+      one: '$param1 gets $count more second',
     );
     return '$_temp0';
   }
@@ -6471,6 +6454,16 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String nbAdjourned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adjourned',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String giveNbSeconds(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6496,16 +6489,6 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count studi',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbSimuls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count eksibisi simultan',
     );
     return '$_temp0';
   }
@@ -6541,31 +6524,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String needNbMoreGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Kamu perlu bermain $count lebih banyak permainan yang di-rating',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String nbImportedGames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count permainan telah dimasukkan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbFriendsOnline(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count teman online',
     );
     return '$_temp0';
   }
@@ -6586,6 +6549,16 @@ class AppLocalizationsId extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count mengikuti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playedXTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Played $count times',
     );
     return '$_temp0';
   }
@@ -6631,11 +6604,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String nbPerfTypePlayersThisWeek(int count, String param2) {
+  String nbPerfTypePlayersThisMonth(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count $param2 pemain minggu ini.',
+      other: '$count $param2 players this month.',
     );
     return '$_temp0';
   }
@@ -6671,6 +6644,16 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String nbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String andSaveNbPremoveLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6681,13 +6664,93 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String nbCandidatePlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidate players',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbAcceptedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accepted players',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbOngoingGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ongoing games',
+      one: '$count ongoing game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ratingOverNbGames(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rating over $param2 games',
+      one: '$count rating over $param2 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannedForXMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Banned from playing for $count minutes. Reason: Too many aborts, unplayed games, or rage quits.',
+      one: 'Banned from playing for $count minute. Reason: Too many aborts, unplayed games, or rage quits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xAndNbOthers(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count and $param2 others',
+      one: '$count and $param2 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String userDescription(int count, String param2, String param3) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count played $param2 games since $param3.',
+      one: '$count played $param2 game since $param3.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '$count comment',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stormMoveToStart => 'Melangkah untuk memulai';
-
-  @override
-  String get stormYouPlayTheWhitePiecesInAllPuzzles => 'Anda memainkan bidak putih di semua taktik';
-
-  @override
-  String get stormYouPlayTheBlackPiecesInAllPuzzles => 'Anda memainkan bidak hitam di semua taktik';
 
   @override
   String get stormPuzzlesSolved => 'teka-teki terpecahkan';
@@ -6760,84 +6823,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get stormRuns => 'Berjalan';
 
   @override
-  String get stormGetReady => 'Ayo mulai!';
+  String get stormNoPuzzlesAvailable => 'No puzzles are available right now.';
 
   @override
-  String get stormWaitingForMorePlayers => 'Menunggu pemain lain untuk bergabung...';
+  String get stormAllTime => 'All-time';
 
   @override
-  String get stormRaceComplete => 'Pertandingan selesai!';
+  String get stormFailedPuzzles => 'Failed puzzles';
 
   @override
-  String get stormSpectating => 'Menonton';
+  String get stormSlowPuzzles => 'Slow puzzles';
 
   @override
-  String get stormJoinTheRace => 'Ikuti pertandingan!';
+  String get stormThisRunHasExpired => 'This run has expired!';
 
   @override
-  String get stormStartTheRace => 'Mulai balapan';
+  String get stormThisRunWasOpenedInAnotherTab => 'This run was opened in another tab!';
 
   @override
-  String stormYourRankX(String param) {
-    return 'Peringkat anda: $param';
-  }
+  String get stormRunFromAnotherTabSaved => 'A run from another tab was saved, so this run would not count.';
 
   @override
-  String get stormWaitForRematch => 'Tunggu permainan ulang';
+  String get stormClickToReload => 'Click to reload';
 
   @override
-  String get stormNextRace => 'Balapan selanjutnya';
+  String get stormRunNotSaved => 'This run was not saved.';
 
   @override
-  String get stormJoinRematch => 'Gabung permainan ulang';
+  String get stormRunNotSavedNotVerified => 'This run was not saved: it ended before it could be verified.';
 
   @override
-  String get stormWaitingToStart => 'Tunggu mulai';
-
-  @override
-  String get stormCreateNewGame => 'Buat permainan baru';
-
-  @override
-  String get stormJoinPublicRace => 'Ikut pertandingan umum';
-
-  @override
-  String get stormRaceYourFriends => 'Tanding teman Anda';
-
-  @override
-  String get stormSkip => 'lewati';
-
-  @override
-  String get stormSkipHelp => 'Anda dapat melewati satu gerakan per pertandingan:';
-
-  @override
-  String get stormSkipExplanation => 'Lewati gerakan ini untuk mempertahankan kombo Anda! Hanya bekerja sekali per pertandingan.';
-
-  @override
-  String get stormFailedPuzzles => 'Teka-teki yang gagal';
-
-  @override
-  String get stormSlowPuzzles => 'Teka-teki yang memakan waktu';
-
-  @override
-  String get stormSkippedPuzzle => 'Puzzle yang dilewati';
-
-  @override
-  String get stormThisWeek => 'Minggu ini';
-
-  @override
-  String get stormThisMonth => 'Bulan ini';
-
-  @override
-  String get stormAllTime => 'Sepanjang waktu';
-
-  @override
-  String get stormClickToReload => 'Klik untuk memuat ulang';
-
-  @override
-  String get stormThisRunHasExpired => 'Sesi ini telah kedaluwarsa!';
-
-  @override
-  String get stormThisRunWasOpenedInAnotherTab => 'Sesi ini dibuka di tab lain!';
+  String get stormRunMayNotBeSaved => 'This run may not be saved: the request to the server failed. Check your connection.';
 
   @override
   String stormXRuns(int count) {
@@ -6860,7 +6876,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get streamerLichessStreamers => 'Streamer Lichess';
+  String get streamerLishogiStreamers => 'Lishogi streamers';
 
   @override
   String get studyPrivate => 'Pribadi';
@@ -6881,14 +6897,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyMyFavoriteStudies => 'Studi favorit saya';
 
   @override
-  String get studyWhatAreStudies => 'Apa itu studi?';
-
-  @override
   String get studyAllStudies => 'Semua studi';
 
   @override
   String studyStudiesCreatedByX(String param) {
     return 'Studi dibuat oleh $param';
+  }
+
+  @override
+  String studyStudyByX(String param) {
+    return 'A shogi study by $param';
   }
 
   @override
@@ -6908,12 +6926,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studyMostPopular => 'Paling populer';
-
-  @override
-  String get studyAlphabetical => 'Menurut abjad';
-
-  @override
-  String get studyRelevant => 'Relevant';
 
   @override
   String get studyAddNewChapter => 'Tambahkan bab baru';
@@ -6937,7 +6949,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyContributor => 'Kontributor';
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyKick => 'Diusir';
 
   @override
   String get studyLeaveTheStudy => 'Tinggalkan studi';
@@ -6949,7 +6961,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyYouAreNowASpectator => 'Sekarang Anda adalah penonton';
 
   @override
-  String get studyPgnTags => 'Tagar PGN';
+  String get studyTags => 'Tags';
 
   @override
   String get studyLike => 'Suka';
@@ -6973,7 +6985,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyOnlyContributorsCanRequestAnalysis => 'Hanya kontributor yang dapat meminta analisa komputer.';
 
   @override
+  String get studyGetAFullComputerAnalysis => 'Dapatkan analisis komputer penuh di pihak server dari jalur utama.';
+
+  @override
   String get studyMakeSureTheChapterIsComplete => 'Pastikan bab ini selesai. Anda hanya dapat meminta analisis satu kali.';
+
+  @override
+  String get studyAnalysisRequestDeclined => 'The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.';
 
   @override
   String get studyAllSyncMembersRemainOnTheSamePosition => 'Semua anggota yang ter-sinkron tetap pada posisi yang sama';
@@ -6982,16 +7000,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyShareChanges => 'Bagikan perubahan dengan penonton dan simpan di server';
 
   @override
-  String get studyPlaying => 'Memainkan';
+  String get studyFirst => 'Pertama';
 
   @override
-  String get studyShowResults => 'Results';
-
-  @override
-  String get studyShowEvalBar => 'Evaluation bars';
+  String get studyPrevious => 'Sebelumnya';
 
   @override
   String get studyNext => 'Berikutnya';
+
+  @override
+  String get studyLast => 'Terakhir';
 
   @override
   String get studyShareAndExport => 'Bagikan & ekspor';
@@ -7000,19 +7018,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyCloneStudy => 'Gandakan';
 
   @override
-  String get studyStudyPgn => 'Studi PGN';
+  String get studyChapterKif => 'Chapter KIF';
 
   @override
-  String get studyChapterPgn => 'Bab PGN';
-
-  @override
-  String get studyCopyChapterPgn => 'Salin PGN';
-
-  @override
-  String get studyCopyRawChapterPgn => 'Copy Raw PGN';
-
-  @override
-  String get studyDownloadGame => 'Unduh permainan';
+  String get studyChapterCsa => 'Chapter CSA';
 
   @override
   String get studyStudyUrl => 'URL studi';
@@ -7021,7 +7030,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyCurrentChapterUrl => 'URL Bab saat ini';
 
   @override
-  String get studyPasteToEmbedChapterInForumOrBlog => 'You can paste this in the forum or your Lichess blog to embed the chapter.';
+  String get studyCurrentGameUrl => 'Current game URL';
+
+  @override
+  String get studyYouCanPasteThisInTheForumToEmbed => 'Anda dapat menempelkan ini di forum untuk disematkan';
 
   @override
   String get studyStartAtInitialPosition => 'Mulai saat posisi awal';
@@ -7044,11 +7056,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyOpen => 'Buka';
 
   @override
-  String studyXBroughtToYouByY(String param1, String param2) {
-    return '$param1 dibawakan kepadamu dari $param2';
-  }
-
-  @override
   String get studyStudyNotFound => 'Studi tidak ditemukan';
 
   @override
@@ -7056,11 +7063,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studyNewChapter => 'Bab baru';
-
-  @override
-  String studyImportFromChapterX(String param) {
-    return 'Impor dari $param';
-  }
 
   @override
   String get studyOrientation => 'Orientasi';
@@ -7076,9 +7078,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get studyClearAnnotations => 'Hapus anotasi';
-
-  @override
-  String get studyClearVariations => 'Hapus variasi';
 
   @override
   String get studyDeleteChapter => 'Hapus bab';
@@ -7125,16 +7124,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyLoadAGameByUrl => 'Muat permainan dari URL';
 
   @override
-  String get studyLoadAPositionFromFen => 'Muat posisi dari FEN';
-
-  @override
-  String get studyLoadAGameFromPgn => 'Muat permainan dari PGN';
+  String get studyLoadAPositionFromSfen => 'Muat posisi dari SFEN';
 
   @override
   String get studyAutomatic => 'Otomatis';
 
   @override
   String get studyUrlOfTheGame => 'URL permainan';
+
+  @override
+  String studyLoadAGameFromX(String param1) {
+    return 'Load games from $param1';
+  }
 
   @override
   String get studyCreateChapter => 'Buat bab';
@@ -7185,9 +7186,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyNoLetPeopleBrowseFreely => 'Tidak: Bolehkan untuk menjelajah dengan bebas';
 
   @override
-  String get studyPinnedStudyComment => 'Sematkan komentar studi';
-
-  @override
   String get studyStart => 'Mulai';
 
   @override
@@ -7200,245 +7198,259 @@ class AppLocalizationsId extends AppLocalizations {
   String get studyDeleteStudy => 'Hapus studi';
 
   @override
-  String studyConfirmDeleteStudy(String param) {
-    return 'Hapus seluruh studi? Tidak dapat kembal lagi! Tuliskan nama studi untuk konfirmasi: $param';
-  }
+  String get studyDeleteTheEntireStudy => 'Delete the entire study? There is no going back!';
 
   @override
   String get studyWhereDoYouWantToStudyThat => 'Dimana Anda ingin mempelajarinya?';
 
   @override
-  String get studyGoodMove => 'Langkah bagus';
+  String get studyStudyTopics => 'Study topics';
 
   @override
-  String get studyBrilliantMove => 'Langkah Brilian';
+  String get studyTopicsDescription => 'Topics to organize your studies with';
 
   @override
-  String get studyInterestingMove => 'Langkah menarik';
+  String get studyMyTopics => 'My topics';
 
   @override
-  String get studyDubiousMove => 'Langkah meragukan';
+  String get studyPopularTopics => 'Popular topics';
 
   @override
-  String get studyOnlyMove => 'Langkah satu-satunya';
+  String get studyManageTopics => 'Manage topics';
+
+  @override
+  String get studyStartTag => 'Start';
+
+  @override
+  String get studyEndTag => 'End';
+
+  @override
+  String get studySiteTag => 'Site';
+
+  @override
+  String get studyEventTag => 'Event';
+
+  @override
+  String get studyTimeControlTag => 'Time control';
+
+  @override
+  String studyXTeamTag(String param) {
+    return '$param team';
+  }
+
+  @override
+  String get studyOpeningTag => 'Opening';
+
+  @override
+  String get studyProblemNameTag => 'Problem name';
+
+  @override
+  String get studyProblemIdTag => 'Problem Id';
+
+  @override
+  String get studyDateOfPublicationTag => 'Date of publication';
+
+  @override
+  String get studyComposerTag => 'Composer';
+
+  @override
+  String get studyPublicationTag => 'Publication';
+
+  @override
+  String get studyCollectionTag => 'Collection';
+
+  @override
+  String get studyLengthTag => 'Length';
+
+  @override
+  String get studyPrizeTag => 'Prize';
+
+  @override
+  String get studyInitHelp => 'Help the player find the initial move, with a comment.';
+
+  @override
+  String get studyIntroGamebook => 'Introduce the gamebook with a comment';
+
+  @override
+  String get studyPutFirstMove => 'Put the opponent\'s first move on the board.';
+
+  @override
+  String get studyExplainMove => 'Explain the opponent move, and help the player find the next move, with a comment.';
+
+  @override
+  String get studyReflectOnMove => 'You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.';
+
+  @override
+  String get studyVariationMoves => 'Add variation moves to explain why specific other moves are wrong.';
+
+  @override
+  String get studyExplainWrongMove => 'Explain why this move is wrong in a comment';
+
+  @override
+  String get studyOrPromote => 'Or promote it as the mainline if it is the right move.';
+
+  @override
+  String get studyOtherMove => 'When any other wrong move is played:';
+
+  @override
+  String get studyExplainAllWrong => 'Explain why all other moves are wrong';
+
+  @override
+  String get studyHintOnDemand => 'Optional, on-demand hint for the player:';
+
+  @override
+  String get studyPlayerTip => 'Give the player a tip so they can find the right move';
+
+  @override
+  String get studyPlayQuestion => 'What would you play in this position?';
+
+  @override
+  String get studyInterestingMove => 'Interesting move';
+
+  @override
+  String get studyDubiousMove => 'Dubious move';
+
+  @override
+  String get studyOnlyMove => 'Only move';
 
   @override
   String get studyZugzwang => 'Zugzwang';
 
   @override
-  String get studyEqualPosition => 'Posisi imbang';
+  String get studyEqualPosition => 'Equal position';
 
   @override
-  String get studyUnclearPosition => 'Posisi tidak jelas';
+  String get studyUnclearPosition => 'Unclear position';
 
   @override
-  String get studyWhiteIsSlightlyBetter => 'Putih sedikit lebih unggul';
-
-  @override
-  String get studyBlackIsSlightlyBetter => 'Hitam sedikit lebih unggul';
-
-  @override
-  String get studyWhiteIsBetter => 'Putih lebih unggul';
-
-  @override
-  String get studyBlackIsBetter => 'Hitam lebih unggul';
-
-  @override
-  String get studyWhiteIsWinning => 'Putih menang telak';
-
-  @override
-  String get studyBlackIsWinning => 'Hitam menang telak';
-
-  @override
-  String get studyNovelty => 'Langkah baru';
-
-  @override
-  String get studyDevelopment => 'Pengembangan';
-
-  @override
-  String get studyInitiative => 'Inisiatif';
-
-  @override
-  String get studyAttack => 'Serangan';
-
-  @override
-  String get studyCounterplay => 'Serangan balik';
-
-  @override
-  String get studyTimeTrouble => 'Tekanan waktu';
-
-  @override
-  String get studyWithCompensation => 'Dengan kompensasi';
-
-  @override
-  String get studyWithTheIdea => 'Dengan ide';
-
-  @override
-  String get studyNextChapter => 'Bab selanjutnya';
-
-  @override
-  String get studyPrevChapter => 'Bab sebelumnya';
-
-  @override
-  String get studyStudyActions => 'Pembelajaran';
-
-  @override
-  String get studyTopics => 'Topik';
-
-  @override
-  String get studyMyTopics => 'Topik saya';
-
-  @override
-  String get studyPopularTopics => 'Topik populer';
-
-  @override
-  String get studyManageTopics => 'Kelola topik';
-
-  @override
-  String get studyBack => 'Kembali';
-
-  @override
-  String get studyPlayAgain => 'Main lagi';
-
-  @override
-  String get studyWhatWouldYouPlay => 'What would you play in this position?';
-
-  @override
-  String get studyYouCompletedThisLesson => 'Selamat. Anda telah menyelesaikan pelajaran ini.';
-
-  @override
-  String studyPerPage(String param) {
-    return '$param per page';
+  String studyXIsSlightlyBetter(String param) {
+    return '$param is slightly better';
   }
 
   @override
-  String get studyGetTheTour => 'Need help? Get the tour!';
-
-  @override
-  String get studyWelcomeToLichessStudyTitle => 'Welcome to Lichess Study!';
-
-  @override
-  String get studyWelcomeToLichessStudyText => 'This is a shared analysis board.<br><br>Use it to analyse and annotate games,<br>to discuss positions with friends,<br>and of course for chess lessons!<br><br>It\'s a powerful tool. Let\'s take some time to see how it works.';
-
-  @override
-  String get studySharedAndSaveTitle => 'Shared and saved';
-
-  @override
-  String get studySharedAndSavedText => 'Other members can see your moves in real time!<br>Plus, everything is saved forever.';
-
-  @override
-  String get studyStudyMembersTitle => 'Study members';
-
-  @override
-  String studyStudyMembersText(String param1, String param2) {
-    return '$param1 Spectators can view the study and talk in the chat.<br><br>$param2 Contributors can make moves and update the study.';
+  String studyXIsBetter(String param) {
+    return '$param is better';
   }
 
   @override
-  String studyAddMembersText(String param) {
-    return 'Select $param.<br>Then decide who will be allowed to contribute.';
+  String studyXIsWinning(String param) {
+    return '$param is winning';
   }
 
   @override
-  String get studyStudyChaptersTitle => 'Study chapters';
+  String get studyNovelty => 'Novelty';
 
   @override
-  String get studyStudyChaptersText => 'A study can contain several chapters.<br>Each chapter has a distinct initial position and move tree.';
+  String get studyDevelopment => 'Development';
 
   @override
-  String get studyCommentPositionTitle => 'Comment on a position';
+  String get studyInitiative => 'Initiative';
 
   @override
-  String studyCommentPositionText(String param) {
-    return 'Click the $param button, or right-click on the move list.<br>Comments are shared and saved.';
+  String get studyAttack => 'Attack';
+
+  @override
+  String get studyCounterplay => 'Counterplay';
+
+  @override
+  String get studyTimeTrouble => 'Time trouble';
+
+  @override
+  String get studyWithCompensation => 'With compensation';
+
+  @override
+  String get studyWithTheIdea => 'With the idea';
+
+  @override
+  String studyXStudy(String param) {
+    return '$param\'s study';
   }
 
   @override
-  String get studyAnnotatePositionTitle => 'Annotate a position';
+  String get studyPrivateStudyNoAccess => 'Sorry! This study is private, you cannot access it.';
 
   @override
-  String get studyAnnotatePositionText => 'Click the !? button, or right-click on the move list.<br>Annotation glyphs are shared and saved.';
+  String get studyCloneCreatesPrivate => 'This will create a new private study with the same chapters.';
 
   @override
-  String get studyConclusionTitle => 'Thanks for your time';
+  String get studyCloneOwner => 'You will be the owner of that new study.';
 
   @override
-  String get studyConclusionText => 'You can find your <a href=\'/study/mine/hot\'>previous studies</a> on your profile page.<br>There is also a <a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'>blog post about studies</a>.<br>Power users might want to press \"?\" to see keyboard shortcuts.<br>Have fun!';
+  String get studyCloneSeparate => 'The two studies can be updated separately.';
 
   @override
-  String get studyCreateChapterTitle => 'Let\'s create a study chapter';
+  String get studyCloneDeleting => 'Deleting one study will not delete the other study.';
 
   @override
-  String get studyCreateChapterText => 'A study can have several chapters.<br>Each chapter has a distinct move tree <br>and can be created in various ways.';
+  String get studyCloneTheStudy => 'Clone the study';
 
   @override
-  String get studyFromInitialPositionTitle => 'From initial position';
+  String get studySelectMoveToComment => 'Select a move to comment';
 
   @override
-  String get studyFromInitialPositionText => 'A board set up for a new game.<br>Useful for exploring openings.';
+  String get studyPressRecToComment => 'Press REC to comment moves';
 
   @override
-  String get studyCustomPositionTitle => 'Custom position';
+  String get studyOnlyMembersCanComment => 'Only the study members can comment on moves';
 
   @override
-  String get studyCustomPositionText => 'Set up the board your way.<br>Suited to explore endgames.';
+  String get studyPressRecToAnnotate => 'Press REC to annotate moves';
 
   @override
-  String get studyLoadGameFromTheWebTitle => 'Load a game from the web';
+  String get studySelectMoveToAnnotate => 'Select a move to annotate';
 
   @override
-  String get studyLoadGameFromTheWebText => 'Paste a game URL<br>(like lichess.org/game/7fHIU0XI)<br>to load game moves in the chapter.';
+  String get studyDeletePinnedComment => 'Delete permanent description?';
 
   @override
-  String get studyFromFenStringTitle => 'From a FEN string';
+  String get studyAnalysisDisabled => 'You disabled computer analysis.';
 
   @override
-  String get studyFromFenStringText => 'Paste a position in FEN format<br><i>4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w</i><br>to start the chapter from a position.';
+  String studyChapterLimitX(String param) {
+    return 'You have reached the limit of $param chapters per study. Please create a new study.';
+  }
 
   @override
-  String get studyFromPgnGameTitle => 'From a PGN game';
+  String studyDeleteCommentOfX(String param) {
+    return 'Delete $param\'s comment?';
+  }
 
   @override
-  String get studyFromPgnGameText => 'Paste a game in PGN format<br>to load moves, comments and variations in the chapter.';
+  String studyXOnY(String param1, String param2) {
+    return '$param1 on $param2';
+  }
 
   @override
-  String get studyVariantsAreSupportedTitle => 'Studies support variants';
+  String get studyOnlyOwnerCanInvite => 'Only the study owner or study creators can invite';
 
   @override
-  String get studyVariantsAreSupportedText => 'Yes, you can study crazyhouse<br>and all lichess variants!';
+  String studyMaxMembersX(String param) {
+    return 'Max study members reached: $param';
+  }
 
   @override
-  String get studyChapterConclusionText => 'Chapters are saved forever.<br>Have fun organizing your chess content!';
+  String get studyNoSuchUser => 'No such user';
 
   @override
-  String get studyDoubleDefeat => 'Double defeat';
+  String get studyAlreadyMember => 'Already a member';
 
   @override
-  String get studyBlackDefeatWhiteCanNotWin => 'Black defeat, but White can\'t win';
+  String get studyUserDoesNotWantToJoin => 'This user does not want to join';
 
   @override
-  String get studyWhiteDefeatBlackCanNotWin => 'White defeat, but Black can\'t win';
+  String get studyNoStudyInvitations => 'This user doesn\'t accept study invitations';
 
   @override
-  String get studyAnalysisEditor => 'Analysis editor';
+  String get studyOnlyFriendsInvitations => 'This user only accepts study invitations from friends';
 
   @override
-  String get studyClearLocal => 'Clear local analysis?';
+  String get studyCannotInviteYourself => 'You can\'t invite yourself';
 
   @override
-  String get studyClearPublished => 'Clear published analysis?';
+  String get studyGameNotFinished => 'The game doesn\'t exist or isn\'t finished yet';
 
   @override
-  String get studyRequestAServerAnalysis => 'Request a server analysis';
-
-  @override
-  String get studyAnalyzeOnYourDevice => 'Analyse on your device';
-
-  @override
-  String get studySearchChapters => 'Search chapters';
-
-  @override
-  String get studySearchGames => 'Search games';
+  String get studyGameNotFinishedOrNotPlayer => 'The game doesn\'t exist, isn\'t finished yet or you are not a player in it';
 
   @override
   String studyNbChapters(int count) {
@@ -7451,300 +7463,32 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String studyNbGames(int count) {
+  String teamBattleOfXTeamsYLeaders(String param1, String param2) {
+    return 'Battle of $param1 teams and $param2 leaders';
+  }
+
+  @override
+  String get teamPickYourTeam => 'Pick your team';
+
+  @override
+  String get teamWhichTeam => 'Which team will you represent in this battle?';
+
+  @override
+  String teamNbMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Permainan',
+      other: '$count anggota',
     );
     return '$_temp0';
   }
 
   @override
-  String studyNbMembers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Anggota',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String studyPasteYourPgnTextHereUpToNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Paste games as PGN text here. For each game, a new chapter is created. The study can have up to $count chapters.',
-      one: 'Paste your PGN text here, up to $count game.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get teamTeam => 'Tim';
-
-  @override
-  String get teamTeamUpdates => 'Team updates';
-
-  @override
-  String get teamIncorrectEntryCode => 'Kode masuk salah.';
-
-  @override
-  String teamBattleOfNbTeams(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Battle of $count teams',
-      one: 'Battle of $count teams',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String teamNbLeadersPerTeam(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count leaders per team',
-      one: 'One leader per team',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get tfaTwoFactorAuth => 'Autentikasi dua-langkah';
+  String get tfaTwoFactorAuth => 'Otentikasi dua-langkah';
 
   @override
   String get tfaAuthenticationCode => 'Kode otentikasi';
 
   @override
-  String get tfaOpenTwoFactorApp => 'Buka aplikasi otentikasi dua faktor di perangkat anda untuk melihat kode otentikasi dan verifikasi identitas anda.';
-
-  @override
-  String get timeagoJustNow => 'baru saja';
-
-  @override
-  String get timeagoRightNow => 'sekarang';
-
-  @override
-  String get timeagoCompleted => 'telah selesai';
-
-  @override
-  String timeagoInNbSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dalam $count detik',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dalam $count menit',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dalam $count jam',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dalam $count hari',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dalam $count minggu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dalam $count bulan',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'dalam $count tahun',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count menit yang lalu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count jam yang lalu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count hari yang lalu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbWeeksAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count minggu yang lalu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMonthsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count bulan yang lalu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbYearsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tahun yang lalu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count menit tersisa',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count jam tersisa',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ublogCommunity => 'Community';
-
-  @override
-  String ublogXBlog(String param) {
-    return 'Blog dari $param';
-  }
-
-  @override
-  String get variantStandard => 'Standar';
-
-  @override
-  String get variantStandardTitle => 'Aturan catur standar (FIDE)';
-
-  @override
-  String get variantChess960 => 'Catur960';
-
-  @override
-  String get variantChess960Title => 'Posisi awal buah-buah di baris belakang diacak.';
-
-  @override
-  String get variantKingOfTheHill => 'Raja di Tengah';
-
-  @override
-  String get variantKingOfTheHillTitle => 'Bawa raja Anda ke tengah papan untuk memenangkan permainan.';
-
-  @override
-  String get variantThreeCheck => 'Tiga Skak';
-
-  @override
-  String get variantThreeCheckTitle => 'Skak lawan 3 kali untuk memenangkan permainan.';
-
-  @override
-  String get variantAntichess => 'Anticatur';
-
-  @override
-  String get variantAntichessTitle => 'Kehilangan semua buah Anda (atau mengalami langkah buntu) untuk memenangkan permainan.';
-
-  @override
-  String get variantAtomic => 'Atomik';
-
-  @override
-  String get variantAtomicTitle => 'Ledakkan raja lawan untuk menang.';
-
-  @override
-  String get variantHorde => 'Gerombolan';
-
-  @override
-  String get variantHordeTitle => 'Satu sisi memiliki banyak pion, sisi lainnya memiliki pasukan normal.';
-
-  @override
-  String get variantRacingKings => 'Balapan Raja';
-
-  @override
-  String get variantRacingKingsTitle => 'Bawa raja Anda ke sisi seberang papan untuk menang.';
-
-  @override
-  String get variantCrazyhouse => 'Crazyhouse';
-
-  @override
-  String get variantCrazyhouseTitle => 'Buah yang ditangkap dapat diletakkan kembali ke papan alih-alih menggerakkan buah.';
-
-  @override
-  String get variantFromPosition => 'Dari Posisi';
-
-  @override
-  String get variantFromPositionTitle => 'Catur standar dari posisi kustom';
+  String get tfaOpenAppToViewCode => 'Open the two-factor authentication app on your device to view your authentication code and verify your identity.';
 }

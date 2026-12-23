@@ -1,29 +1,27 @@
 import 'dart:convert';
 
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:intl/intl.dart';
 import 'package:lichess_mobile/l10n/l10n.dart' show AppLocalizations;
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/node_annotations.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi_line.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/offline_computer/computer_analysis.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 
 part 'game.freezed.dart';
 part 'game.g.dart';
-
-final _dateFormat = DateFormat('yyyy.MM.dd');
 
 /// Clamps negative durations to zero, so that lag compensation cannot produce a negative move
 /// time.
@@ -33,11 +31,11 @@ Duration _atLeastZero(Duration duration) => duration < Duration.zero ? Duration.
 ///
 /// The time spent on a move is the clock the player had left after their previous move, plus the
 /// increment, minus the clock they have left after this one. Each side's first move is reported as
-/// [Duration.zero], since the clock is not running before it. This matches lila's own derivation
-/// in `GameExt.computeMoveTimes`.
+/// [Duration.zero], since the clock is not running before it. This matches the derivation of the
+/// server.
 ///
 /// Returns an empty list when there are no clocks to derive them from (correspondence, unclocked
-/// games and most PGN imports).
+/// games and most imported games).
 IList<Duration> moveTimesFromClocks(IList<Duration>? clocks, Duration increment) {
   if (clocks == null || clocks.isEmpty) {
     return const IListConst<Duration>([]);
@@ -60,24 +58,30 @@ abstract mixin class BaseGame() {
   IList<ExternalEval>? get evals;
   IList<Duration>? get clocks;
 
-  String? get initialFen;
+  String? get initialSfen;
 
   GameStatus get status;
 
-  /// The time control of the game, [TimeIncrement.infinite] if it is played without a clock.
-  TimeIncrement get timeIncrement {
-    final clock = meta.clock;
-    return clock != null
-        ? TimeIncrement.fromDurations(clock.initial, clock.increment)
-        : const TimeIncrement.infinite();
-  }
+  /// The time control of the game, [ClockConfig.infinite] if it is played without a clock.
+  ClockConfig get clockConfig => meta.clock?.config ?? const ClockConfig.infinite();
+
+  /// Whether the game is played with a clock, and not by correspondence or without any limit.
+  bool get isRealTime => meta.clock != null;
 
   /// Whether the game is properly finished (not aborted).
   bool get finished => status.value >= GameStatus.mate.value;
   bool get aborted => status == GameStatus.aborted;
 
-  /// Whether the game is still playable (not finished or aborted and not imported).
-  bool get playable => status.value < GameStatus.aborted.value && status.value != -1;
+  /// Whether the game is still playable (not finished, aborted, adjourned or imported).
+  bool get playable =>
+      status.value < GameStatus.aborted.value &&
+      status != GameStatus.unknown &&
+      status != GameStatus.paused;
+
+  /// The number of moves played since the start of the game.
+  int get playedPlies => steps.length - 1;
+
+  bool get bothPlayersHavePlayed => playedPlies > 1;
 
   /// This field is null if the game is being watched as a spectator, and
   /// represents the side that the current player is playing as otherwise.
@@ -85,111 +89,90 @@ abstract mixin class BaseGame() {
 
   Side? get winner;
 
-  bool? get isThreefoldRepetition;
-
-  Player get white;
-  Player get black;
+  Player get sente;
+  Player get gote;
 
   /// Player of the playing point of view. Null if spectating.
   Player? get me => youAre == null
       ? null
-      : youAre == Side.white
-      ? white
-      : black;
+      : youAre == Side.sente
+      ? sente
+      : gote;
 
   /// Opponent from the playing point of view. Null if spectating.
   Player? get opponent => youAre == null
       ? null
-      : youAre == Side.white
-      ? black
-      : white;
+      : youAre == Side.sente
+      ? gote
+      : sente;
 
   Position get lastPosition;
 
   String shareTitle(AppLocalizations l10n) =>
-      '${meta.perf.label(l10n)} • ${l10n.resVsX(white.fullName(l10n), black.fullName(l10n))}';
+      '${meta.perf.label(l10n)} • ${l10n.xVsY(sente.fullName(l10n), gote.fullName(l10n))}';
 
   /// Returns the side of the player with the given id, or null if the player is not in the game.
   Side? playerSideOf(UserId id) {
-    if (white.user?.id == id) {
-      return Side.white;
-    } else if (black.user?.id == id) {
-      return Side.black;
+    if (sente.user?.id == id) {
+      return Side.sente;
+    } else if (gote.user?.id == id) {
+      return Side.gote;
     } else {
       return null;
     }
   }
 
   Player playerOf(Side side) {
-    return side == Side.white ? white : black;
+    return side == Side.sente ? sente : gote;
   }
 
-  PlayersAnalysis? get playersAnalysis => white.analysis != null && black.analysis != null
-      ? (white: white.analysis!, black: black.analysis!)
+  PlayersAnalysis? get playersAnalysis => sente.analysis != null && gote.analysis != null
+      ? (sente: sente.analysis!, gote: gote.analysis!)
       : null;
 
   /// The time spent on each move, in ply order, derived from [clocks].
-  IList<Duration> get moveTimes =>
-      moveTimesFromClocks(clocks, meta.clock?.increment ?? Duration.zero);
+  ///
+  /// Empty with a byoyomi: the clock goes back to a full period after a move, and does not tell how
+  /// long the move took.
+  IList<Duration> get moveTimes => clockConfig.hasByoyomi
+      ? const IListConst([])
+      : moveTimesFromClocks(clocks, Duration(seconds: clockConfig.increment));
 
-  /// Converts the game to a tree representation
+  /// Converts the game to a tree representation.
   Root makeTree() {
-    final initial = steps.first;
-    final root = Root(position: initial.position);
+    final root = Root(position: steps.first.position, clock: meta.clock?.config.startTime);
     Node current = root;
-    final clockIncrement = meta.clock?.increment ?? Duration.zero;
-    Duration? whiteClock;
-    Duration? blackClock;
-    for (var i = 1; i < steps.length; i++) {
-      final step = steps[i];
-      final eval = evals?.elementAtOrNull(i - 1);
-      final pgnEval = eval?.cp != null
-          ? PgnEvaluation.pawns(pawns: cpToPawns(eval!.cp!), depth: eval.depth)
-          : eval?.mate != null
-          ? PgnEvaluation.mate(mate: eval!.mate, depth: eval.depth)
-          : null;
-      final clock = clocks?.elementAtOrNull(i - 1);
-      Duration? emt;
-      if (clock != null) {
-        if (step.position.turn == Side.white) {
-          if (whiteClock != null) {
-            emt = whiteClock + clockIncrement - clock;
-          }
-
-          whiteClock = clock;
-        } else {
-          if (blackClock != null) {
-            emt = blackClock + clockIncrement - clock;
-          }
-          blackClock = clock;
-        }
-      }
-
-      final comment = eval != null || clock != null
-          ? PgnComment(text: eval?.judgment?.comment, clock: clock, emt: emt, eval: pgnEval)
-          : null;
-      final nag = eval?.judgment != null ? _judgmentNameToNag(eval!.judgment!.name) : null;
+    for (final (index, step) in steps.skip(1).indexed) {
+      final eval = evals?.elementAtOrNull(index);
+      final judgment = eval?.judgment;
+      final glyph = judgment != null ? Glyph.fromJudgment(judgment.name) : null;
       final nextNode = Branch(
-        sanMove: step.sanMove!,
+        playedMove: step.playedMove!,
         position: step.position,
-        lichessAnalysisComments: comment != null ? [comment] : null,
-        nags: nag != null ? [nag] : null,
+        clock: clocks?.elementAtOrNull(index),
+        serverEval: eval?.hasEval == true ? eval : null,
+        annotations: NodeAnnotations(
+          comments: IList([
+            if (judgment != null)
+              NodeComment(
+                text: _commentWithMove(judgment.comment, eval!, ply: current.position.ply),
+                by: const CommentAuthor.computer(),
+              ),
+          ]),
+          glyphs: IList([?glyph]),
+        ),
       );
       current.addChild(nextNode);
 
       // add analysis variation if any
-      final variation = eval?.variation;
-      if (variation != null) {
-        Node variationNode = current;
-        Position position = current.position;
-        final moves = variation.split(' ');
-        for (final san in moves) {
-          final move = position.parseSan(san);
-          position = position.playUnchecked(move!);
-          final child = Branch(sanMove: SanMove(san, move), position: position);
-          variationNode.addChild(child);
-          variationNode = child;
-        }
+      Node variationNode = current;
+      for (final usi in (eval?.variation ?? '').split(' ').where((usi) => usi.isNotEmpty)) {
+        final move = MoveOrDrop.parse(usi);
+        if (move == null || !variationNode.position.isLegal(move)) break;
+        final (position, playedMove) = variationNode.position.playMove(move);
+        final child = Branch(playedMove: playedMove, position: position, isComputerVariation: true);
+        variationNode.addChild(child);
+        variationNode = child;
       }
 
       current = nextNode;
@@ -197,54 +180,19 @@ abstract mixin class BaseGame() {
     return root;
   }
 
-  int? _judgmentNameToNag(String name) => switch (name) {
-    'Inaccuracy' => 6,
-    'Mistake' => 2,
-    'Blunder' => 4,
-    String() => null,
-  };
-
-  String makePgn() {
-    final node = makeTree();
-    final pgn = node.makePgn(
-      IMap({
-        'Event': '${meta.rated ? 'Rated' : ''} ${meta.perf.title} game',
-        if (id case final GameId gameId) 'Site': lichessGameUri(gameId).toString(),
-        'Date': _dateFormat.format(meta.createdAt),
-        'White':
-            white.user?.name ??
-            white.name ??
-            (white.aiLevel != null ? 'Stockfish level ${white.aiLevel}' : 'Anonymous'),
-        'Black':
-            black.user?.name ??
-            black.name ??
-            (black.aiLevel != null ? 'Stockfish level ${black.aiLevel}' : 'Anonymous'),
-        'Result': status.value >= GameStatus.mate.value
-            ? winner == null
-                  ? '½-½'
-                  : winner == Side.white
-                  ? '1-0'
-                  : '0-1'
-            : '*',
-        if (white.rating != null) 'WhiteElo': white.rating!.toString(),
-        if (black.rating != null) 'BlackElo': black.rating!.toString(),
-        if (white.user?.title != null) 'WhiteTitle': white.user!.title!,
-        if (black.user?.title != null) 'BlackTitle': black.user!.title!,
-        if (white.ratingDiff != null)
-          'WhiteRatingDiff': '${white.ratingDiff! > 0 ? '+' : ''}${white.ratingDiff!}',
-        if (black.ratingDiff != null)
-          'BlackRatingDiff': '${black.ratingDiff! > 0 ? '+' : ''}${black.ratingDiff!}',
-        'Variant': meta.variant.pgnName,
-        if (meta.clock != null)
-          'TimeControl': '${meta.clock!.initial.inSeconds}+${meta.clock!.increment.inSeconds}',
-        if (initialFen != null) 'SetUp': '1',
-        'FEN': ?initialFen,
-        if (meta.opening != null) 'ECO': meta.opening!.eco,
-        if (meta.opening != null) 'Opening': meta.opening!.name,
-      }),
-    );
-    return pgn;
+  /// The comment of the server on a mistake, in which the best move is plain USI, with that move
+  /// marked as such, so that it is shown in the preferred notation.
+  static String _commentWithMove(String comment, ExternalEval eval, {required int ply}) {
+    final best = eval.variation?.split(' ').first ?? eval.bestMove;
+    if (best == null || best.isEmpty || comment.contains('[usi:')) return comment;
+    return comment.replaceFirst(best, '[usi:$ply.$best]');
   }
+
+  /// The moves of the game with the position they start from, to share or import it.
+  UsiLine get usiLine => UsiLine(
+    position: steps.first.position,
+    moves: [for (final step in steps.skip(1)) step.playedMove!.move],
+  );
 }
 
 /// Common interface for playable and exported games from the server.
@@ -253,7 +201,7 @@ abstract mixin class ServerGame() implements BaseGame {
   GameId get id;
 }
 
-/// Common interface for local games (imported from PGN or created offline).
+/// Common interface for local games (created offline).
 abstract mixin class LocalGame() implements BaseGame {
   @override
   StringId get id;
@@ -274,30 +222,33 @@ abstract mixin class LocalGame() implements BaseGame {
 
 /// A mixin that provides methods to access game data at a specific step.
 mixin IndexableSteps on BaseGame {
-  String get sanMoves => steps.where((e) => e.sanMove != null).map((e) => e.sanMove!.san).join(' ');
+  /// The points [side] is ahead at that step, see [materialAdvantage].
+  int materialAdvantageAt(int cursor, Side side) => materialAdvantage(steps[cursor].position, side);
 
-  MaterialDiffSide? materialDiffAt(int cursor, Side side) => steps[cursor].diff?.bySide(side);
+  Hand handAt(int cursor, Side side) => steps[cursor].position.hands.side(side);
 
   GameStep stepAt(int cursor) => steps[cursor];
 
-  String fenAt(int cursor) => steps[cursor].position.fen;
+  /// The moves of the game, written in [notation].
+  List<String> movesText(MoveNotation notation) =>
+      lineText(notation, steps.first.position, steps.skip(1).map((step) => step.playedMove!.move));
 
-  Move? moveAt(int cursor) {
-    return steps[cursor].sanMove?.move;
+  MoveOrDrop? moveAt(int cursor) {
+    return steps[cursor].playedMove?.move;
   }
 
   Position positionAt(int cursor) => steps[cursor].position;
 
-  Duration? archivedWhiteClockAt(int cursor) => steps[cursor].archivedWhiteClock;
+  Duration? archivedSenteClockAt(int cursor) => steps[cursor].archivedSenteClock;
 
-  Duration? archivedBlackClockAt(int cursor) => steps[cursor].archivedBlackClock;
+  Duration? archivedGoteClockAt(int cursor) => steps[cursor].archivedGoteClock;
 
   Duration? archivedClockOf(Side side, int cursor) {
-    return side == Side.white ? steps[cursor].archivedWhiteClock : steps[cursor].archivedBlackClock;
+    return side == Side.sente ? steps[cursor].archivedSenteClock : steps[cursor].archivedGoteClock;
   }
 
-  Move? get lastMove {
-    return steps.last.sanMove?.move;
+  MoveOrDrop? get lastMove {
+    return steps.last.playedMove?.move;
   }
 
   Position get initialPosition => steps.first.position;
@@ -307,8 +258,6 @@ mixin IndexableSteps on BaseGame {
   Position get lastPosition => steps.last.position;
 
   int get lastPly => steps.last.position.ply;
-
-  MaterialDiffSide? lastMaterialDiffAt(Side side) => steps.last.diff?.bySide(side);
 }
 
 enum GameSource() {
@@ -316,37 +265,43 @@ enum GameSource() {
   friend,
   ai,
   api,
-  arena,
+  tournament,
   position,
   import,
   importLive,
   simul,
-  relay,
-  pool,
-  swiss,
   unknown;
 
-  static final nameMap = IMap(GameSource.values.asNameMap());
+  /// The sources by the name the server gives them, which is in lower case.
+  static final nameMap = IMap({for (final source in values) source.name.toLowerCase(): source});
 
-  /// Whether the game was imported on lichess, and thus not played on the site.
+  /// Whether the game was imported on the server, and thus not played on the site.
   bool get isImport => this == GameSource.import || this == GameSource.importLive;
 }
 
-enum GameRule() {
-  noAbort,
-  noRematch,
-  noClaimWin,
-  unknown;
+enum TournamentFormat() {
+  /// Players are paired as soon as they are free.
+  arena,
 
-  static final nameMap = IMap(GameRule.values.asNameMap());
+  /// Everyone plays everyone.
+  robin,
+
+  /// The organizer decides who plays whom.
+  organized;
+
+  static final nameMap = IMap(TournamentFormat.values.asNameMap());
+
+  String get label => switch (this) {
+    arena => 'Arena',
+    robin => 'Round-robin',
+    organized => 'Organized',
+  };
 }
 
 @freezed
 sealed class const ServerGamePrefs._() with _$ServerGamePrefs {
   const factory({
-    required bool showRatings,
     required bool enablePremove,
-    required AutoQueen autoQueen,
     required bool confirmResign,
     required bool submitMove,
     required Zen zenMode,
@@ -358,15 +313,18 @@ sealed class const TournamentMeta._() with _$TournamentMeta {
   const factory({
     required TournamentId id,
     required String name,
-    required ({Duration timeLeft, DateTime at}) clock,
+    @JsonKey(unknownEnumValue: TournamentFormat.arena) required TournamentFormat format,
+
+    /// The time left when the game was loaded, null if the tournament is over.
+    ({Duration timeLeft, DateTime at})? clock,
     required bool berserkable,
-    ({int white, int black})? ranks,
+    ({int sente, int gote})? ranks,
   }) = _TournamentMeta;
 
   factory fromJson(Map<String, dynamic> json) => _$TournamentMetaFromJson(json);
 
-  bool get isOngoing => clock.timeLeft > Duration.zero;
-  bool get isFinished => clock.timeLeft <= Duration.zero;
+  bool get isOngoing => (clock?.timeLeft ?? Duration.zero) > Duration.zero;
+  bool get isFinished => !isOngoing;
 }
 
 @Freezed(fromJson: true, toJson: true)
@@ -376,11 +334,9 @@ sealed class const GameMeta._() with _$GameMeta {
     required DateTime createdAt,
     required bool rated,
     required Variant variant,
-    required Speed speed,
     required Perf perf,
     ({
-      Duration initial,
-      Duration increment,
+      ClockConfig config,
 
       /// Remaining time threshold to switch the clock to "emergency" mode.
       Duration? emergency,
@@ -390,39 +346,36 @@ sealed class const GameMeta._() with _$GameMeta {
     })?
     clock,
     int? daysPerTurn,
-    int? startedAtTurn,
-    ISet<GameRule>? rules,
 
-    /// Opening of the game, only available once finished
-    LightOpening? opening,
+    /// Whether the game is part of a simultaneous exhibition.
+    @Default(false) bool isSimul,
 
-    /// Game phases of the game, only avaible once finished
-    Division? division,
-
-    /// Only if this game is part of an arena or swiss tournament
+    /// Only if this game is part of a tournament.
     TournamentMeta? tournament,
   }) = _GameMeta;
 
   factory fromJson(Map<String, dynamic> json) => _$GameMetaFromJson(json);
+
+  /// Whether the players have to play, and cannot abort the game.
+  bool get isMandatory => isSimul || tournament?.format == TournamentFormat.arena;
+
+  /// How long the game is expected to last, null without a clock.
+  Duration? get estimatedDuration => clock?.config.estimatedDuration;
+
+  /// Whether moving pieces are animated: the shortest games leave no time for that.
+  bool get hasPieceAnimation => (estimatedDuration?.inSeconds ?? 1200) > 60;
 }
 
 /// The [GameMeta.clock] of a locally played game, null if it is played without a time control.
-({Duration initial, Duration increment, Duration? emergency, Duration? moreTime})? clockMetaOf(
-  TimeIncrement timeIncrement,
-) => timeIncrement.isInfinite
-    ? null
-    : (
-        initial: Duration(seconds: timeIncrement.time),
-        increment: Duration(seconds: timeIncrement.increment),
-        emergency: null,
-        moreTime: null,
-      );
+({ClockConfig config, Duration? emergency, Duration? moreTime})? clockMetaOf(
+  ClockConfig clockConfig,
+) => clockConfig.isInfinite ? null : (config: clockConfig, emergency: null, moreTime: null);
 
 @Freezed(fromJson: true, toJson: true)
 sealed class const CorrespondenceClockData._() with _$CorrespondenceClockData {
   const factory({
-    required Duration white,
-    required Duration black,
+    required Duration sente,
+    required Duration gote,
     // Opaque token that the CorrespondenceClock widget uses to detect a new
     // server-authoritative reading and reset its displayed time. Excluded from
     // JSON so that serialized games always deserialize to resetId == 0, which
@@ -432,30 +385,30 @@ sealed class const CorrespondenceClockData._() with _$CorrespondenceClockData {
 
   factory fromJson(Map<String, dynamic> json) => _$CorrespondenceClockDataFromJson(json);
 
-  Duration forSide(Side side) => side == Side.white ? white : black;
+  Duration forSide(Side side) => side == Side.sente ? sente : gote;
 }
 
-typedef CorrespondenceForecast = IList<IList<SanMove>>;
+/// The lines a player prepared: the moves to answer with, if the opponent plays the expected ones.
+typedef CorrespondenceForecast = IList<IList<MoveOrDrop>>;
 
 @freezed
 sealed class GameStep with _$GameStep {
   const factory({
     required Position position,
-    SanMove? sanMove,
-    MaterialDiff? diff,
+    PlayedMove? playedMove,
 
-    /// The remaining white clock time at this step. Only available when the
+    /// The remaining sente clock time at this step. Only available when the
     /// game is finished.
-    Duration? archivedWhiteClock,
+    Duration? archivedSenteClock,
 
-    /// The remaining black clock time at this step. Only available when the
+    /// The remaining gote clock time at this step. Only available when the
     /// game is finished.
-    Duration? archivedBlackClock,
+    Duration? archivedGoteClock,
 
     /// The time left to the side that just played this step's move, increment included.
     ///
     /// Only set for locally played games with a time control (over the board, or against the
-    /// engine); server games carry their clocks in [archivedWhiteClock] and [archivedBlackClock]
+    /// engine); server games carry their clocks in [archivedSenteClock] and [archivedGoteClock]
     /// instead.
     Duration? clock,
 
@@ -469,10 +422,9 @@ String stepsToJson(IList<GameStep> steps) {
   final objs = steps
       .mapIndexed(
         (i, e) => {
-          if (i == 0) 'fen': e.position.fen,
+          if (i == 0) 'sfen': e.position.sfen,
           if (i == 0) 'rule': e.position.rule.name,
-          'uci': e.sanMove?.move.uci,
-          'san': e.sanMove?.san,
+          'usi': e.playedMove?.move.usi,
           if (e.clock != null) 'clk': e.clock!.inMilliseconds,
           ...?e.computerAnalysis?.toStepJson(),
         },
@@ -485,25 +437,24 @@ String stepsToJson(IList<GameStep> steps) {
 IList<GameStep> stepsFromJson(String json) {
   final objs = jsonDecode(json) as List<dynamic>;
   final first = objs.first as Map<String, dynamic>;
-  final initialFen = first['fen'] as String;
+  final initialSfen = first['sfen'] as String;
   final rule = Rule.values.byName(first['rule'] as String);
-  Position position = Position.setupPosition(rule, Setup.parseFen(initialFen));
+  Position position = positionFromSfen(initialSfen, rule: rule);
   final List<GameStep> steps = [GameStep(position: position)];
   for (final obj in objs.skip(1)) {
     final step = obj as Map<String, dynamic>;
-    final uci = step['uci'] as String?;
-    final san = step['san'] as String?;
-    if (uci == null || san == null) {
+    final usi = step['usi'] as String?;
+    if (usi == null) {
       break;
     }
-    final move = Move.parse(uci)!;
+    final move = MoveOrDrop.parse(usi)!;
     final clock = step['clk'] as int?;
-    position = position.playUnchecked(move);
+    final (next, playedMove) = position.playMove(move);
+    position = next;
     steps.add(
       GameStep(
         position: position,
-        sanMove: SanMove(san, move),
-        diff: MaterialDiff.fromPosition(position),
+        playedMove: playedMove,
         clock: clock != null ? Duration(milliseconds: clock) : null,
         computerAnalysis: ComputerAnalysis.fromStepJson(step),
       ),

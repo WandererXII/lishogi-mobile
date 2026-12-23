@@ -1,11 +1,9 @@
 import 'dart:async';
 
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
-import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
@@ -13,26 +11,22 @@ import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/utils/lichess_assets.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
-import 'package:lichess_mobile/src/widgets/material_diff.dart';
-import 'package:lichess_mobile/src/widgets/network_image.dart';
+import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// A widget to display player information above/below the chess board.
+/// A widget to display player information above/below the board, or next to a hand (see
+/// [CompactTable]).
 class const GamePlayer({
   required final BaseGame game,
   required final Side side,
   final Uri? socketUri,
   final double? matchupScore,
   final Widget? clock,
-  final MaterialDiffSide? materialDiff,
-  final MaterialDifferenceFormat? materialDifferenceFormat,
 
   /// if confirm move preference is enabled, used to display confirmation buttons
   final ({VoidCallback confirm, VoidCallback cancel})? confirmMoveCallbacks,
@@ -58,7 +52,12 @@ class const GamePlayer({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final playerFontSize = isShortVerticalScreen(context) ? 15.0 : 16.0;
+    final isCompact = CompactTable.isIn(context);
+    final playerFontSize = isCompact
+        ? 13.0
+        : isShortVerticalScreen(context)
+        ? 15.0
+        : 16.0;
 
     final player = game.playerOf(side);
 
@@ -95,7 +94,7 @@ class const GamePlayer({
               ],
               if (tournament?.ranks != null)
                 Text(
-                  '#${side == Side.white ? tournament?.ranks?.white : tournament?.ranks?.black} ',
+                  '#${side == Side.sente ? tournament?.ranks?.sente : tournament?.ranks?.gote} ',
                   style: TextStyle(fontSize: playerFontSize, color: textShade(context, 0.7)),
                 ),
               if (player.user != null) ...[
@@ -118,7 +117,7 @@ class const GamePlayer({
               ],
               const SizedBox(width: 5),
               if (player.user?.isPatron == true) ...[
-                PatronIcon(size: playerFontSize, color: player.user?.patronColor),
+                PatronIcon(size: playerFontSize),
                 const SizedBox(width: 5),
               ],
               if (player.user?.title != null) ...[
@@ -144,43 +143,31 @@ class const GamePlayer({
                   ),
                 ),
               ),
-              if (player.user?.flair != null) ...[
-                const SizedBox(width: 5),
-                HttpNetworkImageWidget(
-                  lichessFlairSrc(player.user!.flair!),
-                  errorBuilder: (_, _, _) => kEmptyWidget,
-                  width: 16,
-                  height: 16,
-                ),
-              ],
               if (player.rating != null)
-                RatingPrefAware(
-                  isActiveGameOfCurrentUser: game.me != null && !game.finished && !game.aborted,
-                  child: Text.rich(
-                    TextSpan(
-                      text: ' ${player.rating}${player.provisional == true ? '?' : ''}',
-                      children: [
-                        if (player.ratingDiff != null)
-                          TextSpan(
-                            text: ' ${player.ratingDiff! > 0 ? '+' : ''}${player.ratingDiff}',
-                            style: TextStyle(
-                              color: player.ratingDiff! > 0
-                                  ? context.lichessColors.green
-                                  : player.ratingDiff! == 0
-                                  ? textShade(context, Styles.subtitleOpacity)
-                                  : context.lichessColors.red,
-                            ),
+                Text.rich(
+                  TextSpan(
+                    text: ' ${player.rating}${player.provisional == true ? '?' : ''}',
+                    children: [
+                      if (player.ratingDiff != null)
+                        TextSpan(
+                          text: ' ${player.ratingDiff! > 0 ? '+' : ''}${player.ratingDiff}',
+                          style: TextStyle(
+                            color: player.ratingDiff! > 0
+                                ? context.lichessColors.green
+                                : player.ratingDiff! == 0
+                                ? textShade(context, Styles.subtitleOpacity)
+                                : context.lichessColors.red,
                           ),
-                      ],
-                    ),
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(fontSize: 14, color: textShade(context, 0.7)),
+                        ),
+                    ],
                   ),
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(fontSize: 14, color: textShade(context, 0.7)),
                 ),
               if (player.berserk == true) ...[
                 const SizedBox(width: 5),
                 Icon(
-                  LichessIcons.body_cut,
+                  LichessIcons.berserk,
                   color: LichessColors.brag,
                   size: playerFontSize,
                   semanticLabel: context.l10n.arenaBerserk,
@@ -188,13 +175,8 @@ class const GamePlayer({
               ],
             ],
           ),
-        if (timeToMove != null)
-          MoveExpiration(timeToMove: timeToMove!, mePlaying: mePlaying)
-        else
-          MaterialDifferenceDisplay(
-            materialDiff: materialDiff,
-            materialDifferenceFormat: materialDifferenceFormat,
-          ),
+        if (timeToMove != null && !isCompact)
+          MoveExpiration(timeToMove: timeToMove!, mePlaying: mePlaying),
       ],
     );
 
@@ -202,7 +184,7 @@ class const GamePlayer({
     // table width (the clock is hidden) to leave enough room for the buttons.
     if (opponentLeftCallbacks != null) {
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        padding: EdgeInsets.symmetric(horizontal: isCompact ? 0.0 : 16.0),
         child: OpponentLeftCountdown(
           countdown: opponentLeftCallbacks!.countdown,
           canClaim: opponentLeftCallbacks!.canClaim,
@@ -210,6 +192,25 @@ class const GamePlayer({
           onClaimDraw: opponentLeftCallbacks!.onClaimDraw,
         ),
       );
+    }
+
+    if (isCompact) {
+      return mePlaying && confirmMoveCallbacks != null && canGoForward == false
+          ? ConfirmMove(
+              onConfirm: confirmMoveCallbacks!.confirm,
+              onCancel: confirmMoveCallbacks!.cancel,
+            )
+          : CompactPlayerTable(
+              name: GestureDetector(
+                onTap: shouldLinkToUserProfile && player.user != null
+                    ? () => Navigator.of(context).push(UserOrProfileScreen.buildRoute(player.user!))
+                    : null,
+                child: playerWidget,
+              ),
+              clock: timeToMove != null
+                  ? MoveExpiration(timeToMove: timeToMove!, mePlaying: mePlaying)
+                  : clock,
+            );
     }
 
     return Row(
@@ -256,36 +257,48 @@ class const ConfirmMove({
   required final VoidCallback onCancel,
   super.key,
 }) extends StatelessWidget {
+  /// The height that the bar of a player has between the hand and the bottom of a phone.
+  static const _kHeight = 44.0;
+
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        SemanticIconButton(
-          icon: const Icon(CupertinoIcons.xmark_rectangle_fill),
-          color: context.lichessColors.red,
-          iconSize: 35,
-          semanticsLabel: context.l10n.cancel,
-          padding: const EdgeInsets.all(10),
-          onPressed: onCancel,
-        ),
-        Flexible(
-          child: Text(
-            context.l10n.confirmMove,
-            overflow: TextOverflow.ellipsis,
-            maxLines: 2,
-            textAlign: TextAlign.center,
+    final buttonPadding = EdgeInsets.symmetric(
+      vertical: 4,
+      horizontal: CompactTable.isIn(context) ? 4 : 10,
+    );
+
+    return SizedBox(
+      height: _kHeight,
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          SemanticIconButton(
+            icon: const Icon(CupertinoIcons.xmark_rectangle_fill),
+            color: context.lichessColors.red,
+            iconSize: 35,
+            semanticsLabel: context.l10n.cancel,
+            padding: buttonPadding,
+            onPressed: onCancel,
           ),
-        ),
-        SemanticIconButton(
-          icon: const Icon(CupertinoIcons.checkmark_rectangle_fill),
-          color: context.lichessColors.green,
-          iconSize: 35,
-          semanticsLabel: context.l10n.accept,
-          padding: const EdgeInsets.all(10),
-          onPressed: onConfirm,
-        ),
-      ],
+          if (!CompactTable.isIn(context))
+            Flexible(
+              child: Text(
+                context.l10n.confirmMove,
+                overflow: TextOverflow.ellipsis,
+                maxLines: 2,
+                textAlign: TextAlign.center,
+              ),
+            ),
+          SemanticIconButton(
+            icon: const Icon(CupertinoIcons.checkmark_rectangle_fill),
+            color: context.lichessColors.green,
+            iconSize: 35,
+            semanticsLabel: context.l10n.accept,
+            padding: buttonPadding,
+            onPressed: onConfirm,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -313,7 +326,27 @@ class const OpponentLeftCountdown({
           context.l10n.opponentLeftCounter(duration.inSeconds),
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
+          style: CompactTable.isIn(context) ? const TextStyle(fontSize: 11.0, height: 1.2) : null,
         ),
+      );
+    }
+    if (CompactTable.isIn(context)) {
+      return Row(
+        mainAxisAlignment: .spaceEvenly,
+        children: [
+          SemanticIconButton(
+            icon: const Icon(Icons.emoji_events_outlined),
+            padding: EdgeInsets.zero,
+            semanticsLabel: context.l10n.forceResignation,
+            onPressed: onClaimWin,
+          ),
+          SemanticIconButton(
+            icon: const Icon(Icons.handshake_outlined),
+            padding: EdgeInsets.zero,
+            semanticsLabel: context.l10n.forceDraw,
+            onPressed: onClaimDraw,
+          ),
+        ],
       );
     }
     return Column(
@@ -359,9 +392,9 @@ class const OpponentLeftCountdown({
             ),
           ],
         ),
-        // The explanatory text comes second and is dropped entirely on short
-        // screens, where every pixel counts and the buttons take priority.
-        if (!isShortVerticalScreen(context)) ...[
+        // The explanatory text comes second: next to the hands and the board of a phone there is
+        // only room for the buttons.
+        if (isTabletOrLarger(context)) ...[
           const SizedBox(height: 8.0),
           Text(
             context.l10n.opponentLeftChoices,

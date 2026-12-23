@@ -137,7 +137,7 @@ class const PlatformAppBarLoadingIndicator({super.key}) extends StatelessWidget 
 /// The background of a bar over scrolling content on iOS: behind a [PlatformAppBar] with a title
 /// while content is scrolled under it.
 ///
-/// It is a translucent white in light mode and dark grey in dark mode, like the bars of the iOS
+/// It is a translucent sente in light mode and dark grey in dark mode, like the bars of the iOS
 /// apps (the iOS default bar tint, a light grey, looks tinted over the content). With a background
 /// image or color theme (transparent scaffold), it is the surface color with the same opacity, so
 /// that the bar is not grey over the background.
@@ -732,7 +732,7 @@ class const BlurredBarBackground({
 /// The blur under the tint of a [BlurredBarBackground].
 ///
 /// In light mode, the colors of the content are saturated, like a UIKit bar material, so that they
-/// show through the white tint.
+/// show through the sente tint.
 ImageFilter _barTintFilter(BuildContext context) {
   final blur = ImageFilter.blur(sigmaX: 12.0, sigmaY: 12.0);
   if (Theme.of(context).brightness != Brightness.light || _hasBackgroundTheme(context)) {

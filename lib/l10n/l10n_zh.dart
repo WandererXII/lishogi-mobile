@@ -9,7 +9,13 @@ class AppLocalizationsZh extends AppLocalizations {
   AppLocalizationsZh([String locale = 'zh']) : super(locale);
 
   @override
-  String get mobileAcceptDraw => '接受和棋？';
+  String get mobileAbortTraining => 'Abort training';
+
+  @override
+  String get mobileAbout => '关于';
+
+  @override
+  String get mobileAcceptRematch => 'Accept rematch';
 
   @override
   String get mobileAccount => '账户';
@@ -18,7 +24,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileAccountPreferences => '账户设置';
 
   @override
-  String get mobileAccountPreferencesHelp => '这些设置将应用于您的 Lichess 账户，并在所有设备上生效。';
+  String get mobileAccountPreferencesHelp => '这些设置将应用于您的 Lishogi 账户，并在所有设备上生效。';
+
+  @override
+  String get mobileAddAccount => 'Add account';
 
   @override
   String get mobileAddToStudy => '添加到研习';
@@ -30,42 +39,102 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileAllowTakebacksAndHints => '允许悔棋和提示';
 
   @override
-  String get mobileAppLogs => '应用日志';
+  String get mobileAmoledBlack => 'Amoled 纯黑';
 
   @override
-  String get mobileAmoledBlack => 'Amoled 纯黑';
+  String get mobileAnalyseImport => 'Open on the analysis board';
+
+  @override
+  String get mobileAppLogs => '应用日志';
 
   @override
   String get mobileAreYouSure => '您确定吗？';
 
   @override
-  String mobileAreYouSureDownloadNnue(String param) {
-    return '您确定要下载 NNUE 文件 ($param) 吗？';
-  }
+  String get mobileBackgroundImage => '背景图像';
+
+  @override
+  String get mobileBlindfold => '盲棋';
+
+  @override
+  String get mobileBoardHighlights => '棋盘高亮（最后一步与将军）';
 
   @override
   String get mobileBoardPositionLandscape => '横屏模式下的棋盘位置';
 
   @override
+  String get mobileBoardReset => '恢复默认';
+
+  @override
   String get mobileBoardSettings => '棋盘设置';
 
   @override
-  String get mobileBronsteinDelay => 'Bronstein 延时';
+  String get mobileBotCannotChat => 'Bot accounts cannot send nor receive messages.';
+
+  @override
+  String get mobileCalculatingMoves => '正在计算着法...';
+
+  @override
+  String get mobileCanBeDisabledDuringGame => '可在对局中通过棋盘菜单禁用';
+
+  @override
+  String get mobileCancelRematchOffer => '取消重赛请求';
 
   @override
   String get mobileCancelTakebackOffer => '取消悔棋请求';
 
   @override
+  String get mobileCannotFilterByUnstableRating => '由于您的等级分尚不稳定，暂时无法按等级分进行筛选。\n进行排位对局将提高稳定性。';
+
+  @override
   String get mobileChallengeCreated => '挑战已创建：对局开始时您将收到通知。\n您可以在首页选项卡中访问它。';
+
+  @override
+  String get mobileChallengeDeclineCasual => '请向我发起休闲挑战';
+
+  @override
+  String get mobileChallengeDeclineGeneric => '我目前不接受挑战';
+
+  @override
+  String get mobileChallengeDeclineLater => '我现在不方便对弈，请稍后再邀请';
+
+  @override
+  String get mobileChallengeDeclineNoBot => '我不接受来自机器人的挑战';
+
+  @override
+  String get mobileChallengeDeclineOnlyBot => '我只接受来自机器人的挑战';
+
+  @override
+  String get mobileChallengeDeclineRated => '请向我发起排位挑战';
+
+  @override
+  String get mobileChallengeDeclineStandard => '我目前不接受变体挑战';
+
+  @override
+  String get mobileChallengeDeclineTimeControl => '我不接受此时限设置的挑战';
+
+  @override
+  String get mobileChallengeDeclineTooFast => '这个时限对我来说太快了，请发起一个更慢的对局挑战';
+
+  @override
+  String get mobileChallengeDeclineTooSlow => '这个时限对我来说太慢了，请发起一个更快的对局挑战';
+
+  @override
+  String get mobileChallengeDeclineVariant => '我现在不愿意下这个变体';
 
   @override
   String get mobileChallengeFromPosition => '从局面发起挑战';
 
   @override
-  String get mobileChapterName => '章节名称';
+  String mobileChallengeX(String param) {
+    return '挑战 $param';
+  }
 
   @override
-  String get mobileChessEngine => '国际象棋引擎';
+  String get mobileChapterMoves => 'Chapter moves (USI)';
+
+  @override
+  String get mobileChapterName => '章节名称';
 
   @override
   String get mobileChooseCustomBackground => '选择自定义背景';
@@ -77,21 +146,61 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileClearMoves => '清空着法记录';
 
   @override
-  String get mobileCodeExpiresMessage => '验证码 5 分钟后过期，且只能使用一次。';
+  String get mobileCloseAccountForeverLabel => '永久关闭：使其无法重新打开';
 
   @override
-  String get mobileCodeFieldLabel => '验证码';
+  String get mobileCloseAccountForeverWarning => '防止以后重新打开账户。如果勾选此框，即使是管理员也无法应您的要求重新打开您的账户！';
 
   @override
-  String mobileCodeLengthMessage(String param) {
-    return '验证码长度为 $param 个字符。';
-  }
+  String get mobileCloseYourAccount => '关闭您的账户';
+
+  @override
+  String get mobileCollapseVariations => '折叠变着';
+
+  @override
+  String get mobileColorBlue => 'Blue';
+
+  @override
+  String get mobileColorGreen => 'Green';
+
+  @override
+  String get mobileColorRed => 'Red';
+
+  @override
+  String get mobileColorYellow => 'Yellow';
+
+  @override
+  String get mobileComputerAnalysisDisabled => '电脑分析已禁用';
+
+  @override
+  String get mobileConversationBlocked => 'This conversation is blocked.';
+
+  @override
+  String get mobileCoordinatesFindSquare => '寻找棋格';
+
+  @override
+  String get mobileCoordinatesNameSquare => '棋格坐标';
+
+  @override
+  String get mobileCoordinatesYouHaveThirtySeconds => '您有 30 秒时间来尽可能多地正确匹配棋格！';
 
   @override
   String get mobileCopied => '复制成功！';
 
   @override
+  String get mobileCopyMainLine => 'Copy main line (USI)';
+
+  @override
+  String get mobileCopyToClipboard => '复制到剪贴板';
+
+  @override
+  String get mobileCopyVariation => 'Copy variation (USI)';
+
+  @override
   String get mobileCorrespondenceClearSavedMove => '清除已保存的着法';
+
+  @override
+  String get mobileCorrespondenceGameUpdates => '通信棋更新';
 
   @override
   String get mobileCustomizeButton => '自定义';
@@ -103,13 +212,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileCustomizeHomeTipDismiss => '取消';
 
   @override
-  String get mobileDeleteAllLogsConfirmation => '您确定要删除所有日志吗？';
-
-  @override
   String get mobileDangerZone => '危险操作';
 
   @override
+  String get mobileDeclineRematch => 'Decline rematch';
+
+  @override
+  String get mobileDeleteAccountConfirmText => '我了解已删除的账户无法恢复';
+
+  @override
+  String get mobileDeleteAccountWarning => '一旦您删除账户，它将从 Lishogi 中移除，且我们的管理员将无法为您恢复。';
+
+  @override
+  String get mobileDeleteAllLogsConfirmation => '您确定要删除所有日志吗？';
+
+  @override
+  String get mobileDeleteConversation => 'Delete conversation';
+
+  @override
+  String get mobileDeleteConversationConfirm => 'Are you sure you want to delete this conversation?';
+
+  @override
   String get mobileDeleteYourAccount => '删除您的账户';
+
+  @override
+  String get mobileDimBoard => 'Dim board in dark mode';
+
+  @override
+  String mobileDimBoardHint(String param) {
+    return 'Not available while “$param” is on';
+  }
 
   @override
   String get mobileDisplayModeCompact => '简洁模式';
@@ -118,13 +250,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileDisplayModeDetailed => '详细模式';
 
   @override
-  String get mobileDoYouAcceptChallenge => '您接受挑战吗？';
+  String get mobileDownloadAnnotated => '下载有评注的 PGN';
 
   @override
   String get mobileDownloadMyGames => '下载我的对局';
 
   @override
+  String get mobileDownloadRaw => '下载无评注的 PGN';
+
+  @override
+  String get mobileDoYouAcceptChallenge => '您接受挑战吗？';
+
+  @override
+  String get mobileDrawRate => '和局率';
+
+  @override
+  String get mobileEnable => '启用';
+
+  @override
+  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
+
+  @override
+  String get mobileEngineSettings => '引擎设置';
+
+  @override
+  String get mobileEvenGame => 'Even game';
+
+  @override
   String get mobileFeedbackButton => '问题反馈';
+
+  @override
+  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
 
   @override
   String get mobileFilters => '筛选';
@@ -134,6 +290,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileFlipPiecesAfterMove => '走棋后翻转棋子和对手信息';
+
+  @override
+  String get mobileFollowUs => 'To get updates, follow us on social media.';
+
+  @override
+  String get mobileGameAsGIF => '保存对局为 GIF';
+
+  @override
+  String get mobileGameInformation => 'Game information';
 
   @override
   String get mobileGetFeedbackOnMoves => '获取着法反馈';
@@ -158,7 +323,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileGoodMoveButThereIsBetter => '好着，但有更好的着法';
 
   @override
+  String get mobileGoOnlineForPuzzles => 'No more puzzles. Go online to get more.';
+
+  @override
   String get mobileHello => '您好';
+
+  @override
+  String get mobileHideEvaluation => 'Hide evaluation';
 
   @override
   String get mobileHomeTab => '首页';
@@ -167,15 +338,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileHttpLogs => '网络日志';
 
   @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return '如果账户与 $param1 匹配，系统已向该账户发送了一个 $param2 位验证码。请检查您的收件箱并在下方输入验证码。';
-  }
+  String get mobileInlineNotation => '紧凑棋谱';
 
   @override
-  String get mobileInvalidOrExpiredLoginCode => '验证码无效或已过期！';
+  String get mobileInvalidGame => 'This is not a valid position or game.';
+
+  @override
+  String get mobileKidModeIsEnabled => '儿童模式已启用';
+
+  @override
+  String get mobileLess => '收起';
+
+  @override
+  String get mobileLoadPosition => '载入局面';
 
   @override
   String get mobileLocalDatabaseSize => '本地数据库大小';
+
+  @override
+  String get mobileManagedAccountCannotBeClosed => '您的账户已被托管，无法被关闭。';
 
   @override
   String get mobileMoveOnRelease => '松开时走棋';
@@ -184,16 +365,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileMoveOnReleaseSubtitle => '通过点击移动棋子时，抬起手指即完成走棋，您可以滑动以更改目标棋格。';
 
   @override
+  String get mobileMovesCopied => 'Moves copied.';
+
+  @override
   String get mobileMustBeLoggedIn => '您需要登录才能浏览此页面';
 
   @override
   String get mobileNbOfflinePuzzles => '离线谜题';
 
   @override
+  String get mobileNewDirectMessage => '新的私信';
+
+  @override
   String get mobileNewGame => '新的对局';
 
   @override
+  String get mobileNextChapter => '下一章';
+
+  @override
+  String get mobileNextGame => 'Go to the next game';
+
+  @override
   String get mobileNextMistake => '下一个错着';
+
+  @override
+  String get mobileNoInternet => 'No internet connection.';
+
+  @override
+  String mobileNoMessagesFromX(String param) {
+    return '$param doesn’t accept new messages.';
+  }
+
+  @override
+  String get mobileNoPracticeClock => 'Practice mode is played without a clock.';
+
+  @override
+  String get mobileNoPuzzlesToReplay => 'No more puzzles to replay.';
 
   @override
   String get mobileNoSearchResults => '无结果';
@@ -202,13 +409,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileNotFollowingAnyUser => '您尚未关注任何用户';
 
   @override
+  String get mobileNothingToSeeHere => '目前这里什么都没有。';
+
+  @override
   String get mobileOkButton => '确定';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => '离线状态下无法使用开局探索器';
+  String get mobileOngoing => '进行中';
 
   @override
-  String get mobileOrImportPgnFile => '或者导入 PGN 文件';
+  String get mobileOnlyExistingConversations => '仅现有的对话';
+
+  @override
+  String get mobileOrLetYourOpponentScanQrCode => '或让对方扫描此二维码';
 
   @override
   String get mobileOverTheBoard => '离线棋盘';
@@ -217,55 +430,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobilePasteFromClipboard => '从剪贴板粘贴';
 
   @override
-  String get mobilePerfShortAntichess => '弃子棋';
+  String get mobilePasteGameHere => 'Paste a position (SFEN) or moves (USI), for example:';
 
   @override
-  String get mobilePerfShortAtomic => '原子棋';
-
-  @override
-  String get mobilePerfShortBlitz => '超快棋';
-
-  @override
-  String get mobilePerfShortBullet => '子弹棋';
-
-  @override
-  String get mobilePerfShortChess960 => 'Chess960';
-
-  @override
-  String get mobilePerfShortClassical => '慢棋';
+  String get mobilePasteSfenHere => 'Paste the SFEN text here';
 
   @override
   String get mobilePerfShortCorrespondence => '通讯棋';
 
   @override
-  String get mobilePerfShortCrazyhouse => 'Crazy';
-
-  @override
-  String get mobilePerfShortFromPosition => '来自局面';
-
-  @override
-  String get mobilePerfShortHorde => '部落棋';
-
-  @override
-  String get mobilePerfShortKingOfTheHill => '山丘之王';
-
-  @override
   String get mobilePerfShortPuzzle => '谜题';
 
   @override
-  String get mobilePerfShortRacingKings => '竞王棋';
+  String get mobilePlayerJoined => 'Joined the game';
 
   @override
-  String get mobilePerfShortRapid => '快棋';
-
-  @override
-  String get mobilePerfShortThreeCheck => '三次将军';
-
-  @override
-  String get mobilePerfShortUltraBullet => '超子弹棋';
-
-  @override
-  String get mobilePgnCopied => 'PGN 复制成功！';
+  String get mobilePlayerLeft => 'Left the game';
 
   @override
   String mobilePlayersMatchingSearchTerm(String param) {
@@ -282,13 +462,25 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobilePracticeMode => '练习模式';
 
   @override
+  String get mobilePracticeSettings => 'Practice settings';
+
+  @override
   String get mobilePrefMagnifyDraggedPiece => '放大拖动的棋子';
 
   @override
   String get mobilePreviousPage => '上一页';
 
   @override
+  String get mobilePuzzleDownVote => '踩';
+
+  @override
   String get mobilePuzzleHistoryDescription => '回顾您的历史解题记录';
+
+  @override
+  String get mobilePuzzleNoPuzzlesToShow => '暂无数据显示，请先去解决一些谜题吧！';
+
+  @override
+  String get mobilePuzzlesTab => '谜题';
 
   @override
   String get mobilePuzzleStormConfirmEndRun => '您想结束本轮挑战吗？';
@@ -297,19 +489,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobilePuzzleStormFilterNothingToShow => '暂无内容，请调整筛选条件';
 
   @override
-  String get mobilePuzzleStormNothingToShow => '暂无内容，请先进行几轮 Puzzle Storm 挑战。';
+  String get mobilePuzzleStormNothingToShow => '暂无内容，请先进行几轮 Tsume Storm 挑战。';
 
   @override
   String get mobilePuzzleStormSubtitle => '在 3 分钟内尽可能多地解答谜题';
 
   @override
-  String get mobilePuzzleThemesSubtitle => '解答您喜爱的开局谜题，或选择特定主题';
+  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
-  String get mobilePuzzlesTab => '谜题';
+  String get mobilePuzzleUpVote => '赞';
 
   @override
-  String get mobileRateThisApp => '为此应用评分';
+  String get mobileQuickPairing => '快速匹配';
+
+  @override
+  String get mobileRecentGames => '最近对局';
 
   @override
   String get mobileRecentSearches => '最近搜索';
@@ -318,13 +513,42 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileRemoveBookmark => '移除书签';
 
   @override
+  String get mobileReport => 'Report';
+
+  @override
+  String mobileResignAsX(String param) {
+    return 'Are you sure you want to resign as $param?';
+  }
+
+  @override
+  String get mobileResignTheGame => '认输';
+
+  @override
+  String get mobileResult => 'Result';
+
+  @override
+  String get mobileResume => '继续';
+
+  @override
+  String get mobileSearchTime => '搜索时间';
+
+  @override
+  String get mobileSearchTimeDescription => '设置评估新局面的时间';
+
+  @override
   String get mobileSelectAStudy => '选择研习';
 
   @override
-  String get mobileSendMeACode => '向我发送验证码';
+  String get mobileServerAnalysis => '服务器分析';
 
   @override
-  String get mobileServerAnalysis => '服务器分析';
+  String get mobileServerDown => 'Lishogi is down. We expect to be back very soon. Thanks for your patience.';
+
+  @override
+  String get mobileServerMaintenance => 'Lishogi is undergoing scheduled maintenance. We expect to be back very soon.';
+
+  @override
+  String get mobileSessionExpired => 'Your session has expired, please sign in again.';
 
   @override
   String get mobileSettingsClockPosition => '棋钟位置';
@@ -357,9 +581,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileSettingsImmersiveModeSubtitle => '在对局时隐藏系统界面。如果屏幕边缘的系统导航手势打扰到您，则可使用此选项。适用于对局和谜题界面。';
 
   @override
-  String get mobileSettingsMaterialDifferenceCapturedPieces => '被吃的棋子';
-
-  @override
   String get mobileSettingsPickAnImage => '选择图像';
 
   @override
@@ -384,7 +605,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileSettingsPieceShiftMethodTapTwoSquares => '点击两个棋格';
 
   @override
-  String get mobileSettingsPreferencesSaved => '您的偏好设置已保存到您的 Lichess 账户中，它们将在您的所有设备上同步。';
+  String get mobileSettingsPreferencesSaved => '您的偏好设置已保存到您的 Lishogi 账户中，它们将在您的所有设备上同步。';
 
   @override
   String get mobileSettingsShapeDrawing => '棋盘标记';
@@ -408,19 +629,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileShareChallengeUrl => '分享挑战链接';
 
   @override
-  String get mobileShareGamePGN => '分享 PGN';
-
-  @override
   String get mobileShareGameURL => '分享对局链接';
 
   @override
-  String get mobileShareLocalAnalysisPgn => '分享本地分析 PGN';
+  String get mobileShareMoves => 'Share moves (USI)';
 
   @override
-  String get mobileSharePositionAsFEN => '分享 FEN 对局代码';
+  String get mobileSharePositionAsSfen => 'Share position as SFEN';
 
   @override
   String get mobileSharePuzzle => '分享此谜题';
+
+  @override
+  String get mobileShogiEngine => 'Shogi engine';
 
   @override
   String get mobileShowComments => '显示评论';
@@ -432,16 +653,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileShowEvaluationGauge => '显示局面评估';
 
   @override
+  String get mobileShowPassword => '显示密码';
+
+  @override
+  String get mobileShowPieces => 'Show pieces';
+
+  @override
   String get mobileShowResult => '显示结果';
 
   @override
-  String get mobileSignInWithBrowser => '使用浏览器登录';
-
-  @override
-  String get mobileSignInWithEmail => '使用邮箱登录';
-
-  @override
-  String get mobileSimpleDelay => '简单延时';
+  String get mobileShowVariationArrows => '显示变着指示';
 
   @override
   String get mobileSmallBoard => '小棋盘';
@@ -453,19 +674,77 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileSortFriends => '好友排序';
 
   @override
+  String mobileSpectatorsX(String param) {
+    return 'Spectators ($param)';
+  }
+
+  @override
+  String get mobileStartingIn => '即将开始';
+
+  @override
   String get mobileStopShowingThreat => '停止显示威胁';
+
+  @override
+  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
+
+  @override
+  String mobileStormBonusItem(String param1, String param2) {
+    return '$param1 moves: +${param2}s';
+  }
+
+  @override
+  String get mobileStormBonusTitle => 'Bonus values:';
+
+  @override
+  String get mobileStormComboBar => 'Combo bar';
+
+  @override
+  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
+
+  @override
+  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
+
+  @override
+  String get mobileStormThisMonth => '本月';
+
+  @override
+  String get mobileStormThisWeek => '本周';
+
+  @override
+  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
+
+  @override
+  String get mobileStudiesOffline => 'Studies are not available offline.';
+
+  @override
+  String get mobileStudyYouCompletedThisLesson => '恭喜！您已完成本课程。';
+
+  @override
+  String get mobileSwitchAccount => 'Switch account';
 
   @override
   String get mobileSystemColors => '跟随系统';
 
   @override
-  String get mobileTablebaseOffline => '残局库在离线状态下不可用！';
+  String get mobileTakeback => '悔棋';
+
+  @override
+  String get mobileTeamStandings => 'Team standings';
 
   @override
   String get mobileTheme => '主题';
 
   @override
-  String get mobileToBeAnnounced => '待公布';
+  String get mobileThreads => '线程数';
+
+  @override
+  String get mobileThreadsDescription => '更多线程将消耗更多电量以提升分析能力';
+
+  @override
+  String get mobileTimeagoRightNow => '正在进行';
+
+  @override
+  String get mobileToggleGlyphAnnotations => '开启着法评注';
 
   @override
   String get mobileTooManyLoginAttempts => '尝试次数过多，请稍后重试。';
@@ -474,7 +753,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileTournamentCompleted => '已完成';
 
   @override
+  String get mobileTournamentFAQ => '竞技场锦标赛常见问题';
+
+  @override
   String get mobileTournamentJumpToMyPage => '跳转到我的页面';
+
+  @override
+  String get mobileUnlike => 'Stop liking';
+
+  @override
+  String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
   String mobileUnsupportedVariant(String param) {
@@ -482,7 +770,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get mobileUseSymmetricPieces => '使用对称的棋子';
+  String get mobileVariantNotSupported => 'This variant is not supported yet.';
 
   @override
   String get mobileViewGame => '查看对局';
@@ -497,10 +785,165 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileWatchTab => '观看';
 
   @override
-  String get mobileWeWillEmailYouCode => '我们将通过邮件向您发送用于登录的验证码。';
+  String get mobileWereSorryToSeeYouGo => '我们很遗憾看到您的离开。';
+
+  @override
+  String mobileWouldYouLikeToXInstead(String param) {
+    return '您是否想改为$param？';
+  }
 
   @override
   String get mobileYouCannotChallengeYourself => '您无法向自己发起挑战';
+
+  @override
+  String mobileNbFriendsOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 好友在线',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 已尝试',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbToReplay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 可重新尝试',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 小时后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 月后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 秒后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 周后',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 天前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 小时前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 分钟前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '剩余 $count 分钟',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 月前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 周前',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get activityActivity => '动态';
@@ -509,29 +952,14 @@ class AppLocalizationsZh extends AppLocalizations {
   String get activityHostedALiveStream => '主持了直播';
 
   @override
-  String activityRankedInSwissTournament(String param1, String param2) {
-    return '在 $param2 中排名第 #$param1 位';
-  }
-
-  @override
-  String get activitySignedUp => '注册了 lichess.org 账户';
+  String get activitySignedUp => '在lishogi.org上注册帐户';
 
   @override
   String activitySupportedNbMonths(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '该用户作为 $param2 已赞助 lichess.org 共 $count 个月',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityPracticedNbPositions(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '在 $param2 中解决了 $count 道习题',
+      other: '该用户已作为$param2赞助lishogi.org$count个月',
     );
     return '$_temp0';
   }
@@ -541,7 +969,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '解答了 $count 道谜题',
+      other: '解答了$count道训练题',
     );
     return '$_temp0';
   }
@@ -551,7 +979,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '下了 $count 盘 $param2 对局',
+      other: '下了$count局$param2棋',
     );
     return '$_temp0';
   }
@@ -561,7 +989,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在 $param2 中发布了 $count 条留言',
+      other: '在$param2发布$count条留言',
     );
     return '$_temp0';
   }
@@ -571,7 +999,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '走了 $count 步棋',
+      other: '下了 $count 手棋',
     );
     return '$_temp0';
   }
@@ -581,7 +1009,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在 $count 盘通讯棋中',
+      other: '在 $count 局通信棋局中',
     );
     return '$_temp0';
   }
@@ -591,17 +1019,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '完成了 $count 盘通讯棋',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompletedNbVariantGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '完成了 $count 盘 $param2 通讯棋',
+      other: '结束了$count盘通信棋',
     );
     return '$_temp0';
   }
@@ -611,7 +1029,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '新关注 $count 位棋手',
+      other: '开始关注$count个用户',
     );
     return '$_temp0';
   }
@@ -621,7 +1039,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '新增 $count 位关注者',
+      other: '新增$count个关注者',
     );
     return '$_temp0';
   }
@@ -631,7 +1049,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '主持了 $count 场车轮战',
+      other: '主持了$count场车轮战',
     );
     return '$_temp0';
   }
@@ -641,7 +1059,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '参与了 $count 场车轮战',
+      other: '参与了$count场车轮战',
     );
     return '$_temp0';
   }
@@ -651,7 +1069,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '创建了 $count 个新研习',
+      other: '创建了$count个新的研讨室',
     );
     return '$_temp0';
   }
@@ -661,27 +1079,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '参加了 $count 场竞技场锦标赛',
+      other: '参与了$count场锦标赛',
     );
     return '$_temp0';
   }
 
   @override
-  String activityRankedInTournament(int count, String param2, String param3, String param4) {
+  String activityRankedInTournament(int count, String param1, String param2, String param4) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在 $param4 中排名第 #$count 位（前 $param2%），对局数 $param3',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompetedInNbSwissTournaments(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '参加了 $count 场瑞士制锦标赛',
+      other: '在 $param4 里下了 $count 盘棋，排名第 $param1 位 (前 $param2%)',
     );
     return '$_temp0';
   }
@@ -691,226 +1099,142 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '加入了 $count 支团队',
+      other: '加入了 $count 个团队',
     );
     return '$_temp0';
   }
 
   @override
-  String get arenaArena => '竞技场';
+  String get arenaArena => 'Arena';
 
   @override
-  String get arenaArenaTournaments => '竞技场锦标赛';
+  String get arenaIsItRated => '锦标赛有积分吗？';
 
   @override
-  String get arenaIsItRated => '会影响等级分吗？';
+  String get arenaIsRated => '本锦标赛将会计分并影响您的排名。';
 
   @override
-  String get arenaWillBeNotified => '锦标赛开始时您会收到通知，所以请放心让此标签页保持闲置。';
+  String get arenaIsNotRated => '本锦标赛*不*计分，所以它*不*会影响您的排名。';
 
   @override
-  String get arenaIsRated => '本锦标赛为排位赛，会影响您的等级分。';
+  String get arenaSomeRated => '有些锦标赛是计分的并会影响您的排名。';
 
   @override
-  String get arenaIsNotRated => '本锦标赛为休闲赛，不会影响您的等级分。';
+  String get arenaHowAreScoresCalculated => '分数是如何计算的？';
 
   @override
-  String get arenaSomeRated => '部分锦标赛是排位赛，会影响您的等级分。';
+  String get arenaHowAreScoresCalculatedAnswer => '赢局的基础分数是2 分，平局的基础分数是1分，输局不得分。连续胜利两局将开始双倍计分，并以火焰图标作为提示。接下来的对局将继续双倍积分，直至出现负局。也就是说，在双倍计分的情况下一场赢局值 4 分，而一场平局值2分。输局仍然不得分。 \n\n例如两场胜利紧接着一场平局得 6 分： 2 + 2 + (2 x 1)。';
 
   @override
-  String get arenaHowAreScoresCalculated => '分数如何计算？';
+  String get arenaBerserk => '神速锦标赛';
 
   @override
-  String get arenaHowAreScoresCalculatedAnswer => '胜局基础得分为 2 分，和局为 1 分，负局不得分。\n如果您连续赢得两局对局，将开启双倍得分连胜，并用火焰图标表示。\n接下来的对局将继续获得双倍分数，直到您未能赢得对局为止。\n即，胜局得 4 分，和局得 2 分，负局仍不得分。\n\n例如，两场胜局后接一场和局将获得 6 分：2 + 2 + (2 x 1)';
+  String get arenaBerserkAnswer => '如果棋手在棋局开始时点击“神速”按钮，他／她将损失一半的时间，但战胜该局将多得1分。\n\n如果时限设置包括加秒，那么启动神速会导致神速方加秒被取消。(唯一的例外是1+2, 在这个情况下启动神速会把神速方的时限变为1+0)。\n\n在零局时的棋局， (如0+1、0+2等) 神速功能被禁用。\n\n只有在棋局中起码走过7步棋的情况下启动神速才有加分。';
 
   @override
-  String get arenaBerserk => '竞技场狂暴模式';
+  String get arenaHowIsTheWinnerDecided => '赢家是如何决定的？';
 
   @override
-  String get arenaBerserkAnswer => '当棋手在对局开始时点击狂暴按钮，他们将损失一半的棋钟时间，但胜局将额外获得 1 点锦标赛分数。\n\n在带有加时的时限设置中使用狂暴模式，也会取消加时（1+2 是例外，它变为 1+0）。\n\n初始时间为零的对局（0+1，0+2）无法使用狂暴模式。\n\n只有在对局中至少走满 7 步，狂暴模式才会授予额外分数。';
+  String get arenaHowIsTheWinnerDecidedAnswer => '在锦标赛时限结束时积分最多的玩家将成为获胜者。\n\n当两个或以上的玩家积分相同时，锦标赛将采取突破僵局制。';
 
   @override
-  String get arenaHowIsTheWinnerDecided => '获胜者如何决定？';
+  String get arenaHowDoesPairingWork => '棋手是怎么配对的？';
 
   @override
-  String get arenaHowIsTheWinnerDecidedAnswer => '在锦标赛设定的时限结束后，得分最高的棋手将被宣布为获胜者。\n\n当两名或多名棋手得分相同时，以锦标赛表现分作为破同分依据。';
-
-  @override
-  String get arenaHowArePlayersPaired => '棋手之间如何配对？';
-
-  @override
-  String get arenaHowDoesPairingWorkAnswer => '锦标赛开始时，棋手根据其等级分进行配对。\n一旦您结束一局对局，请返回锦标赛大厅：您将被与排名相近的棋手配对。这确保了最短的等待时间，但您可能不会遇到锦标赛中的所有其他棋手。\n快速对弈并返回大厅，以进行更多对局并赢得更多分数。';
+  String get arenaHowDoesPairingWorkAnswer => '在锦标赛开始时系统会根据棋手积分进行配对。当一局结束时请回到锦标赛主页。您会被与您锦标赛名次接近的棋手配对。这尽可降低棋手在主页的等待时间。然而您不一定会和锦标赛所有其他棋手下棋。\n\n为了下更多的棋局以得到更多的锦标赛积分请尽量快地下完每一盘棋并回到主页。';
 
   @override
   String get arenaHowDoesItEnd => '锦标赛如何结束？';
 
   @override
-  String get arenaHowDoesItEndAnswer => '锦标赛有一个倒计时时钟。当它归零时，锦标赛排名将冻结，并宣布获胜者。进行中的对局必须完成，但它们不计入锦标赛成绩。';
+  String get arenaHowDoesItEndAnswer => '锦标赛有倒计时。当它到零的时候锦标赛名次不再变动，赢家就确定了。此时未下完的棋局必须下完但这些棋局不计入锦标赛分数。';
 
   @override
   String get arenaOtherRules => '其他重要规则';
 
   @override
-  String get arenaThereIsACountdown => '您走第一步棋有时间限制。未在此时间内走棋将判您负于对手。';
+  String get arenaThereIsACountdown => '第一次移动有时间限制。规定时间内未能采取行动将会转由对手操作。';
 
   @override
-  String get arenaThisIsPrivate => '这是私人锦标赛';
+  String get arenaThisIsPrivate => '这是一个私人锦标赛';
 
   @override
   String arenaShareUrl(String param) {
-    return '分享此链接以允许他人加入：$param';
+    return '分享本链接让其他人加入本锦标赛：$param';
   }
 
   @override
-  String arenaDrawStreakStandard(String param) {
-    return '和棋连胜：当棋手在竞技场中连续和棋时，只有第一次和棋会获得分数，或者在标准对局中和棋步数超过 $param 步时才会得分。和棋连胜只能通过胜局来终结，负局或和局不能。';
+  String arenaDrawStreak(String param) {
+    return '连和场数：当棋手在竞技场中连续和棋时，只有第一次和棋会被计数，或是下着超过 $param 步的和局。连和场数只能被胜利打破，而不是输棋或和棋。';
   }
 
   @override
-  String get arenaDrawStreakVariants => '和棋对局需达到最短步数限制才能获得分数，此限制因变体而异。下表列出了各变体的阈值。';
+  String get arenaNoBerserkAllowed => '禁止使用狂战士弈法';
 
   @override
-  String get arenaVariant => '变体';
+  String get arenaNoArenaStreaks => '无连胜奖励';
 
   @override
-  String get arenaMinimumGameLength => '最短对局步数';
-
-  @override
-  String get arenaHistory => '竞技场历史记录';
-
-  @override
-  String get arenaNewTeamBattle => '新建团队战';
-
-  @override
-  String get arenaStartDate => '开始日期';
-
-  @override
-  String get arenaEntryConditions => '参赛条件';
-
-  @override
-  String get arenaCustomStartDate => '自定义开始日期';
-
-  @override
-  String get arenaCustomStartDateHelp => '使用您自己的本地时区。这将覆盖“锦标赛开始前等待时间”设置';
-
-  @override
-  String get arenaAllowBerserk => '允许狂暴模式';
-
-  @override
-  String get arenaAllowBerserkHelp => '允许棋手减半其棋钟时间以获得额外得分';
-
-  @override
-  String get arenaAllowChatHelp => '允许棋手在聊天室讨论';
-
-  @override
-  String get arenaArenaStreaks => '竞技场连胜';
-
-  @override
-  String get arenaArenaStreaksHelp => '在 2 场胜局后，连续胜局授予 4 分而非 2 分。';
-
-  @override
-  String get arenaNoBerserkAllowed => '禁止狂暴模式';
-
-  @override
-  String get arenaNoArenaStreaks => '无竞技场连胜';
-
-  @override
-  String get arenaAveragePerformance => '平均表现分';
+  String get arenaAveragePerformance => '平均表现';
 
   @override
   String get arenaAverageScore => '平均得分';
 
   @override
-  String get arenaMyTournaments => '我的锦标赛';
+  String get arenaHowManyPlayersCanJoin => 'How many players can join?';
 
   @override
-  String get arenaEditTournament => '编辑锦标赛';
-
-  @override
-  String get arenaEditTeamBattle => '编辑团队战';
-
-  @override
-  String get arenaDefenderLabel => '防守方：';
-
-  @override
-  String get arenaPickYourTeam => '请选择您的团队';
-
-  @override
-  String get arenaWhichTeamWillYouRepresentInThisBattle => '您将在此战中代表哪支团队？';
-
-  @override
-  String get arenaYouMustJoinOneOfTheseTeamsToParticipate => '您必须加入其中一支团队才能参与！';
-
-  @override
-  String get arenaCreated => '创建于';
-
-  @override
-  String get arenaRecentlyPlayed => '最近参与';
-
-  @override
-  String get arenaBestResults => '最佳成绩';
-
-  @override
-  String get arenaTournamentStats => '锦标赛统计';
-
-  @override
-  String get arenaRankAverageHelp => '您的排名平均值代表您在每场锦标赛中相对于总参赛人数的典型最终名次。\n这是衡量您在锦标赛中的排名表现，而非您的通用等级分。\n\n例如，排名平均值 3% 意味着您通常处于前 3% 的位置（例如在 1,000 名选手中排名第 30）。';
-
-  @override
-  String get arenaMedians => '中位数';
-
-  @override
-  String arenaAllAveragesAreX(String param) {
-    return '本页所有平均值均为 $param。';
+  String arenaHowManyPlayersCanJoinAnswerDefault(String param) {
+    return 'By default, a tournament of this format can be joined by $param players.';
   }
 
   @override
-  String get arenaTotal => '总计';
-
-  @override
-  String get arenaPointsAvg => '平均得分';
-
-  @override
-  String get arenaPointsSum => '总得分';
-
-  @override
-  String get arenaRankAvg => '平均排名';
-
-  @override
-  String get arenaTournamentWinners => '锦标赛获胜者';
-
-  @override
-  String get arenaTournamentShields => '锦标赛盾牌';
-
-  @override
-  String get arenaOnlyTitled => '仅限有头衔棋手';
-
-  @override
-  String get arenaOnlyTitledHelp => '需要官方头衔才能加入锦标赛';
-
-  @override
-  String get arenaTournamentPairingsAreNowClosed => '锦标赛配对现已关闭。';
-
-  @override
-  String get arenaBerserkRate => '狂暴率';
-
-  @override
-  String get arenaLeaguesAndStreamerBattles => '联赛和主播对战';
-
-  @override
-  String get arenaAllowBotAccounts => '允许机器人账户';
-
-  @override
-  String arenaAllowBotAccountsDescription(String param) {
-    return '允许<a href=\'$param\' target=\'_blank\'>机器人</a>加入锦标赛并使用其引擎对弈。这通常会劝退人类棋手。';
+  String arenaHowManyPlayersCanJoinAnswer(String param) {
+    return 'This tournament can be joined by $param players.';
   }
+
+  @override
+  String get arenaHowManyPlayersCanJoinDenied => 'After the tournament starts, players who are kicked out still count toward the total player limit.';
+
+  @override
+  String get arenaDefender => 'Defender';
+
+  @override
+  String get arenaBerserkHelp => 'Let players halve their clock time to gain an extra point';
+
+  @override
+  String get arenaStreaks => 'Streaks';
+
+  @override
+  String get arenaStreaksHelp => 'After 2 wins, consecutive wins grant 4 points instead of 2.';
+
+  @override
+  String get arenaBerserked => 'Berserk';
+
+  @override
+  String get arenaGoBerserk => 'GO BERSERK!';
+
+  @override
+  String get arenaHalfTheTime => 'Half the time';
+
+  @override
+  String get arenaFullMainTime => 'Full main time';
+
+  @override
+  String get arenaNoIncrement => 'no increment';
+
+  @override
+  String get arenaNoByoyomi => 'no byoyomi';
+
+  @override
+  String get arenaBonusPoint => 'bonus point';
 
   @override
   String arenaDrawingWithinNbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在前 $count 步内和棋，双方棋手均不得分。',
+      other: '前 $count 次移动玩家并不会获得任何积分。',
     );
     return '$_temp0';
   }
@@ -920,463 +1244,19 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '查看全部 $count 支团队',
+      other: '查看所有$count团队',
     );
     return '$_temp0';
   }
 
   @override
-  String get broadcastBroadcasts => '转播';
+  String get coachAlphabetical => 'Alphabetical';
 
   @override
-  String get broadcastMyBroadcasts => '我的转播';
+  String get contactContact => '联系';
 
   @override
-  String get broadcastLiveBroadcasts => '赛事转播';
-
-  @override
-  String get broadcastBroadcastCalendar => '转播日程表';
-
-  @override
-  String get broadcastNewBroadcast => '新建实况转播';
-
-  @override
-  String get broadcastSubscribedBroadcasts => '订阅的转播';
-
-  @override
-  String get broadcastAboutBroadcasts => '关于转播';
-
-  @override
-  String get broadcastHowToUseLichessBroadcasts => '如何使用 Lichess 转播。';
-
-  @override
-  String get broadcastTheNewRoundHelp => '新轮次将继承上一轮次的成员与贡献者。';
-
-  @override
-  String get broadcastAddRound => '添加轮次';
-
-  @override
-  String get broadcastOngoing => '进行中';
-
-  @override
-  String get broadcastUpcoming => '即将开始';
-
-  @override
-  String get broadcastRoundName => '轮次名称';
-
-  @override
-  String get broadcastTournamentName => '锦标赛名称';
-
-  @override
-  String get broadcastTournamentDescription => '锦标赛简短描述';
-
-  @override
-  String get broadcastFullDescription => '锦标赛完整描述';
-
-  @override
-  String broadcastFullDescriptionHelp(String param1, String param2) {
-    return '锦标赛的详细描述（可选）。可使用 $param1 格式。长度必须少于 $param2 个字符。';
-  }
-
-  @override
-  String get broadcastSourceSingleUrl => 'PGN 源文件链接';
-
-  @override
-  String get broadcastSourceUrlHelp => 'Lichess 将检查此链接以获取 PGN 更新。它必须能在互联网上公开访问。';
-
-  @override
-  String get broadcastSourceGameIds => '最多 64 个 Lichess 对局 ID，以空格分隔。';
-
-  @override
-  String broadcastStartDateTimeZone(String param) {
-    return '锦标赛本地时区的开始日期：$param';
-  }
-
-  @override
-  String get broadcastStartDateHelp => '如果您知道赛事开始时间（可选）';
-
-  @override
-  String get broadcastCurrentGameUrl => '当前对局链接';
-
-  @override
-  String get broadcastDownloadAllRounds => '下载所有轮次';
-
-  @override
-  String get broadcastShareThisBroadcastByUrl => '通过 URL 分享转播';
-
-  @override
-  String get broadcastDownloadPgn => '下载 PGN';
-
-  @override
-  String get broadcastResetRound => '重置此轮次';
-
-  @override
-  String get broadcastDeleteRound => '删除此轮次';
-
-  @override
-  String get broadcastPermanentlyDeleteRound => '永久删除此轮次及其所有对局？';
-
-  @override
-  String get broadcastDeleteAllGamesOfThisRound => '删除此轮次的所有对局。需要源文件处于活动状态才能重新创建它们。';
-
-  @override
-  String get broadcastEditRoundStudy => '编辑轮次研习';
-
-  @override
-  String get broadcastDeleteTournament => '删除此锦标赛';
-
-  @override
-  String get broadcastPermanentlyDeleteTournament => '永久删除该锦标赛，包括所有轮次和对局？';
-
-  @override
-  String get broadcastShowScores => '根据对局结果显示棋手得分';
-
-  @override
-  String get broadcastReplacePlayerTags => '可选：替换棋手姓名、等级分和头衔';
-
-  @override
-  String get broadcastFideFederations => 'FIDE 成员国/地区';
-
-  @override
-  String get broadcastTop10Rating => '前 10 名等级分';
-
-  @override
-  String get broadcastFidePlayers => 'FIDE 棋手';
-
-  @override
-  String get broadcastFidePlayerNotFound => '未找到 FIDE 棋手';
-
-  @override
-  String get broadcastFideProfile => 'FIDE 档案';
-
-  @override
-  String get broadcastFederation => '所属协会';
-
-  @override
-  String get broadcastAge => '年龄';
-
-  @override
-  String get broadcastUnrated => '无等级分';
-
-  @override
-  String get broadcastRecentTournaments => '近期锦标赛';
-
-  @override
-  String get broadcastOpenLichess => '在 Lichess 中打开';
-
-  @override
-  String get broadcastTeams => '团队';
-
-  @override
-  String get broadcastBoards => '棋盘';
-
-  @override
-  String get broadcastOverview => '概览';
-
-  @override
-  String get broadcastSubscribeTitle => '订阅以便在每个轮次开始时收到通知。您可以在账户设置中开启或关闭转播的铃声/推送通知。';
-
-  @override
-  String get broadcastUploadImage => '上传锦标赛图像';
-
-  @override
-  String get broadcastNoBoardsYet => '尚无棋盘。上传对局后，棋盘将在此显示。';
-
-  @override
-  String get broadcastNoPlayersYet => '尚无棋手。上传对局后，棋手将在此显示。';
-
-  @override
-  String broadcastBoardsCanBeLoaded(String param) {
-    return '可通过源文件或 $param 加载棋盘。';
-  }
-
-  @override
-  String broadcastStartsAfter(String param) {
-    return '在 $param 后开始';
-  }
-
-  @override
-  String get broadcastStartVerySoon => '转播即将开始。';
-
-  @override
-  String get broadcastNotYetStarted => '转播尚未开始。';
-
-  @override
-  String get broadcastOfficialWebsite => '官方网站';
-
-  @override
-  String get broadcastOfficialStandings => '官方排名';
-
-  @override
-  String get broadcastRegulations => '规定';
-
-  @override
-  String broadcastIframeHelp(String param) {
-    return '更多选项位于 $param';
-  }
-
-  @override
-  String get broadcastWebmastersPage => '站长页面';
-
-  @override
-  String get broadcastEmbedThisBroadcast => '将此转播嵌入您的网站';
-
-  @override
-  String get broadcastRatingDiff => '等级分差';
-
-  @override
-  String get broadcastGamesThisTournament => '本锦标赛对局';
-
-  @override
-  String get broadcastScore => '得分';
-
-  @override
-  String get broadcastStandingsDisclaimer => '数据统计基于赛事转播画面计算，可能与官方结果存在出入';
-
-  @override
-  String get broadcastAllTeams => '所有团队';
-
-  @override
-  String get broadcastTournamentFormat => '锦标赛赛制';
-
-  @override
-  String get broadcastTournamentLocation => '锦标赛地点';
-
-  @override
-  String get broadcastTopPlayers => '顶尖棋手';
-
-  @override
-  String get broadcastTimezone => '时区';
-
-  @override
-  String get broadcastFideRatingCategory => 'FIDE 等级分类别';
-
-  @override
-  String get broadcastOptionalDetails => '可选详细信息';
-
-  @override
-  String get broadcastPastBroadcasts => '往期转播';
-
-  @override
-  String get broadcastAllBroadcastsByMonth => '按月查看所有转播';
-
-  @override
-  String get broadcastBackToLiveMove => '返回实时着法';
-
-  @override
-  String get broadcastSinceHideResults => '由于您选择隐藏结果，为避免剧透，所有预览棋盘均为空。';
-
-  @override
-  String get broadcastLiveboard => '实时棋盘';
-
-  @override
-  String get broadcastCommunityBroadcast => '社区转播';
-
-  @override
-  String broadcastCreatedAndManagedBy(String param) {
-    return '由 $param 创建和管理。';
-  }
-
-  @override
-  String get broadcastMatchPoints => '赛事分数';
-
-  @override
-  String get broadcastGamePoints => '对局分数';
-
-  @override
-  String get broadcastMatches => '场次';
-
-  @override
-  String get broadcastMatchHistory => '赛事历史';
-
-  @override
-  String get broadcastTeamResults => '战队成绩';
-
-  @override
-  String broadcastTermsAutomaticallyTranslated(String param) {
-    return '以下词语将被自动翻译：$param。';
-  }
-
-  @override
-  String broadcastRoundX(String param) {
-    return '第 $param 轮';
-  }
-
-  @override
-  String get broadcastDefaultRoundNameHelp => '保留默认名称会将其自动翻译为其他语言。';
-
-  @override
-  String get broadcastOpenTournament => '公开组';
-
-  @override
-  String get broadcastWomenTournament => '女子组';
-
-  @override
-  String get broadcastMenTournament => '男子组';
-
-  @override
-  String get broadcastGirlsTournament => '女子组';
-
-  @override
-  String get broadcastBoysTournament => '男子组';
-
-  @override
-  String broadcastOpenUnderXAgeTournament(String param) {
-    return '公开U$param';
-  }
-
-  @override
-  String broadcastGirlsUnderXAgeTournament(String param) {
-    return '女子U$param';
-  }
-
-  @override
-  String broadcastBoysUnderXAgeTournament(String param) {
-    return '男子U$param';
-  }
-
-  @override
-  String get broadcastQuarterfinals => '四分之一决赛';
-
-  @override
-  String get broadcastSemifinals => '半决赛';
-
-  @override
-  String get broadcastFinals => '决赛';
-
-  @override
-  String get broadcastTiebreaks => '加赛';
-
-  @override
-  String broadcastGameX(String param) {
-    return '第 $param 局';
-  }
-
-  @override
-  String get broadcastKnockouts => '淘汰赛';
-
-  @override
-  String get broadcastPinPlayer => '固定棋手';
-
-  @override
-  String broadcastUnderXAgeTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String broadcastUnderXEloTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String get broadcastMentionPositionInChat => '在聊天中提及该局面';
-
-  @override
-  String broadcastNbBroadcasts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 转播',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String broadcastNbViewers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 名观众',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String challengeChallengesX(String param1) {
-    return '挑战：$param1';
-  }
-
-  @override
-  String get challengeChallengeToPlay => '发起挑战';
-
-  @override
-  String get challengeChallengeDeclined => '挑战已拒绝';
-
-  @override
-  String get challengeChallengeAccepted => '挑战已接受';
-
-  @override
-  String get challengeChallengeCanceled => '挑战已取消';
-
-  @override
-  String get challengeRegisterToSendChallenges => '请注册后再向此用户发送挑战';
-
-  @override
-  String challengeYouCannotChallengeX(String param) {
-    return '您不能挑战 $param';
-  }
-
-  @override
-  String challengeXDoesNotAcceptChallenges(String param) {
-    return '$param 不接受挑战';
-  }
-
-  @override
-  String challengeYourXRatingIsTooFarFromY(String param1, String param2) {
-    return '您的 $param1 等级分与 $param2 相差太远';
-  }
-
-  @override
-  String challengeCannotChallengeDueToProvisionalXRating(String param) {
-    return '由于您的 $param 等级分不稳定，无法发起挑战';
-  }
-
-  @override
-  String challengeXOnlyAcceptsChallengesFromFriends(String param) {
-    return '$param 只接受来自好友的挑战';
-  }
-
-  @override
-  String get challengeDeclineGeneric => '我目前不接受挑战';
-
-  @override
-  String get challengeDeclineLater => '我现在不方便对弈，请稍后再邀请';
-
-  @override
-  String get challengeDeclineTooFast => '这个时限对我来说太快了，请发起一个更慢的对局挑战';
-
-  @override
-  String get challengeDeclineTooSlow => '这个时限对我来说太慢了，请发起一个更快的对局挑战';
-
-  @override
-  String get challengeDeclineTimeControl => '我不接受此时限设置的挑战';
-
-  @override
-  String get challengeDeclineRated => '请向我发起排位挑战';
-
-  @override
-  String get challengeDeclineCasual => '请向我发起休闲挑战';
-
-  @override
-  String get challengeDeclineStandard => '我目前不接受变体挑战';
-
-  @override
-  String get challengeDeclineVariant => '我现在不愿意下这个变体';
-
-  @override
-  String get challengeDeclineNoBot => '我不接受来自机器人的挑战';
-
-  @override
-  String get challengeDeclineOnlyBot => '我只接受来自机器人的挑战';
-
-  @override
-  String get challengeInviteLichessUser => '或邀请一位 Lichess 用户：';
-
-  @override
-  String get contactContact => '联系我们';
-
-  @override
-  String get contactContactLichess => '联系 Lichess';
+  String get contactContactLishogi => '联系 Lishogi';
 
   @override
   String get coordinatesCoordinates => '坐标';
@@ -1385,70 +1265,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get coordinatesCoordinateTraining => '坐标训练';
 
   @override
-  String coordinatesAverageScoreAsWhiteX(String param) {
-    return '白方平均得分：$param';
+  String coordinatesAverageScoreAsXY(String param1, String param2) {
+    return '$param1方平均得分：$param2';
   }
 
   @override
-  String coordinatesAverageScoreAsBlackX(String param) {
-    return '黑方平均得分：$param';
-  }
+  String get coordinatesKnowingTheShogiBoard => '了解棋盘坐标是一门很重要的将棋技能：';
 
   @override
-  String get coordinatesKnowingTheChessBoard => '掌握国际象棋棋盘坐标是一项非常重要的技能，原因如下：';
+  String get coordinatesMostShogiCourses => '所有将棋课程和练习都使用某种将棋符号。你可以从日语课程和西方课程之间挑选。';
 
   @override
-  String get coordinatesMostChessCourses => '大多数国际象棋课程和练习都广泛使用代数记谱法。';
+  String get coordinatesTalkToYourShogiFriends => '这能让你更便捷地与棋友交谈，因为你们都懂这门“将棋语言”。';
 
   @override
-  String get coordinatesTalkToYourChessFriends => '这能让您与棋手交流更容易，因为你们都理解“国际象棋的语言”。';
+  String get coordinatesYouCanAnalyseAGameMoreEffectively => '快速识别格子可以高效的分析对局。';
 
   @override
-  String get coordinatesYouCanAnalyseAGameMoreEffectively => '如果您能快速识别坐标，就能更有效地分析对局。';
-
-  @override
-  String get coordinatesACoordinateAppears => '坐标将在棋盘上出现，您必须点击对应的棋格。';
-
-  @override
-  String get coordinatesASquareIsHighlightedExplanation => '棋格将在棋盘上高亮显示，您必须输入其坐标（例如“e4”）。';
-
-  @override
-  String get coordinatesYouHaveThirtySeconds => '您有 30 秒时间来尽可能多地正确匹配棋格！';
-
-  @override
-  String get coordinatesGoAsLongAsYouWant => '没有时间限制，尽情练习吧！';
-
-  @override
-  String get coordinatesShowCoordinates => '显示坐标';
-
-  @override
-  String get coordinatesShowCoordsOnAllSquares => '在每个棋格上显示坐标';
-
-  @override
-  String get coordinatesShowPieces => '显示棋子';
+  String get coordinatesASquareNameAppears => '棋盘中间出现格子的名称之后，您必须点击正确的格子。在30秒内认出尽可能多的格子！';
 
   @override
   String get coordinatesStartTraining => '开始训练';
 
   @override
-  String get coordinatesFindSquare => '寻找棋格';
-
-  @override
-  String get coordinatesNameSquare => '棋格坐标';
-
-  @override
-  String get coordinatesPracticeOnlySomeFilesAndRanks => '仅练习特定横线与纵线';
-
-  @override
-  String get coordinatesEnterTheCoordinate => '输入坐标';
-
-  @override
-  String coordinatesPressEnterToStart(String param) {
-    return '按 $param 开始';
-  }
-
-  @override
-  String get learnLearnChess => '学习国象';
+  String get learnLearnShogi => '学习将棋';
 
   @override
   String get learnByPlaying => '边学边玩！';
@@ -1462,145 +1302,223 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learnResetMyProgress => '重置我的进度';
 
   @override
-  String get learnYouWillLoseAllYourProgress => '您将丢失所有进度！';
+  String get learnYouWillLoseAllYourProgress => '您的进度将被清空！';
 
   @override
-  String get learnPlay => '开始玩！';
+  String get learnPlay => '开始吧！';
 
   @override
-  String get learnChessPieces => '棋子';
+  String get learnShogiPieces => '将棋棋驹';
 
   @override
-  String get learnTheRook => '车';
+  String get learnTheIntroduction => '入门';
 
   @override
-  String get learnItMovesInStraightLines => '它沿直线移动';
+  String get learnIntroBasics => '让我们学习基础知识。';
 
   @override
-  String get learnRookIntro => '车是威力强大的棋子。准备好指挥它了吗？';
+  String get learnIntroIntro => '将棋之旅由此展开。';
 
   @override
-  String get learnRookGoal => '点击车\n将它移动到星星上！';
+  String get learnClickHereAfterYouveChosen => '在您选择了您喜欢的棋子设计后，点击此处。';
+
+  @override
+  String get learnChoosePieceDesign => '为了确保您能分辨棋子，请做好棋子设定。\n点击右上方的齿轮或您的用户名，再点击棋子设定。';
+
+  @override
+  String get learnPromotionZone => '在己方棋子出入敌阵（靠近对手的三段）时，可以选择是否升变。';
+
+  @override
+  String get learnSenteGoesFirst => '将棋先行方称先手，后行方称后手。先手有时用黑色表示，而后手则用白色。请作为先手下一步棋以继续。';
+
+  @override
+  String get learnIntroCompleteTwo => '你已经学会不少基础知识了！接下来我们一起学习棋子的移动方法。';
+
+  @override
+  String get learnTheRook => '飞车';
+
+  @override
+  String get learnItMovesInStraightLines => '走直线';
+
+  @override
+  String get learnRookIntro => '飞车很强大，你准备好掌握它了吗？';
+
+  @override
+  String get learnRookGoal => '点击飞车将它移动到星星上！';
+
+  @override
+  String get learnGrabAllTheStarsRemember => '吃掉所有的星星！记得看看棋盘之外。';
+
+  @override
+  String get learnRookPromotion => '飛車升变成龍王。别忘了走出升变区时也可以升变。';
+
+  @override
+  String get learnRookSummary => '飛車可以向上下左右随意移动。';
+
+  @override
+  String get learnDragonSummaryTwo => '成龙既可以像未升变的飞车一样移动，也可以斜向走一格，这使它加强了不少。';
 
   @override
   String get learnGrabAllTheStars => '吃掉所有的星星！';
 
   @override
-  String get learnTheFewerMoves => '移动的次数越少，\n获得的分数越高！';
+  String get learnTheFewerMoves => '移动的次数越少，获得的分数越多！';
 
   @override
-  String get learnUseTwoRooks => '使用双车，\n加快速度！';
+  String get learnRookComplete => '恭喜！你已经学会了如何运用飞车。';
 
   @override
-  String get learnRookComplete => '恭喜！您已成功掌握了车。';
+  String get learnTheBishop => '角行';
 
   @override
-  String get learnTheBishop => '象';
+  String get learnItMovesDiagonally => '它沿对角线方向移动';
 
   @override
-  String get learnItMovesDiagonally => '它沿斜线移动';
+  String get learnBishopIntro => '接下来我们学习如何移动角行！';
 
   @override
-  String get learnBishopIntro => '接下来我们将学习如何操纵象！';
+  String get learnEhThereIsNoPiece => '怎么回事？棋盘上怎么一枚棋子都没有？你看棋盘外面是什么——一枚角行！对面被你吃掉的棋子最后都会放在这里。你可以把它打回到棋盘里，然后像之前一样，吃掉所有星星。';
 
   @override
-  String get learnYouNeedBothBishops => '一个白格象，\n一个黑格象，\n两者您都需要！';
+  String get learnBishopPromotion => '角行升变后更强，变成叫“龍馬”的子。';
 
   @override
-  String get learnBishopComplete => '恭喜！您可以指挥象了。';
+  String get learnBishopSummary => '角行可以随意斜向移动。';
 
   @override
-  String get learnTheQueen => '后';
+  String get learnHorseSummary => '龍馬可以像没变的角行走，但也可以向上下左右走一格。';
 
   @override
-  String get learnQueenCombinesRookAndBishop => '后 = 车 + 象';
+  String get learnBishopComplete => '恭喜！你已经成功学会了如何运用角行！';
 
   @override
-  String get learnQueenIntro => '最强大的棋子登场。女皇陛下——后！';
-
-  @override
-  String get learnQueenComplete => '恭喜！后对您已无秘密可言。';
-
-  @override
-  String get learnTheKing => '王';
+  String get learnTheKing => '王将';
 
   @override
   String get learnTheMostImportantPiece => '最重要的棋子';
 
   @override
-  String get learnKingIntro => '您就是王。若您在战斗中倒下，对局就输了。';
+  String get learnKingIntro => '您是国王。若在战斗中阵亡，本场游戏就输了。';
 
   @override
-  String get learnTheKingIsSlow => '王移动缓慢';
+  String get learnTheKingIsSlow => '玉将相当慢。';
 
   @override
-  String get learnLastOne => '最后一关！';
+  String get learnKingSummary => '玉将可以向任何方向走，但只能走一格。';
 
   @override
-  String get learnKingComplete => '您现在已是位合格的指挥官啦！';
+  String get learnKingComplete => '您会掌控统帅者了！';
 
   @override
-  String get learnTheKnight => '马';
+  String get learnTheKnight => '桂马';
 
   @override
-  String get learnItMovesInAnLShape => '它沿 L 字形移动';
+  String get learnItMovesInAnLShape => '他向 L 形走，但只向前！';
 
   @override
-  String get learnKnightIntro => '这里有个挑战等着您。马…是一种难以捉摸的棋子。';
+  String get learnKnightIntro => '给您一个挑战。桂馬是个。。。棘手的子。';
 
   @override
-  String get learnKnightsHaveAFancyWay => '马以华丽的方式四处跳动！';
+  String get learnKnightsHaveAFancyWay => '桂馬的跳动方是华丽的。';
 
   @override
-  String get learnKnightsCanJumpOverObstacles => '马可以跳过障碍！\n逃脱并征服所有星星！';
+  String get learnKnightSummary => '桂馬可以像 L 形向前跳，但只能向两格后一格左右。它的移动也不被其它子限制——它就会跳过它们。';
 
   @override
-  String get learnKnightComplete => '恭喜！您已是位专业的驯马师啦。';
+  String get learnPknightSummary => '成桂的走法跟桂馬一点都不相同，但您可以注意到它像金将行走一样，所以确保您充分了解金将。';
 
   @override
-  String get learnThePawn => '兵';
+  String get learnKnightPromotion => '桂馬也可以升变。它的走法升变后有大变化，所以请注意。';
 
   @override
-  String get learnItMovesForwardOnly => '它只能向前移动';
+  String get learnKnightComplete => '恭喜！您已掌握了马。';
 
   @override
-  String get learnPawnIntro => '兵很弱小，但它们蕴含着巨大的潜力。';
+  String get learnThePawn => '步兵';
 
   @override
-  String get learnPawnsMoveOneSquareOnly => '兵一次只能走一格。\n但当它们到达棋盘的另一端时，会升变成更强的棋子！';
+  String get learnItMovesForwardOnly => '前进！';
 
   @override
-  String get learnMostOfTheTimePromotingToAQueenIsBest => '大多数时候升变为后是最好的。\n但有时升变为马会很管用！';
+  String get learnPawnIntro => '步兵很弱小，但是潜力无限。';
 
   @override
-  String get learnPawnsMoveForward => '兵向前直行，\n但斜着吃子！';
+  String get learnPawnsMoveOneSquareOnly => '步兵可以向前走一步，他们同样方式吃子。';
 
   @override
-  String get learnCaptureThenPromote => '吃子，然后升变！';
+  String get learnPawnPromotion => '步兵也可以升变，升变后的移动方式和金将相同。';
 
   @override
-  String get learnUseAllThePawns => '使用所有的兵！\n无需升变。';
+  String get learnPawnComplete => '恭喜！步兵对你来说已没有问题了。';
 
   @override
-  String get learnAPawnOnTheSecondRank => '位于第二横线的兵可以一次移动两格！';
+  String get learnPawnSummary => '步兵倒是很好理解，勇往直前。';
 
   @override
-  String get learnGrabAllTheStarsNoNeedToPromote => '获取所有星星！\n无需升变。';
+  String get learnTokinSummary => '这种移动方式你应该已经很熟悉了。';
 
   @override
-  String get learnPawnComplete => '恭喜！兵对您已无秘密可言。';
+  String get learnTheLance => '香车';
 
   @override
-  String get learnPawnPromotion => '兵升变';
+  String get learnItMovesStraightForward => '只能前行。';
 
   @override
-  String get learnYourPawnReachedTheEndOfTheBoard => '您的兵到达了棋盘底线！';
+  String get learnLanceIntro => '明智地运用它。';
 
   @override
-  String get learnItNowPromotesToAStrongerPiece => '现在它将升变为一个更强的棋子。';
+  String get learnLancesAreStraighforward => '一个劲往前走就是了，对你来说应该没什么难度。';
 
   @override
-  String get learnSelectThePieceYouWant => '请选择您想要升变为的棋子。';
+  String get learnLancePromotion => '香車升变后移动方法不一样，但您已经见过——与金将相同。';
+
+  @override
+  String get learnLanceSummary => '向前走，这很容易。';
+
+  @override
+  String get learnPlanceSummaryTwo => '成香（升变之后的香车）的行动方式与金将如出一辙。';
+
+  @override
+  String get learnLanceComplete => '太棒了！';
+
+  @override
+  String get learnTheGold => '金将';
+
+  @override
+  String get learnItMovesInAnyDirectionExceptDiagonallyBack => '除了斜后方，金将可以向任何方向移动一格。';
+
+  @override
+  String get learnGoldIntro => '金将的移动方式可能没法一下子记住，但是肯定难不倒你。';
+
+  @override
+  String get learnGoldDoesntPromote => '金将和玉将没法升变。';
+
+  @override
+  String get learnGoldSummary => '试着记住这些移动方法，许多移动方法在升变后有相同的移动方法。';
+
+  @override
+  String get learnGoldComplete => '恭喜！您做到了。';
+
+  @override
+  String get learnTheSilver => '银将';
+
+  @override
+  String get learnItMovesEitherForwardOrDiagonallyBack => '银将可以向前或向斜后方移动。';
+
+  @override
+  String get learnSilverIntro => '又一个不按常理移动的棋子，不过这是最后一个了。真的！';
+
+  @override
+  String get learnSilverPromotion => '银将升变后的移动方法与金将相同。';
+
+  @override
+  String get learnSilverSummary => '只要稍事联系，你肯定能记住这些移动方法。';
+
+  @override
+  String get learnPsilverSummary => '跟金将一样，这种移动方法以后会很常见。';
+
+  @override
+  String get learnSilverComplete => '恭喜！';
 
   @override
   String get learnFundamentals => '基础';
@@ -1612,373 +1530,341 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learnTakeTheEnemyPieces => '吃掉对方的棋子';
 
   @override
-  String get learnCaptureIntro => '找出对方未被保护的棋子，并吃掉它们！';
+  String get learnCaptureIntro => '寻找对方没有保护的棋子并吃掉它们。';
 
   @override
-  String get learnTakeTheBlackPieces => '吃掉黑方的棋子！';
+  String get learnTakeTheEnemyPiecesAndDontLoseYours => '吃掉对面的所有棋子！\n也千万别被对面吃掉。';
 
   @override
-  String get learnTakeTheBlackPiecesAndDontLoseYours => '吃掉黑棋，\n保住白棋！';
+  String get learnCaptureComplete => '恭喜！你已经学会使用将棋驹进行对局了！';
 
   @override
-  String get learnCaptureComplete => '恭喜！您知道如何用棋子战斗了！';
+  String get learnPieceDrops => '打入';
+
+  @override
+  String get learnReuseCapturedPieces => '把吃掉的棋子利用起来！';
+
+  @override
+  String get learnDropIntro => '跟以前一样，对面的子都吃掉，同时别被对面吃掉！';
+
+  @override
+  String get learnCapturedPiecesCanBeDropped => '你吃掉的棋子可以在你的回合被打回棋盘！';
+
+  @override
+  String get learnDropLimitations => '不能把棋子打在另一个子上，或者是把其打到无法行动的位置。被打到敌阵的棋子不能直接升变。\n把对面吃光！';
+
+  @override
+  String get learnYouCannotHaveTwoUnpromotedPawns => '同一行里不能同时存在两个未升变的步兵。';
 
   @override
   String get learnProtection => '保护';
 
   @override
-  String get learnKeepYourPiecesSafe => '确保己方棋子安全';
+  String get learnKeepYourPiecesSafe => '确保您的棋子安全';
 
   @override
-  String get learnProtectionIntro => '找出对方正在攻击的棋子，并保护它们！';
+  String get learnProtectionIntro => '请找到被对手威胁的棋子并保护它们。';
 
   @override
-  String get learnProtectionComplete => '恭喜！没有丢失的棋子就是您赢得的棋子！';
+  String get learnProtectionComplete => '恭喜！每一个您因为保护而没有失去的棋子等同于一个您吃到的棋子。';
 
   @override
-  String get learnEscape => '您正被攻击！\n避开威胁！';
+  String get learnEscape => '您的棋子有被吃掉的危险。请移开受到威胁的棋子。';
 
   @override
-  String get learnNoEscape => '无法避开，\n但您可以防守！';
+  String get learnNoEscape => '您的棋子无法逃脱,\n但是可以用别的棋子去保护。';
 
   @override
-  String get learnDontLetThemTakeAnyUndefendedPiece => '别让对方吃掉，\n任何无保护的棋子！';
+  String get learnMakeSureAllSafe => '保护好你的棋子！';
 
   @override
-  String get learnCombat => '攻防';
+  String get learnDontForgetYouCanDropToDefend => '别忘了，你可以通过把棋子打入场内来防守！';
 
   @override
-  String get learnCaptureAndDefendPieces => '吃子与保护';
-
-  @override
-  String get learnCombatIntro => '优秀的战士懂得攻守兼备！';
-
-  @override
-  String get learnCombatComplete => '恭喜！您知道如何用棋子战斗了！';
+  String get learnDontLetThemTakeAnyUndefendedPiece => '请不要让敌方吃掉\n任何不受保护的棋子。';
 
   @override
   String get learnCheckInOne => '一步将';
 
   @override
-  String get learnAttackTheOpponentsKing => '攻击对方的王';
+  String get learnAttackTheOpponentsKing => '攻击对手的王';
 
   @override
-  String get learnCheckInOneIntro => '要将军对方，就得攻击对方的王。他们必须应将！';
+  String get learnCheckInOneIntro => '攻击对手的王是将军。对方必须应将。';
 
   @override
-  String get learnCheckInOneGoal => '一步之内，\n瞄准对方的王！';
+  String get learnCheckInOneGoal => '向对手的王\n一步将！';
 
   @override
-  String get learnCheckInOneComplete => '恭喜！您将军了对方，迫使他们应将！';
+  String get learnCheckInOneComplete => '恭喜！您成功地将对手将军，迫使对方应将。';
 
   @override
   String get learnOutOfCheck => '应将';
 
   @override
-  String get learnDefendYourKing => '保护您的王';
+  String get learnDefendYourKing => '保护己方王将';
 
   @override
-  String get learnOutOfCheckIntro => '您被将军了！您必须逃跑或应将。';
+  String get learnOutOfCheckIntro => '您被将军了。您必须将王移开或用其他棋子来阻挡将军。';
 
   @override
-  String get learnEscapeWithTheKing => '请将王移开！';
+  String get learnIfYourKingIsAttacked => '如果王将（玉将）被攻击，你就必须得优先解除它受到的威胁。';
 
   @override
-  String get learnTheKingCannotEscapeButBlock => '王无法逃跑，\n但您可以挡住攻击！';
+  String get learnEscapeWithTheKing => '请将王将移开！';
 
   @override
-  String get learnYouCanGetOutOfCheckByTaking => '您可以通过吃掉攻击的棋子来应将。';
+  String get learnTheKingCannotEscapeButBlock => '王将无法移开，但您可以用其他棋子来阻挡将军。';
 
   @override
-  String get learnThisKnightIsCheckingThroughYourDefenses => '这匹马正穿过您的防线对您将军！';
+  String get learnYouCanGetOutOfCheckByTaking => '可以通过吃掉攻击王将的敌子来应将。';
 
   @override
-  String get learnEscapeOrBlock => '请将王移开或应将！';
+  String get learnGetOutOfCheck => '应将！';
 
   @override
-  String get learnOutOfCheckComplete => '恭喜！您的王永远不会被吃掉，确保您能应将！';
+  String get learnWatchOutForYourOpponentsReply => '注意观察你对手的行动！';
 
   @override
-  String get learnMateInOne => '一步杀';
+  String get learnOutOfCheckComplete => '恭喜！王将绝不能被吃掉，一定要保护好它！';
 
   @override
-  String get learnDefeatTheOpponentsKing => '击败对方的王';
+  String get learnMateInOne => '一步诘';
 
   @override
-  String get learnMateInOneIntro => '当对方无法应将时，您就赢了。';
+  String get learnDefeatTheOpponentsKing => '将死敌玉';
 
   @override
-  String get learnAttackYourOpponentsKing => '以无法被应将的方式，\n攻击对方的王！';
+  String get learnMateInOneIntro => '对手无法应将时，你就赢下了这局。';
 
   @override
-  String get learnMateInOneComplete => '恭喜！这就是您赢得国际象棋对局的方式！';
+  String get learnToWinInShogi => '要赢下一局将棋，就要将死对面的王将。这在日语里被叫做「詰め」。';
 
   @override
-  String get learnIntermediate => '进阶';
+  String get learnDropsCommonDeliverMate => '打入是很常见的将军方式。';
 
   @override
-  String get learnBoardSetup => '棋盘布置';
+  String get learnAttackYourOpponentsKing => '请对敌玉进行将军使得对方无法应将。';
 
   @override
-  String get learnHowTheGameStarts => '对局如何开始';
+  String get learnChooseYourPieceCarefully => '小心选择你的棋子！';
 
   @override
-  String get learnBoardSetupIntro => '两军对峙，准备战斗';
+  String get learnMateWithADroppedPawnIs => '在打入步兵的当下将死对方（打步诘，「打ち歩詰め」）在真实对局中是犯规的！';
 
   @override
-  String get learnThisIsTheInitialPosition => '这是每盘国际象棋对局的起始局面！\n走任意一步以继续。';
+  String get learnMateWithAPushedPawnIs => '而移动步兵造成将死就没问题了。';
 
   @override
-  String get learnFirstPlaceTheRooks => '首先是车！\n放在棋盘角落里';
+  String get learnMateInOneComplete => '恭喜！这就是将棋赢局的方法！';
 
   @override
-  String get learnThenPlaceTheKnights => '然后是马！\n放在车的内侧';
+  String get learnIntermediate => '中级';
 
   @override
-  String get learnPlaceTheBishops => '接下来是象！\n放在马的内侧';
+  String get learnBoardSetup => '序盘';
 
   @override
-  String get learnPlaceTheQueen => '其次是后！\n黑后在黑格，白后在白格';
+  String get learnHowTheGameStarts => '棋局是怎么开始的';
 
   @override
-  String get learnPlaceTheKing => '最后是王！\n放在后的旁边';
+  String get learnBoardSetupIntro => '两军对峙，准备战斗。';
 
   @override
-  String get learnPawnsFormTheFrontLine => '兵构成前线，\n请走任意棋子继续';
+  String get learnThisIsTheInitialPosition => '这是每一盘将棋开局时的棋子摆法。\n请移动任意棋驹以继续。';
 
   @override
-  String get learnBoardSetupComplete => '恭喜！您知道如何布置棋盘了。';
+  String get learnFirstPlaceTheKing => '摆放棋子有两种传统顺序。这里演示的是职业棋手最为常用的大桥流。首先，把王将放到最后一排的最中间位置。\n';
 
   @override
-  String get learnCastling => '王车易位';
+  String get learnDropAGold => '在王将左侧摆放一枚金将，然后在右侧也同样摆放一枚金将。';
 
   @override
-  String get learnEnPassant => '吃过路兵';
+  String get learnThenPlaceASilver => '然后在左侧的金将外摆放银将，右侧同理。';
 
   @override
-  String get learnTheSpecialKingMove => '王的特殊走法';
+  String get learnDropTheKnights => '按照之前的方式，摆放桂马。你的对手会使用伊藤流继续摆放棋子。';
 
   @override
-  String get learnCastlingIntro => '将您的王带到安全地带，并调动您的车用于进攻！';
+  String get learnDropTheLances => '接下来摆放香车。你的对手在摆放香车之前会从左至右依次摆放步兵。这就是伊藤流。';
 
   @override
-  String get learnCastleKingSide => '请将您的王移动两格\n进行王翼易位！';
+  String get learnPlaceTheBishopThenRook => '把角行放在左边的桂马之前，然后把飞车放在右边的桂马之前。当然了，在真实的对局中，不用和对手同步摆放棋子。';
 
   @override
-  String get learnCastleQueenSide => '请将您的王移动两格\n进行后翼易位！';
+  String get learnPlaceThePawns => '最后，在第三行上，用同样的方法摆放步兵。这些圆圈会指示你。';
 
   @override
-  String get learnTheKnightIsInTheWay => '马挡在路上！\n移开它，然后进行王翼易位。';
+  String get learnPushingThe3rdPawn => '打开第三行、为角行清开道路是最常见的初手。打出这一步来继续。';
 
   @override
-  String get learnCastleKingSideMovePiecesFirst => '进行王翼易位！\n您需要先移开其他棋子。';
+  String get learnBoardSetupComplete => '恭喜！您已经了解如何摆棋子。';
 
   @override
-  String get learnCastleQueenSideMovePiecesFirst => '进行后翼易位！\n您需要先移开其他棋子。';
+  String get learnRepetition => '千日手';
 
   @override
-  String get learnYouCannotCastleIfMoved => '如果王或车已经移动过，\n您就不能易位啦。';
+  String get learnFourfoldRepetitionIsADrawExcept => '同样手法循环四次将被视为平局，除非……';
 
   @override
-  String get learnYouCannotCastleIfAttacked => '如果王在移动路径上被攻击，您就不能易位。\n请先挡住将军，然后易位！';
+  String get learnRepetitionIntro => '四次重复是平局，而四次重复王手则会被判负。';
 
   @override
-  String get learnFindAWayToCastleKingSide => '请设法进行王翼易位！';
+  String get learnIfTheSamePositionOccurs => '在将棋中，如果双方以同样的着法重复四次，则自动被判为和局。这种情况叫千日手。接下来请下出不犯规的一着。';
 
   @override
-  String get learnFindAWayToCastleQueenSide => '请设法进行后翼易位！';
+  String get learnPerpetualCheckIsALoss => '但是，如果以重复的着法打出四次王手，则打出王手的一方会被判负。可你的对手却不知道！接下来请下出不犯规的一着。';
 
   @override
-  String get learnCastlingComplete => '恭喜！在对局中，您几乎总是应该进行易位。';
+  String get learnBoardFlippedFindBestMove => '现在棋盘转过来了，最好的一步应该怎么走呢？';
 
   @override
-  String get learnTheSpecialPawnMove => '兵的特殊走法';
+  String get learnRepetitionComplete => '“王手千日手”判负是为了防止有人通过千日手强制和棋。';
 
   @override
-  String get learnEnPassantIntro => '当对方的兵移动了两格时，您可以像它只移动了一格那样吃掉它。';
-
-  @override
-  String get learnBlackJustMovedThePawnByTwoSquares => '黑方刚刚将兵移动了两格！\n请吃过路兵。';
-
-  @override
-  String get learnEnPassantOnlyWorksImmediately => '吃过路兵仅在对方刚移动兵之后立即有效。';
-
-  @override
-  String get learnEnPassantOnlyWorksOnFifthRank => '只有当您的兵位于第 5 横线时，吃过路兵才有效。';
-
-  @override
-  String get learnTakeAllThePawnsEnPassant => '通过吃过路兵吃掉所有敌兵！';
-
-  @override
-  String get learnEnPassantComplete => '恭喜！您已经学会吃过路兵。';
-
-  @override
-  String get learnStalemate => '逼和';
-
-  @override
-  String get learnTheGameIsADraw => '对局为和棋';
-
-  @override
-  String get learnStalemateIntro => '当一方未被将军且没有合法着法可走时，即为逼和。\n对局和棋：无人获胜，无人落败。';
-
-  @override
-  String get learnStalemateGoal => '达成黑方逼和：\n- 黑方无处可走\n- 且没有将军';
-
-  @override
-  String get learnStalemateComplete => '恭喜！逼和总比被将杀好！';
-
-  @override
-  String get learnAdvanced => '高级';
+  String get learnAdvanced => '进阶';
 
   @override
   String get learnPieceValue => '子力价值';
 
   @override
-  String get learnEvaluatePieceStrength => '评估棋子价值';
+  String get learnEvaluatePieceStrength => '对子力进行估值';
 
   @override
-  String get learnPieceValueIntro => '机动性高的棋子价值更高！\n后 = 9 分\n车 = 5 分\n象 = 3 分\n马 = 3 分\n兵 = 1 分\n王是无价的！失去它就意味着输掉对局。';
+  String get learnPieceValueIntroNew => '高机动性的棋子更有价值。\n王将的价值是无法度量的！丢掉王将就等于丢掉一局。';
 
   @override
-  String get learnQueenOverBishop => '吃掉价值最高的棋子！\n后 > 象';
+  String get learnPawnsAreTheLeastValuable => '步兵是价值最低的棋子，其次是香车，而桂马的价值要更高一些。\n接下来吃掉最有价值的棋子。';
 
   @override
-  String get learnPieceValueExchange => '吃掉价值最高的棋子！\n但请不要用高价值棋子兑换低价值棋子。';
+  String get learnKnightSilverGold => '桂马<银将<金将\n吃掉最有价值的棋子，但小心别被对面吃掉。';
 
   @override
-  String get learnPieceValueLegal => '吃掉价值最高的棋子！\n请确保您的着法是合法的！';
+  String get learnGoldBishopRook => '金将<角行<飞车\n吃掉最有价值的棋子。';
 
   @override
-  String get learnTakeThePieceWithTheHighestValue => '吃掉价值最高的棋子！';
+  String get learnTakeAllThePiecesStartingFromTheMost => '按照价值从高到低的顺序，吃掉场上所有棋子！';
 
   @override
-  String get learnPieceValueComplete => '恭喜！您知道了子力价值！\n后 = 9 分\n车 = 5 分\n象 = 3 分\n马 = 3 分\n兵 = 1 分';
+  String get learnAnExchangeIs => '用己方的棋子为代价吃掉对方的棋子，称为交换。用银将换飞车和用金将换桂马，哪个比较合算？';
 
   @override
-  String get learnCheckInTwo => '两步将';
+  String get learnTheOpponentJustGaveAway => '对手白送了你一枚大驹！你要吃掉吗？';
 
   @override
-  String get learnTwoMovesToGiveCheck => '两步棋将军对方';
+  String get learnYourKingsValueIsInfinite => '跟飞车比起来，王将可重要得多。接下来怎么走比较好呢？';
 
   @override
-  String get learnCheckInTwoIntro => '找出正确的两步棋组合，来将军对方的王！';
+  String get learnTwoGeneralsAreBetter => '两枚金驹加起来的价值可能会超过一枚大驹。而香车和桂马加起来也可能比一枚金驹更有用。想办法用一枚角行吃下对手的两枚金驹。';
 
   @override
-  String get learnCheckInTwoGoal => '两步之内威胁对方的王！';
+  String get learnRememberWhichPieceIsTheMostValuable => '你还记得价值最高的是哪枚棋子吗？';
 
   @override
-  String get learnCheckInTwoComplete => '恭喜！您将军了对方，迫使他们保护自己的王！';
+  String get learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined => '王将自己的价值比其他所有棋驹加起来都高。牺牲自己的棋子来攻击对方王将也是可以接受的。但同时要注意保护好自己的王将！';
 
   @override
-  String get learnWhatNext => '接下来呢？';
+  String get learnWhatNext => '下一步';
 
   @override
-  String get learnYouKnowHowToPlayChess => '您已经学会如何下国际象棋了，恭喜！您想成为更强的棋手吗？';
+  String get learnYouKnowHowToPlayShogi => '恭喜！你已经学会下将棋了！你还想更精进一步吗？';
 
   @override
   String get learnRegister => '注册';
 
   @override
-  String get learnGetAFreeLichessAccount => '获取免费的 Lichess 账户';
+  String get learnGetAFreeLishogiAccount => '创建一个免费的 Lishogi 账户';
 
   @override
-  String get learnPractice => '练习';
+  String get learnExerciseYourTacticalSkills => '磨砺你的棋艺';
 
   @override
-  String get learnLearnCommonChessPositions => '学习常见的国际象棋局面';
+  String get learnShogiResources => '将棋资料';
 
   @override
-  String get learnPuzzles => '谜题';
+  String get learnCuratedShogiResources => '我们用心整理的将棋资料';
 
   @override
-  String get learnExerciseYourTacticalSkills => '锻炼您的战术技巧';
+  String get learnPlayPeople => '对战棋手';
 
   @override
-  String get learnVideos => '视频';
+  String get learnOpponentsFromAroundTheWorld => '世界各地的对手';
 
   @override
-  String get learnWatchInstructiveChessVideos => '观看有教学意义的国际象棋视频';
+  String get learnPlayMachine => '对战电脑';
 
   @override
-  String get learnPlayPeople => '与他人对弈';
-
-  @override
-  String get learnOpponentsFromAroundTheWorld => '来自世界各地的棋手';
-
-  @override
-  String get learnPlayMachine => '与电脑对弈';
-
-  @override
-  String get learnTestYourSkillsWithTheComputer => '和不同等级的电脑对弈';
+  String get learnTestYourSkillsWithTheComputer => '测试一下自己的棋艺';
 
   @override
   String get learnLetsGo => '开始！';
 
   @override
   String learnStageX(String param) {
-    return '阶段 $param';
+    return '阶段$param';
   }
 
   @override
-  String get learnAwesome => '太棒了！';
+  String get learnAwesome => '真不错！';
 
   @override
-  String get learnExcellent => '优秀！';
+  String get learnExcellent => '非常好！';
 
   @override
-  String get learnGreatJob => '做得好！';
+  String get learnGreatJob => '干的好！';
 
   @override
   String get learnPerfect => '完美！';
 
   @override
-  String get learnOutstanding => '出类拔萃！';
+  String get learnOutstanding => '优秀！';
 
   @override
-  String get learnWayToGo => '干得漂亮！';
+  String get learnWayToGo => '太棒了！';
 
   @override
-  String get learnYesYesYes => '好，好，非常好！';
+  String get learnYesYesYes => '这样才对！';
 
   @override
-  String get learnYoureGoodAtThis => '您很有潜力！';
+  String get learnYoureGoodAtThis => '你就是这块料！';
 
   @override
-  String get learnNailedIt => '漂亮！';
+  String get learnNailedIt => '正确！';
 
   @override
-  String get learnRightOn => '完全正确！';
+  String get learnRightOn => '好极了！';
 
   @override
   String learnStageXComplete(String param) {
-    return '阶段 $param 完成';
+    return '阶段$param完成';
   }
 
   @override
-  String get learnNext => '继续';
-
-  @override
-  String learnNextX(String param) {
-    return '下一项：$param';
-  }
+  String get learnNext => '下一个';
 
   @override
   String get learnBackToMenu => '返回菜单';
 
   @override
-  String get learnPuzzleFailed => '解题失败！';
+  String get learnPuzzleFailed => '解题失败!';
 
   @override
   String get learnRetry => '重试';
 
   @override
-  String get patronDonate => '赞助';
+  String get learnFailedToSaveScore => 'Failed to save your score';
 
   @override
-  String get patronLichessPatron => 'Lichess 赞助者';
+  String get learnFailedToResetProgress => 'Failed to reset your progress';
 
   @override
-  String get patronBecomePatron => '成为 Lichess 赞助者';
+  String get patronDonate => '捐赠';
+
+  @override
+  String get patronLishogiPatron => 'Lishogi 赞助者';
+
+  @override
+  String get patronBecomePatron => '成为 Lishogi 赞助者';
 
   @override
   String perfStatPerfStats(String param) {
@@ -1986,67 +1872,67 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get perfStatViewTheGames => '查看对局';
+  String get perfStatViewTheGames => '查看棋局';
 
   @override
   String get perfStatProvisional => '暂定';
 
   @override
-  String get perfStatNotEnoughRatedGames => '已进行的排位对局数量不足，无法建立可靠的等级分。';
+  String get perfStatNotEnoughRatedGames => '因计分局不足而无法测定可靠的评级';
 
   @override
   String perfStatProgressOverLastXGames(String param) {
-    return '最近 $param 局后的变化：';
+    return '最新 $param 局后的变化:';
   }
 
   @override
   String perfStatRatingDeviation(String param) {
-    return '等级分偏差值：$param';
+    return '积分偏差: $param';
   }
 
   @override
-  String perfStatRatingDeviationTooltip(String param1, String param2, String param3) {
-    return '该数值越低，表示等级分越稳定。若高于 $param1，则等级分被视为暂定状态。若想被纳入排行榜，此数值需低于 $param2（标准）或 $param3（变体）。';
+  String perfStatRatingDeviationHelp(String param) {
+    return '偏差越低，表示积分越稳定。偏差高于 $param，积分将会被评为暂定。';
   }
 
   @override
-  String get perfStatTotalGames => '对局总数';
+  String get perfStatTotalGames => '棋局总数';
 
   @override
-  String get perfStatRatedGames => '排位对局数';
+  String get perfStatRatedGames => '积分局数';
 
   @override
-  String get perfStatTournamentGames => '锦标赛对局数';
+  String get perfStatTournamentGames => '锦标赛局数';
 
   @override
-  String get perfStatBerserkedGames => '狂暴对局数';
+  String get perfStatBerserkedGames => '神速局数';
 
   @override
-  String get perfStatTimeSpentPlaying => '对局总时长';
+  String get perfStatTimeSpentPlaying => '弈棋总时间';
 
   @override
-  String get perfStatAverageOpponent => '对手平均等级分';
+  String get perfStatAverageOpponent => '平均对手';
 
   @override
-  String get perfStatVictories => '胜局';
+  String get perfStatVictories => '胜';
 
   @override
-  String get perfStatDefeats => '负局';
+  String get perfStatDefeats => '负';
 
   @override
   String get perfStatDisconnections => '断线';
 
   @override
-  String get perfStatNotEnoughGames => '对局数量不足';
+  String get perfStatNotEnoughGames => '棋局不足';
 
   @override
   String perfStatHighestRating(String param) {
-    return '最高等级分：$param';
+    return '最高等级分: $param';
   }
 
   @override
   String perfStatLowestRating(String param) {
-    return '最低等级分：$param';
+    return '最低等级分: $param';
   }
 
   @override
@@ -2062,304 +1948,136 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String perfStatLongestStreak(String param) {
-    return '最长连胜/连败：$param';
+    return '最长纪录: $param';
   }
 
   @override
   String perfStatCurrentStreak(String param) {
-    return '当前连胜/连败：$param';
+    return '当前纪录: $param';
   }
 
   @override
   String get perfStatBestRated => '最佳胜利';
 
   @override
+  String get perfStatWorstRated => '最差负败';
+
+  @override
   String get perfStatGamesInARow => '连续对局';
 
   @override
-  String get perfStatLessThanOneHour => '对局间隔小于一小时';
+  String get perfStatLessThanOneHour => '棋局间隔一个小时以内';
 
   @override
-  String get perfStatMaxTimePlaying => '单次最长对局时长';
+  String get perfStatMaxTimePlaying => '最长连续对局时间';
 
   @override
   String get perfStatNow => '现在';
 
   @override
-  String get practiceMakesPerfect => '让棋艺臻于完美';
+  String get piecesPawn => '步';
 
   @override
-  String get practiceSignUpToSaveYourProgress => '注册以保存您的进度';
+  String get piecesLance => '香车';
 
   @override
-  String get practiceSecHeadCheckmates => '将杀';
+  String get piecesKnight => '桂马';
 
   @override
-  String get practiceSecHeadFundamentalTactics => '基础战术';
+  String get piecesSilver => '银将';
 
   @override
-  String get practiceSecHeadAdvancedTactics => '高级战术';
+  String get piecesGold => '金将';
 
   @override
-  String get practiceSecHeadPawnEndgames => '兵残局';
+  String get piecesBishop => '角行';
 
   @override
-  String get practiceSecHeadRookEndgames => '车残局';
+  String get piecesRook => '飞车';
 
   @override
-  String get practiceStNamPieceCheckmatesI => '棋子将杀 I';
+  String get piecesKing => '玉';
 
   @override
-  String get practiceStNamCheckmatePatternsI => '将杀模式 I';
+  String get piecesTokin => '成金';
 
   @override
-  String get practiceStNamCheckmatePatternsII => '将杀模式 II';
+  String get piecesPromotedlance => '成香';
 
   @override
-  String get practiceStNamCheckmatePatternsIII => '将杀模式 III';
+  String get piecesPromotedknight => '成桂';
 
   @override
-  String get practiceStNamCheckmatePatternsIV => '将杀模式 IV';
+  String get piecesPromotedsilver => '成银';
 
   @override
-  String get practiceStNamPieceCheckmatesII => '棋子将杀 II';
+  String get piecesHorse => '龙马';
 
   @override
-  String get practiceStNamKnightAndBishopMate => '马象将杀';
-
-  @override
-  String get practiceStNamThePin => '牵制';
-
-  @override
-  String get practiceStNamTheSkewer => '串击';
-
-  @override
-  String get practiceStNamTheFork => '捉双';
-
-  @override
-  String get practiceStNamDiscoveredAttacks => '闪击';
-
-  @override
-  String get practiceStNamDoubleCheck => '双将';
-
-  @override
-  String get practiceStNamOverloadedPieces => '子力超载';
-
-  @override
-  String get practiceStNamZwischenzug => '过渡着';
-
-  @override
-  String get practiceStNamXRay => '透视';
-
-  @override
-  String get practiceStNamZugzwang => '楚茨文格';
-
-  @override
-  String get practiceStNamInterference => '拦截';
-
-  @override
-  String get practiceStNamGreekGift => '希腊礼物';
-
-  @override
-  String get practiceStNamDeflection => '引离';
-
-  @override
-  String get practiceStNamAttraction => '引入';
-
-  @override
-  String get practiceStNamUnderpromotion => '低升变';
-
-  @override
-  String get practiceStNamDesperado => '亡命着法';
-
-  @override
-  String get practiceStNamCounterCheck => '反将';
-
-  @override
-  String get practiceStNamUndermining => '削弱';
-
-  @override
-  String get practiceStNamClearance => '腾挪';
-
-  @override
-  String get practiceStNamKeySquares => '关键格';
-
-  @override
-  String get practiceStNamOpposition => '对王';
-
-  @override
-  String get practiceStNam7thRankRookPawn => '车占七线';
-
-  @override
-  String get practiceStNamBasicRookEndgames => '基础车残局';
-
-  @override
-  String get practiceStNamIntermediateRookEndings => '进阶车残局';
-
-  @override
-  String get practiceStNamPracticalRookEndings => '实战车残局';
-
-  @override
-  String get practiceStDesBasicCheckmates => '基础将杀';
-
-  @override
-  String get practiceStDesRecognizeThePatterns => '识别模式';
-
-  @override
-  String get practiceStDesChallengingCheckmates => '高难将杀';
-
-  @override
-  String get practiceStDesInteractiveLesson => '互动课程';
-
-  @override
-  String get practiceStDesPinItToWinIt => '牵制制胜';
-
-  @override
-  String get practiceStDesYumSkewers => '美味 - 串击！';
-
-  @override
-  String get practiceStDesUseTheForkLuke => '用叉子（捉双）吧，卢克';
-
-  @override
-  String get practiceStDesIncludingDiscoveredChecks => '包括闪将';
-
-  @override
-  String get practiceStDesAVeryPowerfulTactic => '非常强大的战术';
-
-  @override
-  String get practiceStDesTheyHaveTooMuchWork => '棋子负担过重';
-
-  @override
-  String get practiceStDesInBetweenMoves => '中间着';
-
-  @override
-  String get practiceStDesAttackingThroughAnEnemyPiece => '穿透敌方棋子发动攻击';
-
-  @override
-  String get practiceStDesBeingForcedToMove => '被迫行棋';
-
-  @override
-  String get practiceStDesInterposeAPieceToGreatEffect => '有效拦截';
-
-  @override
-  String get practiceStDesStudyTheGreekGiftSacrifice => '研究希腊礼物弃子（古典弃象）';
-
-  @override
-  String get practiceStDesDistractingADefender => '引离防守子力';
-
-  @override
-  String get practiceStDesLureAPieceToABadSquare => '引诱棋子至劣格';
-
-  @override
-  String get practiceStDesPromoteButNotToAQueen => '升变 - 但不要升为后！';
-
-  @override
-  String get practiceStDesAPieceIsLostButItCanStillHelp => '棋子虽失，仍能发挥作用';
-
-  @override
-  String get practiceStDesRespondToACheckWithACheck => '以将军回应将军';
-
-  @override
-  String get practiceStDesRemoveTheDefendingPiece => '消除防守子力';
-
-  @override
-  String get practiceStDesGetOutOfTheWay => '让开道路！';
-
-  @override
-  String get practiceStDesReachAKeySquare => '抵达关键格';
-
-  @override
-  String get practiceStDesTakeTheOpposition => '夺取对王';
-
-  @override
-  String get practiceStDesVersusAQueen => '对抗王后';
-
-  @override
-  String get practiceStDesAndPassiveRookVsRook => '消极车对车';
-
-  @override
-  String get practiceStDesLucenaAndPhilidor => '卢塞纳与菲利多尔局面';
-
-  @override
-  String get practiceStDesBroadenYourKnowledge => '拓展您的知识';
-
-  @override
-  String get practiceStDesRookEndingsWithSeveralPawns => '多兵车残局';
+  String get piecesDragon => '龙王';
 
   @override
   String get preferencesPreferences => '偏好设置';
 
   @override
-  String get preferencesDisplay => '界面设置';
+  String get preferencesGameDisplay => '棋局显示';
 
   @override
-  String get preferencesPrivacy => '隐私设置';
+  String get preferencesBoardLayout => '版面布局';
 
   @override
-  String get preferencesNotifications => '通知';
+  String get preferencesDefaultBoardLayout => 'Default';
+
+  @override
+  String get preferencesClearHands => '隐藏手中的幽灵棋驹';
+
+  @override
+  String get preferencesHandsBackground => '在手中棋驹之后显示背景图像';
 
   @override
   String get preferencesPieceAnimation => '棋子动画';
 
   @override
-  String get preferencesMaterialDifference => '子力差距';
+  String get preferencesBoardHighlightsLastDests => '棋盘高亮 - 最近一次移动或打入';
 
   @override
-  String get preferencesBoardHighlights => '棋盘高亮（最后一步与将军）';
+  String get preferencesBoardHighlightsCheck => '棋盘高亮 - 王手';
 
   @override
-  String get preferencesPieceDestinations => '棋子落点（有效着法及预走棋）';
+  String get preferencesPieceDestinations => '棋子走到位置（有效着与预先走棋）';
 
   @override
-  String get preferencesBoardCoordinates => '棋盘坐标 (A-H, 1-8)';
+  String get preferencesDropDestinations => '棋子打入位置（有效着与预先走棋）';
 
   @override
-  String get preferencesMoveListWhilePlaying => '对局时显示可走着法';
+  String get preferencesBoardCoordinates => '棋盘坐标（A-H, 1-8）';
 
   @override
-  String get preferencesPgnPieceNotation => '记谱方式';
+  String get preferencesMoveListWhilePlaying => '对局进行时显示可走着';
 
   @override
-  String get preferencesChessPieceSymbol => '棋子符号';
+  String get preferencesColorName => '人类玩家使用的名称';
 
   @override
-  String get preferencesPgnLetter => '字母 (K, Q, R, B, N)';
+  String get preferencesDisplayTouchSquareOverlay => '在触摸屏设备上，为按钮添加方形高亮';
 
   @override
   String get preferencesZenMode => '禅意模式';
 
   @override
-  String get preferencesShowPlayerRatings => '显示等级分';
-
-  @override
-  String get preferencesShowFlairs => '显示棋手图标';
-
-  @override
-  String get preferencesExplainShowPlayerRatings => '此功能将隐藏 Lichess 上的所有等级分，以帮助您专注于对局。排位对局仍会影响您的等级分，这只是关于您所看到的内容。';
-
-  @override
-  String get preferencesDisplayBoardResizeHandle => '调整棋盘大小';
+  String get preferencesDisplayBoardResizeHandle => '展示棋盘大小调整柄';
 
   @override
   String get preferencesOnlyOnInitialPosition => '仅初始局面';
 
   @override
-  String get preferencesInGameOnly => '仅在对局中';
-
-  @override
-  String get preferencesExceptInGame => '除对局外';
-
-  @override
-  String get preferencesChessClock => '棋钟';
+  String get preferencesShogiClock => '将棋钟';
 
   @override
   String get preferencesTenthsOfSeconds => '显示十分之一秒';
 
   @override
-  String get preferencesWhenTimeRemainingLessThanTenSeconds => '当剩余时间小于 10 秒时';
-
-  @override
-  String get preferencesHorizontalGreenProgressBars => '显示绿色进度条';
+  String get preferencesWhenTimeRemainingLessThanTenSeconds => '当剩余时间小于10秒';
 
   @override
   String get preferencesSoundWhenTimeGetsCritical => '时间不足时声音提醒';
@@ -2371,641 +2089,394 @@ class AppLocalizationsZh extends AppLocalizations {
   String get preferencesGameBehavior => '对局行为';
 
   @override
-  String get preferencesHowDoYouMovePieces => '您想如何移动棋子？';
+  String get preferencesHowDoYouMovePieces => '您想通过什么方式走棋？';
 
   @override
   String get preferencesClickTwoSquares => '点起始位置和终止位置';
 
   @override
-  String get preferencesDragPiece => '拖动棋子';
+  String get preferencesDragPiece => '拖棋子';
 
   @override
   String get preferencesBothClicksAndDrag => '两者都行';
 
   @override
-  String get preferencesPremovesPlayingDuringOpponentTurn => '预走棋（在对手回合时走棋）';
+  String get preferencesPremovesPlayingDuringOpponentTurn => '预先走棋（在对手的回合走棋）';
 
   @override
-  String get preferencesTakebacksWithOpponentApproval => '悔棋（需对手同意）';
+  String get preferencesTakebacksWithOpponentApproval => '悔棋（需要对手同意）';
 
   @override
-  String get preferencesInCasualGamesOnly => '仅限休闲对局';
+  String get preferencesInCasualGamesOnly => '仅限于无积分对局';
 
   @override
-  String get preferencesPromoteToQueenAutomatically => '自动升变为后';
+  String get preferencesMoveConfirmation => '确认走棋';
 
   @override
-  String get preferencesExplainPromoteToQueenAutomatically => '按住 Ctrl 键以临时禁用自动升变';
+  String get preferencesInCorrespondenceGames => '通信棋局';
 
   @override
-  String get preferencesWhenPremoving => '预走棋時';
+  String get preferencesCorrespondenceAndUnlimited => '通信和无限';
 
   @override
-  String get preferencesClaimDrawOnThreefoldRepetitionAutomatically => '在三次重复局面时自动提和';
+  String get preferencesConfirmResignationAndDrawOffers => '认输以及提出和棋需要确认';
 
   @override
-  String get preferencesWhenTimeRemainingLessThanThirtySeconds => '当剩余时间小于 30 秒时';
+  String get preferencesInputMovesWithTheKeyboard => '用键盘输入棋步';
 
   @override
-  String get preferencesMoveConfirmation => '着法确认';
+  String get preferencesScrollOnTheBoardToReplayMoves => '在棋盘上滚动鼠标滚轮以查看回放';
 
   @override
-  String get preferencesExplainCanThenBeTemporarilyDisabled => '可在对局中通过棋盘菜单禁用';
+  String get preferencesWesternNotation => '西式记谱法';
 
   @override
-  String get preferencesInCorrespondenceGames => '通讯棋';
+  String get preferencesJapaneseNotation => '日式记谱法';
 
   @override
-  String get preferencesCorrespondenceAndUnlimited => '通讯棋和无时限对局';
+  String get preferencesKitaoKawasakiNotation => '北尾—川崎记谱法';
 
   @override
-  String get preferencesConfirmResignationAndDrawOffers => '确认认输和提和请求';
+  String get preferencesKifNotation => 'Kif 记谱法';
 
   @override
-  String get preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook => '王车易位方式';
+  String get preferencesYorozuyaNotation => 'Yorozuya notation';
 
   @override
-  String get preferencesCastleByMovingTwoSquares => '将王移动两格';
+  String get preferencesYourPreferencesHaveBeenSaved => '您的设置已保存。';
 
   @override
-  String get preferencesCastleByMovingOntoTheRook => '将王移到车上';
+  String get preferencesSmallMoves => 'Small moves';
 
   @override
-  String get preferencesInputMovesWithTheKeyboard => '使用键盘输入着法';
+  String get preferencesTraditional => 'Traditional';
 
   @override
-  String get preferencesInputMovesWithVoice => '使用语音输入着法';
+  String get preferencesAudibleClocks => 'Clocks allowed to make sounds';
 
   @override
-  String get preferencesSnapArrowsToValidMoves => '箭头吸附至有效着法';
+  String get preferencesSystemSound => 'System';
 
   @override
-  String get preferencesSayGgWpAfterLosingOrDrawing => '输棋、和棋后自动发送：“厉害，玩得不错！”';
+  String get preferencesMyClock => 'My clock';
 
   @override
-  String get preferencesYourPreferencesHaveBeenSaved => '您的偏好设置已保存。';
+  String get preferencesMyAndOpponentClock => 'My and my opponent\'s clock';
 
   @override
-  String get preferencesScrollOnTheBoardToReplayMoves => '在棋盘上滚动以复盘着法';
+  String get preferencesAllClocks => 'All clocks';
 
   @override
-  String get preferencesCorrespondenceEmailNotification => '每日发送邮件通知您正在进行的通讯棋';
+  String get preferencesNoFlags => 'Hide all flags';
 
   @override
-  String get preferencesNotifyStreamStart => '主播开播';
+  String get preferencesNoRanks => 'Hide all ranks';
 
   @override
-  String get preferencesNotifyDirectMessage => '新的私信';
+  String get puzzlePuzzleThemes => '主题';
 
   @override
-  String get preferencesNotifyForumMentions => '论坛提及';
+  String get puzzleRecommended => '推荐';
 
   @override
-  String get preferencesNotifyStudyInvites => '研习邀请';
+  String get puzzlePhases => '阶段';
 
   @override
-  String get preferencesNotifyGameEvent => '通信棋更新';
+  String get puzzleMotifs => '战术';
 
   @override
-  String get preferencesNotifyChallenge => '挑战';
+  String get puzzleLengths => '长度';
 
   @override
-  String get preferencesNotifyTournamentStartReminders => '锦标赛开始提醒';
+  String get puzzleMates => '杀王';
 
   @override
-  String get preferencesNotifyBroadcasts => '转播';
-
-  @override
-  String get preferencesNotifyTimeAlarm => '通讯棋即将超时';
-
-  @override
-  String get preferencesNotifyBell => 'Lichess 内的铃声通知';
-
-  @override
-  String get preferencesNotifyPush => 'Lichess 外的设备通知';
-
-  @override
-  String get preferencesNotifyWeb => '浏览器通知';
-
-  @override
-  String get preferencesNotifyDevice => '设备通知';
-
-  @override
-  String get preferencesBellNotificationSound => '通知铃声';
-
-  @override
-  String get preferencesBlindfold => '盲棋';
-
-  @override
-  String get preferencesShowClockOnTheLeft => '在移动设备上左侧显示';
-
-  @override
-  String get preferencesInlineNotation => '紧凑棋谱';
-
-  @override
-  String get preferencesShowMainlineAnalysis => '显示主线分析';
-
-  @override
-  String get preferencesShowBestMoveArrows => '显示最佳着法箭头';
-
-  @override
-  String get preferencesShowManeuverArrows => '显示战术组合箭头';
-
-  @override
-  String get preferencesShowGauge => '显示局面评估';
-
-  @override
-  String get preferencesShowMoveAnnotationsOnBoard => '显示着法评注';
-
-  @override
-  String get preferencesShowVariationArrows => '显示变着指示';
-
-  @override
-  String get preferencesShowLiveGlyphs => '实时引擎评注';
-
-  @override
-  String get preferencesShowUndefendedPieces => '显示无保护的棋子';
-
-  @override
-  String get preferencesShowPinnedPieces => '显示被牵制的棋子';
-
-  @override
-  String get preferencesShowCheckableKing => '显示可将军的王';
-
-  @override
-  String get preferencesShowTrappedPieces => '显示被困的棋子';
-
-  @override
-  String get preferencesDisclosureMode => '启用变着隐藏';
-
-  @override
-  String get preferencesGeneralSettings => '常规';
-
-  @override
-  String get preferencesMoveListSettings => '着法列表';
-
-  @override
-  String get preferencesBoardSettings => '棋盘';
-
-  @override
-  String get preferencesAnalysisSettings => '分析设置';
-
-  @override
-  String get preferencesManeuverArrowsHelp => '单个棋子的引擎着法序列';
-
-  @override
-  String get preferencesHoverOverSettingLabelsForHelp => '悬停至设置标签以获取帮助';
-
-  @override
-  String get preferencesNetwork => '网络';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingDirectRouting => '您当前正在使用直接路由。';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingCdnRouting => '您当前正在使用内容分发网络 (CDN) 路由。';
-
-  @override
-  String get preferencesFrequentDisconnectsAdvice => '如果您频繁断开连接，请尝试更改路由。';
-
-  @override
-  String get preferencesUseDirectRouting => '使用直接路由';
-
-  @override
-  String get preferencesUseCdnRouting => '使用 CDN 路由';
-
-  @override
-  String get puzzlePuzzles => '谜题';
-
-  @override
-  String get puzzlePuzzleThemes => '训练主题';
-
-  @override
-  String get puzzleRecommended => '我们推荐：';
-
-  @override
-  String get puzzlePhases => '对局阶段';
-
-  @override
-  String get puzzleMotifs => '战术主题';
-
-  @override
-  String get puzzleAdvanced => '高级主题';
-
-  @override
-  String get puzzleLengths => '题目长度';
-
-  @override
-  String get puzzleMates => '将杀';
-
-  @override
-  String get puzzleMateThemes => '将杀主题';
-
-  @override
-  String get puzzleGoals => '战略目的';
+  String get puzzleGoals => '目标';
 
   @override
   String get puzzleOrigin => '来源';
 
   @override
-  String get puzzleSpecialMoves => '特殊着法';
+  String get puzzleDidYouLikeThisPuzzle => '你喜欢这个训练题吗？';
 
   @override
-  String get puzzleDidYouLikeThisPuzzle => '您喜欢这道谜题吗？';
+  String get puzzleVoteToLoadNextOne => '投票以加载下一题！';
 
   @override
-  String get puzzleUpVote => '赞';
+  String puzzleYourPuzzleRatingX(String param) {
+    return '本次解题的评分：$param';
+  }
 
   @override
-  String get puzzleDownVote => '踩';
-
-  @override
-  String get puzzleYourPuzzleRatingWillNotChange => '您的谜题等级分不会改变。请注意，谜题并非竞赛。您的等级分有助于根据您当前水平筛选最佳题目。';
-
-  @override
-  String get puzzleFindTheBestMoveForWhite => '找出白方的最佳着法';
-
-  @override
-  String get puzzleFindTheBestMoveForBlack => '找出黑方的最佳着法';
+  String puzzleFindTheBestMoveForX(String param) {
+    return '找出$param的最佳着';
+  }
 
   @override
   String get puzzleToGetPersonalizedPuzzles => '获取个性化谜题';
 
   @override
   String puzzlePuzzleId(String param) {
-    return '谜题编号：$param';
+    return '$param号训练题目';
   }
 
   @override
-  String get puzzlePuzzleOfTheDay => '每日棋谜';
-
-  @override
-  String get puzzleDailyPuzzle => '每日棋谜';
+  String get puzzlePuzzleOfTheDay => '每日一题';
 
   @override
   String get puzzleClickToSolve => '点击解题';
 
   @override
-  String get puzzleGoodMove => '好着';
+  String get puzzleBestMove => '最佳着！';
 
   @override
-  String get puzzleBestMove => '最佳着法！';
+  String get puzzleKeepGoing => '请继续……';
 
   @override
-  String get puzzleKeepGoing => '请继续…';
+  String get puzzlePuzzleSuccess => '成功!';
 
   @override
-  String get puzzlePuzzleSuccess => '解题成功！';
-
-  @override
-  String get puzzlePuzzleComplete => '解题完成！';
-
-  @override
-  String get puzzleByOpenings => '按开局分类';
-
-  @override
-  String get puzzlePuzzlesByOpenings => '按开局分类的谜题';
-
-  @override
-  String get puzzleOpeningsYouPlayedTheMost => '您在排位对局中最常使用的开局';
-
-  @override
-  String get puzzleUseFindInPage => '使用浏览器菜单中的“在页面中查找”功能来定位您喜欢的开局！';
-
-  @override
-  String get puzzleUseCtrlF => '使用 Ctrl + F 查找您最爱的开局！';
+  String get puzzlePuzzleComplete => '解题完成';
 
   @override
   String get puzzleNotTheMove => '不是最佳着法';
 
   @override
-  String get puzzleTrySomethingElse => '试试其他着法';
+  String get puzzleTrySomethingElse => '尝试其他着法';
 
   @override
   String puzzleRatingX(String param) {
-    return '等级分：$param';
+    return '积分：$param';
   }
 
   @override
-  String get puzzleHidden => '已隐藏';
+  String get puzzleHidden => '隐藏';
 
   @override
-  String puzzleFromGameLink(String param) {
-    return '来自对局：$param';
+  String puzzlePuzzleSource(String param) {
+    return '来源：$param';
   }
 
   @override
   String get puzzleContinueTraining => '继续训练';
 
   @override
-  String get puzzleDifficultyLevel => '难度级别';
+  String get puzzleDifficultyLevel => '难度';
 
   @override
-  String get puzzleNormal => '普通';
+  String get puzzleNormal => '一般';
 
   @override
-  String get puzzleEasier => '较易';
+  String get puzzleEasier => '容易';
 
   @override
-  String get puzzleEasiest => '最易';
+  String get puzzleEasiest => '最容易';
 
   @override
-  String get puzzleHarder => '较难';
+  String get puzzleHarder => '更难';
 
   @override
   String get puzzleHardest => '最难';
 
   @override
-  String get puzzleExample => '示例';
-
-  @override
   String get puzzleAddAnotherTheme => '添加新的主题';
-
-  @override
-  String get puzzleNextPuzzle => '下一道谜题';
 
   @override
   String get puzzleJumpToNextPuzzleImmediately => '解题后立即跳至下一个';
 
   @override
-  String get puzzlePuzzleDashboard => '数据统计';
+  String get puzzlePuzzleDashboard => '训练题仪表板';
 
   @override
-  String get puzzleImprovementAreas => '有待提升';
+  String get puzzlePuzzleDashboardSubtitle => '训练，分析，提高';
 
   @override
-  String get puzzleStrengths => '强项';
+  String get puzzleImprovementAreas => '进步范围';
+
+  @override
+  String get puzzleImprovementAreasSubtitle => '训练这些主题来提升你的表现！';
+
+  @override
+  String get puzzleStrengths => '长处';
+
+  @override
+  String get puzzleStrengthsSubtitle => '你最擅长这些主题';
 
   @override
   String get puzzleHistory => '解题历史';
 
   @override
-  String get puzzleSolved => '已解答';
+  String get puzzleSolved => '成功';
 
   @override
   String get puzzleFailed => '失败';
 
   @override
-  String get puzzleStreakDescription => '逐步挑战更难的谜题，构建您的连胜纪录。没有时间限制，请从容思考。一步走错，挑战即告结束！每次挑战，均可跳过一步棋。';
+  String get puzzleFromMyGames => '来自于我的对局';
 
   @override
-  String puzzleYourStreakX(String param) {
-    return '您的连胜纪录：$param';
+  String get puzzleLookupOfPlayer => '从其他玩家的对局中发掘题目';
+
+  @override
+  String puzzleFromXGames(String param) {
+    return '来自 $param 对局的题目';
   }
 
   @override
-  String get puzzleStreakSkipExplanation => '跳过此步以保持您的连胜！每次挑战只能使用一次。';
+  String get puzzleSubmissions => '谜题提交';
 
   @override
-  String get puzzleContinueTheStreak => '继续连胜';
+  String get puzzleSearchPuzzles => '搜索题目';
 
   @override
-  String get puzzleNewStreak => '新的连胜';
-
-  @override
-  String get puzzleFromMyGames => '来自我的对局';
-
-  @override
-  String get puzzleLookupOfPlayer => '查找特定棋手对局中的谜题';
-
-  @override
-  String get puzzleSearchPuzzles => '搜索谜题';
-
-  @override
-  String get puzzleFromMyGamesNone => '您的对局数据库中暂无谜题，但 Lichess 依然记得您走过的每一着。\n\n多进行快棋和慢棋对局，会增加您的对局被收录为谜题的机会！';
-
-  @override
-  String get puzzlePuzzleDashboardDescription => '训练、分析、进步';
-
-  @override
-  String puzzlePercentSolved(String param) {
-    return '$param 已解决';
+  String puzzleFromXGamesFound(String param1, String param2) {
+    return '从 $param2 找到了 $param1 个题目';
   }
 
   @override
-  String get puzzleNoPuzzlesToShow => '暂无数据显示，请先去解决一些谜题吧！';
+  String get puzzleMarkedForDeletion => 'This puzzle is marked for deletion';
 
   @override
-  String get puzzleImprovementAreasDescription => '训练这些主题以提升您的棋艺！';
+  String get puzzleNothingToShow => 'Nothing to show.';
 
   @override
-  String get puzzleStrengthDescription => '您在这些主题中表现最佳';
+  String get puzzlePlayMorePuzzles => 'Nothing to show, go play some more puzzles!';
+
+  @override
+  String get puzzlePlayPuzzlesFirst => 'Nothing to show, go play some puzzles first!';
+
+  @override
+  String get puzzleMetricPlayed => 'played';
+
+  @override
+  String get puzzleMetricPerformance => 'performance';
+
+  @override
+  String get puzzleMetricSolved => 'solved';
+
+  @override
+  String get puzzleMetricToReplay => 'to replay';
+
+  @override
+  String get puzzleSubmitNewPuzzles => 'Submit new puzzles';
+
+  @override
+  String get puzzleSubmitIntro => 'If you found an interesting position and want to share the problem with others, you can submit it here.';
+
+  @override
+  String get puzzleSubmitOneSolution => 'A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.';
+
+  @override
+  String get puzzleSubmitQueue => 'Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.';
+
+  @override
+  String get puzzleSubmitRejection => 'Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.';
+
+  @override
+  String get puzzleSubmitAuthorship => 'Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.';
+
+  @override
+  String get puzzlePuzzlesInSfen => 'Puzzles in SFEN format';
+
+  @override
+  String puzzleOneSfenPerLineX(String param) {
+    return 'One SFEN per line (max $param)';
+  }
+
+  @override
+  String get puzzleSource => 'Source';
+
+  @override
+  String get puzzleSourceHelp => 'Optional - will be shown next to the puzzle';
+
+  @override
+  String puzzleTooManySubmittedX(String param) {
+    return 'You can submit at most $param positions per day. Try again later.';
+  }
+
+  @override
+  String get puzzleNoPuzzlesFromGames => 'You have no puzzles in the database, but Lishogi still loves you very much.';
+
+  @override
+  String get puzzleNoSubmissions => 'You have not submitted any puzzles, but you can always change that.';
+
+  @override
+  String get puzzlePlayerGames => 'Player games';
+
+  @override
+  String get puzzlePlayerGamesDescription => 'Lookup puzzles generated from your games, or from another player\'s games.';
+
+  @override
+  String get puzzleNoMorePuzzles => 'No more puzzles available! Try another theme.';
+
+  @override
+  String get puzzleUnknownAuthor => 'Unknown author';
+
+  @override
+  String puzzleReplayingXPuzzles(String param) {
+    return 'Replaying $param puzzles';
+  }
 
   @override
   String puzzlePlayedXTimes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '共 $count 次尝试',
+      other: '已被尝试$count次',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzleNbPointsBelowYourPuzzleRating(int count) {
+  String puzzleSubmissionsBeingVerified(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '比您的谜题等级分低 $count 分',
+      other: 'Puzzles you have submitted are being verified ($count puzzles in queue). Thank you!',
+      one: 'Puzzles you have submitted are being verified ($count puzzle in queue). Thank you!',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzleNbPointsAboveYourPuzzleRating(int count) {
+  String puzzleNbSubmittedByX(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '比您的谜题等级分高 $count 分',
+      other: '$count puzzles submitted by $param2',
+      one: '$count puzzle submitted by $param2',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzlePuzzlesFoundInUserGames(int count, String param2) {
+  String puzzleNbInQueue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在 $param2 的对局中找到了 $count 道谜题',
+      other: '$count puzzles in queue',
+      one: '$count puzzle in queue',
     );
     return '$_temp0';
   }
-
-  @override
-  String puzzleNbPlayed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 已尝试',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String puzzleNbToReplay(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 可重新尝试',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get puzzleThemeAdvancedPawn => '高兵';
-
-  @override
-  String get puzzleThemeAdvancedPawnDescription => '您的其中一个兵已深入对方阵地，可能威胁升变。';
 
   @override
   String get puzzleThemeAdvantage => '优势';
 
   @override
-  String get puzzleThemeAdvantageDescription => '抓住机会获得决定性优势（200 厘兵 ≤ 评估 ≤ 600 厘兵）';
-
-  @override
-  String get puzzleThemeAnastasiaMate => '阿纳斯塔西娅将杀';
-
-  @override
-  String get puzzleThemeAnastasiaMateDescription => '马与车或后配合，将对方的王困在棋盘边线与己方棋子之间。';
-
-  @override
-  String get puzzleThemeArabianMate => '阿拉伯将杀';
-
-  @override
-  String get puzzleThemeArabianMateDescription => '马与车配合，将对方的王困在棋盘角落。';
-
-  @override
-  String get puzzleThemeAttackingF2F7 => '攻击 f2 或 f7 兵';
-
-  @override
-  String get puzzleThemeAttackingF2F7Description => '针对 f2 或 f7 兵展开的攻击，例如在“煎肝进攻”开局中。';
-
-  @override
-  String get puzzleThemeAttraction => '引入';
-
-  @override
-  String get puzzleThemeAttractionDescription => '通过兑子或弃子，引诱或迫使对方棋子走到一个允许后续战术展开的棋格。';
-
-  @override
-  String get puzzleThemeBackRankMate => '底线杀王';
-
-  @override
-  String get puzzleThemeBackRankMateDescription => '在王被己方棋子困在底线时将其将杀。';
-
-  @override
-  String get puzzleThemeBalestraMate => '巴莱斯特拉将杀';
-
-  @override
-  String get puzzleThemeBalestraMateDescription => '由象执行将杀，而后负责封锁其余逃逸格。';
-
-  @override
-  String get puzzleThemeBlindSwineMate => '盲猪将杀';
-
-  @override
-  String get puzzleThemeBlindSwineMateDescription => '两车在 2x2 的区域内配合将杀对方的王。';
-
-  @override
-  String get puzzleThemeBishopEndgame => '象残局';
-
-  @override
-  String get puzzleThemeBishopEndgameDescription => '只有象和兵的残局。';
-
-  @override
-  String get puzzleThemeBodenMate => '博登将杀';
-
-  @override
-  String get puzzleThemeBodenMateDescription => '两条交叉斜线上的两个进攻象，在己方棋子阻挡下将杀对方的王。';
-
-  @override
-  String get puzzleThemeCastling => '王车易位';
-
-  @override
-  String get puzzleThemeCastlingDescription => '将王转移到安全位置，并出动车参与进攻。';
-
-  @override
-  String get puzzleThemeCapturingDefender => '消除保护';
-
-  @override
-  String get puzzleThemeCapturingDefenderDescription => '消除保护另一个棋子的防御子，使得接下来可以吃掉那个失去保护的棋子。';
-
-  @override
-  String get puzzleThemeCollinearMove => '共线移动';
-
-  @override
-  String get puzzleThemeCollinearMoveDescription => '两枚对立的棋子彼此面对，其中一枚棋子沿攻击线移动但不吃子。';
-
-  @override
-  String get puzzleThemeCornerMate => '角落将杀';
-
-  @override
-  String get puzzleThemeCornerMateKnightDeliversDescription => '用车或后把对方的王逼到角落，再用马将其将杀。';
+  String get puzzleThemeAdvantageDescription => '抓紧获取优势的良机。';
 
   @override
   String get puzzleThemeCrushing => '压倒性优势';
 
   @override
-  String get puzzleThemeCrushingDescription => '利用对手失误以获得压倒性优势（评估 ≥ 600 厘兵）';
-
-  @override
-  String get puzzleThemeDiscoveredCheck => '闪将';
-
-  @override
-  String get puzzleThemeDiscoveredCheckDescription => '移动一个棋子，露出隐藏的攻击性子力进行将军，这通常能带来决定性的优势。';
-
-  @override
-  String get puzzleThemeDoubleBishopMate => '双象杀王';
-
-  @override
-  String get puzzleThemeDoubleBishopMateDescription => '两条相邻斜线上的两个进攻象，在己方棋子阻挡下将杀对方的王。';
-
-  @override
-  String get puzzleThemeDovetailMate => '鸽尾杀王';
-
-  @override
-  String get puzzleThemeDovetailMateDescription => '后将军紧邻的对方王，而对方王仅有的两个逃跑格被己方棋子阻挡。';
+  String get puzzleThemeCrushingDescription => '发现对手的失误以获得压倒性的优势。';
 
   @override
   String get puzzleThemeEquality => '均势';
 
   @override
-  String get puzzleThemeEqualityDescription => '从劣势局面回到和棋或平衡局面（评估 ≤ 200 厘兵）';
-
-  @override
-  String get puzzleThemeKingsideAttack => '王翼进攻';
-
-  @override
-  String get puzzleThemeKingsideAttackDescription => '在对手进行短易位后，对其王展开的进攻。';
-
-  @override
-  String get puzzleThemeClearance => '腾挪';
-
-  @override
-  String get puzzleThemeClearanceDescription => '通常带有先手的着法，为一个后续战术构想腾出棋格、直线或斜线。';
-
-  @override
-  String get puzzleThemeDefensiveMove => '防守着法';
-
-  @override
-  String get puzzleThemeDefensiveMoveDescription => '为避免失子或失去其他优势所必需的精确着法或着法序列。';
-
-  @override
-  String get puzzleThemeDeflection => '引离';
-
-  @override
-  String get puzzleThemeDeflectionDescription => '将对方棋子从其承担的某项职责（例如守卫关键格）上引开的着法。有时也称为“过载”。';
-
-  @override
-  String get puzzleThemeDiscoveredAttack => '闪击';
-
-  @override
-  String get puzzleThemeDiscoveredAttackDescription => '移动一枚棋子（例如马），该棋子之前阻挡了己方远射程棋子（例如车）的攻击线路，从而解除阻挡。';
-
-  @override
-  String get puzzleThemeDoubleCheck => '双将';
-
-  @override
-  String get puzzleThemeDoubleCheckDescription => '由于闪击导致移动的棋子和露出的棋子同时攻击对方的王，从而形成用两个棋子同时将军的局面。';
+  String get puzzleThemeEqualityDescription => '将败势的局面逆转而返回和棋或均势。';
 
   @override
   String get puzzleThemeEndgame => '残局';
@@ -3014,160 +2485,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get puzzleThemeEndgameDescription => '对局最后阶段的战术。';
 
   @override
-  String get puzzleThemeEnPassant => '吃过路兵';
-
-  @override
-  String get puzzleThemeEnPassantAdjacentCaptureDescription => '一种涉及吃过路兵规则的战术，即当对方兵以初始两步着法移动到己方兵旁边时，己方兵可以将其吃掉。';
-
-  @override
-  String get puzzleThemeEpauletteMate => '肩章将杀';
-
-  @override
-  String get puzzleThemeEpauletteMateDescription => '被将杀的王有两个相邻的逃逸格，但均被其他棋子占据。';
-
-  @override
-  String get puzzleThemeExposedKing => '暴露的王';
-
-  @override
-  String get puzzleThemeExposedKingDescription => '针对周围防御子稀少的王的战术，通常会导致将杀。';
-
-  @override
   String get puzzleThemeFork => '捉双';
 
   @override
-  String get puzzleThemeForkOpposingPiecesDescription => '一步同时攻击两个或多个对方棋子的着法。';
-
-  @override
-  String get puzzleThemeHangingPiece => '悬子';
-
-  @override
-  String get puzzleThemeHangingPieceDescription => '针对对方未被保护或保护不足、可以免费吃掉的棋子的战术。';
-
-  @override
-  String get puzzleThemeHookMate => '钩形将杀';
-
-  @override
-  String get puzzleThemeHookMateOpposingPawnDescription => '使用车、马和兵进行将杀，其中对方兵阻挡了其王的逃逸。';
-
-  @override
-  String get puzzleThemeInterference => '拦截';
-
-  @override
-  String get puzzleThemeInterferenceDescription => '将己方棋子走到对方两个棋子之间，使得其中一个或两个对方棋子失去保护，例如将一个马走到被保护的两个车之间的格子上。';
-
-  @override
-  String get puzzleThemeIntermezzo => '过渡着';
-
-  @override
-  String get puzzleThemeIntermezzoDescription => '不走出预期的着法，而是先插入一步构成直接威胁的着法，迫使对方必须应对。也称为“中间着”或“过渡着”。';
-
-  @override
-  String get puzzleThemeKillBoxMate => '杀箱将杀';
-
-  @override
-  String get puzzleThemeKillBoxMateDescription => '车紧邻对方王，并得到后的支持，后也同时封锁了王的逃逸格。车和后将对方王困在一个 3x3 的“杀王箱”中。';
-
-  @override
-  String get puzzleThemePillsburysMate => '皮尔斯伯里将杀';
-
-  @override
-  String get puzzleThemePillsburyMateRookAndBishopDescription => '车执行将杀，同时象协助限制王移动。';
-
-  @override
-  String get puzzleThemeMorphysMate => '摩菲将杀';
-
-  @override
-  String get puzzleThemeMorphyMateBishopAndRookDescription => '象执行将杀，同时车协助限制王移动。';
-
-  @override
-  String get puzzleThemeSwallowstailMate => '燕尾杀王';
-
-  @override
-  String get puzzleThemeSwallowstailMateDescription => '一种呈 V 字形、视觉上形似燕尾的将杀模式。';
-
-  @override
-  String get puzzleThemeTriangleMate => '三角将杀';
-
-  @override
-  String get puzzleThemeTriangleMateDescription => '后和车距离对方王一格，且位于同一横线或直线，中间相隔一格，形成一个三角形。';
-
-  @override
-  String get puzzleThemeVukovicMate => '瓦科维奇将杀';
-
-  @override
-  String get puzzleThemeVukovicMateDescription => '车和马配合将杀对方的王。车在第三个棋子的支持下执行将杀，而马则用于封锁对方王的逃逸格。';
-
-  @override
-  String get puzzleThemeKnightEndgame => '马残局';
-
-  @override
-  String get puzzleThemeKnightEndgameDescription => '只有马和兵的残局。';
+  String get puzzleThemeForkDescription => '当一个棋子同时攻击对方的两个棋子。';
 
   @override
   String get puzzleThemeLong => '长谜题';
 
   @override
-  String get puzzleThemeLongDescription => '需要三步棋取胜。';
+  String get puzzleThemeLongDescription => '五步胜。';
 
   @override
-  String get puzzleThemeMaster => '大师对局';
+  String get puzzleThemeMate => '杀王';
 
   @override
-  String get puzzleThemeMasterDescription => '来自有头衔棋手对局的谜题。';
-
-  @override
-  String get puzzleThemeMasterVsMaster => '大师对战大师';
-
-  @override
-  String get puzzleThemeMasterVsMasterDescription => '来自两位有头衔棋手之间对局的谜题。';
-
-  @override
-  String get puzzleThemeMate => '将杀';
-
-  @override
-  String get puzzleThemeMateDescription => '漂亮地赢得对局。';
+  String get puzzleThemeMateDescription => '漂亮地收拾棋局。';
 
   @override
   String get puzzleThemeMateIn1 => '一步杀';
 
   @override
-  String get puzzleThemeMateIn1Description => '一步之内将杀。';
-
-  @override
-  String get puzzleThemeMateIn2 => '两步杀';
-
-  @override
-  String get puzzleThemeMateIn2Description => '两步之内将杀。';
+  String get puzzleThemeMateIn1Description => '一步之内实现杀棋。';
 
   @override
   String get puzzleThemeMateIn3 => '三步杀';
 
   @override
-  String get puzzleThemeMateIn3Description => '三步之内将杀。';
+  String get puzzleThemeMateIn3Description => '三步之内实现杀棋。';
 
   @override
-  String get puzzleThemeMateIn4 => '四步杀';
+  String get puzzleThemeMateIn5 => '五步杀';
 
   @override
-  String get puzzleThemeMateIn4Description => '四步之内将杀。';
+  String get puzzleThemeMateIn5Description => '五步之内实现杀棋。';
 
   @override
-  String get puzzleThemeMateIn5 => '五步或更多步杀';
+  String get puzzleThemeMateIn7 => '七步杀';
 
   @override
-  String get puzzleThemeMateIn5Description => '找出较长的将杀序列。';
+  String get puzzleThemeMateIn7Description => '七步之内实现杀棋。';
 
   @override
-  String get puzzleThemeMiddlegame => '中局';
+  String get puzzleThemeMateIn9 => '九步杀以上';
+
+  @override
+  String get puzzleThemeMateIn9Description => '指出很长的一套杀棋着法。';
+
+  @override
+  String get puzzleThemeMiddlegame => '中盘';
 
   @override
   String get puzzleThemeMiddlegameDescription => '对局第二阶段的战术。';
 
   @override
-  String get puzzleThemeOneMove => '一步棋谜题';
+  String get puzzleThemeOneMove => '一步谜题';
 
   @override
-  String get puzzleThemeOneMoveDescription => '仅包含一步棋的谜题。';
+  String get puzzleThemeOneMoveDescription => '只有一步长的谜题。';
 
   @override
   String get puzzleThemeOpening => '开局';
@@ -3176,143 +2551,70 @@ class AppLocalizationsZh extends AppLocalizations {
   String get puzzleThemeOpeningDescription => '对局第一阶段的战术。';
 
   @override
-  String get puzzleThemeOperaMate => '歌剧将杀';
-
-  @override
-  String get puzzleThemeOperaMateDescription => '用车将军，并用象来保护车。';
-
-  @override
-  String get puzzleThemePawnEndgame => '兵残局';
-
-  @override
-  String get puzzleThemePawnEndgameDescription => '只有兵的残局。';
-
-  @override
   String get puzzleThemePin => '牵制';
 
   @override
-  String get puzzleThemePinDescription => '涉及牵制的战术，即一个棋子若移动，会暴露对其后方更高价值棋子的攻击。';
-
-  @override
-  String get puzzleThemePromotion => '升变';
-
-  @override
-  String get puzzleThemePromotePawnToQueenRookOrMinor => '兵升变或威胁升变是战术的关键。';
-
-  @override
-  String get puzzleThemeQueenEndgame => '后残局';
-
-  @override
-  String get puzzleThemeQueenEndgameDescription => '只有后和兵的残局。';
-
-  @override
-  String get puzzleThemeQueenRookEndgame => '后车残局';
-
-  @override
-  String get puzzleThemeQueenRookEndgameDescription => '只有后、车与兵的残局。';
-
-  @override
-  String get puzzleThemeQueensideAttack => '后翼进攻';
-
-  @override
-  String get puzzleThemeQueensideAttackDescription => '在对手进行长易位后，对其王展开的进攻。';
-
-  @override
-  String get puzzleThemeQuietMove => '静着';
-
-  @override
-  String get puzzleThemeQuietMoveDescription => '一步棋既不将军也不吃子，也不构成直接的吃子威胁，但它为后续着法中更隐蔽且无法避免的威胁做好了准备。';
-
-  @override
-  String get puzzleThemeRookEndgame => '车残局';
-
-  @override
-  String get puzzleThemeRookEndgameDescription => '只有车和兵的残局。';
+  String get puzzleThemePinDescription => '一种涉及牵制的策略，一个棋子不能移动否则背后更高价值棋子将被攻击。';
 
   @override
   String get puzzleThemeSacrifice => '弃子';
 
   @override
-  String get puzzleThemeSacrificeDescription => '涉及短期内舍弃子力，以在强制性的着法序列后重新获得优势的战术。';
+  String get puzzleThemeSacrificeDescription => '涉及在短期内弃子的策略，以便在强制执行一系列着法后再次获得优势。';
 
   @override
   String get puzzleThemeShort => '短谜题';
 
   @override
-  String get puzzleThemeShortDescription => '需要两步棋取胜。';
+  String get puzzleThemeShortDescription => '三步胜。';
 
   @override
-  String get puzzleThemeSkewer => '串击';
+  String get puzzleThemeHealthyMix => '综合训练';
 
   @override
-  String get puzzleThemeSkewerDescription => '高价值棋子受到攻击，当其移开后，暴露出其后方一个价值较低的棋子可以被吃掉或攻击，这是牵制的反向操作。';
+  String get puzzleThemeHealthyMixDescription => '每个主题中选取一些。您不知道会出现什么，因此得时刻打起精神！ 就像在真实游戏中一样。';
 
   @override
-  String get puzzleThemeSmotheredMate => '闷杀';
+  String get puzzleThemeTsume => '诘将棋';
 
   @override
-  String get puzzleThemeSmotheredMateDescription => '由马执行的将杀，被将杀的王因被己方棋子完全包围（或“困住”）而无法移动。';
+  String get puzzleThemeTsumeDescription => '将死对手。每步棋必须打将（王手）。';
 
   @override
-  String get puzzleThemeSuperGM => '超级大师对局';
+  String get puzzleThemeStrikingPawn => '叩步（叩きの歩）';
 
   @override
-  String get puzzleThemeSuperGMDescription => '来自世界顶尖棋手对局的谜题。';
+  String get puzzleThemeStrikingPawnDescription => '把步兵打入在敌子的正前方以威胁它。';
 
   @override
-  String get puzzleThemeTrappedPiece => '受困子力';
+  String get puzzleThemeJoiningPawn => '继步（継ぎ歩）';
 
   @override
-  String get puzzleThemeTrappedPieceDescription => '一枚棋子因其可走法有限而无法逃脱被吃。';
+  String get puzzleThemeJoiningPawnDescription => '在敌子的正前方弃兵的一种战术。';
 
   @override
-  String get puzzleThemeUnderPromotion => '低升变';
+  String get puzzleThemeEdgeAttack => '端攻';
 
   @override
-  String get puzzleThemeUnderPromotionDescription => '升变为马、象或车。';
+  String get puzzleThemeEdgeAttackDescription => '涉及攻击对方一路或九路的战术。';
 
   @override
   String get puzzleThemeVeryLong => '超长谜题';
 
   @override
-  String get puzzleThemeVeryLongDescription => '需要四步或更多步棋取胜。';
+  String get puzzleThemeVeryLongDescription => '七步胜以上。';
 
   @override
-  String get puzzleThemeXRayAttack => '透视攻击';
+  String get puzzleThemeLishogiGames => '取于lishogi对局';
 
   @override
-  String get puzzleThemeXRayAttackDescription => '一枚棋子透过对方棋子攻击或保护一个棋格。';
+  String get puzzleThemeLishogiGamesDescription => '从在lishogi平台上的对局抽取而产生的训练题。';
 
   @override
-  String get puzzleThemeZugzwang => '楚茨文格';
+  String get puzzleThemeOtherSources => '来自外部';
 
   @override
-  String get puzzleThemeZugzwangDescription => '对手可走的着法受到限制，并且所有着法都会恶化其局面。';
-
-  @override
-  String get puzzleThemeMix => '健康搭配';
-
-  @override
-  String get puzzleThemeMixDescription => '每个主题中选取一些。你不知道会出现什么，因此得时刻打起精神！ 就像在真实对局中一样。';
-
-  @override
-  String get puzzleThemePlayerGames => '棋手对局';
-
-  @override
-  String get puzzleThemePlayerGamesDescription => '查找由您的对局或其他棋手对局生成的谜题。';
-
-  @override
-  String puzzleThemePuzzleDownloadInformation(String param) {
-    return '这些谜题都是公开的，可以在 $param 下载。';
-  }
-
-  @override
-  String get recapAwaitQuestion => '今年您都下了哪些棋？';
-
-  @override
-  String recapRecapReady(String param) {
-    return '您的 $param 年度回顾已就绪！';
-  }
+  String get puzzleThemeOtherSourcesDescription => '非常感谢所有提供或允许lishogi使用这些训练题的慷慨贡献者！';
 
   @override
   String get searchSearch => '搜索';
@@ -3321,95 +2623,62 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSettings => '设置';
 
   @override
-  String get settingsCloseAccount => '关闭账户';
+  String get settingsCloseAccount => '删除帐户';
 
   @override
-  String get settingsManagedAccountCannotBeClosed => '您的账户已被托管，无法被关闭。';
+  String get settingsClosingIsDefinitive => '删除账号是不可回退的决定。您真的确定吗？';
 
   @override
-  String get settingsCantOpenSimilarAccount => '此用户名将不可再次用于注册。';
+  String get settingsCantOpenSimilarAccount => '注册一个新账号与目前账号只有大小写差别是不允许。';
 
   @override
-  String get settingsCancelKeepAccount => '取消并保留我的账户';
+  String get settingsChangedMindDoNotCloseAccount => '我改主意了，不要关闭帐号';
 
   @override
-  String get settingsCloseAccountAreYouSure => '您确定要关闭此账户吗？';
+  String get settingsCloseAccountExplanation => '您确定要删除您的账号？删除账号是一个不可回退的决定。 您将再也不能使用此账号登录。';
 
   @override
-  String get settingsThisAccountIsClosed => '此账户已被关闭。';
+  String get settingsThisAccountIsClosed => '此帐户已被关闭。';
 
   @override
-  String get settingsWereSorryToSeeYouGo => '我们很遗憾看到您的离开。';
+  String get shogi => '将棋';
 
   @override
-  String get settingsCloseAccountForeverLabel => '永久关闭：使其无法重新打开';
+  String get playWithAFriend => '和朋友下棋';
 
   @override
-  String get settingsCloseAccountForeverWarning => '防止以后重新打开账户。如果勾选此框，即使是管理员也无法应您的要求重新打开您的账户！';
+  String get playWithTheMachine => '和电脑下棋';
 
   @override
-  String get settingsDeleteYourAccount => '删除您的账户';
+  String get playOtherPlayers => 'Play other players';
 
   @override
-  String get settingsDeleteAccountWarning => '一旦您删除账户，它将从 Lichess 中移除，且我们的管理员将无法为您恢复。';
+  String get toInviteSomeoneToPlayGiveThisUrl => '邀人下棋，请分享这个网址';
 
   @override
-  String settingsWouldYouLikeToXInstead(String param) {
-    return '您是否想改为$param？';
-  }
+  String get gameOver => '棋局结束';
 
   @override
-  String get settingsCloseYourAccount => '关闭您的账户';
-
-  @override
-  String get settingsDeleteAccountConfirmText => '我了解已删除的账户无法恢复';
-
-  @override
-  String get challengeAFriend => '双人对弈';
-
-  @override
-  String get playAgainstComputer => '人机对弈';
-
-  @override
-  String get gameMode => '对局模式';
-
-  @override
-  String get createLobbyGame => '创建对局';
-
-  @override
-  String get toInviteSomeoneToPlayGiveThisUrl => '请分享此链接以邀请好友对弈：';
-
-  @override
-  String get gameOver => '对局结束';
-
-  @override
-  String get waitingForOpponent => '正在等待对手';
-
-  @override
-  String get orLetYourOpponentScanQrCode => '或让对方扫描此二维码';
-
-  @override
-  String get reusableChallengeUrl => '可重复使用的挑战链接';
-
-  @override
-  String get permanentLinkForAnyoneToChallengeYou => '任何人都可以通过该永久链接，按当前设置向您发起挑战。';
+  String get waitingForOpponent => '等待对手';
 
   @override
   String get waiting => '等待中';
 
   @override
-  String get yourTurn => '轮到您走棋';
+  String get yourTurn => '你的回合';
 
   @override
-  String aiNameLevelAiLevel(String param1, String param2) {
-    return '$param1 级别 $param2';
+  String defeatedAiNameAiLevel(String param1, String param2) {
+    return '击败了等级$param2的$param1';
   }
 
   @override
   String get level => '级别';
 
   @override
-  String get strength => '强度';
+  String levelX(String param) {
+    return '等级$param';
+  }
 
   @override
   String get toggleTheChat => '聊天开关';
@@ -3418,118 +2687,207 @@ class AppLocalizationsZh extends AppLocalizations {
   String get chat => '聊天';
 
   @override
+  String get page => '页面';
+
+  @override
   String get resign => '认输';
 
   @override
-  String get checkmate => '将杀';
+  String get checkmate => '将死';
 
   @override
   String get stalemate => '逼和';
 
   @override
+  String get resignation => 'Resignation';
+
+  @override
+  String get check => '将军';
+
+  @override
+  String get impasse => '死局';
+
+  @override
+  String get repetition => '重复';
+
+  @override
+  String get perpetualCheck => '千日手';
+
+  @override
+  String get royalsLost => '王将和太子均被吃';
+
+  @override
+  String get bareKing => '裸玉';
+
+  @override
+  String get lionCaptured => 'The lion was captured';
+
+  @override
+  String get tryRule => 'Try rule';
+
+  @override
+  String get illegalMove => 'Illegal move';
+
+  @override
+  String xPlayedY(String param1, String param2) {
+    return '$param1 玩过 $param2';
+  }
+
+  @override
+  String xIsPlayingY(String param1, String param2) {
+    return '$param1 正在玩 $param2';
+  }
+
+  @override
+  String xWon(String param) {
+    return '$param 胜！';
+  }
+
+  @override
+  String xLost(String param) {
+    return '$param 负！';
+  }
+
+  @override
+  String get gameWasDraw => '平局！';
+
+  @override
+  String get winnerIsNotYetDecided => '尚未决出胜者。';
+
+  @override
+  String get gote => '后手';
+
+  @override
   String get white => '白方';
+
+  @override
+  String get sente => '先手';
 
   @override
   String get black => '黑方';
 
   @override
-  String get asWhite => '执白';
+  String get shitate => '下手';
 
   @override
-  String get asBlack => '执黑';
+  String get uwate => '上手';
 
   @override
-  String get randomColor => '随机';
+  String get randomColor => '随机选色';
 
   @override
   String get createAGame => '创建对局';
 
   @override
-  String get createTheGame => '创建对局';
+  String xIsVictorious(String param) {
+    return '$param 胜利';
+  }
 
   @override
-  String get whiteIsVictorious => '白方胜局';
+  String youPlayAsX(String param) {
+    return '你是$param';
+  }
 
   @override
-  String get blackIsVictorious => '黑方胜局';
-
-  @override
-  String get youPlayTheWhitePieces => '您执白棋';
-
-  @override
-  String get youPlayTheBlackPieces => '您执黑棋';
-
-  @override
-  String get itsYourTurn => '该您走棋了！';
+  String get itsYourTurn => '轮到你了！';
 
   @override
   String get cheatDetected => '检测到作弊';
 
   @override
-  String get kingInTheCenter => '王占中央';
-
-  @override
-  String get threeChecks => '三次将军';
-
-  @override
-  String get raceFinished => '竞王结束';
-
-  @override
-  String get variantEnding => '变体终局';
-
-  @override
   String get newOpponent => '新对手';
 
   @override
-  String get yourOpponentWantsToPlayANewGameWithYou => '您的对手想与您重赛';
+  String get yourOpponentWantsToPlayANewGameWithYou => '你的对手想和你再玩一局';
 
   @override
   String get joinTheGame => '加入对局';
 
   @override
-  String get whitePlays => '白方走棋';
+  String get registeredJoinTheGame => 'Only registered users can join games from other registered users';
 
   @override
-  String get blackPlays => '黑方走棋';
+  String get outsideYourRating => 'Your rating is outside the allowed range for this game';
 
   @override
-  String get opponentLeftChoices => '您的对手可能已离开对局。您可以宣布胜利、和棋或继续等待。';
+  String get gameWasNotCreated => 'Game was not created';
+
+  @override
+  String get gamesOutsideYourRatingRange => 'Show games outside your rating range';
+
+  @override
+  String xPlays(String param) {
+    return '为$param';
+  }
+
+  @override
+  String get opponentLeftChoices => '你的对手可能已离开棋局。你可以宣布胜利，和棋，或继续等待。';
 
   @override
   String get forceResignation => '宣布胜利';
 
   @override
-  String get forceDraw => '宣布和棋';
+  String get forceDraw => '和棋';
 
   @override
-  String get talkInChat => '聊天时请注意文明用语！';
+  String get talkInChat => '聊天请注意文明用语。';
 
   @override
-  String get theFirstPersonToComeOnThisUrlWillPlayWithYou => '首个访问此链接的人将与您对弈。';
+  String get playersCannotSeeMessagesDuringGame => 'Players cannot see your messages during the game!';
 
   @override
-  String get whiteResigned => '白方认输';
+  String get noTeamAdsInChat => 'Please don\'t advertise teams in the chat.';
 
   @override
-  String get blackResigned => '黑方认输';
+  String get voiceChat => 'Voice chat';
 
   @override
-  String get whiteLeftTheGame => '白方离开对局';
+  String get theFirstPersonToComeOnThisUrlWillPlayWithYou => '第一个访问此网址的人将与你下棋。';
 
   @override
-  String get blackLeftTheGame => '黑方离开对局';
+  String xResigned(String param) {
+    return '$param 投子认负';
+  }
 
   @override
-  String get whiteDidntMove => '白方未走棋';
+  String xLeftTheGame(String param) {
+    return '$param 离开了对局';
+  }
 
   @override
-  String get blackDidntMove => '黑方未走棋';
+  String xDidntMove(String param) {
+    return '$param 没有走棋';
+  }
 
   @override
-  String get whiteAborted => '白方终止对局';
+  String xPlayedIllegalMove(String param) {
+    return '$param played an illegal move';
+  }
 
   @override
-  String get blackAborted => '黑方终止对局';
+  String playbanWarningAbort(String param) {
+    return 'Warning, $param. Aborting too many games will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningNoStart(String param) {
+    return 'Warning, $param. Failing to start games will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningRageQuit(String param) {
+    return 'Warning, $param. Leaving games without resigning will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningSitting(String param) {
+    return 'Warning, $param. Letting time run out instead of resigning will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningSandbag(String param) {
+    return 'Warning, $param. Losing games on purpose will result in a ban.';
+  }
 
   @override
   String get requestAComputerAnalysis => '请求电脑分析';
@@ -3541,10 +2899,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get computerAnalysisAvailable => '电脑分析可用';
 
   @override
-  String get computerAnalysisDisabled => '电脑分析已禁用';
+  String get analysis => '分析面板';
 
   @override
-  String get analysis => '分析面板';
+  String get analysisDescription => '在互动式将棋盘上分析将棋落子位置及其变化';
 
   @override
   String depthX(String param) {
@@ -3552,28 +2910,31 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get serverAnalysis => '在线分析';
+
+  @override
   String get usingServerAnalysis => '正在使用服务器分析';
 
   @override
-  String get loadingEngine => '正在加载引擎...';
+  String get loadingEngine => '引擎载入中...';
 
   @override
-  String get calculatingMoves => '正在计算着法...';
-
-  @override
-  String get engineFailed => '加载引擎时出错';
+  String get engineFailedToLoad => 'Engine failed to load';
 
   @override
   String get cloudAnalysis => '云分析';
 
   @override
-  String get goDeeper => '深度分析';
+  String get localAnalysis => '本地分析';
+
+  @override
+  String get goDeeper => '深入分析';
 
   @override
   String get showThreat => '显示威胁';
 
   @override
-  String get inLocalBrowser => '本地分析';
+  String get inLocalBrowser => '在本地浏览器';
 
   @override
   String get toggleLocalEvaluation => '切换到本地分析';
@@ -3582,40 +2943,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get promoteVariation => '提升变着';
 
   @override
-  String get makeMainLine => '设为主线';
+  String get makeMainLine => '做为主线';
 
   @override
   String get deleteFromHere => '从此处开始删除';
 
   @override
-  String get collapseVariations => '折叠变着';
+  String get forceVariation => '强制变着';
 
   @override
-  String get expandVariations => '展开变着';
-
-  @override
-  String get forceVariation => '强制作为变着';
-
-  @override
-  String get copyVariationPgn => '复制变着 PGN';
-
-  @override
-  String get copyMainLinePgn => '复制主线 PGN';
-
-  @override
-  String get move => '着法';
-
-  @override
-  String get variantLoss => '变体负局';
-
-  @override
-  String get variantWin => '变体胜局';
-
-  @override
-  String get insufficientMaterial => '子力不足';
-
-  @override
-  String get pawnMove => '走兵';
+  String get move => '走棋';
 
   @override
   String get capture => '吃子';
@@ -3624,155 +2961,57 @@ class AppLocalizationsZh extends AppLocalizations {
   String get close => '关闭';
 
   @override
-  String get winning => '胜势';
-
-  @override
-  String get losing => '败势';
-
-  @override
-  String get drawn => '均势';
-
-  @override
-  String get unknown => '未知';
-
-  @override
-  String get database => '数据库';
-
-  @override
-  String get whiteDrawBlack => '白胜 / 和棋 / 黑胜';
+  String get unknown => '结局未知';
 
   @override
   String averageRatingX(String param) {
-    return '平均等级分：$param';
+    return '平均积分：$param';
   }
 
   @override
-  String minRatingX(String param) {
-    return '$param 的最低等级分';
-  }
+  String get noGameFound => '没找到符合要求的棋局';
 
   @override
-  String maxRatingX(String param) {
-    return '$param 的最高等级分';
-  }
+  String get pageNotFound => 'Page not found';
 
   @override
-  String get recentGames => '最近对局';
+  String get returnToHomepage => 'Return to homepage';
 
   @override
-  String get topGames => '名局';
+  String get kif => 'KIF';
 
   @override
-  String masterDbExplanation(String param1, String param2, String param3) {
-    return '$param2-$param3 年国际棋联等级分 $param1 以上棋手的棋谱';
-  }
+  String get csa => 'CSA';
 
   @override
-  String get dtzWithRounding => '基于 DTZ50\'\' 的舍入值，计算至下次吃子、走兵或将杀前的半回合数';
+  String get importKif => '导入KIF';
 
   @override
-  String get noGameFound => '未找到对局';
-
-  @override
-  String get maxDepthReached => '已达最大深度！';
-
-  @override
-  String get maybeIncludeMoreGamesFromThePreferencesMenu => '请尝试在选项里包含更多对局';
-
-  @override
-  String get openings => '开局';
-
-  @override
-  String get openingExplorer => '开局探索器';
-
-  @override
-  String get openingEndgameExplorer => '开局/残局探索器';
-
-  @override
-  String xOpeningExplorer(String param) {
-    return '$param 开局探索器';
-  }
-
-  @override
-  String get playFirstOpeningEndgameExplorerMove => '走开局/残局探索器的推荐首着';
-
-  @override
-  String get winPreventedBy50MoveRule => '因 50 步规则而阻止的胜局';
-
-  @override
-  String get lossSavedBy50MoveRule => '因 50 步规则而避免的负局';
-
-  @override
-  String get winOr50MovesByPriorMistake => '因先前失误导致的胜局或 50 步规则和棋';
-
-  @override
-  String get lossOr50MovesByPriorMistake => '因先前失误导致的负局或 50 步规则和棋';
-
-  @override
-  String get unknownDueToRounding => '仅在自上次吃子或走兵以来遵循了推荐的残局库着法时，才能保证胜负结果，因为 Syzygy 残局库中的 DTZ 值可能存在舍入。';
-
-  @override
-  String get allSet => '好了！';
-
-  @override
-  String get importPgn => '导入 PGN';
+  String get importCsa => '导入CSA';
 
   @override
   String get delete => '删除';
 
   @override
-  String get deleteThisImportedGame => '删除此导入的对局？';
+  String get deleteThisImportedGame => '删除此导入的棋局？';
 
   @override
   String get replayMode => '回放模式';
 
   @override
-  String get realtimeReplay => '实时';
+  String get realtimeReplay => '实时回放';
 
   @override
-  String get byCPL => '按厘兵损失';
+  String get byCPL => '按CPL';
 
   @override
-  String get enable => '启用';
+  String get bestMoveArrow => '箭头指示最佳着';
 
   @override
-  String get bestMoveArrow => '最佳着法指示';
+  String get evaluationGauge => '估值函数表';
 
   @override
-  String get showVariationArrows => '显示变着指示';
-
-  @override
-  String get visualMotifs => '可视化模式';
-
-  @override
-  String get undefendedPieces => '无保护的棋子';
-
-  @override
-  String get pinnedPieces => '被牵制的棋子';
-
-  @override
-  String get checkableKing => '可将军的王';
-
-  @override
-  String get multipleLines => '多线分析';
-
-  @override
-  String get multipleLinesDescription => '设置棋盘上评估线路的数量并移动箭头';
-
-  @override
-  String get searchTime => '搜索时间';
-
-  @override
-  String get searchTimeDescription => '设置评估新局面的时间';
-
-  @override
-  String get threads => '线程数';
-
-  @override
-  String get threadsDescription => '请将该值设置为低于 CPU 线程数，勾选标记处为安全选择';
-
-  @override
-  String get threadsDescriptionMobile => '更多线程将消耗更多电量以提升分析能力';
+  String get multipleLines => '多线搜索';
 
   @override
   String get cpus => 'CPU';
@@ -3781,75 +3020,61 @@ class AppLocalizationsZh extends AppLocalizations {
   String get memory => '内存';
 
   @override
-  String get memoryDescription => '较高的数值可能提升性能';
-
-  @override
   String get infiniteAnalysis => '无限分析';
 
   @override
-  String get removesTheDepthLimit => '移除深度限制（暂时增加电脑能耗）';
+  String get removesTheDepthLimit => '取消深度限制，使您的电脑发热';
 
   @override
-  String get blunder => '败着';
+  String get blunder => '漏着';
+
+  @override
+  String get blunders => '漏着';
 
   @override
   String get mistake => '错着';
 
   @override
-  String get inaccuracy => '失准';
+  String get mistakes => '错着';
 
   @override
-  String get moveTimes => '走棋用时';
+  String get inaccuracy => '轻微失误';
+
+  @override
+  String get inaccuracies => '轻微失误';
+
+  @override
+  String get moveTimes => '走棋时间';
 
   @override
   String get flipBoard => '翻转棋盘';
 
   @override
-  String get toggleLocalEngine => '切换本地引擎';
-
-  @override
-  String get engineSettings => '引擎设置';
-
-  @override
-  String get engine => '引擎';
-
-  @override
-  String get enginesFromStrongestToWeakest => '引擎从强到弱';
-
-  @override
-  String get illegalPosition => '非法局面';
-
-  @override
-  String get threefoldRepetition => '三次重复局面';
-
-  @override
-  String get claimADraw => '宣布和棋';
-
-  @override
-  String get drawClaimed => '平局声明';
-
-  @override
   String get offerDraw => '提出和棋';
 
   @override
-  String get draw => '平局';
+  String get offerAdjournment => '提出暂停';
 
   @override
-  String get drawByMutualAgreement => '双方同意和棋';
+  String get offerResumption => 'Offer resumption';
 
   @override
-  String get fiftyMovesWithoutProgress => '五十步规则';
+  String get acceptResumption => 'Accept resumption';
 
   @override
-  String get currentGames => '正在对局';
+  String get draw => '和棋';
 
   @override
-  String joinedX(String param) {
-    return '于 $param 加入';
-  }
+  String get gameAdjourned => '棋局已暂停';
 
   @override
-  String get viewInFullSize => '查看完整尺寸';
+  String get gameResumed => '棋局已恢复';
+
+  @override
+  String get currentGames => '当前对局';
+
+  @override
+  String get viewInFullSize => '放大观看';
 
   @override
   String get logOut => '登出';
@@ -3858,26 +3083,26 @@ class AppLocalizationsZh extends AppLocalizations {
   String get signIn => '登录';
 
   @override
-  String get rememberMe => '保持登录状态';
-
-  @override
   String get youNeedAnAccountToDoThat => '请登录以完成该操作';
 
   @override
   String get signUp => '注册';
 
   @override
-  String get computersAreNotAllowedToPlay => '禁止使用电脑或借助电脑程序进行对弈。对弈时，请勿使用国际象棋引擎、对局数据库或向其他棋手寻求协助。另外，强烈建议您不要创建备用账户，滥用账户行为将导致账户被封禁。';
+  String get computersAreNotAllowedToPlay => '电脑与电脑辅助棋手不允许参加对弈。下棋时，请不要从国际象棋引擎、数据库或其他棋手得到帮助。另外，强烈建议您不要创建备用账号。过度使用多余的账号会导致账号被封禁。';
 
   @override
-  String get games => '对局';
+  String get games => '棋局';
 
   @override
   String get forum => '论坛';
 
   @override
+  String get forumDescription => '将棋相关讨论，以及对 Lishogi 开发的反馈。';
+
+  @override
   String xPostedInForumY(String param1, String param2) {
-    return '$param1 在话题 $param2 中发表回复';
+    return '$param1发文：$param2';
   }
 
   @override
@@ -3887,13 +3112,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get players => '棋手';
 
   @override
-  String get friends => '好友';
+  String get friends => '棋友';
 
   @override
-  String get otherPlayers => '其他棋手';
-
-  @override
-  String get discussions => '对话';
+  String get discussions => '讨论组';
 
   @override
   String get today => '今天';
@@ -3902,7 +3124,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get yesterday => '昨天';
 
   @override
-  String get minutesPerSide => '各方限时（分钟）';
+  String get minutesPerSide => '每方分钟数';
 
   @override
   String get variant => '变体';
@@ -3911,16 +3133,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get variants => '变体';
 
   @override
-  String get variantsDescription => '更多玩法';
-
-  @override
   String get timeControl => '时间限制';
 
   @override
-  String get realTime => '实时对局';
+  String get realTime => '实时棋局';
 
   @override
-  String get correspondence => '通讯棋';
+  String get correspondence => '非实时棋局';
 
   @override
   String get daysPerTurn => '每步允许天数';
@@ -3929,19 +3148,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get oneDay => '1 天';
 
   @override
-  String get time => '时间';
+  String get time => '时间限制';
 
   @override
-  String get rating => '等级分';
+  String get rating => '积分';
 
   @override
-  String get ratingStats => '等级分统计';
+  String get ratingStats => '积分数据';
 
   @override
   String get username => '用户名';
 
   @override
-  String get usernameOrEmail => '用户名/邮箱';
+  String get usernameOrEmail => '用户名 / 邮箱';
 
   @override
   String get changeUsername => '更改用户名';
@@ -3950,122 +3169,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get changeUsernameNotSame => '只能更改字母大小写。例如，将“johndoe”改为“JohnDoe”。';
 
   @override
-  String get changeUsernameDescription => '更改用户名。注意只能更改一次，且只能更改用户名字母的大小写。';
-
-  @override
-  String get signupUsernameHint => '请务必选择一个和谐的用户名，用户名设置后无法更改，并且不合规的用户名会导致账户被封禁！';
-
-  @override
-  String get signupEmailPromise => '我们只会向您发送与您账户相关的邮件，绝不会将您的邮箱共享给第三方。';
+  String get changeUsernameDescription => '更改用户名。注意只能更改一次，之后只能更改用户名字母的大小写。';
 
   @override
   String get password => '密码';
 
   @override
-  String get showPassword => '显示密码';
-
-  @override
   String get changePassword => '更改密码';
 
   @override
-  String get changeEmail => '更改邮箱';
+  String get changeEmail => '更改电子邮件地址';
 
   @override
-  String get email => '邮箱';
+  String get email => '电子邮箱';
 
   @override
   String get passwordReset => '密码重置';
 
   @override
-  String get forgotPassword => '忘记密码？';
-
-  @override
-  String get error_weakPassword => '此密码极为常见，且极易被猜到。';
-
-  @override
-  String get error_namePassword => '请不要使用您的用户名作为密码。';
-
-  @override
-  String get blankedPassword => '您在另一个网站上使用了相同的密码，而该网站已遭泄露。为确保您 Lichess 账户的安全，我们需要您设置一个新密码。感谢您的理解。';
-
-  @override
-  String get youAreLeavingLichess => '您正在离开 Lichess';
-
-  @override
-  String get neverTypeYourPassword => '切勿在其他网站上输入您的 Lichess 密码！';
-
-  @override
-  String proceedToX(String param) {
-    return '继续前往 $param';
-  }
-
-  @override
-  String get passwordSuggestion => '切勿使用他人提供的密码，以防账户被盗。';
-
-  @override
-  String get emailSuggestion => '切勿使用他人提供的邮箱地址，以防账户被盗。';
-
-  @override
-  String get emailConfirmHelp => '邮箱验证帮助';
-
-  @override
-  String get emailConfirmNotReceived => '注册后未收到确认邮件？';
-
-  @override
-  String get whatSignupUsername => '您注册时使用的用户名是什么？';
-
-  @override
-  String usernameNotFound(String param) {
-    return '我们未能找到名为 $param 的用户。';
-  }
-
-  @override
-  String get usernameCanBeUsedForNewAccount => '您可以使用此用户名创建一个新账户';
-
-  @override
-  String emailSent(String param) {
-    return '我们已向 $param 发送了一封邮件。';
-  }
-
-  @override
-  String get emailCanTakeSomeTime => '邮件可能需要一些时间才能送达。';
-
-  @override
-  String get refreshInboxAfterFiveMinutes => '请等待 5 分钟并刷新您的收件箱。';
-
-  @override
-  String get checkSpamOrJunkFolder => '如果您没有收到确认邮件，请检查您的垃圾邮件文件夹。请务必将来自 lichess.org 的邮件标记为安全且“非垃圾邮件”，以便您能及时收到重要通知。';
-
-  @override
-  String sendEmailForAccountVerification(String param) {
-    return '若您无法找到确认邮件，那么请发送邮件至 $param，我们将协助您完成账户确认。';
-  }
-
-  @override
-  String accountConfirmed(String param) {
-    return '用户 $param 已成功确认。';
-  }
-
-  @override
-  String accountCanLogin(String param) {
-    return '您现在可以立即以 $param 的身份登录。';
-  }
-
-  @override
-  String get accountConfirmationEmailNotNeeded => '您不需要确认邮件。';
-
-  @override
-  String accountClosed(String param) {
-    return '账户 $param 已被关闭。';
-  }
-
-  @override
-  String accountRegisteredWithoutEmail(String param) {
-    return '账户 $param 在注册时未提供邮箱。';
-  }
+  String get loginByEmail => '通过邮箱登陆';
 
   @override
   String get rank => '排名';
+
+  @override
+  String get rankGrade => 'Rank';
 
   @override
   String rankX(String param) {
@@ -4073,19 +3201,19 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get gamesPlayed => '已进行对局数';
+  String get gamesPlayed => '棋局';
 
   @override
-  String get ok => '确定';
+  String get confirm => 'Confirm';
 
   @override
   String get cancel => '取消';
 
   @override
-  String get whiteRanOutOfTime => '白方超时';
+  String get start => 'Start';
 
   @override
-  String get blackRanOutOfTime => '黑方超时';
+  String get timeOut => '超时';
 
   @override
   String get drawOfferSent => '和棋请求已发送';
@@ -4094,19 +3222,75 @@ class AppLocalizationsZh extends AppLocalizations {
   String get drawOfferAccepted => '对方同意和棋';
 
   @override
-  String get whiteOffersDraw => '白方提出和棋';
+  String get drawOfferCanceled => '和棋请求已取消';
 
   @override
-  String get blackOffersDraw => '黑方提出和棋';
+  String get adjournmentOfferSent => '已发送休战邀请';
 
   @override
-  String get whiteDeclinesDraw => '白方拒绝和棋';
+  String get adjournmentOfferCanceled => '休战邀请已取消';
 
   @override
-  String get blackDeclinesDraw => '黑方拒绝和棋';
+  String get adjournmentOfferAccepted => '休战邀请已接受';
 
   @override
-  String get yourOpponentOffersADraw => '对方请求和棋';
+  String get resumptionOfferSent => 'Resumption offer sent';
+
+  @override
+  String get resumptionOfferCanceled => 'Resumption offer cancelled';
+
+  @override
+  String xOffersDraw(String param) {
+    return '$param 提议和棋';
+  }
+
+  @override
+  String xDeclinesDraw(String param) {
+    return '$param 拒绝和棋';
+  }
+
+  @override
+  String get yourOpponentOffersADraw => '你的对手提出和棋';
+
+  @override
+  String xOffersAdjournment(String param) {
+    return '$param offers adjournment';
+  }
+
+  @override
+  String xDeclinesAdjournment(String param) {
+    return '$param declines adjournment';
+  }
+
+  @override
+  String get yourOpponentOffersAnAdjournment => 'Your opponent offers an adjournment';
+
+  @override
+  String xOffersResumption(String param) {
+    return '$param proposes resumption';
+  }
+
+  @override
+  String xDeclinesResumption(String param) {
+    return '$param declines resumption';
+  }
+
+  @override
+  String get yourOpponentProposesResumption => 'Your opponent proposes resumption';
+
+  @override
+  String xGetsMoreTime(String param) {
+    return '$param gets more time';
+  }
+
+  @override
+  String get lishogiHasBeenUpdated => 'Lishogi has been updated! Sorry for the inconvenience.';
+
+  @override
+  String get makeASealedMove => '下一步棋，在对局恢复后会自动生效';
+
+  @override
+  String get waitingForASealedMove => '等待对手下封手前最后一步';
 
   @override
   String get accept => '接受';
@@ -4124,22 +3308,63 @@ class AppLocalizationsZh extends AppLocalizations {
   String get finished => '已结束';
 
   @override
-  String get abortGame => '终止对局';
+  String finishesX(String param) {
+    return '结束：$param';
+  }
 
   @override
-  String get gameAborted => '对局已终止';
+  String get abortGame => '中止本局';
 
   @override
-  String get standard => '标准棋';
+  String get gameAborted => '棋局已中止';
 
   @override
-  String get customPosition => '自定义局面';
+  String get rules => 'Rules';
 
   @override
-  String get unlimited => '无限制';
+  String get standard => '标准将棋';
 
   @override
-  String get unlimitedDescription => '请随意安排时间';
+  String get minishogi => '小将棋';
+
+  @override
+  String get chushogi => '中将棋';
+
+  @override
+  String get annanshogi => '安南将棋';
+
+  @override
+  String get kyotoshogi => '京都将棋';
+
+  @override
+  String get checkshogi => '诘将棋';
+
+  @override
+  String get dobutsu => 'Dobutsu';
+
+  @override
+  String get standardDescription => '将棋的标准规则';
+
+  @override
+  String get minishogiDescription => '规则与本将棋相同，但是使用了较小的5*5棋盘';
+
+  @override
+  String get chushogiDescription => '历史上最受欢迎的将棋变种，使用12*12的棋盘';
+
+  @override
+  String get kyotoshogiDescription => '将棋的现代变种，使用5*5的棋盘，有多种独特的棋子变换。';
+
+  @override
+  String get annanshogiDescription => '本将棋的相似变体，其中的棋子走法与正后邻格的己方棋子相同（如有）。';
+
+  @override
+  String get checkshogiDescription => '先将死对方即可取胜，与标准将棋无异。';
+
+  @override
+  String get dobutsuDescription => 'A beginner-friendly shogi variant on a very small board';
+
+  @override
+  String get unlimited => '无限时间';
 
   @override
   String get mode => '模式';
@@ -4157,16 +3382,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get ratedTournament => '排位';
 
   @override
-  String get thisGameIsRated => '本局为排位对局';
-
-  @override
   String get rematch => '重赛';
 
   @override
   String get rematchOfferSent => '重赛请求已发送';
 
   @override
-  String get rematchOfferAccepted => '重赛请求被接受';
+  String get rematchOfferAccepted => '重赛请求已接受';
 
   @override
   String get rematchOfferCanceled => '重赛请求已取消';
@@ -4175,34 +3397,34 @@ class AppLocalizationsZh extends AppLocalizations {
   String get rematchOfferDeclined => '重赛请求被拒绝';
 
   @override
-  String get cancelRematchOffer => '取消重赛请求';
-
-  @override
   String get viewRematch => '观看重赛';
 
   @override
-  String get confirmMove => '确认走棋';
+  String get confirmMove => '确认步着';
 
   @override
-  String get play => '对弈';
+  String get play => '下棋';
 
   @override
   String get inbox => '收件箱';
 
   @override
+  String get streamerManager => 'Streamer 管理';
+
+  @override
+  String get coachManager => '教练管理';
+
+  @override
   String get chatRoom => '聊天室';
 
   @override
-  String get loginToChat => '登录以使用聊天';
+  String get loginToChat => '聊天请登录';
 
   @override
-  String get youHaveBeenTimedOut => '您已被暂时禁言。';
+  String get youHaveBeenTimedOut => '您暂时被禁言。';
 
   @override
-  String get spectatorRoom => '观众室';
-
-  @override
-  String get composeMessage => '消息';
+  String get composeMessage => '撰写信息';
 
   @override
   String get subject => '主题';
@@ -4211,144 +3433,137 @@ class AppLocalizationsZh extends AppLocalizations {
   String get send => '发送';
 
   @override
-  String get incrementInSeconds => '每步加时（秒）';
+  String get incrementInSeconds => '步时';
 
   @override
-  String get freeOnlineChess => '免费在线国际象棋';
+  String get byoyomiInSeconds => '读秒秒数';
 
   @override
-  String get exportGames => '导出对局';
+  String get numberOfPeriods => '读秒次数';
 
   @override
-  String get ratingFilter => '等级分筛选';
+  String get freeOnlineShogi => '免费在线象棋';
 
   @override
-  String get thisAccountViolatedTos => '该账户违反了 Lichess 服务条款';
+  String get exportGames => '导出棋局';
 
   @override
-  String get openingExplorerAndTablebase => '开局探索器和残局数据库';
+  String get export => '导出';
 
   @override
-  String get takeback => '悔棋';
+  String get ratingRange => '对方积分范围';
+
+  @override
+  String get thisAccountViolatedTos => '该账户违反了Lishogi服务条款';
 
   @override
   String get proposeATakeback => '请求悔棋';
 
   @override
-  String get whiteProposesTakeback => '白方请求悔棋';
-
-  @override
-  String get blackProposesTakeback => '黑方请求悔棋';
-
-  @override
   String get takebackPropositionSent => '悔棋请求已发送';
 
   @override
-  String get whiteDeclinesTakeback => '白方拒绝悔棋';
+  String get takebackPropositionDeclined => '悔棋请求被拒绝';
 
   @override
-  String get blackDeclinesTakeback => '黑方拒绝悔棋';
+  String get takebackPropositionAccepted => '同意悔棋';
 
   @override
-  String get whiteAcceptsTakeback => '白方接受悔棋';
+  String get takebackPropositionCanceled => '悔棋请求已取消';
 
   @override
-  String get blackAcceptsTakeback => '黑方接受悔棋';
+  String get yourOpponentProposesATakeback => '对手请求悔棋';
 
   @override
-  String get whiteCancelsTakeback => '白方取消悔棋';
-
-  @override
-  String get blackCancelsTakeback => '黑方取消悔棋';
-
-  @override
-  String get yourOpponentProposesATakeback => '对方请求悔棋';
-
-  @override
-  String get bookmarkThisGame => '收藏此对局';
+  String get bookmarkThisGame => '收藏此棋局';
 
   @override
   String get tournament => '锦标赛';
 
   @override
+  String get tournamentLeaderboard => '锦标赛排行榜';
+
+  @override
   String get tournaments => '锦标赛';
 
   @override
-  String get tournamentPoints => '锦标赛得分';
+  String get myTournaments => 'My tournaments';
+
+  @override
+  String get tournamentPoints => '锦标赛积分';
 
   @override
   String get viewTournament => '观看锦标赛';
 
   @override
-  String get backToTournament => '返回锦标赛';
+  String get backToTournament => '回到锦标赛主页';
 
   @override
-  String get noDrawBeforeSwissLimit => '在瑞士制锦标赛中，对局未满 30 步不能提和。';
-
-  @override
-  String get thematic => '主题';
+  String get thematic => '从常见开局开始的锦标赛';
 
   @override
   String yourPerfRatingIsProvisional(String param) {
-    return '您的 $param 等级分为暂定状态';
+    return '您的$param积分是暂时的';
   }
 
   @override
-  String get cannotFilterByUnstableRating => '由于您的等级分尚不稳定，暂时无法按等级分进行筛选。\n进行排位对局将提高稳定性。';
-
-  @override
   String yourPerfRatingIsTooHigh(String param1, String param2) {
-    return '您的 $param1 等级分 ($param2) 过高';
+    return '您的 $param1 积分 ($param2) 过高';
   }
 
   @override
   String yourTopWeeklyPerfRatingIsTooHigh(String param1, String param2) {
-    return '您本周最高 $param1 等级分 ($param2) 过高';
+    return '您本周最高 $param1 积分 ($param2) 过高';
   }
 
   @override
   String yourPerfRatingIsTooLow(String param1, String param2) {
-    return '您的 $param1 等级分 ($param2) 过低';
+    return '您的 $param1 积分 ($param2) 过低';
   }
 
   @override
   String ratedMoreThanInPerf(String param1, String param2) {
-    return '$param2 等级分不低于 $param1';
+    return '$param2积分必须至少$param1';
   }
 
   @override
   String ratedLessThanInPerf(String param1, String param2) {
-    return '上周的 $param2 等级分不超过 $param1';
+    return '$param2积分不能超过$param1';
   }
 
   @override
   String mustBeInTeam(String param) {
-    return '必须在团队 $param 中';
+    return '您必须属于 $param 队';
   }
 
   @override
   String youAreNotInTeam(String param) {
-    return '您不在团队 $param 中';
+    return '您不属于 $param 队';
   }
 
   @override
-  String get backToGame => '返回对局';
+  String get backToGame => '返回棋局';
 
   @override
-  String get siteDescription => '免费在线国际象棋平台。在简洁的界面中对弈。免注册，无广告，无插件。与电脑、好友或随机对手对弈吧。';
+  String get siteDescription => '免费在线将棋平台。简洁界面上下棋。免注册，无广告，无需插件。与电脑，朋友或随机对一局。';
+
+  @override
+  String get shogiDescription => '将军棋是一种双人战略棋盘游戏，在日本已经有几个世纪的历史。它通常被称为 \"日本象棋\"。';
+
+  @override
+  String learnShogiHereX(String param) {
+    return '如果你不熟悉象棋的规则，请查看 - $param。';
+  }
 
   @override
   String xJoinedTeamY(String param1, String param2) {
-    return '$param1 加入了团队 $param2';
+    return '$param1加入$param2队';
   }
 
   @override
   String xCreatedTeamY(String param1, String param2) {
-    return '$param1 创建了团队 $param2';
+    return '$param1组建$param2队';
   }
-
-  @override
-  String get startedStreaming => '开始直播';
 
   @override
   String xStartedStreaming(String param) {
@@ -4356,13 +3571,13 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get averageElo => '平均等级分';
+  String get averageElo => '平均积分';
 
   @override
-  String get location => '所在地';
+  String get location => '位置';
 
   @override
-  String get filterGames => '筛选对局';
+  String get filterGames => '筛选棋局';
 
   @override
   String get reset => '重置';
@@ -4377,61 +3592,64 @@ class AppLocalizationsZh extends AppLocalizations {
   String get leaderboard => '排行榜';
 
   @override
-  String get positionAsImage => '将局面导出为图像';
+  String get leaderboards => '排行榜';
 
   @override
-  String get gameAsGIF => '保存对局为 GIF';
+  String get bestPlayersInVariousCategories => '不同分类中的顶级棋手';
 
   @override
-  String get playerNames => '棋手名称';
+  String topXPlayersInY(String param1, String param2) {
+    return '$param2前$param1强，据评分排序';
+  }
 
   @override
-  String get moveAnnotations => '着法评注';
+  String get pasteTheKifCsaStringHere => '在此处粘贴KIF或CSA字串';
 
   @override
-  String get pasteTheFenStringHere => '在此处粘贴 FEN 文本';
+  String get orUploadKifCsaFile => 'Or upload a KIF/CSA file';
 
   @override
-  String get pasteThePgnStringHere => '在此处粘贴 PGN 文本';
+  String get fromPosition => '自定义局面';
 
   @override
-  String get orUploadPgnFile => '或者上传 PGN 文件';
+  String get continueFromHere => '从此处继续下棋';
 
   @override
-  String get selectImage => '选择图像';
+  String get toStudy => '研究';
 
   @override
-  String get continueFromHere => '从此处继续';
+  String get importGame => '导入棋局';
 
   @override
-  String get toStudy => '研习';
+  String get importCategory => 'Import';
 
   @override
-  String get importGame => '导入对局';
+  String get importedGame => '对局已导入。';
 
   @override
-  String get importGameExplanation => '粘贴对局 PGN 以获得可浏览的主线复盘、电脑分析、对局聊天和可公开分享的链接。';
+  String importedByX(String param) {
+    return 'Imported by $param';
+  }
 
   @override
-  String get importGameDataPrivacyWarning => '此 PGN 可被公开访问。要私密导入对局，请使用研习功能。';
+  String get importGameKifCsaExplanation => '粘贴KIF或者CSA棋谱后可重放棋局、使用电脑分析、使用对局聊天室以及获得通往本局的链接。';
 
   @override
-  String get thisIsAChessCaptcha => '这是一个国际象棋验证码。';
+  String get thisIsAShogiCaptcha => '这是一个将棋验证码。';
 
   @override
-  String get clickOnTheBoardToMakeYourMove => '点击棋盘走棋，以证明您是人类。';
+  String get clickOnTheBoardToMakeYourMove => '点击棋盘走棋来证明你是人类。';
 
   @override
-  String get captcha_fail => '请完成国际象棋验证码。';
+  String get captcha_fail => '请解答将棋验证码。';
 
   @override
-  String get notACheckmate => '并非将杀';
+  String get notACheckmate => '沒有将死';
 
   @override
-  String get whiteCheckmatesInOneMove => '白方一步将杀';
-
-  @override
-  String get blackCheckmatesInOneMove => '黑方一步将杀';
+  String xCheckmatesInOneMove(String param) {
+    return '$param一步将死';
+  }
 
   @override
   String get retry => '重试';
@@ -4440,15 +3658,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reconnecting => '重新连接中';
 
   @override
-  String get noNetwork => '离线';
+  String get noFriendsOnline => '没有好友在线';
 
   @override
-  String friendsOnlineAndPlaying(String param1, String param2) {
-    return '在线好友：$param1\n在弈好友：$param2';
-  }
-
-  @override
-  String get favoriteOpponents => '最常对阵的棋手';
+  String get favoriteOpponents => '收藏的对手';
 
   @override
   String get follow => '关注';
@@ -4457,45 +3670,62 @@ class AppLocalizationsZh extends AppLocalizations {
   String get following => '已关注';
 
   @override
+  String get followingList => 'Following';
+
+  @override
+  String get followers => 'Followers';
+
+  @override
+  String get allYouFollow => 'All players you follow';
+
+  @override
   String get unfollow => '取消关注';
 
   @override
-  String followX(String param) {
-    return '关注 $param';
-  }
+  String get block => '加入黑名单';
 
   @override
-  String unfollowX(String param) {
-    return '取消关注 $param';
-  }
+  String get blocked => '已加入黑名单';
 
   @override
-  String get block => '屏蔽';
+  String get unblock => '移出黑名单';
 
   @override
-  String get blocked => '已屏蔽';
+  String get thanksForReport => 'Thanks for the report';
 
   @override
-  String get unblock => '取消屏蔽';
+  String get reportedSomeoneBanned => 'Someone you reported was banned';
+
+  @override
+  String get moderatorsReportReview => 'The moderators will review it very soon, and take appropriate action.';
+
+  @override
+  String get blockSuggestions => 'In the meantime, you can block this user:';
 
   @override
   String xStartedFollowingY(String param1, String param2) {
-    return '$param1 开始关注 $param2';
+    return '$param1开始关注$param2';
   }
-
-  @override
-  String get less => '收起';
 
   @override
   String get more => '更多';
 
   @override
-  String get memberSince => '加入日期';
+  String get memberSince => '注册日期';
 
   @override
   String lastSeenActive(String param) {
-    return '最近登录 $param';
+    return '最近登录$param';
   }
+
+  @override
+  String get challengeToPlay => '挑战';
+
+  @override
+  String get viewChallenge => 'View challenge';
+
+  @override
+  String get noChallenges => 'No challenges';
 
   @override
   String get player => '棋手';
@@ -4507,22 +3737,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get graph => '图表';
 
   @override
-  String get required => '必填项目';
-
-  @override
   String get openTournaments => '公开锦标赛';
 
   @override
-  String get duration => '时长';
+  String get duration => '持续时间';
 
   @override
   String get winner => '获胜者';
 
   @override
-  String get standings => '排名';
+  String get standing => '名次';
 
   @override
-  String get createANewTournament => '创建新锦标赛';
+  String get createANewTournament => '建立新的锦标赛';
 
   @override
   String get tournamentCalendar => '锦标赛日程表';
@@ -4534,98 +3761,95 @@ class AppLocalizationsZh extends AppLocalizations {
   String get advancedSettings => '高级设置';
 
   @override
-  String get safeTournamentName => '锦标赛名称应无任何争议。';
+  String get safeTournamentName => '为锦标赛提出一个无争议的名称。';
 
   @override
-  String get inappropriateNameWarning => '任何具有争议性的名称将可能导致您的账号被封禁。';
+  String get inappropriateNameWarning => '即使只有一点点违规的内容都可能导致您的帐号被封禁。';
 
   @override
-  String get emptyTournamentName => '若留空，系统将会随机选取著名大师的姓名作为锦标赛名称。';
+  String get emptyTournamentAnimalName => 'Leave empty to name the tournament after a random animal.';
 
   @override
-  String get makePrivateTournament => '将锦标赛设为私有，并使用密码限制访问权限';
+  String get makePrivateTournament => '设置比赛私有，并用密码限制访问';
 
   @override
-  String get join => '参与';
+  String get join => '参与锦标赛';
 
   @override
-  String get withdraw => '退出';
+  String get askToJoin => 'Ask to join';
 
   @override
-  String get points => '分数';
-
-  @override
-  String get wins => '胜局';
-
-  @override
-  String get losses => '负局';
-
-  @override
-  String get startingIn => '即将开始';
-
-  @override
-  String standByX(String param) {
-    return '请稍候，$param 正在配对棋手，做好准备！';
-  }
+  String get waitingForApproval => 'Waiting for approval';
 
   @override
   String get pause => '暂停';
 
   @override
-  String get resume => '继续';
+  String get denied => 'Denied';
 
   @override
-  String get stop => '停止';
+  String get withdraw => '退出锦标赛';
 
   @override
-  String get youArePlaying => '正在对局中！';
+  String get points => '分数';
+
+  @override
+  String get wins => '胜';
+
+  @override
+  String get losses => '负';
+
+  @override
+  String get tournamentPairingsAreNowClosed => '本锦标赛已不再产生新的对局';
+
+  @override
+  String standByX(String param) {
+    return '$param请做好准备，您马上就要开始对局了！';
+  }
+
+  @override
+  String get waitingForPlayersToPair => 'Waiting for more players to start pairing...';
+
+  @override
+  String get youArePlaying => '您已加入本锦标赛！';
 
   @override
   String get winRate => '胜率';
 
   @override
-  String get performance => '表现分';
+  String get berserkRate => '快棋率';
+
+  @override
+  String get performance => '表现评分';
 
   @override
   String get tournamentComplete => '锦标赛结束';
 
   @override
-  String get movesPlayed => '已走棋步数';
+  String get movesPlayed => '步数';
 
   @override
-  String get whiteWins => '白方胜率';
+  String xWins(String param) {
+    return '$param胜利';
+  }
 
   @override
-  String get blackWins => '黑方胜率';
+  String get draws => '和棋';
 
   @override
-  String get drawRate => '和局率';
-
-  @override
-  String get draws => '和局';
-
-  @override
-  String get averageOpponent => '对手平均等级分';
+  String get averageOpponent => '对手平均积分';
 
   @override
   String get boardEditor => '棋盘编辑器';
 
   @override
-  String get setTheBoard => '设置棋盘';
+  String get editorDescription => '加载棋局，或在棋盘编辑器上自定义棋驹位置';
 
   @override
-  String get popularOpenings => '常见开局';
+  String get handicaps => '让子';
 
   @override
-  String get endgamePositions => '残局局面';
-
-  @override
-  String chess960StartPosition(String param) {
-    return 'Chess960 起始局面：$param';
-  }
-
-  @override
-  String get randomChess960Position => '随机 Chess960 局面';
+  String get handicap => '让子';
 
   @override
   String get startPosition => '起始局面';
@@ -4634,112 +3858,102 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clearBoard => '清空棋盘';
 
   @override
-  String get loadPosition => '载入局面';
+  String fillXHand(String param) {
+    return '$param手诘将棋';
+  }
 
   @override
-  String get isPrivate => '私密';
+  String get isPrivate => '私人锦标赛';
 
   @override
   String reportXToModerators(String param) {
-    return '举报 $param';
+    return '举报$param';
   }
 
   @override
-  String profileCompletion(String param) {
-    return '资料完成度：$param';
+  String gameCompletionRate(String param) {
+    return '棋局完成率：$param';
   }
-
-  @override
-  String xRating(String param) {
-    return '$param 等级分';
-  }
-
-  @override
-  String get ifNoneLeaveEmpty => '如果没有，请留空';
 
   @override
   String get profile => '个人资料';
 
   @override
-  String get editProfile => '编辑资料';
+  String get editProfile => '编辑个人资料';
 
   @override
-  String get realName => '真实姓名';
+  String get firstName => '名';
 
   @override
-  String get setFlair => '设置您的徽章';
-
-  @override
-  String get flair => '徽章';
-
-  @override
-  String get youCanHideFlair => '网站有一个设置可以隐藏所有用户的徽章。';
+  String get lastName => '姓';
 
   @override
   String get biography => '个人简介';
 
   @override
-  String get countryRegion => '国家或地区';
-
-  @override
-  String get thankYou => '致谢！';
+  String get country => '国家与地区';
 
   @override
   String get socialMediaLinks => '社交媒体链接';
 
   @override
-  String get oneUrlPerLine => '每行一个链接。';
+  String get watchLishogiTV => '观看 Lishogi 直播';
 
   @override
-  String get inlineNotation => '紧凑棋谱';
+  String get watchLishogiTVDescription => '坐好，放松，在 Lishogi TV 上观赏顶级 Lishogi 棋手对弈。';
 
   @override
-  String get makeAStudy => '如果要保管和分享，请考虑创建一个研习。';
-
-  @override
-  String get clearLocalData => '清除本地数据';
-
-  @override
-  String get previouslyOnLichessTV => 'Lichess TV 近期对局';
+  String get previouslyOnLishogiTV => '过去的 Lishogi 直播';
 
   @override
   String get onlinePlayers => '在线棋手';
 
   @override
+  String get onlineBots => '在线机器人';
+
+  @override
   String get activePlayers => '活跃棋手';
 
   @override
-  String get bewareTheGameIsRatedButHasNoClock => '注意，这是排位对局但没有计时！';
+  String get bewareTheGameIsRatedButHasNoClock => '注意，此棋局是积分赛，但是不计时！';
 
   @override
-  String get success => '操作成功';
+  String get goodMove => '好棋';
 
   @override
-  String get automaticallyProceedToNextGameAfterMoving => '走棋后自动进入下一对局';
+  String get brilliantMove => 'Brilliant move';
+
+  @override
+  String get bestMove => '最佳着！';
+
+  @override
+  String get success => '解题成功';
+
+  @override
+  String get thankYou => '谢谢！';
+
+  @override
+  String fromGameLink(String param) {
+    return '来自对局$param';
+  }
+
+  @override
+  String get automaticallyProceedToNextGameAfterMoving => '走棋后自动进入下一盘棋';
 
   @override
   String get autoSwitch => '自动切换';
 
   @override
-  String get puzzles => '谜题';
+  String get puzzles => '训练题';
 
   @override
-  String get onlineBots => '在线机器人';
+  String get reportPuzzle => 'Report puzzle';
 
   @override
-  String get aboutBotsOnLichess => '关于 Lichess 上的机器人';
+  String get reportPuzzleReason => 'Why should the puzzle be removed?';
 
   @override
-  String get featuredBots => '精选机器人';
-
-  @override
-  String get tryPlayingTheseInnovativeChessEngines => '试试与这些有创意性的国际象棋引擎对弈吧！它们是我们的最爱。';
-
-  @override
-  String get communityBots => '社区机器人';
-
-  @override
-  String get moreChessEnginesCreatedByTheLichessCommunity => '更多由 Lichess 社区创建的国际象棋引擎。它们由其创建者托管，可能不会始终在线。';
+  String get tournamentWinners => '锦标赛赢家';
 
   @override
   String get name => '名称';
@@ -4748,64 +3962,68 @@ class AppLocalizationsZh extends AppLocalizations {
   String get description => '描述';
 
   @override
-  String get descPrivate => '私密描述';
-
-  @override
-  String get descPrivateHelp => '仅团队成员可见，设置后将覆盖公开简介为团队成员展示。';
-
-  @override
   String get no => '否';
 
   @override
   String get yes => '是';
 
   @override
-  String get website => '网站';
-
-  @override
-  String get mobile => '移动端';
-
-  @override
   String get help => '帮助：';
 
   @override
-  String get createANewTopic => '创建新话题';
+  String get createANewTopic => '创建一个新主题';
 
   @override
-  String get topics => '话题';
+  String get yourTeamBoards => '团队讨论版';
+
+  @override
+  String get topics => '主题';
 
   @override
   String get posts => '帖子';
 
   @override
-  String get lastPost => '最后回复';
-
-  @override
-  String get views => '浏览';
+  String get lastPost => '最后一帖';
 
   @override
   String get replies => '回复';
 
   @override
-  String get replyToThisTopic => '回复此话题';
+  String get replyToThisTopic => '回复主题';
 
   @override
   String get reply => '回复';
 
   @override
-  String get reopen => '重新打开';
-
-  @override
-  String get quote => '引用';
-
-  @override
-  String get postEdited => '已编辑';
-
-  @override
   String get message => '信息';
 
   @override
-  String get createTheTopic => '创建话题';
+  String xIsTyping(String param) {
+    return '$param is typing...';
+  }
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get thisConversationIsBlocked => 'This conversation is blocked.';
+
+  @override
+  String xDoesNotAcceptNewMessages(String param) {
+    return '$param doesn\'t accept new messages.';
+  }
+
+  @override
+  String get messageTooLong => 'The message is too long.';
+
+  @override
+  String get messageNotSent => 'Your message was not sent.';
+
+  @override
+  String get tooManyMessagesNotSent => 'You are sending too many messages. Your message was not sent.';
+
+  @override
+  String get createTheTopic => '创建主题';
 
   @override
   String get reportAUser => '举报用户';
@@ -4817,7 +4035,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get reason => '原因';
 
   @override
+  String get whatIsIheMatter => '举报原因？';
+
+  @override
   String get cheat => '作弊';
+
+  @override
+  String get insult => '侮辱';
 
   @override
   String get troll => '捣乱';
@@ -4826,41 +4050,30 @@ class AppLocalizationsZh extends AppLocalizations {
   String get other => '其他';
 
   @override
-  String get reportCheatBoostHelp => '请附上对局链接解释该用户的行为问题。请不要只说“对手作弊”，而是解释为什么您认为对手作弊。';
+  String get reportDescriptionHelp => '请附上棋局链接解释该用户的行为问题。例如如果您怀疑某用户作弊，请不要只说 “他／她作弊”。请解释为什么您认为他／她作弊。如果您用英语举报一个用户我们将会更快作出答复。';
 
   @override
-  String get reportUsernameHelp => '解释此用户名有何冒犯之处。不要只说“冒犯/不当”，请告诉我们您是如何得出这个结论的，特别是当侮辱是隐晦的、非英语的、俚语或涉及历史/文化指涉时。';
-
-  @override
-  String get processReportFasterInEnglish => '如果您用英文撰写报告，我们可以更快地处理您的举报。';
+  String get error_provideOneCheatedGameLink => '请提供至少一局作弊的棋局的链接。';
 
   @override
   String by(String param) {
-    return '由 $param 发布';
+    return '来自$param';
   }
 
   @override
-  String importedByX(String param) {
-    return '由 $param 导入';
-  }
-
-  @override
-  String get thisTopicIsNowClosed => '此话题现已关闭。';
-
-  @override
-  String get blog => '博客';
+  String get thisTopicIsNowClosed => '本主题已关闭。';
 
   @override
   String get notes => '备注';
 
   @override
-  String get typePrivateNotesHere => '请在此处撰写个人备注';
+  String get typePrivateNotesHere => '输入关于该用户的个人备注';
 
   @override
-  String get writeAPrivateNoteAboutThisUser => '为此用户撰写个人备注';
+  String get writeAPrivateNoteAboutThisUser => '给这位用户悄悄写个备注吧';
 
   @override
-  String get noNoteYet => '暂无备注';
+  String get noNoteYet => '还没有备注';
 
   @override
   String get invalidUsernameOrPassword => '用户名或密码错误';
@@ -4872,19 +4085,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get invalidAuthenticationCode => '无效的验证码';
 
   @override
-  String get clearField => '清除字段';
-
-  @override
-  String get orSeparator => '或';
-
-  @override
-  String get logInByEmail => '通过邮件登录';
-
-  @override
-  String get emailLoginInstructions => '我们将向您发送一封包含登录链接的邮件。';
-
-  @override
-  String get emailMeALink => '将链接发送到我的邮箱';
+  String get emailMeALink => '通过电子邮件给我发送链接';
 
   @override
   String get currentPassword => '当前密码';
@@ -4893,13 +4094,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get newPassword => '新密码';
 
   @override
-  String get newPasswordAgain => '新密码（再次输入）';
-
-  @override
-  String get newPasswordsDontMatch => '两次输入的新密码不匹配';
-
-  @override
-  String get newPasswordStrength => '密码强度';
+  String get newPasswordAgain => '重复新密码';
 
   @override
   String get clockInitialTime => '起始时限';
@@ -4908,22 +4103,22 @@ class AppLocalizationsZh extends AppLocalizations {
   String get clockIncrement => '加秒';
 
   @override
-  String get privacy => '隐私政策';
+  String get clockByoyomi => '棋钟读秒';
 
   @override
-  String get privacyPolicy => '隐私政策';
+  String get privacy => '隐私';
 
   @override
-  String get letOtherPlayersFollowYou => '允许其他棋手关注您';
+  String get letOtherPlayersFollowYou => '允许其他用户关注';
 
   @override
-  String get letOtherPlayersChallengeYou => '允许其他棋手向您发起挑战';
+  String get letOtherPlayersChallengeYou => '允许其他玩家挑战';
 
   @override
-  String get letOtherPlayersInviteYouToStudy => '允许其他棋手邀请您加入研习';
+  String get letOtherPlayersInviteYouToStudy => '允许其他用户邀请您参加研讨';
 
   @override
-  String get sound => '音效';
+  String get sound => '声音';
 
   @override
   String get none => '无';
@@ -4938,16 +4133,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get slow => '慢';
 
   @override
+  String get compact => '精简视图';
+
+  @override
   String get insideTheBoard => '棋盘内';
 
   @override
   String get outsideTheBoard => '棋盘外';
 
   @override
-  String get allSquaresOfTheBoard => '棋盘所有棋格';
+  String get edgeOfTheBoard => '棋盘边缘';
 
   @override
-  String get onSlowGames => '慢棋对局中';
+  String get onSlowGames => '在慢棋时';
 
   @override
   String get always => '总是';
@@ -4956,35 +4154,40 @@ class AppLocalizationsZh extends AppLocalizations {
   String get never => '从不';
 
   @override
-  String get defeatOnly => '仅输棋';
-
-  @override
-  String get drawAndDefeat => '和棋与输棋';
-
-  @override
   String xCompetesInY(String param1, String param2) {
-    return '$param1 参加了 $param2';
+    return '$param1参加$param2';
   }
 
   @override
-  String get victory => '胜局';
+  String get victory => '胜';
 
   @override
-  String get defeat => '负局';
+  String get youWon => '你赢了';
+
+  @override
+  String get defeat => '败';
+
+  @override
+  String get youLost => '你输了';
+
+  @override
+  String xVsY(String param1, String param2) {
+    return '$param1 vs $param2';
+  }
 
   @override
   String victoryVsYInZ(String param1, String param2, String param3) {
-    return '$param1，与 $param2 进行的 $param3 对局';
+    return '在 $param3 中战$param1对手 $param2';
   }
 
   @override
   String defeatVsYInZ(String param1, String param2, String param3) {
-    return '$param1，与 $param2 进行的 $param3 对局';
+    return '在 $param3 中战$param1对手 $param2';
   }
 
   @override
   String drawVsYInZ(String param1, String param2, String param3) {
-    return '$param1，与 $param2 进行的 $param3 对局';
+    return '在 $param3 中与对手 $param2 $param1';
   }
 
   @override
@@ -4994,25 +4197,31 @@ class AppLocalizationsZh extends AppLocalizations {
   String get starting => '开始时间：';
 
   @override
+  String get ending => 'Ending:';
+
+  @override
   String get allInformationIsPublicAndOptional => '所有资料是公开且可选填的。';
 
   @override
-  String get biographyDescription => '谈谈您自己、您的兴趣、您在国际象棋中的喜好、您最爱的开局、棋手等等。';
+  String get biographyDescription => '说说你自己，你的兴趣，你喜欢的开局，棋局，棋手。。。';
 
   @override
-  String get listBlockedPlayers => '列出您已屏蔽的棋手';
+  String get listBlockedPlayers => '显示黑名单';
 
   @override
   String get human => '人类';
 
   @override
+  String get bots => '机器人';
+
+  @override
   String get computer => '电脑';
 
   @override
-  String get side => '执棋方';
+  String get side => '方';
 
   @override
-  String get clock => '棋钟';
+  String get clock => '时钟';
 
   @override
   String get opponent => '对手';
@@ -5021,10 +4230,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get learnMenu => '学棋';
 
   @override
-  String get studyMenu => '研习';
-
-  @override
-  String get practice => '练习';
+  String get studyMenu => '研讨';
 
   @override
   String get community => '社区';
@@ -5033,75 +4239,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tools => '工具';
 
   @override
-  String get increment => '每步加秒';
+  String get increment => '加秒';
 
   @override
-  String get error_unknown => '无效值';
+  String get byoyomi => '读秒';
 
   @override
-  String get error_required => '此字段为必填项';
+  String get periods => '读秒次数';
 
   @override
-  String get error_email => '此邮箱地址无效';
+  String get error_required => '本项必填';
 
   @override
-  String get error_email_acceptable => '此邮箱地址不可接受，请仔细检查后重试。';
+  String get error_email => '该电子邮件地址无效。';
 
   @override
-  String get error_email_unique => '邮箱地址无效或已被占用';
+  String get error_email_acceptable => '该电子邮件地址不被接受。';
 
   @override
-  String get error_email_different => '这已经是您的邮箱地址';
+  String get error_email_unique => '该电子邮件地址已被使用。';
 
   @override
-  String error_minLength(String param) {
-    return '至少 $param 个字符';
-  }
-
-  @override
-  String error_maxLength(String param) {
-    return '最多 $param 个字符';
-  }
-
-  @override
-  String error_min(String param) {
-    return '必须至少为 $param';
-  }
-
-  @override
-  String error_max(String param) {
-    return '必须最多为 $param';
-  }
+  String get error_email_different => '这是你当前的电子邮件地址';
 
   @override
   String ifRatingIsPlusMinusX(String param) {
-    return '允许等级分范围 ± $param';
+    return '允许积分范围±$param';
   }
 
   @override
-  String get ifRegistered => '仅注册用户';
-
-  @override
-  String get onlyExistingConversations => '仅现有的对话';
-
-  @override
-  String get onlyFriends => '仅限好友';
+  String get onlyFriends => '只允许朋友';
 
   @override
   String get menu => '菜单';
 
   @override
-  String get castling => '王车易位';
-
-  @override
-  String get whiteCastlingKingside => '白方 O-O';
-
-  @override
-  String get blackCastlingKingside => '黑方 O-O';
-
-  @override
   String tpTimeSpentPlaying(String param) {
-    return '对局总时长：$param';
+    return '花在下棋上的时间：$param';
   }
 
   @override
@@ -5109,26 +4283,17 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String tpTimeSpentOnTV(String param) {
-    return 'Lichess TV：$param';
+    return '在 Lishogi 直播的时间：$param';
   }
 
   @override
   String get watch => '观看';
 
   @override
-  String get videoLibrary => '视频库';
-
-  @override
   String get streamersMenu => '主播';
 
   @override
-  String get mobileApp => '移动应用';
-
-  @override
   String get webmasters => '网站管理员';
-
-  @override
-  String get about => '关于';
 
   @override
   String aboutX(String param) {
@@ -5136,59 +4301,55 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String xIsAFreeYLibreOpenSourceChessServer(String param1, String param2) {
-    return '$param1 是一个$param2免费、开源共享、绝无广告的国际象棋平台。';
+  String xIsAFreeYLibreOpenSourceShogiServer(String param1, String param2) {
+    return '$param1 是一个免费 ($param2)，自由，无广告的开源将棋服务器。';
   }
 
   @override
-  String get really => '完全';
-
-  @override
-  String get lichessUpdates => 'Lichess 动态';
+  String get really => '不信？';
 
   @override
   String get contribute => '协助我们';
 
   @override
-  String get changelog => '更新日志';
-
-  @override
   String get termsOfService => '服务条款';
-
-  @override
-  String get titleVerification => '头衔认证';
 
   @override
   String get sourceCode => '源代码';
 
   @override
-  String get blockAds => '屏蔽广告';
-
-  @override
   String get simultaneousExhibitions => '车轮战';
 
   @override
-  String get host => '主持人';
-
-  @override
-  String hostColorX(String param) {
-    return '主持人执棋方：$param';
+  String xSimul(String param) {
+    return '$param simul';
   }
 
   @override
-  String get yourPendingSimuls => '您待办的车轮战';
+  String get simulComplete => 'Simul complete';
 
   @override
-  String get createdSimuls => '新创建的车轮战';
+  String get backToSimul => 'Back to simul';
 
   @override
-  String get hostANewSimul => '主持新的车轮战';
+  String get host => '主持';
 
   @override
-  String get signUpToHostOrJoinASimul => '注册以主持或加入车轮战';
+  String hostColorX(String param) {
+    return '主持颜色：$param';
+  }
 
   @override
-  String get noSimulFound => '未找到车轮战';
+  String get createdSimuls => '最近创建的车轮战';
+
+  @override
+  String get hostANewSimul => '主持新车轮战';
+
+  @override
+  String get yourPendingSimuls => 'Your pending simuls';
+
+  @override
+  String get noSimulFound => '找不到车轮战';
 
   @override
   String get noSimulExplanation => '该车轮战不存在。';
@@ -5197,360 +4358,258 @@ class AppLocalizationsZh extends AppLocalizations {
   String get returnToSimulHomepage => '返回车轮战主页';
 
   @override
-  String get aboutSimul => '车轮战涉及一名棋手同时与多名棋手对局。';
+  String get aboutSimul => '车轮战涉及到一个人同时和几位棋手下棋。';
 
   @override
-  String get aboutSimulImage => '菲舍尔同时挑战 50 个对手，胜 47 局，和 2 局，负 1 局。';
+  String get aboutSimulImage => '菲舍尔同时挑战50个对手，胜47局，和2局，负1局。';
 
   @override
-  String get aboutSimulRealLife => '此概念取自真实的国际比赛。现实中，这需要主持人在各个棋桌间移动来走棋。';
+  String get aboutSimulRealLife => '这个概念来自真实的国际比赛。在现实中，这涉及到车轮战主持在桌与桌之间来回穿梭走棋。';
 
   @override
-  String get aboutSimulRules => '当车轮战开始时，每位棋手都与主持人开始一盘对局。当所有对局完成时，车轮战结束。';
+  String get aboutSimulRules => '当车轮战开始时， 每个棋手都与主持开始下棋， 而主持用白方。当所有的对局都结束时，车轮战就结束了。';
 
   @override
-  String get aboutSimulSettings => '车轮战始终是休闲对局。重赛、悔棋和加时功能均被禁用。';
+  String get aboutSimulSettings => '车轮战总是非排位赛。重赛、悔棋和\"加时\"功能被禁用。';
 
   @override
-  String get create => '创建';
+  String get whenCreateSimul => '当你创建一个车轮战时，你要一次同时跟几个棋手一起下棋。';
 
   @override
-  String get creatingASimul => '创建车轮战让您可以同时与多名棋手对弈。';
+  String get simulVariantsHint => '如果您选择几种变体，每个棋手都能选择其中之一。';
 
   @override
-  String get simulVariantsHint => '如果您选择了多个变体，每位棋手可以选择他们更擅长的变体。';
+  String get simulClockHint => '菲舍尔时钟设置。挑战者越多，您所需时间就可能相应越多。';
 
   @override
-  String get simulClockHint => '菲舍尔制时钟设置。您接受的对手越多，您可能需要的时间就越多。';
+  String get simulAddExtraTime => '您可以为自己附加时间应对车轮战。';
 
   @override
-  String get simulAddExtraTime => '您可以为自己增加额外的初始时间，以帮助您应对车轮战。';
+  String get simulHostExtraTime => '主持的额外时间';
 
   @override
-  String get extraClockTimeForHost => '主持人额外时间：';
+  String get numberOfByoyomiPeriods => '读秒次数';
 
   @override
-  String get simulAddExtraTimePerPlayer => '为每位加入车轮战的棋手增加您时钟的初始时间。';
+  String get hostColorForEachGame => '主持所执方';
 
   @override
-  String get simulHostExtraTimePerPlayer => '每加入位对手时获得的额外时间';
+  String get onlyMembersOfTeam => '仅限团队队员';
 
   @override
-  String get lichessTournaments => 'Lichess 锦标赛';
+  String get noRestriction => '无限制';
 
   @override
-  String get tournamentFAQ => '竞技场锦标赛常见问题';
+  String get estimatedStart => '预计开始时间';
 
   @override
-  String get timeBeforeTournamentStarts => '锦标赛开始前等待时间';
+  String get simulDescription => '车轮战描述';
+
+  @override
+  String get anythingTellParticipants => '您有什么想告诉参赛者吗?';
+
+  @override
+  String get lishogiTournaments => 'Lishogi 锦标赛';
+
+  @override
+  String get tournamentShields => '锦标赛盾牌';
 
   @override
   String get averageCentipawnLoss => '平均厘兵损失';
 
   @override
-  String get accuracy => '准确度';
-
-  @override
-  String get keyboardShortcuts => '键盘快捷键';
+  String get keyboardShortcuts => '快捷键';
 
   @override
   String get keyMoveBackwardOrForward => '后退/前进';
 
   @override
-  String get keyGoToStartOrEnd => '跳到开始/结尾';
+  String get keyGoToStartOrEnd => '跳到开始/结束';
 
   @override
-  String get keyGoToPreviousOrNextLine => '转到上一行/下一行';
+  String get keyShowOrHideComments => '显示／隐藏评论';
 
   @override
-  String get keyCycleSelectedVariation => '选择变着';
-
-  @override
-  String get keyShowOrHideComments => '显示/隐藏评论';
-
-  @override
-  String get keyShowOrHideCurrentVariation => '显示/隐藏当前变着';
-
-  @override
-  String get keyEnterOrExitVariation => '进入/退出变着';
-
-  @override
-  String get keyPreviousBranch => '上一个分支';
-
-  @override
-  String get keyNextBranch => '下一个分支';
-
-  @override
-  String get toggleVariationArrows => '开启变着箭头';
-
-  @override
-  String get cyclePreviousOrNextVariation => '切换上个/下个变着';
-
-  @override
-  String get toggleGlyphAnnotations => '开启着法评注';
-
-  @override
-  String get togglePositionAnnotations => '开启局面评注';
-
-  @override
-  String get toggleObservationAnnotations => '切换观战评注';
-
-  @override
-  String get variationArrowsInfo => '变着箭头让您无需使用着法列表即可导航';
-
-  @override
-  String get playSelectedMove => '走选定的着法';
+  String get keyEnterOrExitVariation => '进入／退出变着';
 
   @override
   String get newTournament => '新锦标赛';
 
   @override
-  String get tournamentHomeTitle => '提供多种时间限制和变体的国际象棋锦标赛';
+  String get tournamentHomeTitle => '设有不同时间限制和变体的将棋锦标赛';
 
   @override
-  String get tournamentHomeDescription => '参加快节奏的国际象棋锦标赛！加入官方安排的锦标赛，或创建您自己的。子弹棋、超快棋、慢棋、Chess960、山丘之王、三次将军等等选项可供选择，带来无尽的国象乐趣。';
+  String get tournamentHomeDescription => '加入快节奏的将棋比赛！加入定时赛，或开始自己的。子弹棋，闪电棋，经典棋，和更多的选择为无尽的将棋快乐。';
 
   @override
-  String get tournamentNotFound => '未找到锦标赛';
+  String get tournamentNotFound => '找不到该锦标赛';
 
   @override
-  String get tournamentDoesNotExist => '此锦标赛不存在。';
+  String get tournamentDoesNotExist => '该锦标赛不存在。';
 
   @override
-  String get tournamentMayHaveBeenCanceled => '如果所有棋手在开始前都已离开，锦标赛可能已被取消。';
+  String get tournamentMayHaveBeenCanceled => '该锦标赛可能已被取消，假如所有的选手在比赛开始之前退赛。';
 
   @override
   String get returnToTournamentsHomepage => '返回锦标赛主页';
 
   @override
-  String weeklyPerfTypeRatingDistribution(String param) {
-    return '本周 $param 等级分分布';
+  String monthlyPerfTypeRatingDistribution(String param) {
+    return 'Monthly $param rating distribution';
   }
 
   @override
   String yourPerfTypeRatingIsRating(String param1, String param2) {
-    return '您的 $param1 等级分是 $param2。';
+    return '您的$param1积分是$param2分。';
   }
 
   @override
   String youAreBetterThanPercentOfPerfTypePlayers(String param1, String param2) {
-    return '您超过了 $param1 的 $param2 棋手。';
+    return '您强于$param1的$param2棋手。';
   }
 
   @override
   String userIsBetterThanPercentOfPerfTypePlayers(String param1, String param2, String param3) {
-    return '$param1 超过了 $param2 的 $param3 棋手。';
-  }
-
-  @override
-  String betterThanPercentPlayers(String param1, String param2) {
-    return '超过了 $param1 的 $param2 棋手';
+    return '$param1比$param2的$param3棋手强';
   }
 
   @override
   String youDoNotHaveAnEstablishedPerfTypeRating(String param) {
-    return '您尚未确立 $param 等级分。';
+    return '您没有足够准确的$param积分。';
   }
 
   @override
-  String get yourRating => '您的等级分';
+  String get yourRating => '你的排名';
 
   @override
-  String get cumulative => '累积';
+  String get cumulative => '累计';
 
   @override
-  String get glicko2Rating => 'Glicko-2 等级分';
+  String get glicko2Rating => 'Glicko-2 积分';
 
   @override
-  String get checkYourEmail => '请检查您的邮箱';
+  String get checkYourEmail => '请查看您的电子邮件';
 
   @override
-  String get weHaveSentYouAnEmailClickTheLink => '我们已向您发送了一封邮件。请点击邮件中的链接以激活您的账户。';
+  String get weHaveSentYouAnEmailClickTheLink => '一封电子邮件已发到您的邮箱。请点击邮件中的链接以激活您的帐户。';
 
   @override
-  String get ifYouDoNotSeeTheEmailCheckOtherPlaces => '如果您没有收到邮件，请检查其可能存在的位置，例如您的垃圾邮件、社交或其他文件夹。';
+  String get ifYourEmailMatchesWeHaveSentYouALink => 'If your email address matches an eligible account, we\'ve sent you an email with a link.';
 
   @override
-  String get ifYouDoNotGetTheEmail => '如果 5 分钟内未收到邮件：';
-
-  @override
-  String get checkAllEmailFolders => '请检查所有垃圾邮件和其他文件夹';
-
-  @override
-  String verifyYourAddress(String param) {
-    return '验证 $param 是您的邮箱地址';
-  }
-
-  @override
-  String weHaveSentYouAnEmailTo(String param) {
-    return '我们已向 $param 发送了一封邮件。请点击邮件中的链接以重置您的密码。';
-  }
+  String get ifYouDoNotSeeTheEmailCheckOtherPlaces => '如果您没有收到我们的邮件, 请检查您的其他收件箱, 例如垃圾箱, 广告, 社交等.';
 
   @override
   String byRegisteringYouAgreeToBeBoundByOur(String param) {
-    return '注册即表示您同意$param。';
+    return '注册代表您同意我们的 $param 。';
   }
 
   @override
-  String readAboutOur(String param) {
-    return '请阅读我们的$param。';
-  }
+  String get networkLagBetweenYouAndLishogi => '您和 Lishogi 之间的网络滞后';
 
   @override
-  String get networkLagBetweenYouAndLichess => '您与 Lichess 之间的网络延迟';
+  String get timeToProcessAMoveOnLishogiServer => 'Lishogi 服务器的处理棋步时间';
 
   @override
-  String get timeToProcessAMoveOnLichessServer => '在 Lichess 服务器上处理一步棋的时间';
+  String get downloadImported => '下载导入的棋局';
 
   @override
-  String get downloadAnnotated => '下载有评注的 PGN';
+  String get youCanAlsoScrollOverTheBoardToMoveInTheGame => '您也可以用鼠标滚轮浏览棋局。';
 
   @override
-  String get downloadRaw => '下载无评注的 PGN';
+  String get analysisShapesHowTo => '按shift+左键单击或右键单击在棋盘上绘制圆圈和箭头。';
 
   @override
-  String get downloadImported => '下载导入的对局';
+  String get letOtherPlayersMessageYou => '允许其他人给您发私信';
 
   @override
-  String get downloadMyGames => '下载我的对局';
-
-  @override
-  String get downloadAllGames => '下载所有对局';
-
-  @override
-  String get downloadResults => '下载成绩';
-
-  @override
-  String get crosstable => '比分表';
-
-  @override
-  String get youCanAlsoScrollOverTheBoardToMoveInTheGame => '在棋盘上滚动以浏览对局着法。';
-
-  @override
-  String get scrollOverComputerVariationsToPreviewThem => '在电脑变着上滚动以预览它们。';
-
-  @override
-  String get analysisShapesHowTo => '按右键（或 Shift+左键）在棋盘上画圈和箭头。对于其他颜色，请结合右键使用以下按键：';
-
-  @override
-  String get primaryColorArrowsHowTo => 'Ctrl 或 Shift = 红色；Command、Alt 或 Meta = 蓝色；各按一个键 = 黄色。';
-
-  @override
-  String get letOtherPlayersMessageYou => '允许其他棋手给您发送消息';
-
-  @override
-  String get receiveForumNotifications => '在论坛中被提及时接收通知';
-
-  @override
-  String get shareYourInsightsData => '分享您的对局洞察数据';
-
-  @override
-  String get withNobody => '不分享';
-
-  @override
-  String get withFriends => '仅限好友';
-
-  @override
-  String get withEverybody => '所有人';
+  String get shareYourInsightsData => '分享您的将棋数据';
 
   @override
   String get kidMode => '儿童模式';
 
   @override
-  String get kidModeIsEnabled => '儿童模式已启用';
+  String get kidModeExplanation => '安全第一。在儿童模式下，站内信无法使用。为了保护您的孩子和学生免受其他用户伤害，请启用儿童模式。';
 
   @override
-  String get kidModeExplanation => '安全第一。在儿童模式下，所有网站通信功能都被禁用。为您的孩子或学生启用此模式，以保护他们免受其他用户的影响。';
-
-  @override
-  String inKidModeTheLichessLogoGetsIconX(String param) {
-    return '在儿童模式下，Lichess 徽标会显示一个 $param 图标，这样您就知道您的孩子是安全的。';
+  String inKidModeTheLishogiLogoGetsIconX(String param) {
+    return '在儿童模式下，Lishogi 标志前会得到$param图标，保证您孩子的安全。';
   }
 
   @override
-  String get askYourChessTeacherAboutLiftingKidMode => '您的账户已被托管，请咨询您的国际象棋老师以解除儿童模式。';
+  String get enableKidMode => '打开儿童模式';
 
   @override
-  String get enableKidMode => '启用儿童模式';
-
-  @override
-  String get disableKidMode => '禁用儿童模式';
+  String get disableKidMode => '关闭儿童模式';
 
   @override
   String get security => '安全';
 
   @override
-  String activeSessionsDescription(String param1, String param2) {
-    return '这是已登录到您账户的设备和应用列表。如果您发现任何可疑活动，请务必<a href=\'$param1\'>检查您的备用邮箱地址</a>并<a href=\'$param2\'>更改密码</a>。';
+  String alternativelyYouCanX(String param) {
+    return '或者你可以 $param。';
   }
 
   @override
-  String get sessions => '登录会话';
+  String get revokeAllSessions => '注销所有会话';
 
   @override
-  String get revokeAllSessions => '撤销所有会话';
+  String get features => '特性';
 
   @override
-  String get playChessEverywhere => '在任何地方下棋！';
+  String get builtForTheLoveOfShogiNotMoney => '凝聚我们的是对将棋的爱，而非金钱。';
 
   @override
-  String get everybodyGetsAllFeaturesForFree => '所有人均可免费使用全部功能';
+  String get everybodyGetsAllFeaturesForFree => '每个人都可以免费使用所有功能';
 
   @override
-  String get viewTheSolution => '查看解答';
+  String get correspondenceShogi => '通信将棋';
 
   @override
-  String get noChallenges => '暂无挑战';
-
-  @override
-  String get browserNotificationsDenied => '浏览器设置已禁用通知弹窗';
+  String get viewTheSolution => '看解答';
 
   @override
   String xHostsY(String param1, String param2) {
-    return '$param1 主持了 $param2';
+    return '$param1 主持 $param2';
   }
 
   @override
   String xJoinsY(String param1, String param2) {
-    return '$param1 加入了 $param2';
+    return '$param1 参加 $param2';
   }
 
   @override
   String xLikesY(String param1, String param2) {
-    return '$param1 喜欢 $param2';
+    return '$param1点赞$param2';
   }
 
   @override
-  String get like => '点赞';
-
-  @override
-  String get liked => '已赞';
-
-  @override
-  String get quickPairing => '快速匹配';
+  String xCreatesStudyY(String param1, String param2) {
+    return '$param1创建研究$param2';
+  }
 
   @override
   String get lobby => '大厅';
 
   @override
+  String get presets => '预设';
+
+  @override
   String get anonymous => '匿名';
 
   @override
+  String get anonymousUser => 'Anonymous';
+
+  @override
   String yourScore(String param) {
-    return '您的得分：$param';
+    return '你的分数：$param';
   }
 
   @override
   String get language => '语言';
 
   @override
-  String get allLanguages => '所有语言';
-
-  @override
   String get background => '背景';
-
-  @override
-  String get theme => '主题';
 
   @override
   String get light => '浅色';
@@ -5559,58 +4618,55 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dark => '深色';
 
   @override
-  String get picture => '图片';
+  String get systemBackground => 'System';
 
   @override
-  String get deviceTheme => '跟随系统';
+  String get transparent => '透明';
 
   @override
-  String get roundness => '圆度';
+  String get customTheme => '自定义主题';
 
   @override
-  String get backgroundImage => '背景图像';
+  String get backgroundImageUrl => '背景图片网址：';
 
   @override
-  String get backgroundImageUrl => '背景图像链接：';
+  String get backgroundColor => '背景色：';
 
   @override
-  String get imageOpacity => '图像不透明度';
+  String get gridColor => '网格颜色：';
+
+  @override
+  String get gridWidth => '网格宽度：';
 
   @override
   String get board => '棋盘';
 
   @override
-  String get size => '尺寸';
+  String get grid => '网格';
 
   @override
-  String get opacity => '不透明度';
+  String get gridSlim => '细';
 
   @override
-  String get brightness => '亮度';
+  String get gridThick => '粗';
 
   @override
-  String get contrast => '对比';
+  String get gridVeryThick => '极粗';
 
   @override
-  String get hue => '色调';
+  String get hands => '手';
 
   @override
-  String get boardReset => '恢复默认';
+  String get boardTheme => '棋盘主题';
 
   @override
-  String get pieceSet => '棋子样式';
+  String get pieceSet => '棋子设定';
 
   @override
-  String get showLess => '收起';
+  String get embedInYourWebsite => '嵌入到您的网站上';
 
   @override
-  String get showMore => '展开';
-
-  @override
-  String get embedInYourWebsite => '嵌入到您的网站';
-
-  @override
-  String get usernameAlreadyUsed => '此用户名已被使用，请尝试其他名称。';
+  String get usernameAlreadyUsed => '该用户名已被使用，请使用另一个。';
 
   @override
   String get usernamePrefixInvalid => '用户名必须以字母开头。';
@@ -5619,25 +4675,48 @@ class AppLocalizationsZh extends AppLocalizations {
   String get usernameSuffixInvalid => '用户名必须以字母或数字结尾。';
 
   @override
-  String get usernameCharsInvalid => '用户名只能包含字母、数字、下划线和连字符。不允许连续的下划线或连字符。';
+  String get usernameCharsInvalid => '用户名必须只包含字母、数字、下划线和连字符。';
 
   @override
-  String get usernameUnacceptable => '此用户名不可接受。';
+  String get usernameUnacceptable => '该用户名不被接受。';
 
   @override
-  String get playChessInStyle => '时尚对弈';
+  String get directlySupportLishogi => '支持 Lishogi';
 
   @override
-  String get chessBasics => '基础';
+  String get shogiBasics => '将棋基础知识';
 
   @override
   String get coaches => '教练';
 
   @override
-  String get invalidPgn => '无效的 PGN';
+  String get invalidNotation => '无法识别棋谱';
 
   @override
-  String get invalidFen => '无效的 FEN';
+  String get invalidSfen => '无效的 SFEN';
+
+  @override
+  String error_minLength(String param) {
+    return '最小长度：$param';
+  }
+
+  @override
+  String error_maxLength(String param) {
+    return '最大长度：$param';
+  }
+
+  @override
+  String error_min(String param) {
+    return '大于或等于$param';
+  }
+
+  @override
+  String error_max(String param) {
+    return '小于或等于$param';
+  }
+
+  @override
+  String get error_unknown => '错误';
 
   @override
   String get custom => '自定义';
@@ -5646,18 +4725,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get notifications => '通知';
 
   @override
-  String notificationsX(String param1) {
-    return '通知：$param1';
-  }
+  String get challenges => '挑战';
 
   @override
-  String perfRatingLabel(String param) {
-    return '等级分：$param。';
-  }
-
-  @override
-  String yourRatingIsX(String param) {
-    return '您的等级分是 $param';
+  String perfRatingX(String param) {
+    return '积分：$param';
   }
 
   @override
@@ -5665,52 +4737,48 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String anotherWasX(String param) {
-    return '其他着法是 $param';
+    return '$param也不错';
   }
 
   @override
   String bestWasX(String param) {
-    return '最佳着法是 $param';
+    return '最佳着是$param';
   }
 
   @override
-  String get youBrowsedAway => '您已浏览到别处啦';
+  String get youBrowsedAway => '你浏览到别处了';
 
   @override
   String get resumePractice => '继续练习';
 
   @override
-  String get drawByFiftyMoves => '对局因 50 回合规则而和棋。';
+  String get theGameIsADraw => '本局和棋。';
 
   @override
-  String get theGameIsADraw => '对局和棋。';
+  String get computerThinking => '电脑正在思考中。。。';
 
   @override
-  String get computerThinking => '电脑正在思考...';
+  String get seeBestMove => '查看最佳着';
 
   @override
-  String get seeBestMove => '查看最佳着法';
+  String get hideBestMove => '隐藏最佳着';
 
   @override
-  String get hideBestMove => '隐藏最佳着法';
+  String get getAHint => '提示';
 
   @override
-  String get getAHint => '获取提示';
+  String get evaluatingYourMove => '评估走法中……';
 
   @override
-  String get evaluatingYourMove => '正在评估您的着法...';
+  String xWinsGame(String param) {
+    return '$param 胜利';
+  }
 
   @override
-  String get whiteWinsGame => '白方获胜';
+  String get learnFromYourMistakes => '从您的失误中吸取教训';
 
   @override
-  String get blackWinsGame => '黑方获胜';
-
-  @override
-  String get learnFromYourMistakes => '从您的失误中学习';
-
-  @override
-  String get learnFromThisMistake => '从这个失误中学习';
+  String get learnFromThisMistake => '从这个失误中吸取教训';
 
   @override
   String get skipThisMove => '跳过此步';
@@ -5719,149 +4787,166 @@ class AppLocalizationsZh extends AppLocalizations {
   String get next => '继续';
 
   @override
+  String get prev => 'Previous';
+
+  @override
   String xWasPlayed(String param) {
-    return '走了 $param';
+    return '走了$param';
   }
 
   @override
-  String get findBetterMoveForWhite => '为白方找到更好的着法';
-
-  @override
-  String get findBetterMoveForBlack => '为黑方找到更好的着法';
+  String findBetterMoveForX(String param) {
+    return '为$param寻找更好的走法';
+  }
 
   @override
   String get resumeLearning => '继续学习';
 
   @override
-  String get youCanDoBetter => '加油！有更好的一步棋！';
+  String get youCanDoBetter => '再接再厉';
 
   @override
-  String get tryAnotherMoveForWhite => '为白方另寻着法';
+  String tryAnotherMoveForX(String param) {
+    return '为$param另寻一着';
+  }
 
   @override
-  String get tryAnotherMoveForBlack => '为黑方另寻着法';
+  String get solution => '解答';
 
   @override
-  String get solution => '解法';
+  String get waitingForAnalysis => '正在等待分析';
 
   @override
-  String get waitingForAnalysis => '等待分析完成';
+  String noMistakesFoundForX(String param) {
+    return '没有找到$param的失误';
+  }
 
   @override
-  String get noMistakesFoundForWhite => '未找到白方失误';
-
-  @override
-  String get noMistakesFoundForBlack => '未找到黑方失误';
-
-  @override
-  String get doneReviewingWhiteMistakes => '白方失误回顾完成';
-
-  @override
-  String get doneReviewingBlackMistakes => '黑方失误回顾完成';
+  String doneReviewingXMistakes(String param) {
+    return '$param的失误回顾完毕';
+  }
 
   @override
   String get doItAgain => '再来一次';
 
   @override
-  String get reviewWhiteMistakes => '回顾白方失误';
-
-  @override
-  String get reviewBlackMistakes => '回顾黑方失误';
+  String reviewXMistakes(String param) {
+    return '回顾$param的失误';
+  }
 
   @override
   String get advantage => '优势';
 
   @override
-  String get opening => '开局';
+  String get registerToSendChallenges => '发送挑战前请注册。';
 
   @override
-  String get middlegame => '中局';
+  String youCannotChallengeX(String param) {
+    return '您不能挑战$param。';
+  }
 
   @override
-  String get endgame => '残局';
+  String xDoesNotAcceptChallenges(String param) {
+    return '$param不接受挑战。';
+  }
 
   @override
-  String get conditionalPremoves => '条件预走棋';
+  String yourXRatingIsTooFarFromY(String param1, String param2) {
+    return '您的$param1积分与$param2相差太远。';
+  }
+
+  @override
+  String cannotChallengeDueToProvisionalXRating(String param) {
+    return '因为您的$param排名不够稳定，您不能进行挑战。';
+  }
+
+  @override
+  String xOnlyAcceptsChallengesFromFriends(String param) {
+    return '$param只接受朋友的挑战。';
+  }
+
+  @override
+  String get conditionalPremoves => '条件预先走棋';
 
   @override
   String get addCurrentVariation => '添加当前变着';
 
   @override
-  String get playVariationToCreateConditionalPremoves => '走一步变着以创建条件预走棋';
+  String get playVariationToCreateConditionalPremoves => '进入变着以创建条件预先走棋';
 
   @override
-  String get noConditionalPremoves => '无条件预走棋';
+  String get noConditionalPremoves => '没有条件预先走棋';
 
   @override
   String playX(String param) {
-    return '走 $param';
+    return '走$param';
   }
-
-  @override
-  String challengeX(String param) {
-    return '挑战 $param';
-  }
-
-  @override
-  String get showUnreadLichessMessage => '您收到了一条来自 Lichess 的私信。';
-
-  @override
-  String get readTheMessage => '阅读消息';
 
   @override
   String get sorry => '抱歉 :(';
 
   @override
-  String get weHadToTimeYouOutForAWhile => '我们不得不暂时将您封禁一段时间。';
+  String get weHadToTimeYouOutForAWhile => '我们必须将您停止一段时间。';
+
+  @override
+  String timeoutExpires(String param) {
+    return '剩余时间：$param';
+  }
 
   @override
   String get why => '为什么？';
 
   @override
-  String get pleasantChessExperience => '我们致力于为所有人提供愉快的国际象棋体验。';
+  String get pleasantShogiExperience => '我们致力于为所有人提供愉悦的将棋体验。';
 
   @override
-  String get goodPractice => '为此，我们必须确保每位棋手都遵循我们的规范。';
+  String get goodPractice => '因此，我们必须确保每个玩家都要遵循规范。';
 
   @override
-  String get potentialProblem => '当检测到潜在问题时，我们会显示此消息。';
+  String get potentialProblem => '我们会在检测到潜在问题时显示本信息。';
 
   @override
   String get howToAvoidThis => '如何避免这种情况？';
 
   @override
-  String get playEveryGame => '完成您开始的每一场对局。';
+  String get playEveryGame => '认真下完每一盘棋。';
 
   @override
-  String get tryToWin => '尽力赢下（或至少和棋）您参与的每一场对局。';
+  String get tryToWin => '竭尽全力去赢得（或至少平局）每一场棋局。';
 
   @override
-  String get resignLostGames => '在必输的对局中认输（不要让时钟走完）。';
+  String get resignLostGames => '投降输掉的比赛（不要浪费他人时间 ）。';
 
   @override
-  String get temporaryInconvenience => '我们对暂时的不便表示歉意，';
+  String get temporaryInconvenience => '对于您临时的不便，我们深表歉意，';
 
   @override
-  String get wishYouGreatGames => '并祝您在 lichess.org 上对局愉快。';
+  String get wishYouGreatGames => '并期待你在 lishogi.org 上展露风采。';
 
   @override
-  String get thankYouForReading => '感谢您的阅读！';
+  String get thankYouForReading => '感谢你的阅读！';
 
   @override
-  String get lifetimeScore => '历史总战绩';
+  String get lifetimeScore => '生涯得分';
 
   @override
-  String get currentMatchScore => '当前对局成绩';
+  String get currentMatchScore => '当前比赛分数';
 
   @override
-  String get agreementAssistance => '我同意在对局中任何时刻都不会接受帮助（来自电脑引擎、书籍、数据库或其他人）。';
+  String get agreementAssistance => '我同意在对局中不会接受帮助（包括程序、图书、数据库或其他人）';
 
   @override
-  String get agreementNice => '我同意我将始终尊重其他棋手。';
+  String get agreementNice => '本人将尊重所有棋手。';
 
   @override
-  String agreementMultipleAccounts(String param) {
-    return '我同意我不会创建多个账户（除非出于$param中所述的原因）。';
+  String get agreementAccount => '本人不会创建多个账户。';
+
+  @override
+  String get agreementPolicy => '本人将遵守所有 Lishogi 规范。';
+
+  @override
+  String agreeWithX(String param) {
+    return '我同意： $param。';
   }
 
   @override
@@ -5871,51 +4956,24 @@ class AppLocalizationsZh extends AppLocalizations {
   String get edit => '编辑';
 
   @override
-  String get ultraBullet => '超子弹棋';
+  String get veryFastShogi => 'Very fast shogi';
 
   @override
-  String get bullet => '子弹棋';
+  String get fastShogi => 'Fast shogi';
 
   @override
-  String get blitz => '超快棋';
+  String get puzzleDesc => '将棋战术练习';
 
   @override
-  String get rapid => '快棋';
-
-  @override
-  String get classical => '慢棋';
-
-  @override
-  String get ultraBulletDesc => '急速对战：少于 30 秒';
-
-  @override
-  String get bulletDesc => '高速对战：少于 3 分钟';
-
-  @override
-  String get blitzDesc => '快速对战：3 到 8 分钟';
-
-  @override
-  String get rapidDesc => '普速对战：8 到 25 分钟';
-
-  @override
-  String get classicalDesc => '慢棋对局：25 分钟及以上';
-
-  @override
-  String get correspondenceDesc => '通讯棋对局：每步棋一天或数天';
-
-  @override
-  String get puzzleDesc => '战术训练';
-
-  @override
-  String get important => '重要提示';
+  String get important => '重要';
 
   @override
   String yourQuestionMayHaveBeenAnswered(String param1) {
-    return '您的问题可能已 $param1 有了解答';
+    return '您的问题可能已经$param1有了答案';
   }
 
   @override
-  String get inTheFAQ => '在常见问题中';
+  String get inTheFAQ => '在问答集中';
 
   @override
   String toReportSomeoneForCheatingOrBadBehavior(String param1) {
@@ -5927,29 +4985,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String toRequestSupport(String param1) {
-    return '如需请求支持，$param1';
+    return '要请求支持，$param1';
   }
 
   @override
-  String get tryTheContactPage => '请尝试联系页面';
+  String get tryTheContactPage => '请尝试使用联系页面';
 
   @override
-  String makeSureToRead(String param1) {
-    return '请务必阅读 $param1';
-  }
-
-  @override
-  String get theForumEtiquette => '论坛礼仪';
-
-  @override
-  String get pleaseBeNiceInTheForum => '聊天时请注意文明用语！';
-
-  @override
-  String get thisTopicIsArchived => '此话题已被归档，无法再回复。';
+  String get thisTopicIsArchived => '此主题已被存档且不能再回复。';
 
   @override
   String joinTheTeamXToPost(String param1) {
-    return '加入 $param1，以在此论坛发帖';
+    return '加入$param1，以在此论坛发表意见';
   }
 
   @override
@@ -5958,7 +5005,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get youCannotPostYetPlaySomeGames => '您暂时无法在论坛发帖。请先进行一些对局吧！';
+  String get youCannotPostYetPlaySomeGames => '您还不能在论坛发表意见。再下几局棋吧！';
 
   @override
   String get subscribe => '订阅';
@@ -5967,351 +5014,1300 @@ class AppLocalizationsZh extends AppLocalizations {
   String get unsubscribe => '取消订阅';
 
   @override
-  String mentionedYouInX(String param1) {
-    return '在“$param1”中提到了您。';
+  String get notationSystem => '棋谱记法';
+
+  @override
+  String get invadingPieces => '诘方棋子';
+
+  @override
+  String get enteringKing => '入玉';
+
+  @override
+  String get totalImpasseValue => '总计分';
+
+  @override
+  String get postGameStudy => '局后研讨';
+
+  @override
+  String get postGameStudies => '局后研讨';
+
+  @override
+  String get postGameStudyExplanation => '局后研讨被列在其单独的分类里，可以籍其发起重赛，或者寻找新的对局。';
+
+  @override
+  String get postGameStudiesOfGame => '本次对局的局后研讨';
+
+  @override
+  String get studyWithOpponent => '在对抗中学习';
+
+  @override
+  String get studyOfPlayers => '其他玩家的研讨';
+
+  @override
+  String get studyWith => '与其一起研讨：';
+
+  @override
+  String get optional => '可选：';
+
+  @override
+  String get standardStudy => '标准学习';
+
+  @override
+  String welcomeToX(String param) {
+    return '欢迎来到$param！';
   }
 
   @override
-  String xMentionedYouInY(String param1, String param2) {
-    return '$param1 在“$param2”中提到了您。';
+  String get hangOn => '稍等！';
+
+  @override
+  String gameInProgressWithX(String param) {
+    return '你正在与$param进行对局。';
   }
 
   @override
-  String invitedYouToX(String param1) {
-    return '邀请您加入“$param1”。';
+  String get or => '或';
+
+  @override
+  String get gameInProgressDescription => '在本局结束前，你不能开始新的对局。';
+
+  @override
+  String get challengeDeclined => '拒绝挑战';
+
+  @override
+  String get challengeAccepted => '接受挑战';
+
+  @override
+  String get challengeCanceled => '挑战已取消';
+
+  @override
+  String get challengeCorrespondenceDescription => 'Correspondence challenges stay active, even when you leave this page.';
+
+  @override
+  String get openChallenge => '开放的挑战';
+
+  @override
+  String get challengeDescription => '加入挑战或旁观对局';
+
+  @override
+  String challengeFromX(String param) {
+    return '$param 向你发起挑战';
   }
 
   @override
-  String xInvitedYouToY(String param1, String param2) {
-    return '$param1 邀请您加入“$param2\"。';
+  String xChallengesY(String param1, String param2) {
+    return '$param1 挑战 $param2';
   }
 
   @override
-  String get youAreNowPartOfTeam => '您现在是该团队的成员。';
-
-  @override
-  String youHaveJoinedTeamX(String param1) {
-    return '您已加入“$param1”。';
+  String pressXtoFocus(String param) {
+    return '点击 $param 以聚焦';
   }
 
   @override
-  String get congratsYouWon => '恭喜，您赢了！';
-
-  @override
-  String gameVsX(String param1) {
-    return '与 $param1 的对局';
+  String pressXtoSubmit(String param) {
+    return '点击 $param 提交';
   }
 
   @override
-  String resVsX(String param1, String param2) {
-    return '$param1 vs $param2';
-  }
+  String get clickGame => '动动鼠标就能回放、分析、讨论对局！';
 
   @override
-  String get lostAgainstTOSViolator => '您输给了违反 Lichess 服务条款的用户，从而失去了等级分';
+  String get analyse => '分析';
 
   @override
-  String refundXpointsTimeControlY(String param1, String param2) {
-    return '补偿：$param1 点 $param2 等级分。';
-  }
-
-  @override
-  String get timeAlmostUp => '时间快到了！';
-
-  @override
-  String get clickToRevealEmailAddress => '[点击显示邮箱地址]';
-
-  @override
-  String get download => '下载';
-
-  @override
-  String get coachManager => '教练管理';
-
-  @override
-  String get streamerManager => '直播管理';
-
-  @override
-  String get cancelTournament => '取消锦标赛';
-
-  @override
-  String get tournDescription => '锦标赛描述';
-
-  @override
-  String get tournDescriptionHelp => '您有什么特别想告知参与者的吗？请尽量简短描述。支持 Markdown 链接格式：[名称](网址)';
-
-  @override
-  String get ratedFormHelp => '对局为排位对局，将影响棋手等级分';
-
-  @override
-  String get onlyMembersOfTeam => '仅团队成员';
-
-  @override
-  String get noRestriction => '无限制';
-
-  @override
-  String get minimumRatedGames => '最少排位对局数';
-
-  @override
-  String get minimumAccountAge => '最短账户注册时长';
-
-  @override
-  String get titledPlayersBypassRestriction => '头衔棋手可绕过此限制';
-
-  @override
-  String get minimumRating => '最低等级分';
-
-  @override
-  String get maximumWeeklyRating => '最高周等级分';
-
-  @override
-  String positionInputHelp(String param) {
-    return '粘贴一个有效的 FEN，使每场对局都从给定局面开始。\n这仅对标准对局有效，不适用于变体。\n您可以使用 $param 生成 FEN 局面，然后粘贴到这里。\n留空则从正常的初始局面开始对局。';
-  }
-
-  @override
-  String get cancelSimul => '取消车轮战';
-
-  @override
-  String get simulHostcolor => '每盘对局的主持人执棋方';
-
-  @override
-  String get estimatedStart => '预计开始时间';
-
-  @override
-  String simulFeatured(String param) {
-    return '在 $param 上展示';
-  }
-
-  @override
-  String simulFeaturedHelp(String param) {
-    return '在 $param 上向所有人展示您的车轮战。设为私有车轮战请禁用此选项。';
-  }
-
-  @override
-  String get simulDescription => '车轮战描述';
-
-  @override
-  String get simulDescriptionHelp => '写下您想要告诉参与者的任何内容';
-
-  @override
-  String youCanFormatTextUsing(String param) {
-    return '您可以使用 $param 来格式化文本。';
-  }
-
-  @override
-  String get embedsAvailable => '粘贴对局链接或研习章节链接以将其嵌入。';
-
-  @override
-  String get inYourLocalTimezone => '使用您的本地时区';
-
-  @override
-  String get tournChat => '锦标赛聊天室';
-
-  @override
-  String get noChat => '关闭聊天';
-
-  @override
-  String get onlyTeamLeaders => '仅限团队领导';
-
-  @override
-  String get onlyTeamMembers => '仅限团队成员';
-
-  @override
-  String get moveListNavigation => '着法列表导航';
-
-  @override
-  String get mouseTricks => '鼠标使用技巧';
-
-  @override
-  String get toggleLocalAnalysis => '使用本地分析';
-
-  @override
-  String get toggleAllAnalysis => '使用本地 + 服务器分析';
-
-  @override
-  String get playComputerMove => '走电脑最佳着法';
-
-  @override
-  String get analysisOptions => '分析选项';
-
-  @override
-  String get focusChat => '聚焦聊天';
-
-  @override
-  String get showHelpDialog => '显示此帮助对话框';
-
-  @override
-  String get reopenYourAccount => '重新激活您的账户';
-
-  @override
-  String get reopenYourAccountDescription => '如果您关闭了账户，但此后又改变了主意，您可以获得一次恢复账户的机会。';
-
-  @override
-  String get emailAssociatedToaccount => '与此账户关联的邮箱地址';
-
-  @override
-  String get sentEmailWithLink => '我们已向您发送了一封包含链接的邮件。';
-
-  @override
-  String get tournamentEntryCode => '锦标赛入场码';
-
-  @override
-  String get hangOn => '请稍等！';
-
-  @override
-  String gameInProgress(String param) {
-    return '您正在与 $param 进行对局。';
-  }
-
-  @override
-  String get abortTheGame => '终止此对局';
-
-  @override
-  String get resignTheGame => '认输';
-
-  @override
-  String get youCantStartNewGame => '轮到您行棋时，您无法开始新的对局！';
-
-  @override
-  String get since => '自';
-
-  @override
-  String get until => '至';
-
-  @override
-  String get lichessDbExplanation => '来自 Lichess 的排位对局';
-
-  @override
-  String get switchSides => '更换所持颜色';
-
-  @override
-  String get closingAccountWithdrawAppeal => '关闭您的账户将撤销您的申诉';
-
-  @override
-  String get ourEventTips => '举办赛事的小建议';
-
-  @override
-  String get instructions => '说明';
-
-  @override
-  String get showMeEverything => '显示全部内容';
-
-  @override
-  String get lichessPatronInfo => 'Lichess 是一家慈善机构，也是完全的自由/开源软件。我们依靠用户的赞助来支持运营成本、开发和内容。如果没有慷慨的社区，我们将无法维持网站的运行。感谢您的加入！';
-
-  @override
-  String get nothingToSeeHere => '目前这里什么都没有。';
-
-  @override
-  String get stats => '统计信息';
-
-  @override
-  String get accessibility => '无障碍模式';
-
-  @override
-  String get enableBlindMode => '启用视障模式';
-
-  @override
-  String get disableBlindMode => '禁用视障模式';
-
-  @override
-  String get copyToClipboard => '复制到剪贴板';
-
-  @override
-  String get online => '在线';
-
-  @override
-  String get offline => '离线';
-
-  @override
-  String get search => '搜索';
-
-  @override
-  String get clearSearch => '清除搜索';
-
-  @override
-  String searchInX(String param) {
-    return '在 \"$param\" 中搜索';
-  }
-
-  @override
-  String thereAreNoResultsForX(String param) {
-    return '未找到“$param”的结果';
-  }
-
-  @override
-  String get tags => '标签';
-
-  @override
-  String get enPassant => '吃过路兵';
-
-  @override
-  String get settings => '设置';
-
-  @override
-  String get verifyingYourDevice => '正在验证您的设备...';
-
-  @override
-  String get chessOpenings => '国际象棋开局';
-
-  @override
-  String get boards => '棋盘';
-
-  @override
-  String get write => '撰写';
+  String get back => '返回';
 
   @override
   String get preview => '预览';
 
   @override
-  String get done => '完成';
+  String get variantNotSupported => '不支持此变体';
+
+  @override
+  String get readyToPlay => 'Ready to play';
+
+  @override
+  String get generalShogiDiscussionForum => 'General Shogi Discussion';
+
+  @override
+  String get gameAnalysisForum => 'Game Analysis';
+
+  @override
+  String get lishogiFeedbackForum => 'Lishogi Feedback';
+
+  @override
+  String get offTopicDiscussionForum => 'Off-Topic Discussion';
+
+  @override
+  String get kickPlayer => 'Kick player';
+
+  @override
+  String get managePlayers => 'Manage players';
+
+  @override
+  String get notReversible => 'Not reversible';
+
+  @override
+  String get shareMainlineUrl => 'Share mainline URL';
+
+  @override
+  String get tourCreated => 'Created';
+
+  @override
+  String get tourRecent => 'Recently played';
+
+  @override
+  String get tourFormat => 'Format';
+
+  @override
+  String get tourUpcoming => 'Upcoming';
+
+  @override
+  String get bestResults => 'Best results';
+
+  @override
+  String get stats => 'Stats';
+
+  @override
+  String get dateStartedNewest => 'Date started (newest)';
+
+  @override
+  String get timeAlmostUp => 'Time is almost up!';
+
+  @override
+  String gameAgainstX(String param) {
+    return 'Game vs $param';
+  }
+
+  @override
+  String get pageReload => 'Page needs to be reloaded';
+
+  @override
+  String get acceptPlayersStartSimul => 'Once you\'ve accepted two or more players, you can start the simul.';
+
+  @override
+  String get acceptRandomCandidate => 'Accept random candidate';
+
+  @override
+  String get simulIsFull => 'Full';
+
+  @override
+  String get exploreSiteAndHaveFun => 'Explore the site and have fun :)';
+
+  @override
+  String get hakoiriMusumeExplanation => 'Help the king escape through the bottom opening of the board by sliding the pieces.';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String xJoinedTheGame(String param) {
+    return '$param joined the game';
+  }
+
+  @override
+  String get connectingToTheGame => 'Connecting to the game';
+
+  @override
+  String bestMoveWasX(String param) {
+    return 'Best move was $param';
+  }
+
+  @override
+  String get mateCreatedDescription => 'Checkmate is now unavoidable';
+
+  @override
+  String get mateDelayedDescription => 'Not the best checkmate sequence';
+
+  @override
+  String get mateLostDescription => 'Lost forced checkmate sequence';
+
+  @override
+  String get dotSymbol => '.';
+
+  @override
+  String get colonSymbol => ':';
+
+  @override
+  String get tournamentCandidates => 'Tournament candidates';
+
+  @override
+  String get kickedAndDeniedPlayers => 'Kicked and denied players';
+
+  @override
+  String get noPlayersJoinedYet => 'No players joined yet';
+
+  @override
+  String get tourClosed => 'Closed';
+
+  @override
+  String get proMode => 'Professional mode';
+
+  @override
+  String get proModeDescription => 'Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed';
+
+  @override
+  String get icon => 'Icon';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get ranks => 'Ranks';
+
+  @override
+  String get youRankedUp => 'You ranked up!';
+
+  @override
+  String get ranksAfterStable => 'Ranks are awarded only after stable rating is reached.';
+
+  @override
+  String get oneUrlPerLine => 'One URL per line.';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translationUnavailable => 'Translation unavailable';
+
+  @override
+  String get newPlayerIntro => 'Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.';
+
+  @override
+  String get newPlayerRegisterCta => 'Create an account to unlock all features';
+
+  @override
+  String get newPlayerPreferences => 'Customize the look and feel of the site - piece sets, boards, notation, sounds and more.';
+
+  @override
+  String get newPlayerLearn => 'Learn how each piece moves, understand the basic rules, and practice with guided lessons.';
+
+  @override
+  String get newPlayerPlayPeople => 'Play rated or casual games against other players, or challenge your friends.';
+
+  @override
+  String get newPlayerPlayAi => 'Practice against the computer and choose a difficulty that matches your level.';
+
+  @override
+  String get newPlayerTournaments => 'Play in shogi tournaments against other players or organize your own tournaments.';
+
+  @override
+  String get newPlayerPuzzles => 'Improve your skills by solving shogi puzzles.';
+
+  @override
+  String get newPlayerStudies => 'Studies and lessons created by the community - or create and share your own.';
+
+  @override
+  String get allLanguages => 'All languages';
+
+  @override
+  String get begForDonations => 'Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.';
+
+  @override
+  String get chooseFileOrDrag => 'Choose a file or drag it here';
+
+  @override
+  String get profilePicture => 'Picture';
+
+  @override
+  String get documentation => 'Documentation';
+
+  @override
+  String get lishogiUsername => 'Lishogi username';
+
+  @override
+  String get nothingHere => 'Nothing here, yet.';
+
+  @override
+  String mentionedYouInX(String param) {
+    return 'mentioned you in « $param ».';
+  }
+
+  @override
+  String xMentionedYouInY(String param1, String param2) {
+    return '$param1 mentioned you in « $param2 ».';
+  }
+
+  @override
+  String invitedYouToX(String param) {
+    return 'invited you to « $param ».';
+  }
+
+  @override
+  String xInvitedYouToY(String param1, String param2) {
+    return '$param1 invited you to « $param2 ».';
+  }
+
+  @override
+  String get youAreNowPartOfTeam => 'You are now part of the team.';
+
+  @override
+  String youHaveJoinedTeamX(String param) {
+    return 'You have joined « $param ».';
+  }
+
+  @override
+  String get tournamentComingUp => 'Tournament you signed up for is coming up';
+
+  @override
+  String get doNotForget => 'Do not forget!';
+
+  @override
+  String adjournedGameWithX(String param) {
+    return 'Adjourned game with $param';
+  }
+
+  @override
+  String get lostAgainstCheater => 'You lost to a cheater';
+
+  @override
+  String refundXPointsPerfY(String param1, String param2) {
+    return 'Refund: $param1 $param2 rating points.';
+  }
+
+  @override
+  String get noNotifications => 'No notifications.';
+
+  @override
+  String get browserNoNotificationPopups => 'Browser does not support notification popups';
+
+  @override
+  String get notificationPopupsDisabled => 'Notification popups disabled by browser setting';
+
+  @override
+  String get failedToLoadNotifications => 'Failed to load notifications';
+
+  @override
+  String get failedToClearNotifications => 'Failed to clear notifications';
+
+  @override
+  String get failedToLoadChallenges => 'Failed to load challenges';
+
+  @override
+  String get failedToDeclineChallenge => 'Failed to decline the challenge';
+
+  @override
+  String get failedToCancelChallenge => 'Failed to cancel the challenge';
+
+  @override
+  String get failedToUpdateSubscription => 'Failed to update the subscription';
+
+  @override
+  String get failedToSaveCategories => 'Failed to save categories';
+
+  @override
+  String get imageStillUploading => 'The image is still uploading, please wait before saving.';
+
+  @override
+  String get copyUrl => 'Copy URL';
+
+  @override
+  String get orInviteLishogiUser => 'Or invite a Lishogi user';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get dragToResize => 'Drag to resize';
+
+  @override
+  String get noPlayerFound => 'No player found';
+
+  @override
+  String get failure => 'Failure';
+
+  @override
+  String get counters => 'Counters';
+
+  @override
+  String get highlights => 'Highlights';
+
+  @override
+  String get aboutHeading => 'About';
+
+  @override
+  String get navigation => 'Navigation';
+
+  @override
+  String get enableBlindMode => 'Accessibility: Enable blind mode';
+
+  @override
+  String get disableBlindMode => 'Accessibility: Disable blind mode';
+
+  @override
+  String get reportSpamOrOffensiveLanguage => 'Report spam or offensive language';
+
+  @override
+  String get userNotFound => 'User not found';
+
+  @override
+  String get poorConnection => 'Poor connection';
+
+  @override
+  String get decentConnection => 'Decent connection';
+
+  @override
+  String get goodConnection => 'Good connection';
+
+  @override
+  String get excellentConnection => 'Excellent connection';
+
+  @override
+  String xChampion(String param) {
+    return '$param Champion!';
+  }
+
+  @override
+  String xTopTwo(String param) {
+    return '$param Top 2!';
+  }
+
+  @override
+  String xTopThree(String param) {
+    return '$param Top 3 player!';
+  }
+
+  @override
+  String xTopTen(String param) {
+    return '$param Top 10 player!';
+  }
+
+  @override
+  String congratulationsRatingThreshold(String param) {
+    return 'Congratulations for breaking the $param rating threshold!';
+  }
+
+  @override
+  String get titleVerificationReason => 'To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.';
+
+  @override
+  String titleVerificationContact(String param) {
+    return 'Please contact us by email at $param. You can also contact a moderator on lishogi.org.';
+  }
+
+  @override
+  String get gotItThanks => 'Got it, thanks!';
+
+  @override
+  String get noOfficialTitle => 'I don\'t have an official title';
+
+  @override
+  String get closedAccount => 'CLOSED';
+
+  @override
+  String get emailUsage => 'We will only use it for your account, such as signup confirmation, login links and password reset.';
+
+  @override
+  String get magicLinkExplanation => 'We will send you an email containing a link to log you in.';
+
+  @override
+  String almostThereX(String param1, String param2) {
+    return 'Almost there, $param1! Now check your email ($param2) for signup confirmation.';
+  }
+
+  @override
+  String get clickHereForHelp => 'Click here for help';
+
+  @override
+  String get torExitNode => 'Tor exit node';
+
+  @override
+  String get oops => 'Oops';
+
+  @override
+  String get torCannotSignup => 'Sorry, you can\'t sign up to Lishogi through Tor!';
+
+  @override
+  String get torPlayAnonymously => 'You can play, train and use almost all Lishogi features as an anonymous user.';
+
+  @override
+  String get notReceivingIt => 'Not receiving it?';
+
+  @override
+  String get makeSureEmailIsCorrect => 'Make sure your email address is correct:';
+
+  @override
+  String get changeIt => 'Change it';
+
+  @override
+  String get waitUpToFiveMinutes => 'Wait up to 5 minutes.';
+
+  @override
+  String get emailMayTakeAWhile => 'Depending on your email provider, it can take a while to arrive.';
+
+  @override
+  String get stillNotGettingIt => 'Still not getting it?';
+
+  @override
+  String get didYouMakeSureEmailIsCorrect => 'Did you make sure your email address is correct?';
+
+  @override
+  String get didYouWaitFiveMinutes => 'Did you wait 5 minutes?';
+
+  @override
+  String ifSoX(String param) {
+    return 'If so, $param.';
+  }
+
+  @override
+  String get proceedToHelpPage => 'proceed to this page to solve the issue';
+
+  @override
+  String get mustAgreeToPolicies => 'You must agree to the Lishogi policies listed below:';
+
+  @override
+  String get newPasswordsDontMatch => 'The new passwords don\'t match';
+
+  @override
+  String get signupFailed => 'Sign up failed. Please try again.';
+
+  @override
+  String get waitFewSecondsAndTryAgain => 'Please wait a few seconds and try again.';
+
+  @override
+  String get formExpired => 'This form has expired. Please try again.';
+
+  @override
+  String get linkInvalidOrExpired => 'This link is invalid or has expired. Please request a new one.';
+
+  @override
+  String get linkInvalidOrOtherAccount => 'This link is no longer valid, or is for a different account.';
+
+  @override
+  String get usernameAlreadyChanged => 'You have already changed your username';
+
+  @override
+  String get pleaseWaitBeforeTryingAgain => 'Please wait some time before trying again.';
+
+  @override
+  String errorOccurredX(String param) {
+    return 'Error occurred - $param';
+  }
+
+  @override
+  String get reopenYourAccount => 'Reopen your account';
+
+  @override
+  String get reopenAccountIntro => 'If you closed your account, but have since changed your mind, you can reopen it here.';
+
+  @override
+  String get reopenAccountConditions => 'You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.';
+
+  @override
+  String get reopenAccountCaptcha => 'Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.';
+
+  @override
+  String get emailOfTheAccount => 'Email address associated with the account';
+
+  @override
+  String get noAccountWithUsername => 'No account found with this username.';
+
+  @override
+  String get accountAlreadyActive => 'This account is already active.';
+
+  @override
+  String loggedInDevicesX(String param1, String param2) {
+    return 'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to $param1 and $param2.';
+  }
+
+  @override
+  String get checkYourRecoveryEmail => 'check your recovery email address';
+
+  @override
+  String get changeYourPassword => 'change your password';
+
+  @override
+  String get currentSession => 'CURRENT';
+
+  @override
+  String thirdPartyAppPermissionsX(String param) {
+    return 'Third party application with permissions: $param';
+  }
+
+  @override
+  String get thirdPartyAppPublicData => 'Third party application using only public data.';
+
+  @override
+  String lastUsedX(String param) {
+    return 'Last used $param';
+  }
+
+  @override
+  String get revoke => 'Revoke';
+
+  @override
+  String get failedToRevokeAccess => 'Failed to revoke access';
+
+  @override
+  String get emailConfirmHelp => 'Help with email confirmation';
+
+  @override
+  String get didNotReceiveConfirmation => 'You signed up, but didn\'t receive your confirmation email?';
+
+  @override
+  String get whatUsernameDidYouCreate => 'What username did you create?';
+
+  @override
+  String noUserByNameX(String param) {
+    return 'We couldn\'t find any user by this name: $param.';
+  }
+
+  @override
+  String youCanUseItToX(String param) {
+    return 'You can use it to $param.';
+  }
+
+  @override
+  String get createNewAccount => 'create a new account';
+
+  @override
+  String emailSentToX(String param) {
+    return 'We have sent an email to $param.';
+  }
+
+  @override
+  String get emailTakesTime => 'It can take some time to arrive.';
+
+  @override
+  String get waitTenMinutes => 'Wait 10 minutes and refresh your email inbox.';
+
+  @override
+  String get checkSpamFolder => 'Also check your spam folder, it might end up there. If so, mark it as NOT spam.';
+
+  @override
+  String get sendUsThisEmail => 'If everything else fails, then send us this email:';
+
+  @override
+  String copyAndSendToX(String param) {
+    return 'Copy and paste the above text and send it to $param';
+  }
+
+  @override
+  String get weWillComeBackToYou => 'We will come back to you shortly to help you complete your signup.';
+
+  @override
+  String userXIsConfirmed(String param) {
+    return 'The user $param is successfully confirmed.';
+  }
+
+  @override
+  String youCanX(String param) {
+    return 'You can $param.';
+  }
+
+  @override
+  String loginRightNowAsX(String param) {
+    return 'login right now as $param';
+  }
+
+  @override
+  String get noConfirmationNeeded => 'You do not need a confirmation email.';
+
+  @override
+  String accountXIsClosed(String param) {
+    return 'The account $param is closed.';
+  }
+
+  @override
+  String accountXHasNoEmail(String param) {
+    return 'The account $param doesn\'t have an email.';
+  }
+
+  @override
+  String visitTheX(String param) {
+    return 'Visit the $param.';
+  }
+
+  @override
+  String get contactPage => 'contact page';
+
+  @override
+  String youOrXTooManyGames(String param) {
+    return 'You or $param have too many ongoing games.';
+  }
+
+  @override
+  String alreadyPlayingX(String param) {
+    return 'You are already playing $param';
+  }
+
+  @override
+  String get failedToCreateRematch => 'Sorry, couldn\'t create the rematch.';
+
+  @override
+  String get thereIsAGameInProgress => 'There is a game in progress!';
+
+  @override
+  String get accessDenied => '403 - Access denied!';
+
+  @override
+  String get notAuthorizedToAccessPage => 'You tried to visit a page you\'re not authorized to access.';
+
+  @override
+  String get simultaneousExhibition => 'Simultaneous exhibition';
+
+  @override
+  String get simulLabel => 'SIMUL';
+
+  @override
+  String nbWinsShort(String param) {
+    return '$param W';
+  }
+
+  @override
+  String nbDrawsShort(String param) {
+    return '$param D';
+  }
+
+  @override
+  String nbLossesShort(String param) {
+    return '$param L';
+  }
+
+  @override
+  String nbOngoingShort(String param) {
+    return '$param ongoing';
+  }
+
+  @override
+  String get aboutSimulImageAlt => 'Simul IRL with Bobby Fischer';
+
+  @override
+  String get postEdited => 'edited';
+
+  @override
+  String get deleteTopic => 'Delete topic';
+
+  @override
+  String get deleteTopicConfirm => 'Delete the whole topic with all its replies?';
+
+  @override
+  String get postErased => 'erased';
+
+  @override
+  String xReactedWithY(String param1, String param2) {
+    return '$param1 reacted with $param2';
+  }
+
+  @override
+  String get cannotPostToCategory => 'You cannot post to this category';
+
+  @override
+  String postLengthXToY(String param1, String param2) {
+    return 'A post must have between $param1 and $param2 characters.';
+  }
+
+  @override
+  String get postNoLongerExists => 'Post no longer exists.';
+
+  @override
+  String get notAuthorizedToEditPost => 'You are not authorized to modify this post.';
+
+  @override
+  String get postCannotBeEdited => 'Post can no longer be edited';
+
+  @override
+  String get editWasNotSaved => 'Your edit was not saved:';
+
+  @override
+  String get tooManyRequests => 'Too many requests. Try again later.';
+
+  @override
+  String get failedToDeletePost => 'Failed to delete the post';
+
+  @override
+  String get failedToReact => 'Failed to send forum post reaction';
+
+  @override
+  String get importFailed => 'The game could not be imported, please try again later.';
+
+  @override
+  String get tooManyImports => 'Too many games imported, please try again later.';
+
+  @override
+  String get invalidClock => 'Invalid clock';
+
+  @override
+  String get variantTimeControlUnavailable => 'Can\'t play that time control with this variant';
+
+  @override
+  String get noRatedUnlimited => 'Can\'t create rated unlimited in lobby';
+
+  @override
+  String get invalidHandicap => 'Invalid handicap';
+
+  @override
+  String get chooseColorForHandicap => 'Choose a colour for a handicap game';
+
+  @override
+  String get invalidCharacters => 'Invalid characters';
+
+  @override
+  String get mustNotContainLishogi => 'Must not contain \"lishogi\"';
+
+  @override
+  String get atLeastOneVariant => 'At least one variant';
+
+  @override
+  String get customPositionOneVariant => 'Custom position allowed only with one variant';
+
+  @override
+  String get customPositionInvalid => 'Custom position is not valid';
+
+  @override
+  String get tooManySimuls => 'Too many simuls created, please try again later.';
+
+  @override
+  String get dateMustBeInFuture => 'The date must be set in the future';
+
+  @override
+  String get tooManyTournaments => 'Too many tournaments created, please try again later.';
+
+  @override
+  String get newTeamBattle => 'New Team Battle';
+
+  @override
+  String get entryConditions => 'Entry conditions';
+
+  @override
+  String get askToJoinHelp => 'Players can only join after you approve their request';
+
+  @override
+  String get maxPlayers => 'Max players allowed to join';
+
+  @override
+  String get maxPlayersHelp => 'Cannot be higher than format default';
+
+  @override
+  String get minimumRatedGames => 'Minimum rated games';
+
+  @override
+  String get minimumRating => 'Minimum rating';
+
+  @override
+  String get maximumWeeklyRating => 'Maximum weekly rating';
+
+  @override
+  String get ratedTournamentHelp => 'Games are rated and impact players ratings';
+
+  @override
+  String get tournamentChatHelp => 'Let players discuss in a chat room';
+
+  @override
+  String get positionHelp => 'Paste a valid SFEN to start every game from a given position.';
+
+  @override
+  String positionHelpEditorX(String param) {
+    return 'You can use the $param to generate a SFEN position, then paste it here.';
+  }
+
+  @override
+  String get positionHelpEditorLink => 'board editor';
+
+  @override
+  String get positionHelpEmpty => 'Leave empty to start games from the normal initial position.';
+
+  @override
+  String get leaveEmptyToStartNow => 'Leave empty to start now';
+
+  @override
+  String get tournamentDescriptionHelp => 'Anything special you want to tell the participants? Try to keep it short.';
+
+  @override
+  String get cannotReceiveChallenges => 'You cannot receive challenges from all users';
+
+  @override
+  String get notOrganizedByLishogi => 'This tournament is NOT organized by Lishogi.';
+
+  @override
+  String get notResponsibleForPrizes => 'If it has prizes, Lishogi is NOT responsible for paying them.';
+
+  @override
+  String get tourFinishInFuture => 'Finish date needs to be in the future';
+
+  @override
+  String get tourVariantLocked => 'Can\'t change variant after players have joined';
+
+  @override
+  String get tourClockLocked => 'Can\'t change clock control after players have joined';
+
+  @override
+  String get tourRatedLocked => 'Can\'t change rated mode after players have joined';
+
+  @override
+  String get tourProModeLocked => 'Can\'t change to professional mode after players have joined';
+
+  @override
+  String get tourFormatLocked => 'Can\'t change format after tournament is created';
+
+  @override
+  String get tourCandidatesLocked => 'Can\'t change tournament from \'candidates only\' to open, if candidates list is not empty';
+
+  @override
+  String get tourDurationLocked => 'Can\'t change tournament duration after tournament ends';
+
+  @override
+  String get tourInvalidPosition => 'Invalid starting position';
+
+  @override
+  String get tourInvalidDuration => 'Provide valid duration';
+
+  @override
+  String get tourEndTooEarly => 'End date needs to come at least 20 minutes after start date';
+
+  @override
+  String get tourCannotBeRated => 'Games with this time control cannot be rated';
+
+  @override
+  String get tourNoArenaCorrespondence => 'Cannot have correspondence in arena format';
+
+  @override
+  String get tourDurationTooShort => 'Increase tournament duration, or decrease game clock';
+
+  @override
+  String get tourDurationTooLong => 'Reduce tournament duration';
+
+  @override
+  String get tourTeamBattleArenaOnly => 'Team battle supports only arena format';
+
+  @override
+  String get tourTeamBattleNoCandidates => 'Team battle doesn\'t support candidates only option';
+
+  @override
+  String get tourInvalidMaxPlayers => 'Invalid max players - limit must be less than format default (faq) and greater than 1';
+
+  @override
+  String get tourInvalidRatings => 'Invalid ratings';
+
+  @override
+  String xTournamentStats(String param) {
+    return '$param tournament stats';
+  }
+
+  @override
+  String get rankAvgExplanation => 'The rank avg is a percentage of your ranking. Lower is better.';
+
+  @override
+  String get rankAvgExample => 'For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.';
+
+  @override
+  String averagesAreX(String param) {
+    return 'All averages on this page are $param.';
+  }
+
+  @override
+  String get medians => 'medians';
+
+  @override
+  String get pointsAvg => 'Points avg';
+
+  @override
+  String get pointsSum => 'Points sum';
+
+  @override
+  String get rankAvg => 'Rank avg';
+
+  @override
+  String get totalRow => 'Total';
+
+  @override
+  String xHasNotCreatedTournaments(String param) {
+    return '$param hasn\'t created any tournament yet!';
+  }
+
+  @override
+  String xHasNotPlayedTournaments(String param) {
+    return '$param hasn\'t played in any tournament yet!';
+  }
+
+  @override
+  String xHasNotJoinedTournaments(String param) {
+    return '$param hasn\'t joined any tournament yet!';
+  }
+
+  @override
+  String xUpcomingTournaments(String param) {
+    return '$param upcoming tournaments';
+  }
+
+  @override
+  String gameWithXIsOver(String param) {
+    return 'Your game with $param is over.';
+  }
+
+  @override
+  String xPlayedAMove(String param) {
+    return '$param played a move';
+  }
+
+  @override
+  String get takebackOffer => 'Takeback offer';
+
+  @override
+  String xProposesTakeback(String param) {
+    return '$param proposes a takeback';
+  }
+
+  @override
+  String get drawOffer => 'Draw offer';
+
+  @override
+  String aboutToLoseOnTimeAgainstX(String param) {
+    return 'You are about to lose on time against $param';
+  }
+
+  @override
+  String xChallengesYou(String param) {
+    return '$param challenges you!';
+  }
+
+  @override
+  String xAcceptsYourChallenge(String param) {
+    return '$param accepts your challenge!';
+  }
+
+  @override
+  String get navigateMoveTree => 'Navigate the move tree';
+
+  @override
+  String get analysisOptions => 'Analysis options';
+
+  @override
+  String get toggleLocalAnalysis => 'Toggle local computer analysis';
+
+  @override
+  String get toggleAllAnalysis => 'Toggle all computer analysis';
+
+  @override
+  String get computerArrows => 'Computer arrows';
+
+  @override
+  String get playComputerBestMove => 'Play computer best move';
+
+  @override
+  String get focusChat => 'Focus chat';
+
+  @override
+  String get showHelpDialog => 'Show this help dialog';
+
+  @override
+  String get studyActions => 'Study actions';
+
+  @override
+  String get mouseTricks => 'Mouse tricks';
+
+  @override
+  String cannotImportNotationX(String param) {
+    return 'Cannot import notation - $param';
+  }
+
+  @override
+  String get failedToSavePremoves => 'Failed to save conditional premoves. Reload the page to check the saved ones.';
+
+  @override
+  String get moveAnnotation => 'Move annotation';
+
+  @override
+  String get noEngineSupported => 'No engine supported';
+
+  @override
+  String get cannotAnalysePosition => 'Cannot analyse this position';
+
+  @override
+  String get cloud => 'Cloud';
+
+  @override
+  String fileSizeLimitX(String param) {
+    return 'File size must not exceed ${param}MB.';
+  }
+
+  @override
+  String get onlyJpgAndPng => 'Only JPG and PNG images are allowed.';
+
+  @override
+  String get uploadFailed => 'Upload failed. Please try again.';
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String uploadHintX(String param) {
+    return 'JPG, PNG; Max ${param}MB';
+  }
+
+  @override
+  String get uploadCoverImage => 'Upload cover image';
+
+  @override
+  String get coverImagePreview => 'Cover image preview';
+
+  @override
+  String get removeImage => 'Remove image';
+
+  @override
+  String unknownCommandX(String param) {
+    return 'Unknown command: \"$param\". Type /help for the list of commands';
+  }
+
+  @override
+  String get cliCommands => 'Commands';
+
+  @override
+  String get globalHotkeys => 'Global hotkeys';
+
+  @override
+  String get watchSomeonePlay => 'Watch someone play';
+
+  @override
+  String get challengeSomeone => 'Challenge someone to play';
+
+  @override
+  String get changeBackgroundTheme => 'Change the background theme';
+
+  @override
+  String get watchSomeoneStream => 'Watch someone stream';
+
+  @override
+  String get searchForUser => 'Search for a user';
+
+  @override
+  String get typeACommand => 'Type a command';
+
+  @override
+  String get focusChatInput => 'Focus the chat input';
+
+  @override
+  String get closeModals => 'Close modals like this one';
+
+  @override
+  String get clickToExpand => 'Click to expand';
+
+  @override
+  String get blocking => 'Blocking...';
+
+  @override
+  String get failedToBlock => 'Failed to block';
+
+  @override
+  String get failedToSavePreference => 'Failed to save preference';
+
+  @override
+  String get failedToLoadPage => 'Failed to load the page. Please try again.';
+
+  @override
+  String get fontColor => 'Font:';
+
+  @override
+  String colorNumberX(String param) {
+    return 'Color #$param:';
+  }
+
+  @override
+  String get notSupportedByBrowser => 'Your browser does not support this';
+
+  @override
+  String get helpTranslateLishogi => 'Help translate Lishogi';
+
+  @override
+  String keyboardX(String param) {
+    return 'Keyboard: $param';
+  }
+
+  @override
+  String get imageUrlHint => 'Use https:// or // and fewer than 350 bytes.';
+
+  @override
+  String get currentTournamentRank => 'Current tournament rank';
+
+  @override
+  String get voiceChatRequiresMediaDevices => 'Voice chat requires navigator.mediaDevices';
+
+  @override
+  String get voiceChatOff => 'off';
+
+  @override
+  String get voiceChatConnecting => 'connecting';
+
+  @override
+  String get voiceChatOn => 'on';
+
+  @override
+  String get voiceChatFailed => 'failed';
+
+  @override
+  String get searchTournamentPlayers => 'Search tournament players';
+
+  @override
+  String get tournamentIsStarting => '锦标赛已开始';
+
+  @override
+  String cannotChallengeX(String param) {
+    return 'Cannot challenge player - $param';
+  }
+
+  @override
+  String get tourFull => 'Full';
+
+  @override
+  String get waitingToRejoin => 'Waiting to be able to re-join the tournament';
+
+  @override
+  String get openJoining => 'Open joining';
+
+  @override
+  String get closeJoining => 'Close joining';
+
+  @override
+  String get topGames => '名局';
+
+  @override
+  String maxGamesReachedX(String param) {
+    return 'Maximum number of games reached: $param';
+  }
+
+  @override
+  String currentPerfRating(String param1, String param2) {
+    return 'Current $param1 rating: $param2.';
+  }
+
+  @override
+  String get initialPosition => 'Initial position';
+
+  @override
+  String get tourNotInProgress => 'The tournament is not in progress';
+
+  @override
+  String get arrangementHasGame => 'This pairing already has a game';
+
+  @override
+  String get arrangementPlayerLeft => 'One of the players has left the tournament';
+
+  @override
+  String get failedToCreateChallenge => 'Couldn\'t create the challenge';
 
   @override
   String opponentLeftCounter(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '您的对手已离开对局，您可以在 $count 秒后宣布胜利。',
+      other: '你的对手已离开棋局。你将在 $count 秒后胜利。',
     );
     return '$_temp0';
   }
 
   @override
-  String mateInXHalfMoves(int count) {
+  String nbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '将杀（$count 步内）',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberBlunders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 次败着',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberMistakes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 次错着',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberInaccuracies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 次失准',
+      other: '$count 步',
     );
     return '$_temp0';
   }
@@ -6321,7 +6317,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 位在线棋手',
+      other: '$count将棋棋手',
     );
     return '$_temp0';
   }
@@ -6331,17 +6327,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 场对局',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String ratingXOverYGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$param2 场对局后的 $count 等级分',
+      other: '查看所有$count个对局',
     );
     return '$_temp0';
   }
@@ -6351,7 +6337,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 收藏',
+      other: '书签里有$count盘棋',
     );
     return '$_temp0';
   }
@@ -6371,17 +6357,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 小时',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 分钟',
+      other: '$count 个小时',
     );
     return '$_temp0';
   }
@@ -6391,7 +6367,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '排名每 $count 分钟更新一次',
+      other: '每$count分钟更新排名',
     );
     return '$_temp0';
   }
@@ -6401,7 +6377,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 道谜题',
+      other: '训练题$count题',
     );
     return '$_temp0';
   }
@@ -6411,7 +6387,18 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '与您进行了 $count 场对局',
+      other: '与您下了$count盘棋',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xGetsNbMoreSeconds(int count, String param1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$param1 gets $count more seconds',
+      one: '$param1 gets $count more second',
     );
     return '$_temp0';
   }
@@ -6421,7 +6408,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 排位对局',
+      other: '$count排位赛',
     );
     return '$_temp0';
   }
@@ -6431,7 +6418,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 胜',
+      other: '$count胜',
     );
     return '$_temp0';
   }
@@ -6441,7 +6428,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 负',
+      other: '$count负',
     );
     return '$_temp0';
   }
@@ -6451,7 +6438,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 和',
+      other: '$count和',
     );
     return '$_temp0';
   }
@@ -6461,7 +6448,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 正在进行',
+      other: '$count进行中',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbAdjourned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adjourned',
     );
     return '$_temp0';
   }
@@ -6471,7 +6468,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '添加对方 $count 秒',
+      other: '添加对方$count秒',
     );
     return '$_temp0';
   }
@@ -6481,7 +6478,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 锦标赛得分',
+      other: '$count锦标赛积分',
     );
     return '$_temp0';
   }
@@ -6491,17 +6488,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 研习',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbSimuls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 车轮战',
+      other: '$count研究',
     );
     return '$_temp0';
   }
@@ -6511,7 +6498,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '完成至少 $count 场排位对局',
+      other: '完成至少 $count 盘计分局',
     );
     return '$_temp0';
   }
@@ -6521,7 +6508,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '完成至少 $count 场 $param2 排位对局',
+      other: '完成至少 $count 盘计分 $param2 棋局',
     );
     return '$_temp0';
   }
@@ -6531,17 +6518,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '您需要再完成 $count 场 $param2 排位对局',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String needNbMoreGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '您需要再完成 $count 场排位对局',
+      other: '您需要再完成 $count 盘计分 $param2 棋局',
     );
     return '$_temp0';
   }
@@ -6551,17 +6528,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '已导入 $count 场对局',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbFriendsOnline(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 好友在线',
+      other: '$count盘导入的棋局',
     );
     return '$_temp0';
   }
@@ -6571,7 +6538,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 关注者',
+      other: '有$count个关注者',
     );
     return '$_temp0';
   }
@@ -6581,7 +6548,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 正在关注',
+      other: '关注$count人',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playedXTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已被尝试$count次',
     );
     return '$_temp0';
   }
@@ -6591,7 +6568,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 场对局进行中',
+      other: '$count场对局进行中',
     );
     return '$_temp0';
   }
@@ -6601,7 +6578,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '最多 $count 个字符',
+      other: '最多$count个字符',
     );
     return '$_temp0';
   }
@@ -6611,7 +6588,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 个屏蔽',
+      other: '$count位黑名单用戶',
     );
     return '$_temp0';
   }
@@ -6621,17 +6598,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 论坛帖子',
+      other: '发了$count个论坛帖子',
     );
     return '$_temp0';
   }
 
   @override
-  String nbPerfTypePlayersThisWeek(int count, String param2) {
+  String nbPerfTypePlayersThisMonth(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '本周有 $count 名 $param2 棋手。',
+      other: '$count $param2 players this month.',
     );
     return '$_temp0';
   }
@@ -6641,7 +6618,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '支持 $count 种语言！',
+      other: '支持$count种语言！',
     );
     return '$_temp0';
   }
@@ -6651,7 +6628,7 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '剩余 $count 秒走首步棋',
+      other: '还剩$count秒走第一步',
     );
     return '$_temp0';
   }
@@ -6661,7 +6638,17 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 秒',
+      other: '$count秒',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
     );
     return '$_temp0';
   }
@@ -6671,7 +6658,93 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '并保存 $count 条预走棋线路',
+      other: '已保存 $count 条先前的走子',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbCandidatePlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidate players',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbAcceptedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accepted players',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbOngoingGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ongoing games',
+      one: '$count ongoing game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ratingOverNbGames(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rating over $param2 games',
+      one: '$count rating over $param2 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannedForXMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Banned from playing for $count minutes. Reason: Too many aborts, unplayed games, or rage quits.',
+      one: 'Banned from playing for $count minute. Reason: Too many aborts, unplayed games, or rage quits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xAndNbOthers(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count and $param2 others',
+      one: '$count and $param2 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String userDescription(int count, String param2, String param3) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count played $param2 games since $param3.',
+      one: '$count played $param2 game since $param3.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '$count comment',
     );
     return '$_temp0';
   }
@@ -6680,29 +6753,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get stormMoveToStart => '走一步棋以开始';
 
   @override
-  String get stormYouPlayTheWhitePiecesInAllPuzzles => '所有谜题中您执白方';
+  String get stormPuzzlesSolved => '解题数';
 
   @override
-  String get stormYouPlayTheBlackPiecesInAllPuzzles => '所有谜题中您执黑方';
+  String get stormNewDailyHighscore => '新的日度高分！';
 
   @override
-  String get stormPuzzlesSolved => '已解决的谜题数';
+  String get stormNewWeeklyHighscore => '新的周度高分！';
 
   @override
-  String get stormNewDailyHighscore => '新的单日最高分！';
-
-  @override
-  String get stormNewWeeklyHighscore => '新的每周最高分！';
-
-  @override
-  String get stormNewMonthlyHighscore => '新的每月最高分！';
+  String get stormNewMonthlyHighscore => '新月度高分！';
 
   @override
   String get stormNewAllTimeHighscore => '新的历史最高分！';
 
   @override
   String stormPreviousHighscoreWasX(String param) {
-    return '之前最高分为 $param';
+    return '上次最高得分是 $param';
   }
 
   @override
@@ -6710,137 +6777,90 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String stormHighscoreX(String param) {
-    return '最高分：$param';
+    return '最高分： $param';
   }
 
   @override
   String get stormScore => '得分';
 
   @override
-  String get stormMoves => '着法数';
+  String get stormMoves => '步数';
 
   @override
-  String get stormAccuracy => '准确度';
+  String get stormAccuracy => '正确率';
 
   @override
-  String get stormCombo => '连击数';
+  String get stormCombo => '连击';
 
   @override
-  String get stormTime => '用时';
+  String get stormTime => '时间';
 
   @override
-  String get stormTimePerMove => '每步用时';
+  String get stormTimePerMove => '平均着法时间';
 
   @override
-  String get stormHighestSolved => '最高解决难度';
+  String get stormHighestSolved => '最难解决的谜题';
 
   @override
-  String get stormPuzzlesPlayed => '玩过的谜题数';
+  String get stormPuzzlesPlayed => '玩过的谜题';
 
   @override
-  String get stormNewRun => '新挑战（快捷键：空格）';
+  String get stormNewRun => '开始新的一组(快捷键：空格)';
 
   @override
-  String get stormEndRun => '结束挑战（快捷键：回车）';
+  String get stormEndRun => '结束本组(快捷键：回车)';
 
   @override
-  String get stormHighscores => '最高分';
+  String get stormHighscores => '高分榜';
 
   @override
-  String get stormViewBestRuns => '查看最佳挑战记录';
+  String get stormViewBestRuns => '查看最佳战绩';
 
   @override
-  String get stormBestRunOfDay => '今日最佳挑战';
+  String get stormBestRunOfDay => '今天最佳战绩';
 
   @override
-  String get stormRuns => '挑战次数';
+  String get stormRuns => '组数';
 
   @override
-  String get stormGetReady => '准备就绪！';
+  String get stormNoPuzzlesAvailable => 'No puzzles are available right now.';
 
   @override
-  String get stormWaitingForMorePlayers => '等待更多棋手加入…';
+  String get stormAllTime => 'All-time';
 
   @override
-  String get stormRaceComplete => '竞速结束！';
+  String get stormFailedPuzzles => 'Failed puzzles';
 
   @override
-  String get stormSpectating => '观战中';
+  String get stormSlowPuzzles => 'Slow puzzles';
 
   @override
-  String get stormJoinTheRace => '加入竞速！';
+  String get stormThisRunHasExpired => 'This run has expired!';
 
   @override
-  String get stormStartTheRace => '开始竞速';
+  String get stormThisRunWasOpenedInAnotherTab => 'This run was opened in another tab!';
 
   @override
-  String stormYourRankX(String param) {
-    return '您的排名：$param';
-  }
+  String get stormRunFromAnotherTabSaved => 'A run from another tab was saved, so this run would not count.';
 
   @override
-  String get stormWaitForRematch => '等待重赛';
+  String get stormClickToReload => 'Click to reload';
 
   @override
-  String get stormNextRace => '下一场竞速';
+  String get stormRunNotSaved => 'This run was not saved.';
 
   @override
-  String get stormJoinRematch => '加入重赛';
+  String get stormRunNotSavedNotVerified => 'This run was not saved: it ended before it could be verified.';
 
   @override
-  String get stormWaitingToStart => '等待开始';
-
-  @override
-  String get stormCreateNewGame => '创建新对局';
-
-  @override
-  String get stormJoinPublicRace => '加入公开竞速';
-
-  @override
-  String get stormRaceYourFriends => '与好友竞速';
-
-  @override
-  String get stormSkip => '跳过';
-
-  @override
-  String get stormSkipHelp => '每场竞速可跳过一次着法：';
-
-  @override
-  String get stormSkipExplanation => '跳过此着法以保持连击！每场竞速仅限一次。';
-
-  @override
-  String get stormFailedPuzzles => '失败的谜题';
-
-  @override
-  String get stormSlowPuzzles => '慢速谜题';
-
-  @override
-  String get stormSkippedPuzzle => '跳过的谜题';
-
-  @override
-  String get stormThisWeek => '本周';
-
-  @override
-  String get stormThisMonth => '本月';
-
-  @override
-  String get stormAllTime => '历史所有';
-
-  @override
-  String get stormClickToReload => '点击重新加载';
-
-  @override
-  String get stormThisRunHasExpired => '此挑战已过期！';
-
-  @override
-  String get stormThisRunWasOpenedInAnotherTab => '此挑战已在其他标签页打开！';
+  String get stormRunMayNotBeSaved => 'This run may not be saved: the request to the server failed. Check your connection.';
 
   @override
   String stormXRuns(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 次挑战',
+      other: '$count组',
     );
     return '$_temp0';
   }
@@ -6850,54 +6870,56 @@ class AppLocalizationsZh extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '完成了 $count 次 $param2 的挑战',
+      other: '玩了$count组的$param2',
     );
     return '$_temp0';
   }
 
   @override
-  String get streamerLichessStreamers => 'Lichess 主播';
+  String get streamerLishogiStreamers => 'Lishogi主播';
 
   @override
   String get studyPrivate => '私人';
 
   @override
-  String get studyMyStudies => '我的研习';
+  String get studyMyStudies => '我的研究';
 
   @override
-  String get studyStudiesIContributeTo => '我贡献的研习';
+  String get studyStudiesIContributeTo => '我贡献的研究';
 
   @override
-  String get studyMyPublicStudies => '我的公开研习';
+  String get studyMyPublicStudies => '我的公开研究';
 
   @override
-  String get studyMyPrivateStudies => '我的私人研习';
+  String get studyMyPrivateStudies => '我的私有研究';
 
   @override
-  String get studyMyFavoriteStudies => '我收藏的研习';
+  String get studyMyFavoriteStudies => '我收藏的研究';
 
   @override
-  String get studyWhatAreStudies => '什么是研习？';
-
-  @override
-  String get studyAllStudies => '所有研习';
+  String get studyAllStudies => '所有研究';
 
   @override
   String studyStudiesCreatedByX(String param) {
-    return '由 $param 创建的研习';
+    return '由 $param 创建的研究';
   }
 
   @override
-  String get studyNoneYet => '暂无';
+  String studyStudyByX(String param) {
+    return '来自$param的将棋研讨';
+  }
+
+  @override
+  String get studyNoneYet => '暂无。';
 
   @override
   String get studyHot => '热门';
 
   @override
-  String get studyDateAddedNewest => '添加日期（最新）';
+  String get studyDateAddedNewest => '添加时间 (最新)';
 
   @override
-  String get studyDateAddedOldest => '添加日期（最早）';
+  String get studyDateAddedOldest => '添加时间 (最早)';
 
   @override
   String get studyRecentlyUpdated => '最近更新';
@@ -6906,22 +6928,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studyMostPopular => '最受欢迎';
 
   @override
-  String get studyAlphabetical => '按字母顺序';
-
-  @override
-  String get studyRelevant => '相关内容';
-
-  @override
-  String get studyAddNewChapter => '添加新章节';
+  String get studyAddNewChapter => '添加一个新章节';
 
   @override
   String get studyAddMembers => '添加成员';
 
   @override
-  String get studyInviteToTheStudy => '邀请加入研习';
+  String get studyInviteToTheStudy => '邀请参加研究';
 
   @override
-  String get studyPleaseOnlyInvitePeopleYouKnow => '请仅邀请您认识并且确实想加入此研习的棋手。';
+  String get studyPleaseOnlyInvitePeopleYouKnow => '请仅邀请您认识并且积极希望参与这个研究的成员';
 
   @override
   String get studySearchByUsername => '按用户名搜索';
@@ -6933,91 +6949,91 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studyContributor => '贡献者';
 
   @override
-  String get studyRemove => '移除';
+  String get studyKick => '踢除';
 
   @override
-  String get studyLeaveTheStudy => '离开研习';
+  String get studyLeaveTheStudy => '离开研究';
 
   @override
-  String get studyYouAreNowAContributor => '您现在是一名贡献者';
+  String get studyYouAreNowAContributor => '您现在是一位贡献者';
 
   @override
-  String get studyYouAreNowASpectator => '你现在是一位旁观者';
+  String get studyYouAreNowASpectator => '您现在是一位旁观者';
 
   @override
-  String get studyPgnTags => 'PGN 标签';
+  String get studyTags => '标签';
 
   @override
-  String get studyLike => '点赞';
+  String get studyLike => '赞';
 
   @override
   String get studyNewTag => '新建标签';
 
   @override
-  String get studyCommentThisPosition => '评论此局面';
+  String get studyCommentThisPosition => '评论当前局面';
 
   @override
-  String get studyCommentThisMove => '评论这步走法';
+  String get studyCommentThisMove => '评论当前走子';
 
   @override
-  String get studyAnnotateWithGlyphs => '使用符号评注';
+  String get studyAnnotateWithGlyphs => '用图形标注';
 
   @override
-  String get studyTheChapterIsTooShortToBeAnalysed => '章节太短，无法进行分析。';
+  String get studyTheChapterIsTooShortToBeAnalysed => '本章节太短，无法进行分析。';
 
   @override
-  String get studyOnlyContributorsCanRequestAnalysis => '只有研习贡献者可以请求电脑分析。';
+  String get studyOnlyContributorsCanRequestAnalysis => '只有研究贡献者可以请求进行计算机分析。';
 
   @override
-  String get studyMakeSureTheChapterIsComplete => '请确保章节已完整。您只能请求一次分析。';
+  String get studyGetAFullComputerAnalysis => '请求服务器完整地分析主线走法。';
 
   @override
-  String get studyAllSyncMembersRemainOnTheSamePosition => '所有同步成员保持在相同局面';
+  String get studyMakeSureTheChapterIsComplete => '请确保章节已完成。您只能请求分析一次。';
 
   @override
-  String get studyShareChanges => '与旁观者共享更改并保存到服务器';
+  String get studyAnalysisRequestDeclined => 'The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.';
 
   @override
-  String get studyPlaying => '正在对局';
+  String get studyAllSyncMembersRemainOnTheSamePosition => 'SYNC 中所有成员处于相同局面';
 
   @override
-  String get studyShowResults => '结果';
+  String get studyShareChanges => '与旁观者共享更改并云端保存';
 
   @override
-  String get studyShowEvalBar => '评估条';
+  String get studyFirst => '首页';
+
+  @override
+  String get studyPrevious => '前一页';
 
   @override
   String get studyNext => '下一页';
 
   @override
+  String get studyLast => '末页';
+
+  @override
   String get studyShareAndExport => '分享并导出';
 
   @override
-  String get studyCloneStudy => '复制';
+  String get studyCloneStudy => '复制棋局';
 
   @override
-  String get studyStudyPgn => '研习 PGN';
+  String get studyChapterKif => '章节KIF';
 
   @override
-  String get studyChapterPgn => '章节 PGN';
+  String get studyChapterCsa => '章节CSA';
 
   @override
-  String get studyCopyChapterPgn => '复制 PGN';
-
-  @override
-  String get studyCopyRawChapterPgn => '复制原始 PGN';
-
-  @override
-  String get studyDownloadGame => '下载对局';
-
-  @override
-  String get studyStudyUrl => '研习链接';
+  String get studyStudyUrl => '研究链接';
 
   @override
   String get studyCurrentChapterUrl => '当前章节链接';
 
   @override
-  String get studyPasteToEmbedChapterInForumOrBlog => '您可以将此链接粘贴到论坛或您的 Lichess 博客中以嵌入该章节。';
+  String get studyCurrentGameUrl => '当前棋局链接';
+
+  @override
+  String get studyYouCanPasteThisInTheForumToEmbed => '您可以将此粘贴到论坛以嵌入章节';
 
   @override
   String get studyStartAtInitialPosition => '从初始局面开始';
@@ -7028,38 +7044,28 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get studyEmbedInYourWebsite => '嵌入您的网站';
+  String get studyEmbedInYourWebsite => '嵌入到您的网站上';
 
   @override
-  String get studyReadMoreAboutEmbedding => '阅读更多关于嵌入的内容';
+  String get studyReadMoreAboutEmbedding => '阅读更多关于嵌入的信息';
 
   @override
-  String get studyOnlyPublicStudiesCanBeEmbedded => '只有公开研习可以嵌入！';
+  String get studyOnlyPublicStudiesCanBeEmbedded => '只能嵌入隐私设置为公开的研究！';
 
   @override
   String get studyOpen => '打开';
 
   @override
-  String studyXBroughtToYouByY(String param1, String param2) {
-    return '$param1 由 $param2 提供';
-  }
-
-  @override
-  String get studyStudyNotFound => '未找到研习';
+  String get studyStudyNotFound => '找不到研究';
 
   @override
   String get studyEditChapter => '编辑章节';
 
   @override
-  String get studyNewChapter => '新建章节';
+  String get studyNewChapter => '新章节';
 
   @override
-  String studyImportFromChapterX(String param) {
-    return '从 $param 导入';
-  }
-
-  @override
-  String get studyOrientation => '棋盘方向';
+  String get studyOrientation => '视角';
 
   @override
   String get studyAnalysisMode => '分析模式';
@@ -7074,39 +7080,36 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studyClearAnnotations => '清除注释';
 
   @override
-  String get studyClearVariations => '清除变着';
-
-  @override
   String get studyDeleteChapter => '删除章节';
 
   @override
   String get studyDeleteThisChapter => '删除本章节？本操作无法撤销！';
 
   @override
-  String get studyClearAllCommentsInThisChapter => '清除此章节中的所有评论、符号和绘制图形';
+  String get studyClearAllCommentsInThisChapter => '清除章节中所有信息？';
 
   @override
-  String get studyRightUnderTheBoard => '棋盘正下方';
+  String get studyRightUnderTheBoard => '正下方';
 
   @override
-  String get studyNoPinnedComment => '无';
+  String get studyNoPinnedComment => '不需要';
 
   @override
-  String get studyNormalAnalysis => '常规分析';
+  String get studyNormalAnalysis => '普通模式';
 
   @override
-  String get studyHideNextMoves => '隐藏后续着法';
+  String get studyHideNextMoves => '隐藏下一步';
 
   @override
-  String get studyInteractiveLesson => '互动课程';
+  String get studyInteractiveLesson => '互动课';
 
   @override
   String studyChapterX(String param) {
-    return '第 $param 章';
+    return '章节 $param';
   }
 
   @override
-  String get studyEmpty => '空';
+  String get studyEmpty => '空白';
 
   @override
   String get studyStartFromInitialPosition => '从初始局面开始';
@@ -7118,31 +7121,33 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studyStartFromCustomPosition => '从自定义局面开始';
 
   @override
-  String get studyLoadAGameByUrl => '通过链接加载对局';
+  String get studyLoadAGameByUrl => '通过 URL 加载游戏';
 
   @override
-  String get studyLoadAPositionFromFen => '从 FEN 加载局面';
-
-  @override
-  String get studyLoadAGameFromPgn => '从 PGN 加载对局';
+  String get studyLoadAPositionFromSfen => '从 SFEN 加载对局';
 
   @override
   String get studyAutomatic => '自动';
 
   @override
-  String get studyUrlOfTheGame => '对局的链接，每行一个';
+  String get studyUrlOfTheGame => '游戏的 URL';
+
+  @override
+  String studyLoadAGameFromX(String param1) {
+    return '从$param1加载对局';
+  }
 
   @override
   String get studyCreateChapter => '创建章节';
 
   @override
-  String get studyCreateStudy => '创建研习';
+  String get studyCreateStudy => '创建课程';
 
   @override
-  String get studyEditStudy => '编辑研习';
+  String get studyEditStudy => '编辑课程';
 
   @override
-  String get studyVisibility => '可见性';
+  String get studyVisibility => '权限';
 
   @override
   String get studyPublic => '公开';
@@ -7151,16 +7156,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studyUnlisted => '未列出';
 
   @override
-  String get studyInviteOnly => '仅限受邀';
+  String get studyInviteOnly => '仅邀请';
 
   @override
   String get studyAllowCloning => '允许复制';
 
   @override
-  String get studyNobody => '无';
+  String get studyNobody => '没人';
 
   @override
-  String get studyOnlyMe => '仅我';
+  String get studyOnlyMe => '仅自己';
 
   @override
   String get studyContributors => '贡献者';
@@ -7172,114 +7177,37 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studyEveryone => '所有人';
 
   @override
-  String get studyEnableSync => '启用同步';
+  String get studyEnableSync => '允许同步';
 
   @override
-  String get studyYesKeepEveryoneOnTheSamePosition => '确认：让所有人保持在相同局面';
+  String get studyYesKeepEveryoneOnTheSamePosition => '确认：每个人都处于同样的局面';
 
   @override
-  String get studyNoLetPeopleBrowseFreely => '取消：让棋手自由选择';
-
-  @override
-  String get studyPinnedStudyComment => '置顶评论';
+  String get studyNoLetPeopleBrowseFreely => '取消：让玩家自由选择';
 
   @override
   String get studyStart => '开始';
 
   @override
-  String get studyClearChat => '清空聊天';
+  String get studyClearChat => '清空对话';
 
   @override
-  String get studyDeleteTheStudyChatHistory => '删除研习聊天记录？此操作不可撤销！';
+  String get studyDeleteTheStudyChatHistory => '删除课程聊天记录？本操作无法撤销！';
 
   @override
-  String get studyDeleteStudy => '删除研习';
+  String get studyDeleteStudy => '删除课程';
 
   @override
-  String studyConfirmDeleteStudy(String param) {
-    return '您确定要删除整个研习？此操作不可撤销！请输入研习名称以确认：$param';
-  }
+  String get studyDeleteTheEntireStudy => '确认删除课程？本操作无法撤销！';
 
   @override
-  String get studyWhereDoYouWantToStudyThat => '您想在何处研习此内容？';
+  String get studyWhereDoYouWantToStudyThat => '您想从哪里开始此项研究？';
 
   @override
-  String get studyGoodMove => '好着';
+  String get studyStudyTopics => '研讨主题';
 
   @override
-  String get studyBrilliantMove => '妙着';
-
-  @override
-  String get studyInterestingMove => '趣味着法';
-
-  @override
-  String get studyDubiousMove => '可疑着法';
-
-  @override
-  String get studyOnlyMove => '唯一着法';
-
-  @override
-  String get studyZugzwang => '楚茨文格';
-
-  @override
-  String get studyEqualPosition => '均势局面';
-
-  @override
-  String get studyUnclearPosition => '局面不明';
-
-  @override
-  String get studyWhiteIsSlightlyBetter => '白方稍优';
-
-  @override
-  String get studyBlackIsSlightlyBetter => '黑方稍优';
-
-  @override
-  String get studyWhiteIsBetter => '白方优势';
-
-  @override
-  String get studyBlackIsBetter => '黑方优势';
-
-  @override
-  String get studyWhiteIsWinning => '白方胜势';
-
-  @override
-  String get studyBlackIsWinning => '黑方胜势';
-
-  @override
-  String get studyNovelty => '创新着法';
-
-  @override
-  String get studyDevelopment => '子力发展';
-
-  @override
-  String get studyInitiative => '主动权';
-
-  @override
-  String get studyAttack => '进攻';
-
-  @override
-  String get studyCounterplay => '反击';
-
-  @override
-  String get studyTimeTrouble => '无暇多虑';
-
-  @override
-  String get studyWithCompensation => '优势补偿';
-
-  @override
-  String get studyWithTheIdea => '意图';
-
-  @override
-  String get studyNextChapter => '下一章';
-
-  @override
-  String get studyPrevChapter => '上一章';
-
-  @override
-  String get studyStudyActions => '研习操作';
-
-  @override
-  String get studyTopics => '主题';
+  String get studyTopicsDescription => '安排研讨的主题和依据';
 
   @override
   String get studyMyTopics => '我的主题';
@@ -7291,216 +7219,266 @@ class AppLocalizationsZh extends AppLocalizations {
   String get studyManageTopics => '管理主题';
 
   @override
-  String get studyBack => '返回';
+  String get studyStartTag => '开始';
 
   @override
-  String get studyPlayAgain => '重玩';
+  String get studyEndTag => '结束';
 
   @override
-  String get studyWhatWouldYouPlay => '在此局面下，您会走哪一步？';
+  String get studySiteTag => '网站';
 
   @override
-  String get studyYouCompletedThisLesson => '恭喜！您已完成本课程。';
+  String get studyEventTag => '事件';
 
   @override
-  String studyPerPage(String param) {
-    return '每页 $param 条';
+  String get studyTimeControlTag => '时间管理';
+
+  @override
+  String studyXTeamTag(String param) {
+    return '$param队';
   }
 
   @override
-  String get studyGetTheTour => '需要帮助？开始引导！';
+  String get studyOpeningTag => '开局';
 
   @override
-  String get studyWelcomeToLichessStudyTitle => '欢迎来到 Lichess 研习！';
+  String get studyProblemNameTag => '题目名称';
 
   @override
-  String get studyWelcomeToLichessStudyText => '这是一个共享分析棋盘。<br><br>用它来分析和对局评注，<br>与朋友讨论局面，<br>当然，还可以用于象棋课程！<br><br>这是一个强大的工具，让我们花点时间看看它是如何工作的。';
+  String get studyProblemIdTag => '问题 ID';
 
   @override
-  String get studySharedAndSaveTitle => '共享与保存';
+  String get studyDateOfPublicationTag => '发布日期';
 
   @override
-  String get studySharedAndSavedText => '其他成员可以实时看到您的着法！<br>此外，所有内容都会被永久保存。';
+  String get studyComposerTag => '排局家';
 
   @override
-  String get studyStudyMembersTitle => '研习成员';
+  String get studyPublicationTag => '发行者';
 
   @override
-  String studyStudyMembersText(String param1, String param2) {
-    return '$param1 旁观者可以查看研习并在聊天中发言。<br><br>$param2 贡献者可以走棋并更新研习。';
+  String get studyCollectionTag => '收藏';
+
+  @override
+  String get studyLengthTag => '长度';
+
+  @override
+  String get studyPrizeTag => '奖项';
+
+  @override
+  String get studyInitHelp => '用评论帮助玩家找到初手。';
+
+  @override
+  String get studyIntroGamebook => '隆重介绍：带评论的互动式游戏书';
+
+  @override
+  String get studyPutFirstMove => '将对手的初手放到棋盘上。';
+
+  @override
+  String get studyExplainMove => '利用评论，解释对手的走法，并帮助棋手找到下一着的走法。';
+
+  @override
+  String get studyReflectOnMove => '利用评论来阐述你从正确走法中吸取的经验；或者留空以直接进到下一步。';
+
+  @override
+  String get studyVariationMoves => '添加其他走法，来阐述其他走法不可行的原因。';
+
+  @override
+  String get studyExplainWrongMove => '在评论中指出为什么这一步不可行。';
+
+  @override
+  String get studyOrPromote => '而如果这一步正确，那就以它为基础继续。';
+
+  @override
+  String get studyOtherMove => '如果下了其他坏着：';
+
+  @override
+  String get studyExplainAllWrong => '阐述为什么其他走法都不可行';
+
+  @override
+  String get studyHintOnDemand => '（可选）供棋手按需使用的提示：';
+
+  @override
+  String get studyPlayerTip => '给予提示，让棋手能够找到正确走法';
+
+  @override
+  String get studyPlayQuestion => '你在这里会怎么走？';
+
+  @override
+  String get studyInterestingMove => 'Interesting move';
+
+  @override
+  String get studyDubiousMove => 'Dubious move';
+
+  @override
+  String get studyOnlyMove => 'Only move';
+
+  @override
+  String get studyZugzwang => 'Zugzwang';
+
+  @override
+  String get studyEqualPosition => 'Equal position';
+
+  @override
+  String get studyUnclearPosition => 'Unclear position';
+
+  @override
+  String studyXIsSlightlyBetter(String param) {
+    return '$param is slightly better';
   }
 
   @override
-  String studyAddMembersText(String param) {
-    return '点击 $param 按钮。<br>然后决定谁可以或不可以贡献。';
+  String studyXIsBetter(String param) {
+    return '$param is better';
   }
 
   @override
-  String get studyStudyChaptersTitle => '研习章节';
-
-  @override
-  String get studyStudyChaptersText => '一个研习可以包含多个章节。<br>每个章节都有一个独立的初始局面和着法树。';
-
-  @override
-  String get studyCommentPositionTitle => '评论某个局面';
-
-  @override
-  String studyCommentPositionText(String param) {
-    return '点击 $param 按钮，或者右键点击右侧的着法列表。<br>评论是共享并保存的。';
+  String studyXIsWinning(String param) {
+    return '$param is winning';
   }
 
   @override
-  String get studyAnnotatePositionTitle => '评注某个局面';
+  String get studyNovelty => 'Novelty';
 
   @override
-  String get studyAnnotatePositionText => '点击 !? 按钮，或者右键点击右侧的着法列表。<br>评注符号是共享并保存的。';
+  String get studyDevelopment => 'Development';
 
   @override
-  String get studyConclusionTitle => '感谢您抽出宝贵的时间';
+  String get studyInitiative => 'Initiative';
 
   @override
-  String get studyConclusionText => '您可以在个人资料页找到您<a href=\'/study/mine/hot\'>之前的研习</a>。<br>还有一篇<a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'>关于研习的博客文章</a>。<br>高级用户可以按\"?\"键查看键盘快捷键。<br>祝您研习愉快！';
+  String get studyAttack => 'Attack';
 
   @override
-  String get studyCreateChapterTitle => '让我们创建一个研习章节';
+  String get studyCounterplay => 'Counterplay';
 
   @override
-  String get studyCreateChapterText => '一个研习可以有多个章节。<br>每个章节都有独立的着法树，<br>并且可以通过多种方式创建。';
+  String get studyTimeTrouble => 'Time trouble';
 
   @override
-  String get studyFromInitialPositionTitle => '从初始局面开始';
+  String get studyWithCompensation => 'With compensation';
 
   @override
-  String get studyFromInitialPositionText => '仅为新对局设置棋盘。<br>适合探索开局。';
+  String get studyWithTheIdea => 'With the idea';
 
   @override
-  String get studyCustomPositionTitle => '自定义局面';
+  String studyXStudy(String param) {
+    return '$param\'s study';
+  }
 
   @override
-  String get studyCustomPositionText => '按您的方式设置棋盘。<br>适合探索残局。';
+  String get studyPrivateStudyNoAccess => 'Sorry! This study is private, you cannot access it.';
 
   @override
-  String get studyLoadGameFromTheWebTitle => '从网页加载对局';
+  String get studyCloneCreatesPrivate => 'This will create a new private study with the same chapters.';
 
   @override
-  String get studyLoadGameFromTheWebText => '粘贴对局链接<br>（例如 lichess.org/game/7fHIU0XI）<br>以在章节中加载对局着法。';
+  String get studyCloneOwner => 'You will be the owner of that new study.';
 
   @override
-  String get studyFromFenStringTitle => '导入 FEN 代码';
+  String get studyCloneSeparate => 'The two studies can be updated separately.';
 
   @override
-  String get studyFromFenStringText => '粘贴 FEN 格式的局面<br><i>4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w</i><br>以从某个局面开始章节。';
+  String get studyCloneDeleting => 'Deleting one study will not delete the other study.';
 
   @override
-  String get studyFromPgnGameTitle => '导入 PGN 代码';
+  String get studyCloneTheStudy => 'Clone the study';
 
   @override
-  String get studyFromPgnGameText => '粘贴 PGN 格式的对局。<br>以加载章节中的着法、评论和变着。';
+  String get studySelectMoveToComment => 'Select a move to comment';
 
   @override
-  String get studyVariantsAreSupportedTitle => '研习支持变体';
+  String get studyPressRecToComment => 'Press REC to comment moves';
 
   @override
-  String get studyVariantsAreSupportedText => '是的，您可以研习 Crazyhouse<br>以及所有 Lichess 变体！';
+  String get studyOnlyMembersCanComment => 'Only the study members can comment on moves';
 
   @override
-  String get studyChapterConclusionText => '章节会被永久保存。<br>祝您愉快地组织您的象棋内容！';
+  String get studyPressRecToAnnotate => 'Press REC to annotate moves';
 
   @override
-  String get studyDoubleDefeat => '双方负';
+  String get studySelectMoveToAnnotate => 'Select a move to annotate';
 
   @override
-  String get studyBlackDefeatWhiteCanNotWin => '黑方负，但白方无法获胜';
+  String get studyDeletePinnedComment => 'Delete permanent description?';
 
   @override
-  String get studyWhiteDefeatBlackCanNotWin => '白方负，但黑方无法获胜';
+  String get studyAnalysisDisabled => 'You disabled computer analysis.';
 
   @override
-  String get studyAnalysisEditor => '分析编辑器';
+  String studyChapterLimitX(String param) {
+    return 'You have reached the limit of $param chapters per study. Please create a new study.';
+  }
 
   @override
-  String get studyClearLocal => '清除本地分析？';
+  String studyDeleteCommentOfX(String param) {
+    return 'Delete $param\'s comment?';
+  }
 
   @override
-  String get studyClearPublished => '清除已发布的分析？';
+  String studyXOnY(String param1, String param2) {
+    return '$param1 on $param2';
+  }
 
   @override
-  String get studyRequestAServerAnalysis => '请求服务器分析';
+  String get studyOnlyOwnerCanInvite => 'Only the study owner or study creators can invite';
 
   @override
-  String get studyAnalyzeOnYourDevice => '本地分析';
+  String studyMaxMembersX(String param) {
+    return 'Max study members reached: $param';
+  }
 
   @override
-  String get studySearchChapters => '搜索章节';
+  String get studyNoSuchUser => 'No such user';
 
   @override
-  String get studySearchGames => '搜索对局';
+  String get studyAlreadyMember => 'Already a member';
+
+  @override
+  String get studyUserDoesNotWantToJoin => 'This user does not want to join';
+
+  @override
+  String get studyNoStudyInvitations => 'This user doesn\'t accept study invitations';
+
+  @override
+  String get studyOnlyFriendsInvitations => 'This user only accepts study invitations from friends';
+
+  @override
+  String get studyCannotInviteYourself => 'You can\'t invite yourself';
+
+  @override
+  String get studyGameNotFinished => 'The game doesn\'t exist or isn\'t finished yet';
+
+  @override
+  String get studyGameNotFinishedOrNotPlayer => 'The game doesn\'t exist, isn\'t finished yet or you are not a player in it';
 
   @override
   String studyNbChapters(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 个章节',
+      other: '共 $count 章',
     );
     return '$_temp0';
   }
 
   @override
-  String studyNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 个对局',
-    );
-    return '$_temp0';
+  String teamBattleOfXTeamsYLeaders(String param1, String param2) {
+    return 'Battle of $param1 teams and $param2 leaders';
   }
 
   @override
-  String studyNbMembers(int count) {
+  String get teamPickYourTeam => 'Pick your team';
+
+  @override
+  String get teamWhichTeam => 'Which team will you represent in this battle?';
+
+  @override
+  String teamNbMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 位成员',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String studyPasteYourPgnTextHereUpToNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '在此处以 PGN 文本格式粘贴对局。每个对局将创建一个新章节。研习最多可包含 $count 个章节。',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get teamTeam => '团队';
-
-  @override
-  String get teamTeamUpdates => '团队动态';
-
-  @override
-  String get teamIncorrectEntryCode => '准入码不正确。';
-
-  @override
-  String teamBattleOfNbTeams(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 个团队的对战',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String teamNbLeadersPerTeam(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每个团队 $count 名领导',
+      other: '$count位成员',
     );
     return '$_temp0';
   }
@@ -7509,237 +7487,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tfaTwoFactorAuth => '双重认证';
 
   @override
-  String get tfaAuthenticationCode => '身份验证码';
+  String get tfaAuthenticationCode => '授权码';
 
   @override
-  String get tfaOpenTwoFactorApp => '请在您的设备上打开双重认证应用，查看您的身份验证码以验证身份。';
-
-  @override
-  String get timeagoJustNow => '即将开始';
-
-  @override
-  String get timeagoRightNow => '正在进行';
-
-  @override
-  String get timeagoCompleted => '已完成';
-
-  @override
-  String timeagoInNbSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 秒后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 分钟后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 小时后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 天后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 周后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 月后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 年后',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 分钟前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 小时前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 天前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbWeeksAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 周前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMonthsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 月前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbYearsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 年前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '剩余 $count 分钟',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '剩余 $count 小时',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ublogCommunity => '社区';
-
-  @override
-  String ublogXBlog(String param) {
-    return '$param 的博客';
-  }
-
-  @override
-  String get variantStandard => '标准棋';
-
-  @override
-  String get variantStandardTitle => '国际象棋标准规则（国际棋联）';
-
-  @override
-  String get variantChess960 => 'Chess960';
-
-  @override
-  String get variantChess960Title => '底线棋子的起始位置随机生成';
-
-  @override
-  String get variantKingOfTheHill => '山丘之王';
-
-  @override
-  String get variantKingOfTheHillTitle => '将您的王移至中心区域即可获胜';
-
-  @override
-  String get variantThreeCheck => '三次将军';
-
-  @override
-  String get variantThreeCheckTitle => '将军对手 3 次即可获胜';
-
-  @override
-  String get variantAntichess => '弃子棋';
-
-  @override
-  String get variantAntichessTitle => '输掉所有棋子（或被逼和）即可获胜';
-
-  @override
-  String get variantAtomic => '原子棋';
-
-  @override
-  String get variantAtomicTitle => '“核爆”对手的王即可获胜';
-
-  @override
-  String get variantHorde => '部落棋';
-
-  @override
-  String get variantHordeTitle => '一方拥有大量兵，另一方拥有常规军队';
-
-  @override
-  String get variantRacingKings => '竞王棋';
-
-  @override
-  String get variantRacingKingsTitle => '将您的王移动至棋盘另一侧即可获胜';
-
-  @override
-  String get variantCrazyhouse => 'Crazyhouse';
-
-  @override
-  String get variantCrazyhouseTitle => '被吃掉的棋子可以放回棋盘上，代替走子';
-
-  @override
-  String get variantFromPosition => '自定义局面';
-
-  @override
-  String get variantFromPositionTitle => '来自自定义局面的标准国际象棋';
+  String get tfaOpenAppToViewCode => 'Open the two-factor authentication app on your device to view your authentication code and verify your identity.';
 }
 
 /// The translations for Chinese, as used in Taiwan (`zh_TW`).
@@ -7747,7 +7498,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   AppLocalizationsZhTw(): super('zh_TW');
 
   @override
-  String get mobileAcceptDraw => '是否同意和棋？';
+  String get mobileAbout => '關於';
 
   @override
   String get mobileAccount => '帳號';
@@ -7768,24 +7519,37 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileAllowTakebacksAndHints => '允許悔棋和提示';
 
   @override
-  String get mobileAppLogs => '應用程式紀錄';
+  String get mobileAmoledBlack => '黑色主題';
 
   @override
-  String get mobileAmoledBlack => '黑色主題';
+  String get mobileAppLogs => '應用程式紀錄';
 
   @override
   String get mobileAreYouSure => '您確定嗎？';
 
   @override
-  String mobileAreYouSureDownloadNnue(String param) {
-    return '您確定要下載 NNUE檔案（$param）嗎？';
-  }
+  String get mobileBlindfold => '盲棋';
+
+  @override
+  String get mobileBoardHighlights => '國王紅色亮光（最後一步與將軍）';
 
   @override
   String get mobileBoardPositionLandscape => '橫向模式下的棋盤位置';
 
   @override
+  String get mobileBoardReset => '回復預設顏色設定';
+
+  @override
   String get mobileBoardSettings => '棋盤設定';
+
+  @override
+  String get mobileCalculatingMoves => '計算著法中...';
+
+  @override
+  String get mobileCanBeDisabledDuringGame => '可以在遊戲中用棋盤選單中關閉此功能';
+
+  @override
+  String get mobileCancelRematchOffer => '取消重賽請求';
 
   @override
   String get mobileCancelTakebackOffer => '取消悔棋請求';
@@ -7794,10 +7558,45 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileChallengeCreated => '挑戰已建立：對戰開始時您將收到通知。\n您可以在首頁分頁中查看。';
 
   @override
-  String get mobileChapterName => '章節名稱';
+  String get mobileChallengeDeclineCasual => '請向我發送休閒對弈。';
 
   @override
-  String get mobileChessEngine => '象棋引擎';
+  String get mobileChallengeDeclineGeneric => '我目前不接受對弈';
+
+  @override
+  String get mobileChallengeDeclineLater => '我現在不接受對弈，請晚點再詢問';
+
+  @override
+  String get mobileChallengeDeclineNoBot => '我不接受機器人的對弈。';
+
+  @override
+  String get mobileChallengeDeclineOnlyBot => '我目前只接受機器人的對弈。';
+
+  @override
+  String get mobileChallengeDeclineRated => '請向我發送積分對弈。';
+
+  @override
+  String get mobileChallengeDeclineStandard => '我不接受變體對弈。';
+
+  @override
+  String get mobileChallengeDeclineTimeControl => '我不接受這個挑戰的時間控制。';
+
+  @override
+  String get mobileChallengeDeclineTooFast => '這個時間控制對我來說太快了，請用慢一點的遊戲再次挑戰。';
+
+  @override
+  String get mobileChallengeDeclineTooSlow => '這個時間控制對我來說太慢了，請用快一點的遊戲再次挑戰。';
+
+  @override
+  String get mobileChallengeDeclineVariant => '我現在不想玩這個變體。';
+
+  @override
+  String mobileChallengeX(String param) {
+    return '挑戰 $param';
+  }
+
+  @override
+  String get mobileChapterName => '章節名稱';
 
   @override
   String get mobileChooseCustomBackground => '選擇背景';
@@ -7806,13 +7605,34 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileClearButton => '清除';
 
   @override
-  String get mobileCodeFieldLabel => '驗證碼';
+  String get mobileCloseYourAccount => '關閉您的帳戶';
+
+  @override
+  String get mobileCollapseVariations => '隱藏變體';
+
+  @override
+  String get mobileComputerAnalysisDisabled => '未啟用電腦分析';
+
+  @override
+  String get mobileCoordinatesFindSquare => '尋找格子';
+
+  @override
+  String get mobileCoordinatesNameSquare => '說出格子的名字';
+
+  @override
+  String get mobileCoordinatesYouHaveThirtySeconds => '30秒內配對越多正確的格子越好！';
 
   @override
   String get mobileCopied => '已複製。';
 
   @override
+  String get mobileCopyToClipboard => '複製到剪貼簿';
+
+  @override
   String get mobileCorrespondenceClearSavedMove => '清除已儲存移動';
+
+  @override
+  String get mobileCorrespondenceGameUpdates => '長期對局更新訊息';
 
   @override
   String get mobileCustomizeButton => '自訂';
@@ -7827,6 +7647,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileDangerZone => '危險區';
 
   @override
+  String get mobileDeleteAccountConfirmText => '我已了解刪除帳戶無法復原';
+
+  @override
+  String get mobileDeleteAccountWarning => '您的帳戶將從 Lishogi 中移除，且無法復原。';
+
+  @override
   String get mobileDeleteYourAccount => '刪除您的帳戶';
 
   @override
@@ -7836,10 +7662,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileDisplayModeDetailed => '詳細';
 
   @override
-  String get mobileDoYouAcceptChallenge => '你要接受挑戰嗎？';
+  String get mobileDownloadAnnotated => '下載含有棋子走動方向的棋局';
 
   @override
   String get mobileDownloadMyGames => '下載棋局';
+
+  @override
+  String get mobileDownloadRaw => '下載純文字';
+
+  @override
+  String get mobileDoYouAcceptChallenge => '你要接受挑戰嗎？';
+
+  @override
+  String get mobileDrawRate => '和棋率';
+
+  @override
+  String get mobileEnable => '啟用';
+
+  @override
+  String get mobileEngineSettings => '引擎設定';
 
   @override
   String get mobileFeedbackButton => '問題反饋';
@@ -7849,6 +7690,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileFlipClock => '翻轉計時器';
+
+  @override
+  String get mobileGameAsGIF => '保存棋局為 GIF';
 
   @override
   String mobileGoodDay(String param) {
@@ -7876,12 +7720,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileHomeTab => '首頁';
 
   @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return '如果帳號與 $param1 相符，系统已發送了 $param2 位驗證碼至該電子信箱。請檢查您的收件箱並在下方輸入該驗證碼。';
-  }
+  String get mobileInlineNotation => '棋譜集中顯示';
 
   @override
-  String get mobileInvalidOrExpiredLoginCode => '驗證碼無效或已過期。';
+  String get mobileKidModeIsEnabled => '已啟用兒童模式';
+
+  @override
+  String get mobileLess => '收起';
+
+  @override
+  String get mobileLoadPosition => '載入佈局';
+
+  @override
+  String get mobileManagedAccountCannotBeClosed => '您的帳號已被管理並且無法關閉。';
 
   @override
   String get mobileMoveOnRelease => '在手指鬆開時移動該棋子';
@@ -7896,6 +7747,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileNewGame => '開始新局';
 
   @override
+  String get mobileNextChapter => '下一章';
+
+  @override
   String get mobileNextMistake => '下一個錯著';
 
   @override
@@ -7905,13 +7759,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileNotFollowingAnyUser => '您尚未追蹤任何使用者。';
 
   @override
+  String get mobileNothingToSeeHere => '目前這裡沒有什麼好看的。';
+
+  @override
   String get mobileOkButton => '確認';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => '開局瀏覽器無法在離線狀態下使用。';
+  String get mobileOngoing => '進行中';
 
   @override
-  String get mobileOrImportPgnFile => '或匯入 PGN 檔案';
+  String get mobileOnlyExistingConversations => '僅目前對話';
+
+  @override
+  String get mobileOrLetYourOpponentScanQrCode => '或是讓對手掃描這個 QR code';
 
   @override
   String get mobileOverTheBoard => '實體對弈';
@@ -7920,55 +7780,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobilePasteFromClipboard => '從剪貼簿貼上';
 
   @override
-  String get mobilePerfShortAntichess => '棄子棋';
-
-  @override
-  String get mobilePerfShortAtomic => '原子棋';
-
-  @override
-  String get mobilePerfShortBlitz => '超快棋';
-
-  @override
-  String get mobilePerfShortBullet => '子彈棋';
-
-  @override
-  String get mobilePerfShortChess960 => 'Chess 960';
-
-  @override
-  String get mobilePerfShortClassical => '慢棋';
-
-  @override
   String get mobilePerfShortCorrespondence => '通訊棋。';
 
   @override
-  String get mobilePerfShortCrazyhouse => 'Crazy';
-
-  @override
-  String get mobilePerfShortFromPosition => '自訂局面。';
-
-  @override
-  String get mobilePerfShortHorde => '部落棋';
-
-  @override
-  String get mobilePerfShortKingOfTheHill => '山丘之王';
-
-  @override
   String get mobilePerfShortPuzzle => '謎題';
-
-  @override
-  String get mobilePerfShortRacingKings => '競速棋';
-
-  @override
-  String get mobilePerfShortRapid => '快棋';
-
-  @override
-  String get mobilePerfShortThreeCheck => '三次將軍';
-
-  @override
-  String get mobilePerfShortUltraBullet => '超子彈棋';
-
-  @override
-  String get mobilePgnCopied => '已複製 PGN。';
 
   @override
   String mobilePlayersMatchingSearchTerm(String param) {
@@ -7991,25 +7806,34 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobilePreviousPage => '上一頁';
 
   @override
+  String get mobilePuzzleDownVote => '投票為壞謎題！';
+
+  @override
+  String get mobilePuzzleNoPuzzlesToShow => '沒有什麼可展示的，先去玩一些謎題吧！';
+
+  @override
+  String get mobilePuzzlesTab => '謎題';
+
+  @override
   String get mobilePuzzleStormConfirmEndRun => '是否中斷？';
 
   @override
   String get mobilePuzzleStormFilterNothingToShow => '無內容可顯示，請更改篩選條件';
 
   @override
-  String get mobilePuzzleStormNothingToShow => '無內容可顯示。請遊玩幾場 Puzzle Storm 。';
+  String get mobilePuzzleStormNothingToShow => '無內容可顯示。請遊玩幾場 Tsume Storm 。';
 
   @override
   String get mobilePuzzleStormSubtitle => '在 3 分鐘內盡可能解開最多的謎題。';
 
   @override
-  String get mobilePuzzleThemesSubtitle => '從您偏好的開局開始挑戰謎題，或選擇特定主題。';
+  String get mobilePuzzleUpVote => '投票為好謎題！';
 
   @override
-  String get mobilePuzzlesTab => '謎題';
+  String get mobileQuickPairing => '快速配對';
 
   @override
-  String get mobileRateThisApp => '為此應用程式評分';
+  String get mobileRecentGames => '最近的棋局';
 
   @override
   String get mobileRecentSearches => '搜尋紀錄';
@@ -8018,10 +7842,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileRemoveBookmark => '移除書籤';
 
   @override
-  String get mobileSelectAStudy => '選擇研究';
+  String get mobileResignTheGame => '認輸';
 
   @override
-  String get mobileSendMeACode => '發送驗證碼';
+  String get mobileResume => '繼續';
+
+  @override
+  String get mobileSearchTime => '搜尋時間';
+
+  @override
+  String get mobileSearchTimeDescription => '設定評估新局面的時間';
+
+  @override
+  String get mobileSelectAStudy => '選擇研究';
 
   @override
   String get mobileServerAnalysis => '伺服器分析';
@@ -8049,9 +7882,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileSettingsImmersiveModeSubtitle => '對弈時隱藏系統介面。若您會被螢幕邊緣的系統導覽手勢干擾，請使用此功能。將會應用到遊戲和謎題界面中。';
-
-  @override
-  String get mobileSettingsMaterialDifferenceCapturedPieces => '吃子';
 
   @override
   String get mobileSettingsPickAnImage => '選擇圖片';
@@ -8096,13 +7926,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileShare => '分享';
 
   @override
-  String get mobileShareGamePGN => '分享 PGN';
-
-  @override
   String get mobileShareGameURL => '分享對局網址';
-
-  @override
-  String get mobileSharePositionAsFEN => '以 FEN 分享棋局位置';
 
   @override
   String get mobileSharePuzzle => '分享這個謎題';
@@ -8111,22 +7935,58 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileShowComments => '顯示留言';
 
   @override
+  String get mobileShowPassword => '顯示密碼';
+
+  @override
   String get mobileShowResult => '顯示結果';
+
+  @override
+  String get mobileShowVariationArrows => '顯示變體箭頭';
 
   @override
   String get mobileSomethingWentWrong => '發生了一些問題。';
 
   @override
+  String get mobileStartingIn => '開始於';
+
+  @override
   String get mobileStopShowingThreat => '停止顯示威脅';
+
+  @override
+  String get mobileStormThisMonth => '本月';
+
+  @override
+  String get mobileStormThisWeek => '本星期';
+
+  @override
+  String get mobileStudyYouCompletedThisLesson => '恭喜！您完成了這個課程。';
 
   @override
   String get mobileSystemColors => '系統顏色';
 
   @override
+  String get mobileTakeback => '悔棋';
+
+  @override
   String get mobileTheme => '佈景主題';
 
   @override
+  String get mobileThreads => '執行緒';
+
+  @override
+  String get mobileThreadsDescription => '更多執行緒會消耗更多電量，藉此提升分析能力';
+
+  @override
+  String get mobileTimeagoRightNow => '正在進行';
+
+  @override
+  String get mobileToggleGlyphAnnotations => '顯示圖形標註';
+
+  @override
   String get mobileTournamentCompleted => '已結束';
+
+  @override
+  String get mobileTournamentFAQ => '競技場錦標賽常見問題';
 
   @override
   String get mobileTournamentJumpToMyPage => '跳轉至我的頁面';
@@ -8146,35 +8006,173 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileWatchTab => '觀戰';
 
   @override
-  String get activityActivity => '活動';
+  String get mobileWereSorryToSeeYouGo => '看到您要離開，我們十分難過。';
 
   @override
-  String get activityHostedALiveStream => '主持一個現場直播';
-
-  @override
-  String activityRankedInSwissTournament(String param1, String param2) {
-    return '在$param2中排名 $param1';
+  String mobileNbFriendsOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 位好友在線',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get activitySignedUp => '在 lichess.org 中註冊';
+  String mobilePuzzleNbPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 已遊玩',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbToReplay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count 重玩',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count天後',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count小時後',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count分後',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count個月後',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count秒後',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count週後',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count天前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count小時前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count分鐘前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '還剩 $count 分鐘',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count個月前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count週前',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get activityActivity => '活動';
+
+  @override
+  String get activityHostedALiveStream => '開了一場實況';
+
+  @override
+  String get activitySignedUp => '在lishogi.org中註冊';
 
   @override
   String activitySupportedNbMonths(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '以 $param2 身分贊助 lichess.org $count 個月',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityPracticedNbPositions(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '在 $param2 練習了 $count 個棋局',
+      other: '以$param2的身分支持lishogi.org$count個月',
     );
     return '$_temp0';
   }
@@ -8184,7 +8182,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '解決了 $count 個戰術題目',
+      other: '解決了$count個戰術題目',
     );
     return '$_temp0';
   }
@@ -8194,7 +8192,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '下了 $count 場$param2類型的棋局',
+      other: '下了$count場$param2類型的棋局',
     );
     return '$_temp0';
   }
@@ -8204,7 +8202,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在「$param2」發表了 $count 則訊息',
+      other: '在$param2發了$count則訊息',
     );
     return '$_temp0';
   }
@@ -8214,7 +8212,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '下了 $count 步',
+      other: '下了$count手',
     );
     return '$_temp0';
   }
@@ -8224,7 +8222,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在 $count 場通訊棋局中',
+      other: '在$count場通信棋戰中',
     );
     return '$_temp0';
   }
@@ -8234,17 +8232,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '完成了 $count 場通信棋局',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompletedNbVariantGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '完成了 $count $param2 場通信棋局',
+      other: '完成了$count場通信棋戰',
     );
     return '$_temp0';
   }
@@ -8254,7 +8242,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '開始追蹤 $count 個玩家',
+      other: '開始追隨$count個玩家',
     );
     return '$_temp0';
   }
@@ -8264,7 +8252,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '增加了 $count 個追蹤者',
+      other: '增加了$count個追蹤者',
     );
     return '$_temp0';
   }
@@ -8294,7 +8282,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '創造了$count個新的研究',
+      other: '創造了$count個新的研究項目',
     );
     return '$_temp0';
   }
@@ -8310,21 +8298,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String activityRankedInTournament(int count, String param2, String param3, String param4) {
+  String activityRankedInTournament(int count, String param1, String param2, String param4) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在$param4錦標賽中下了$param3盤棋局，排名第$count(前$param2%)',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompetedInNbSwissTournaments(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '參與過 $count 場瑞士制錦標賽',
+      other: '在$param4錦標賽中下了$count盤棋，排名第$param1(前$param2%)',
     );
     return '$_temp0';
   }
@@ -8334,55 +8312,52 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '加入 $count 團隊',
+      other: '加入$count團隊',
     );
     return '$_temp0';
   }
 
   @override
-  String get arenaArena => '競技場';
+  String get arenaArena => 'Arena';
 
   @override
-  String get arenaArenaTournaments => '錦標賽';
+  String get arenaIsItRated => '這一局棋會被計分嗎？';
 
   @override
-  String get arenaIsItRated => '這一局棋會被評分嗎？';
+  String get arenaIsRated => '這場錦標賽將會計分，並且會影響到您的分數';
 
   @override
-  String get arenaWillBeNotified => '您將會在錦標賽開始時收到通知，所以您可以放心的在錦標賽開始前下其他的棋局。';
+  String get arenaIsNotRated => '這場錦標賽不會計分，並且不會影響到您的分數';
 
   @override
-  String get arenaIsRated => '這場錦標賽將會評分，並且影響到您的評分。';
+  String get arenaSomeRated => '一些錦標賽將會計分，並且影響到您的分數';
 
   @override
-  String get arenaIsNotRated => '這場錦標賽不會評分，並且它不會影響到您的評分。';
+  String get arenaHowAreScoresCalculated => '分數是如何計算的?';
 
   @override
-  String get arenaSomeRated => '一些錦標賽將會評分，並且影響到您的評分。';
-
-  @override
-  String get arenaHowAreScoresCalculated => '分數是如何計算的？';
-
-  @override
-  String get arenaHowAreScoresCalculatedAnswer => '贏家將會得到2積分，平局1積分，輸家0分。\n如果您連續贏了2場以上的棋局，您將會開始以火焰符號標示的連勝次數。\n在連勝後您將會收到兩倍的積分直到輸棋。\n換句話說：贏得 4 積分，平局得 2 積分，但是輸家依舊沒有積分。\n\n例如：連贏兩場加上一局平局，您將會得到 2 + 2 + ( 2 x 1 ) = 6 積分';
+  String get arenaHowAreScoresCalculatedAnswer => '贏家將會得到2點積分，平局1點積分，輸家0分。\n如果您連續贏了2場（或以上）棋局，您將會開始您的連勝機制，以火焰符號標示。\n接下來的棋局您將會的到兩倍的積分直到您沒有獲勝，\n也就是:贏家4點積分，平局2點積分，但是輸家依舊沒有積分。\n\n例如:連贏兩場加上一局平局，您將會得到 2 + 2 + ( 2 x 1 ) = 6 積分。';
 
   @override
   String get arenaBerserk => '狂暴選項';
 
   @override
-  String get arenaBerserkAnswer => '狂暴模式若開啟，玩家時間將會砍半，不過在獲勝時將會多 1 積分\n\n在狂暴模式下，加時制將會被停用（1+2 是一個例外，它將會改為 1+0）。\n\n狂暴模式將不會被允許在零初始時間模式時開啟（例如：0+1，0+2）。\n\n狂暴模式只會在您下了 7 步棋以上才會得到加成分數。';
+  String get arenaBerserkAnswer => '當玩家在棋局開始前點擊了狂暴按鈕，他們的下棋思考時間將會被砍半，但是在獲勝時將會多得到1點積分\n\n在狂暴模式下，時間增加機制將會被取消(1+2是一個例外，它將會改為1+0)\n\n狂暴模式將不會被允許在 0初始時間模式 時開啟(例如:0+1，0+2)\n\n狂暴模式只會在您下了7步棋以上才會得到加成分數';
 
   @override
-  String get arenaHowIsTheWinnerDecided => '贏家是怎麼決定的？';
+  String get arenaHowIsTheWinnerDecided => '贏家是怎麼被決定的?';
 
   @override
-  String get arenaHowIsTheWinnerDecidedAnswer => '在錦標賽中獲得最多積分的人將獲勝，當兩位(或以上)玩家擁有相同積分時，這場錦標賽將會被視為平手';
+  String get arenaHowIsTheWinnerDecidedAnswer => '在錦標賽中獲得最多積分的人將獲勝。當兩位（或以上）玩家擁有相同積分時，這場錦標賽將會被視為平手。';
 
   @override
-  String get arenaHowDoesPairingWorkAnswer => '在錦標賽開始時，系統將會以您的模式評分為基礎分配對手。\n在您完成了第一場棋局後，系統將會分配與您排名相近的玩家作為對手，這會需要一點時間做分配。\n迅速完成棋局並獲勝就可以得到更多積分。';
+  String get arenaHowDoesPairingWork => '棋戰配對是如何進行的?';
 
   @override
-  String get arenaHowDoesItEnd => '錦標賽何時會結束？';
+  String get arenaHowDoesPairingWorkAnswer => '在錦標賽開始時，系統將會以您在該模式下的分數為基礎，為您分配對手。\n在您完成了第一盤棋局後，系統將會分配與您排名相近的玩家作為對手，這會需要一點時間做分配。\n迅速完成棋局並獲勝就可以得到更多積分。';
+
+  @override
+  String get arenaHowDoesItEnd => '錦標賽會怎麼結束?';
 
   @override
   String get arenaHowDoesItEndAnswer => '每場錦標賽都會有一個倒數計時器，當它歸零時，錦標賽的排名就會固定，排名將會被顯示。如果有比賽在錦標賽結束後還沒完成，您還是得完成它，但是積分將不會被算進錦標賽的積分裡。';
@@ -8394,133 +8369,48 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get arenaThereIsACountdown => '在您開始您的第一步棋前將會有一個倒數計時器，在倒數結束前如果沒有下出您的第一步，您的對手將會直接獲勝';
 
   @override
-  String get arenaThisIsPrivate => '這是一個私人的錦標賽';
+  String get arenaThisIsPrivate => '這是一個非公開的錦標賽';
 
   @override
   String arenaShareUrl(String param) {
-    return '分享這個網址讓其他人加入這場錦標賽：$param';
+    return '分享這個網址讓其他人加入這場錦標賽:$param';
   }
 
   @override
-  String arenaDrawStreakStandard(String param) {
-    return '連和場數：當棋手在競技場中連續和棋時，只有第一次和棋或者超過 $param 步的和局才會計分。 連和場數只能被勝利打破，不會被輸棋或和棋打破。';
+  String arenaDrawStreak(String param) {
+    return '連續平手機制:當一位玩家連續在錦標賽中平局，則只有第一場平局會獲得積分，或是在平局前下超過$param步時才會獲得積分。\n連續平手機制只會在獲勝或輸的時候被解除。';
   }
 
   @override
-  String get arenaDrawStreakVariants => '計分的和局的最小步數由不同的變體而變化。 下面的表格列出了每個變體的閥值。';
+  String get arenaNoBerserkAllowed => 'No Berserk allowed';
 
   @override
-  String get arenaVariant => '變體';
+  String get arenaNoArenaStreaks => 'No Arena streaks';
 
   @override
-  String get arenaMinimumGameLength => '最少對局步數';
+  String get arenaAveragePerformance => 'Average performance';
 
   @override
-  String get arenaHistory => '先前的重要錦標賽';
+  String get arenaAverageScore => 'Average score';
 
   @override
-  String get arenaNewTeamBattle => '新團隊戰';
+  String get arenaHowManyPlayersCanJoin => 'How many players can join?';
 
   @override
-  String get arenaCustomStartDate => '自定義開始日期';
-
-  @override
-  String get arenaCustomStartDateHelp => '在您的當地時區，這將會覆蓋在 \"比賽準備時間\" 選項';
-
-  @override
-  String get arenaAllowBerserk => '允許啟用狂暴模式';
-
-  @override
-  String get arenaAllowBerserkHelp => '讓玩家將時間減半以獲得額外積分';
-
-  @override
-  String get arenaAllowChatHelp => '讓玩家在聊天室討論';
-
-  @override
-  String get arenaArenaStreaks => '競技場連勝';
-
-  @override
-  String get arenaArenaStreaksHelp => '2次勝利後，連勝將會取得4分，而不是2分。';
-
-  @override
-  String get arenaNoBerserkAllowed => '禁止「神速」模式';
-
-  @override
-  String get arenaNoArenaStreaks => '無競技場連勝';
-
-  @override
-  String get arenaAveragePerformance => '平均表現';
-
-  @override
-  String get arenaAverageScore => '平均分數';
-
-  @override
-  String get arenaMyTournaments => '我的錦標賽';
-
-  @override
-  String get arenaEditTournament => '編輯錦標賽';
-
-  @override
-  String get arenaEditTeamBattle => '編輯團隊比賽';
-
-  @override
-  String get arenaPickYourTeam => '選擇隊伍';
-
-  @override
-  String get arenaWhichTeamWillYouRepresentInThisBattle => '你會為哪一個隊伍代表比賽？';
-
-  @override
-  String get arenaYouMustJoinOneOfTheseTeamsToParticipate => '你必須參加某個隊伍以比賽！';
-
-  @override
-  String get arenaCreated => '已建立';
-
-  @override
-  String get arenaRecentlyPlayed => '最近玩過';
-
-  @override
-  String get arenaBestResults => '最佳紀錄';
-
-  @override
-  String get arenaTournamentStats => '錦標賽得分';
-
-  @override
-  String get arenaMedians => '中位數';
-
-  @override
-  String arenaAllAveragesAreX(String param) {
-    return '所有平均為$param。';
+  String arenaHowManyPlayersCanJoinAnswerDefault(String param) {
+    return 'By default, a tournament of this format can be joined by $param players.';
   }
 
   @override
-  String get arenaTotal => '總計';
+  String arenaHowManyPlayersCanJoinAnswer(String param) {
+    return 'This tournament can be joined by $param players.';
+  }
 
   @override
-  String get arenaPointsAvg => '平均分數';
+  String get arenaHowManyPlayersCanJoinDenied => 'After the tournament starts, players who are kicked out still count toward the total player limit.';
 
   @override
-  String get arenaPointsSum => '總計分數';
-
-  @override
-  String get arenaRankAvg => '平均等地';
-
-  @override
-  String get arenaTournamentWinners => '錦標賽贏家';
-
-  @override
-  String get arenaTournamentShields => '錦標賽徽章';
-
-  @override
-  String get arenaOnlyTitled => '僅限頭銜玩家';
-
-  @override
-  String get arenaOnlyTitledHelp => '需要官方頭銜才能加入比賽';
-
-  @override
-  String get arenaTournamentPairingsAreNowClosed => '此錦標賽的對手配對已結束。';
-
-  @override
-  String get arenaBerserkRate => '快棋率';
+  String get arenaDefender => 'Defender';
 
   @override
   String arenaDrawingWithinNbMoves(int count) {
@@ -8537,401 +8427,48 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '查看所有 $count 團隊',
+      other: 'View all $count teams',
     );
     return '$_temp0';
   }
-
-  @override
-  String get broadcastBroadcasts => '比賽直播';
-
-  @override
-  String get broadcastMyBroadcasts => '我的直播';
-
-  @override
-  String get broadcastLiveBroadcasts => '錦標賽直播';
-
-  @override
-  String get broadcastBroadcastCalendar => '直播時程表';
-
-  @override
-  String get broadcastNewBroadcast => '新的現場直播';
-
-  @override
-  String get broadcastSubscribedBroadcasts => '已訂閱的直播';
-
-  @override
-  String get broadcastAboutBroadcasts => '關於直播';
-
-  @override
-  String get broadcastHowToUseLichessBroadcasts => '如何使用 Lichess 比賽直播';
-
-  @override
-  String get broadcastTheNewRoundHelp => '新的一局會有跟上一局相同的成員與貢獻者';
-
-  @override
-  String get broadcastAddRound => '新增回合';
-
-  @override
-  String get broadcastOngoing => '進行中';
-
-  @override
-  String get broadcastUpcoming => '即將舉行';
-
-  @override
-  String get broadcastRoundName => '回合名稱';
-
-  @override
-  String get broadcastTournamentName => '錦標賽名稱';
-
-  @override
-  String get broadcastTournamentDescription => '簡短比賽說明';
-
-  @override
-  String get broadcastFullDescription => '完整比賽說明';
-
-  @override
-  String broadcastFullDescriptionHelp(String param1, String param2) {
-    return '直播內容的詳細描述 。可以利用 $param1。字數限於$param2個字。';
-  }
-
-  @override
-  String get broadcastSourceSingleUrl => 'PGN 來源網址';
-
-  @override
-  String get broadcastSourceUrlHelp => 'Lichess 將以該網址更新PGN數據，網址必須公開';
-
-  @override
-  String get broadcastSourceGameIds => '最多 64 個以空格分開的 Lichess 棋局序號。';
-
-  @override
-  String broadcastStartDateTimeZone(String param) {
-    return '當地時區的錦標賽起始日期：$param';
-  }
-
-  @override
-  String get broadcastStartDateHelp => '可選，如果知道比賽開始時間';
-
-  @override
-  String get broadcastCurrentGameUrl => '目前棋局連結';
-
-  @override
-  String get broadcastDownloadAllRounds => '下載所有棋局';
-
-  @override
-  String get broadcastResetRound => '重設此回合';
-
-  @override
-  String get broadcastDeleteRound => '刪除此回合';
-
-  @override
-  String get broadcastDeleteAllGamesOfThisRound => '刪除所有此輪的棋局。直播來源必須是開啟的以成功重新建立棋局。';
-
-  @override
-  String get broadcastEditRoundStudy => '編輯此輪研究';
-
-  @override
-  String get broadcastDeleteTournament => '刪除此錦標賽';
-
-  @override
-  String get broadcastShowScores => '根據比賽結果顯示玩家分數';
-
-  @override
-  String get broadcastReplacePlayerTags => '取代玩家名字、評級、以及頭銜（選填）';
-
-  @override
-  String get broadcastFideFederations => 'FIDE 國別';
-
-  @override
-  String get broadcastTop10Rating => '前 10 名平均評級';
-
-  @override
-  String get broadcastFidePlayers => 'FIDE 玩家';
-
-  @override
-  String get broadcastFidePlayerNotFound => '找不到 FIDE 玩家';
-
-  @override
-  String get broadcastFideProfile => 'FIDE 序號';
-
-  @override
-  String get broadcastFederation => '國籍';
-
-  @override
-  String get broadcastUnrated => '未評級';
-
-  @override
-  String get broadcastRecentTournaments => '最近錦標賽';
-
-  @override
-  String get broadcastOpenLichess => '在 lichess 中開啟';
-
-  @override
-  String get broadcastTeams => '團隊';
-
-  @override
-  String get broadcastBoards => '棋局';
-
-  @override
-  String get broadcastOverview => '概覽';
-
-  @override
-  String get broadcastSubscribeTitle => '訂閱以在每輪開始時獲得通知。您可以在帳戶設定中切換直播的鈴聲或推播通知。';
-
-  @override
-  String get broadcastUploadImage => '上傳錦標賽圖片';
-
-  @override
-  String get broadcastNoBoardsYet => '尚無棋局。這些棋局將在對局上傳後顯示。';
-
-  @override
-  String broadcastBoardsCanBeLoaded(String param) {
-    return '棋盤能夠以輸入源投放或是利用$param';
-  }
-
-  @override
-  String broadcastStartsAfter(String param) {
-    return '於$param開始';
-  }
-
-  @override
-  String get broadcastStartVerySoon => '直播即將開始。';
-
-  @override
-  String get broadcastNotYetStarted => '直播尚未開始。';
-
-  @override
-  String get broadcastOfficialWebsite => '官網';
-
-  @override
-  String get broadcastOfficialStandings => '官方排名';
-
-  @override
-  String broadcastIframeHelp(String param) {
-    return '更多選項在$param';
-  }
-
-  @override
-  String get broadcastWebmastersPage => '網頁管理員頁面';
-
-  @override
-  String get broadcastEmbedThisBroadcast => '將此直播嵌入您的網站';
-
-  @override
-  String get broadcastRatingDiff => '評級差異';
-
-  @override
-  String get broadcastGamesThisTournament => '此比賽的對局';
-
-  @override
-  String get broadcastScore => '分數';
-
-  @override
-  String get broadcastAllTeams => '所有團隊';
-
-  @override
-  String get broadcastTournamentFormat => '錦標賽格式';
-
-  @override
-  String get broadcastTournamentLocation => '錦標賽地點';
-
-  @override
-  String get broadcastTopPlayers => '頂尖玩家';
-
-  @override
-  String get broadcastTimezone => '時區';
-
-  @override
-  String get broadcastFideRatingCategory => 'FIDE 評級類別';
-
-  @override
-  String get broadcastOptionalDetails => '其他細節';
-
-  @override
-  String get broadcastPastBroadcasts => '直播紀錄';
-
-  @override
-  String get broadcastAllBroadcastsByMonth => '以月份顯示所有直播';
-
-  @override
-  String get broadcastBackToLiveMove => '返回及時走法';
-
-  @override
-  String get broadcastSinceHideResults => '由於您選擇隱藏結果，所有預覽棋盤都是空的，以避免劇透。';
-
-  @override
-  String get broadcastLiveboard => '實時棋局';
-
-  @override
-  String broadcastNbBroadcasts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 個直播',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String broadcastNbViewers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 位觀眾',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String challengeChallengesX(String param1) {
-    return '挑戰: $param1';
-  }
-
-  @override
-  String get challengeChallengeToPlay => '邀請對弈';
-
-  @override
-  String get challengeChallengeDeclined => '對弈邀請已拒絕';
-
-  @override
-  String get challengeChallengeAccepted => '對弈邀請已接受';
-
-  @override
-  String get challengeChallengeCanceled => '對弈邀請已撤銷';
-
-  @override
-  String get challengeRegisterToSendChallenges => '請登入以向其他人發出對弈邀請';
-
-  @override
-  String challengeYouCannotChallengeX(String param) {
-    return '你無法向$param發出對弈邀請';
-  }
-
-  @override
-  String challengeXDoesNotAcceptChallenges(String param) {
-    return '$param沒有接受對弈邀請';
-  }
-
-  @override
-  String challengeYourXRatingIsTooFarFromY(String param1, String param2) {
-    return '您的$param1積分與$param2相差太多';
-  }
-
-  @override
-  String challengeCannotChallengeDueToProvisionalXRating(String param) {
-    return '由於您的$param積分不夠穩定，無法發出挑戰。';
-  }
-
-  @override
-  String challengeXOnlyAcceptsChallengesFromFriends(String param) {
-    return '$param只接受好友的對弈邀請';
-  }
-
-  @override
-  String get challengeDeclineGeneric => '我目前不接受對弈';
-
-  @override
-  String get challengeDeclineLater => '我現在不接受對弈，請晚點再詢問';
-
-  @override
-  String get challengeDeclineTooFast => '這個時間控制對我來說太快了，請用慢一點的遊戲再次挑戰。';
-
-  @override
-  String get challengeDeclineTooSlow => '這個時間控制對我來說太慢了，請用快一點的遊戲再次挑戰。';
-
-  @override
-  String get challengeDeclineTimeControl => '我不接受這個挑戰的時間控制。';
-
-  @override
-  String get challengeDeclineRated => '請向我發送積分對弈。';
-
-  @override
-  String get challengeDeclineCasual => '請向我發送休閒對弈。';
-
-  @override
-  String get challengeDeclineStandard => '我不接受變體對弈。';
-
-  @override
-  String get challengeDeclineVariant => '我現在不想玩這個變體。';
-
-  @override
-  String get challengeDeclineNoBot => '我不接受機器人的對弈。';
-
-  @override
-  String get challengeDeclineOnlyBot => '我目前只接受機器人的對弈。';
-
-  @override
-  String get challengeInviteLichessUser => '或邀請一位 Lichess 用户：';
 
   @override
   String get contactContact => '聯繫我們';
 
   @override
-  String get contactContactLichess => '聯繫 Lichess';
+  String get contactContactLishogi => '聯絡Lishogi';
 
   @override
-  String get coordinatesCoordinates => '坐標';
+  String get coordinatesCoordinates => '座標';
 
   @override
-  String get coordinatesCoordinateTraining => '坐標訓練';
+  String get coordinatesCoordinateTraining => '座標訓練';
 
   @override
-  String coordinatesAverageScoreAsWhiteX(String param) {
-    return '白方平均分數： $param';
+  String coordinatesAverageScoreAsXY(String param1, String param2) {
+    return '$param1方平均分數: $param2';
   }
 
   @override
-  String coordinatesAverageScoreAsBlackX(String param) {
-    return '黑方平均分數： $param';
-  }
+  String get coordinatesKnowingTheShogiBoard => '知道棋盤上的座標是一項很重要的技巧。';
 
   @override
-  String get coordinatesKnowingTheChessBoard => '能知道棋盤上格子的坐標是一個很重要的技巧，因為：';
+  String get coordinatesMostShogiCourses => '所有將棋課程與練習都仰賴將棋記譜方法。您可以選擇您習慣的記譜方法。';
 
   @override
-  String get coordinatesMostChessCourses => '大多數的西洋棋課程都會大量使用代數記譜法。';
+  String get coordinatesTalkToYourShogiFriends => '這讓你跟和棋友更容易聊天，因為你們都知道「將棋的語言」。';
 
   @override
-  String get coordinatesTalkToYourChessFriends => '更容易與棋友討論，因為你們都知道「西洋棋的共同語言」。';
+  String get coordinatesYouCanAnalyseAGameMoreEffectively => '如果能夠快速地辨認座標，可以更有效率的分析一場棋局。';
 
   @override
-  String get coordinatesYouCanAnalyseAGameMoreEffectively => '如果能夠快速辨認坐標，便可以更有效地分析一場棋局。';
-
-  @override
-  String get coordinatesACoordinateAppears => '棋盤上將出現坐標，您必須點擊對應的格子。';
-
-  @override
-  String get coordinatesASquareIsHighlightedExplanation => '輸入亮起來的格子的坐標（例如「e4」）。';
-
-  @override
-  String get coordinatesYouHaveThirtySeconds => '30秒內配對越多正確的格子越好！';
-
-  @override
-  String get coordinatesGoAsLongAsYouWant => '沒有時間限制，盡情練習吧！';
-
-  @override
-  String get coordinatesShowCoordinates => '顯示坐標';
-
-  @override
-  String get coordinatesShowCoordsOnAllSquares => '每一格皆顯示坐標';
-
-  @override
-  String get coordinatesShowPieces => '顯示棋子';
+  String get coordinatesASquareNameAppears => '座標會出現在棋盤上，你必須點擊相對應的格子。請在30秒內點擊正確的格子，越多越好！';
 
   @override
   String get coordinatesStartTraining => '開始訓練';
 
   @override
-  String get coordinatesFindSquare => '尋找格子';
-
-  @override
-  String get coordinatesNameSquare => '說出格子的名字';
-
-  @override
-  String get coordinatesPracticeOnlySomeFilesAndRanks => '只練習部分列與行';
-
-  @override
-  String get learnLearnChess => '學棋';
+  String get learnLearnShogi => '學習將棋';
 
   @override
   String get learnByPlaying => '邊學邊玩！';
@@ -8948,142 +8485,220 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnYouWillLoseAllYourProgress => '您的進度將會被清空！';
 
   @override
-  String get learnPlay => '玩！';
+  String get learnPlay => '來玩吧！';
 
   @override
-  String get learnChessPieces => '棋子';
+  String get learnShogiPieces => '將棋駒';
 
   @override
-  String get learnTheRook => '城堡';
+  String get learnTheIntroduction => '介紹';
 
   @override
-  String get learnItMovesInStraightLines => '它以直線移動';
+  String get learnIntroBasics => '讓我們從基礎開始。';
 
   @override
-  String get learnRookIntro => '城堡是一個強大的棋子，你準備好來指揮它了嗎？';
+  String get learnIntroIntro => '您的旅程從這裡開始';
 
   @override
-  String get learnRookGoal => '點擊城堡\n將它移動到星星的位置';
+  String get learnClickHereAfterYouveChosen => 'Click here or make a move after you\'ve chosen the piece design you like.';
+
+  @override
+  String get learnChoosePieceDesign => '可以分辨不同的棋子是很重要的，所以請確認您使用適合的「棋子」外觀。如果要調整，請點選您的用戶名稱以及齒輪圖案，然後再點選「棋子」。';
+
+  @override
+  String get learnPromotionZone => '當您的某些棋子走到，或離開棋盤前三行的範圍（又稱作敵陣）時，您可以選擇升級它們，使它們變得更強。';
+
+  @override
+  String get learnSenteGoesFirst => '一場將棋對局中，先走的一方稱為「先手」，而讓先的一方稱為「後手」。先手有時會以「黑方」表示，而後手以「白方」表示。以「先手」方走棋吧。';
+
+  @override
+  String get learnIntroCompleteTwo => 'You now know some basics! Now learn how individual pieces move.';
+
+  @override
+  String get learnTheRook => '飛車';
+
+  @override
+  String get learnItMovesInStraightLines => '以直線移動';
+
+  @override
+  String get learnRookIntro => '飛車是一個強大的棋子，你準備好來指揮它了嗎？';
+
+  @override
+  String get learnRookGoal => '把飛車移到星號格吧!';
+
+  @override
+  String get learnGrabAllTheStarsRemember => 'Grab all the stars! Remember, look outside of the board.';
+
+  @override
+  String get learnRookPromotion => '飛車升變會變成強大的龍王。別忘記您也可以將棋子移出敵陣後同時升變';
+
+  @override
+  String get learnRookSummary => '飛車可以前後左右直衝無限格';
+
+  @override
+  String get learnDragonSummaryTwo => 'The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.';
 
   @override
   String get learnGrabAllTheStars => '吃掉所有的星星！';
 
   @override
-  String get learnTheFewerMoves => '移動的步數越少，\n贏得的點數越多！';
+  String get learnTheFewerMoves => '花的手數越少，可以更高分喔！';
 
   @override
-  String get learnUseTwoRooks => '使用兩個城堡\n來加快速度！';
+  String get learnRookComplete => '恭喜！你已經懂得如何使用飛車了。';
 
   @override
-  String get learnRookComplete => '恭喜！你已經懂得如何使用城堡了。';
-
-  @override
-  String get learnTheBishop => '主教';
+  String get learnTheBishop => '角行';
 
   @override
   String get learnItMovesDiagonally => '它以斜線移動';
 
   @override
-  String get learnBishopIntro => '接下來我們來學如何控制主教的移動。';
+  String get learnBishopIntro => '接下來我們來學如何控制角行的移動。';
 
   @override
-  String get learnYouNeedBothBishops => '一個淺色主教，\n一個深色主教，\n你全都要！';
+  String get learnEhThereIsNoPiece => 'Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.';
 
   @override
-  String get learnBishopComplete => '恭喜！你現在知道如何掌握你的主教了。';
+  String get learnBishopPromotion => '角行升變之後會變得更強，它會變成龍馬';
 
   @override
-  String get learnTheQueen => '后';
+  String get learnBishopSummary => '角行可以任何方向斜走無限格';
 
   @override
-  String get learnQueenCombinesRookAndBishop => '皇后 = 城堡 +主教';
+  String get learnHorseSummary => '龍馬也可以斜衝，但它也可以前後左右走一格';
 
   @override
-  String get learnQueenIntro => '最強大的棋子 皇后登場！';
+  String get learnBishopComplete => '恭喜！你現在知道如何掌握你的角行了。';
 
   @override
-  String get learnQueenComplete => '恭喜！皇后對你來說已經毫無秘密可言了。';
-
-  @override
-  String get learnTheKing => '國王';
+  String get learnTheKing => '王將';
 
   @override
   String get learnTheMostImportantPiece => '最重要的棋子';
 
   @override
-  String get learnKingIntro => '你就是國王。你若戰死沙場，就輸了這一盤棋。';
+  String get learnKingIntro => '你就是國王。如果你輸了這場戰鬥，你就輸了這一局棋賽。';
 
   @override
-  String get learnTheKingIsSlow => '國王很慢，不是普通的慢。';
+  String get learnTheKingIsSlow => '王將走得比較慢';
 
   @override
-  String get learnLastOne => '最後一步!';
+  String get learnKingSummary => '王將可以行走任何方向，但只能走一格';
 
   @override
   String get learnKingComplete => '現在連國王都要聽令於你了！';
 
   @override
-  String get learnTheKnight => '騎士';
+  String get learnTheKnight => '桂馬';
 
   @override
-  String get learnItMovesInAnLShape => '它以日字形方式移動';
+  String get learnItMovesInAnLShape => '它以L字形行走，但只能前進!';
 
   @override
-  String get learnKnightIntro => '給你一個小挑戰，騎士是一個… 比較特別的棋子。';
+  String get learnKnightIntro => '給你一個小挑戰，桂馬是一個…比較特別的棋子。';
 
   @override
-  String get learnKnightsHaveAFancyWay => '騎士可以用華麗的方式跳來跳去！';
+  String get learnKnightsHaveAFancyWay => '桂馬有著特別酷的跳法！';
 
   @override
-  String get learnKnightsCanJumpOverObstacles => '騎士可以跳過障礙物！\n逃跑並征服那些星星！';
+  String get learnKnightSummary => '桂馬可以以L字形向前跳躍，但只能向前兩格並左或右一格。桂馬的走法不受其他棋子限制，因為它可以從它們頭上跳過去。';
 
   @override
-  String get learnKnightComplete => '恭喜！你現在已經精通了騎士的用法。';
+  String get learnPknightSummary => '成桂走法跟未升變的桂馬完全不同，但是跟金將完全一模一樣。所以請牢記金將的走法。';
 
   @override
-  String get learnThePawn => '士兵';
+  String get learnKnightPromotion => '桂馬也可以升變，但它的走法變得完全不同，請特別留意';
 
   @override
-  String get learnItMovesForwardOnly => '它只能向前移動';
+  String get learnKnightComplete => '恭喜！你現在已經精通了桂馬的用法。';
 
   @override
-  String get learnPawnIntro => '士兵也許弱小，但它們的潛能比你想的高得多。';
+  String get learnThePawn => '步兵';
 
   @override
-  String get learnPawnsMoveOneSquareOnly => '士兵一次只能動一格。\n但當它們抵達棋盤的另一側，它們可以變成更強大的棋子！';
+  String get learnItMovesForwardOnly => '向前邁進!';
 
   @override
-  String get learnMostOfTheTimePromotingToAQueenIsBest => '大多數的情況，升變成皇后是最好的選擇。\n但偶爾升變成騎士是個更棒的主意！';
+  String get learnPawnIntro => '步兵也許弱小，但它們的潛能比你想的還多。';
 
   @override
-  String get learnPawnsMoveForward => '士兵直走，\n斜著吃棋！';
+  String get learnPawnsMoveOneSquareOnly => '步兵可以向前方走一格，吃子方法也一樣';
 
   @override
-  String get learnCaptureThenPromote => '吃棋，然後升變！';
+  String get learnPawnPromotion => '步兵也可以升變，而走法也當然，跟金將一模一樣';
 
   @override
-  String get learnUseAllThePawns => '使用你全部的士兵！\n不需要升變。';
+  String get learnPawnComplete => '恭喜！步兵對你來說已經毫無秘密可言了。';
 
   @override
-  String get learnAPawnOnTheSecondRank => '在第二排的士兵可以一次動兩格！';
+  String get learnPawnSummary => '步兵走法單純，很好理解';
 
   @override
-  String get learnGrabAllTheStarsNoNeedToPromote => '取得全部的星星！\n不需要升變。';
+  String get learnTokinSummary => '您應該對這走法不陌生了。';
 
   @override
-  String get learnPawnComplete => '恭喜！士兵對你來說已經毫無秘密可言了。';
+  String get learnTheLance => '香車';
 
   @override
-  String get learnPawnPromotion => '士兵的升變';
+  String get learnItMovesStraightForward => '它只能向前衝';
 
   @override
-  String get learnYourPawnReachedTheEndOfTheBoard => '你的士兵走到了棋盤的最底端！';
+  String get learnLanceIntro => '請謹慎使用';
 
   @override
-  String get learnItNowPromotesToAStrongerPiece => '它將升級為更強大的棋子。';
+  String get learnLancesAreStraighforward => '它可以向前衝無限格，很簡單對吧?';
 
   @override
-  String get learnSelectThePieceYouWant => '選擇您要的棋子。';
+  String get learnLancePromotion => '香車升變之後，走法完全不同。沒錯，走法跟金將一樣';
+
+  @override
+  String get learnLanceSummary => '向前衝，有夠簡單的啦';
+
+  @override
+  String get learnPlanceSummaryTwo => 'The promoted lance moves the same as the gold general.';
+
+  @override
+  String get learnLanceComplete => '太棒了！';
+
+  @override
+  String get learnTheGold => '金將';
+
+  @override
+  String get learnItMovesInAnyDirectionExceptDiagonallyBack => '金將可以走，除了斜後方以外，任何方向一格';
+
+  @override
+  String get learnGoldIntro => '金將的走法第一次並不好記，但您一定可以做到的。';
+
+  @override
+  String get learnGoldDoesntPromote => '不能升變的棋子只有兩種: 金將跟王將';
+
+  @override
+  String get learnGoldSummary => '試著記住走法吧，很多棋子升變之後走法跟它一樣';
+
+  @override
+  String get learnGoldComplete => '恭喜! 成功了';
+
+  @override
+  String get learnTheSilver => '銀將';
+
+  @override
+  String get learnItMovesEitherForwardOrDiagonallyBack => '銀將可以任何方向斜走，或是向前直走一格。';
+
+  @override
+  String get learnSilverIntro => '另一個有著不尋常走法的棋子。但保證這是最後一個了！';
+
+  @override
+  String get learnSilverPromotion => '銀將升變之後走法跟金將一樣';
+
+  @override
+  String get learnSilverSummary => '透過練習，您一定可以記住走法的。';
+
+  @override
+  String get learnPsilverSummary => '走法跟金將一樣。您會看到一樣的很多次';
+
+  @override
+  String get learnSilverComplete => '恭喜！您做得很順利。';
 
   @override
   String get learnFundamentals => '基礎';
@@ -9098,19 +8713,34 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnCaptureIntro => '找出對手毫無防禦的棋子，並將它吃掉！';
 
   @override
-  String get learnTakeTheBlackPieces => '吃掉黑棋！';
-
-  @override
-  String get learnTakeTheBlackPiecesAndDontLoseYours => '吃掉黑棋！\n然後不要失去你自己的棋子。';
+  String get learnTakeTheEnemyPiecesAndDontLoseYours => 'Take the enemy pieces!\nAnd don\'t lose yours.';
 
   @override
   String get learnCaptureComplete => '恭喜！你現在懂得使用各種棋子了！';
 
   @override
+  String get learnPieceDrops => 'Piece drops';
+
+  @override
+  String get learnReuseCapturedPieces => 'Reuse captured pieces!';
+
+  @override
+  String get learnDropIntro => 'Once again, capture all the opponent\'s pieces, without losing yours!';
+
+  @override
+  String get learnCapturedPiecesCanBeDropped => 'Captured pieces can be dropped back on the board on your turn!';
+
+  @override
+  String get learnDropLimitations => 'You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.\nTake the enemy pieces!';
+
+  @override
+  String get learnYouCannotHaveTwoUnpromotedPawns => 'You cannot have two unpromoted pawns in the same file.';
+
+  @override
   String get learnProtection => '保護';
 
   @override
-  String get learnKeepYourPiecesSafe => '保護您的棋';
+  String get learnKeepYourPiecesSafe => '保護您的棋駒';
 
   @override
   String get learnProtectionIntro => '找出被對手攻擊的棋子，並保護它們！';
@@ -9125,19 +8755,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnNoEscape => '你逃不掉了！\n但你可以防禦！';
 
   @override
+  String get learnMakeSureAllSafe => 'Make sure all your pieces are safe!';
+
+  @override
+  String get learnDontForgetYouCanDropToDefend => 'Don’t forget you can drop pieces to defend!';
+
+  @override
   String get learnDontLetThemTakeAnyUndefendedPiece => '別讓對手吃掉\n任何未受保護的棋子！';
-
-  @override
-  String get learnCombat => '攻防';
-
-  @override
-  String get learnCaptureAndDefendPieces => '吃子與防禦';
-
-  @override
-  String get learnCombatIntro => '優秀的戰士會知道如何同時攻擊和防禦！';
-
-  @override
-  String get learnCombatComplete => '恭喜！你現在懂得使用棋子戰鬥了！';
 
   @override
   String get learnCheckInOne => '一步將';
@@ -9146,10 +8770,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnAttackTheOpponentsKing => '攻擊敵王';
 
   @override
-  String get learnCheckInOneIntro => '攻擊對手的國王來將軍對方，對手一定要應將！';
+  String get learnCheckInOneIntro => '攻擊對手的王將來將軍對方，對手一定要防守！';
 
   @override
-  String get learnCheckInOneGoal => '只用一步來攻擊對手的國王！';
+  String get learnCheckInOneGoal => '只用一步來攻擊對手的王將！';
 
   @override
   String get learnCheckInOneComplete => '恭喜！你將軍了你的對手，迫使對手應將！';
@@ -9158,40 +8782,58 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnOutOfCheck => '應將';
 
   @override
-  String get learnDefendYourKing => '保護您的國王';
+  String get learnDefendYourKing => '保護您的王將';
 
   @override
   String get learnOutOfCheckIntro => '你被將軍了！你必須逃跑或是防禦。';
 
   @override
-  String get learnEscapeWithTheKing => '讓你的國王逃跑！';
+  String get learnIfYourKingIsAttacked => 'If your king is attacked, you must deal with the attack.';
 
   @override
-  String get learnTheKingCannotEscapeButBlock => '國王逃不掉了，但你可以阻擋攻擊！';
+  String get learnEscapeWithTheKing => '讓你的王將逃跑！';
+
+  @override
+  String get learnTheKingCannotEscapeButBlock => '王將逃不掉了，但你可以阻擋攻擊！';
 
   @override
   String get learnYouCanGetOutOfCheckByTaking => '你可以藉由吃掉攻擊的棋子來應將。';
 
   @override
-  String get learnThisKnightIsCheckingThroughYourDefenses => '騎士越過了你的防線來將你軍了！';
+  String get learnGetOutOfCheck => 'Get out of check!';
 
   @override
-  String get learnEscapeOrBlock => '讓國王逃跑，或是阻擋攻擊！';
+  String get learnWatchOutForYourOpponentsReply => 'Watch out for your opponent\'s reply!';
 
   @override
-  String get learnOutOfCheckComplete => '恭喜！你的國王永遠不會被吃掉，但請確保你不會被將軍！';
+  String get learnOutOfCheckComplete => '恭喜！你的王將永遠不會被吃掉，但請確保你不會被王手！';
 
   @override
   String get learnMateInOne => '一步將死';
 
   @override
-  String get learnDefeatTheOpponentsKing => '攻擊敵方的國王';
+  String get learnDefeatTheOpponentsKing => '攻擊敵方的王將';
 
   @override
   String get learnMateInOneIntro => '如果你的對手無法應將，這局勝利將由你拿下。';
 
   @override
+  String get learnToWinInShogi => 'To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.';
+
+  @override
+  String get learnDropsCommonDeliverMate => 'Drops are a very common way to deliver mate.';
+
+  @override
   String get learnAttackYourOpponentsKing => '用一種對手不能防禦的方式攻擊對手！';
+
+  @override
+  String get learnChooseYourPieceCarefully => 'Choose your piece carefully!';
+
+  @override
+  String get learnMateWithADroppedPawnIs => 'Mate with a dropped pawn is illegal - in a real game you would be forfeited!';
+
+  @override
+  String get learnMateWithAPushedPawnIs => 'Mate with a pushed pawn is fine.';
 
   @override
   String get learnMateInOneComplete => '恭喜！這就是你贏得棋局的方式！';
@@ -9209,106 +8851,55 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnBoardSetupIntro => '兩方對峙，準備開戰。';
 
   @override
-  String get learnThisIsTheInitialPosition => '這就是每一盤國際象棋開局的擺法！\n請任意走一步棋來繼續。';
+  String get learnThisIsTheInitialPosition => '這就是每一盤將棋開局的盤面！\n請走任意一步棋來繼續。';
 
   @override
-  String get learnFirstPlaceTheRooks => '首先來擺城堡！\n它們待在角落。';
+  String get learnFirstPlaceTheKing => 'There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank’s center square.\n';
 
   @override
-  String get learnThenPlaceTheKnights => '接下來是騎士！\n它們在城堡旁邊。';
+  String get learnDropAGold => 'Drop a gold on the left side of the king, then place another gold on the right.';
 
   @override
-  String get learnPlaceTheBishops => '換主教了！\n它們在騎士旁邊。';
+  String get learnThenPlaceASilver => 'Then place the silver next to the left-side gold, and a silver beside the right gold.';
 
   @override
-  String get learnPlaceTheQueen => '再來是皇后！\n它在跟它相同顏色的格子上。';
+  String get learnDropTheKnights => 'Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.';
 
   @override
-  String get learnPlaceTheKing => '再來是國王了！\n就在皇后旁邊。';
+  String get learnDropTheLances => 'Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.';
 
   @override
-  String get learnPawnsFormTheFrontLine => '士兵在最前線。\n請任意走一步棋來繼續。';
+  String get learnPlaceTheBishopThenRook => 'Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.';
 
   @override
-  String get learnBoardSetupComplete => '恭喜！你已經知道該如何準備一場國際象棋了。';
+  String get learnPlaceThePawns => 'Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.';
 
   @override
-  String get learnCastling => '王車易位';
+  String get learnPushingThe3rdPawn => 'Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.';
 
   @override
-  String get learnEnPassant => '吃過路兵';
+  String get learnBoardSetupComplete => '恭喜！你已經知道該如何準備一場將棋對局了。';
 
   @override
-  String get learnTheSpecialKingMove => '國王特殊移動';
+  String get learnRepetition => 'Repetition';
 
   @override
-  String get learnCastlingIntro => '讓國王被安全的保護著，並讓城堡加入戰場。';
+  String get learnFourfoldRepetitionIsADrawExcept => 'Fourfold repetition is a draw, EXCEPT...';
 
   @override
-  String get learnCastleKingSide => '移動國王兩格來進行短易位。';
+  String get learnRepetitionIntro => 'Fourfold repetition is a draw Perpetual check is a loss.';
 
   @override
-  String get learnCastleQueenSide => '移動國王兩格來進行長易位。';
+  String get learnIfTheSamePositionOccurs => 'If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.';
 
   @override
-  String get learnTheKnightIsInTheWay => '騎士擋住路了！移動它，然後進行短易位。';
+  String get learnPerpetualCheckIsALoss => 'But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.';
 
   @override
-  String get learnCastleKingSideMovePiecesFirst => '進行短易位！但你要先把擋住路的棋子移開。';
+  String get learnBoardFlippedFindBestMove => 'The board was just flipped. What is the best move here?';
 
   @override
-  String get learnCastleQueenSideMovePiecesFirst => '進行長易位！但你還是要先把擋住路的棋子移開。';
-
-  @override
-  String get learnYouCannotCastleIfMoved => '如果你的國王或是城堡移動過，你就不能進行王車易位。';
-
-  @override
-  String get learnYouCannotCastleIfAttacked => '如果你的國王被攻擊你就不能進行王車易位，先應將再進行王車易位！';
-
-  @override
-  String get learnFindAWayToCastleKingSide => '找出可以進行短易位的方式！';
-
-  @override
-  String get learnFindAWayToCastleQueenSide => '找出可以進行長易位的方式！';
-
-  @override
-  String get learnCastlingComplete => '恭喜！大多數的時候，你應該都要進行王車易位。';
-
-  @override
-  String get learnTheSpecialPawnMove => '士兵的特殊走法';
-
-  @override
-  String get learnEnPassantIntro => '如果對手的士兵走了兩格，你可以吃掉它，就像它只走了一格一樣。';
-
-  @override
-  String get learnBlackJustMovedThePawnByTwoSquares => '黑方的士兵剛剛走了兩格！請吃過路兵。';
-
-  @override
-  String get learnEnPassantOnlyWorksImmediately => '只有在對手移動了士兵的下一步可以吃過路兵。';
-
-  @override
-  String get learnEnPassantOnlyWorksOnFifthRank => '你的士兵必須在第五行才可以吃過路兵，';
-
-  @override
-  String get learnTakeAllThePawnsEnPassant => '以吃過路兵的方式拿下對手全部的士兵！';
-
-  @override
-  String get learnEnPassantComplete => '恭喜！你現在知道怎麼吃過路兵了。';
-
-  @override
-  String get learnStalemate => '逼和';
-
-  @override
-  String get learnTheGameIsADraw => '這是一場平局';
-
-  @override
-  String get learnStalemateIntro => '當一個人沒有被將軍，但沒有任何一步棋合法，這就是逼和。沒人贏也沒人輸。';
-
-  @override
-  String get learnStalemateGoal => '使黑方逼和：\n黑方沒有棋步合法並且沒有被將軍。';
-
-  @override
-  String get learnStalemateComplete => '恭喜！逼和比你被將死好！';
+  String get learnRepetitionComplete => 'The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.';
 
   @override
   String get learnAdvanced => '高級';
@@ -9320,67 +8911,58 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnEvaluatePieceStrength => '對棋子的價值進行評估';
 
   @override
-  String get learnPieceValueIntro => '移動能力越強的價值越高！\n皇后 = 9\n城堡 = 5\n主教 = 3\n騎士 = 3\n士兵 = 1\n國王無價！你失去國王就輸了棋局。';
+  String get learnPieceValueIntroNew => 'Pieces with high mobility have a higher value.\nThe king is priceless! Losing it means losing the game.';
 
   @override
-  String get learnQueenOverBishop => '吃掉價值高的棋子！\n皇后　>　主教';
+  String get learnPawnsAreTheLeastValuable => 'Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.\nTake the most valuable piece.';
 
   @override
-  String get learnPieceValueExchange => '吃掉對手價值最高的棋子！\n不要拿價值高的棋子去換價值低的棋子';
+  String get learnKnightSilverGold => 'Knight < Silver < Gold\nTake the most valuable piece without losing your own.';
 
   @override
-  String get learnPieceValueLegal => '吃掉對手價值最高的棋子！\n要確定自己的走棋沒有違反規則';
+  String get learnGoldBishopRook => 'Gold < Bishop < Rook\nTake the most valuable piece.';
 
   @override
-  String get learnTakeThePieceWithTheHighestValue => '吃掉價值高的棋子！';
+  String get learnTakeAllThePiecesStartingFromTheMost => 'Take all the pieces in order, starting from the most valuable until the least valuable!';
 
   @override
-  String get learnPieceValueComplete => '恭喜！你知道各棋子的價值了！\n皇后 = 9\n城堡 = 5\n主教 = 3\n騎士 = 3\n士兵 = 1';
+  String get learnAnExchangeIs => 'An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?';
 
   @override
-  String get learnCheckInTwo => '兩步將';
+  String get learnTheOpponentJustGaveAway => 'The opponent just gave away his valuable rook for free! Do you take it?';
 
   @override
-  String get learnTwoMovesToGiveCheck => '走兩步棋並將軍對方';
+  String get learnYourKingsValueIsInfinite => 'The king\'s value is infinite, compared to a rook. What is the best move here?';
 
   @override
-  String get learnCheckInTwoIntro => '找出可以兩步將軍對手的正確組合！';
+  String get learnTwoGeneralsAreBetter => 'Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.';
 
   @override
-  String get learnCheckInTwoGoal => '二步將軍敵方的王！';
+  String get learnRememberWhichPieceIsTheMostValuable => 'Do you remember which piece is the most valuable?';
 
   @override
-  String get learnCheckInTwoComplete => '恭喜！你將軍了你的對手，迫使對手應將！';
+  String get learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined => 'The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!';
 
   @override
   String get learnWhatNext => '下一步';
 
   @override
-  String get learnYouKnowHowToPlayChess => '恭喜！你現在會玩國際象棋了！你想成為更出色的棋手嗎？';
+  String get learnYouKnowHowToPlayShogi => 'You know how to play shogi, congratulations! Do you want to become a stronger player?';
 
   @override
   String get learnRegister => '註冊';
 
   @override
-  String get learnGetAFreeLichessAccount => '獲得免費的 Lichess 賬戶';
-
-  @override
-  String get learnPractice => '練習';
-
-  @override
-  String get learnLearnCommonChessPositions => '學習常見的棋子局面';
-
-  @override
-  String get learnPuzzles => '謎題';
+  String get learnGetAFreeLishogiAccount => '創建一個免費帳戶';
 
   @override
   String get learnExerciseYourTacticalSkills => '練習您的戰術';
 
   @override
-  String get learnVideos => '影片';
+  String get learnShogiResources => '將棋資源';
 
   @override
-  String get learnWatchInstructiveChessVideos => '觀看教學影片';
+  String get learnCuratedShogiResources => '看看我們特別列舉的將棋資源吧！';
 
   @override
   String get learnPlayPeople => '與玩家對弈';
@@ -9406,7 +8988,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get learnAwesome => '真棒！';
 
   @override
-  String get learnExcellent => '妙著!';
+  String get learnExcellent => '棒極了!';
 
   @override
   String get learnGreatJob => '做得好！';
@@ -9438,12 +9020,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get learnNext => '繼續';
-
-  @override
-  String learnNextX(String param) {
-    return '接下來:$param';
-  }
+  String get learnNext => '下一手…';
 
   @override
   String get learnBackToMenu => '回到選單';
@@ -9458,10 +9035,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get patronDonate => '捐款';
 
   @override
-  String get patronLichessPatron => 'Lichess 贊助者';
+  String get patronLishogiPatron => 'Lishogi Patron';
 
   @override
-  String get patronBecomePatron => '成為 Lichess 贊助者';
+  String get patronBecomePatron => 'Become a Lishogi Patron';
 
   @override
   String perfStatPerfStats(String param) {
@@ -9488,8 +9065,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String perfStatRatingDeviationTooltip(String param1, String param2, String param3) {
-    return '越低的數值代表積分越穩定。 數值高於$param1時的積分會被判定為浮動積分。\n要被列入排名之中，該數值需低於$param2(標準西洋棋) 或是$param3(西洋棋變體)。';
+  String perfStatRatingDeviationHelp(String param) {
+    return '此數目越低，代表積分越不容易變動。若此數目高於$param，此積分即為暫時性積分。';
   }
 
   @override
@@ -9545,16 +9122,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String perfStatLongestStreak(String param) {
-    return '最長紀錄：$param';
+    return '最高連勝或連敗場數：$param';
   }
 
   @override
   String perfStatCurrentStreak(String param) {
-    return '目前記錄：$param';
+    return '目前連勝或連敗場數：$param';
   }
 
   @override
   String get perfStatBestRated => '積分賽勝場之最強對手';
+
+  @override
+  String get perfStatWorstRated => '積分賽敗場之最弱對手';
 
   @override
   String get perfStatGamesInARow => '連續奕棋場數';
@@ -9569,130 +9149,106 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get perfStatNow => '現在';
 
   @override
-  String get practiceMakesPerfect => '精進你的棋藝';
+  String get piecesPawn => '步兵';
 
   @override
-  String get practiceSignUpToSaveYourProgress => '登入來儲存你的進度';
+  String get piecesLance => '香車';
 
   @override
-  String get practiceSecHeadCheckmates => '將殺';
+  String get piecesKnight => '桂馬';
 
   @override
-  String get practiceSecHeadFundamentalTactics => '基本戰術';
+  String get piecesSilver => '銀將';
 
   @override
-  String get practiceSecHeadAdvancedTactics => '進階戰術';
+  String get piecesGold => '金將';
 
   @override
-  String get practiceSecHeadPawnEndgames => '兵殘局';
+  String get piecesBishop => '角行';
 
   @override
-  String get practiceSecHeadRookEndgames => '城堡殘局';
+  String get piecesRook => '飛車';
 
   @override
-  String get practiceStNamPieceCheckmatesI => '棋子將殺I';
+  String get piecesKing => '玉將';
 
   @override
-  String get practiceStNamCheckmatePatternsI => '將殺模式I';
+  String get piecesTokin => '成金';
 
   @override
-  String get practiceStNamCheckmatePatternsII => '將殺模式II';
+  String get piecesPromotedlance => '成香';
 
   @override
-  String get practiceStNamCheckmatePatternsIII => '將殺模式III';
+  String get piecesPromotedknight => '成桂';
 
   @override
-  String get practiceStNamCheckmatePatternsIV => '將殺模式IV';
+  String get piecesPromotedsilver => '成銀';
 
   @override
-  String get practiceStNamPieceCheckmatesII => '棋子將殺II';
+  String get piecesHorse => '龍馬';
 
   @override
-  String get practiceStNamKnightAndBishopMate => '騎士&主教將軍';
+  String get piecesDragon => '龍王';
 
   @override
-  String get practiceStNamThePin => '牽制';
+  String get preferencesPreferences => '偏好設置';
 
   @override
-  String get practiceStNamDoubleCheck => '雙重將軍';
+  String get preferencesGameDisplay => '棋局顯示';
 
   @override
-  String get practiceStDesPinItToWinIt => '牽制到贏棋';
+  String get preferencesBoardLayout => '棋盤佈局';
 
   @override
-  String get preferencesPreferences => '偏好設定';
+  String get preferencesClearHands => 'Hide ghosts of pieces in hand';
 
   @override
-  String get preferencesDisplay => '顯示';
-
-  @override
-  String get preferencesPrivacy => '隱私';
-
-  @override
-  String get preferencesNotifications => '通知';
+  String get preferencesHandsBackground => 'Show background behind pieces in hand';
 
   @override
   String get preferencesPieceAnimation => '棋子動畫';
 
   @override
-  String get preferencesMaterialDifference => '子力差距';
+  String get preferencesBoardHighlightsLastDests => 'Board highlights - last move/drop';
 
   @override
-  String get preferencesBoardHighlights => '國王紅色亮光（最後一步與將軍）';
+  String get preferencesBoardHighlightsCheck => 'Board highlights - check';
 
   @override
-  String get preferencesPieceDestinations => '棋子目的地（有效走法與預先走棋）';
+  String get preferencesPieceDestinations => '棋子目的地（有效着法与预先走棋）';
 
   @override
-  String get preferencesBoardCoordinates => '棋盤座標（A-H, 1-8）';
+  String get preferencesDropDestinations => '棋駒著法提示';
+
+  @override
+  String get preferencesBoardCoordinates => '棋盤座標';
 
   @override
   String get preferencesMoveListWhilePlaying => '遊戲進行時顯示棋譜';
 
   @override
-  String get preferencesPgnPieceNotation => '棋譜記法';
+  String get preferencesColorName => 'Name used for individual players';
 
   @override
-  String get preferencesChessPieceSymbol => '棋子符號';
+  String get preferencesDisplayTouchSquareOverlay => 'Square highlight overlay on touch devices';
 
   @override
-  String get preferencesPgnLetter => '字母 (K, Q, R, B, N)';
+  String get preferencesZenMode => '禪意模式';
 
   @override
-  String get preferencesZenMode => '專注模式';
+  String get preferencesDisplayBoardResizeHandle => '顯示大小調整區塊';
 
   @override
-  String get preferencesShowPlayerRatings => '顯示玩家等級分';
+  String get preferencesOnlyOnInitialPosition => '只從起始局面開始';
 
   @override
-  String get preferencesShowFlairs => '顯示玩家身分';
-
-  @override
-  String get preferencesExplainShowPlayerRatings => '這允許隱藏本網站上的所有等級分，以輔助專心下棋。每局遊戲仍可以計算及改變等級分，這個設定只會影響到你是否看得到此分數。';
-
-  @override
-  String get preferencesDisplayBoardResizeHandle => '顯示盤面大小調整區塊';
-
-  @override
-  String get preferencesOnlyOnInitialPosition => '只在起始局面';
-
-  @override
-  String get preferencesInGameOnly => '只在遊戲中';
-
-  @override
-  String get preferencesExceptInGame => '僅適用於非評分局中';
-
-  @override
-  String get preferencesChessClock => '棋鐘';
+  String get preferencesShogiClock => 'Shogi clock';
 
   @override
   String get preferencesTenthsOfSeconds => '十分之一秒';
 
   @override
   String get preferencesWhenTimeRemainingLessThanTenSeconds => '當剩餘時間小於10秒';
-
-  @override
-  String get preferencesHorizontalGreenProgressBars => '綠色橫進度條';
 
   @override
   String get preferencesSoundWhenTimeGetsCritical => '時間不足時聲音提醒';
@@ -9704,46 +9260,31 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get preferencesGameBehavior => '對局行為';
 
   @override
-  String get preferencesHowDoYouMovePieces => '移動棋子方式？';
+  String get preferencesHowDoYouMovePieces => '要如何移動棋駒呢？';
 
   @override
-  String get preferencesClickTwoSquares => '點擊棋子及目標位置';
+  String get preferencesClickTwoSquares => '點擊棋駒及目標位置';
 
   @override
-  String get preferencesDragPiece => '拖曳棋子';
+  String get preferencesDragPiece => '拖曳移動';
 
   @override
   String get preferencesBothClicksAndDrag => '兩者都行';
 
   @override
-  String get preferencesPremovesPlayingDuringOpponentTurn => '預先走棋（在對手的回合走棋）';
+  String get preferencesPremovesPlayingDuringOpponentTurn => '預先走棋（在對方思考之時下棋）';
 
   @override
-  String get preferencesTakebacksWithOpponentApproval => '悔棋（經過對手同意）';
+  String get preferencesTakebacksWithOpponentApproval => '悔棋（需經過對手同意）';
 
   @override
-  String get preferencesInCasualGamesOnly => '僅限非正式遊戲';
-
-  @override
-  String get preferencesPromoteToQueenAutomatically => '兵自動升為后';
-
-  @override
-  String get preferencesWhenPremoving => '預先走棋時';
-
-  @override
-  String get preferencesClaimDrawOnThreefoldRepetitionAutomatically => '在三次重覆局面時自動要求和局';
-
-  @override
-  String get preferencesWhenTimeRemainingLessThanThirtySeconds => '當剩餘時間小於30秒';
+  String get preferencesInCasualGamesOnly => '僅限於非正式棋局';
 
   @override
   String get preferencesMoveConfirmation => '走棋確認';
 
   @override
-  String get preferencesExplainCanThenBeTemporarilyDisabled => '可以在遊戲中用棋盤選單中關閉此功能';
-
-  @override
-  String get preferencesInCorrespondenceGames => '在長期對局中';
+  String get preferencesInCorrespondenceGames => '在通訊棋戰中';
 
   @override
   String get preferencesCorrespondenceAndUnlimited => '通信和無限';
@@ -9752,91 +9293,73 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get preferencesConfirmResignationAndDrawOffers => '確認投降或和局請求';
 
   @override
-  String get preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook => '入堡方法';
+  String get preferencesInputMovesWithTheKeyboard => '使用鍵盤輸入棋步';
 
   @override
-  String get preferencesCastleByMovingTwoSquares => '移動國王兩格';
+  String get preferencesScrollOnTheBoardToReplayMoves => 'Scroll on the board to replay moves';
 
   @override
-  String get preferencesCastleByMovingOntoTheRook => '移動國王到城堡上';
+  String get preferencesWesternNotation => '西洋記法';
 
   @override
-  String get preferencesInputMovesWithTheKeyboard => '使用鍵盤輸入著法';
+  String get preferencesJapaneseNotation => '日本記法';
 
   @override
-  String get preferencesInputMovesWithVoice => '用語音輸入著法';
+  String get preferencesKitaoKawasakiNotation => '北尾-川崎記法';
 
   @override
-  String get preferencesSnapArrowsToValidMoves => '將右鍵標示箭頭鎖定到合法棋步';
+  String get preferencesKifNotation => 'Kif notation';
 
   @override
-  String get preferencesSayGgWpAfterLosingOrDrawing => '輸棋或和棋後自動發送 \"Good game, well played\"。';
+  String get preferencesYorozuyaNotation => 'Yorozuya notation';
 
   @override
   String get preferencesYourPreferencesHaveBeenSaved => '已儲存您的設定。';
 
   @override
-  String get preferencesScrollOnTheBoardToReplayMoves => '在騎盤上使用滑鼠滾輪以重新顯示過去棋步';
+  String get preferencesSmallMoves => 'Small moves';
 
   @override
-  String get preferencesCorrespondenceEmailNotification => '每日以電郵列出您當前的長期對局';
+  String get preferencesTraditional => 'Traditional';
 
   @override
-  String get preferencesNotifyStreamStart => '追蹤的直播主開始直播';
+  String get preferencesAudibleClocks => 'Clocks allowed to make sounds';
 
   @override
-  String get preferencesNotifyGameEvent => '長期對局更新訊息';
+  String get preferencesSystemSound => 'System';
 
   @override
-  String get preferencesNotifyChallenge => '挑戰';
+  String get preferencesMyClock => 'My clock';
 
   @override
-  String get preferencesNotifyTimeAlarm => '長期對局的時間即將耗盡';
+  String get preferencesMyAndOpponentClock => 'My and my opponent\'s clock';
 
   @override
-  String get preferencesNotifyBell => 'Lichess 內的鈴聲通知';
+  String get preferencesAllClocks => 'All clocks';
 
   @override
-  String get preferencesNotifyPush => 'Lichess 外的設備通知';
+  String get preferencesNoFlags => 'Hide all flags';
 
   @override
-  String get preferencesNotifyWeb => '瀏覽器通知';
+  String get preferencesNoRanks => 'Hide all ranks';
 
   @override
-  String get preferencesNotifyDevice => '設備通知';
-
-  @override
-  String get preferencesBellNotificationSound => '通知鈴聲';
-
-  @override
-  String get preferencesBlindfold => '盲棋';
-
-  @override
-  String get puzzlePuzzles => '謎題';
-
-  @override
-  String get puzzlePuzzleThemes => '謎題主題';
+  String get puzzlePuzzleThemes => '訓練主題';
 
   @override
   String get puzzleRecommended => '推薦';
 
   @override
-  String get puzzlePhases => '分類';
+  String get puzzlePhases => '序盤・中盤・終盤';
 
   @override
-  String get puzzleMotifs => '主題';
+  String get puzzleMotifs => '王手手法';
 
   @override
-  String get puzzleAdvanced => '高級';
+  String get puzzleLengths => '手數';
 
   @override
-  String get puzzleLengths => '長度';
-
-  @override
-  String get puzzleMates => '將軍';
-
-  @override
-  String get puzzleMateThemes => '配對主題';
+  String get puzzleMates => '王手';
 
   @override
   String get puzzleGoals => '目標';
@@ -9845,188 +9368,141 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get puzzleOrigin => '來源';
 
   @override
-  String get puzzleSpecialMoves => '特殊移動';
+  String get puzzleDidYouLikeThisPuzzle => '您喜歡這個題目嗎？';
 
   @override
-  String get puzzleDidYouLikeThisPuzzle => '您喜歡這道謎題嗎？';
+  String get puzzleVoteToLoadNextOne => '請投票以跳至下一題！';
 
   @override
-  String get puzzleUpVote => '投票為好謎題！';
+  String puzzleYourPuzzleRatingX(String param) {
+    return '您的解題等級：$param';
+  }
 
   @override
-  String get puzzleDownVote => '投票為壞謎題！';
-
-  @override
-  String get puzzleYourPuzzleRatingWillNotChange => '您的謎題評級不會改變。請注意，謎題不是比賽。您的評分有助於選擇最適合您當前技能的謎題。';
-
-  @override
-  String get puzzleFindTheBestMoveForWhite => '為白方找出最佳移動';
-
-  @override
-  String get puzzleFindTheBestMoveForBlack => '為黑方找出最佳移動。';
+  String puzzleFindTheBestMoveForX(String param) {
+    return '找出$param的最善手';
+  }
 
   @override
   String get puzzleToGetPersonalizedPuzzles => '得到個人推薦題目：';
 
   @override
   String puzzlePuzzleId(String param) {
-    return '謎題 $param';
+    return '問題編號$param';
   }
 
   @override
   String get puzzlePuzzleOfTheDay => '每日一題';
 
   @override
-  String get puzzleDailyPuzzle => '每日謎題';
+  String get puzzleClickToSolve => '點擊以解題';
 
   @override
-  String get puzzleClickToSolve => '點擊解題';
+  String get puzzleBestMove => '最善手！';
 
   @override
-  String get puzzleGoodMove => '好棋';
-
-  @override
-  String get puzzleBestMove => '最佳走法!';
-
-  @override
-  String get puzzleKeepGoing => '加油!';
+  String get puzzleKeepGoing => '繼續...';
 
   @override
   String get puzzlePuzzleSuccess => '成功！';
 
   @override
-  String get puzzlePuzzleComplete => '解題完成!';
+  String get puzzlePuzzleComplete => '解題完成！';
 
   @override
-  String get puzzleByOpenings => '以開局區分';
+  String get puzzleNotTheMove => '不是這步！';
 
   @override
-  String get puzzlePuzzlesByOpenings => '以開局區分謎題';
-
-  @override
-  String get puzzleOpeningsYouPlayedTheMost => '您最常使用的開局';
-
-  @override
-  String get puzzleUseFindInPage => '在瀏覽器中使用「在頁面中尋找」以尋找你最喜歡的開局！';
-
-  @override
-  String get puzzleUseCtrlF => '按下 Ctrl+f 以找出您最喜歡的開局方式！';
-
-  @override
-  String get puzzleNotTheMove => '不是這步!';
-
-  @override
-  String get puzzleTrySomethingElse => '試試其他的移動';
+  String get puzzleTrySomethingElse => '試試別步。';
 
   @override
   String puzzleRatingX(String param) {
-    return '評級：$param';
+    return '等級：$param';
   }
 
   @override
-  String get puzzleHidden => '隱藏';
+  String get puzzleHidden => '已被隱藏';
 
   @override
-  String puzzleFromGameLink(String param) {
-    return '來自對局 $param';
+  String puzzlePuzzleSource(String param) {
+    return '來源：$param';
   }
 
   @override
-  String get puzzleContinueTraining => '繼續訓練';
+  String get puzzleContinueTraining => '繼續練習';
 
   @override
-  String get puzzleDifficultyLevel => '困難度';
+  String get puzzleDifficultyLevel => '難易度';
 
   @override
-  String get puzzleNormal => '一般';
+  String get puzzleNormal => '普通';
 
   @override
   String get puzzleEasier => '簡單';
 
   @override
-  String get puzzleEasiest => '超簡單';
+  String get puzzleEasiest => '最簡單';
 
   @override
   String get puzzleHarder => '困難';
 
   @override
-  String get puzzleHardest => '超困難';
+  String get puzzleHardest => '最困難';
 
   @override
-  String get puzzleExample => '範例';
+  String get puzzleAddAnotherTheme => '新增其他訓練主題';
 
   @override
-  String get puzzleAddAnotherTheme => '加入其他主題';
+  String get puzzleJumpToNextPuzzleImmediately => '立即跳到下一個題目';
 
   @override
-  String get puzzleNextPuzzle => '下個謎題';
+  String get puzzlePuzzleDashboard => '訓練成績紀錄';
 
   @override
-  String get puzzleJumpToNextPuzzleImmediately => '立即跳到下一個謎題';
+  String get puzzlePuzzleDashboardSubtitle => 'Train, analyse, improve';
 
   @override
-  String get puzzlePuzzleDashboard => '謎題能力分析';
+  String get puzzleImprovementAreas => '弱項';
 
   @override
-  String get puzzleImprovementAreas => '弱點';
+  String get puzzleImprovementAreasSubtitle => 'Train these to optimize your progress!';
 
   @override
   String get puzzleStrengths => '強項';
 
   @override
+  String get puzzleStrengthsSubtitle => 'You perform the best in these themes';
+
+  @override
   String get puzzleHistory => '解題紀錄';
 
   @override
-  String get puzzleSolved => '解決';
+  String get puzzleSolved => '已解決';
 
   @override
   String get puzzleFailed => '失敗';
 
   @override
-  String get puzzleStreakDescription => '累積你的連勝，解著漸漸變難的題目。 沒有時間限制，不要急。走錯一步，將會是遊戲結束！\n不過每一局中你都有跳過一步棋的機會。';
+  String get puzzleFromMyGames => 'From my games';
 
   @override
-  String puzzleYourStreakX(String param) {
-    return '您的連勝場數：$param';
+  String get puzzleLookupOfPlayer => 'Lookup puzzles from a player\'s games';
+
+  @override
+  String puzzleFromXGames(String param) {
+    return 'Puzzles from $param\' games';
   }
 
   @override
-  String get puzzleStreakSkipExplanation => '跳過這一步來維持您的連勝紀錄！每次遊玩只能使用一次。';
+  String get puzzleSubmissions => 'Puzzle submissions';
 
   @override
-  String get puzzleContinueTheStreak => '繼續遊玩';
+  String get puzzleSearchPuzzles => 'Search puzzles';
 
   @override
-  String get puzzleNewStreak => '新的連勝紀錄';
-
-  @override
-  String get puzzleFromMyGames => '來自我的棋局';
-
-  @override
-  String get puzzleLookupOfPlayer => '尋找其他棋手的棋局謎題';
-
-  @override
-  String get puzzleSearchPuzzles => '尋找謎題';
-
-  @override
-  String get puzzleFromMyGamesNone => '你在資料庫中沒有謎題，但 Lichess 仍然非常愛你。\n遊玩一些快速和經典遊戲，以增加從你的棋局中生成謎題的機會！';
-
-  @override
-  String get puzzlePuzzleDashboardDescription => '訓練、分析、改進';
-
-  @override
-  String puzzlePercentSolved(String param) {
-    return '$param 已解決';
+  String puzzleFromXGamesFound(String param1, String param2) {
+    return '$param1 puzzles found in $param2 games';
   }
-
-  @override
-  String get puzzleNoPuzzlesToShow => '沒有什麼可展示的，先去玩一些謎題吧！';
-
-  @override
-  String get puzzleImprovementAreasDescription => '訓練這些類型的謎題來優化你的進步！';
-
-  @override
-  String get puzzleStrengthDescription => '你在這些主題中表現最好';
 
   @override
   String puzzlePlayedXTimes(int count) {
@@ -10039,424 +9515,160 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String puzzleNbPointsBelowYourPuzzleRating(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '低於你的謎題積分$count點',
-    );
-    return '$_temp0';
-  }
+  String get puzzleThemeAdvantage => '優勢';
 
   @override
-  String puzzleNbPointsAboveYourPuzzleRating(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '高於你的謎題積分$count點',
-    );
-    return '$_temp0';
-  }
+  String get puzzleThemeAdvantageDescription => '把握機會取得優勢！';
 
   @override
-  String puzzleNbPlayed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 已遊玩',
-    );
-    return '$_temp0';
-  }
+  String get puzzleThemeCrushing => '逆轉';
 
   @override
-  String puzzleNbToReplay(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 重玩',
-    );
-    return '$_temp0';
-  }
+  String get puzzleThemeCrushingDescription => '察覺對方的惡手並取得極大優勢。';
 
   @override
-  String get puzzleThemeAdvancedPawn => '升變兵';
+  String get puzzleThemeEquality => '互角';
 
   @override
-  String get puzzleThemeAdvancedPawnDescription => '你的其中一個兵已經深入了對方的棋位，或許要威脅升變。';
+  String get puzzleThemeEqualityDescription => '從劣勢局面挽回或保持雙方勢力的均衡。';
 
   @override
-  String get puzzleThemeAdvantage => '取得優勢';
+  String get puzzleThemeEndgame => '終盤';
 
   @override
-  String get puzzleThemeAdvantageDescription => '把握機會以取得決定性優勢。（200 厘兵 ≤ 評估值 ≤ 600 厘兵）';
+  String get puzzleThemeEndgameDescription => '棋局最後階段時使用的戰術';
 
   @override
-  String get puzzleThemeAnastasiaMate => '阿納斯塔西亞殺法';
+  String get puzzleThemeFork => '抓雙';
 
   @override
-  String get puzzleThemeAnastasiaMateDescription => '馬與車或后聯手在棋盤邊困住對手國王以及另一對手棋子';
+  String get puzzleThemeForkDescription => 'A move where the moved piece attacks two opponent pieces at once.';
 
   @override
-  String get puzzleThemeArabianMate => '阿拉伯殺法';
+  String get puzzleThemeLong => '長手數詰';
 
   @override
-  String get puzzleThemeArabianMateDescription => '馬和車聯手把對方的王困住在角落的位置';
+  String get puzzleThemeLongDescription => '五步獲勝';
 
   @override
-  String get puzzleThemeAttackingF2F7 => '攻擊 f2 或 f7';
+  String get puzzleThemeMate => '將死';
 
   @override
-  String get puzzleThemeAttackingF2F7Description => '專注於 f2 或 f7 兵的攻擊，像是 fried liver 攻擊';
+  String get puzzleThemeMateDescription => '以個人的力量詰死對方';
 
   @override
-  String get puzzleThemeAttraction => '吸引';
+  String get puzzleThemeMateIn1 => '1 手詰';
 
   @override
-  String get puzzleThemeAttractionDescription => '一種換子或犧牲強迫對手旗子到某格以好進行接下來的戰術。';
+  String get puzzleThemeMateIn1Description => '用一手詰死對方的王將';
 
   @override
-  String get puzzleThemeBackRankMate => '後排將死';
+  String get puzzleThemeMateIn3 => '3 手詰';
 
   @override
-  String get puzzleThemeBackRankMateDescription => '在對方的王於底線被自身的棋子困住時，將死對方的王';
+  String get puzzleThemeMateIn3Description => '用三手詰死對方的王將';
 
   @override
-  String get puzzleThemeBishopEndgame => '主教殘局';
+  String get puzzleThemeMateIn5 => '5 手詰';
 
   @override
-  String get puzzleThemeBishopEndgameDescription => '只剩象和兵的殘局';
+  String get puzzleThemeMateIn5Description => '用五手詰死對方的王將';
 
   @override
-  String get puzzleThemeBodenMate => '波登殺法';
+  String get puzzleThemeMateIn7 => '7 手詰';
 
   @override
-  String get puzzleThemeBodenMateDescription => '以在對角線上的兩個主教將死被自身棋子困住的王。';
+  String get puzzleThemeMateIn7Description => '用七手詰死對方的王將';
 
   @override
-  String get puzzleThemeCastling => '易位';
+  String get puzzleThemeMateIn9 => '9 手以上詰';
 
   @override
-  String get puzzleThemeCastlingDescription => '讓國王回到安全，並讓車發動攻擊。';
-
-  @override
-  String get puzzleThemeCapturingDefender => '吃子 - 防守者';
-
-  @override
-  String get puzzleThemeCapturingDefenderDescription => '移除防守其他棋子的防守者以攻擊未被保護的棋子';
-
-  @override
-  String get puzzleThemeCrushing => '壓倒性優勢';
-
-  @override
-  String get puzzleThemeCrushingDescription => '察覺對方的漏著並藉此取得巨大優勢。(大於600百分兵)';
-
-  @override
-  String get puzzleThemeDoubleBishopMate => '雙主教將死';
-
-  @override
-  String get puzzleThemeDoubleBishopMateDescription => '相鄰對角線上的兩個主教將將死被自身棋子困住的王。';
-
-  @override
-  String get puzzleThemeDovetailMate => '柯齊奧將死';
-
-  @override
-  String get puzzleThemeDovetailMateDescription => '以皇后將死被自身棋子困住的國王';
-
-  @override
-  String get puzzleThemeEquality => '均勢';
-
-  @override
-  String get puzzleThemeEqualityDescription => '從劣勢中反敗為和。（分析值 ≤ 200厘兵）';
-
-  @override
-  String get puzzleThemeKingsideAttack => '王翼攻擊';
-
-  @override
-  String get puzzleThemeKingsideAttackDescription => '在對方於王翼易位後的攻擊。';
-
-  @override
-  String get puzzleThemeClearance => '騰挪';
-
-  @override
-  String get puzzleThemeClearanceDescription => '為了施展戰術而清除我方攻擊格上的障礙物。';
-
-  @override
-  String get puzzleThemeDefensiveMove => '加強防守';
-
-  @override
-  String get puzzleThemeDefensiveMoveDescription => '一種為了避免遺失棋子或優勢而採取的必要行動。';
-
-  @override
-  String get puzzleThemeDeflection => '引離';
-
-  @override
-  String get puzzleThemeDeflectionDescription => '為了分散敵人專注力所採取的戰術，容易搗亂敵人原本的計畫。';
-
-  @override
-  String get puzzleThemeDiscoveredAttack => '閃擊';
-
-  @override
-  String get puzzleThemeDiscoveredAttackDescription => '將一子（例如騎士）移開長程攻擊格（例如城堡）。';
-
-  @override
-  String get puzzleThemeDoubleCheck => '雙將';
-
-  @override
-  String get puzzleThemeDoubleCheckDescription => '雙重將軍，讓我方能攻擊敵人的他子。';
-
-  @override
-  String get puzzleThemeEndgame => '殘局';
-
-  @override
-  String get puzzleThemeEndgameDescription => '棋局中最後階段的戰術';
-
-  @override
-  String get puzzleThemeEnPassant => '吃過路兵';
-
-  @override
-  String get puzzleThemeExposedKing => '未被保護的國王';
-
-  @override
-  String get puzzleThemeExposedKingDescription => '攻擊未被保護的國王之戰術，常常導致將死。';
-
-  @override
-  String get puzzleThemeFork => '捉雙';
-
-  @override
-  String get puzzleThemeHangingPiece => '懸子';
-
-  @override
-  String get puzzleThemeHangingPieceDescription => '「免費」取得他子的戰術';
-
-  @override
-  String get puzzleThemeHookMate => '鉤將死';
-
-  @override
-  String get puzzleThemeInterference => '干擾';
-
-  @override
-  String get puzzleThemeInterferenceDescription => '將一子擋在兩個敵方子之間以切斷防護，例如以騎士在兩車之間阻擋。';
-
-  @override
-  String get puzzleThemeIntermezzo => 'Intermezzo';
-
-  @override
-  String get puzzleThemeIntermezzoDescription => '與其走正常的棋譜，不如威脅敵方子吧！這樣不但可以破壞敵方原先計畫，還可以讓敵人必須對威脅採取對應的動作。這種戰術又稱為「Zwischenzug」或「In between」。';
-
-  @override
-  String get puzzleThemeKillBoxMate => '殺戮箱將死';
-
-  @override
-  String get puzzleThemeKillBoxMateDescription => '一個城堡在敵方國王旁邊，由皇后支援，同時封鎖國王的逃脫路徑。城堡和皇后會將敵方國王困在 3×3 的『殺戮箱』中。';
-
-  @override
-  String get puzzleThemeVukovicMate => '武科維奇將死';
-
-  @override
-  String get puzzleThemeVukovicMateDescription => '一個城堡和一個騎士合作對國王發動將死。城堡執行將死攻擊，並由第三個棋子支援，而騎士則負責封鎖國王的逃脫路徑。';
-
-  @override
-  String get puzzleThemeKnightEndgame => '馬殘局';
-
-  @override
-  String get puzzleThemeKnightEndgameDescription => '只剩馬和兵的殘局';
-
-  @override
-  String get puzzleThemeLong => '長謎題';
-
-  @override
-  String get puzzleThemeLongDescription => '三步獲勝';
-
-  @override
-  String get puzzleThemeMaster => '大師棋局';
-
-  @override
-  String get puzzleThemeMasterDescription => '從頭銜玩家的棋局中生成的謎題。';
-
-  @override
-  String get puzzleThemeMasterVsMaster => '大師對局';
-
-  @override
-  String get puzzleThemeMasterVsMasterDescription => '從兩位頭銜玩家的棋局中生成的謎題。';
-
-  @override
-  String get puzzleThemeMate => '將軍';
-
-  @override
-  String get puzzleThemeMateDescription => '以你的技能贏得勝利';
-
-  @override
-  String get puzzleThemeMateIn1 => '一步殺棋';
-
-  @override
-  String get puzzleThemeMateIn1Description => '一步將軍';
-
-  @override
-  String get puzzleThemeMateIn2 => '兩步殺棋';
-
-  @override
-  String get puzzleThemeMateIn2Description => '走兩步以達到將軍';
-
-  @override
-  String get puzzleThemeMateIn3 => '三步殺棋';
-
-  @override
-  String get puzzleThemeMateIn3Description => '走三步以達到將軍';
-
-  @override
-  String get puzzleThemeMateIn4 => '四步殺棋';
-
-  @override
-  String get puzzleThemeMateIn4Description => '走四步以達到將軍';
-
-  @override
-  String get puzzleThemeMateIn5 => '五步或更高 將軍';
-
-  @override
-  String get puzzleThemeMateIn5Description => '看出較長的將死步驟。';
+  String get puzzleThemeMateIn9Description => '找出長手數將死手順';
 
   @override
   String get puzzleThemeMiddlegame => '中局';
 
   @override
-  String get puzzleThemeMiddlegameDescription => '棋局中第二階段的戰術';
+  String get puzzleThemeMiddlegameDescription => '在棋局中段使用的戰術';
 
   @override
   String get puzzleThemeOneMove => '一步題';
 
   @override
-  String get puzzleThemeOneMoveDescription => '只有一步長的題目';
+  String get puzzleThemeOneMoveDescription => '只有一步的題目';
 
   @override
-  String get puzzleThemeOpening => '開局';
+  String get puzzleThemeOpening => '序盤';
 
   @override
-  String get puzzleThemeOpeningDescription => '棋局中起始階段的戰術';
-
-  @override
-  String get puzzleThemePawnEndgame => '兵殘局';
-
-  @override
-  String get puzzleThemePawnEndgameDescription => '只剩兵的殘局';
+  String get puzzleThemeOpeningDescription => '在棋局開始使用的戰術';
 
   @override
   String get puzzleThemePin => '牽制';
 
   @override
-  String get puzzleThemePinDescription => '一種涉及「牽制」，讓一敵方子無法在讓其他更高價值的子不被受到攻擊下移動的戰術。';
-
-  @override
-  String get puzzleThemePromotion => '升變';
-
-  @override
-  String get puzzleThemeQueenEndgame => '后殘局';
-
-  @override
-  String get puzzleThemeQueenEndgameDescription => '只剩后和兵的殘局';
-
-  @override
-  String get puzzleThemeQueenRookEndgame => '后與車';
-
-  @override
-  String get puzzleThemeQueenRookEndgameDescription => '只剩后、車和兵的殘局';
-
-  @override
-  String get puzzleThemeQueensideAttack => '后翼攻擊';
-
-  @override
-  String get puzzleThemeQueensideAttackDescription => '在對方於后翼易位後的攻擊。';
-
-  @override
-  String get puzzleThemeQuietMove => '安靜的一着';
-
-  @override
-  String get puzzleThemeQuietMoveDescription => '隱藏在未來敵方無法避免的攻擊。';
-
-  @override
-  String get puzzleThemeRookEndgame => '車殘局';
-
-  @override
-  String get puzzleThemeRookEndgameDescription => '只剩車和兵的殘局';
+  String get puzzleThemePinDescription => 'A tactic involving pins, where a piece is unable to move without revealing an attack on a higher value piece.';
 
   @override
   String get puzzleThemeSacrifice => '棄子';
 
   @override
-  String get puzzleThemeSacrificeDescription => '犧牲我方子以在一系列的移動後得到優勢。';
+  String get puzzleThemeSacrificeDescription => '需要犧牲棋駒而在幾手後取得優勢的戰術';
 
   @override
-  String get puzzleThemeShort => '短謎題';
+  String get puzzleThemeShort => '短手數詰';
 
   @override
-  String get puzzleThemeShortDescription => '兩步獲勝';
+  String get puzzleThemeShortDescription => '三步取勝';
 
   @override
-  String get puzzleThemeSkewer => '串擊';
+  String get puzzleThemeHealthyMix => '混合式出題';
 
   @override
-  String get puzzleThemeSkewerDescription => '攻擊敵方高價值的子以讓敵方移開，以攻擊背後較為低價值未受保護的他子。為一種反向的「牽制」。';
+  String get puzzleThemeHealthyMixDescription => '這裡面甚麼類型的題目都有，而且你無法預知。準備好，如同一般對局一樣解題！';
 
   @override
-  String get puzzleThemeSmotheredMate => '悶殺';
+  String get puzzleThemeTsume => '詰將棋';
 
   @override
-  String get puzzleThemeSmotheredMateDescription => '一種以馬將死被自身棋子所圍困的國王。';
+  String get puzzleThemeTsumeDescription => '你的目標是將死你的對手。每一手都必須為王手。';
 
   @override
-  String get puzzleThemeSuperGM => '超級大師賽局';
+  String get puzzleThemeStrikingPawn => '叩擊歩';
 
   @override
-  String get puzzleThemeSuperGMDescription => '來自世界各地優秀玩家對局的戰術題';
+  String get puzzleThemeStrikingPawnDescription => '在對方步兵以外的棋駒前打入步兵以進行施壓的手筋';
 
   @override
-  String get puzzleThemeTrappedPiece => '被困的棋子';
+  String get puzzleThemeJoiningPawn => '繼步';
 
   @override
-  String get puzzleThemeTrappedPieceDescription => '一子因為被限制逃生路線而無法逃離被犧牲的命運。';
+  String get puzzleThemeJoiningPawnDescription => '在對方的步兵前方打入步兵犧牲，再打入一枚步兵的進攻手筋。';
 
   @override
-  String get puzzleThemeUnderPromotion => '升變';
+  String get puzzleThemeEdgeAttack => '端攻';
 
   @override
-  String get puzzleThemeUnderPromotionDescription => '升變成騎士、象或車';
+  String get puzzleThemeEdgeAttackDescription => '攻擊一筋或九筋的戰術';
 
   @override
-  String get puzzleThemeVeryLong => '非常長的謎題';
+  String get puzzleThemeVeryLong => '長問題';
 
   @override
-  String get puzzleThemeVeryLongDescription => '四步或以上獲勝';
+  String get puzzleThemeVeryLongDescription => '七步或以上獲勝';
 
   @override
-  String get puzzleThemeXRayAttack => '穿透攻擊';
+  String get puzzleThemeLishogiGames => '來自Lishogi對局';
 
   @override
-  String get puzzleThemeXRayAttackDescription => '以敵方子攻擊或防守的戰術。';
+  String get puzzleThemeLishogiGamesDescription => '從Lishogi對局出的謎題';
 
   @override
-  String get puzzleThemeZugzwang => '等著';
+  String get puzzleThemeOtherSources => '來自其他資源';
 
   @override
-  String get puzzleThemeZugzwangDescription => '對方的棋子因為所移動的空間有限所以所到之處都會增加對方劣勢';
-
-  @override
-  String get puzzleThemeMix => '綜合';
-
-  @override
-  String get puzzleThemeMixDescription => '所有類型都有！你不知道會遇到什麼題型，所以請做好準備，就像在實戰一樣。';
-
-  @override
-  String get puzzleThemePlayerGames => '玩家謎題';
-
-  @override
-  String get puzzleThemePlayerGamesDescription => '查詢從你或其他玩家的對奕所生成的謎題。';
-
-  @override
-  String puzzleThemePuzzleDownloadInformation(String param) {
-    return '這些為公開謎題，並且在 $param 提供下載管道。';
-  }
-
-  @override
-  String get recapAwaitQuestion => '這一年您過得如何？';
+  String get puzzleThemeOtherSourcesDescription => 'Many thanks to everyone who submitted or allowed Lishogi to use these puzzles!';
 
   @override
   String get searchSearch => '搜尋';
@@ -10465,111 +9677,154 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get settingsSettings => '設定';
 
   @override
-  String get settingsCloseAccount => '關閉帳戶';
+  String get settingsCloseAccount => '關閉帳號';
 
   @override
-  String get settingsManagedAccountCannotBeClosed => '您的帳號已被管理並且無法關閉。';
+  String get settingsClosingIsDefinitive => '您確定要刪除帳號嗎?這是不能挽回的';
 
   @override
   String get settingsCantOpenSimilarAccount => '即使名稱大小寫不同，您也不能使用相同的名稱開設新帳戶';
 
   @override
-  String get settingsCancelKeepAccount => '取消並保留我的帳號';
+  String get settingsChangedMindDoNotCloseAccount => '我改變主意了，不要關閉我的帳號';
 
   @override
-  String get settingsCloseAccountAreYouSure => '確定要關閉您的帳戶嗎？';
+  String get settingsCloseAccountExplanation => '您真的確定要刪除帳戶嗎？ 關閉帳戶是永久性的決定， 您將「永遠無法」再次登錄。';
 
   @override
   String get settingsThisAccountIsClosed => '此帳號已被關閉。';
 
   @override
-  String get settingsWereSorryToSeeYouGo => '看到您要離開，我們十分難過。';
+  String get shogi => '將棋';
 
   @override
-  String get settingsDeleteYourAccount => '刪除您的帳戶';
+  String get playWithAFriend => '和好友下棋';
 
   @override
-  String get settingsDeleteAccountWarning => '您的帳戶將從 Lichess 中移除，且無法復原。';
+  String get playWithTheMachine => '和電腦下棋';
 
   @override
-  String get settingsCloseYourAccount => '關閉您的帳戶';
+  String get playOtherPlayers => 'Play other players';
 
   @override
-  String get settingsDeleteAccountConfirmText => '我已了解刪除帳戶無法復原';
-
-  @override
-  String get challengeAFriend => '挑戰朋友';
-
-  @override
-  String get playAgainstComputer => '人機對局';
-
-  @override
-  String get gameMode => '遊戲模式';
-
-  @override
-  String get createLobbyGame => '創建新遊戲';
-
-  @override
-  String get toInviteSomeoneToPlayGiveThisUrl => '請分享此網址以邀人下棋';
+  String get toInviteSomeoneToPlayGiveThisUrl => '請分享這個網址以邀人下棋';
 
   @override
   String get gameOver => '遊戲結束';
 
   @override
-  String get waitingForOpponent => '正在等待對手';
+  String get waitingForOpponent => '等待對手';
 
   @override
-  String get orLetYourOpponentScanQrCode => '或是讓對手掃描這個 QR code';
+  String get waiting => '請稍等';
 
   @override
-  String get reusableChallengeUrl => '可重複使用的挑戰連結';
+  String get yourTurn => '輪到您了';
 
   @override
-  String get permanentLinkForAnyoneToChallengeYou => '任何人都可以此設定挑戰你的永久連結。';
-
-  @override
-  String get waiting => '等待對手確認中';
-
-  @override
-  String get yourTurn => '該您走';
-
-  @override
-  String aiNameLevelAiLevel(String param1, String param2) {
-    return '$param1等級 $param2';
+  String defeatedAiNameAiLevel(String param1, String param2) {
+    return 'Defeated $param1 level $param2';
   }
 
   @override
   String get level => '難度';
 
   @override
-  String get strength => '強度';
+  String levelX(String param) {
+    return 'Level $param';
+  }
 
   @override
   String get toggleTheChat => '聊天開關';
 
   @override
-  String get chat => '聊天';
+  String get chat => '聊天室';
 
   @override
-  String get resign => '認輸';
+  String get page => '頁';
 
   @override
-  String get checkmate => '將死';
+  String get resign => '投了';
+
+  @override
+  String get checkmate => '詰死';
 
   @override
   String get stalemate => '逼和';
 
   @override
-  String get white => '執白';
+  String get resignation => 'Resignation';
 
   @override
-  String get black => '執黑';
+  String get check => '王手';
 
   @override
-  String get asWhite => '作為白方';
+  String get impasse => '僵局';
 
   @override
-  String get asBlack => '作為黑方';
+  String get repetition => '連續王手';
+
+  @override
+  String get perpetualCheck => '將死';
+
+  @override
+  String get royalsLost => 'All royal pieces lost';
+
+  @override
+  String get bareKing => 'Bare king';
+
+  @override
+  String get lionCaptured => 'The lion was captured';
+
+  @override
+  String get tryRule => 'Try rule';
+
+  @override
+  String get illegalMove => 'Illegal move';
+
+  @override
+  String xPlayedY(String param1, String param2) {
+    return '$param1 played $param2';
+  }
+
+  @override
+  String xIsPlayingY(String param1, String param2) {
+    return '$param1 is playing $param2';
+  }
+
+  @override
+  String xWon(String param) {
+    return '$param won!';
+  }
+
+  @override
+  String xLost(String param) {
+    return '$param lost!';
+  }
+
+  @override
+  String get gameWasDraw => 'Game was a draw!';
+
+  @override
+  String get winnerIsNotYetDecided => 'Winner is not yet decided.';
+
+  @override
+  String get gote => '後手';
+
+  @override
+  String get white => '白方';
+
+  @override
+  String get sente => '先手';
+
+  @override
+  String get black => '黑方';
+
+  @override
+  String get shitate => '下手';
+
+  @override
+  String get uwate => '上手';
 
   @override
   String get randomColor => '隨機選色';
@@ -10578,37 +9833,20 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get createAGame => '開始對局';
 
   @override
-  String get createTheGame => '創建對局';
+  String xIsVictorious(String param) {
+    return '$param勝利';
+  }
 
   @override
-  String get whiteIsVictorious => '白方勝';
+  String youPlayAsX(String param) {
+    return 'You play as $param';
+  }
 
   @override
-  String get blackIsVictorious => '黑方勝';
-
-  @override
-  String get youPlayTheWhitePieces => '您執白棋';
-
-  @override
-  String get youPlayTheBlackPieces => '您執黑棋';
-
-  @override
-  String get itsYourTurn => '該您走！';
+  String get itsYourTurn => '您的回合!';
 
   @override
   String get cheatDetected => '偵測到作弊行為';
-
-  @override
-  String get kingInTheCenter => '王居中';
-
-  @override
-  String get threeChecks => '三次將軍';
-
-  @override
-  String get raceFinished => '競賽結束';
-
-  @override
-  String get variantEnding => '變體終局';
 
   @override
   String get newOpponent => '換個對手';
@@ -10617,13 +9855,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get yourOpponentWantsToPlayANewGameWithYou => '您的對手想和你複賽';
 
   @override
-  String get joinTheGame => '加入棋局';
+  String get joinTheGame => '加入這盤棋';
 
   @override
-  String get whitePlays => '白方走棋';
+  String get registeredJoinTheGame => 'Only registered users can join games from other registered users';
 
   @override
-  String get blackPlays => '黑方走棋';
+  String get outsideYourRating => 'Your rating is outside the allowed range for this game';
+
+  @override
+  String get gamesOutsideYourRatingRange => 'Show games outside your rating range';
+
+  @override
+  String xPlays(String param) {
+    return '$param to play';
+  }
 
   @override
   String get opponentLeftChoices => '對方可能已經離開遊戲。您可以選擇：取勝、和棋或等待對方走棋。';
@@ -10635,34 +9881,33 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get forceDraw => '和棋';
 
   @override
-  String get talkInChat => '在聊天室中請文明一點！';
+  String get talkInChat => '請在聊天室裡文明一點';
+
+  @override
+  String get playersCannotSeeMessagesDuringGame => 'Players cannot see your messages during the game!';
 
   @override
   String get theFirstPersonToComeOnThisUrlWillPlayWithYou => '第一個訪問該網址的人將與您下棋。';
 
   @override
-  String get whiteResigned => '白方認輸';
+  String xResigned(String param) {
+    return '$param resigned';
+  }
 
   @override
-  String get blackResigned => '黑方認輸';
+  String xLeftTheGame(String param) {
+    return '$param left the game';
+  }
 
   @override
-  String get whiteLeftTheGame => '白方棄賽';
+  String xDidntMove(String param) {
+    return '$param didn\'t move';
+  }
 
   @override
-  String get blackLeftTheGame => '黑方棄賽';
-
-  @override
-  String get whiteDidntMove => '白方沒有走棋';
-
-  @override
-  String get blackDidntMove => '黑方沒有走棋';
-
-  @override
-  String get whiteAborted => '白方中止了遊戲';
-
-  @override
-  String get blackAborted => '黑方中止了遊戲';
+  String xPlayedIllegalMove(String param) {
+    return '$param played an illegal move';
+  }
 
   @override
   String get requestAComputerAnalysis => '請求電腦分析';
@@ -10674,10 +9919,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get computerAnalysisAvailable => '電腦分析可用';
 
   @override
-  String get computerAnalysisDisabled => '未啟用電腦分析';
+  String get analysis => '分析棋局';
 
   @override
-  String get analysis => '分析棋局';
+  String get analysisDescription => 'Analyse shogi positions and variations on an interactive shogi board';
 
   @override
   String depthX(String param) {
@@ -10685,19 +9930,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get usingServerAnalysis => '正在使用伺服器分析';
+  String get serverAnalysis => 'Server analysis';
 
   @override
-  String get loadingEngine => '正在載入引擎……';
+  String get usingServerAnalysis => '使用伺服器分析';
 
   @override
-  String get calculatingMoves => '計算著法中...';
-
-  @override
-  String get engineFailed => '加載引擎出錯';
+  String get loadingEngine => '正在載入引擎 ...';
 
   @override
   String get cloudAnalysis => '雲端分析';
+
+  @override
+  String get localAnalysis => 'Local analysis';
 
   @override
   String get goDeeper => '深入分析';
@@ -10712,7 +9957,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get toggleLocalEvaluation => '使用您當地的伺服器分析';
 
   @override
-  String get promoteVariation => '升級變化';
+  String get promoteVariation => '增加變化';
 
   @override
   String get makeMainLine => '將這步棋導入主要流程中';
@@ -10721,34 +9966,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get deleteFromHere => '從這處開始刪除';
 
   @override
-  String get collapseVariations => '隱藏變體';
-
-  @override
-  String get expandVariations => '顯示變體';
-
-  @override
   String get forceVariation => '移除變化';
 
   @override
-  String get copyVariationPgn => '複製變體 PGN';
-
-  @override
-  String get copyMainLinePgn => '複製主線 PGN';
-
-  @override
   String get move => '走棋';
-
-  @override
-  String get variantLoss => '變體判負';
-
-  @override
-  String get variantWin => '變體判勝';
-
-  @override
-  String get insufficientMaterial => '子力不足和局';
-
-  @override
-  String get pawnMove => '走兵';
 
   @override
   String get capture => '吃子';
@@ -10757,22 +9978,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get close => '關閉';
 
   @override
-  String get winning => '贏棋';
-
-  @override
-  String get losing => '輸棋';
-
-  @override
-  String get drawn => '平手';
-
-  @override
   String get unknown => '未知';
-
-  @override
-  String get database => '資料庫';
-
-  @override
-  String get whiteDrawBlack => '白棋獲勝 / 平局 / 黑棋獲勝';
 
   @override
   String averageRatingX(String param) {
@@ -10780,156 +9986,79 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String minRatingX(String param) {
-    return '$param 的最低等級分';
-  }
+  String get noGameFound => '未找到遊戲';
 
   @override
-  String maxRatingX(String param) {
-    return '$param 的最高等級分';
-  }
+  String get pageNotFound => 'Page not found';
 
   @override
-  String get recentGames => '最近的棋局';
+  String get returnToHomepage => 'Return to homepage';
 
   @override
-  String get topGames => '評分最高的棋局';
+  String get kif => 'KIF';
 
   @override
-  String masterDbExplanation(String param1, String param2, String param3) {
-    return '來自$param2到$param3年國際棋聯積分$param1以上的棋手對局棋譜';
-  }
+  String get csa => 'CSA';
 
   @override
-  String get dtzWithRounding => '經過四捨五入的DTZ50\'\'，是基於到下次吃子或兵動的半步數目。';
+  String get importKif => '匯入 .KIF檔案';
 
   @override
-  String get noGameFound => '未找到棋局';
-
-  @override
-  String get maxDepthReached => '已達到最大深度！';
-
-  @override
-  String get maybeIncludeMoreGamesFromThePreferencesMenu => '到偏好設定中加入更多棋局？';
-
-  @override
-  String get openings => '開局';
-
-  @override
-  String get openingExplorer => '開局瀏覽器';
-
-  @override
-  String get openingEndgameExplorer => '開局與終局瀏覽器';
-
-  @override
-  String xOpeningExplorer(String param) {
-    return '$param開局瀏覽器';
-  }
-
-  @override
-  String get playFirstOpeningEndgameExplorerMove => '在開局/殘局瀏覽器走第一步棋';
-
-  @override
-  String get winPreventedBy50MoveRule => '因五十步規則判勝';
-
-  @override
-  String get lossSavedBy50MoveRule => '因 50 步規則判和';
-
-  @override
-  String get winOr50MovesByPriorMistake => '因對方失誤導致的勝勢或五十步和棋';
-
-  @override
-  String get lossOr50MovesByPriorMistake => '因我方失誤導致的敗勢或五十步和棋';
-
-  @override
-  String get unknownDueToRounding => '由於 Syzygy 終局庫中的 DTZ 值可能經過四捨五入，只有在您從上次吃子或進兵之後都完全遵循其推薦的最佳路線，勝負結果才能保證成立。';
-
-  @override
-  String get allSet => '一切就緒！';
-
-  @override
-  String get importPgn => '匯入 PGN';
+  String get importCsa => 'Import CSA';
 
   @override
   String get delete => '刪除';
 
   @override
-  String get deleteThisImportedGame => '刪除此匯入的棋局？';
+  String get deleteThisImportedGame => '刪除這局匯入的棋局?';
 
   @override
   String get replayMode => '重播模式';
 
   @override
-  String get realtimeReplay => '實時';
+  String get realtimeReplay => '根據真實時間重播';
 
   @override
-  String get byCPL => '依據厘兵損失值 (CPL)';
+  String get byCPL => '以CPL重播';
 
   @override
-  String get enable => '啟用';
+  String get bestMoveArrow => '最佳移動的箭頭';
 
   @override
-  String get bestMoveArrow => '最佳著法箭頭';
-
-  @override
-  String get showVariationArrows => '顯示變體箭頭';
-
-  @override
-  String get visualMotifs => '視覺化模式';
-
-  @override
-  String get undefendedPieces => '無保護的棋子';
-
-  @override
-  String get pinnedPieces => '被牽制的棋子';
-
-  @override
-  String get checkableKing => '可將軍的王';
+  String get evaluationGauge => '棋力估計表';
 
   @override
   String get multipleLines => '路線分析線';
 
   @override
-  String get multipleLinesDescription => '設定棋盤上評估線路的數量並移動箭頭';
-
-  @override
-  String get searchTime => '搜尋時間';
-
-  @override
-  String get searchTimeDescription => '設定評估新局面的時間';
-
-  @override
-  String get threads => '執行緒';
-
-  @override
-  String get threadsDescription => '設定此值低於您的 CPU 執行緒數，刻度標記處為安全的選擇';
-
-  @override
-  String get threadsDescriptionMobile => '更多執行緒會消耗更多電量，藉此提升分析能力';
-
-  @override
-  String get cpus => 'CPU 數量';
+  String get cpus => 'CPU數';
 
   @override
   String get memory => '記憶體';
 
   @override
-  String get memoryDescription => '較高的數值可能提升效能';
-
-  @override
   String get infiniteAnalysis => '無限分析';
 
   @override
-  String get removesTheDepthLimit => '取消深度限制，可能會使您的電腦發熱。';
+  String get removesTheDepthLimit => '取消深度限制，使您的電腦發熱。';
 
   @override
-  String get blunder => '漏著';
+  String get blunder => '惡手';
+
+  @override
+  String get blunders => '惡手';
 
   @override
   String get mistake => '錯誤';
 
   @override
+  String get mistakes => '錯誤';
+
+  @override
   String get inaccuracy => '輕微失誤';
+
+  @override
+  String get inaccuracies => '輕微失誤';
 
   @override
   String get moveTimes => '走棋時間';
@@ -10938,57 +10067,37 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get flipBoard => '翻轉棋盤';
 
   @override
-  String get toggleLocalEngine => '啟用本地引擎';
-
-  @override
-  String get engineSettings => '引擎設定';
-
-  @override
-  String get enginesFromStrongestToWeakest => '從最強排到最弱的引擎';
-
-  @override
-  String get illegalPosition => '違規的棋步';
-
-  @override
-  String get threefoldRepetition => '三次重複局面';
-
-  @override
-  String get claimADraw => '要求和棋';
-
-  @override
-  String get drawClaimed => '和棋生效';
-
-  @override
   String get offerDraw => '提出和棋';
+
+  @override
+  String get offerAdjournment => 'Offer adjournment';
+
+  @override
+  String get offerResumption => 'Offer resumption';
+
+  @override
+  String get acceptResumption => 'Accept resumption';
 
   @override
   String get draw => '和棋';
 
   @override
-  String get drawByMutualAgreement => '雙方同意和局';
+  String get gameAdjourned => 'Game was adjourned';
 
   @override
-  String get fiftyMovesWithoutProgress => '50步規則和局';
+  String get gameResumed => 'Game was resumed';
 
   @override
-  String get currentGames => '當前對局';
+  String get currentGames => '現在對局';
 
   @override
-  String joinedX(String param) {
-    return '於 $param 加入';
-  }
-
-  @override
-  String get viewInFullSize => '以全螢幕觀看棋局';
+  String get viewInFullSize => '在整個網頁裡觀看棋局';
 
   @override
   String get logOut => '登出';
 
   @override
   String get signIn => '登入';
-
-  @override
-  String get rememberMe => '保持登入狀態';
 
   @override
   String get youNeedAnAccountToDoThat => '請註冊以完成該操作';
@@ -11006,8 +10115,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get forum => '論壇';
 
   @override
+  String get forumDescription => 'Shogi discussions and feedback about Lishogi development';
+
+  @override
   String xPostedInForumY(String param1, String param2) {
-    return '$param1在主題$param2中發表了回覆';
+    return '$param1發帖：$param2';
   }
 
   @override
@@ -11018,9 +10130,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get friends => '朋友';
-
-  @override
-  String get otherPlayers => '其他玩家';
 
   @override
   String get discussions => '對話';
@@ -11039,9 +10148,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get variants => '變體';
-
-  @override
-  String get variantsDescription => '更多玩法';
 
   @override
   String get timeControl => '時間限制';
@@ -11068,131 +10174,37 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get ratingStats => '評分數據';
 
   @override
-  String get username => '使用者名稱';
+  String get username => '用戶名';
 
   @override
-  String get usernameOrEmail => '使用者名稱或電郵地址';
+  String get usernameOrEmail => '用戶名或電郵地址';
 
   @override
-  String get changeUsername => '更改使用者名稱';
+  String get changeUsername => '更改用戶名';
 
   @override
   String get changeUsernameNotSame => '只能更改字母大小字。例如，將「johndoe」變成「JohnDoe」。';
 
   @override
-  String get changeUsernameDescription => '更改使用者名稱。您最多可以更改一次字母大小寫。';
-
-  @override
-  String get signupUsernameHint => '請選擇一個妥當的使用者名稱。請注意使用者名稱無法再次更改，並且不妥當的名稱會導致帳號被封禁！';
-
-  @override
-  String get signupEmailPromise => '我們只會發送關於您賬號的電子郵件，絕不會泄露您的郵件地址。';
+  String get changeUsernameDescription => '更改用戶名。您最多可以更改一次字母大小寫。';
 
   @override
   String get password => '密碼';
 
   @override
-  String get showPassword => '顯示密碼';
-
-  @override
   String get changePassword => '更改密碼';
 
   @override
-  String get changeEmail => '更改電子郵件';
+  String get changeEmail => '更改電郵地址';
 
   @override
-  String get email => '電子郵件';
+  String get email => '電郵地址';
 
   @override
   String get passwordReset => '重置密碼';
 
   @override
-  String get forgotPassword => '忘記密碼？';
-
-  @override
-  String get error_weakPassword => '此密碼太常見，且很容易被猜到。';
-
-  @override
-  String get error_namePassword => '請不要把密碼設為使用者名稱。';
-
-  @override
-  String get blankedPassword => '你在其他站點使用過相同的密碼，並且這些站點已經失效。為確保你的 Lichess 帳戶安全，你需要設置新密碼。感謝你的理解。';
-
-  @override
-  String get youAreLeavingLichess => '你正要離開 Lichess';
-
-  @override
-  String get neverTypeYourPassword => '不要在其他網站輸入你的 Lichess 密碼！';
-
-  @override
-  String proceedToX(String param) {
-    return '前往 $param';
-  }
-
-  @override
-  String get passwordSuggestion => '不要使用他人建議的密碼，他們會用此密碼盜取你的帳戶。';
-
-  @override
-  String get emailSuggestion => '不要使用他人提供的電子郵件，他們會用它盜取您的帳號。';
-
-  @override
-  String get emailConfirmHelp => '協助電郵確認';
-
-  @override
-  String get emailConfirmNotReceived => '註冊後沒有收到確認郵件？';
-
-  @override
-  String get whatSignupUsername => '你用了什麼使用者名稱註冊？';
-
-  @override
-  String usernameNotFound(String param) {
-    return '找不到使用者名稱 $param。';
-  }
-
-  @override
-  String get usernameCanBeUsedForNewAccount => '你可以使用這個用戶名創建帳戶';
-
-  @override
-  String emailSent(String param) {
-    return '我們向 $param 發送了電子郵件。';
-  }
-
-  @override
-  String get emailCanTakeSomeTime => '可能需要一些時間才能收到。';
-
-  @override
-  String get refreshInboxAfterFiveMinutes => '等待5分鐘並刷新你的收件箱。';
-
-  @override
-  String get checkSpamOrJunkFolder => '如果您沒有收到確認電子郵件，請檢查您的垃圾文件夾。務必';
-
-  @override
-  String sendEmailForAccountVerification(String param) {
-    return '如果您無法找到確認郵件，請給 $param 發送郵件，我們會協助您確認賬戶。';
-  }
-
-  @override
-  String accountConfirmed(String param) {
-    return '使用者 $param 認證成功';
-  }
-
-  @override
-  String accountCanLogin(String param) {
-    return '你可以做為 $param 登入了。';
-  }
-
-  @override
-  String get accountConfirmationEmailNotNeeded => '你不需要確認電子郵件。';
-
-  @override
-  String accountClosed(String param) {
-    return '帳戶 $param 被關閉。';
-  }
-
-  @override
-  String accountRegisteredWithoutEmail(String param) {
-    return '帳戶 $param 未使用電子郵箱註冊。';
-  }
+  String get loginByEmail => 'Log in by email';
 
   @override
   String get rank => '排名';
@@ -11203,19 +10215,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get gamesPlayed => '下過局數';
+  String get gamesPlayed => '盤棋已結束';
 
   @override
-  String get ok => '確認';
+  String get confirm => 'Confirm';
 
   @override
   String get cancel => '取消';
 
   @override
-  String get whiteRanOutOfTime => '白方已經超時了';
+  String get start => 'Start';
 
   @override
-  String get blackRanOutOfTime => '黑方已經超時了';
+  String get timeOut => '時間到';
 
   @override
   String get drawOfferSent => '和棋請求已發送';
@@ -11224,19 +10236,67 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get drawOfferAccepted => '同意和棋';
 
   @override
-  String get whiteOffersDraw => '白方提出和棋';
+  String get drawOfferCanceled => '和棋取消';
 
   @override
-  String get blackOffersDraw => '黑方提出和棋';
+  String get adjournmentOfferSent => 'Adjournment offer sent';
 
   @override
-  String get whiteDeclinesDraw => '白方拒絕和棋';
+  String get adjournmentOfferCanceled => 'Adjournment offer cancelled';
 
   @override
-  String get blackDeclinesDraw => '黑方拒絕和棋';
+  String get adjournmentOfferAccepted => 'Adjournment offer accepted';
+
+  @override
+  String get resumptionOfferSent => 'Resumption offer sent';
+
+  @override
+  String get resumptionOfferCanceled => 'Resumption offer cancelled';
+
+  @override
+  String xOffersDraw(String param) {
+    return '$param offers draw';
+  }
+
+  @override
+  String xDeclinesDraw(String param) {
+    return '$param declines draw';
+  }
 
   @override
   String get yourOpponentOffersADraw => '您的對手提出和棋';
+
+  @override
+  String xOffersAdjournment(String param) {
+    return '$param offers adjournment';
+  }
+
+  @override
+  String xDeclinesAdjournment(String param) {
+    return '$param declines adjournment';
+  }
+
+  @override
+  String get yourOpponentOffersAnAdjournment => 'Your opponent offers an adjournment';
+
+  @override
+  String xOffersResumption(String param) {
+    return '$param proposes resumption';
+  }
+
+  @override
+  String xDeclinesResumption(String param) {
+    return '$param declines resumption';
+  }
+
+  @override
+  String get yourOpponentProposesResumption => 'Your opponent proposes resumption';
+
+  @override
+  String get makeASealedMove => 'Make a move, that will be played after the game is resumed';
+
+  @override
+  String get waitingForASealedMove => 'Waiting for the opponent to make a sealed move';
 
   @override
   String get accept => '接受';
@@ -11254,40 +10314,78 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get finished => '已結束';
 
   @override
+  String finishesX(String param) {
+    return '$param 後結束';
+  }
+
+  @override
   String get abortGame => '中止本局';
 
   @override
   String get gameAborted => '棋局已中止';
 
   @override
+  String get rules => 'Rules';
+
+  @override
   String get standard => '標準';
 
   @override
-  String get customPosition => '自定義局面';
+  String get minishogi => 'Minishogi';
+
+  @override
+  String get chushogi => 'Chushogi';
+
+  @override
+  String get annanshogi => 'Annanshogi';
+
+  @override
+  String get kyotoshogi => 'Kyotoshogi';
+
+  @override
+  String get checkshogi => 'Checkshogi';
+
+  @override
+  String get dobutsu => 'Dobutsu';
+
+  @override
+  String get standardDescription => 'Standard rules of shogi';
+
+  @override
+  String get minishogiDescription => 'Same rules as standard shogi, but played on a smaller 5x5 board';
+
+  @override
+  String get chushogiDescription => 'The most popular historical variant of shogi played on a 12x12 board';
+
+  @override
+  String get kyotoshogiDescription => 'Modern variant of shogi with alternating unique promotions on a 5x5 board';
+
+  @override
+  String get annanshogiDescription => 'Variant similar to standard shogi, where pieces move like friendly pieces behind them';
+
+  @override
+  String get checkshogiDescription => 'Just like standard shogi, but first to check opponent\'s king wins';
+
+  @override
+  String get dobutsuDescription => 'A beginner-friendly shogi variant on a very small board';
 
   @override
   String get unlimited => '無限';
 
   @override
-  String get unlimitedDescription => '注意時間分配';
-
-  @override
   String get mode => '模式';
 
   @override
-  String get casual => '休閒';
+  String get casual => '非定級';
 
   @override
-  String get rated => '排位賽';
+  String get rated => '積分';
 
   @override
-  String get casualTournament => '休閒';
+  String get casualTournament => '非定级';
 
   @override
-  String get ratedTournament => '排位';
-
-  @override
-  String get thisGameIsRated => '此對局是排位賽';
+  String get ratedTournament => '積分';
 
   @override
   String get rematch => '重賽';
@@ -11305,9 +10403,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get rematchOfferDeclined => '重賽請求被拒絕';
 
   @override
-  String get cancelRematchOffer => '取消重賽請求';
-
-  @override
   String get viewRematch => '觀看重賽';
 
   @override
@@ -11320,16 +10415,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get inbox => '收件箱';
 
   @override
+  String get streamerManager => 'Streamer manager';
+
+  @override
+  String get coachManager => '教練管理';
+
+  @override
   String get chatRoom => '聊天室';
 
   @override
   String get loginToChat => '登入以聊天';
 
   @override
-  String get youHaveBeenTimedOut => '您已被禁言';
-
-  @override
-  String get spectatorRoom => '觀眾室';
+  String get youHaveBeenTimedOut => '由於時間原因您不能發言';
 
   @override
   String get composeMessage => '寫信息';
@@ -11344,52 +10442,40 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get incrementInSeconds => '增加秒數';
 
   @override
-  String get freeOnlineChess => '免費線上西洋棋';
+  String get byoyomiInSeconds => '秒讀';
+
+  @override
+  String get numberOfPeriods => '考慮時間';
+
+  @override
+  String get freeOnlineShogi => '免費線上將棋';
 
   @override
   String get exportGames => '導出棋局';
 
   @override
-  String get ratingFilter => '分數篩選';
+  String get export => '會出';
 
   @override
-  String get thisAccountViolatedTos => '此帳號違反了Lichess的使用規定';
+  String get ratingRange => '對方級別範圍';
 
   @override
-  String get openingExplorerAndTablebase => '開局瀏覽器 & 總局資料庫';
-
-  @override
-  String get takeback => '悔棋';
+  String get thisAccountViolatedTos => '此帳號違反了Lishogi的使用規定';
 
   @override
   String get proposeATakeback => '請求悔棋';
 
   @override
-  String get whiteProposesTakeback => '白方提議悔棋';
-
-  @override
-  String get blackProposesTakeback => '黑方提議悔棋';
-
-  @override
   String get takebackPropositionSent => '悔棋請求已發送';
 
   @override
-  String get whiteDeclinesTakeback => '白方拒絕悔棋';
+  String get takebackPropositionDeclined => '悔棋請求被拒絕';
 
   @override
-  String get blackDeclinesTakeback => '黑方拒絕悔棋';
+  String get takebackPropositionAccepted => '同意悔棋';
 
   @override
-  String get whiteAcceptsTakeback => '白方同意悔棋';
-
-  @override
-  String get blackAcceptsTakeback => '黑方同意悔棋';
-
-  @override
-  String get whiteCancelsTakeback => '白方取消悔棋';
-
-  @override
-  String get blackCancelsTakeback => '黑方取消悔棋';
+  String get takebackPropositionCanceled => '悔棋請求已取消';
 
   @override
   String get yourOpponentProposesATakeback => '對手請求悔棋';
@@ -11401,7 +10487,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get tournament => '錦標賽';
 
   @override
+  String get tournamentLeaderboard => '錦標賽排行榜';
+
+  @override
   String get tournaments => '錦標賽';
+
+  @override
+  String get myTournaments => 'My tournaments';
 
   @override
   String get tournamentPoints => '錦標賽得分';
@@ -11411,9 +10503,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get backToTournament => '返回錦標賽主頁';
-
-  @override
-  String get noDrawBeforeSwissLimit => '在積分循環制錦標賽中，在下三十步棋前無法和局。';
 
   @override
   String get thematic => '特殊開局';
@@ -11462,7 +10551,15 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get backToGame => '返回棋局';
 
   @override
-  String get siteDescription => '界面清新的免費線上國際象棋平台。不用註冊，沒有廣告，無需插件。快來與電腦、朋友和陌生人一起對戰吧！';
+  String get siteDescription => '免費的線上將棋平台。用簡單的界面開始對局。毋須註冊，沒有廣告，也不需要任何插件。和電腦、朋友或是隨機對手來上一局！';
+
+  @override
+  String get shogiDescription => '將棋，是一種兩人戰略棋盤遊戲，在日本已有數百年曆史。由於它與西方國際象棋遊戲相似，它通常被稱為“日本像棋”，但其獨特的規則使其本身成為一種獨特的遊戲。';
+
+  @override
+  String learnShogiHereX(String param) {
+    return '如果您不熟悉將棋規則，請查看 - $param。';
+  }
 
   @override
   String xJoinedTeamY(String param1, String param2) {
@@ -11473,9 +10570,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String xCreatedTeamY(String param1, String param2) {
     return '$param1組建$param2隊';
   }
-
-  @override
-  String get startedStreaming => '開始直播';
 
   @override
   String xStartedStreaming(String param) {
@@ -11504,22 +10598,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get leaderboard => '排行榜';
 
   @override
-  String get gameAsGIF => '保存棋局為 GIF';
+  String get leaderboards => 'Leaderboards';
 
   @override
-  String get playerNames => '對手名字';
+  String get bestPlayersInVariousCategories => '各類別的最佳棋手';
 
   @override
-  String get moveAnnotations => '着法評註';
+  String topXPlayersInY(String param1, String param2) {
+    return '首 $param1 $param2最佳棋手，按評分排序';
+  }
 
   @override
-  String get pasteTheFenStringHere => '在此處貼上 FEN 棋譜';
+  String get pasteTheKifCsaStringHere => '將 KIF 或是 CSA 棋譜在這裡貼上';
 
   @override
-  String get pasteThePgnStringHere => '在此處貼上 PGN 棋譜';
-
-  @override
-  String get orUploadPgnFile => '或者上傳一個PGN文件';
+  String get fromPosition => '自定義局面';
 
   @override
   String get continueFromHere => '從此處繼續';
@@ -11531,13 +10624,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get importGame => '導入棋局';
 
   @override
-  String get importGameExplanation => '貼上PGN棋譜後可以重播棋局，使用電腦分析、對局聊天室及取得此棋局的分享連結。';
+  String get importCategory => 'Import';
 
   @override
-  String get importGameDataPrivacyWarning => '此為公開 PGN。若要導入私人棋局，請使用研究。';
+  String get importedGame => '已會入遊戲。';
 
   @override
-  String get thisIsAChessCaptcha => '此為西洋棋驗證碼。';
+  String importedByX(String param) {
+    return 'Imported by $param';
+  }
+
+  @override
+  String get importGameKifCsaExplanation => '貼上對局的 KIF 或是 CSA 棋譜可以進行棋局瀏覽、電腦分析、棋局聊天室與分享的連結。';
+
+  @override
+  String get thisIsAShogiCaptcha => 'This is a shogi CAPTCHA.';
 
   @override
   String get clickOnTheBoardToMakeYourMove => '點擊棋盤走棋以證明您是人類。';
@@ -11546,13 +10647,12 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get captcha_fail => '請完成驗證。';
 
   @override
-  String get notACheckmate => '沒有將死';
+  String get notACheckmate => '沒有詰';
 
   @override
-  String get whiteCheckmatesInOneMove => '白方一步將死';
-
-  @override
-  String get blackCheckmatesInOneMove => '黑方一步棋將死對手';
+  String xCheckmatesInOneMove(String param) {
+    return '$param to checkmate in one move';
+  }
 
   @override
   String get retry => '重試';
@@ -11561,7 +10661,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get reconnecting => '重新連接中';
 
   @override
-  String get noNetwork => '離線';
+  String get noFriendsOnline => '沒有好友在線';
 
   @override
   String get favoriteOpponents => '最喜歡的對手';
@@ -11573,17 +10673,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get following => '已關注';
 
   @override
+  String get followers => 'Followers';
+
+  @override
+  String get allYouFollow => 'All players you follow';
+
+  @override
   String get unfollow => '取消關注';
-
-  @override
-  String followX(String param) {
-    return '追蹤$param';
-  }
-
-  @override
-  String unfollowX(String param) {
-    return '取消追蹤$param';
-  }
 
   @override
   String get block => '加入黑名單';
@@ -11595,12 +10691,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get unblock => '移除出黑名單';
 
   @override
+  String get thanksForReport => 'Thanks for the report';
+
+  @override
+  String get reportedSomeoneBanned => 'Someone you reported was banned';
+
+  @override
+  String get moderatorsReportReview => 'The moderators will review it very soon, and take appropriate action.';
+
+  @override
+  String get blockSuggestions => 'In the meantime, you can block this user:';
+
+  @override
   String xStartedFollowingY(String param1, String param2) {
     return '$param1開始關注$param2';
   }
-
-  @override
-  String get less => '收起';
 
   @override
   String get more => '更多';
@@ -11614,6 +10719,15 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String get challengeToPlay => '挑戰';
+
+  @override
+  String get viewChallenge => 'View challenge';
+
+  @override
+  String get noChallenges => 'No challenges';
+
+  @override
   String get player => '棋手';
 
   @override
@@ -11623,19 +10737,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get graph => '圖表';
 
   @override
-  String get required => '必填項目。';
-
-  @override
   String get openTournaments => '公開錦標賽';
 
   @override
   String get duration => '持續時間';
 
   @override
-  String get winner => '贏家';
+  String get winner => '勝利者';
 
   @override
-  String get standings => '排行榜';
+  String get standing => '名次';
 
   @override
   String get createANewTournament => '建立新的錦標賽';
@@ -11647,7 +10758,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get conditionOfEntry => '加入限制:';
 
   @override
-  String get advancedSettings => '進階設定';
+  String get advancedSettings => '高級設定';
 
   @override
   String get safeTournamentName => '幫錦標賽挑選一個適合的名字';
@@ -11656,13 +10767,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get inappropriateNameWarning => '即便只是一點點的違規都有可能導致您的帳號被封鎖。';
 
   @override
-  String get emptyTournamentName => '若不填入錦標賽的名稱，將會用一位著名的棋手名字來做為錦標賽名稱。';
+  String get emptyTournamentAnimalName => 'Leave empty to name the tournament after a random animal.';
 
   @override
   String get makePrivateTournament => '把錦標賽設定為私人，並設定密碼來限制進入。';
 
   @override
   String get join => '加入';
+
+  @override
+  String get askToJoin => 'Ask to join';
+
+  @override
+  String get waitingForApproval => 'Waiting for approval';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get denied => 'Denied';
 
   @override
   String get withdraw => '離開';
@@ -11677,7 +10800,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get losses => '負';
 
   @override
-  String get startingIn => '開始於';
+  String get tournamentPairingsAreNowClosed => '此錦標賽的對手配對已結束。';
 
   @override
   String standByX(String param) {
@@ -11685,16 +10808,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get pause => '暫停';
-
-  @override
-  String get resume => '繼續';
+  String get waitingForPlayersToPair => 'Waiting for more players to start pairing...';
 
   @override
   String get youArePlaying => '等待對手中';
 
   @override
   String get winRate => '勝率';
+
+  @override
+  String get berserkRate => '快棋率';
 
   @override
   String get performance => '表現';
@@ -11706,13 +10829,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get movesPlayed => '步數';
 
   @override
-  String get whiteWins => '白方獲勝';
-
-  @override
-  String get blackWins => '黑方獲勝';
-
-  @override
-  String get drawRate => '和棋率';
+  String xWins(String param) {
+    return '$param wins';
+  }
 
   @override
   String get draws => '和棋';
@@ -11724,21 +10843,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get boardEditor => '棋盤編輯器';
 
   @override
-  String get setTheBoard => '設定版型';
+  String get editorDescription => 'Load shogi positions or create your own shogi position on a shogi board editor';
 
   @override
-  String get popularOpenings => '使用率最高的開局';
+  String get handicaps => '讓子：';
 
   @override
-  String get endgamePositions => '殘局局面';
-
-  @override
-  String chess960StartPosition(String param) {
-    return '960棋局開局位置: $param';
-  }
-
-  @override
-  String get randomChess960Position => '隨機 Chess960 局面';
+  String get handicap => '讓子';
 
   @override
   String get startPosition => '初始佈局';
@@ -11747,7 +10858,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get clearBoard => '清空棋盤';
 
   @override
-  String get loadPosition => '載入佈局';
+  String fillXHand(String param) {
+    return 'Fill hand of $param';
+  }
 
   @override
   String get isPrivate => '私人';
@@ -11758,17 +10871,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String profileCompletion(String param) {
-    return '個人檔案完成度:$param';
+  String gameCompletionRate(String param) {
+    return '棋局完成率：$param';
   }
-
-  @override
-  String xRating(String param) {
-    return '$param評分';
-  }
-
-  @override
-  String get ifNoneLeaveEmpty => '如果沒有，請留空';
 
   @override
   String get profile => '資料';
@@ -11777,52 +10882,60 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get editProfile => '編輯資料';
 
   @override
-  String get realName => '真實名稱';
+  String get firstName => '名';
 
   @override
-  String get setFlair => '設置你的身分';
-
-  @override
-  String get flair => '身分';
-
-  @override
-  String get youCanHideFlair => '你可以在設定中隱藏使用者身分。';
+  String get lastName => '姓';
 
   @override
   String get biography => '個人簡介';
 
   @override
-  String get countryRegion => '國家或地區';
-
-  @override
-  String get thankYou => '謝謝！';
+  String get country => '國家';
 
   @override
   String get socialMediaLinks => '官方社群連結';
 
   @override
-  String get oneUrlPerLine => '每行一個網址';
+  String get watchLishogiTV => '觀看Lishogi TV';
 
   @override
-  String get inlineNotation => '棋譜集中顯示';
+  String get watchLishogiTVDescription => 'Sit back, relax, and watch the best Lishogi players compete on Lishogi TV';
 
   @override
-  String get makeAStudy => '為了安全保管和分享，考慮創建一項研討.';
-
-  @override
-  String get previouslyOnLichessTV => '過去的Lichess TV直播';
+  String get previouslyOnLishogiTV => '過去的Lishogi TV對局';
 
   @override
   String get onlinePlayers => '在線棋手';
 
   @override
+  String get onlineBots => 'Online bots';
+
+  @override
   String get activePlayers => '活躍棋手';
 
   @override
-  String get bewareTheGameIsRatedButHasNoClock => '注意，這棋局是排位賽，但是不計時！';
+  String get bewareTheGameIsRatedButHasNoClock => '注意，這盤棋是計分的，但是沒有計時！';
+
+  @override
+  String get goodMove => '好棋';
+
+  @override
+  String get brilliantMove => 'Brilliant move';
+
+  @override
+  String get bestMove => '最佳着法！';
 
   @override
   String get success => '大功告成！';
+
+  @override
+  String get thankYou => '謝謝！';
+
+  @override
+  String fromGameLink(String param) {
+    return '來自對局 $param';
+  }
 
   @override
   String get automaticallyProceedToNextGameAfterMoving => '移动棋子后自动进入下一盘棋';
@@ -11831,22 +10944,22 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get autoSwitch => '自动更换';
 
   @override
-  String get puzzles => '謎題';
+  String get puzzles => '題目';
 
   @override
-  String get onlineBots => '線上機器人';
+  String get reportPuzzle => 'Report puzzle';
 
   @override
-  String get name => '名稱';
+  String get reportPuzzleReason => 'Why should the puzzle be removed?';
+
+  @override
+  String get tournamentWinners => '比赛赢家';
+
+  @override
+  String get name => '名';
 
   @override
   String get description => '描述';
-
-  @override
-  String get descPrivate => '內部簡介';
-
-  @override
-  String get descPrivateHelp => '僅團隊成員可見，設置後將覆蓋公開簡介為團隊成員展示。';
 
   @override
   String get no => '否';
@@ -11855,19 +10968,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get yes => '是';
 
   @override
-  String get website => '網頁版';
-
-  @override
-  String get mobile => '行動裝置';
-
-  @override
   String get help => '幫助：';
 
   @override
-  String get createANewTopic => '新話題';
+  String get createANewTopic => '新话题';
 
   @override
-  String get topics => '話題';
+  String get yourTeamBoards => 'Your team boards';
+
+  @override
+  String get topics => '话题';
 
   @override
   String get posts => '貼文';
@@ -11876,104 +10986,83 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get lastPost => '最近貼文';
 
   @override
-  String get views => '瀏覽';
+  String get replies => '回复';
 
   @override
-  String get replies => '回覆';
+  String get replyToThisTopic => '回复此话题';
 
   @override
-  String get replyToThisTopic => '回覆此話題';
+  String get reply => '回复';
 
   @override
-  String get reply => '回覆';
+  String get message => '信息';
 
   @override
-  String get reopen => '重新打開';
+  String xIsTyping(String param) {
+    return '$param is typing...';
+  }
 
   @override
-  String get quote => '引用';
+  String get createTheTopic => '创建话题';
 
   @override
-  String get postEdited => '已修改';
+  String get reportAUser => '举报用户';
 
   @override
-  String get message => '訊息';
-
-  @override
-  String get createTheTopic => '建立話題';
-
-  @override
-  String get reportAUser => '舉報使用者';
-
-  @override
-  String get user => '使用者';
+  String get user => '用户';
 
   @override
   String get reason => '原因';
 
   @override
+  String get whatIsIheMatter => '举报原因？';
+
+  @override
   String get cheat => '作弊';
 
   @override
-  String get troll => '搗亂';
+  String get insult => '侮辱';
+
+  @override
+  String get troll => '钓鱼';
 
   @override
   String get other => '其他';
 
   @override
-  String get reportCheatBoostHelp => '請詳細說明你舉報此使用者的具體原因並貼上遊戲連結。「他作弊」等簡短說明是不被接受的。';
+  String get reportDescriptionHelp => '附上游戏的网址解释该用户的行为问题';
 
   @override
-  String get reportUsernameHelp => '請詳細說明你舉報此使用者的具體原因。若必要請解釋其名詞的歷史意義、網路用語、或是此使用者名稱如何指桑罵槐。「他的使用者名稱不妥」等簡短說明是不被接受的。';
-
-  @override
-  String get processReportFasterInEnglish => '使用英文撰寫報告可以加快我們處理時長。';
+  String get error_provideOneCheatedGameLink => '請提供至少一局作弊棋局的連結。';
 
   @override
   String by(String param) {
-    return '作者：$param';
+    return '$param作';
   }
 
   @override
-  String importedByX(String param) {
-    return '由$param導入';
-  }
+  String get thisTopicIsNowClosed => '本话题已关闭。';
 
   @override
-  String get thisTopicIsNowClosed => '此話題已關閉';
+  String get notes => '筆記';
 
   @override
-  String get blog => '部落格';
+  String get typePrivateNotesHere => '在此輸入私人筆記';
 
   @override
-  String get notes => '備註';
+  String get writeAPrivateNoteAboutThisUser => 'Write a private note about this user';
 
   @override
-  String get typePrivateNotesHere => '在此輸入私人備註';
+  String get noNoteYet => 'No note yet';
 
   @override
-  String get writeAPrivateNoteAboutThisUser => '備註用戶資訊';
-
-  @override
-  String get noNoteYet => '尚無備註';
-
-  @override
-  String get invalidUsernameOrPassword => '使用者名稱或密碼錯誤';
+  String get invalidUsernameOrPassword => '用户名或密碼錯誤';
 
   @override
   String get incorrectPassword => '舊密碼錯誤';
 
   @override
   String get invalidAuthenticationCode => '驗證碼無效';
-
-  @override
-  String get clearField => '清除字段';
-
-  @override
-  String get orSeparator => '或';
-
-  @override
-  String get logInByEmail => '用電子郵件登錄';
 
   @override
   String get emailMeALink => '通過電郵發送連結給我';
@@ -11988,34 +11077,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get newPasswordAgain => '重複新密碼';
 
   @override
-  String get newPasswordsDontMatch => '新密碼不符合';
-
-  @override
-  String get newPasswordStrength => '密碼強度';
-
-  @override
   String get clockInitialTime => '棋鐘起始時間';
 
   @override
   String get clockIncrement => '加秒';
 
   @override
+  String get clockByoyomi => '秒讀';
+
+  @override
   String get privacy => '隱私';
 
   @override
-  String get privacyPolicy => '隱私條款';
+  String get letOtherPlayersFollowYou => '允许其他玩家关注';
 
   @override
-  String get letOtherPlayersFollowYou => '允許其他玩家關注';
-
-  @override
-  String get letOtherPlayersChallengeYou => '允許其他玩家發起挑戰';
+  String get letOtherPlayersChallengeYou => '允许其他玩家挑战';
 
   @override
   String get letOtherPlayersInviteYouToStudy => '允許其他棋手邀請你參加研討';
 
   @override
-  String get sound => '音效';
+  String get sound => '聲音';
 
   @override
   String get none => '無';
@@ -12030,13 +11113,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get slow => '慢';
 
   @override
+  String get compact => 'Compact';
+
+  @override
   String get insideTheBoard => '棋盤內';
 
   @override
   String get outsideTheBoard => '棋盤外';
 
   @override
-  String get allSquaresOfTheBoard => '包括所有棋盤內的格子';
+  String get edgeOfTheBoard => '盤面邊緣';
 
   @override
   String get onSlowGames => '慢棋時';
@@ -12049,14 +11135,25 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String xCompetesInY(String param1, String param2) {
-    return '$param1在$param2參加';
+    return '$param1参加$param2';
   }
 
   @override
-  String get victory => '勝利';
+  String get victory => '成功！';
+
+  @override
+  String get youWon => 'You won';
 
   @override
   String get defeat => '戰敗';
+
+  @override
+  String get youLost => 'You lost';
+
+  @override
+  String xVsY(String param1, String param2) {
+    return '$param1 vs $param2';
+  }
 
   @override
   String victoryVsYInZ(String param1, String param2, String param3) {
@@ -12070,50 +11167,53 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String drawVsYInZ(String param1, String param2, String param3) {
-    return '$param1在$param3模式下和$param2和棋';
+    return '$param1在$param3模式下和$param2平手';
   }
 
   @override
-  String get timeline => '時間軸';
+  String get timeline => '时间线';
 
   @override
-  String get starting => '起始時間：';
+  String get starting => '开始时间：';
 
   @override
-  String get allInformationIsPublicAndOptional => '所有資料為公開並且可被隱藏。';
+  String get ending => 'Ending:';
 
   @override
-  String get biographyDescription => '給一個自我介紹，例如興趣或您喜愛的選手等';
+  String get allInformationIsPublicAndOptional => '所有資料是公開的，同時是可選的。';
 
   @override
-  String get listBlockedPlayers => '顯示黑名單';
+  String get biographyDescription => 'Talk about yourself, your interests, what you like in shogi, your favourite openings, players, ...';
 
   @override
-  String get human => '人類';
+  String get listBlockedPlayers => '显示黑名单用户列表';
 
   @override
-  String get computer => '電腦';
+  String get human => '人类';
+
+  @override
+  String get bots => 'Bots';
+
+  @override
+  String get computer => '电脑';
 
   @override
   String get side => '方';
 
   @override
-  String get clock => '棋鐘';
+  String get clock => '鐘';
 
   @override
-  String get opponent => '對手';
+  String get opponent => '对手';
 
   @override
-  String get learnMenu => '學習';
+  String get learnMenu => '學棋';
 
   @override
   String get studyMenu => '研究';
 
   @override
-  String get practice => '練習';
-
-  @override
-  String get community => '社群';
+  String get community => '社區';
 
   @override
   String get tools => '工具';
@@ -12122,72 +11222,40 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get increment => '加秒';
 
   @override
-  String get error_unknown => '無效值';
+  String get byoyomi => '秒讀';
 
   @override
-  String get error_required => '本項必填';
+  String get periods => '考慮時間';
 
   @override
-  String get error_email => '無效電子郵件';
+  String get error_required => '本项必填';
 
   @override
-  String get error_email_acceptable => '該電子郵件地址無效。請重新檢查後重試。';
+  String get error_email => '电邮地址无效';
 
   @override
-  String get error_email_unique => '電子郵件地址無效或已被使用';
+  String get error_email_acceptable => '不接受此电邮地址';
 
   @override
-  String get error_email_different => '這已經是您的電子郵件地址';
+  String get error_email_unique => '电邮地址已被使用';
 
   @override
-  String error_minLength(String param) {
-    return '至少包含 $param 個字元';
-  }
-
-  @override
-  String error_maxLength(String param) {
-    return '最多包含 $param 個字元';
-  }
-
-  @override
-  String error_min(String param) {
-    return '最少包含 $param 個字符';
-  }
-
-  @override
-  String error_max(String param) {
-    return '最多不能超過 $param';
-  }
+  String get error_email_different => '這已經是您的電郵地址';
 
   @override
   String ifRatingIsPlusMinusX(String param) {
-    return '允許評級範圍±$param';
+    return '允许评级范围±$param';
   }
-
-  @override
-  String get ifRegistered => '已登入者';
-
-  @override
-  String get onlyExistingConversations => '僅目前對話';
 
   @override
   String get onlyFriends => '只允許好友';
 
   @override
-  String get menu => '選單';
-
-  @override
-  String get castling => '王車易位';
-
-  @override
-  String get whiteCastlingKingside => '白方短易位';
-
-  @override
-  String get blackCastlingKingside => '黑方短易位';
+  String get menu => '菜单';
 
   @override
   String tpTimeSpentPlaying(String param) {
-    return '花在下棋上的時間：$param';
+    return '花在下棋上的时间：$param';
   }
 
   @override
@@ -12195,26 +11263,17 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String tpTimeSpentOnTV(String param) {
-    return '花在Lichess TV的時間：$param';
+    return '花在Lishogi TV觀看直播的時間：$param';
   }
 
   @override
   String get watch => '觀看';
 
   @override
-  String get videoLibrary => '影片庫';
-
-  @override
   String get streamersMenu => '實況主';
 
   @override
-  String get mobileApp => '行動應用程式';
-
-  @override
   String get webmasters => '網站管理員';
-
-  @override
-  String get about => '關於';
 
   @override
   String aboutX(String param) {
@@ -12222,8 +11281,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String xIsAFreeYLibreOpenSourceChessServer(String param1, String param2) {
-    return '$param1是一個完全免費($param2)、開放性、無廣告、並且開源的網站';
+  String xIsAFreeYLibreOpenSourceShogiServer(String param1, String param2) {
+    return '$param1 is a free ($param2), libre, no-ads, open source shogi server.';
   }
 
   @override
@@ -12236,173 +11295,157 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get termsOfService => '服務條款';
 
   @override
-  String get titleVerification => '認證頭銜';
-
-  @override
   String get sourceCode => '原始碼';
 
   @override
   String get simultaneousExhibitions => '車輪戰';
 
   @override
+  String xSimul(String param) {
+    return '$param simul';
+  }
+
+  @override
+  String get simulComplete => 'Simul complete';
+
+  @override
+  String get backToSimul => 'Back to simul';
+
+  @override
   String get host => '主持';
 
   @override
   String hostColorX(String param) {
-    return '主持人所使用旗子顏色：$param';
+    return '主持者使用旗子顏色:$param';
   }
 
   @override
-  String get yourPendingSimuls => '正在載入比賽';
+  String get createdSimuls => '最近开始的同步赛';
 
   @override
-  String get createdSimuls => '觀看最近開始的車輪戰';
+  String get hostANewSimul => '主持新同步赛';
 
   @override
-  String get hostANewSimul => '主持車輪戰';
+  String get yourPendingSimuls => 'Your pending simuls';
 
   @override
-  String get signUpToHostOrJoinASimul => '註冊以舉辦或參與車輪戰';
-
-  @override
-  String get noSimulFound => '找不到該車輪戰';
+  String get noSimulFound => '找不到该同步赛';
 
   @override
   String get noSimulExplanation => '此車輪戰不存在。';
 
   @override
-  String get returnToSimulHomepage => '返回車輪戰首頁';
+  String get returnToSimulHomepage => '返回表演赛主页';
 
   @override
   String get aboutSimul => '車輪戰涉及到一個人同時和幾位棋手下棋。';
 
   @override
-  String get aboutSimulImage => '在50位對手中，費雪贏了47局、和了2局、並輸了1局。';
+  String get aboutSimulImage => '在50个对手中，菲舍尔赢了47局，和了2局，输了1局。';
 
   @override
-  String get aboutSimulRealLife => '這種賽制來自於真實的國際賽事。 在現實中，這涉及到主持人在棋局與棋局之間來回走棋。';
+  String get aboutSimulRealLife => '这个概念来自真实的国际赛事。 在现实中，这涉及到主持在桌与桌之间来回穿梭走棋。';
 
   @override
-  String get aboutSimulRules => '當車輪賽開始時，每個玩家都會與主持人對奕，主持人持白。當所有對局結束表示車輪賽也一併結束。';
+  String get aboutSimulRules => '当表演赛开始的时候， 每个玩家都与主持开始对弈， 而主持用白方。 当所有的对局都结束时，表演赛就结束了。';
 
   @override
-  String get aboutSimulSettings => '車輪賽事較為非正式的賽制。重賽、悔棋、以及加時功能皆會被禁用。';
+  String get aboutSimulSettings => '表演赛总是不定级的。 复赛、悔棋和\"加时\"功能将被禁用。';
 
   @override
-  String get create => '建立';
+  String get whenCreateSimul => '當您創建車輪戰時，您要同時跟幾個棋手一起下棋。';
 
   @override
-  String get creatingASimul => '發起車輪戰，讓您同時與多名棋手對弈。';
+  String get simulVariantsHint => '如果您选择几个变体，每个玩家都要选择下哪一种。';
 
   @override
-  String get simulVariantsHint => '如果您選擇多個變體，每個玩家可以選擇自己所好的變體。';
-
-  @override
-  String get simulClockHint => '費雪棋鐘設定。棋手越多，您所需的時間可能就越多。';
+  String get simulClockHint => '菲舍爾時鐘設定。棋手越多，您需要的時間可能就越多。';
 
   @override
   String get simulAddExtraTime => '您可以給您的時鍾多加點時間以幫助您應對車輪戰。';
 
   @override
-  String get simulAddExtraTimePerPlayer => '每有一個玩家加入車輪戰，您棋鐘的初始時間都將增加。';
+  String get simulHostExtraTime => '主持人的额外时间';
 
   @override
-  String get simulHostExtraTimePerPlayer => '於每位玩家加入後棋鐘增加的額外時間';
+  String get numberOfByoyomiPeriods => 'Number of byoyomi periods';
 
   @override
-  String get lichessTournaments => 'Lichess 錦標賽';
+  String get hostColorForEachGame => 'Host colour for each game';
 
   @override
-  String get tournamentFAQ => '競技場錦標賽常見問題';
+  String get onlyMembersOfTeam => 'Only members of team';
 
   @override
-  String get timeBeforeTournamentStarts => '錦標賽準備時間';
+  String get noRestriction => 'No Restriction';
 
   @override
-  String get averageCentipawnLoss => '平均厘兵損失';
+  String get estimatedStart => 'Estimated start time';
 
   @override
-  String get accuracy => '精準度';
+  String get simulDescription => '同步描述';
 
   @override
-  String get keyboardShortcuts => '快捷鍵';
+  String get anythingTellParticipants => '有什麼想對參與者說的話嗎？';
 
   @override
-  String get keyMoveBackwardOrForward => '後退/前進';
+  String get lishogiTournaments => 'Lishogi 錦標賽';
 
   @override
-  String get keyGoToStartOrEnd => '跳轉到開始/結束';
+  String get tournamentShields => '錦標賽徽章';
 
   @override
-  String get keyCycleSelectedVariation => '循環已選取的變體';
+  String get averageCentipawnLoss => '平均厘兵损失';
 
   @override
-  String get keyShowOrHideComments => '顯示/隱藏評論';
+  String get keyboardShortcuts => '快捷键';
 
   @override
-  String get keyEnterOrExitVariation => '進入/退出變體';
+  String get keyMoveBackwardOrForward => '后退/前进';
 
   @override
-  String get keyPreviousBranch => '上一個分支';
+  String get keyGoToStartOrEnd => '跳到开始/结束';
 
   @override
-  String get keyNextBranch => '下一個分支';
+  String get keyShowOrHideComments => '显示/隐藏评论';
 
   @override
-  String get toggleVariationArrows => '顯示變體箭頭';
+  String get keyEnterOrExitVariation => '进入/退出变体';
 
   @override
-  String get cyclePreviousOrNextVariation => '循環上一個/下一個變體';
+  String get newTournament => '新比赛';
 
   @override
-  String get toggleGlyphAnnotations => '顯示圖形標註';
+  String get tournamentHomeTitle => '將棋錦標賽設有各種時間控制和變體';
 
   @override
-  String get togglePositionAnnotations => '顯示位置標註';
+  String get tournamentHomeDescription => 'Play fast-paced shogi tournaments! Join an official scheduled tournament, or create your own. Bullet, Blitz, Classical and more options available for endless shogi fun.';
 
   @override
-  String get toggleObservationAnnotations => '切換觀戰';
+  String get tournamentNotFound => '找不到该比赛';
 
   @override
-  String get variationArrowsInfo => '變體箭頭讓你不需棋步列表導航';
+  String get tournamentDoesNotExist => '沒有這個比賽。';
 
   @override
-  String get playSelectedMove => '走已選取的棋步';
+  String get tournamentMayHaveBeenCanceled => '它可能已被取消，假如所有的对手在比赛开始之前离开。';
 
   @override
-  String get newTournament => '新比賽';
+  String get returnToTournamentsHomepage => '返回比赛主页';
 
   @override
-  String get tournamentHomeTitle => '富有各種時間以及變體的西洋棋錦標賽';
-
-  @override
-  String get tournamentHomeDescription => '加入快節奏的國際象棋比賽！加入定時賽事，或創建自己的。子彈，閃電，經典，菲舍爾任意制，王到中心，三次將軍，並提供更多的選擇為無盡的國際象棋樂趣。';
-
-  @override
-  String get tournamentNotFound => '找不到該錦標賽';
-
-  @override
-  String get tournamentDoesNotExist => '這個錦標賽不存在。';
-
-  @override
-  String get tournamentMayHaveBeenCanceled => '錦標賽可能因為沒有其他玩家而取消。';
-
-  @override
-  String get returnToTournamentsHomepage => '返回錦標賽首頁';
-
-  @override
-  String weeklyPerfTypeRatingDistribution(String param) {
-    return '本月$param的分數分布';
+  String monthlyPerfTypeRatingDistribution(String param) {
+    return 'Monthly $param rating distribution';
   }
 
   @override
   String yourPerfTypeRatingIsRating(String param1, String param2) {
-    return '您的$param1目前$param2分。';
+    return '您的$param1分数是$param2分。';
   }
 
   @override
   String youAreBetterThanPercentOfPerfTypePlayers(String param1, String param2) {
-    return '您比$param1的$param2棋手更強。';
+    return '您比$param1的$param2棋手更强。';
   }
 
   @override
@@ -12411,13 +11454,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String betterThanPercentPlayers(String param1, String param2) {
-    return '您比$param1的$param2棋手更強。';
-  }
-
-  @override
   String youDoNotHaveAnEstablishedPerfTypeRating(String param) {
-    return '您沒有準確的$param評級。';
+    return '您没有准确的$param评级。';
   }
 
   @override
@@ -12433,104 +11471,47 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get checkYourEmail => '請檢查您的電子郵件';
 
   @override
-  String get weHaveSentYouAnEmailClickTheLink => '我們已經發送了一封電子郵件到你的郵箱。點擊郵件中的連結以啟用帳號。';
+  String get weHaveSentYouAnEmailClickTheLink => '一封电子邮件已发到您的邮箱. 点击邮件中的链接以激活您的账号.';
 
   @override
   String get ifYouDoNotSeeTheEmailCheckOtherPlaces => '若您沒收到郵件，請檢查您的其他收件箱，例如垃圾箱、促銷、社交等。';
 
   @override
-  String get ifYouDoNotGetTheEmail => '五分鐘後尚未收到郵件時：';
-
-  @override
-  String get checkAllEmailFolders => '請檢查所有垃圾郵件或其他文件夾';
-
-  @override
-  String verifyYourAddress(String param) {
-    return '請核實 $param 是否是您的電子郵箱地址';
-  }
-
-  @override
-  String weHaveSentYouAnEmailTo(String param) {
-    return '我們發送了一封郵件到 $param。點擊郵件中的連結來重置您的密碼。';
-  }
-
-  @override
   String byRegisteringYouAgreeToBeBoundByOur(String param) {
-    return '註冊帳號表示同意並且遵守 $param';
+    return '您一登记，我们就假设您同意尊重我们的使用规则（$param）。';
   }
 
   @override
-  String readAboutOur(String param) {
-    return '閱讀我們的$param';
-  }
+  String get networkLagBetweenYouAndLishogi => '您與 Lishogi 之間的網路延遲';
 
   @override
-  String get networkLagBetweenYouAndLichess => '您和 Lichess 之間的網路停滯';
+  String get timeToProcessAMoveOnLishogiServer => '在ishogi伺服器處理每步的時間';
 
   @override
-  String get timeToProcessAMoveOnLichessServer => 'lichess 伺服器上處理走棋的時間';
+  String get downloadImported => '下载已导入棋局';
 
   @override
-  String get downloadAnnotated => '下載含有棋子走動方向的棋局';
+  String get youCanAlsoScrollOverTheBoardToMoveInTheGame => '您也可以用滚动键在棋盘游戏中移动。';
 
   @override
-  String get downloadRaw => '下載純文字';
-
-  @override
-  String get downloadImported => '下載導入的棋局';
-
-  @override
-  String get downloadAllGames => '下載所有棋局';
-
-  @override
-  String get crosstable => '歷程表';
-
-  @override
-  String get youCanAlsoScrollOverTheBoardToMoveInTheGame => '您也可以捲動棋盤以移動。';
-
-  @override
-  String get scrollOverComputerVariationsToPreviewThem => '將鼠標移到電腦分析變種上進行預覽';
-
-  @override
-  String get analysisShapesHowTo => '按 shift 點及或右鍵棋盤上以繪製圓圈與箭頭。';
-
-  @override
-  String get primaryColorArrowsHowTo => 'Ctrl 或 Shift 是红色；Command、Alt 或 Meta 是蓝色；各按一个键是黄色。';
+  String get analysisShapesHowTo => '使用 Shift+左鍵 或是 右鍵 以在棋盤上畫圓圈及箭頭。';
 
   @override
   String get letOtherPlayersMessageYou => '允許其他人發送私訊給您';
 
   @override
-  String get receiveForumNotifications => '在論壇中被提及時接收通知';
-
-  @override
-  String get shareYourInsightsData => '顯示您的洞察數據';
-
-  @override
-  String get withNobody => '不顯示';
-
-  @override
-  String get withFriends => '好友';
-
-  @override
-  String get withEverybody => '所有人';
+  String get shareYourInsightsData => 'Share your shogi insights data';
 
   @override
   String get kidMode => '兒童模式';
 
   @override
-  String get kidModeIsEnabled => '已啟用兒童模式';
-
-  @override
   String get kidModeExplanation => '考量安全，在兒童模式中，網站上全部的文字交流將會被關閉。開啟此模式來保護你的孩子及學生不被網路上的人傷害。';
 
   @override
-  String inKidModeTheLichessLogoGetsIconX(String param) {
-    return '在兒童模式下，Lichess的標誌會有一個$param圖示，讓你知道你的孩子是安全的。';
+  String inKidModeTheLishogiLogoGetsIconX(String param) {
+    return 'In kid mode, the Lishogi logo gets a $param icon, so you know your kids are safe.';
   }
-
-  @override
-  String get askYourChessTeacherAboutLiftingKidMode => '你的帳戶被管理，詢問你的老師解除兒童模式。';
 
   @override
   String get enableKidMode => '啟用兒童模式';
@@ -12542,22 +11523,27 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get security => '資訊安全相關設定';
 
   @override
-  String get sessions => '裝置';
+  String alternativelyYouCanX(String param) {
+    return '或者，您可以$param';
+  }
 
   @override
   String get revokeAllSessions => '登出所有裝置';
 
   @override
-  String get playChessEverywhere => '隨處下棋！';
+  String get features => '特點';
+
+  @override
+  String get builtForTheLoveOfShogiNotMoney => '為熱愛將棋而建，而非金錢';
 
   @override
   String get everybodyGetsAllFeaturesForFree => '每個人都能免費使用所有功能';
 
   @override
-  String get viewTheSolution => '看解答';
+  String get correspondenceShogi => 'Correspondence shogi';
 
   @override
-  String get noChallenges => '沒有挑戰。';
+  String get viewTheSolution => '看解答';
 
   @override
   String xHostsY(String param1, String param2) {
@@ -12575,19 +11561,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get like => '點讚';
-
-  @override
-  String get liked => '已讚';
-
-  @override
-  String get quickPairing => '快速配對';
+  String xCreatesStudyY(String param1, String param2) {
+    return '$param1建立了一個研究:$param2';
+  }
 
   @override
   String get lobby => '大廳';
 
   @override
+  String get presets => 'Presets';
+
+  @override
   String get anonymous => '匿名用户';
+
+  @override
+  String get anonymousUser => 'Anonymous';
 
   @override
   String yourScore(String param) {
@@ -12598,13 +11586,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get language => '語言';
 
   @override
-  String get allLanguages => '所有語言';
-
-  @override
   String get background => '背景';
-
-  @override
-  String get theme => '主題背景';
 
   @override
   String get light => '亮';
@@ -12613,37 +11595,46 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get dark => '暗';
 
   @override
-  String get picture => '圖片';
+  String get systemBackground => 'System';
 
   @override
-  String get deviceTheme => '設備主題';
+  String get transparent => '透明度';
 
   @override
-  String get roundness => '弧度';
+  String get customTheme => '自訂主題';
 
   @override
-  String get backgroundImageUrl => '背景圖片網址：';
+  String get backgroundImageUrl => '背景圖片網址:';
 
   @override
-  String get board => '棋盤外觀';
+  String get backgroundColor => '背景色：';
 
   @override
-  String get size => '大小';
+  String get gridColor => '格顏色：';
 
   @override
-  String get opacity => '透明度';
+  String get gridWidth => '格寬度：';
 
   @override
-  String get brightness => '亮度';
+  String get board => '棋盤';
 
   @override
-  String get contrast => '對比度';
+  String get grid => '格';
 
   @override
-  String get hue => '色調';
+  String get gridSlim => '幼';
 
   @override
-  String get boardReset => '回復預設顏色設定';
+  String get gridThick => '粗';
+
+  @override
+  String get gridVeryThick => '特粗';
+
+  @override
+  String get hands => '手';
+
+  @override
+  String get boardTheme => '棋盤主題';
 
   @override
   String get pieceSet => '棋子外觀設定';
@@ -12652,7 +11643,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get embedInYourWebsite => '嵌入您的網站';
 
   @override
-  String get usernameAlreadyUsed => '該使用者名稱已被使用，請換一個試試！';
+  String get usernameAlreadyUsed => '此用戶名已經有人在使用，請嘗試使用別的';
 
   @override
   String get usernamePrefixInvalid => '使用者名稱必須以字母開頭';
@@ -12664,22 +11655,45 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get usernameCharsInvalid => '使用者名稱只能包含字母、 數字、 底線和短劃線。';
 
   @override
-  String get usernameUnacceptable => '無法套用此使用者名稱';
+  String get usernameUnacceptable => '此使用者名稱不可用';
 
   @override
-  String get playChessInStyle => '下棋也要穿得好看';
+  String get directlySupportLishogi => '直接支援 Lishogi';
 
   @override
-  String get chessBasics => '基本常識';
+  String get shogiBasics => '將棋基礎';
 
   @override
   String get coaches => '教練';
 
   @override
-  String get invalidPgn => '無效的 PGN';
+  String get invalidNotation => '錯誤標示';
 
   @override
-  String get invalidFen => '無效的 FEN';
+  String get invalidSfen => '錯誤SFEN';
+
+  @override
+  String error_minLength(String param) {
+    return '$param 字以上';
+  }
+
+  @override
+  String error_maxLength(String param) {
+    return '不超過 $param 字';
+  }
+
+  @override
+  String error_min(String param) {
+    return '必須起碼 $param 字或以上';
+  }
+
+  @override
+  String error_max(String param) {
+    return '必須 $param 字或以下';
+  }
+
+  @override
+  String get error_unknown => '錯誤';
 
   @override
   String get custom => '自訂設定';
@@ -12688,13 +11702,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get notifications => '通知';
 
   @override
-  String notificationsX(String param1) {
-    return '通知：$param1';
-  }
+  String get challenges => '挑戰';
 
   @override
-  String yourRatingIsX(String param) {
-    return '你的分數是$param';
+  String perfRatingX(String param) {
+    return '評分:$param';
   }
 
   @override
@@ -12717,9 +11729,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get resumePractice => '繼續練習';
 
   @override
-  String get drawByFiftyMoves => '對局因 50 步規則判和。';
-
-  @override
   String get theGameIsADraw => '這是一場平局';
 
   @override
@@ -12738,10 +11747,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get evaluatingYourMove => '分析您的移動';
 
   @override
-  String get whiteWinsGame => '白方獲勝';
-
-  @override
-  String get blackWinsGame => '黑方獲勝';
+  String xWinsGame(String param) {
+    return '$param 勝';
+  }
 
   @override
   String get learnFromYourMistakes => '從您的失誤中學習';
@@ -12756,27 +11764,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get next => '下一個';
 
   @override
+  String get prev => 'Previous';
+
+  @override
   String xWasPlayed(String param) {
     return '走了$param';
   }
 
   @override
-  String get findBetterMoveForWhite => '找出白方的最佳著法';
+  String findBetterMoveForX(String param) {
+    return '為 $param 尋找更好的移動';
+  }
 
   @override
-  String get findBetterMoveForBlack => '找出黑方的最佳著法';
+  String get resumeLearning => '回復學習';
 
   @override
-  String get resumeLearning => '繼續學習';
+  String get youCanDoBetter => '您還可以做得更好';
 
   @override
-  String get youCanDoBetter => '還有更好的移動';
-
-  @override
-  String get tryAnotherMoveForWhite => '嘗試白方更好其他的著法';
-
-  @override
-  String get tryAnotherMoveForBlack => '嘗試黑方更好其他的著法';
+  String tryAnotherMoveForX(String param) {
+    return '為 $param 嘗試另一個移動';
+  }
 
   @override
   String get solution => '解決方案';
@@ -12785,46 +11794,62 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get waitingForAnalysis => '等待分析';
 
   @override
-  String get noMistakesFoundForWhite => '沒有找到白方的失誤';
+  String noMistakesFoundForX(String param) {
+    return '沒有發現 $param 錯誤';
+  }
 
   @override
-  String get noMistakesFoundForBlack => '沒有找到黑方的失誤';
+  String doneReviewingXMistakes(String param) {
+    return '完成 $param 錯誤檢查';
+  }
 
   @override
-  String get doneReviewingWhiteMistakes => '已完成觀看白方的失誤';
+  String get doItAgain => '重作一次';
 
   @override
-  String get doneReviewingBlackMistakes => '已完成觀看黑方的失誤';
-
-  @override
-  String get doItAgain => '再試一次';
-
-  @override
-  String get reviewWhiteMistakes => '複習白方失誤';
-
-  @override
-  String get reviewBlackMistakes => '複習黑方失誤';
+  String reviewXMistakes(String param) {
+    return '檢查 $param 錯誤';
+  }
 
   @override
   String get advantage => '優勢';
 
   @override
-  String get opening => '開局';
+  String get registerToSendChallenges => '請登入以挑戰您的朋友';
 
   @override
-  String get middlegame => '中場';
+  String youCannotChallengeX(String param) {
+    return '您不能挑戰$param';
+  }
 
   @override
-  String get endgame => '殘局';
+  String xDoesNotAcceptChallenges(String param) {
+    return '$param不接受挑戰';
+  }
+
+  @override
+  String yourXRatingIsTooFarFromY(String param1, String param2) {
+    return '您的$param1評分與$param2相差太遠';
+  }
+
+  @override
+  String cannotChallengeDueToProvisionalXRating(String param) {
+    return '由於您的$param積分不夠穩定，無法進行挑戰。';
+  }
+
+  @override
+  String xOnlyAcceptsChallengesFromFriends(String param) {
+    return '$param只接受好友的挑戰';
+  }
 
   @override
   String get conditionalPremoves => '預設棋譜';
 
   @override
-  String get addCurrentVariation => '加入現有變種';
+  String get addCurrentVariation => '加入現有變化';
 
   @override
-  String get playVariationToCreateConditionalPremoves => '走一種變種以建立棋譜';
+  String get playVariationToCreateConditionalPremoves => '著一步不同的位置以創建預估走位';
 
   @override
   String get noConditionalPremoves => '無預設棋譜';
@@ -12835,24 +11860,21 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String challengeX(String param) {
-    return '挑戰 $param';
+  String get sorry => '抱歉:(';
+
+  @override
+  String get weHadToTimeYouOutForAWhile => '您被封鎖了，在一陣子的時間內將不能下棋';
+
+  @override
+  String timeoutExpires(String param) {
+    return '封鎖結束至$param';
   }
-
-  @override
-  String get showUnreadLichessMessage => '你收到一個來自 Lichess 的私訊。';
-
-  @override
-  String get sorry => '抱歉：（';
-
-  @override
-  String get weHadToTimeYouOutForAWhile => '我們必須將您暫時封鎖';
 
   @override
   String get why => '為什麼？';
 
   @override
-  String get pleasantChessExperience => '我們的目的在於維持良好的下棋環境';
+  String get pleasantShogiExperience => '我們的目標是為每個人提供愉快的將棋體驗。';
 
   @override
   String get goodPractice => '為此，我們必須確保所有參與者都遵循良好做法';
@@ -12864,28 +11886,28 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get howToAvoidThis => '如何避免這件事發生?';
 
   @override
-  String get playEveryGame => '避免在棋局中任意退出';
+  String get playEveryGame => '下好每一盤您加入的棋';
 
   @override
   String get tryToWin => '試著在每個棋局裡獲勝(或至少平手)';
 
   @override
-  String get resignLostGames => '投降（不要讓時間耗盡）';
+  String get resignLostGames => '棄權(不要讓時間耗盡)';
 
   @override
-  String get temporaryInconvenience => '我們對於給您帶來的不便深表歉意';
+  String get temporaryInconvenience => '對於給您帶來的不便，我們深表歉意';
 
   @override
-  String get wishYouGreatGames => '並祝您在 lichess.org 上玩得開心。';
+  String get wishYouGreatGames => '並祝您在lishogi.org上玩得開心。';
 
   @override
-  String get thankYouForReading => '感謝您的閱讀！';
+  String get thankYouForReading => '感謝您的閱讀!';
 
   @override
   String get lifetimeScore => '帳戶總分';
 
   @override
-  String get currentMatchScore => '現時的對局分數';
+  String get currentMatchScore => '最近的對局分數';
 
   @override
   String get agreementAssistance => '我同意我不會在比賽期間使用支援(從書籍、電腦運算、資料庫等等)';
@@ -12894,8 +11916,14 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get agreementNice => '我會一直尊重其他的玩家';
 
   @override
-  String agreementMultipleAccounts(String param) {
-    return '我同意我不會開設多個帳號(除了於$param列明的原因以外)';
+  String get agreementAccount => '我同意我不會創造許多副帳';
+
+  @override
+  String get agreementPolicy => '我同意我將會遵守Lishogi的規則';
+
+  @override
+  String agreeWithX(String param) {
+    return '我同意：$param';
   }
 
   @override
@@ -12905,40 +11933,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get edit => '編輯';
 
   @override
-  String get ultraBullet => 'UltraBullet';
+  String get veryFastShogi => 'Very fast shogi';
 
   @override
-  String get bullet => 'Bullet';
+  String get fastShogi => 'Fast shogi';
 
   @override
-  String get blitz => 'Blitz';
-
-  @override
-  String get rapid => '快速模式';
-
-  @override
-  String get classical => '經典';
-
-  @override
-  String get ultraBulletDesc => '瘋狂速度模式：低於30秒';
-
-  @override
-  String get bulletDesc => '極快速模式：低於3分鐘';
-
-  @override
-  String get blitzDesc => '快速模式：3到8分鐘';
-
-  @override
-  String get rapidDesc => '一般模式：8到25分鐘';
-
-  @override
-  String get classicalDesc => '經典模式：25分鐘以上';
-
-  @override
-  String get correspondenceDesc => '通信模式：一天或好幾天一步';
-
-  @override
-  String get puzzleDesc => '西洋棋戰術教練';
+  String get puzzleDesc => '練習問題';
 
   @override
   String get important => '重要';
@@ -12949,34 +11950,23 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get inTheFAQ => '在常見問答內';
+  String get inTheFAQ => '在F.A.Q裡';
 
   @override
   String toReportSomeoneForCheatingOrBadBehavior(String param1) {
-    return '舉報一位作弊或違反善良風俗的玩家，$param1';
+    return '舉報一位作弊或者是不良行為的玩家，$param1';
   }
 
   @override
-  String get useTheReportForm => '請填寫回報表單';
+  String get useTheReportForm => '請造訪回報頁面';
 
   @override
   String toRequestSupport(String param1) {
-    return '$param1以獲取協助';
+    return '需要請求協助，$param1';
   }
 
   @override
   String get tryTheContactPage => '請到協助頁面';
-
-  @override
-  String makeSureToRead(String param1) {
-    return '確保你已閱讀 $param1';
-  }
-
-  @override
-  String get theForumEtiquette => '論壇禮儀';
-
-  @override
-  String get pleaseBeNiceInTheForum => '聊天時注意文明用語。';
 
   @override
   String get thisTopicIsArchived => '該討論已封存，不能再留言';
@@ -13001,332 +11991,327 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get unsubscribe => '取消訂閱';
 
   @override
-  String mentionedYouInX(String param1) {
-    return '在「$param1」中提到了您。';
+  String get notationSystem => '記譜方法';
+
+  @override
+  String get invadingPieces => 'Invading pieces';
+
+  @override
+  String get enteringKing => '入玉';
+
+  @override
+  String get totalImpasseValue => 'Total value';
+
+  @override
+  String get postGameStudy => '賽後研究';
+
+  @override
+  String get postGameStudies => '賽後研究';
+
+  @override
+  String get postGameStudyExplanation => '在賽後研究列類別中，允許直接提供重賽或尋求新遊戲。';
+
+  @override
+  String get postGameStudiesOfGame => '本局的賽後研究';
+
+  @override
+  String get studyWithOpponent => '與對手一起學習';
+
+  @override
+  String get studyOfPlayers => '棋手研究';
+
+  @override
+  String get studyWith => 'Study with:';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get standardStudy => 'Standard study';
+
+  @override
+  String welcomeToX(String param) {
+    return 'Welcome to $param!';
   }
 
   @override
-  String xMentionedYouInY(String param1, String param2) {
-    return '$param1 在「$param2」中提到了您。';
+  String get hangOn => 'Hang on!';
+
+  @override
+  String gameInProgressWithX(String param) {
+    return 'You have a game in progress with $param.';
   }
 
   @override
-  String invitedYouToX(String param1) {
-    return '邀請您至「$param1」。';
+  String get or => 'or';
+
+  @override
+  String get gameInProgressDescription => 'You can\'t start a new game until this one is finished.';
+
+  @override
+  String get challengeDeclined => 'Challenge declined';
+
+  @override
+  String get challengeAccepted => 'Challenge accepted';
+
+  @override
+  String get challengeCanceled => 'Challenge canceled';
+
+  @override
+  String get challengeCorrespondenceDescription => 'Correspondence challenges stay active, even when you leave this page.';
+
+  @override
+  String get openChallenge => 'Open challenge';
+
+  @override
+  String get challengeDescription => 'Join the challenge or watch the game';
+
+  @override
+  String challengeFromX(String param) {
+    return 'Challenge from $param';
   }
 
   @override
-  String xInvitedYouToY(String param1, String param2) {
-    return '$param1 邀請您至「$param2」。';
+  String xChallengesY(String param1, String param2) {
+    return '$param1 challenges $param2';
   }
 
   @override
-  String get youAreNowPartOfTeam => '您現在是團隊的成員了。';
-
-  @override
-  String youHaveJoinedTeamX(String param1) {
-    return '您已加入「$param1」。';
+  String pressXtoFocus(String param) {
+    return 'Press $param to focus';
   }
 
   @override
-  String get congratsYouWon => '恭喜，您贏了！';
-
-  @override
-  String gameVsX(String param1) {
-    return '與$param1對局';
+  String pressXtoSubmit(String param) {
+    return 'Press $param to submit';
   }
 
   @override
-  String resVsX(String param1, String param2) {
-    return '$param1 vs $param2';
+  String get clickGame => 'Click to replay, analyse, and discuss the game!';
+
+  @override
+  String get analyse => 'Analyse';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get variantNotSupported => 'Variant not supported';
+
+  @override
+  String get readyToPlay => 'Ready to play';
+
+  @override
+  String get generalShogiDiscussionForum => 'General Shogi Discussion';
+
+  @override
+  String get gameAnalysisForum => 'Game Analysis';
+
+  @override
+  String get lishogiFeedbackForum => 'Lishogi Feedback';
+
+  @override
+  String get offTopicDiscussionForum => 'Off-Topic Discussion';
+
+  @override
+  String get kickPlayer => 'Kick player';
+
+  @override
+  String get managePlayers => 'Manage players';
+
+  @override
+  String get notReversible => 'Not reversible';
+
+  @override
+  String get shareMainlineUrl => 'Share mainline URL';
+
+  @override
+  String get tourCreated => 'Created';
+
+  @override
+  String get tourRecent => 'Recently played';
+
+  @override
+  String get tourFormat => 'Format';
+
+  @override
+  String get tourUpcoming => 'Upcoming';
+
+  @override
+  String get bestResults => 'Best results';
+
+  @override
+  String get stats => 'Stats';
+
+  @override
+  String get dateStartedNewest => 'Date started (newest)';
+
+  @override
+  String get timeAlmostUp => 'Time is almost up!';
+
+  @override
+  String gameAgainstX(String param) {
+    return 'Game vs $param';
   }
 
   @override
-  String get lostAgainstTOSViolator => '你輸給了違反了服務條款的棋手';
+  String get pageReload => 'Page needs to be reloaded';
 
   @override
-  String refundXpointsTimeControlY(String param1, String param2) {
-    return '退回 $param1 $param2 等級分。';
+  String get acceptPlayersStartSimul => 'Once you\'ve accepted two or more players, you can start the simul.';
+
+  @override
+  String get acceptRandomCandidate => 'Accept random candidate';
+
+  @override
+  String get exploreSiteAndHaveFun => 'Explore the site and have fun :)';
+
+  @override
+  String get hakoiriMusumeExplanation => 'Help the king escape through the bottom opening of the board by sliding the pieces.';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String xJoinedTheGame(String param) {
+    return '$param joined the game';
   }
 
   @override
-  String get timeAlmostUp => '時間快到了！';
+  String get connectingToTheGame => 'Connecting to the game';
 
   @override
-  String get clickToRevealEmailAddress => '[點擊以顯示電子郵件]';
-
-  @override
-  String get download => '下載';
-
-  @override
-  String get coachManager => '教練管理';
-
-  @override
-  String get streamerManager => '直播管理';
-
-  @override
-  String get cancelTournament => '取消錦標賽';
-
-  @override
-  String get tournDescription => '錦標賽敘述';
-
-  @override
-  String get tournDescriptionHelp => '有甚麼特別要告訴參賽者的嗎？盡量不要太長。可以使用 Markdown 網址 [name](https://url)。';
-
-  @override
-  String get ratedFormHelp => '比賽為積分賽\n會影響到棋手的積分';
-
-  @override
-  String get onlyMembersOfTeam => '只限隊員';
-
-  @override
-  String get noRestriction => '沒有限制';
-
-  @override
-  String get minimumRatedGames => '評分局遊玩次數下限';
-
-  @override
-  String get minimumRating => '評分下限';
-
-  @override
-  String get maximumWeeklyRating => '每週最高評分';
-
-  @override
-  String positionInputHelp(String param) {
-    return '將一個有效的 FEN 貼上於此作為所有對局的起始位置。\n僅適用於標準西洋棋，對變種無效。\n你可以試用 $param 來生成 FEN，然後將其貼上到這裡。\n置空表示以預設位置開始比賽。';
+  String bestMoveWasX(String param) {
+    return 'Best move was $param';
   }
 
   @override
-  String get cancelSimul => '取消車輪戰';
+  String get mateCreatedDescription => 'Checkmate is now unavoidable';
 
   @override
-  String get simulHostcolor => '主持所執方';
+  String get mateDelayedDescription => 'Not the best checkmate sequence';
 
   @override
-  String get estimatedStart => '預計開始時間';
+  String get mateLostDescription => 'Lost forced checkmate sequence';
 
   @override
-  String simulFeatured(String param) {
-    return '展示在 $param';
-  }
+  String get dotSymbol => '.';
 
   @override
-  String simulFeaturedHelp(String param) {
-    return '在 $param 上向所有人展示您主持的車輪戰，對私人車輪戰無效。';
-  }
+  String get colonSymbol => ':';
 
   @override
-  String get simulDescription => '車輪戰描述';
+  String get tournamentCandidates => 'Tournament candidates';
 
   @override
-  String get simulDescriptionHelp => '有甚麼要告訴參賽者的嗎？';
+  String get kickedAndDeniedPlayers => 'Kicked and denied players';
 
   @override
-  String get embedsAvailable => '貼上對局或學習章節網址來嵌入。';
+  String get noPlayersJoinedYet => 'No players joined yet';
 
   @override
-  String get inYourLocalTimezone => '在您的時區內';
+  String get tourClosed => 'Closed';
 
   @override
-  String get tournChat => '錦標賽聊天室';
+  String get proMode => 'Professional mode';
 
   @override
-  String get noChat => '無聊天室';
+  String get proModeDescription => 'Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed';
 
   @override
-  String get onlyTeamLeaders => '僅限各隊隊長';
+  String get icon => 'Icon';
 
   @override
-  String get onlyTeamMembers => '僅限各隊伍';
+  String get online => 'Online';
 
   @override
-  String get moveListNavigation => '着法列表導航';
+  String get offline => 'Offline';
 
   @override
-  String get mouseTricks => '滑鼠功能';
+  String get ranks => 'Ranks';
 
   @override
-  String get toggleLocalAnalysis => '切換本地計算機分析';
+  String get youRankedUp => 'You ranked up!';
 
   @override
-  String get toggleAllAnalysis => '切換所有(本地+服務器) 的電腦分析';
+  String get ranksAfterStable => 'Ranks are awarded only after stable rating is reached.';
 
   @override
-  String get playComputerMove => '走電腦推薦的最佳著法';
+  String get oneUrlPerLine => 'One URL per line.';
 
   @override
-  String get analysisOptions => '分析局面';
+  String get translate => 'Translate';
 
   @override
-  String get focusChat => '聚焦聊天';
+  String get newPlayerIntro => 'Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.';
 
   @override
-  String get showHelpDialog => '顯示此說明欄';
+  String get newPlayerRegisterCta => 'Create an account to unlock all features';
 
   @override
-  String get reopenYourAccount => '重新開啟帳戶';
+  String get newPlayerPreferences => 'Customize the look and feel of the site - piece sets, boards, notation, sounds and more.';
 
   @override
-  String get reopenYourAccountDescription => '如果你停用了自己的帳號，但是改變了心意，你有一次的機會可以拿回帳號。';
+  String get newPlayerLearn => 'Learn how each piece moves, understand the basic rules, and practice with guided lessons.';
 
   @override
-  String get emailAssociatedToaccount => '和此帳號相關的電子信箱';
+  String get newPlayerPlayPeople => 'Play rated or casual games against other players, or challenge your friends.';
 
   @override
-  String get sentEmailWithLink => '我們已將網址寄送至你的信箱';
+  String get newPlayerPlayAi => 'Practice against the computer and choose a difficulty that matches your level.';
 
   @override
-  String get tournamentEntryCode => '錦標賽參賽碼';
+  String get newPlayerTournaments => 'Play in shogi tournaments against other players or organize your own tournaments.';
 
   @override
-  String get hangOn => '等一下！';
+  String get newPlayerPuzzles => 'Improve your skills by solving shogi puzzles.';
 
   @override
-  String gameInProgress(String param) {
-    return '您正在與 $param 進行對局。';
-  }
+  String get newPlayerStudies => 'Studies and lessons created by the community - or create and share your own.';
 
   @override
-  String get abortTheGame => '中止本局';
+  String get allLanguages => 'All languages';
 
   @override
-  String get resignTheGame => '認輸';
+  String get begForDonations => 'Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.';
 
   @override
-  String get youCantStartNewGame => '輪到您行棋的時候，無法開始新的對局。';
+  String get chooseFileOrDrag => 'Choose a file or drag it here';
 
   @override
-  String get since => '自';
+  String get profilePicture => 'Picture';
 
   @override
-  String get until => '直到';
+  String get documentation => 'Documentation';
 
   @override
-  String get lichessDbExplanation => '來自 Lichess 用戶的所有評分遊戲';
+  String get tournamentIsStarting => '錦標賽即將開始';
 
   @override
-  String get switchSides => '更換所持顏色';
-
-  @override
-  String get closingAccountWithdrawAppeal => '關閉帳戶將會收回你的上訴';
-
-  @override
-  String get ourEventTips => '舉辦賽事的小建議';
-
-  @override
-  String get instructions => '說明';
-
-  @override
-  String get showMeEverything => '全部顯示';
-
-  @override
-  String get nothingToSeeHere => '目前這裡沒有什麼好看的。';
-
-  @override
-  String get stats => '統計';
-
-  @override
-  String get accessibility => '無障礙模式';
-
-  @override
-  String get enableBlindMode => '啟用視障模式';
-
-  @override
-  String get disableBlindMode => '關閉視障模式';
-
-  @override
-  String get copyToClipboard => '複製到剪貼簿';
-
-  @override
-  String get online => '在線';
-
-  @override
-  String get offline => '離線';
-
-  @override
-  String get search => '搜索';
-
-  @override
-  String get clearSearch => '清除搜索';
-
-  @override
-  String thereAreNoResultsForX(String param) {
-    return '找不到符合「$param」的結果';
-  }
-
-  @override
-  String get tags => '標籤';
-
-  @override
-  String get enPassant => '吃过路兵（是否開啟）';
-
-  @override
-  String get settings => '設置';
-
-  @override
-  String get verifyingYourDevice => '認證你的裝置……';
-
-  @override
-  String get chessOpenings => '棋局開局';
-
-  @override
-  String get boards => '棋盤';
-
-  @override
-  String get write => '撰寫';
-
-  @override
-  String get preview => '預覽';
-
-  @override
-  String get done => '完成';
+  String get topGames => '評分最高的棋局';
 
   @override
   String opponentLeftCounter(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '您的對手已離開對局。您將在 $count 秒後獲勝。',
+      other: '你的對手已經離開了遊戲。你將在 $count 秒內獲勝。',
     );
     return '$_temp0';
   }
 
   @override
-  String mateInXHalfMoves(int count) {
+  String nbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '在$count步內將死對手',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberBlunders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 次漏著',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberMistakes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 次失誤',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberInaccuracies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 次輕微失誤',
+      other: '$count moves',
     );
     return '$_temp0';
   }
@@ -13336,7 +12321,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count位棋手目前在線',
+      other: '$count名將棋棋手',
     );
     return '$_temp0';
   }
@@ -13352,21 +12337,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String ratingXOverYGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '積分 $count ( $param2 場對局)',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String nbBookmarks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count個書籤',
+      other: '$count個收藏',
     );
     return '$_temp0';
   }
@@ -13387,16 +12362,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       count,
       locale: localeName,
       other: '$count小時',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 分鐘',
     );
     return '$_temp0';
   }
@@ -13436,7 +12401,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count 場排位賽',
+      other: '$count 評分',
     );
     return '$_temp0';
   }
@@ -13482,6 +12447,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String nbAdjourned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adjourned',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String giveNbSeconds(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -13512,21 +12487,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String nbSimuls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 個進行的車輪戰棋局',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String moreThanNbRatedGames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '完成至少 $count 場排位賽',
+      other: '≥ $count 個已評分的棋局',
     );
     return '$_temp0';
   }
@@ -13536,7 +12501,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '≥ $count $param2 排位賽',
+      other: '≥ $count $param2 積分賽',
     );
     return '$_temp0';
   }
@@ -13546,17 +12511,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '你需要再下 $count 局 $param2 變體的排位賽',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String needNbMoreGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '您需要再完成 $count 場排位賽',
+      other: '你需要再下$count局$param2模式的積分棋局',
     );
     return '$_temp0';
   }
@@ -13567,16 +12522,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
       count,
       locale: localeName,
       other: '已導入$count盤棋局',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbFriendsOnline(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 位好友在線',
     );
     return '$_temp0';
   }
@@ -13602,6 +12547,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String playedXTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '已被嘗試$count次',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String nbGamesInPlay(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -13616,7 +12571,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '最多包含 $count 個字符',
+      other: '最多$count个字符',
     );
     return '$_temp0';
   }
@@ -13626,7 +12581,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count位黑名單使用者',
+      other: '$count位黑名单用户',
     );
     return '$_temp0';
   }
@@ -13642,11 +12597,11 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String nbPerfTypePlayersThisWeek(int count, String param2) {
+  String nbPerfTypePlayersThisMonth(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '本周$count位棋手下了$param2模式的棋局',
+      other: '$count $param2 players this month.',
     );
     return '$_temp0';
   }
@@ -13682,11 +12637,41 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String nbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String andSaveNbPremoveLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '以省略$count個預走的棋步',
+      other: '以儲存$count列預走的棋步',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbCandidatePlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidate players',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbAcceptedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accepted players',
     );
     return '$_temp0';
   }
@@ -13695,13 +12680,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get stormMoveToStart => '移動以開始';
 
   @override
-  String get stormYouPlayTheWhitePiecesInAllPuzzles => '您將在所有謎題中執白';
-
-  @override
-  String get stormYouPlayTheBlackPiecesInAllPuzzles => '您將在所有謎題中執黑';
-
-  @override
-  String get stormPuzzlesSolved => '已解決題目！';
+  String get stormPuzzlesSolved => '解決過的問題';
 
   @override
   String get stormNewDailyHighscore => '新的每日紀錄！';
@@ -13717,19 +12696,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String stormPreviousHighscoreWasX(String param) {
-    return '之前的最高紀錄：$param';
+    return '之前的紀錄：$param';
   }
 
   @override
-  String get stormPlayAgain => '再玩一次';
+  String get stormPlayAgain => '再試一次';
 
   @override
   String stormHighscoreX(String param) {
-    return '最高紀錄：$param';
+    return 'Highscore: $param';
   }
 
   @override
-  String get stormScore => '得分';
+  String get stormScore => '分數';
 
   @override
   String get stormMoves => '走棋';
@@ -13738,7 +12717,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get stormAccuracy => '精準度';
 
   @override
-  String get stormCombo => '連擊';
+  String get stormCombo => 'Combo';
 
   @override
   String get stormTime => '時間';
@@ -13747,115 +12726,35 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get stormTimePerMove => '平均走棋時間';
 
   @override
-  String get stormHighestSolved => '最難解決的題目';
+  String get stormHighestSolved => 'Highest solved';
 
   @override
   String get stormPuzzlesPlayed => '解決過的題目';
 
   @override
-  String get stormNewRun => '新的一輪 （快捷鍵：空白鍵）';
+  String get stormNewRun => '新的一輪 (快捷鍵:空白鍵)';
 
   @override
-  String get stormEndRun => '結束此輪 （快捷鍵：Enter 鍵）';
+  String get stormEndRun => '結束此輪 (快捷鍵:Enter鍵)';
 
   @override
-  String get stormHighscores => '最高紀錄';
+  String get stormHighscores => '最高分：';
 
   @override
-  String get stormViewBestRuns => '顯示最佳的一輪';
+  String get stormViewBestRuns => 'View best runs';
 
   @override
   String get stormBestRunOfDay => '今日最佳的一輪';
 
   @override
-  String get stormRuns => '輪';
-
-  @override
-  String get stormGetReady => '做好準備！';
-
-  @override
-  String get stormWaitingForMorePlayers => '等待更多玩家加入...';
-
-  @override
-  String get stormRaceComplete => '完賽！';
-
-  @override
-  String get stormSpectating => '觀戰中';
-
-  @override
-  String get stormJoinTheRace => '加入競賽！';
-
-  @override
-  String get stormStartTheRace => '開始比賽';
-
-  @override
-  String stormYourRankX(String param) {
-    return '你的排名: $param';
-  }
-
-  @override
-  String get stormWaitForRematch => '等候重賽';
-
-  @override
-  String get stormNextRace => '下一場競賽';
-
-  @override
-  String get stormJoinRematch => '再來一局';
-
-  @override
-  String get stormWaitingToStart => '等待開始';
-
-  @override
-  String get stormCreateNewGame => '開始新遊戲';
-
-  @override
-  String get stormJoinPublicRace => '加入公開比賽';
-
-  @override
-  String get stormRaceYourFriends => '和好友比賽';
-
-  @override
-  String get stormSkip => '跳過';
-
-  @override
-  String get stormSkipHelp => '每場賽可略一手棋';
-
-  @override
-  String get stormSkipExplanation => '跳過這一步來維持您的連擊紀錄！每次遊玩只能使用一次。';
-
-  @override
-  String get stormFailedPuzzles => '失敗的謎題';
-
-  @override
-  String get stormSlowPuzzles => '耗時謎題';
-
-  @override
-  String get stormSkippedPuzzle => '已跳過的謎題';
-
-  @override
-  String get stormThisWeek => '本星期';
-
-  @override
-  String get stormThisMonth => '本月';
-
-  @override
-  String get stormAllTime => '總計';
-
-  @override
-  String get stormClickToReload => '點擊以重新加載';
-
-  @override
-  String get stormThisRunHasExpired => '本輪已過期！';
-
-  @override
-  String get stormThisRunWasOpenedInAnotherTab => '本輪已經在另一個分頁中打開！';
+  String get stormRuns => 'Runs';
 
   @override
   String stormXRuns(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count輪',
+      other: '$count runs',
     );
     return '$_temp0';
   }
@@ -13865,13 +12764,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '玩了$count輪的$param2',
+      other: 'Played $count runs of $param2',
     );
     return '$_temp0';
   }
 
   @override
-  String get streamerLichessStreamers => 'Lichess 實況主';
+  String get streamerLishogiStreamers => 'Lishogi實況主';
 
   @override
   String get studyPrivate => '私人的';
@@ -13880,7 +12779,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyMyStudies => '我的研究';
 
   @override
-  String get studyStudiesIContributeTo => '我有貢獻的研究';
+  String get studyStudiesIContributeTo => '有我的貢獻的研究';
 
   @override
   String get studyMyPublicStudies => '我的公開研究';
@@ -13892,18 +12791,20 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyMyFavoriteStudies => '我最愛的研究';
 
   @override
-  String get studyWhatAreStudies => '研究是什麼?';
-
-  @override
   String get studyAllStudies => '所有研究';
 
   @override
   String studyStudiesCreatedByX(String param) {
-    return '$param創建的研究';
+    return '由$param創建的研究';
   }
 
   @override
-  String get studyNoneYet => '暫時沒有...';
+  String studyStudyByX(String param) {
+    return 'A shogi study by $param';
+  }
+
+  @override
+  String get studyNoneYet => '目前還沒有。';
 
   @override
   String get studyHot => '熱門的';
@@ -13921,10 +12822,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyMostPopular => '最受歡迎';
 
   @override
-  String get studyAlphabetical => '按字母順序';
-
-  @override
-  String get studyAddNewChapter => '加入新章節';
+  String get studyAddNewChapter => '新增章節';
 
   @override
   String get studyAddMembers => '新增成員';
@@ -13936,7 +12834,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyPleaseOnlyInvitePeopleYouKnow => '只邀請你所認識的人，以及願意積極投入的人來共同研究';
 
   @override
-  String get studySearchByUsername => '透過使用者名稱搜尋';
+  String get studySearchByUsername => '透過帳號名稱搜尋';
 
   @override
   String get studySpectator => '觀眾';
@@ -13945,16 +12843,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyContributor => '共同研究者';
 
   @override
+  String get studyKick => '踢出';
+
+  @override
   String get studyLeaveTheStudy => '退出研究';
 
   @override
   String get studyYouAreNowAContributor => '你現在是一位研究者了';
 
   @override
-  String get studyYouAreNowASpectator => '你現在是觀眾';
+  String get studyYouAreNowASpectator => '你現在是旁觀者了';
 
   @override
-  String get studyPgnTags => 'PGN 標籤';
+  String get studyTags => '標籤';
 
   @override
   String get studyLike => '喜歡';
@@ -13972,58 +12873,58 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyAnnotateWithGlyphs => '以圖形標註';
 
   @override
-  String get studyTheChapterIsTooShortToBeAnalysed => '因為太短，所以此章節無法被分析';
+  String get studyTheChapterIsTooShortToBeAnalysed => '此章節過短而無法被分析';
 
   @override
   String get studyOnlyContributorsCanRequestAnalysis => '只有研究專案編輯者才能要求電腦分析';
 
   @override
-  String get studyMakeSureTheChapterIsComplete => '確認此章節已完成，您只能要求分析一次';
+  String get studyGetAFullComputerAnalysis => '請求伺服器完整的分析主要走法';
 
   @override
-  String get studyAllSyncMembersRemainOnTheSamePosition => '所有的SYNC成員處於相同局面';
+  String get studyMakeSureTheChapterIsComplete => '確認此章節已完成。您只能要求分析一次。';
+
+  @override
+  String get studyAllSyncMembersRemainOnTheSamePosition => '所有的SYNC成員都在相同局面';
 
   @override
   String get studyShareChanges => '向旁觀者分享這些變動並將其保留在伺服器中';
 
   @override
-  String get studyPlaying => '下棋中';
+  String get studyFirst => '第一個';
 
   @override
-  String get studyShowResults => '結果';
+  String get studyPrevious => '上一個';
 
   @override
-  String get studyShowEvalBar => '評估條';
+  String get studyNext => '下一個';
 
   @override
-  String get studyNext => '下一頁';
+  String get studyLast => '最後一個';
 
   @override
-  String get studyShareAndExport => '分享 & 導出';
+  String get studyShareAndExport => '分享 & 並匯出';
 
   @override
   String get studyCloneStudy => '複製';
 
   @override
-  String get studyStudyPgn => '研究 PGN';
+  String get studyChapterKif => '章節KIF';
 
   @override
-  String get studyChapterPgn => '章節PGN';
-
-  @override
-  String get studyCopyChapterPgn => '複製PGN';
-
-  @override
-  String get studyCopyRawChapterPgn => '複製純 PGN';
-
-  @override
-  String get studyDownloadGame => '下載棋局';
+  String get studyChapterCsa => 'Chapter CSA';
 
   @override
   String get studyStudyUrl => '研究連結';
 
   @override
   String get studyCurrentChapterUrl => '目前章節連結';
+
+  @override
+  String get studyCurrentGameUrl => '目前棋局連結';
+
+  @override
+  String get studyYouCanPasteThisInTheForumToEmbed => '您可以將此複製到論壇以嵌入';
 
   @override
   String get studyStartAtInitialPosition => '從起始局面開始';
@@ -14043,26 +12944,16 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyOnlyPublicStudiesCanBeEmbedded => '只有公開的研究可以嵌入!';
 
   @override
-  String get studyOpen => '打開';
+  String get studyOpen => '開啟';
 
   @override
-  String studyXBroughtToYouByY(String param1, String param2) {
-    return '$param1,由$param2提供';
-  }
-
-  @override
-  String get studyStudyNotFound => '找無此研究';
+  String get studyStudyNotFound => '沒有找到任何研究';
 
   @override
   String get studyEditChapter => '編輯章節';
 
   @override
-  String get studyNewChapter => '建立新章節';
-
-  @override
-  String studyImportFromChapterX(String param) {
-    return '從 $param 導入';
-  }
+  String get studyNewChapter => '新章節';
 
   @override
   String get studyOrientation => '視角';
@@ -14071,7 +12962,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyAnalysisMode => '分析模式';
 
   @override
-  String get studyPinnedChapterComment => '置頂留言';
+  String get studyPinnedChapterComment => '置頂評論(章節)';
 
   @override
   String get studySaveChapter => '儲存章節';
@@ -14080,35 +12971,32 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyClearAnnotations => '清除註記';
 
   @override
-  String get studyClearVariations => '清除變化';
-
-  @override
   String get studyDeleteChapter => '刪除章節';
 
   @override
-  String get studyDeleteThisChapter => '刪除此章節? 此動作將無法取消！';
+  String get studyDeleteThisChapter => '確定要刪除這個章節嗎？這個動作是無法復原的喔！';
 
   @override
-  String get studyClearAllCommentsInThisChapter => '清除此章節中的所有註釋和圖形嗎？';
+  String get studyClearAllCommentsInThisChapter => '清除此章節中的所有註記和圖形嗎？';
 
   @override
-  String get studyRightUnderTheBoard => '棋盤下方';
+  String get studyRightUnderTheBoard => '棋盤之下';
 
   @override
-  String get studyNoPinnedComment => '無';
+  String get studyNoPinnedComment => '空';
 
   @override
-  String get studyNormalAnalysis => '一般分析';
+  String get studyNormalAnalysis => '一般解析';
 
   @override
   String get studyHideNextMoves => '隱藏下一步';
 
   @override
-  String get studyInteractiveLesson => '互動課程';
+  String get studyInteractiveLesson => '互動式課程';
 
   @override
   String studyChapterX(String param) {
-    return '章節$param';
+    return '第 $param 章';
   }
 
   @override
@@ -14121,22 +13009,24 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyEditor => '編輯器';
 
   @override
-  String get studyStartFromCustomPosition => '從自定的局面開始';
+  String get studyStartFromCustomPosition => '從指定的局面開始';
 
   @override
-  String get studyLoadAGameByUrl => '以連結導入棋局';
+  String get studyLoadAGameByUrl => '透過連結讀取棋譜';
 
   @override
-  String get studyLoadAPositionFromFen => '透過FEN讀取局面';
-
-  @override
-  String get studyLoadAGameFromPgn => '以PGN文件導入棋局';
+  String get studyLoadAPositionFromSfen => '透過 SFEN 讀取盤面';
 
   @override
   String get studyAutomatic => '自動';
 
   @override
-  String get studyUrlOfTheGame => '棋局連結，一行一個';
+  String get studyUrlOfTheGame => '棋局連結（一行一個）';
+
+  @override
+  String studyLoadAGameFromX(String param1) {
+    return 'Load games from $param1';
+  }
 
   @override
   String get studyCreateChapter => '建立章節';
@@ -14148,7 +13038,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyEditStudy => '編輯此研究';
 
   @override
-  String get studyVisibility => '權限';
+  String get studyVisibility => '公開範圍';
 
   @override
   String get studyPublic => '公開的';
@@ -14163,13 +13053,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyAllowCloning => '可以複製';
 
   @override
-  String get studyNobody => '没有人';
+  String get studyNobody => '沒有人';
 
   @override
   String get studyOnlyMe => '僅自己';
 
   @override
-  String get studyContributors => '貢獻者';
+  String get studyContributors => '共同研究者';
 
   @override
   String get studyMembers => '成員';
@@ -14178,7 +13068,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyEveryone => '所有人';
 
   @override
-  String get studyEnableSync => '允許同步';
+  String get studyEnableSync => '啟用同步';
 
   @override
   String get studyYesKeepEveryoneOnTheSamePosition => '同步：讓所有人停留在同一個局面';
@@ -14187,140 +13077,123 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get studyNoLetPeopleBrowseFreely => '不同步：允許所有人自由進行瀏覽';
 
   @override
-  String get studyPinnedStudyComment => '置頂研究留言';
-
-  @override
   String get studyStart => '開始';
 
   @override
-  String get studyClearChat => '清空對話紀錄';
+  String get studyClearChat => '清除聊天紀錄';
 
   @override
-  String get studyDeleteTheStudyChatHistory => '確定要清空課程對話紀錄嗎？此操作無法還原！';
+  String get studyDeleteTheStudyChatHistory => '確定要刪除聊天紀錄嗎？這個動作是無法復原的喔！';
 
   @override
   String get studyDeleteStudy => '刪除此研究';
 
   @override
-  String studyConfirmDeleteStudy(String param) {
-    return '你確定要刪除整個研究？此動作無法反悔。輸入研究名稱確認：$param';
-  }
+  String get studyDeleteTheEntireStudy => '確定要刪除整個研究嗎？這個動作是無法復原的喔！';
 
   @override
   String get studyWhereDoYouWantToStudyThat => '要從哪裡開始研究呢？';
 
   @override
-  String get studyGoodMove => '好棋';
+  String get studyStudyTopics => 'Study topics';
 
   @override
-  String get studyBrilliantMove => '妙着';
+  String get studyTopicsDescription => 'Topics to organize your studies with';
 
   @override
-  String get studyInterestingMove => '有趣的一着';
+  String get studyMyTopics => 'My topics';
 
   @override
-  String get studyDubiousMove => '值得商榷的一着';
+  String get studyPopularTopics => 'Popular topics';
 
   @override
-  String get studyOnlyMove => '唯一著法';
+  String get studyManageTopics => 'Manage topics';
 
   @override
-  String get studyZugzwang => '等著';
+  String get studyStartTag => 'Start';
 
   @override
-  String get studyEqualPosition => '勢均力敵';
+  String get studyEndTag => 'End';
 
   @override
-  String get studyUnclearPosition => '局勢不明';
+  String get studySiteTag => 'Site';
 
   @override
-  String get studyWhiteIsSlightlyBetter => '白方稍占優勢';
+  String get studyEventTag => 'Event';
 
   @override
-  String get studyBlackIsSlightlyBetter => '黑方稍占優勢';
+  String get studyTimeControlTag => 'Time control';
 
   @override
-  String get studyWhiteIsBetter => '白方占優勢';
-
-  @override
-  String get studyBlackIsBetter => '黑方占優勢';
-
-  @override
-  String get studyWhiteIsWinning => '白方要取得勝利了';
-
-  @override
-  String get studyBlackIsWinning => '黑方要取得勝利了';
-
-  @override
-  String get studyNovelty => '新奇的';
-
-  @override
-  String get studyDevelopment => '發展';
-
-  @override
-  String get studyInitiative => '佔據主動';
-
-  @override
-  String get studyAttack => '攻擊';
-
-  @override
-  String get studyCounterplay => '反擊';
-
-  @override
-  String get studyTimeTrouble => '時間壓力';
-
-  @override
-  String get studyWithCompensation => '優勢補償';
-
-  @override
-  String get studyWithTheIdea => '教科書式的';
-
-  @override
-  String get studyNextChapter => '下一章';
-
-  @override
-  String get studyPrevChapter => '上一章';
-
-  @override
-  String get studyStudyActions => '研討操作';
-
-  @override
-  String get studyTopics => '主題';
-
-  @override
-  String get studyMyTopics => '我的主題';
-
-  @override
-  String get studyPopularTopics => '熱門主題';
-
-  @override
-  String get studyManageTopics => '管理主題';
-
-  @override
-  String get studyBack => '返回';
-
-  @override
-  String get studyPlayAgain => '再玩一次';
-
-  @override
-  String get studyWhatWouldYouPlay => '你會在這個位置上怎麼走？';
-
-  @override
-  String get studyYouCompletedThisLesson => '恭喜！您完成了這個課程。';
-
-  @override
-  String studyPerPage(String param) {
-    return '$param 每頁';
+  String studyXTeamTag(String param) {
+    return '$param team';
   }
 
   @override
-  String get studyGetTheTour => '需要幫助？查看導覽！';
+  String get studyOpeningTag => 'Opening';
 
   @override
-  String get studyWelcomeToLichessStudyTitle => '歡迎來到 Lichess 研究區！';
+  String get studyProblemNameTag => 'Problem name';
 
   @override
-  String get studyBlackDefeatWhiteCanNotWin => '黑敗，但白無法取勝';
+  String get studyProblemIdTag => 'Problem Id';
+
+  @override
+  String get studyDateOfPublicationTag => 'Date of publication';
+
+  @override
+  String get studyComposerTag => 'Composer';
+
+  @override
+  String get studyPublicationTag => 'Publication';
+
+  @override
+  String get studyCollectionTag => 'Collection';
+
+  @override
+  String get studyLengthTag => 'Length';
+
+  @override
+  String get studyPrizeTag => 'Prize';
+
+  @override
+  String get studyInitHelp => 'Help the player find the initial move, with a comment.';
+
+  @override
+  String get studyIntroGamebook => 'Introduce the gamebook with a comment';
+
+  @override
+  String get studyPutFirstMove => 'Put the opponent\'s first move on the board.';
+
+  @override
+  String get studyExplainMove => 'Explain the opponent move, and help the player find the next move, with a comment.';
+
+  @override
+  String get studyReflectOnMove => 'You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.';
+
+  @override
+  String get studyVariationMoves => 'Add variation moves to explain why specific other moves are wrong.';
+
+  @override
+  String get studyExplainWrongMove => 'Explain why this move is wrong in a comment';
+
+  @override
+  String get studyOrPromote => 'Or promote it as the mainline if it is the right move.';
+
+  @override
+  String get studyOtherMove => 'When any other wrong move is played:';
+
+  @override
+  String get studyExplainAllWrong => 'Explain why all other moves are wrong';
+
+  @override
+  String get studyHintOnDemand => 'Optional, on-demand hint for the player:';
+
+  @override
+  String get studyPlayerTip => 'Give the player a tip so they can find the right move';
+
+  @override
+  String get studyPlayQuestion => 'What would you play in this position?';
 
   @override
   String studyNbChapters(int count) {
@@ -14333,17 +13206,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String studyNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count對局',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String studyNbMembers(int count) {
+  String teamNbMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
@@ -14353,264 +13216,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
-  String get teamTeam => '團隊';
-
-  @override
-  String get teamIncorrectEntryCode => '輸入代碼不正確。';
-
-  @override
-  String teamBattleOfNbTeams(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count 隊之間的戰鬥',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String teamNbLeadersPerTeam(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '每隊 $count 個隊長',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String get tfaTwoFactorAuth => '兩步驟驗證';
 
   @override
   String get tfaAuthenticationCode => '驗證碼';
-
-  @override
-  String get tfaOpenTwoFactorApp => '開啟您裝置上的雙重要素驗證應用程式，即可檢視驗證碼並驗證您的帳號';
-
-  @override
-  String get timeagoJustNow => '剛剛';
-
-  @override
-  String get timeagoRightNow => '正在進行';
-
-  @override
-  String get timeagoCompleted => '已結束';
-
-  @override
-  String timeagoInNbSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count秒後',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count分後',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count小時後',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count天後',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count週後',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count個月後',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count年後',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count分鐘前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count小時前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count天前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbWeeksAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count週前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMonthsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count個月前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbYearsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count年前',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '還剩 $count 分鐘',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '還剩 $count 小時',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ublogCommunity => '社群';
-
-  @override
-  String ublogXBlog(String param) {
-    return '$param的部落格';
-  }
-
-  @override
-  String get variantStandard => '標準';
-
-  @override
-  String get variantStandardTitle => '標準西洋棋規則（國際棋聯）';
-
-  @override
-  String get variantChess960 => 'Chess960';
-
-  @override
-  String get variantChess960Title => '棋子的初始排列順序為隨機產生。';
-
-  @override
-  String get variantKingOfTheHill => '山丘之王';
-
-  @override
-  String get variantKingOfTheHillTitle => '將國王移至中心即可獲勝。';
-
-  @override
-  String get variantThreeCheck => '三將';
-
-  @override
-  String get variantThreeCheckTitle => '將軍對手 3 次即可獲勝。';
-
-  @override
-  String get variantAntichess => '有子必吃（反西洋棋）';
-
-  @override
-  String get variantAntichessTitle => '失去所有棋子（或被逼和）即可獲勝。';
-
-  @override
-  String get variantAtomic => '原子棋';
-
-  @override
-  String get variantAtomicTitle => '炸毀對手的國王即可獲勝。';
-
-  @override
-  String get variantHorde => '部落棋';
-
-  @override
-  String get variantHordeTitle => '一方擁有大量的兵，另一方則擁有標準陣容。';
-
-  @override
-  String get variantRacingKings => '競速棋';
-
-  @override
-  String get variantRacingKingsTitle => '將國王移至棋盤的另一端即可獲勝。';
-
-  @override
-  String get variantCrazyhouse => 'Crazyhouse';
-
-  @override
-  String get variantCrazyhouseTitle => '除了移動棋子以外，也可將吃掉的棋子打入回盤面。';
-
-  @override
-  String get variantFromPosition => '自定義局面';
-
-  @override
-  String get variantFromPositionTitle => '從自訂局面開始的標準西洋棋';
 }

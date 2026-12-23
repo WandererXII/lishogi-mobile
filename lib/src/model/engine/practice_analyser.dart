@@ -1,20 +1,17 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/engine/work.dart';
-import 'package:lichess_mobile/src/model/explorer/tablebase.dart';
-import 'package:lichess_mobile/src/model/explorer/tablebase_eval.dart';
-import 'package:lichess_mobile/src/model/explorer/tablebase_repository.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:logging/logging.dart';
 
@@ -26,21 +23,19 @@ const kPracticeCloudEvalsEnabled = true;
 
 /// The depth at which an evaluation is good enough to show a hint or judge a move.
 ///
+/// A phone gets there in a second or two in a middlegame, and to about 15 in [kPracticeMaxSearchTime].
+///
 /// Lower-end devices may not reach it before the search time runs out, in which case whatever the
 /// search did reach is used instead — it is a threshold for unlocking, not a requirement.
-// TODO: consider using searched nodes instead of depth
-const kPracticeUsableDepth = kDebugMode ? 13 : 15;
+const kPracticeUsableDepth = 12;
 
 /// The depth at which the search stops and lets the engine idle.
-const kPracticeTargetDepth = kDebugMode ? 18 : 20;
+const kPracticeTargetDepth = 18;
 
 /// How many times a search is started again when it ends without a usable eval.
 const _kMaxRestarts = 3;
 
 /// The ply past which a cloud eval is a miss far more often than a hit.
-///
-/// Only consulted when the caller has not said its positions are always worth asking for: see
-/// [PracticeAnalyser.alwaysRequestCloudEvals].
 const _kCloudEvalPlyThreshold = 30;
 
 /// How long a cloud eval request waits for the server's answer before the search is left to it.
@@ -57,10 +52,10 @@ const kPracticeEngineStartWait = Duration(seconds: 10);
 /// Hints and move feedback unlock at [kPracticeUsableDepth] so the player is not kept waiting;
 /// the search then runs on to [kPracticeTargetDepth], refining the eval while the player thinks.
 ///
-/// The local search is not alone: every position analysed is also asked of the server — a cloud
-/// eval, and a tablebase lookup in an endgame — and whatever comes back first and deepest wins.
+/// The local search is not alone: every position analysed is also asked of the server for a cloud
+/// eval, and whatever comes back first and deepest wins.
 class PracticeAnalyser({
-  /// Where the network lookups are made from, and what says whether the owner is still there.
+  /// Where the cloud evals are requested from, and what says whether the owner is still there.
   required final Ref ref,
 
   /// The evaluator to run on.
@@ -68,9 +63,6 @@ class PracticeAnalyser({
   /// A function rather than the evaluator itself, because it is keyed by the game being played and
   /// is resolved lazily by the controller that owns both.
   required final PositionEvaluator Function() evaluator,
-
-  /// Whether every position analysed is worth asking the server about, whatever its ply.
-  required final bool alwaysRequestCloudEvals,
 
   /// Called whenever a position's evaluation improves, so the game can store it.
   required final void Function(Position position, ClientEval eval) onEval,
@@ -117,6 +109,7 @@ class PracticeAnalyser({
   bool get isAnalysing => _analysing != null;
 
   /// The best evaluation known for [position], however shallow.
+  @visibleForTesting
   ClientEval? evalFor(Position position) => _evals[position];
 
   /// Analyses the position [work] describes, replacing whatever was being analysed.
@@ -195,7 +188,7 @@ class PracticeAnalyser({
     analyse(work);
   }
 
-  /// Takes in an evaluation that came from somewhere else — a cloud eval, a tablebase lookup.
+  /// Takes in an evaluation that came from somewhere else, such as a cloud eval.
   ///
   /// Kept if it is deeper than what the search has reached, and it ends the search when it is
   /// deeper than anything the search would have reached.
@@ -292,9 +285,8 @@ class PracticeAnalyser({
     _raced.clear();
   }
 
-  /// Asks the server for the evaluations that would beat the search: a cloud eval in the opening —
-  /// or at any ply when [alwaysRequestCloudEvals] — and a tablebase lookup in an endgame. Whatever
-  /// comes back is offered to the analysis.
+  /// Asks the server for the evaluation that would beat the search: a cloud eval, up to
+  /// [_kCloudEvalPlyThreshold]. Whatever comes back is offered to the analysis.
   void _raceTheSearch(EvalWork work) {
     if (!kPracticeCloudEvalsEnabled || _isGone) return;
 
@@ -307,29 +299,20 @@ class PracticeAnalyser({
     // coming back — would otherwise pay for the round trip all over again.
     if (_raced.contains(position)) return;
 
-    final wantsCloudEval =
-        work.variant == Variant.standard &&
-        (alwaysRequestCloudEvals || position.ply < _kCloudEvalPlyThreshold);
-    final wantsTablebase = isTablebaseRelevant(position);
-    if (!wantsCloudEval && !wantsTablebase) return;
+    if (position.ply >= _kCloudEvalPlyThreshold) return;
 
     _raced.add(position);
     final epoch = _epoch;
 
-    Future<ClientEval?> ask(Future<ClientEval?> request) => request.then((eval) {
-      if (eval != null && epoch == _epoch) offer(position, eval);
-      return eval;
-    });
-
-    Future.wait([
-          if (wantsCloudEval) ask(_getCloudEval(work)),
-          if (wantsTablebase) ask(_fetchTablebaseEval(position)),
-        ])
-        .then((evals) {
+    _getCloudEval(work)
+        .then((eval) {
           if (epoch != _epoch) return;
-          // Nothing answered: the attempt is forgotten, so that analysing this position again asks
-          // again.
-          if (evals.every((eval) => eval == null)) _raced.remove(position);
+          if (eval != null) {
+            offer(position, eval);
+          } else {
+            // The attempt is forgotten, so that analysing this position again asks again.
+            _raced.remove(position);
+          }
         })
         .catchError((Object e, StackTrace st) {
           _logger.warning('Could not offer an eval from the server:', e, st);
@@ -358,23 +341,21 @@ class PracticeAnalyser({
     if (socketClient == null) return null;
 
     try {
-      final uciPath = UciPath.fromUciMoves(work.uciMoves);
+      final path = UsiPath.fromUsiMoves(work.usiMoves, rule: work.initialPosition.rule);
 
       _logger.fine(
-        'Requesting cloud eval for ply ${work.position.ply} and fen ${work.position.fen}',
+        'Requesting cloud eval for ply ${work.position.ply} and sfen ${work.position.sfen}',
       );
 
       socketClient.send('evalGet', {
-        'fen': work.position.fen,
-        'path': uciPath.value,
-        if (work.position.rule != Rule.chess) 'variant': Variant.fromRule(work.position.rule).name,
+        'sfen': work.position.sfen,
+        'path': path.value,
         'mpv': work.multiPv,
       });
 
       await for (final event
           in socketClient.stream.where((e) => e.topic == 'evalHit').timeout(_kCloudEvalTimeout)) {
-        final path = pick(event.data, 'path').asStringOrThrow();
-        if (path != uciPath.value) continue;
+        if (pick(event.data, 'path').asStringOrThrow() != path.value) continue;
 
         final nodes = pick(event.data, 'knodes').asIntOrThrow() * 1000;
         final depth = pick(event.data, 'depth').asIntOrThrow();
@@ -397,20 +378,6 @@ class PracticeAnalyser({
     }
 
     return null;
-  }
-
-  /// The tablebase evaluation of [position], or null when the lookup fails or is not conclusive.
-  Future<ClientEval?> _fetchTablebaseEval(Position position) async {
-    if (_isGone) return null;
-    try {
-      final entry = await ref
-          .read(tablebaseRepositoryProvider)
-          .getTablebaseEntry(position.fen, Variant.fromRule(position.rule));
-      return tablebaseEntryToCloudEval(entry, position);
-    } catch (e, st) {
-      _logger.fine('Could not get tablebase eval:', e, st);
-      return null;
-    }
   }
 
   /// Whether [eval] answers a question asked of a [minDepth]-deep evaluation.

@@ -1,8 +1,7 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
@@ -66,12 +65,12 @@ final _isRealTimePlayableGameProvider = FutureProvider.autoDispose.family<bool, 
   GameFullId gameId,
 ) async {
   final state = await ref.watch(gameControllerProvider(gameId).future);
-  return state.game.meta.speed != Speed.correspondence && state.game.playable;
+  return state.game.isRealTime && state.game.playable;
 }, name: 'IsRealTimePlayableGameProvider');
 
 class _GameScreenState() extends ConsumerState<GameScreen> {
-  final _whiteClockKey = GlobalKey(debugLabel: 'whiteClockOnGameScreen');
-  final _blackClockKey = GlobalKey(debugLabel: 'blackClockOnGameScreen');
+  final _senteClockKey = GlobalKey(debugLabel: 'senteClockOnGameScreen');
+  final _goteClockKey = GlobalKey(debugLabel: 'goteClockOnGameScreen');
   final _boardKey = GlobalKey(debugLabel: 'boardOnGameScreen');
   AppLifecycleListener? _appLifecycleListener;
 
@@ -175,8 +174,8 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
                 ExistingGameSource(:final id) when id == createdGameId => widget.loadingPosition,
                 _ => null,
               },
-              whiteClockKey: _whiteClockKey,
-              blackClockKey: _blackClockKey,
+              senteClockKey: _senteClockKey,
+              goteClockKey: _goteClockKey,
               boardKey: _boardKey,
               onLoadGameCallback: (id) {
                 if (mounted) {
@@ -236,7 +235,7 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
                     if (menuState.nbWatchers > 0)
                       ContextMenuAction(
                         icon: Icons.person_outline,
-                        label: 'Spectators (${menuState.nbWatchers})',
+                        label: context.l10n.mobileSpectatorsX('${menuState.nbWatchers}'),
                         onPressed: () {
                           final s = ref.read(gameControllerProvider(createdGameId)).value;
                           if (s == null) return;
@@ -270,7 +269,7 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
                         context,
                         ref,
                         gameId: createdGameId.gameId,
-                        orientation: menuState.youAre ?? Side.white,
+                        orientation: menuState.youAre ?? Side.sente,
                         finished: menuState.finished,
                       ),
                     ),
@@ -310,7 +309,7 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
       case AsyncError(error: final e, stackTrace: final s):
         debugPrint('SEVERE: [GameScreen] could not create game; $e\n$s');
 
-        // lichess sends a 400 response if user has not allowed challenges
+        // lishogi sends a 400 response if user has not allowed challenges
         final message = e is ServerException && (e.statusCode == 400 || e.statusCode == 403)
             ? LoadGameError('Could not create the game: ${e.jsonError?['error']}')
             : const LoadGameError('Sorry, we could not create the game. Please try again later.');
@@ -410,7 +409,7 @@ class const _GameTitle(
       children: [
         Icon(seek.perf.icon, color: DefaultTextStyle.of(context).style.color),
         const SizedBox(width: 4.0),
-        Text('${seek.timeIncrement?.display}$mode'),
+        Text('${seek.clock?.display}$mode'),
       ],
     );
   }
@@ -422,8 +421,8 @@ class const _GameTitle(
       children: [
         Icon(challenge.perf.icon, color: DefaultTextStyle.of(context).style.color),
         const SizedBox(width: 4.0),
-        if (challenge.timeIncrement != null)
-          Text('${challenge.timeIncrement?.display}$mode')
+        if (challenge.clock != null)
+          Text('${challenge.clock?.display}$mode')
         else if (challenge.days != null)
           Text('${context.l10n.nbDays(challenge.days!)}$mode'),
       ],

@@ -9,7 +9,13 @@ class AppLocalizationsVi extends AppLocalizations {
   AppLocalizationsVi([String locale = 'vi']) : super(locale);
 
   @override
-  String get mobileAcceptDraw => 'Chấp nhận hòa?';
+  String get mobileAbortTraining => 'Abort training';
+
+  @override
+  String get mobileAbout => 'Về chúng tôi';
+
+  @override
+  String get mobileAcceptRematch => 'Accept rematch';
 
   @override
   String get mobileAccount => 'Tài khoản';
@@ -18,7 +24,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileAccountPreferences => 'Tùy chỉnh tài khoản';
 
   @override
-  String get mobileAccountPreferencesHelp => 'Các tùy chọn này được áp dụng cho tài khoản Lichess của bạn và sẽ được sử dụng trên tất cả các thiết bị.';
+  String get mobileAccountPreferencesHelp => 'Các tùy chọn này được áp dụng cho tài khoản Lishogi của bạn và sẽ được sử dụng trên tất cả các thiết bị.';
+
+  @override
+  String get mobileAddAccount => 'Add account';
 
   @override
   String get mobileAddToStudy => 'Thêm vào nghiên cứu';
@@ -30,42 +39,102 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileAllowTakebacksAndHints => 'Cho phép đi lại và xem gợi ý';
 
   @override
-  String get mobileAppLogs => 'Nhật ký ứng dụng';
+  String get mobileAmoledBlack => 'Amoled black';
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAnalyseImport => 'Open on the analysis board';
+
+  @override
+  String get mobileAppLogs => 'Nhật ký ứng dụng';
 
   @override
   String get mobileAreYouSure => 'Bạn chắc chứ?';
 
   @override
-  String mobileAreYouSureDownloadNnue(String param) {
-    return 'Bạn có chắc chắn muốn tải xuống tệp NNUE ($param) không?';
-  }
+  String get mobileBackgroundImage => 'Hình ảnh nền';
+
+  @override
+  String get mobileBlindfold => 'Bịt mắt';
+
+  @override
+  String get mobileBoardHighlights => 'Đánh dấu trên bàn cờ (nước đi mới nhất và nước chiếu)';
 
   @override
   String get mobileBoardPositionLandscape => 'Vị trí bàn cờ ở chế độ ngang';
 
   @override
+  String get mobileBoardReset => 'Đặt lại màu về mặc định';
+
+  @override
   String get mobileBoardSettings => 'Cài đặt bàn cờ';
 
   @override
-  String get mobileBronsteinDelay => 'Bronstein delay';
+  String get mobileBotCannotChat => 'Bot accounts cannot send nor receive messages.';
+
+  @override
+  String get mobileCalculatingMoves => 'Đang tính nước đi...';
+
+  @override
+  String get mobileCanBeDisabledDuringGame => 'Có thể bị vô hiệu hóa trong ván cờ với mục lục bàn cờ';
+
+  @override
+  String get mobileCancelRematchOffer => 'Hủy yêu cầu đấu lại';
 
   @override
   String get mobileCancelTakebackOffer => 'Hủy đề nghị đi lại';
 
   @override
+  String get mobileCannotFilterByUnstableRating => 'Không thể lọc theo hệ số vì hệ số của bạn không ổn định.\nChơi các trận đấu có xếp hạng sẽ giúp tăng tính ổn định của hệ số.';
+
+  @override
   String get mobileChallengeCreated => 'Đã thách đấu người chơi: Bạn sẽ được thông báo nếu trận đấu bắt đầu.\nBạn có thể truy cập trận đấu từ trang chủ.';
+
+  @override
+  String get mobileChallengeDeclineCasual => 'Hãy gửi tôi yêu cầu thách đấu không xếp hạng.';
+
+  @override
+  String get mobileChallengeDeclineGeneric => 'Hiện tại tôi đang không chấp nhận thách đấu.';
+
+  @override
+  String get mobileChallengeDeclineLater => 'Đây không phải là thời gian thích hợp với tôi, hãy hỏi lại sau.';
+
+  @override
+  String get mobileChallengeDeclineNoBot => 'Tôi không chấp nhận các thách đấu từ các BOT.';
+
+  @override
+  String get mobileChallengeDeclineOnlyBot => 'Tôi chỉ chấp nhận các thách đấu từ BOT.';
+
+  @override
+  String get mobileChallengeDeclineRated => 'Hãy gửi yêu cầu thách đấu có xếp hạng cho tôi.';
+
+  @override
+  String get mobileChallengeDeclineStandard => 'Hiện tại tôi không chấp nhận các thách đấu biến thể.';
+
+  @override
+  String get mobileChallengeDeclineTimeControl => 'Tôi không chấp nhận các thách đấu với tùy chọn thời gian này.';
+
+  @override
+  String get mobileChallengeDeclineTooFast => 'Tùy chọn thời gian quá nhanh đối với tôi, hãy thách đấu lại với một thời gian chậm hơn.';
+
+  @override
+  String get mobileChallengeDeclineTooSlow => 'Tùy chọn thời gian quá chậm đối với tôi, hãy thách đấu lại với một thời gian nhanh hơn.';
+
+  @override
+  String get mobileChallengeDeclineVariant => 'Tôi chưa sẵn sàng chơi biến thể này ngay bây giờ.';
 
   @override
   String get mobileChallengeFromPosition => 'Thách đấu từ thế cờ';
 
   @override
-  String get mobileChapterName => 'Tên Chương';
+  String mobileChallengeX(String param) {
+    return 'Thách đấu $param';
+  }
 
   @override
-  String get mobileChessEngine => 'Công cụ cờ vua';
+  String get mobileChapterMoves => 'Chapter moves (USI)';
+
+  @override
+  String get mobileChapterName => 'Tên Chương';
 
   @override
   String get mobileChooseCustomBackground => 'Chọn hình nền tùy chỉnh';
@@ -77,21 +146,61 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileClearMoves => 'Xóa hết nước đi';
 
   @override
-  String get mobileCodeExpiresMessage => 'Mã sẽ hết hạn sau 5 phút và chỉ có thể được sử dụng một lần.';
+  String get mobileCloseAccountForeverLabel => 'Đóng cửa vĩnh viễn: khiến việc mở lại tài khoản là không thể';
 
   @override
-  String get mobileCodeFieldLabel => 'Mã';
+  String get mobileCloseAccountForeverWarning => 'Ngăn việc mở lại tài khoản sau này. Nếu bạn chọn ô này, ngay cả các quản trị viên cũng không thể mở lại tài khoản của bạn theo yêu cầu của bạn.';
 
   @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Mã hợp lệ có độ dài là $param kí tự.';
-  }
+  String get mobileCloseYourAccount => 'đóng tài khoản của bạn';
+
+  @override
+  String get mobileCollapseVariations => 'Thu gọn các biến';
+
+  @override
+  String get mobileColorBlue => 'Blue';
+
+  @override
+  String get mobileColorGreen => 'Green';
+
+  @override
+  String get mobileColorRed => 'Red';
+
+  @override
+  String get mobileColorYellow => 'Yellow';
+
+  @override
+  String get mobileComputerAnalysisDisabled => 'Phân tích từ máy tính bị vô hiệu hóa';
+
+  @override
+  String get mobileConversationBlocked => 'This conversation is blocked.';
+
+  @override
+  String get mobileCoordinatesFindSquare => 'Tìm ô cờ';
+
+  @override
+  String get mobileCoordinatesNameSquare => 'Điền tên ô cờ';
+
+  @override
+  String get mobileCoordinatesYouHaveThirtySeconds => 'Cố gắng tìm đúng nhiều ô nhất có thể trong vòng 30 giây!';
 
   @override
   String get mobileCopied => 'Đã sao chép.';
 
   @override
+  String get mobileCopyMainLine => 'Copy main line (USI)';
+
+  @override
+  String get mobileCopyToClipboard => 'Sao chép vào bảng nhớ tạm';
+
+  @override
+  String get mobileCopyVariation => 'Copy variation (USI)';
+
+  @override
   String get mobileCorrespondenceClearSavedMove => 'Xóa nước cờ đã lưu';
+
+  @override
+  String get mobileCorrespondenceGameUpdates => 'Những cập nhật liên quan đến ván cờ qua thư';
 
   @override
   String get mobileCustomizeButton => 'Tùy chỉnh';
@@ -103,13 +212,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileCustomizeHomeTipDismiss => 'Bỏ qua';
 
   @override
-  String get mobileDeleteAllLogsConfirmation => 'Bạn có muốn xóa tất cả nhật ký không?';
-
-  @override
   String get mobileDangerZone => 'Khu vực nguy hiểm';
 
   @override
+  String get mobileDeclineRematch => 'Decline rematch';
+
+  @override
+  String get mobileDeleteAccountConfirmText => 'Tôi hiểu rằng các tài khoản bị xóa sẽ không thể khôi phục được';
+
+  @override
+  String get mobileDeleteAccountWarning => 'Sau khi bạn xóa tài khoản, tài khoản đó sẽ bị xóa khỏi Lishogi và quản trị viên của chúng tôi sẽ không thể khôi phục lại tài khoản đó cho bạn.';
+
+  @override
+  String get mobileDeleteAllLogsConfirmation => 'Bạn có muốn xóa tất cả nhật ký không?';
+
+  @override
+  String get mobileDeleteConversation => 'Delete conversation';
+
+  @override
+  String get mobileDeleteConversationConfirm => 'Are you sure you want to delete this conversation?';
+
+  @override
   String get mobileDeleteYourAccount => 'Xoá tài khoản của bạn';
+
+  @override
+  String get mobileDimBoard => 'Dim board in dark mode';
+
+  @override
+  String mobileDimBoardHint(String param) {
+    return 'Not available while “$param” is on';
+  }
 
   @override
   String get mobileDisplayModeCompact => 'Thu gọn';
@@ -118,13 +250,37 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileDisplayModeDetailed => 'Mở rộng';
 
   @override
-  String get mobileDoYouAcceptChallenge => 'Bạn có chấp nhận lời thách đấu không?';
+  String get mobileDownloadAnnotated => 'Tải về kèm chú thích';
 
   @override
   String get mobileDownloadMyGames => 'Tải về các ván đấu của tôi';
 
   @override
+  String get mobileDownloadRaw => 'Tải về bản thô';
+
+  @override
+  String get mobileDoYouAcceptChallenge => 'Bạn có chấp nhận lời thách đấu không?';
+
+  @override
+  String get mobileDrawRate => 'Tỉ lệ hòa';
+
+  @override
+  String get mobileEnable => 'Bật';
+
+  @override
+  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
+
+  @override
+  String get mobileEngineSettings => 'Thiết đặt công cụ';
+
+  @override
+  String get mobileEvenGame => 'Even game';
+
+  @override
   String get mobileFeedbackButton => 'Phản hồi';
+
+  @override
+  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
 
   @override
   String get mobileFilters => 'Bộ lọc';
@@ -134,6 +290,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileFlipPiecesAfterMove => 'Đảo chiều quân cờ và thông tin đối thủ sau mỗi nước đi';
+
+  @override
+  String get mobileFollowUs => 'To get updates, follow us on social media.';
+
+  @override
+  String get mobileGameAsGIF => 'Ván cờ dưới dạng ảnh GIF';
+
+  @override
+  String get mobileGameInformation => 'Game information';
 
   @override
   String get mobileGetFeedbackOnMoves => 'Nhận góp ý về các nước cờ của bạn';
@@ -158,7 +323,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileGoodMoveButThereIsBetter => 'Nước đi tốt, nhưng có nước đi tốt hơn nữa';
 
   @override
+  String get mobileGoOnlineForPuzzles => 'No more puzzles. Go online to get more.';
+
+  @override
   String get mobileHello => 'Xin chào';
+
+  @override
+  String get mobileHideEvaluation => 'Hide evaluation';
 
   @override
   String get mobileHomeTab => 'Trang chủ';
@@ -167,15 +338,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileHttpLogs => 'Nhật ký mạng';
 
   @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Nếu tài khoản liên kết với $param1, một mã $param2 kí tự sẽ được gửi đến tài khoản đó. Kiểm tra hộp thư đến của bạn và nhập mã bên dưới.';
-  }
+  String get mobileInlineNotation => 'Ký hiệu bên trong bàn cờ';
 
   @override
-  String get mobileInvalidOrExpiredLoginCode => 'Mã này không hợp lệ hoặc đã hết hạn.';
+  String get mobileInvalidGame => 'This is not a valid position or game.';
+
+  @override
+  String get mobileKidModeIsEnabled => 'Chế độ trẻ em đã được bật.';
+
+  @override
+  String get mobileLess => 'Ẩn bớt';
+
+  @override
+  String get mobileLoadPosition => 'Tải thế cờ';
 
   @override
   String get mobileLocalDatabaseSize => 'Kích thước CSDL cục bộ';
+
+  @override
+  String get mobileManagedAccountCannotBeClosed => 'Tài khoản của bạn đang bị quản lý, hiện không thể đóng.';
 
   @override
   String get mobileMoveOnRelease => 'Di chuyển khi thả tay';
@@ -184,16 +365,42 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileMoveOnReleaseSubtitle => 'Khi di chuyển một quân cờ bằng cách chạm, thao tác di chuyển được thực hiện khi bạn nhấc ngón tay lên, cho phép bạn trượt ngón tay để thay đổi ô đích.';
 
   @override
+  String get mobileMovesCopied => 'Moves copied.';
+
+  @override
   String get mobileMustBeLoggedIn => 'Bạn phải đăng nhập để xem trang này.';
 
   @override
   String get mobileNbOfflinePuzzles => 'Câu đố ngoại tuyến';
 
   @override
+  String get mobileNewDirectMessage => 'Tin nhắn trực tiếp mới';
+
+  @override
   String get mobileNewGame => 'Ván cờ mới';
 
   @override
+  String get mobileNextChapter => 'Chương tiếp theo';
+
+  @override
+  String get mobileNextGame => 'Go to the next game';
+
+  @override
   String get mobileNextMistake => 'Nước đi sai lầm tiếp theo';
+
+  @override
+  String get mobileNoInternet => 'No internet connection.';
+
+  @override
+  String mobileNoMessagesFromX(String param) {
+    return '$param doesn’t accept new messages.';
+  }
+
+  @override
+  String get mobileNoPracticeClock => 'Practice mode is played without a clock.';
+
+  @override
+  String get mobileNoPuzzlesToReplay => 'No more puzzles to replay.';
 
   @override
   String get mobileNoSearchResults => 'Không có kết quả';
@@ -202,13 +409,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileNotFollowingAnyUser => 'Bạn không theo dõi bất kỳ người dùng nào.';
 
   @override
+  String get mobileNothingToSeeHere => 'Không có gì để xem ở đây vào lúc này.';
+
+  @override
   String get mobileOkButton => 'OK';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Khám phá Khai cuộc không khả dụng khi ngoại tuyến.';
+  String get mobileOngoing => 'Đang diễn ra';
 
   @override
-  String get mobileOrImportPgnFile => 'Hoặc nhập một tệp PGN';
+  String get mobileOnlyExistingConversations => 'Chỉ từ các cuộc trò chuyện hiện tại';
+
+  @override
+  String get mobileOrLetYourOpponentScanQrCode => 'Hoặc để đối thủ của bạn quét mã QR này';
 
   @override
   String get mobileOverTheBoard => 'Chơi ngoại tuyến trên bàn cờ';
@@ -217,55 +430,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobilePasteFromClipboard => 'Dán từ bảng nhớ tạm';
 
   @override
-  String get mobilePerfShortAntichess => 'Phản cờ';
+  String get mobilePasteGameHere => 'Paste a position (SFEN) or moves (USI), for example:';
 
   @override
-  String get mobilePerfShortAtomic => 'Nguyên tử';
-
-  @override
-  String get mobilePerfShortBlitz => 'Chớp';
-
-  @override
-  String get mobilePerfShortBullet => 'Đạn';
-
-  @override
-  String get mobilePerfShortChess960 => '960';
-
-  @override
-  String get mobilePerfShortClassical => 'Chậm';
+  String get mobilePasteSfenHere => 'Paste the SFEN text here';
 
   @override
   String get mobilePerfShortCorrespondence => 'Qua thư';
 
   @override
-  String get mobilePerfShortCrazyhouse => 'Đặt quân';
-
-  @override
-  String get mobilePerfShortFromPosition => 'Tùy chỉnh';
-
-  @override
-  String get mobilePerfShortHorde => 'Đội quân';
-
-  @override
-  String get mobilePerfShortKingOfTheHill => 'Lên đồi';
-
-  @override
   String get mobilePerfShortPuzzle => 'Câu đố';
 
   @override
-  String get mobilePerfShortRacingKings => 'Đua vua';
+  String get mobilePlayerJoined => 'Joined the game';
 
   @override
-  String get mobilePerfShortRapid => 'Nhanh';
-
-  @override
-  String get mobilePerfShortThreeCheck => '3 chiếu';
-
-  @override
-  String get mobilePerfShortUltraBullet => 'Siêu đạn';
-
-  @override
-  String get mobilePgnCopied => 'Đã sao chép PGN.';
+  String get mobilePlayerLeft => 'Left the game';
 
   @override
   String mobilePlayersMatchingSearchTerm(String param) {
@@ -282,13 +462,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobilePracticeMode => 'Chế độ luyện tập';
 
   @override
+  String get mobilePracticeSettings => 'Practice settings';
+
+  @override
   String get mobilePrefMagnifyDraggedPiece => 'Phóng to quân cờ được kéo';
 
   @override
   String get mobilePreviousPage => 'Trước đó';
 
   @override
+  String get mobilePuzzleDownVote => 'Không thích câu đố';
+
+  @override
   String get mobilePuzzleHistoryDescription => 'Xem lại những lần giải đố trước đây của bạn.';
+
+  @override
+  String get mobilePuzzleNoPuzzlesToShow => 'Chưa có gì cả, hãy giải một vài câu đố trước đã!';
+
+  @override
+  String get mobilePuzzlesTab => 'Câu đố';
 
   @override
   String get mobilePuzzleStormConfirmEndRun => 'Bạn có muốn kết thúc lượt chạy này không?';
@@ -297,19 +489,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobilePuzzleStormFilterNothingToShow => 'Không có gì để hiển thị, vui lòng thay đổi bộ lọc';
 
   @override
-  String get mobilePuzzleStormNothingToShow => 'Không có gì để xem. Chơi một vài ván Puzzle Storm.';
+  String get mobilePuzzleStormNothingToShow => 'Không có gì để xem. Chơi một vài ván Tsume Storm.';
 
   @override
   String get mobilePuzzleStormSubtitle => 'Giải càng nhiều câu đố càng tốt trong 3 phút.';
 
   @override
-  String get mobilePuzzleThemesSubtitle => 'Giải câu đố từ những khai cuộc yêu thích của bạn hoặc chọn một chủ đề.';
+  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
-  String get mobilePuzzlesTab => 'Câu đố';
+  String get mobilePuzzleUpVote => 'Thích câu đố';
 
   @override
-  String get mobileRateThisApp => 'Đánh giá ứng dụng này';
+  String get mobileQuickPairing => 'Xếp cặp nhanh';
+
+  @override
+  String get mobileRecentGames => 'Các ván cờ gần đây';
 
   @override
   String get mobileRecentSearches => 'Tìm kiếm gần đây';
@@ -318,13 +513,42 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileRemoveBookmark => 'Bỏ đánh dấu';
 
   @override
+  String get mobileReport => 'Report';
+
+  @override
+  String mobileResignAsX(String param) {
+    return 'Are you sure you want to resign as $param?';
+  }
+
+  @override
+  String get mobileResignTheGame => 'Chịu thua';
+
+  @override
+  String get mobileResult => 'Result';
+
+  @override
+  String get mobileResume => 'Tiếp tục';
+
+  @override
+  String get mobileSearchTime => 'Thời gian tìm kiếm';
+
+  @override
+  String get mobileSearchTimeDescription => 'Dành thời gian để tính toán các thế cờ mới';
+
+  @override
   String get mobileSelectAStudy => 'Chọn một nghiên cứu';
 
   @override
-  String get mobileSendMeACode => 'Gửi mã cho tôi';
+  String get mobileServerAnalysis => 'Phân tích trên máy chủ';
 
   @override
-  String get mobileServerAnalysis => 'Phân tích trên máy chủ';
+  String get mobileServerDown => 'Lishogi is down. We expect to be back very soon. Thanks for your patience.';
+
+  @override
+  String get mobileServerMaintenance => 'Lishogi is undergoing scheduled maintenance. We expect to be back very soon.';
+
+  @override
+  String get mobileSessionExpired => 'Your session has expired, please sign in again.';
 
   @override
   String get mobileSettingsClockPosition => 'Vị trí đồng hồ';
@@ -357,9 +581,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileSettingsImmersiveModeSubtitle => 'Ẩn giao diện hệ thống trong khi chơi. Dùng tuỳ chọn này nếu bạn bị các cử chỉ điều hướng của hệ thống ở các cạnh của màn hình làm phiền. Áp dụng cho màn hình ván đấu và câu đố.';
 
   @override
-  String get mobileSettingsMaterialDifferenceCapturedPieces => 'Quân đã ăn';
-
-  @override
   String get mobileSettingsPickAnImage => 'Chọn một ảnh';
 
   @override
@@ -384,7 +605,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Nhấn 2 ô vuông';
 
   @override
-  String get mobileSettingsPreferencesSaved => 'Các tùy chọn của bạn đã được lưu trong tài khoản Lichess. Chúng sẽ được đồng bộ hóa trên tất cả các thiết bị của bạn.';
+  String get mobileSettingsPreferencesSaved => 'Các tùy chọn của bạn đã được lưu trong tài khoản Lishogi. Chúng sẽ được đồng bộ hóa trên tất cả các thiết bị của bạn.';
 
   @override
   String get mobileSettingsShapeDrawing => 'Vẽ hình';
@@ -408,19 +629,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileShareChallengeUrl => 'Chia sẻ URL thách đấu';
 
   @override
-  String get mobileShareGamePGN => 'Chia sẻ tập tin PGN';
-
-  @override
   String get mobileShareGameURL => 'Chia sẻ URL ván cờ';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Chia sẻ phân tích cục bộ PGN';
+  String get mobileShareMoves => 'Share moves (USI)';
 
   @override
-  String get mobileSharePositionAsFEN => 'Chia sẻ thế cờ dạng FEN';
+  String get mobileSharePositionAsSfen => 'Share position as SFEN';
 
   @override
   String get mobileSharePuzzle => 'Chia sẻ câu đố này';
+
+  @override
+  String get mobileShogiEngine => 'Shogi engine';
 
   @override
   String get mobileShowComments => 'Hiển thị bình luận';
@@ -432,16 +653,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileShowEvaluationGauge => 'Hiện thanh lợi thế';
 
   @override
+  String get mobileShowPassword => 'Hiện mật khẩu';
+
+  @override
+  String get mobileShowPieces => 'Show pieces';
+
+  @override
   String get mobileShowResult => 'Xem kết quả';
 
   @override
-  String get mobileSignInWithBrowser => 'Đăng nhập bằng trình duyệt';
-
-  @override
-  String get mobileSignInWithEmail => 'Đăng nhập bằng email';
-
-  @override
-  String get mobileSimpleDelay => 'Độ trễ đơn giản';
+  String get mobileShowVariationArrows => 'Hiển thị mũi tên biến';
 
   @override
   String get mobileSmallBoard => 'Bàn cờ nhỏ';
@@ -453,19 +674,77 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileSortFriends => 'Sắp xếp bạn bè';
 
   @override
+  String mobileSpectatorsX(String param) {
+    return 'Spectators ($param)';
+  }
+
+  @override
+  String get mobileStartingIn => 'Bắt đầu trong';
+
+  @override
   String get mobileStopShowingThreat => 'Dừng hiện mối nguy';
+
+  @override
+  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
+
+  @override
+  String mobileStormBonusItem(String param1, String param2) {
+    return '$param1 moves: +${param2}s';
+  }
+
+  @override
+  String get mobileStormBonusTitle => 'Bonus values:';
+
+  @override
+  String get mobileStormComboBar => 'Combo bar';
+
+  @override
+  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
+
+  @override
+  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
+
+  @override
+  String get mobileStormThisMonth => 'Tháng này';
+
+  @override
+  String get mobileStormThisWeek => 'Tuần này';
+
+  @override
+  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
+
+  @override
+  String get mobileStudiesOffline => 'Studies are not available offline.';
+
+  @override
+  String get mobileStudyYouCompletedThisLesson => 'Chúc mừng! Bạn đã hoàn thành bài học này.';
+
+  @override
+  String get mobileSwitchAccount => 'Switch account';
 
   @override
   String get mobileSystemColors => 'Màu hệ thống';
 
   @override
-  String get mobileTablebaseOffline => 'Bảng dữ liệu không khả dụng khi ngoại tuyến.';
+  String get mobileTakeback => 'Đi lại';
+
+  @override
+  String get mobileTeamStandings => 'Team standings';
 
   @override
   String get mobileTheme => 'Giao diện';
 
   @override
-  String get mobileToBeAnnounced => 'Sẽ được thông báo sau';
+  String get mobileThreads => 'Số luồng';
+
+  @override
+  String get mobileThreadsDescription => 'Càng nhiều luồng xử lý sẽ càng tiêu hao nhiều pin để phân tích tốt hơn';
+
+  @override
+  String get mobileTimeagoRightNow => 'ngay bây giờ';
+
+  @override
+  String get mobileToggleGlyphAnnotations => 'Đổi chú thích nước cờ';
 
   @override
   String get mobileTooManyLoginAttempts => 'Quá nhiều lần thử. Vui lòng thử lại sau.';
@@ -474,7 +753,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileTournamentCompleted => 'Đã hoàn thành';
 
   @override
+  String get mobileTournamentFAQ => 'Các câu hỏi hay gặp về giải Đấu trường';
+
+  @override
   String get mobileTournamentJumpToMyPage => 'Đến trang chứa tôi';
+
+  @override
+  String get mobileUnlike => 'Stop liking';
+
+  @override
+  String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
   String mobileUnsupportedVariant(String param) {
@@ -482,7 +770,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get mobileUseSymmetricPieces => 'Dùng kiểu quân cờ đối xứng';
+  String get mobileVariantNotSupported => 'This variant is not supported yet.';
 
   @override
   String get mobileViewGame => 'Xem Trận Gốc';
@@ -497,41 +785,181 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileWatchTab => 'Xem';
 
   @override
-  String get mobileWeWillEmailYouCode => 'Chúng tôi sẽ gửi mã đăng nhập cho bạn qua email.';
+  String get mobileWereSorryToSeeYouGo => 'Chúng tôi rất tiếc khi thấy bạn rời đi.';
+
+  @override
+  String mobileWouldYouLikeToXInstead(String param) {
+    return 'Thay vào đó bạn có muốn $param không?';
+  }
 
   @override
   String get mobileYouCannotChallengeYourself => 'Bạn không thể tự thách đấu chính mình';
 
   @override
-  String get activityActivity => 'Hoạt động';
-
-  @override
-  String get activityHostedALiveStream => 'Đã phát trực tiếp';
-
-  @override
-  String activityRankedInSwissTournament(String param1, String param2) {
-    return 'Đứng thứ $param1 trong giải $param2';
+  String mobileNbFriendsOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bạn trực tuyến',
+    );
+    return '$_temp0';
   }
 
   @override
-  String get activitySignedUp => 'Đã ghi danh tại lichess.org';
+  String mobilePuzzleNbPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã giải $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbToReplay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Cần giải lại $count',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'trong $count ngày',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'trong $count giờ',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'trong $count phút',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'trong $count tháng',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'trong $count giây',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'trong $count tuần',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ngày trước',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count giờ trước',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count phút trước',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'còn $count phút',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tháng trước',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count tuần trước',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get activityActivity => 'Hoạt động';
+
+  @override
+  String get activityHostedALiveStream => 'Chủ trì một luồng trực tuyến';
+
+  @override
+  String get activitySignedUp => 'Đã ghi danh ở lishogi.org';
 
   @override
   String activitySupportedNbMonths(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã ủng hộ lichess.org $count tháng với tư cách là một $param2',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityPracticedNbPositions(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Đã luyện tập $count thế cờ ở $param2',
+      other: 'Đã hỗ trợ lishogi.org $count tháng với tư cách là một $param2',
     );
     return '$_temp0';
   }
@@ -541,7 +969,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã giải $count câu đố',
+      other: 'Đã giải $count câu đố chiến thuật',
     );
     return '$_temp0';
   }
@@ -561,7 +989,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã đăng $count bình luận trong diễn đàn $param2',
+      other: 'Đã gửi $count tin nhắn tại $param2',
     );
     return '$_temp0';
   }
@@ -591,17 +1019,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã hoàn thành $count ván cờ qua thư',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompletedNbVariantGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Đã hoàn thành $count ván $param2 qua thư',
+      other: 'Hoàn tất $count ván cờ qua thư',
     );
     return '$_temp0';
   }
@@ -611,7 +1029,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Bắt đầu theo dõi $count kì thủ',
+      other: 'Đã theo dõi $count người chơi',
     );
     return '$_temp0';
   }
@@ -621,7 +1039,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Được thêm $count người theo dõi mới',
+      other: 'Có $count người theo dõi mới',
     );
     return '$_temp0';
   }
@@ -631,7 +1049,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã chủ trì $count sự kiện cờ đồng loạt',
+      other: 'Chủ trì $count sự kiện cờ đồng loạt',
     );
     return '$_temp0';
   }
@@ -641,7 +1059,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã tham gia $count sự kiện cờ đồng loạt',
+      other: 'Tham gia $count sự kiện cờ đồng loạt',
     );
     return '$_temp0';
   }
@@ -661,27 +1079,17 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã hoàn thành $count giải Đấu trường',
+      other: 'Hoàn thành $count giải đấu',
     );
     return '$_temp0';
   }
 
   @override
-  String activityRankedInTournament(int count, String param2, String param3, String param4) {
+  String activityRankedInTournament(int count, String param1, String param2, String param4) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đạt hạng #$count (tốp $param2%) với $param3 ván trong giải $param4',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompetedInNbSwissTournaments(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Đã hoàn thành $count giải đấu hệ Thụy Sĩ',
+      other: 'Hạng #$param1 (top $param2%) với $count ván ở $param4',
     );
     return '$_temp0';
   }
@@ -691,7 +1099,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã tham gia $count đội',
+      other: 'Đã gia nhập $count đội',
     );
     return '$_temp0';
   }
@@ -700,113 +1108,65 @@ class AppLocalizationsVi extends AppLocalizations {
   String get arenaArena => 'Đấu trường';
 
   @override
-  String get arenaArenaTournaments => 'Các giải Đấu trường';
+  String get arenaIsItRated => 'Có xếp hạng?';
 
   @override
-  String get arenaIsItRated => 'Có tính xếp hạng?';
+  String get arenaIsRated => 'Giải đấu này có tính xếp hạng và sẽ ảnh hưởng Elo của bạn.';
 
   @override
-  String get arenaWillBeNotified => 'Bạn sẽ được thông báo khi giải đấu bắt đầu, vì nên cứ thoải mái để tab này ở trạng thái chờ và dùng tab khác.';
+  String get arenaIsNotRated => 'Giải đấu này *không* tính xếp hạng và sẽ *không* ảnh hưởng Elo của bạn.';
 
   @override
-  String get arenaIsRated => 'Giải đấu này có xếp hạng và sẽ ảnh hưởng đến hệ số của bạn.';
+  String get arenaSomeRated => 'Một số giải đấu có xếp hạng và sẽ ảnh hưởng tới Elo của bạn.';
 
   @override
-  String get arenaIsNotRated => 'Giải đấu này *không* xếp hạng và sẽ *không* ảnh hưởng đến hệ số của bạn.';
+  String get arenaHowAreScoresCalculated => 'Điểm được tính như thế nào?';
 
   @override
-  String get arenaSomeRated => 'Một số giải đấu có xếp hạng và sẽ ảnh hưởng đến hệ số của bạn.';
+  String get arenaHowAreScoresCalculatedAnswer => 'Điểm cơ sở cho một ván thắng là 2 điểm, hòa: 1 điểm, thua: 0 điểm.\nNếu bạn thắng hai ván liên tiếp bạn bắt đầu có chuỗi gấp đôi điểm, thể hiện bằng hình ngọn lửa.\nCác ván đấu sau đó sẽ tiếp tục gấp đôi điểm đến khi bạn thua một ván.\nNghĩa là, một ván thắng được 4 điểm, hòa: 2 điểm, thua: 0 điểm.\n\nVí dụ, thắng 2 ván rồi hòa 1 ván sẽ được 6 điểm: 2 + 2 + (2 x 1)';
 
   @override
-  String get arenaHowAreScoresCalculated => 'Điểm được tính thế nào?';
+  String get arenaBerserk => 'Berserk trong đấu trường';
 
   @override
-  String get arenaHowAreScoresCalculatedAnswer => 'Một ván thắng được tính 2 điểm, hòa được 1 điểm, và thua thì không được điểm nào.\nNếu bạn thắng hai ván liên tiếp bạn sẽ bắt đầu có chuỗi nhân đôi điểm, được biểu thị bằng biểu tượng ngọn lửa.\nCác ván đấu sau đó sẽ tiếp tục nhân đôi điểm cho đến khi bạn thua một ván.\nNghĩa là, một ván thắng sẽ được 4 điểm, hòa sẽ được 2 điểm và thua thì không được điểm nào.\n\nVí dụ, thắng 2 ván liên tiếp rồi hòa 1 ván sẽ được 6 điểm: 2 + 2 + (1 x 2)';
+  String get arenaBerserkAnswer => 'Khi người chơi nhấn nút Berserk lúc bắt đầu ván cờ, họ sẽ mất nửa thời gian của họ, nhưng nếu thắng sẽ được thêm một điểm giải đấu.\n\nDùng Berserk trong ván tính giờ với thời gian cộng thêm hoặc byoyomi sẽ hủy bỏ phần thời gian này. (1+2 là ngoại lệ, nó sẽ là 1+0)\n\nBerserk không áp dụng cho ván đấu không có thời gian bắt đầu (0+1, 0+2).\n\nBerserk chỉ cho thêm điểm nếu bạn chơi ít nhất 7 nước đi trong một ván.';
 
   @override
-  String get arenaBerserk => 'Cuồng nộ trong Đấu trường';
+  String get arenaHowIsTheWinnerDecided => 'Cách xác định người thắng cuộc?';
 
   @override
-  String get arenaBerserkAnswer => 'Khi người chơi nhấn nút Cuồng nộ lúc bắt đầu ván đấu, họ sẽ mất nửa thời gian của họ, nhưng nếu thắng sẽ được cộng thêm một điểm trong giải đấu.\n\nDùng Cuồng nộ trong ván các tính giờ có thời gian cộng thêm sẽ hủy bỏ thời gian cộng thêm. (1+2 là ngoại lệ, nó sẽ là 1+0)\n\nCuồng nộ không áp dụng cho ván đấu không có thời gian bắt đầu (0+1, 0+2).\n\nCuồng nộ chỉ thêm điểm nếu bạn chơi ít nhất 7 nước trong một ván.';
+  String get arenaHowIsTheWinnerDecidedAnswer => '(Các) kỳ thủ có điểm cao nhất khi kết thúc giải đấu sẽ là (những) người thắng cuộc.\n\nNếu hai kỳ thủ bằng điểm nhau, kết quả sẽ quyết định qua tie break.';
 
   @override
-  String get arenaHowIsTheWinnerDecided => 'Cách xác định người chiến thắng?';
+  String get arenaHowDoesPairingWork => 'Cặp đấu được chọn ra sao?';
 
   @override
-  String get arenaHowIsTheWinnerDecidedAnswer => 'Khi thời gian thi đấu kết thúc, kỳ thủ có điểm số cao nhất sẽ được tuyên bố là người chiến thắng.\n\nNếu có hai hoặc nhiều kỳ thủ bằng điểm nhau, hệ số phụ sẽ được dùng để phân định thắng thua.';
-
-  @override
-  String get arenaHowArePlayersPaired => 'Các kỳ thủ được ghép đấu như thế nào?';
-
-  @override
-  String get arenaHowDoesPairingWorkAnswer => 'Lúc bắt đầu giải đấu, các kỳ thủ sẽ được ghép đấu dựa theo hệ số của họ. Ngay khi bạn kết thúc một ván và trở lại phòng chờ: bạn sẽ được xếp cặp với kỳ thủ có thứ hạng gần bạn. Điều này giúp giảm thiểu thời gian chờ, tuy nhiên bạn có thể không được đấu với mọi kỳ thủ khác trong giải đấu.\nHãy chơi nhanh để chơi nhiều ván hơn và ghi được nhiều điểm hơn.';
+  String get arenaHowDoesPairingWorkAnswer => 'Lúc bắt đầu giải đấu, các kỳ thủ sẽ được xếp cặp dựa theo Elo của họ. Ngay khi bạn kết thúc một ván và trở lại phòng chờ: bạn sẽ được bắt cặp với kỳ thủ có thứ hạng gần bạn. Điều này giúp giảm thiểu thời gian chờ, tuy nhiên bạn có thể không được đấu với mọi kỳ thủ khác trong giải đấu.\nChơi nhanh và trở lại phòng chờ để chơi được nhiều ván và giành nhiều điểm hơn.';
 
   @override
   String get arenaHowDoesItEnd => 'Giải kết thúc ra sao?';
 
   @override
-  String get arenaHowDoesItEndAnswer => 'Giải đấu có đồng hồ đếm ngược. Khi hết giờ, thứ hạng trong giải đấu sẽ giữ nguyên và người thắng cuộc sẽ được công bố. Các ván đang chơi phải được hoàn thành, nhưng chúng không được tính cho giải đấu nữa.';
+  String get arenaHowDoesItEndAnswer => 'Giải đấu có đồng hồ đếm ngược. Khi hết giờ, thứ hạng trong giải đấu sẽ được khóa lại và người thắng cuộc sẽ được công bố. Các ván đang chơi phải được hoàn thành, nhưng chúng không được tính cho giải đấu nữa.';
 
   @override
   String get arenaOtherRules => 'Các quy định quan trọng khác';
 
   @override
-  String get arenaThereIsACountdown => 'Sẽ có thời gian đếm ngược cho nước cờ đầu tiên của bạn. Không thực hiện nước cờ trong thời gian này sẽ tính là bỏ cuộc và đối thủ của bạn sẽ được xử thắng.';
+  String get arenaThereIsACountdown => 'Sẽ có thời gian đếm ngược cho nước cờ đầu tiên của bạn. Không hoàn thành nước cờ trong thời gian này sẽ tính là bỏ cuộc và đối thủ sẽ được xử thắng.';
 
   @override
-  String get arenaThisIsPrivate => 'Đây là một giải đấu riêng tư';
+  String get arenaThisIsPrivate => 'Đây là giải đấu riêng tư';
 
   @override
   String arenaShareUrl(String param) {
-    return 'Chia sẻ URL này để mọi người cùng tham gia: $param';
+    return 'Chia sẻ URL này để mọi người tham gia: $param';
   }
 
   @override
-  String arenaDrawStreakStandard(String param) {
-    return 'Chuỗi hòa: Khi kỳ thủ có hai trận hòa liên tiếp trong một Đấu trường, chỉ trận hòa đầu tiên hoặc các trận hòa kéo dài hơn $param nước đi trong các ván đấu tiêu chuẩn mới được tính điểm. Chuỗi hòa chỉ có thể bị phá vỡ bởi một trận thắng, chứ không phải bởi một trận thua hay một trận hòa.';
+  String arenaDrawStreak(String param) {
+    return 'Chuỗi hòa: Khi một người chơi có một chuỗi các trận hòa trong một đấu trường, chỉ có trận hòa đầu tiên hoặc những trận hòa kéo dài hơn $param nước đi mới được tính điểm. Chuỗi hòa này chỉ có thể bị chấm dứt bằng một chiến thắng, không thể bị chấm dứt bởi một trận thua hay một trận hòa.';
   }
-
-  @override
-  String get arenaDrawStreakVariants => 'Độ dài ván đấu tối thiểu cho các ván hòa để vẫn có điểm là khác nhau theo từng biến thể. Bảng dưới đây liệt kê ngưỡng cho từng biến thể.';
-
-  @override
-  String get arenaVariant => 'Biến thể';
-
-  @override
-  String get arenaMinimumGameLength => 'Độ dài ván đấu tối thiểu';
-
-  @override
-  String get arenaHistory => 'Lịch sử Đấu trường';
-
-  @override
-  String get arenaNewTeamBattle => 'Giải Đa Đội Mới';
-
-  @override
-  String get arenaStartDate => 'Ngày bắt đầu';
-
-  @override
-  String get arenaEntryConditions => 'Điều kiện tham gia';
-
-  @override
-  String get arenaCustomStartDate => 'Thời gian bắt đầu tùy chỉnh';
-
-  @override
-  String get arenaCustomStartDateHelp => 'Tại múi giờ ở địa phương bạn. Điều này thay đổi lại cài đặt \"Thời gian trước khi giải đấu bắt đầu\"';
-
-  @override
-  String get arenaAllowBerserk => 'Cho phép Cuồng nộ';
-
-  @override
-  String get arenaAllowBerserkHelp => 'Cho phép các kỳ thủ giảm một nửa thời gian để lấy thêm một điểm';
-
-  @override
-  String get arenaAllowChatHelp => 'Cho phép các kỳ thủ trò chuyện trong phòng trò chuyện';
-
-  @override
-  String get arenaArenaStreaks => 'Chuỗi trong Đấu trường';
-
-  @override
-  String get arenaArenaStreaksHelp => 'Sau 2 ván thắng, mỗi ván thắng liên tiếp sẽ được 4 điểm thay vì 2 điểm.';
 
   @override
   String get arenaNoBerserkAllowed => 'Không cho phép Berserk';
@@ -821,96 +1181,60 @@ class AppLocalizationsVi extends AppLocalizations {
   String get arenaAverageScore => 'Điểm trung bình';
 
   @override
-  String get arenaMyTournaments => 'Các giải đấu của tôi';
+  String get arenaHowManyPlayersCanJoin => 'How many players can join?';
 
   @override
-  String get arenaEditTournament => 'Chỉnh sửa giải đấu';
-
-  @override
-  String get arenaEditTeamBattle => 'Chỉnh sửa trận chiến đội';
-
-  @override
-  String get arenaDefenderLabel => 'Người giữ khiên:';
-
-  @override
-  String get arenaPickYourTeam => 'Chọn đội của bạn';
-
-  @override
-  String get arenaWhichTeamWillYouRepresentInThisBattle => 'Bạn sẽ đại diện cho đội nào trong trận chiến này?';
-
-  @override
-  String get arenaYouMustJoinOneOfTheseTeamsToParticipate => 'Bạn phải tham gia một trong những đội này để tham gia!';
-
-  @override
-  String get arenaCreated => 'Đã tạo';
-
-  @override
-  String get arenaRecentlyPlayed => 'Đã chơi gần đây';
-
-  @override
-  String get arenaBestResults => 'Kết quả tốt nhất';
-
-  @override
-  String get arenaTournamentStats => 'Các thống kê giải đấu';
-
-  @override
-  String get arenaRankAverageHelp => 'Thứ hạng trung bình của bạn thể hiện thứ hạng thường đạt được của bạn so với tổng số người chơi trong mỗi giải đấu. Đây là thước đo thành tích của bạn trong giải đấu, chứ không phải hệ số chung của bạn.\n\nVí dụ, thứ hạng trung bình 3% có nghĩa là bạn nằm trong top 3% (chẳng hạn như vị trí thứ 30 trong số 1.000 kỳ thủ).';
-
-  @override
-  String get arenaMedians => 'trung vị';
-
-  @override
-  String arenaAllAveragesAreX(String param) {
-    return 'Tất cả các giá trị trung bình trên trang này đều là $param.';
+  String arenaHowManyPlayersCanJoinAnswerDefault(String param) {
+    return 'By default, a tournament of this format can be joined by $param players.';
   }
 
   @override
-  String get arenaTotal => 'Tổng';
-
-  @override
-  String get arenaPointsAvg => 'Điểm trung bình';
-
-  @override
-  String get arenaPointsSum => 'Tổng điểm';
-
-  @override
-  String get arenaRankAvg => 'Thứ hạng trung bình';
-
-  @override
-  String get arenaTournamentWinners => 'Các nhà vô địch giải';
-
-  @override
-  String get arenaTournamentShields => 'Các khiên giải đấu';
-
-  @override
-  String get arenaOnlyTitled => 'Chỉ những kỳ thủ có danh hiệu';
-
-  @override
-  String get arenaOnlyTitledHelp => 'Yêu cầu có một danh hiệu chính thức để tham gia giải đấu';
-
-  @override
-  String get arenaTournamentPairingsAreNowClosed => 'Đã đóng việc xếp cặp đấu.';
-
-  @override
-  String get arenaBerserkRate => 'Tỉ lệ Cuồng nộ';
-
-  @override
-  String get arenaLeaguesAndStreamerBattles => 'Các giải đấu tổng hợp & Streamer Battles';
-
-  @override
-  String get arenaAllowBotAccounts => 'Cho phép tài khoản bot';
-
-  @override
-  String arenaAllowBotAccountsDescription(String param) {
-    return 'Hãy cho phép <a href=\'$param\' target=\'_blank\'>các bot</a> tham gia giải đấu và chơi bằng phần mềm của chúng. Điều này thường khiến người chơi cảm thấy khó chịu.';
+  String arenaHowManyPlayersCanJoinAnswer(String param) {
+    return 'This tournament can be joined by $param players.';
   }
+
+  @override
+  String get arenaHowManyPlayersCanJoinDenied => 'After the tournament starts, players who are kicked out still count toward the total player limit.';
+
+  @override
+  String get arenaDefender => 'Defender';
+
+  @override
+  String get arenaBerserkHelp => 'Let players halve their clock time to gain an extra point';
+
+  @override
+  String get arenaStreaks => 'Streaks';
+
+  @override
+  String get arenaStreaksHelp => 'After 2 wins, consecutive wins grant 4 points instead of 2.';
+
+  @override
+  String get arenaBerserked => 'Berserk';
+
+  @override
+  String get arenaGoBerserk => 'GO BERSERK!';
+
+  @override
+  String get arenaHalfTheTime => 'Half the time';
+
+  @override
+  String get arenaFullMainTime => 'Full main time';
+
+  @override
+  String get arenaNoIncrement => 'no increment';
+
+  @override
+  String get arenaNoByoyomi => 'no byoyomi';
+
+  @override
+  String get arenaBonusPoint => 'bonus point';
 
   @override
   String arenaDrawingWithinNbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Hòa cờ trong vòng $count nước cờ đầu tiên sẽ không cho cả hai kỳ thủ bất kì điểm nào.',
+      other: 'Hòa cờ trong vòng $count nước cờ đầu tiên sẽ không cho cả hai người chơi bất kì điểm nào.',
     );
     return '$_temp0';
   }
@@ -926,457 +1250,13 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get broadcastBroadcasts => 'Các phát sóng';
-
-  @override
-  String get broadcastMyBroadcasts => 'Các phát sóng của tôi';
-
-  @override
-  String get broadcastLiveBroadcasts => 'Các giải đấu phát sóng trực tiếp';
-
-  @override
-  String get broadcastBroadcastCalendar => 'Lịch phát sóng';
-
-  @override
-  String get broadcastNewBroadcast => 'Phát sóng trực tiếp mới';
-
-  @override
-  String get broadcastSubscribedBroadcasts => 'Các phát sóng đã đăng ký theo dõi';
-
-  @override
-  String get broadcastAboutBroadcasts => 'Giới thiệu về phát sóng';
-
-  @override
-  String get broadcastHowToUseLichessBroadcasts => 'Cách sử dụng Phát sóng của Lichess.';
-
-  @override
-  String get broadcastTheNewRoundHelp => 'Vòng mới sẽ có các thành viên và cộng tác viên giống như vòng trước.';
-
-  @override
-  String get broadcastAddRound => 'Thêm vòng';
-
-  @override
-  String get broadcastOngoing => 'Đang diễn ra';
-
-  @override
-  String get broadcastUpcoming => 'Sắp diễn ra';
-
-  @override
-  String get broadcastRoundName => 'Tên vòng';
-
-  @override
-  String get broadcastTournamentName => 'Tên giải đấu';
-
-  @override
-  String get broadcastTournamentDescription => 'Mô tả ngắn giải đấu';
-
-  @override
-  String get broadcastFullDescription => 'Mô tả đầy đủ giải đấu';
-
-  @override
-  String broadcastFullDescriptionHelp(String param1, String param2) {
-    return 'Tùy chọn mô tả dài về giải đấu. Có thể sử dụng $param1. Độ dài phải nhỏ hơn $param2 ký tự.';
-  }
-
-  @override
-  String get broadcastSourceSingleUrl => 'URL Nguồn PGN';
-
-  @override
-  String get broadcastSourceUrlHelp => 'URL mà Lichess sẽ khảo sát để nhận cập nhật PGN. Nó phải được truy cập công khai từ Internet.';
-
-  @override
-  String get broadcastSourceGameIds => 'Tối đa 64 ID ván cờ trên Lichess, phân tách bằng dấu cách.';
-
-  @override
-  String broadcastStartDateTimeZone(String param) {
-    return 'Thời gian bắt đầu của giải theo múi giờ địa phương: $param';
-  }
-
-  @override
-  String get broadcastStartDateHelp => 'Tùy chọn, nếu bạn biết khi nào sự kiện bắt đầu';
-
-  @override
-  String get broadcastCurrentGameUrl => 'URL ván đấu hiện tại';
-
-  @override
-  String get broadcastDownloadAllRounds => 'Tải về tất cả ván đấu';
-
-  @override
-  String get broadcastShareThisBroadcastByUrl => 'Chia sẻ phát sóng này qua URL';
-
-  @override
-  String get broadcastDownloadPgn => 'Tải xuống PGN';
-
-  @override
-  String get broadcastResetRound => 'Đặt lại vòng này';
-
-  @override
-  String get broadcastDeleteRound => 'Xóa vòng này';
-
-  @override
-  String get broadcastPermanentlyDeleteRound => 'Xóa vĩnh viễn vòng này và tất cả các ván đấu trong đó?';
-
-  @override
-  String get broadcastDeleteAllGamesOfThisRound => 'Xóa toàn bộ ván cờ trong vòng này. Để tạo lại chúng bạn cần thêm lại nguồn.';
-
-  @override
-  String get broadcastEditRoundStudy => 'Chỉnh sửa vòng nghiên cứu';
-
-  @override
-  String get broadcastDeleteTournament => 'Xóa giải đấu này';
-
-  @override
-  String get broadcastPermanentlyDeleteTournament => 'Xóa vĩnh viễn giải đấu này, bao gồm tất cả các vòng đấu và ván đấu?';
-
-  @override
-  String get broadcastShowScores => 'Hiển thị điểm số của người chơi dựa trên kết quả ván đấu';
-
-  @override
-  String get broadcastReplacePlayerTags => 'Tùy chọn: biệt danh, hệ số Elo và danh hiệu';
-
-  @override
-  String get broadcastFideFederations => 'Các liên đoàn FIDE';
-
-  @override
-  String get broadcastTop10Rating => 'Hệ số Elo top 10';
-
-  @override
-  String get broadcastFidePlayers => 'Các kỳ thủ FIDE';
-
-  @override
-  String get broadcastFidePlayerNotFound => 'Không tìm thấy kỳ thủ FIDE';
-
-  @override
-  String get broadcastFideProfile => 'Hồ sơ FIDE';
-
-  @override
-  String get broadcastFederation => 'Liên đoàn';
-
-  @override
-  String get broadcastAge => 'Tuổi';
-
-  @override
-  String get broadcastUnrated => 'Chưa xếp hạng';
-
-  @override
-  String get broadcastRecentTournaments => 'Các giải đấu tham gia gần đây';
-
-  @override
-  String get broadcastOpenLichess => 'Mở trên Lichess';
-
-  @override
-  String get broadcastTeams => 'Các đội';
-
-  @override
-  String get broadcastBoards => 'Các bàn đấu';
-
-  @override
-  String get broadcastOverview => 'Tổng quan';
-
-  @override
-  String get broadcastSubscribeTitle => 'Đăng ký để được thông báo khi mỗi vòng bắt đầu. Bạn có thể chuyển đổi chuông hoặc thông báo đẩy cho các chương trình phát sóng trong tùy chọn tài khoản của mình.';
-
-  @override
-  String get broadcastUploadImage => 'Tải hình ảnh giải đấu lên';
-
-  @override
-  String get broadcastNoBoardsYet => 'Chưa có bàn nào. Chúng sẽ xuất hiện khi ván đấu được tải lên.';
-
-  @override
-  String get broadcastNoPlayersYet => 'Hiện chưa có kỳ thủ nào. Họ sẽ xuất hiện khi các trận đấu được tải lên.';
-
-  @override
-  String broadcastBoardsCanBeLoaded(String param) {
-    return 'Bàn đấu có thể được tải bằng nguồn hoặc thông qua $param';
-  }
-
-  @override
-  String broadcastStartsAfter(String param) {
-    return 'Bắt đầu sau $param';
-  }
-
-  @override
-  String get broadcastStartVerySoon => 'Chương trình phát sóng sẽ sớm bắt đầu.';
-
-  @override
-  String get broadcastNotYetStarted => 'Chương trình phát sóng vẫn chưa bắt đầu.';
-
-  @override
-  String get broadcastOfficialWebsite => 'Website chính thức';
-
-  @override
-  String get broadcastOfficialStandings => 'Bảng xếp hạng Chính thức';
-
-  @override
-  String get broadcastRegulations => 'Quy định';
-
-  @override
-  String broadcastIframeHelp(String param) {
-    return 'Thêm tùy chọn trên $param';
-  }
-
-  @override
-  String get broadcastWebmastersPage => 'trang nhà phát triển web';
-
-  @override
-  String get broadcastEmbedThisBroadcast => 'Nhúng chương trình phát sóng này vào trang web của bạn';
-
-  @override
-  String get broadcastRatingDiff => 'Độ thay đổi hệ số';
-
-  @override
-  String get broadcastGamesThisTournament => 'Các ván đấu trong giải này';
-
-  @override
-  String get broadcastScore => 'Điểm số';
-
-  @override
-  String get broadcastStandingsDisclaimer => 'Bảng xếp hạng được tính toán dựa trên các trận đấu được phát sóng và có thể khác với kết quả chính thức.';
-
-  @override
-  String get broadcastAllTeams => 'Tất cả đội';
-
-  @override
-  String get broadcastTournamentFormat => 'Điều lệ giải đấu';
-
-  @override
-  String get broadcastTournamentLocation => 'Địa điểm tổ chức giải đấu';
-
-  @override
-  String get broadcastTopPlayers => 'Những kỳ thủ hàng đầu';
-
-  @override
-  String get broadcastTimezone => 'Múi giờ';
-
-  @override
-  String get broadcastFideRatingCategory => 'Thể loại xếp hạng FIDE';
-
-  @override
-  String get broadcastOptionalDetails => 'Tùy chọn chi tiết';
-
-  @override
-  String get broadcastPastBroadcasts => 'Các phát sóng đã qua';
-
-  @override
-  String get broadcastAllBroadcastsByMonth => 'Xem tất cả phát sóng theo tháng';
-
-  @override
-  String get broadcastBackToLiveMove => 'Trở lại nước đi thực tế';
-
-  @override
-  String get broadcastSinceHideResults => 'Bởi vì bạn đã chọn ẩn kết quả, tất cả các bàn đấu xem trước sẽ trống để tránh lộ thông tin.';
-
-  @override
-  String get broadcastLiveboard => 'Bàn cờ trực tiếp';
-
-  @override
-  String get broadcastCommunityBroadcast => 'Phát sóng cộng đồng';
-
-  @override
-  String broadcastCreatedAndManagedBy(String param) {
-    return 'Được tạo và quản lý bởi $param.';
-  }
-
-  @override
-  String get broadcastMatchPoints => 'Điểm trận đấu';
-
-  @override
-  String get broadcastGamePoints => 'Điểm ván đấu';
-
-  @override
-  String get broadcastMatches => 'Trận đấu';
-
-  @override
-  String get broadcastMatchHistory => 'Lịch sử đấu';
-
-  @override
-  String get broadcastTeamResults => 'Kết quả của đội';
-
-  @override
-  String broadcastTermsAutomaticallyTranslated(String param) {
-    return 'Các từ sau sẽ được tự động dịch: $param.';
-  }
-
-  @override
-  String broadcastRoundX(String param) {
-    return 'Vòng $param';
-  }
-
-  @override
-  String get broadcastDefaultRoundNameHelp => 'Giữ nguyên tên mặc định sẽ tự động dịch sang mọi ngôn ngữ khác.';
-
-  @override
-  String get broadcastOpenTournament => 'Mở';
-
-  @override
-  String get broadcastWomenTournament => 'Nữ';
-
-  @override
-  String get broadcastMenTournament => 'Nam';
-
-  @override
-  String get broadcastGirlsTournament => 'Nữ trẻ';
-
-  @override
-  String get broadcastBoysTournament => 'Nam trẻ';
-
-  @override
-  String broadcastOpenUnderXAgeTournament(String param) {
-    return 'Mở U$param';
-  }
-
-  @override
-  String broadcastGirlsUnderXAgeTournament(String param) {
-    return 'Nữ U$param';
-  }
-
-  @override
-  String broadcastBoysUnderXAgeTournament(String param) {
-    return 'Nam U$param';
-  }
-
-  @override
-  String get broadcastQuarterfinals => 'Tứ kết';
-
-  @override
-  String get broadcastSemifinals => 'Bán kết';
-
-  @override
-  String get broadcastFinals => 'Chung kết';
-
-  @override
-  String get broadcastTiebreaks => 'Tiebreak';
-
-  @override
-  String broadcastGameX(String param) {
-    return 'Trận thứ $param';
-  }
-
-  @override
-  String get broadcastKnockouts => 'Loại trực tiếp';
-
-  @override
-  String get broadcastPinPlayer => 'Ghim kỳ thủ';
-
-  @override
-  String broadcastUnderXAgeTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String broadcastUnderXEloTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String get broadcastMentionPositionInChat => 'Hãy đề cập đến thế cờ này trong cuộc trò chuyện';
-
-  @override
-  String broadcastNbBroadcasts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count phát sóng',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String broadcastNbViewers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count người xem',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String challengeChallengesX(String param1) {
-    return 'Số thách đấu: $param1';
-  }
-
-  @override
-  String get challengeChallengeToPlay => 'Thách đấu một ván cờ';
-
-  @override
-  String get challengeChallengeDeclined => 'Lời thách đấu bị từ chối.';
-
-  @override
-  String get challengeChallengeAccepted => 'Lời thách đấu được chấp nhận!';
-
-  @override
-  String get challengeChallengeCanceled => 'Lời thách đấu bị hủy bỏ.';
-
-  @override
-  String get challengeRegisterToSendChallenges => 'Xin hãy đăng ký để gửi lời thách đấu tới người dùng này.';
-
-  @override
-  String challengeYouCannotChallengeX(String param) {
-    return 'Bạn không thể thách đấu $param.';
-  }
-
-  @override
-  String challengeXDoesNotAcceptChallenges(String param) {
-    return '$param không chấp nhận các lời thách đấu.';
-  }
-
-  @override
-  String challengeYourXRatingIsTooFarFromY(String param1, String param2) {
-    return 'Hệ số $param1 của bạn quá cách biệt so với $param2.';
-  }
-
-  @override
-  String challengeCannotChallengeDueToProvisionalXRating(String param) {
-    return 'Không thể thách đấu do hệ số $param tạm thời.';
-  }
-
-  @override
-  String challengeXOnlyAcceptsChallengesFromFriends(String param) {
-    return '$param chỉ chấp nhận những thách đấu từ bạn bè.';
-  }
-
-  @override
-  String get challengeDeclineGeneric => 'Hiện tại tôi đang không chấp nhận thách đấu.';
-
-  @override
-  String get challengeDeclineLater => 'Đây không phải là thời gian thích hợp với tôi, hãy hỏi lại sau.';
-
-  @override
-  String get challengeDeclineTooFast => 'Tùy chọn thời gian quá nhanh đối với tôi, hãy thách đấu lại với một thời gian chậm hơn.';
-
-  @override
-  String get challengeDeclineTooSlow => 'Tùy chọn thời gian quá chậm đối với tôi, hãy thách đấu lại với một thời gian nhanh hơn.';
-
-  @override
-  String get challengeDeclineTimeControl => 'Tôi không chấp nhận các thách đấu với tùy chọn thời gian này.';
-
-  @override
-  String get challengeDeclineRated => 'Hãy gửi yêu cầu thách đấu có xếp hạng cho tôi.';
-
-  @override
-  String get challengeDeclineCasual => 'Hãy gửi tôi yêu cầu thách đấu không xếp hạng.';
-
-  @override
-  String get challengeDeclineStandard => 'Hiện tại tôi không chấp nhận các thách đấu biến thể.';
-
-  @override
-  String get challengeDeclineVariant => 'Tôi chưa sẵn sàng chơi biến thể này ngay bây giờ.';
-
-  @override
-  String get challengeDeclineNoBot => 'Tôi không chấp nhận các thách đấu từ các BOT.';
-
-  @override
-  String get challengeDeclineOnlyBot => 'Tôi chỉ chấp nhận các thách đấu từ BOT.';
-
-  @override
-  String get challengeInviteLichessUser => 'Hoặc mời một người dùng Lichess:';
+  String get coachAlphabetical => 'Alphabetical';
 
   @override
   String get contactContact => 'Liên hệ';
 
   @override
-  String get contactContactLichess => 'Liên hệ Lichess';
+  String get contactContactLishogi => 'Liên hệ Lishogi';
 
   @override
   String get coordinatesCoordinates => 'Tầm nhìn';
@@ -1385,90 +1265,74 @@ class AppLocalizationsVi extends AppLocalizations {
   String get coordinatesCoordinateTraining => 'Luyện tập tầm nhìn';
 
   @override
-  String coordinatesAverageScoreAsWhiteX(String param) {
-    return 'Điểm trung bình khi cầm quân trắng: $param';
+  String coordinatesAverageScoreAsXY(String param1, String param2) {
+    return 'Điểm trung bình quân $param1: $param2';
   }
 
   @override
-  String coordinatesAverageScoreAsBlackX(String param) {
-    return 'Điểm trung bình khi cầm quân đen: $param';
-  }
+  String get coordinatesKnowingTheShogiBoard => 'Biết tọa độ của bàn cờ Shogi là một kỹ năng quan trọng:';
 
   @override
-  String get coordinatesKnowingTheChessBoard => 'Biết tọa độ bàn cờ là một kỹ năng rất quan trọng vì nhiều lý do:';
+  String get coordinatesMostShogiCourses => 'Tất cả các bài học hay bài tập về Shogi đều sử dụng kí hiệu. Bạn có thể lựa chọn kí hiệu của Nhật Bản hoặc của phương Tây.';
 
   @override
-  String get coordinatesMostChessCourses => 'Hầu hết các khóa học và bài tập cờ vua dùng ký hiệu đại số rộng rãi.';
+  String get coordinatesTalkToYourShogiFriends => 'Nó giúp cho bạn dễ nói chuyện với bạn cờ hơn do cả hai đã hiểu \"ngôn ngữ của cờ Shogi\".';
 
   @override
-  String get coordinatesTalkToYourChessFriends => 'Nó giúp bạn cờ dễ nói chuyện với nhau hơn, vì cả hai đều hiểu \"ngôn ngữ cờ vua\".';
+  String get coordinatesYouCanAnalyseAGameMoreEffectively => 'Bạn sẽ phân tích ván cờ hiệu quả hơn nếu bạn có thể tìm ra ngay ô của quân cờ từ tọa độ.';
 
   @override
-  String get coordinatesYouCanAnalyseAGameMoreEffectively => 'Bạn sẽ phân tích ván cờ hiệu quả hơn nếu bạn có thể tìm ra ngay ô cờ từ tọa độ.';
+  String get coordinatesASquareNameAppears => 'Từng tọa độ sẽ xuất hiện trên bàn cờ và bạn phải chọn đúng ô cờ. Bạn có 30 giây để xác định nhiều ô cờ nhất có thể!';
 
   @override
-  String get coordinatesACoordinateAppears => 'Một tọa độ sẽ xuất hiện trên bàn cờ và bạn phải nhấp chuột vào ô tương ứng.';
+  String get coordinatesStartTraining => 'Bắt đầu luyện tập';
 
   @override
-  String get coordinatesASquareIsHighlightedExplanation => 'Một ô trên bàn cờ sẽ được làm nổi bật và bạn phải nhập đúng tên ô đó (vd: \"e4\").';
+  String get learnLearnShogi => 'Học Shogi';
 
   @override
-  String get coordinatesYouHaveThirtySeconds => 'Cố gắng tìm đúng nhiều ô nhất có thể trong vòng 30 giây!';
-
-  @override
-  String get coordinatesGoAsLongAsYouWant => 'Luyện tập vô tận, không có giới hạn thời gian!';
-
-  @override
-  String get coordinatesShowCoordinates => 'Hiện tọa độ';
-
-  @override
-  String get coordinatesShowCoordsOnAllSquares => 'Tọa độ trên mỗi ô cờ';
-
-  @override
-  String get coordinatesShowPieces => 'Hiện quân cờ';
-
-  @override
-  String get coordinatesStartTraining => 'Bắt đầu tập luyện';
-
-  @override
-  String get coordinatesFindSquare => 'Tìm ô cờ';
-
-  @override
-  String get coordinatesNameSquare => 'Điền tên ô cờ';
-
-  @override
-  String get coordinatesPracticeOnlySomeFilesAndRanks => 'Chỉ thực hành ở một số tệp & thứ hạng';
-
-  @override
-  String get coordinatesEnterTheCoordinate => 'Nhập tọa độ';
-
-  @override
-  String coordinatesPressEnterToStart(String param) {
-    return 'Nhấn $param để bắt đầu';
-  }
-
-  @override
-  String get learnLearnChess => 'Học cờ vua';
-
-  @override
-  String get learnByPlaying => 'bằng cách chơi!';
+  String get learnByPlaying => 'bằng cách chơi nó!';
 
   @override
   String learnProgressX(String param) {
-    return 'Tiến trình: $param';
+    return 'Tiến trình $param';
   }
 
   @override
   String get learnResetMyProgress => 'Đặt lại tiến trình của tôi';
 
   @override
-  String get learnYouWillLoseAllYourProgress => 'Bạn sẽ mất tất cả các tiến trình của bạn!';
+  String get learnYouWillLoseAllYourProgress => 'Bạn sẽ mất tất cả các thành tích và tiến trình của bạn!';
 
   @override
   String get learnPlay => 'chơi!';
 
   @override
-  String get learnChessPieces => 'Các quân cờ';
+  String get learnShogiPieces => 'Quân cờ Shogi';
+
+  @override
+  String get learnTheIntroduction => 'Giới thiệu';
+
+  @override
+  String get learnIntroBasics => 'Hãy học những thứ cơ bản.';
+
+  @override
+  String get learnIntroIntro => 'Cuộc hành trình của bạn bắt đầu từ đây';
+
+  @override
+  String get learnClickHereAfterYouveChosen => 'Click here after you\'ve chosen the piece design you like';
+
+  @override
+  String get learnChoosePieceDesign => 'Việc bạn nhớ mặt quân rất quan trọng, nên hãy chắc chắn bạn chọn bộ cờ phù hợp.\nĐể làm điều đó, nhấn vào hình bánh răng cưa hoặc vào tên người dùng của bạn ở góc trên phải rồi chọn bộ cờ.';
+
+  @override
+  String get learnPromotionZone => 'Khi một quân của bạn chạm tới hoặc rời khỏi ba hàng đầu trong phần sân của đối phương, bạn có thể lựa chọn phong cấp quân và khiến chúng mạnh hơn.';
+
+  @override
+  String get learnSenteGoesFirst => 'Trong Shogi, người đi trước được gọi là Tiên thủ, đi sau gọi là Hậu thủ. Tiên thủ đôi khi được biểu diễn là Đen, Hậu thủ là Trắng. Thực hiện nước đi dưới vai trò Tiên thủ để tiếp tục.';
+
+  @override
+  String get learnIntroCompleteTwo => 'Bây giờ bạn đã biết một số điều cơ bản! Bây giờ hãy tìm hiểu cách các quân cờ riêng lẻ di chuyển.';
 
   @override
   String get learnTheRook => 'Quân xe';
@@ -1480,16 +1344,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnRookIntro => 'Quân xe là một quân cờ mạnh. Bạn đã sẵn sàng điều khiển nó chưa?';
 
   @override
-  String get learnRookGoal => 'Nhấn vào quân xe \nđể đưa nó đến ngôi sao!';
+  String get learnRookGoal => 'Bấm vào quân Xe để đưa nó đến ngôi sao!';
+
+  @override
+  String get learnGrabAllTheStarsRemember => 'Lấy tất cả các ngôi sao! Hãy nhớ, nhìn ra bên ngoài bàn cờ.';
+
+  @override
+  String get learnRookPromotion => 'Phi Xa sẽ phong cấp trở thành Long Vương mạnh mẽ. Đừng quên rằng bạn cũng có thể phong cấp quân khi rời khỏi vùng phong cấp.';
+
+  @override
+  String get learnRookSummary => 'Phi Xa có thể lên, xuống, sang trái phải bao nhiêu tùy thích.';
+
+  @override
+  String get learnDragonSummaryTwo => 'Long Vương di chuyển như quân Phi Xa chưa phong cấp, nhưng thêm một ô tại hướng chéo tùy ý, khiến nó trở nên mạnh hơn.';
 
   @override
   String get learnGrabAllTheStars => 'Lấy tất cả các ngôi sao!';
 
   @override
-  String get learnTheFewerMoves => 'Bạn đi càng ít nước, \nbạn càng được nhiều điểm!';
-
-  @override
-  String get learnUseTwoRooks => 'Dùng hai quân xe \nđể tăng tốc mọi thứ!';
+  String get learnTheFewerMoves => 'Bạn đi càng ít nước đi thì bạn sẽ càng được nhiều điểm!';
 
   @override
   String get learnRookComplete => 'Chúc mừng! Bạn đã làm chủ được quân xe.';
@@ -1504,22 +1377,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnBishopIntro => 'Tiếp theo chúng ta sẽ học cách điều khiển quân tượng!';
 
   @override
-  String get learnYouNeedBothBishops => 'Một quân tượng ô trắng, \nmột quân tượng ô đen. \nBạn cần cả hai!';
+  String get learnEhThereIsNoPiece => 'Hở? Không có quân nào trên bàn cờ. Nhưng hãy nhìn ra ngoài bàn cờ, một quân tượng! Khu vực này là nơi các quân cờ bạn ăn được sẽ đi. Bạn có thể đặt quân trở lại bàn cờ. Như thường lệ, lấy tất cả các ngôi sao.';
 
   @override
-  String get learnBishopComplete => 'Chúc mừng! Bạn đã có thể chỉ huy một quân tượng.';
+  String get learnBishopPromotion => 'Phong cấp quân tượng sẽ khiến nó mạnh hơn, trở thành Long Mã.';
 
   @override
-  String get learnTheQueen => 'Quân hậu';
+  String get learnBishopSummary => 'Tượng di chuyển theo bất kì hướng chéo nào.';
 
   @override
-  String get learnQueenCombinesRookAndBishop => 'Hậu = xe + tượng';
+  String get learnHorseSummary => 'Long Mã cũng di chuyển như Tượng, nhưng thêm một ô lên xuống trái phải!';
 
   @override
-  String get learnQueenIntro => 'Quân cờ mạnh nhất là đây. Hoàng hậu vĩ đại!';
-
-  @override
-  String get learnQueenComplete => 'Chúc mừng! Bạn đã nắm mọi bí mật của quân Hậu.';
+  String get learnBishopComplete => 'Chúc mừng! Bạn có thể chỉ huy một quân tượng.';
 
   @override
   String get learnTheKing => 'Quân vua';
@@ -1531,28 +1401,34 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnKingIntro => 'Bạn là quân vua. Nếu bạn bị ăn thì sẽ thua ván cờ.';
 
   @override
-  String get learnTheKingIsSlow => 'Quân vua thì đi chậm.';
+  String get learnTheKingIsSlow => 'Quân Vua thì hơi chậm.';
 
   @override
-  String get learnLastOne => 'Cuối cùng!';
+  String get learnKingSummary => 'Quân Vua có thể di chuyển mọi hướng, nhưng chỉ một ô.';
 
   @override
-  String get learnKingComplete => 'Bây giờ giờ bạn có thể ra lệnh cho người chỉ huy!';
+  String get learnKingComplete => 'Bây giờ bạn có thể chỉ huy người chỉ huy!';
 
   @override
   String get learnTheKnight => 'Quân mã';
 
   @override
-  String get learnItMovesInAnLShape => 'Nó đi theo hình chữ L';
+  String get learnItMovesInAnLShape => 'Nó di chuyển hình chữ L, nhưng chỉ có thể tiến lên!';
 
   @override
-  String get learnKnightIntro => 'Đây là một thử thách cho bạn. Quân mã là... một quân mưu mẹo.';
+  String get learnKnightIntro => 'Đây là một thử thách cho bạn. Quân Mã là... một quân phức tạp đấy.';
 
   @override
-  String get learnKnightsHaveAFancyWay => 'Quân mã nhảy vòng quanh \nmột cách sành điệu!';
+  String get learnKnightsHaveAFancyWay => 'Quân Mã có thể nhảy vòng quanh!';
 
   @override
-  String get learnKnightsCanJumpOverObstacles => 'Quân mã có thể nhảy qua các chướng ngại vật!\nThoát khỏi nguy hiểm và lấy các ngôi sao!';
+  String get learnKnightSummary => 'Quân Mã có thể nhảy hình chữ L, 2 ô thẳng một ô bên cạnh. Nó cũng không bị cản bởi những quân khác, nhảy qua nó thôi!';
+
+  @override
+  String get learnPknightSummary => 'Quế Mã phong cấp di chuyển hoàn toàn khác bản gốc, nhưng bạn có thể nhận ra nó di chuyển như Kim Tướng!';
+
+  @override
+  String get learnKnightPromotion => 'Quân Mã cũng có thể phong cấp. Cách nó di chuyển sẽ thay đổi, nên nhìn ảo thuật này.';
 
   @override
   String get learnKnightComplete => 'Chúc mừng! Bạn đã làm chủ được quân mã.';
@@ -1561,46 +1437,88 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnThePawn => 'Quân tốt';
 
   @override
-  String get learnItMovesForwardOnly => 'Nó chỉ tiến về phía trước';
+  String get learnItMovesForwardOnly => 'Tiếp tục nào!';
 
   @override
   String get learnPawnIntro => 'Tốt rất yếu, nhưng chúng có rất nhiều tiềm năng.';
 
   @override
-  String get learnPawnsMoveOneSquareOnly => 'Tốt chỉ đi về phía trước một ô.\nNhưng khi chúng đi đến bên kia của bàn cờ, chúng trở thành một quân mạnh hơn!';
+  String get learnPawnsMoveOneSquareOnly => 'Tốt có thể di chuyển một ô trước mặt nó và ăn quân cũng như thế.';
 
   @override
-  String get learnMostOfTheTimePromotingToAQueenIsBest => 'Phần lớn trường hợp thì phong cấp thành một quân hậu là tốt nhất.\nNhưng đôi khi một quân mã có thể có ích!';
+  String get learnPawnPromotion => 'Quân Tốt cũng có thể phong cấp và nó di chuyển giống như Kim Tướng.';
 
   @override
-  String get learnPawnsMoveForward => 'Tốt đi về phía trước\nnhưng ăn quân theo hướng chéo!';
+  String get learnPawnComplete => 'Xin chúc mừng!\nBạn đã nắm mọi bí mật của quân Tốt.';
 
   @override
-  String get learnCaptureThenPromote => 'Ăn quân, sau đó phong cấp!';
+  String get learnPawnSummary => 'Ơ thế chính ra quân Tốt cũng dễ hiểu nhỉ?';
 
   @override
-  String get learnUseAllThePawns => 'Hãy sử dụng hết quân Tốt!\nKhông cần phong cấp đâu.';
+  String get learnTokinSummary => 'Chắc là bạn cũng sẽ quen với \" công thức \" này thôi.';
 
   @override
-  String get learnAPawnOnTheSecondRank => 'Một quân tốt trắng mà nằm ở hàng thứ 2 hoặc quân tốt đen ở hàng 7 có thể đi 2 ô trong một nước đi đấy!';
+  String get learnTheLance => 'Hương Xa';
 
   @override
-  String get learnGrabAllTheStarsNoNeedToPromote => 'Hãy lấy tất cả các ngôi sao!\nNhưng không cần phải phong cấp đâu.';
+  String get learnItMovesStraightForward => 'Nó chỉ có thể đi thẳng.';
 
   @override
-  String get learnPawnComplete => 'Chúc mừng! Bạn đã nắm mọi bí mật của quân Tốt.';
+  String get learnLanceIntro => 'Sử dụng một cách hiệu quả.';
 
   @override
-  String get learnPawnPromotion => 'Phong cấp cho Tốt';
+  String get learnLancesAreStraighforward => 'Đi thẳng bao nhiêu tùy ý bạn, chắc cũng không khó đâu!';
 
   @override
-  String get learnYourPawnReachedTheEndOfTheBoard => 'Quân Tốt của bạn đã đến bên kia của bàn cờ rồi đấy!';
+  String get learnLancePromotion => 'Sau khi Hương Xa được phong cấp, nó nước đi thật sự khác, nhưng trông nó quen quen - giống như Kim Tướng.';
 
   @override
-  String get learnItNowPromotesToAStrongerPiece => 'Bây giờ nó cần phải được phong cấp lên một quân mạnh hơn.';
+  String get learnLanceSummary => 'Đi thẳng, dễ lắm đấy.';
 
   @override
-  String get learnSelectThePieceYouWant => 'Chọn quân mà bạn muốn!';
+  String get learnPlanceSummaryTwo => 'Hương Xa phong cấp di chuyển giống như Kim Tướng.';
+
+  @override
+  String get learnLanceComplete => 'Làm tốt lắm!';
+
+  @override
+  String get learnTheGold => 'Kim Tướng';
+
+  @override
+  String get learnItMovesInAnyDirectionExceptDiagonallyBack => 'Kim Tướng di chuyển theo bất cứ hướng nào TRỪ LÙI CHÉO';
+
+  @override
+  String get learnGoldIntro => 'Có thể quân Kim Tướng di chuyển hơi khó nhớ, nhưng bạn làm được mà!';
+
+  @override
+  String get learnGoldDoesntPromote => 'Kim Tướng và Vương là 2 quân duy nhất KHÔNG THỂ phong cấp.';
+
+  @override
+  String get learnGoldSummary => 'Hãy cố gắng ghi nhớ cách di chuyển của Kim Tướng vì có rất nhiều quân sau khi phong cấp di chuyển như nó.';
+
+  @override
+  String get learnGoldComplete => 'Xin chúc mừng! Bạn hiểu rồi đấy.';
+
+  @override
+  String get learnTheSilver => 'Ngân Tướng';
+
+  @override
+  String get learnItMovesEitherForwardOrDiagonallyBack => 'Ngân Tướng có thể di chuyển về phía trước hoặc xuống chéo.';
+
+  @override
+  String get learnSilverIntro => 'Lại một quân nữa di chuyển lạ lùng, nhưng cái này là cái cuối rồi. Thề!';
+
+  @override
+  String get learnSilverPromotion => 'Khi bạn phong cấp Ngân Tướng, nó lại di chuyển giống như Kim Tướng!';
+
+  @override
+  String get learnSilverSummary => 'Qua vài bài luyện tập, chắc chắn bạn sẽ nhớ cách chúng di chuyển!';
+
+  @override
+  String get learnPsilverSummary => 'Cũng giống với Kim Tướng, bạn sẽ lại gặp lại nó thôi.';
+
+  @override
+  String get learnSilverComplete => 'Chúc mừng! Bạn đang dần tiến bộ.';
 
   @override
   String get learnFundamentals => 'Nguyên tắc cơ bản';
@@ -1612,16 +1530,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnTakeTheEnemyPieces => 'Ăn quân của đối thủ';
 
   @override
-  String get learnCaptureIntro => 'Xác định các quân không được phòng thủ của đối phương và ăn chúng!';
+  String get learnCaptureIntro => 'Xác định quân không được phòng thủ của đối phương và ăn nó!';
 
   @override
-  String get learnTakeTheBlackPieces => 'Hãy ăn lấy quân đen!';
+  String get learnTakeTheEnemyPiecesAndDontLoseYours => 'Ăn quân đối thủ!\nVà đừng để mất quân của bạn.';
 
   @override
-  String get learnTakeTheBlackPiecesAndDontLoseYours => 'Ăn lấy quân đen!\nNhưng đừng để mất quân của bạn.';
+  String get learnCaptureComplete => 'Chúc mừng! Bạn đã biết làm sao để chiến đấu với các quân cờ!';
 
   @override
-  String get learnCaptureComplete => 'Chúc mừng! Bạn đã nắm được cách đánh với các quân cờ!';
+  String get learnPieceDrops => 'Thả quân cờ';
+
+  @override
+  String get learnReuseCapturedPieces => 'Sử dụng lại các quân đã ăn';
+
+  @override
+  String get learnDropIntro => 'Một lần nữa, hãy ăn tất cả quân cờ của đối thủ mà không để mất quân cờ của bạn!';
+
+  @override
+  String get learnCapturedPiecesCanBeDropped => 'Các quân cờ đã bắt được có thể được thả trở lại bàn cờ cho lượt của bạn!';
+
+  @override
+  String get learnDropLimitations => 'Bạn không thể thả quân này lên quân khác hoặc thả quân đó vào nơi quân đó không thể có bất kỳ nước đi hợp lệ nào. Việc thả một quân cờ vào vùng phong cấp sẽ không được phong cấp.\nLấy quân địch!';
+
+  @override
+  String get learnYouCannotHaveTwoUnpromotedPawns => 'Bạn không thể có hai con tốt chưa được phong cấp trong cùng một nước.';
 
   @override
   String get learnProtection => 'Phòng thủ';
@@ -1630,70 +1563,67 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnKeepYourPiecesSafe => 'Giữ an toàn cho quân của bạn';
 
   @override
-  String get learnProtectionIntro => 'Xác định các quân đang bị đối thủ tấn công và phòng thủ cho chúng!';
+  String get learnProtectionIntro => 'Xác định các quân tấn công của đối thủ và phòng thủ bọn chúng!';
 
   @override
-  String get learnProtectionComplete => 'Chúc mừng! Quân cờ của bạn không bị mất là quân cờ của bạn thắng!';
+  String get learnProtectionComplete => 'Chúc mừng! Giờ thì từng quân của bạn sẽ không bị ăn mất một cách vô nghĩa nữa!';
 
   @override
-  String get learnEscape => 'Bạn đang bị tấn công! \nHãy thoát khỏi mối đe dọa đó!';
+  String get learnEscape => 'Bạn đang bị tấn công!\nHãy thoát khỏi mối đe dọa đó!';
 
   @override
-  String get learnNoEscape => 'Không có nước để chạy thoát, \nnhưng bạn có thể phòng thủ!';
+  String get learnNoEscape => 'Không có nướ chạy thoát, nhưng bạn có thể phòng thủ!';
 
   @override
-  String get learnDontLetThemTakeAnyUndefendedPiece => 'Đừng để chúng bắt \nbất kỳ quân không được bảo vệ nào!';
+  String get learnMakeSureAllSafe => 'Make sure all your pieces are safe!';
 
   @override
-  String get learnCombat => 'Giao chiến';
+  String get learnDontForgetYouCanDropToDefend => 'Don’t forget you can drop pieces to defend!';
 
   @override
-  String get learnCaptureAndDefendPieces => 'Ăn và bảo vệ quân';
-
-  @override
-  String get learnCombatIntro => 'Một chiến binh giỏi phải biết cả tấn công lẫn phòng thủ!';
-
-  @override
-  String get learnCombatComplete => 'Chúc mừng! Bạn đã biết làm sao để chiến đấu với các quân cờ!';
+  String get learnDontLetThemTakeAnyUndefendedPiece => 'Đừng để họ bắt bất kỳ quân nào không được bảo vệ!';
 
   @override
   String get learnCheckInOne => 'Chiếu trong 1 nước';
 
   @override
-  String get learnAttackTheOpponentsKing => 'Tấn công vua đối phương';
+  String get learnAttackTheOpponentsKing => 'Tấn công Vua đối phương';
 
   @override
   String get learnCheckInOneIntro => 'Để chiếu đối thủ, hãy tấn công quân Vua. Họ sẽ phải phòng thủ!';
 
   @override
-  String get learnCheckInOneGoal => 'Đe dọa Vua đối phương trong một nước!';
+  String get learnCheckInOneGoal => 'Ăn Vua đối phương trong một nước!';
 
   @override
-  String get learnCheckInOneComplete => 'Chúc mừng! Bạn đang chiếu đối phương, bắt buộc họ phải bảo vệ Vua!';
+  String get learnCheckInOneComplete => 'Chúc mừng! Bạn đang chiếu tướng đối phương, bắt buộc họ phải bảo vệ Vua!';
 
   @override
-  String get learnOutOfCheck => 'Thoát chiếu';
+  String get learnOutOfCheck => 'Thoát chiếu tướng';
 
   @override
   String get learnDefendYourKing => 'Phòng thủ Vua';
 
   @override
-  String get learnOutOfCheckIntro => 'Bạn đang bị chiếu! Bạn phải thoát khỏi vị trí bị chiếu hoặc chặn nước chiếu.';
+  String get learnOutOfCheckIntro => 'Bạn đang bị chiếu tướng! Bạn phải thoát khỏi vị trí chiếu hoặc chặn nước chiếu.';
+
+  @override
+  String get learnIfYourKingIsAttacked => 'Nếu vua của bạn bị tấn công, bạn phải đối phó với cuộc tấn công.';
 
   @override
   String get learnEscapeWithTheKing => 'Chạy Vua khỏi bị chiếu!';
 
   @override
-  String get learnTheKingCannotEscapeButBlock => 'Quân Vua không thể thoát chiếu, \nnhưng bạn có thể chặn nước chiếu!';
+  String get learnTheKingCannotEscapeButBlock => 'Quân Vua không thể thoát chiếu, nhưng bạn có thể chặn nước chiếu!';
 
   @override
-  String get learnYouCanGetOutOfCheckByTaking => 'Bạn có thể thoát chiếu \nbằng cách ăn quân đang chiếu.';
+  String get learnYouCanGetOutOfCheckByTaking => 'Bạn có thể thoát chiếu tướng bằng cách ăn quân đang chiếu.';
 
   @override
-  String get learnThisKnightIsCheckingThroughYourDefenses => 'Quân mã này đang chiếu \nxuyên qua các quân phòng thủ!';
+  String get learnGetOutOfCheck => 'Thoát chiếu tướng!';
 
   @override
-  String get learnEscapeOrBlock => 'Chạy quân Vua \nhoặc chặn nước chiếu!';
+  String get learnWatchOutForYourOpponentsReply => 'Hãy chú ý đến câu trả lời của đối thủ!';
 
   @override
   String get learnOutOfCheckComplete => 'Chúc mừng! Quân Vua có thể không bao giờ bị bắt, hãy đảm bảo bạn có thể phòng thủ nước chiếu!';
@@ -1705,13 +1635,28 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnDefeatTheOpponentsKing => 'Đánh bại Vua đối phương';
 
   @override
-  String get learnMateInOneIntro => 'Bạn thắng khi đối phương không thể phòng thủ nước chiếu.';
+  String get learnMateInOneIntro => 'Bạn thắng khi đối phương không thể chống lại nước chiếu tướng.';
 
   @override
-  String get learnAttackYourOpponentsKing => 'Tấn công Vua đối phương \nbằng một cách mà đối phương không thể phòng thủ!';
+  String get learnToWinInShogi => 'Để giành chiến thắng trong Shogi, hãy chiếu Vua của đối thủ sao cho họ không thể phòng thủ được. Đây là hết cờ, hoặc tsume.';
 
   @override
-  String get learnMateInOneComplete => 'Chúc mừng! Đó là cách để bạn thắng ván cờ!';
+  String get learnDropsCommonDeliverMate => 'Thả quân cờ là một cách rất phổ biến để chiếu hết.';
+
+  @override
+  String get learnAttackYourOpponentsKing => 'Tấn công Vua đối phương bằng cách không thể phòng thủ!';
+
+  @override
+  String get learnChooseYourPieceCarefully => 'Chọn quân cờ của bạn một cách cẩn thận!';
+
+  @override
+  String get learnMateWithADroppedPawnIs => 'Chiếu hết với thả một con tốt là không hợp lệ - trong một trò chơi thực sự, bạn sẽ bị mất!';
+
+  @override
+  String get learnMateWithAPushedPawnIs => 'Chiếu hết với một con tốt bị đẩy là ổn.';
+
+  @override
+  String get learnMateInOneComplete => 'Chúc mừng! Đó là làm sao để bạn thắng ván cờ!';
 
   @override
   String get learnIntermediate => 'Trung cấp';
@@ -1726,106 +1671,55 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnBoardSetupIntro => 'Hai bên quân đối mặt với nhau, sẵn sàng cho cuộc chiến.';
 
   @override
-  String get learnThisIsTheInitialPosition => 'Đây là thế trận ban đầu \ncủa mọi ván cờ!\nHãy đi nước bất kỳ để tiếp tục.';
+  String get learnThisIsTheInitialPosition => 'Đây là vị trí ban đầu của mọi ván cờ Shogi!\nHãy đi nước bất kỳ để tiếp tục.';
 
   @override
-  String get learnFirstPlaceTheRooks => 'Đầu tiên hãy đặt các quân xe!\nChúng nằm ở các góc bàn cờ.';
+  String get learnFirstPlaceTheKing => 'Có hai cách truyền thống để sắp xếp quân cờ trước trận đấu. Chúng tôi sẽ dạy phong cách Oohashi (大橋), phong cách thường được các chuyên gia sử dụng nhất. Xếp quân Vua trước. Di chuyển Vua đến ô trung tâm của hàng sau.\n';
 
   @override
-  String get learnThenPlaceTheKnights => 'Rồi đặt các quân mã! \nNgay cạnh quân xe.';
+  String get learnDropAGold => 'Đặt một Kim Tướng vào bên trái Vua, sau đó đặt Kim Tướng còn lại vào bên phải.';
 
   @override
-  String get learnPlaceTheBishops => 'Đặt quân Tượng!\nNgay cạnh quân Mã.';
+  String get learnThenPlaceASilver => 'Sau đó đặt Ngân Tướng bên cạnh Kim Tướng bên trái và Ngân Tướng còn lại bên cạnh Kim Tướng bên phải.';
 
   @override
-  String get learnPlaceTheQueen => 'Đặt quân Hậu!\nNó ở ô cùng màu với quân của bạn.';
+  String get learnDropTheKnights => 'Thả các quân Mã giống như cách bạn đặt quân Ngân Tướng. Đối thủ của bạn sẽ thực hiện phong cách Itou (伊藤).';
 
   @override
-  String get learnPlaceTheKing => 'Đặt quân Vua!\nBên phải cạnh quân Hậu.';
+  String get learnDropTheLances => 'Đặt Hương Xa. Đối thủ của bạn sẽ bắt đầu đặt các quân tốt từ trái sang phải trước các quân Hương Xa. Đây là phong cách Itou.';
 
   @override
-  String get learnPawnsFormTheFrontLine => 'Các quân tốt tạo nên hàng phía trước.\nHãy đi nước bất kỳ để tiếp tục.';
+  String get learnPlaceTheBishopThenRook => 'Đặt quân Tượng phía trên quân mã bên trái, sau đó đặt quân Xe lên trên quân mã bên phải. Tất nhiên, trong ván cờ thực, bạn không cần phải đồng bộ với đối thủ trong quá trình thiết lập.';
+
+  @override
+  String get learnPlaceThePawns => 'Cuối cùng, ở hàng thứ 3, thả quân Tốt giống như cách bạn đặt quân hàng sau. Vòng tròn sẽ là người hướng dẫn bạn.';
+
+  @override
+  String get learnPushingThe3rdPawn => 'Đẩy con tốt thứ 3 để mở đường chéo của quân tượng là nước đi đầu tiên phổ biến nhất. Thực hiện nước đi này để tiếp tục.';
 
   @override
   String get learnBoardSetupComplete => 'Chúc mừng! Bạn đã biết cách thiết lập bàn cờ.';
 
   @override
-  String get learnCastling => 'Nhập thành';
+  String get learnRepetition => 'Lặp cờ';
 
   @override
-  String get learnEnPassant => 'Bắt tốt qua đường';
+  String get learnFourfoldRepetitionIsADrawExcept => 'Lặp lại 4 lần là hòa, NGOẠI TRỪ...';
 
   @override
-  String get learnTheSpecialKingMove => 'Nước đi đặc biệt của quân Vua';
+  String get learnRepetitionIntro => 'Lặp lại 4 lần là hòa. Chiếu liên tục là thua.';
 
   @override
-  String get learnCastlingIntro => 'Chuyển quân Vua đến vị trí an toàn, và triển khai quân Xe để tấn công!';
+  String get learnIfTheSamePositionOccurs => 'Nếu cùng một thế cờ xuất hiện 4 lần trong Shogi thì đó là kết quả hòa. Tình trạng này được gọi là sennichite (千日手). Thực hiện nước đi hợp lệ duy nhất.';
 
   @override
-  String get learnCastleKingSide => 'Di chuyển quân Vua 2 ô để nhập thành gần!';
+  String get learnPerpetualCheckIsALoss => 'Tuy nhiên, việc liên tục chiếu vua đối thủ sẽ là một trận thua cho bên chiếu. Thật không may cho đối thủ của bạn, họ không biết! Thực hiện nước đi hợp lệ duy nhất.';
 
   @override
-  String get learnCastleQueenSide => 'Di chuyển quân Vua 2 ô\nđể nhập thành xa!';
+  String get learnBoardFlippedFindBestMove => 'Bàn cờ vừa bị lật. Nước cờ tối ưu ở đây là gì?';
 
   @override
-  String get learnTheKnightIsInTheWay => 'Quân Mã đang chắn lối nhập thành!\nDi chuyển nó, và nhập thành gần.';
-
-  @override
-  String get learnCastleKingSideMovePiecesFirst => 'Nhập thành gần!\nBạn cần đi hết quân ở đó trước.';
-
-  @override
-  String get learnCastleQueenSideMovePiecesFirst => 'Nhập thành xa!\nBạn cần đi hết quân ở đó trước.';
-
-  @override
-  String get learnYouCannotCastleIfMoved => 'Bạn không thể nhập thành nếu\nquân Vua đã di chuyển\nhoặc quân Xe đã di chuyển.';
-
-  @override
-  String get learnYouCannotCastleIfAttacked => 'Bạn không thể nhập thành nếu\nquân Vua bị chiếu trên đường nhập thành.\nHãy chặn nước chiếu sau đó nhập thành!';
-
-  @override
-  String get learnFindAWayToCastleKingSide => 'Tìm cách để\nnhập thành gần!';
-
-  @override
-  String get learnFindAWayToCastleQueenSide => 'Tìm cách để nhập thành xa!';
-
-  @override
-  String get learnCastlingComplete => 'Chúc mừng! Bạn luôn nên nhập thành trong mọi ván đấu.';
-
-  @override
-  String get learnTheSpecialPawnMove => 'Nước đi đặc biệt của quân Tốt';
-
-  @override
-  String get learnEnPassantIntro => 'Khi đối thủ di chuyển tốt lên hai ô, bạn có thể bắt nó như khi nó di chuyên lên một ô.';
-
-  @override
-  String get learnBlackJustMovedThePawnByTwoSquares => 'Quân đen vừa di chuyển tốt\nlên hai ô!\nHãy bắt tốt qua đường.';
-
-  @override
-  String get learnEnPassantOnlyWorksImmediately => 'Bắt tốt qua đường chỉ xảy ra\nngay lập tức sau khi đối thủ\ndi chuyển quân tốt.';
-
-  @override
-  String get learnEnPassantOnlyWorksOnFifthRank => 'Bắt tốt qua đường chỉ xảy ra\nnếu tốt của bạn ở hàng thứ 5.';
-
-  @override
-  String get learnTakeAllThePawnsEnPassant => 'Bắt tất các các quân tốt bằng bắt tốt qua đường!';
-
-  @override
-  String get learnEnPassantComplete => 'Xin chúc mừng! Bây giờ bạn có thể bắt tốt qua đường.';
-
-  @override
-  String get learnStalemate => 'Thủ hòa';
-
-  @override
-  String get learnTheGameIsADraw => 'Ván cờ hòa do hết nước đi hợp lệ';
-
-  @override
-  String get learnStalemateIntro => 'Khi người chơi không bị chiếu và không có nước đi nào hợp lệ, nó được tính là hòa pat. Ván cờ kết thúc hòa: không ai thắng, không ai thua.';
-
-  @override
-  String get learnStalemateGoal => 'Để bên đen hòa do hết nước đi:\n- Bên đen không thể di chuyển bất cứ đâu\n- Bên đen không bị chiếu.';
-
-  @override
-  String get learnStalemateComplete => 'Chúc mừng! Thà bị hòa do bí nước còn hơn bị chiếu tướng hết cờ!';
+  String get learnRepetitionComplete => 'The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.';
 
   @override
   String get learnAdvanced => 'Nâng cao';
@@ -1837,67 +1731,58 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnEvaluatePieceStrength => 'Đánh giá sức mạnh của quân';
 
   @override
-  String get learnPieceValueIntro => 'Quân cờ có khả năng di chuyển linh hoạt có giá trị cao hơn!\nHậu = 9\nXe = 5\nTượng = 3\nMã = 3\nTốt = 1\nQuân Vua là vô giá! Để mất Vua là thua cuộc.';
+  String get learnPieceValueIntroNew => 'Pieces with high mobility have a higher value.\nThe king is priceless! Losing it means losing the game.';
 
   @override
-  String get learnQueenOverBishop => 'Ăn quân cờ\ncó giá trị cao nhất!\nHậu > Tượng';
+  String get learnPawnsAreTheLeastValuable => 'Tốt là quân có giá trị thấp nhất, tiếp theo là tượng. Mã có giá trị hơn một chút so với tượng.\nĂn quân có giá trị nhất.';
 
   @override
-  String get learnPieceValueExchange => 'Ăn quân có giá trị cao nhất!\n Không đổi\n quân có giá trị cao với quân có giá trị thấp.';
+  String get learnKnightSilverGold => 'Knight < Silver < Gold\nTake the most valuable piece without losing your own.';
 
   @override
-  String get learnPieceValueLegal => 'Ăn quân\ncó giá trị cao nhất!\nĐảm bảo rằng nước đi của bạn là hợp lệ!';
+  String get learnGoldBishopRook => 'Gold < Bishop < Rook\nTake the most valuable piece.';
 
   @override
-  String get learnTakeThePieceWithTheHighestValue => 'Hãy ăn quân\nvới giá trị cao nhất!';
+  String get learnTakeAllThePiecesStartingFromTheMost => 'Take all the pieces in order, starting from the most valuable until the least valuable!';
 
   @override
-  String get learnPieceValueComplete => 'Chúc mừng! Bạn đã hiểu giá trị từng quân cờ!\nHậu = 9\nXe = 5\nTượng = 3\nMã = 3\nTốt = 1';
+  String get learnAnExchangeIs => 'An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?';
 
   @override
-  String get learnCheckInTwo => 'Chiếu trong 2 nước';
+  String get learnTheOpponentJustGaveAway => 'The opponent just gave away his valuable rook for free! Do you take it?';
 
   @override
-  String get learnTwoMovesToGiveCheck => 'Hai nước để chiếu';
+  String get learnYourKingsValueIsInfinite => 'The king\'s value is infinite, compared to a rook. What is the best move here?';
 
   @override
-  String get learnCheckInTwoIntro => 'Tìm sự kết hợp chính xác 2 nước đi để chiếu Vua đối phương!';
+  String get learnTwoGeneralsAreBetter => 'Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.';
 
   @override
-  String get learnCheckInTwoGoal => 'Đe dọa Vua đối phương\ntrong 2 nước!';
+  String get learnRememberWhichPieceIsTheMostValuable => 'Bạn có nhớ quân nào có giá trị nhất không?';
 
   @override
-  String get learnCheckInTwoComplete => 'Chúc mừng! Bạn đang chiếu, bắt buộc đối thủ phải phòng thủ quân Vua!';
+  String get learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined => 'The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!';
 
   @override
   String get learnWhatNext => 'Bước tiếp theo?';
 
   @override
-  String get learnYouKnowHowToPlayChess => 'Bạn biết cách chơi cờ vua rồi đấy, chúc mừng! Bạn có muốn trở thành một người chơi giỏi hơn?';
+  String get learnYouKnowHowToPlayShogi => 'Bạn biết cách chơi cờ Shogi rồi đấy, xin chúc mừng! Bạn có muốn trở thành một người chơi tốt hơn?';
 
   @override
   String get learnRegister => 'Đăng kí';
 
   @override
-  String get learnGetAFreeLichessAccount => 'Tạo một tài khoản Lichess miễn phí';
+  String get learnGetAFreeLishogiAccount => 'Tạo một tài khoản Lishogi miễn phí';
 
   @override
-  String get learnPractice => 'Tập luyện';
+  String get learnExerciseYourTacticalSkills => 'Luyện tập các kĩ năng chiến thuật của bạn';
 
   @override
-  String get learnLearnCommonChessPositions => 'Học về các thế cờ cơ bản';
+  String get learnShogiResources => 'Tài nguyên về Shogi';
 
   @override
-  String get learnPuzzles => 'Câu đố';
-
-  @override
-  String get learnExerciseYourTacticalSkills => 'Luyện tập các kỹ năng chiến thuật của bạn';
-
-  @override
-  String get learnVideos => 'Các thước phim';
-
-  @override
-  String get learnWatchInstructiveChessVideos => 'Xem các thước phim hướng dẫn chơi cờ';
+  String get learnCuratedShogiResources => 'Xem danh sách về tài nguyên Shogi';
 
   @override
   String get learnPlayPeople => 'Đấu với người';
@@ -1909,7 +1794,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get learnPlayMachine => 'Đấu với máy';
 
   @override
-  String get learnTestYourSkillsWithTheComputer => 'Kiểm tra các kỹ năng của bạn với máy';
+  String get learnTestYourSkillsWithTheComputer => 'Kiểm tra các kĩ năng của bạn với máy';
 
   @override
   String get learnLetsGo => 'Bắt đầu nào!';
@@ -1951,34 +1836,35 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String learnStageXComplete(String param) {
-    return 'Chặng $param hoàn thành';
+    return 'Hoàn thành chặng $param';
   }
 
   @override
   String get learnNext => 'Tiếp';
 
   @override
-  String learnNextX(String param) {
-    return 'Tiếp theo: $param';
-  }
+  String get learnBackToMenu => 'Quay trở lại mục lục';
 
   @override
-  String get learnBackToMenu => 'Quay lại mục lục';
-
-  @override
-  String get learnPuzzleFailed => 'Giải sai!';
+  String get learnPuzzleFailed => 'Giải đố thất bại!';
 
   @override
   String get learnRetry => 'Thử lại';
 
   @override
+  String get learnFailedToSaveScore => 'Failed to save your score';
+
+  @override
+  String get learnFailedToResetProgress => 'Failed to reset your progress';
+
+  @override
   String get patronDonate => 'Ủng hộ';
 
   @override
-  String get patronLichessPatron => 'Người bảo trợ Lichess';
+  String get patronLishogiPatron => 'Bảo trợ Lishogi';
 
   @override
-  String get patronBecomePatron => 'Trở thành một Người bảo trợ Lichess';
+  String get patronBecomePatron => 'Trở thành Người bảo trợ Lishogi';
 
   @override
   String perfStatPerfStats(String param) {
@@ -1992,7 +1878,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get perfStatProvisional => 'tạm thời';
 
   @override
-  String get perfStatNotEnoughRatedGames => 'Không có đủ ván có xếp hạng đã được chơi để thiết lập một hệ số đáng tin cậy.';
+  String get perfStatNotEnoughRatedGames => 'Không có đủ số ván cờ xếp hạng đã được chơi để thiết lập một Elo đáng tin cậy.';
 
   @override
   String perfStatProgressOverLastXGames(String param) {
@@ -2001,31 +1887,31 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String perfStatRatingDeviation(String param) {
-    return 'Độ chênh lệch hệ số: $param.';
+    return 'Độ lệch xếp hạng:$param.';
   }
 
   @override
-  String perfStatRatingDeviationTooltip(String param1, String param2, String param3) {
-    return 'Giá trị thấp hơn nghĩa là hệ số ổn định hơn. Ở ngưỡng trên $param1, hệ số được coi là tạm thời. Để được xếp trong bảng xếp hạng, giá trị này phải ở dưới ngưỡng $param2 (cờ tiêu chuẩn) hoặc $param3 (các biến thể).';
+  String perfStatRatingDeviationHelp(String param) {
+    return 'Giá trị thấp hơn có nghĩa là xếp hạng ổn định hơn. Trên $param, xếp hạng được coi là tạm thời.';
   }
 
   @override
-  String get perfStatTotalGames => 'Tổng số ván cờ';
+  String get perfStatTotalGames => 'Tổng số các ván cờ';
 
   @override
-  String get perfStatRatedGames => 'Các ván cờ có xếp hạng';
+  String get perfStatRatedGames => 'Các ván có xếp hạng';
 
   @override
-  String get perfStatTournamentGames => 'Số ván chơi trong giải đấu';
+  String get perfStatTournamentGames => 'Ván đấu trong giải đấu';
 
   @override
-  String get perfStatBerserkedGames => 'Số ván chơi Berserk';
+  String get perfStatBerserkedGames => 'Số ván cờ chơi Berserk';
 
   @override
   String get perfStatTimeSpentPlaying => 'Thời gian đã chơi';
 
   @override
-  String get perfStatAverageOpponent => 'Đối thủ trung bình';
+  String get perfStatAverageOpponent => 'Elo đối thủ trung bình';
 
   @override
   String get perfStatVictories => 'Thắng';
@@ -2041,12 +1927,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String perfStatHighestRating(String param) {
-    return 'Hệ số cao nhất: $param';
+    return 'Xếp hạng cao nhất: $param';
   }
 
   @override
   String perfStatLowestRating(String param) {
-    return 'Hệ số thấp nhất: $param';
+    return 'Xếp hạng thấp nhất: $param';
   }
 
   @override
@@ -2074,7 +1960,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get perfStatBestRated => 'Ván thắng được cộng Elo nhiều nhất';
 
   @override
-  String get perfStatGamesInARow => 'Số ván cờ được chơi liên tục';
+  String get perfStatWorstRated => 'Ván thua mất Elo tệ nhất';
+
+  @override
+  String get perfStatGamesInARow => 'Chuỗi ván cờ liên tục';
 
   @override
   String get perfStatLessThanOneHour => 'Ít hơn một giờ giữa các ván cờ';
@@ -2086,256 +1975,94 @@ class AppLocalizationsVi extends AppLocalizations {
   String get perfStatNow => 'bây giờ';
 
   @override
-  String get practiceMakesPerfect => 'giúp kỹ năng cờ vua của bạn hoàn hảo hơn';
+  String get piecesPawn => 'Tốt';
 
   @override
-  String get practiceSignUpToSaveYourProgress => 'Đăng ký tài khoản để lưu tiến trình của bạn';
+  String get piecesLance => 'Hương xa';
 
   @override
-  String get practiceSecHeadCheckmates => 'Chiếu hết';
+  String get piecesKnight => 'Quế mã';
 
   @override
-  String get practiceSecHeadFundamentalTactics => 'Chiến thuật cơ bản';
+  String get piecesSilver => 'Ngân tướng';
 
   @override
-  String get practiceSecHeadAdvancedTactics => 'Chiến thuật nâng cao';
+  String get piecesGold => 'Kim tướng';
 
   @override
-  String get practiceSecHeadPawnEndgames => 'Cờ tàn Tốt';
+  String get piecesBishop => 'Giác hành';
 
   @override
-  String get practiceSecHeadRookEndgames => 'Cờ tàn Xe';
+  String get piecesRook => 'Phi xa';
 
   @override
-  String get practiceStNamPieceCheckmatesI => 'Chiếu hết bằng các quân cờ I';
+  String get piecesKing => 'Vua';
 
   @override
-  String get practiceStNamCheckmatePatternsI => 'Các mô hình chiếu hết I';
+  String get piecesTokin => 'Tokin';
 
   @override
-  String get practiceStNamCheckmatePatternsII => 'Các mô hình chiếu hết II';
+  String get piecesPromotedlance => 'Phong hương xa';
 
   @override
-  String get practiceStNamCheckmatePatternsIII => 'Các mô hình chiếu hết III';
+  String get piecesPromotedknight => 'Phong mã';
 
   @override
-  String get practiceStNamCheckmatePatternsIV => 'Các mô hình chiếu hết IV';
+  String get piecesPromotedsilver => 'Phong ngân tướng';
 
   @override
-  String get practiceStNamPieceCheckmatesII => 'Chiếu hết bằng các quân cờ II';
+  String get piecesHorse => 'Long mã';
 
   @override
-  String get practiceStNamKnightAndBishopMate => 'Chiếu hết bằng Mã & Tượng';
+  String get piecesDragon => 'Long vương';
 
   @override
-  String get practiceStNamThePin => 'Đòn ghim';
+  String get preferencesPreferences => 'Sửa giao diện';
 
   @override
-  String get practiceStNamTheSkewer => 'Đòn xiên';
+  String get preferencesGameDisplay => 'Chế độ hiển thị';
 
   @override
-  String get practiceStNamTheFork => 'Tấn công đôi';
+  String get preferencesBoardLayout => 'Bố cục bàn cờ';
 
   @override
-  String get practiceStNamDiscoveredAttacks => 'Đòn tấn công mở';
+  String get preferencesDefaultBoardLayout => 'Default';
 
   @override
-  String get practiceStNamDoubleCheck => 'Chiếu Đôi';
+  String get preferencesClearHands => 'Ẩn ảnh ảo các quân trên tay';
 
   @override
-  String get practiceStNamOverloadedPieces => 'Quân cờ quá tải';
+  String get preferencesHandsBackground => 'Hiện ảnh nền sau quân trên tay';
 
   @override
-  String get practiceStNamZwischenzug => 'Nước cờ trung gian';
+  String get preferencesPieceAnimation => 'Tính linh hoạt của quân cờ';
 
   @override
-  String get practiceStNamXRay => 'Đòn xuyên thấu';
+  String get preferencesBoardHighlightsLastDests => 'Đánh dấu - nước đi/thả cuối cùng trên bàn cờ';
 
   @override
-  String get practiceStNamZugzwang => 'Đòn cưỡng ép';
-
-  @override
-  String get practiceStNamInterference => 'Đòn can thiệp';
-
-  @override
-  String get practiceStNamGreekGift => 'Món quà Hy Lạp';
-
-  @override
-  String get practiceStNamDeflection => 'Đánh lạc hướng';
-
-  @override
-  String get practiceStNamAttraction => 'Đòn thu hút';
-
-  @override
-  String get practiceStNamUnderpromotion => 'Không phong hậu';
-
-  @override
-  String get practiceStNamDesperado => 'Hồi quang phản chiếu';
-
-  @override
-  String get practiceStNamCounterCheck => 'Đáp trả chiếu tướng';
-
-  @override
-  String get practiceStNamUndermining => 'Bào mòn quân lực';
-
-  @override
-  String get practiceStNamClearance => 'Đòn dọn đường';
-
-  @override
-  String get practiceStNamKeySquares => 'Ô cờ quan trọng';
-
-  @override
-  String get practiceStNamOpposition => 'Thế đối vua';
-
-  @override
-  String get practiceStNam7thRankRookPawn => 'Tốt hàng 7';
-
-  @override
-  String get practiceStNamBasicRookEndgames => 'Các thế cờ tàn Xe cơ bản';
-
-  @override
-  String get practiceStNamIntermediateRookEndings => 'Tàn cuộc xe trung cấp';
-
-  @override
-  String get practiceStNamPracticalRookEndings => 'Luyện tập các thế cờ tàn Xe';
-
-  @override
-  String get practiceStDesBasicCheckmates => 'Chiếu hết cơ bản';
-
-  @override
-  String get practiceStDesRecognizeThePatterns => 'Nhận biết các mô hình';
-
-  @override
-  String get practiceStDesChallengingCheckmates => 'Chiếu hết đầy thử thách';
-
-  @override
-  String get practiceStDesInteractiveLesson => 'Bài học tương tác';
-
-  @override
-  String get practiceStDesPinItToWinIt => 'Ghim nó để hạ nó';
-
-  @override
-  String get practiceStDesYumSkewers => 'Thịt xiên - Ngon thí!';
-
-  @override
-  String get practiceStDesUseTheForkLuke => 'Use the fork, Luke';
-
-  @override
-  String get practiceStDesIncludingDiscoveredChecks => 'Bao gồm đòn chiếu mở';
-
-  @override
-  String get practiceStDesAVeryPowerfulTactic => 'Một chiến thuật rất hiệu quả';
-
-  @override
-  String get practiceStDesTheyHaveTooMuchWork => 'Chúng có quá nhiều thứ phải làm';
-
-  @override
-  String get practiceStDesInBetweenMoves => 'Nước đi trung gian quan trọng';
-
-  @override
-  String get practiceStDesAttackingThroughAnEnemyPiece => 'Tấn công xuyên qua quân địch';
-
-  @override
-  String get practiceStDesBeingForcedToMove => 'Bị buộc phải di chuyển';
-
-  @override
-  String get practiceStDesInterposeAPieceToGreatEffect => 'Chèn một quân cờ để tạo một hiệu quả tuyệt vời';
-
-  @override
-  String get practiceStDesStudyTheGreekGiftSacrifice => 'Nghiên cứu bố thí món quà Hy Lạp';
-
-  @override
-  String get practiceStDesDistractingADefender => 'Đánh lạc hướng quân phòng thủ';
-
-  @override
-  String get practiceStDesLureAPieceToABadSquare => 'Dụ quân cờ vào ô cờ xấu';
-
-  @override
-  String get practiceStDesPromoteButNotToAQueen => 'Phong cấp - nhưng không phải phong hậu!';
-
-  @override
-  String get practiceStDesAPieceIsLostButItCanStillHelp => 'Mất một quân cờ, nhưng nó vẫn có ích';
-
-  @override
-  String get practiceStDesRespondToACheckWithACheck => 'Đáp trả chiếu tướng bằng chiếu tướng';
-
-  @override
-  String get practiceStDesRemoveTheDefendingPiece => 'Loại bỏ quân phòng thủ';
-
-  @override
-  String get practiceStDesGetOutOfTheWay => 'Tránh ra cho ta!';
-
-  @override
-  String get practiceStDesReachAKeySquare => 'Reach a key square';
-
-  @override
-  String get practiceStDesTakeTheOpposition => 'Chiếm lợi thế đối đầu';
-
-  @override
-  String get practiceStDesVersusAQueen => 'Đối đầu với quân Hậu';
-
-  @override
-  String get practiceStDesAndPassiveRookVsRook => 'Và thế thụ động Xe đấu Xe';
-
-  @override
-  String get practiceStDesLucenaAndPhilidor => 'Lucena và Philidor';
-
-  @override
-  String get practiceStDesBroadenYourKnowledge => 'Mở rộng kiến ​​thức của bạn';
-
-  @override
-  String get practiceStDesRookEndingsWithSeveralPawns => 'Tàn cuộc xe với nhiều quân tốt';
-
-  @override
-  String get preferencesPreferences => 'Tuỳ chỉnh';
-
-  @override
-  String get preferencesDisplay => 'Hiển thị';
-
-  @override
-  String get preferencesPrivacy => 'Quyền riêng tư';
-
-  @override
-  String get preferencesNotifications => 'Thông báo';
-
-  @override
-  String get preferencesPieceAnimation => 'Hình ảnh động của quân cờ';
-
-  @override
-  String get preferencesMaterialDifference => 'Chênh lệch giá trị quân cờ';
-
-  @override
-  String get preferencesBoardHighlights => 'Đánh dấu trên bàn cờ (nước đi mới nhất và nước chiếu)';
+  String get preferencesBoardHighlightsCheck => 'Đánh dấu nước chiếu tướng';
 
   @override
   String get preferencesPieceDestinations => 'Các điểm đến của quân cờ (các nước đi hợp lý và nước đi dự đoán)';
 
   @override
-  String get preferencesBoardCoordinates => 'Tọa độ bàn cờ (A-H, 1-8)';
+  String get preferencesDropDestinations => 'Điểm thả quân cờ (thả hợp lệ và thả dự đoán)';
+
+  @override
+  String get preferencesBoardCoordinates => 'Tạo độ bàn cờ';
 
   @override
   String get preferencesMoveListWhilePlaying => 'Biên bản ván đấu';
 
   @override
-  String get preferencesPgnPieceNotation => 'Ký hiệu nước cờ';
+  String get preferencesColorName => 'Tên dùng cho từng người chơi';
 
   @override
-  String get preferencesChessPieceSymbol => 'Biểu tượng quân cờ';
+  String get preferencesDisplayTouchSquareOverlay => 'Đánh dấu ô cờ trên thiết bị cảm ứng';
 
   @override
-  String get preferencesPgnLetter => 'Ký tự (K, Q, R, B, N)';
-
-  @override
-  String get preferencesZenMode => 'Chế độ tập trung';
-
-  @override
-  String get preferencesShowPlayerRatings => 'Hiển thị hệ số của người chơi';
-
-  @override
-  String get preferencesShowFlairs => 'Hiển thị biểu tượng của người chơi';
-
-  @override
-  String get preferencesExplainShowPlayerRatings => 'Điều này sẽ ẩn toàn bộ hệ số khỏi Lichess để giúp tập trung vào ván cờ. Ván đấu có xếp hạng vẫn ảnh hưởng đến hệ số của bạn, đây chỉ là những gì bạn có thể nhìn thấy.';
+  String get preferencesZenMode => 'Chế Độ Tập Trung';
 
   @override
   String get preferencesDisplayBoardResizeHandle => 'Hiện nút thay đổi kích cỡ bàn cờ';
@@ -2344,13 +2071,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get preferencesOnlyOnInitialPosition => 'Chỉ ở thế cờ ban đầu';
 
   @override
-  String get preferencesInGameOnly => 'Chỉ trong ván cờ';
-
-  @override
-  String get preferencesExceptInGame => 'Ngoại trừ trong khi đấu';
-
-  @override
-  String get preferencesChessClock => 'Đồng hồ cờ vua';
+  String get preferencesShogiClock => 'Đồng hồ Shogi';
 
   @override
   String get preferencesTenthsOfSeconds => 'Một phần mười giây';
@@ -2359,10 +2080,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get preferencesWhenTimeRemainingLessThanTenSeconds => 'Khi thời gian còn lại < 10 giây';
 
   @override
-  String get preferencesHorizontalGreenProgressBars => 'Thanh tiến trình ngang màu xanh';
-
-  @override
-  String get preferencesSoundWhenTimeGetsCritical => 'Âm thanh khi thời gian sắp hết';
+  String get preferencesSoundWhenTimeGetsCritical => 'Âm thanh khi sắp hết thời gian';
 
   @override
   String get preferencesGiveMoreTime => 'Cho thêm thời gian';
@@ -2383,199 +2101,76 @@ class AppLocalizationsVi extends AppLocalizations {
   String get preferencesBothClicksAndDrag => 'Cả hai';
 
   @override
-  String get preferencesPremovesPlayingDuringOpponentTurn => 'Nước cờ dự đoán (được thực hiện khi đang đến lượt đi của đối phương)';
+  String get preferencesPremovesPlayingDuringOpponentTurn => 'Nước đi dự đoán (được thực hiện khi đang đến lượt đi của đối phương)';
 
   @override
-  String get preferencesTakebacksWithOpponentApproval => 'Hoãn nước đi (với sự chấp thuận của đối thủ)';
+  String get preferencesTakebacksWithOpponentApproval => 'Đi lại (với sự chấp thuận của đối thủ)';
 
   @override
-  String get preferencesInCasualGamesOnly => 'Chỉ trong các ván đấu không tính Elo';
-
-  @override
-  String get preferencesPromoteToQueenAutomatically => 'Tự động phong cấp thành quân Hậu';
-
-  @override
-  String get preferencesExplainPromoteToQueenAutomatically => 'Giữ phím Ctrl trong khi phong cấp để tạm thời vô hiệu hóa tính năng tự động phong hậu';
-
-  @override
-  String get preferencesWhenPremoving => 'Khi đi trước';
-
-  @override
-  String get preferencesClaimDrawOnThreefoldRepetitionAutomatically => 'Tự động hoà khi lặp cờ ba lần';
-
-  @override
-  String get preferencesWhenTimeRemainingLessThanThirtySeconds => 'Khi thời gian còn lại < 30 giây';
+  String get preferencesInCasualGamesOnly => 'Chỉ trong các ván đấu không xếp hạng';
 
   @override
   String get preferencesMoveConfirmation => 'Xác nhận nước đi';
 
   @override
-  String get preferencesExplainCanThenBeTemporarilyDisabled => 'Có thể bị vô hiệu hóa trong ván cờ với mục lục bàn cờ';
-
-  @override
   String get preferencesInCorrespondenceGames => 'Cờ qua thư';
 
   @override
-  String get preferencesCorrespondenceAndUnlimited => 'Cờ qua thư và cờ vô hạn';
+  String get preferencesCorrespondenceAndUnlimited => 'Cờ qua thư và không giới hạn';
 
   @override
   String get preferencesConfirmResignationAndDrawOffers => 'Xác nhận chịu thua và đề nghị hòa';
 
   @override
-  String get preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook => 'Cách nhập thành';
+  String get preferencesInputMovesWithTheKeyboard => 'Nhập các nước đi với bàn phím';
 
   @override
-  String get preferencesCastleByMovingTwoSquares => 'Di chuyển vua 2 nước';
+  String get preferencesScrollOnTheBoardToReplayMoves => 'Cuộn trên bàn cờ để xem lại nước đi';
 
   @override
-  String get preferencesCastleByMovingOntoTheRook => 'Di chuyển vua vào xe';
+  String get preferencesWesternNotation => 'Ký hiệu phương Tây';
 
   @override
-  String get preferencesInputMovesWithTheKeyboard => 'Nhập các nước đi bằng bàn phím';
+  String get preferencesJapaneseNotation => 'Ký hiệu Nhật Bản';
 
   @override
-  String get preferencesInputMovesWithVoice => 'Đầu vào nước đi với giọng nói của bạn';
+  String get preferencesKitaoKawasakiNotation => 'Kí hiệu Kitao-Kawasaki';
 
   @override
-  String get preferencesSnapArrowsToValidMoves => 'Tự kéo mũi tên vào ô của nước đi hợp lệ';
+  String get preferencesKifNotation => 'Kí hiệu trẻ em';
 
   @override
-  String get preferencesSayGgWpAfterLosingOrDrawing => 'Tự động nhắn \"Good game, well played\" (Ván cờ hay, chơi hay lắm) sau khi hòa hoặc thua';
+  String get preferencesYorozuyaNotation => 'Yorozuya notation';
 
   @override
-  String get preferencesYourPreferencesHaveBeenSaved => 'Tùy chọn của bạn đã được lưu';
+  String get preferencesYourPreferencesHaveBeenSaved => 'Các tùy chọn của bạn đã được lưu';
 
   @override
-  String get preferencesScrollOnTheBoardToReplayMoves => 'Lăn chuột trên bàn cờ để xem lại nước đi';
+  String get preferencesSmallMoves => 'Nước đi bé';
 
   @override
-  String get preferencesCorrespondenceEmailNotification => 'Email thông báo hàng ngày sẽ bao gồm cả các ván cờ qua thư';
+  String get preferencesTraditional => 'Traditional';
 
   @override
-  String get preferencesNotifyStreamStart => 'Streamer đang phát trực tiếp';
+  String get preferencesAudibleClocks => 'Clocks allowed to make sounds';
 
   @override
-  String get preferencesNotifyDirectMessage => 'Tin nhắn trực tiếp mới';
+  String get preferencesSystemSound => 'System';
 
   @override
-  String get preferencesNotifyForumMentions => 'Bình luận của diễn đàn đề cập đến bạn';
+  String get preferencesMyClock => 'My clock';
 
   @override
-  String get preferencesNotifyStudyInvites => 'Lời mời tham gia nghiên cứu';
+  String get preferencesMyAndOpponentClock => 'My and my opponent\'s clock';
 
   @override
-  String get preferencesNotifyGameEvent => 'Những cập nhật liên quan đến ván cờ qua thư';
+  String get preferencesAllClocks => 'All clocks';
 
   @override
-  String get preferencesNotifyChallenge => 'Các lời thách đấu';
+  String get preferencesNoFlags => 'Hide all flags';
 
   @override
-  String get preferencesNotifyTournamentStartReminders => 'Thông báo giải đấu bắt đầu';
-
-  @override
-  String get preferencesNotifyBroadcasts => 'Các phát sóng';
-
-  @override
-  String get preferencesNotifyTimeAlarm => 'Thời gian đánh cờ qua thư sắp hết';
-
-  @override
-  String get preferencesNotifyBell => 'Chuông thông báo khi đang truy cập Lichess';
-
-  @override
-  String get preferencesNotifyPush => 'Thông báo tới thiết bị của bạn khi bạn không truy cập Lichess';
-
-  @override
-  String get preferencesNotifyWeb => 'Trình duyệt';
-
-  @override
-  String get preferencesNotifyDevice => 'Thiết bị';
-
-  @override
-  String get preferencesBellNotificationSound => 'Âm thanh chuông báo';
-
-  @override
-  String get preferencesBlindfold => 'Bịt mắt';
-
-  @override
-  String get preferencesShowClockOnTheLeft => 'Hiện ở bên trái trên thiết bị di động';
-
-  @override
-  String get preferencesInlineNotation => 'Ký hiệu bên trong bàn cờ';
-
-  @override
-  String get preferencesShowMainlineAnalysis => 'Show mainline analysis';
-
-  @override
-  String get preferencesShowBestMoveArrows => 'Hiện mũi tên cho nước đi tốt nhất';
-
-  @override
-  String get preferencesShowManeuverArrows => 'Hiện mũi tên chỉ dẫn quân cờ';
-
-  @override
-  String get preferencesShowGauge => 'Hiện thanh lợi thế';
-
-  @override
-  String get preferencesShowMoveAnnotationsOnBoard => 'Hiện chú thích nước đi';
-
-  @override
-  String get preferencesShowVariationArrows => 'Hiện mũi tên cho các biến';
-
-  @override
-  String get preferencesShowLiveGlyphs => 'Công cụ chú thích trực tiếp';
-
-  @override
-  String get preferencesShowUndefendedPieces => 'Hiện quân không được phòng thủ';
-
-  @override
-  String get preferencesShowPinnedPieces => 'Hiện quân bị ghim';
-
-  @override
-  String get preferencesShowCheckableKing => 'Hiển thị vua có thể bị chiếu';
-
-  @override
-  String get preferencesShowTrappedPieces => 'Hiển thị các quân bị mắc kẹt';
-
-  @override
-  String get preferencesDisclosureMode => 'Cho phép ẩn biến';
-
-  @override
-  String get preferencesGeneralSettings => 'Cài đặt chung';
-
-  @override
-  String get preferencesMoveListSettings => 'Biên bản ván đấu';
-
-  @override
-  String get preferencesBoardSettings => 'Bàn cờ';
-
-  @override
-  String get preferencesAnalysisSettings => 'Cài đặt phân tích';
-
-  @override
-  String get preferencesManeuverArrowsHelp => 'Trình tự các nước đi của máy tính đánh giá cho một quân cờ';
-
-  @override
-  String get preferencesHoverOverSettingLabelsForHelp => 'Di chuột qua các cài đặt để xem giải thích';
-
-  @override
-  String get preferencesNetwork => 'Mạng';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingDirectRouting => 'Bạn hiện đang sử dụng định tuyến mạng trực tiếp.';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingCdnRouting => 'Bạn hiện đang sử dụng định tuyến Mạng phân tán nội dung (CDN).';
-
-  @override
-  String get preferencesFrequentDisconnectsAdvice => 'Nếu bạn thường xuyên bị mất kết nối, hãy thử thay đổi kiểu định tuyến.';
-
-  @override
-  String get preferencesUseDirectRouting => 'Dùng định tuyến mạng trực tiếp';
-
-  @override
-  String get preferencesUseCdnRouting => 'Dùng định tuyến mạng CDN';
-
-  @override
-  String get puzzlePuzzles => 'Câu đố';
+  String get preferencesNoRanks => 'Hide all ranks';
 
   @override
   String get puzzlePuzzleThemes => 'Chủ đề câu đố';
@@ -2587,10 +2182,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzlePhases => 'Giai đoạn';
 
   @override
-  String get puzzleMotifs => 'Các đòn chiến thuật';
-
-  @override
-  String get puzzleAdvanced => 'Nâng cao';
+  String get puzzleMotifs => 'Mô típ';
 
   @override
   String get puzzleLengths => 'Thời lượng';
@@ -2599,37 +2191,29 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzleMates => 'Chiếu hết';
 
   @override
-  String get puzzleMateThemes => 'Chủ đề chiếu hết';
-
-  @override
   String get puzzleGoals => 'Mục tiêu';
 
   @override
-  String get puzzleOrigin => 'Nguồn từ';
+  String get puzzleOrigin => 'Nguồn gốc';
 
   @override
-  String get puzzleSpecialMoves => 'Các nước cờ đặc biệt';
+  String get puzzleDidYouLikeThisPuzzle => 'Bạn có thích câu đố này?';
 
   @override
-  String get puzzleDidYouLikeThisPuzzle => 'Bạn thích câu đố này chứ?';
+  String get puzzleVoteToLoadNextOne => 'Bình chọn để đến câu đố tiếp theo!';
 
   @override
-  String get puzzleUpVote => 'Thích câu đố';
+  String puzzleYourPuzzleRatingX(String param) {
+    return 'Elo giải câu đố của bạn: $param';
+  }
 
   @override
-  String get puzzleDownVote => 'Không thích câu đố';
+  String puzzleFindTheBestMoveForX(String param) {
+    return 'Tìm nước tối ưu cho $param';
+  }
 
   @override
-  String get puzzleYourPuzzleRatingWillNotChange => 'Hệ số giải câu đố của bạn sẽ không thay đổi. Lưu ý rằng giải câu đố không phải một cuộc thi. Hệ số của bạn nhằm giúp chọn những câu đố phù hợp nhất với trình độ của bạn.';
-
-  @override
-  String get puzzleFindTheBestMoveForWhite => 'Tìm nước tối ưu cho bên trắng.';
-
-  @override
-  String get puzzleFindTheBestMoveForBlack => 'Tìm nước tối ưu cho bên đen.';
-
-  @override
-  String get puzzleToGetPersonalizedPuzzles => 'Để có được các thế cờ dành riêng cho bạn:';
+  String get puzzleToGetPersonalizedPuzzles => 'Để có các thế cờ dành riêng cho bạn:';
 
   @override
   String puzzlePuzzleId(String param) {
@@ -2640,19 +2224,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzlePuzzleOfTheDay => 'Câu đố của ngày';
 
   @override
-  String get puzzleDailyPuzzle => 'Câu đố Hàng ngày';
-
-  @override
   String get puzzleClickToSolve => 'Nhấn để giải';
 
   @override
-  String get puzzleGoodMove => 'Nước đi tốt';
+  String get puzzleBestMove => 'Nước tối ưu!';
 
   @override
-  String get puzzleBestMove => 'Nước đi tối ưu!';
-
-  @override
-  String get puzzleKeepGoing => 'Hãy tiếp tục…';
+  String get puzzleKeepGoing => 'Tiếp tục...';
 
   @override
   String get puzzlePuzzleSuccess => 'Thành công!';
@@ -2661,22 +2239,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzlePuzzleComplete => 'Hoàn thành câu đố!';
 
   @override
-  String get puzzleByOpenings => 'Theo khai cuộc';
-
-  @override
-  String get puzzlePuzzlesByOpenings => 'Câu đố theo khai cuộc';
-
-  @override
-  String get puzzleOpeningsYouPlayedTheMost => 'Những khai cuộc bạn thường chơi trong các ván đấu có xếp hạng';
-
-  @override
-  String get puzzleUseFindInPage => 'Dùng \"Tìm kiếm trong trang\" trong mục lục trình duyệt để tìm khai cuộc yêu thích của bạn!';
-
-  @override
-  String get puzzleUseCtrlF => 'Dùng Ctrl+f để tìm khai cuộc yêu thích của bạn!';
-
-  @override
-  String get puzzleNotTheMove => 'Đó chưa phải là nước đi tối ưu!';
+  String get puzzleNotTheMove => 'Đó chưa phải là nước đi cần tìm!';
 
   @override
   String get puzzleTrySomethingElse => 'Hãy thử nước đi khác.';
@@ -2690,322 +2253,230 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzleHidden => 'ẩn';
 
   @override
-  String puzzleFromGameLink(String param) {
-    return 'Từ ván cờ $param';
+  String puzzlePuzzleSource(String param) {
+    return 'Nguồn: $param';
   }
 
   @override
-  String get puzzleContinueTraining => 'Tiếp tục tập luyện';
+  String get puzzleContinueTraining => 'Tiếp tục luyện tập';
 
   @override
   String get puzzleDifficultyLevel => 'Độ khó';
 
   @override
-  String get puzzleNormal => 'Bình thường';
+  String get puzzleNormal => 'Thường';
 
   @override
-  String get puzzleEasier => 'Dễ hơn';
+  String get puzzleEasier => 'Dễ';
 
   @override
   String get puzzleEasiest => 'Dễ nhất';
 
   @override
-  String get puzzleHarder => 'Khó hơn';
+  String get puzzleHarder => 'Khó';
 
   @override
   String get puzzleHardest => 'Khó nhất';
 
   @override
-  String get puzzleExample => 'Ví dụ';
-
-  @override
   String get puzzleAddAnotherTheme => 'Thêm chủ đề khác';
-
-  @override
-  String get puzzleNextPuzzle => 'Câu đố tiếp theo';
 
   @override
   String get puzzleJumpToNextPuzzleImmediately => 'Chuyển tới câu đố tiếp theo ngay lập tức';
 
   @override
-  String get puzzlePuzzleDashboard => 'Bảng thống kê giải câu đố';
+  String get puzzlePuzzleDashboard => 'Bảng thống kê câu đố';
 
   @override
-  String get puzzleImprovementAreas => 'Các điểm cần cải thiện';
+  String get puzzlePuzzleDashboardSubtitle => 'Rèn luyện, phân tích, cải thiện';
 
   @override
-  String get puzzleStrengths => 'Điểm mạnh';
+  String get puzzleImprovementAreas => 'Điểm cần cải thiện';
 
   @override
-  String get puzzleHistory => 'Lịch sử giải câu đố';
+  String get puzzleImprovementAreasSubtitle => 'Luyện tập chúng để tối ưu hóa tiến trình của bạn!';
 
   @override
-  String get puzzleSolved => 'giải đúng';
+  String get puzzleStrengths => 'Sức cờ';
 
   @override
-  String get puzzleFailed => 'giải sai';
+  String get puzzleStrengthsSubtitle => 'Bạn thể hiện tốt nhất vào những lĩnh vực này';
 
   @override
-  String get puzzleStreakDescription => 'Giải những câu đố có độ khó tăng dần và tích lũy chuỗi thắng. Sẽ không có đồng hồ, nên hãy giải chúng một cách bình tĩnh. Một nước đi sai, và trò chơi sẽ kết thúc! Tuy nhiên, bạn được quyền bỏ qua một nước đi trong mỗi lần chơi.';
+  String get puzzleHistory => 'Lịch sử câu đố';
 
   @override
-  String puzzleYourStreakX(String param) {
-    return 'Chuỗi của bạn: $param';
-  }
+  String get puzzleSolved => 'đã giải';
 
   @override
-  String get puzzleStreakSkipExplanation => 'Bỏ qua nước đi này để bảo toàn chuỗi của bạn! Chỉ dùng được một lần cho mỗi lần chơi.';
-
-  @override
-  String get puzzleContinueTheStreak => 'Tiếp tục chuỗi';
-
-  @override
-  String get puzzleNewStreak => 'Chuỗi mới';
+  String get puzzleFailed => 'đã thất bại';
 
   @override
   String get puzzleFromMyGames => 'Từ ván đấu của tôi';
 
   @override
-  String get puzzleLookupOfPlayer => 'Tìm câu đố từ các ván đấu của người khác';
+  String get puzzleLookupOfPlayer => 'Tìm câu đố từ ván đấu của người khác';
+
+  @override
+  String puzzleFromXGames(String param) {
+    return 'Thế cờ từ ván cờ $param';
+  }
+
+  @override
+  String get puzzleSubmissions => 'Gửi câu đố';
 
   @override
   String get puzzleSearchPuzzles => 'Tìm câu đố';
 
   @override
-  String get puzzleFromMyGamesNone => 'Bạn không có câu đố nào trong dữ liệu, nhưng Lichess vẫn rất yêu mến bạn.\n\nHãy chơi thêm nhiều ván cờ nhanh và cờ chậm để có cơ hội có một câu đố từ ván cờ của riêng bạn!';
-
-  @override
-  String get puzzlePuzzleDashboardDescription => 'Rèn luyện, phân tích, cải thiện';
-
-  @override
-  String puzzlePercentSolved(String param) {
-    return 'Giải đúng $param';
+  String puzzleFromXGamesFound(String param1, String param2) {
+    return '$param1 tìm được trong $param2 ván đấu';
   }
 
   @override
-  String get puzzleNoPuzzlesToShow => 'Chưa có gì cả, hãy giải một vài câu đố trước đã!';
+  String get puzzleMarkedForDeletion => 'This puzzle is marked for deletion';
 
   @override
-  String get puzzleImprovementAreasDescription => 'Luyện tập chúng để tối ưu hóa tiến trình của bạn!';
+  String get puzzleNothingToShow => 'Nothing to show.';
 
   @override
-  String get puzzleStrengthDescription => 'Bạn thể hiện tốt nhất ở những lĩnh vực này';
+  String get puzzlePlayMorePuzzles => 'Nothing to show, go play some more puzzles!';
+
+  @override
+  String get puzzlePlayPuzzlesFirst => 'Nothing to show, go play some puzzles first!';
+
+  @override
+  String get puzzleMetricPlayed => 'played';
+
+  @override
+  String get puzzleMetricPerformance => 'performance';
+
+  @override
+  String get puzzleMetricSolved => 'solved';
+
+  @override
+  String get puzzleMetricToReplay => 'to replay';
+
+  @override
+  String get puzzleSubmitNewPuzzles => 'Submit new puzzles';
+
+  @override
+  String get puzzleSubmitIntro => 'If you found an interesting position and want to share the problem with others, you can submit it here.';
+
+  @override
+  String get puzzleSubmitOneSolution => 'A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.';
+
+  @override
+  String get puzzleSubmitQueue => 'Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.';
+
+  @override
+  String get puzzleSubmitRejection => 'Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.';
+
+  @override
+  String get puzzleSubmitAuthorship => 'Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.';
+
+  @override
+  String get puzzlePuzzlesInSfen => 'Puzzles in SFEN format';
+
+  @override
+  String puzzleOneSfenPerLineX(String param) {
+    return 'One SFEN per line (max $param)';
+  }
+
+  @override
+  String get puzzleSource => 'Source';
+
+  @override
+  String get puzzleSourceHelp => 'Optional - will be shown next to the puzzle';
+
+  @override
+  String puzzleTooManySubmittedX(String param) {
+    return 'You can submit at most $param positions per day. Try again later.';
+  }
+
+  @override
+  String get puzzleNoPuzzlesFromGames => 'You have no puzzles in the database, but Lishogi still loves you very much.';
+
+  @override
+  String get puzzleNoSubmissions => 'You have not submitted any puzzles, but you can always change that.';
+
+  @override
+  String get puzzlePlayerGames => 'Player games';
+
+  @override
+  String get puzzlePlayerGamesDescription => 'Lookup puzzles generated from your games, or from another player\'s games.';
+
+  @override
+  String get puzzleNoMorePuzzles => 'No more puzzles available! Try another theme.';
+
+  @override
+  String get puzzleUnknownAuthor => 'Unknown author';
+
+  @override
+  String puzzleReplayingXPuzzles(String param) {
+    return 'Replaying $param puzzles';
+  }
 
   @override
   String puzzlePlayedXTimes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã được giải $count lần',
+      other: 'Đã chơi $count lần',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzleNbPointsBelowYourPuzzleRating(int count) {
+  String puzzleSubmissionsBeingVerified(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Dưới $count điểm hệ số câu đố của bạn',
+      other: 'Puzzles you have submitted are being verified ($count puzzles in queue). Thank you!',
+      one: 'Puzzles you have submitted are being verified ($count puzzle in queue). Thank you!',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzleNbPointsAboveYourPuzzleRating(int count) {
+  String puzzleNbSubmittedByX(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Trên $count điểm hệ số câu đố của bạn',
+      other: '$count puzzles submitted by $param2',
+      one: '$count puzzle submitted by $param2',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzlePuzzlesFoundInUserGames(int count, String param2) {
+  String puzzleNbInQueue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã tìm thấy $count câu đố trong các ván đấu của $param2',
+      other: '$count puzzles in queue',
+      one: '$count puzzle in queue',
     );
     return '$_temp0';
   }
-
-  @override
-  String puzzleNbPlayed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Đã giải $count',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String puzzleNbToReplay(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Cần giải lại $count',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get puzzleThemeAdvancedPawn => 'Tốt thông xa';
-
-  @override
-  String get puzzleThemeAdvancedPawnDescription => 'Một quân tốt của bạn có thể đe dọa phong cấp đang nằm sâu bên trong thế trận của đối thủ.';
 
   @override
   String get puzzleThemeAdvantage => 'Lợi thế';
 
   @override
-  String get puzzleThemeAdvantageDescription => 'Tận dụng cơ hội của bạn để chiếm lấy lợi thế quyết định. (200cp ≤ đánh giá ≤ 600cp)';
-
-  @override
-  String get puzzleThemeAnastasiaMate => 'Chiếu hết kiểu Anastasia';
-
-  @override
-  String get puzzleThemeAnastasiaMateDescription => 'Một quân mã phối hợp cùng quân xe hoặc quân hậu để bẫy quân vua đối phương vào thế kẹp giữa cạnh bàn cờ và một quân khác.';
-
-  @override
-  String get puzzleThemeArabianMate => 'Chiếu hết kiểu Ả Rập';
-
-  @override
-  String get puzzleThemeArabianMateDescription => 'Một Mã và một Xe hợp sức để bẫy vua đối phương trên một góc của bàn cờ.';
-
-  @override
-  String get puzzleThemeAttackingF2F7 => 'Tấn công ô f2 hoặc f7';
-
-  @override
-  String get puzzleThemeAttackingF2F7Description => 'Một đòn tấn công nhằm vào quân tốt f2 hay f7, ví dụ như trong khai cuộc Fried Liver Attack.';
-
-  @override
-  String get puzzleThemeAttraction => 'Thu hút';
-
-  @override
-  String get puzzleThemeAttractionDescription => 'Việc đổi quân hoặc thí quân thu hút hoặc ép buộc một quân đối phương đến một ô nhằm tạo một đòn chiến thuật.';
-
-  @override
-  String get puzzleThemeBackRankMate => 'Chiếu hết hàng cuối';
-
-  @override
-  String get puzzleThemeBackRankMateDescription => 'Chiếu hết trên hàng cuối, khi vua bị mắc kẹt bởi chính quân của nó.';
-
-  @override
-  String get puzzleThemeBalestraMate => 'Chiếu hết kiểu Nỏ thần';
-
-  @override
-  String get puzzleThemeBalestraMateDescription => 'Một tượng đưa ra nước chiếu hết, trong khi một hậu chặn các ô thoát còn lại';
-
-  @override
-  String get puzzleThemeBlindSwineMate => 'Chiếu hết kiểu Chú lợn mù';
-
-  @override
-  String get puzzleThemeBlindSwineMateDescription => 'Hai quân xe cùng nhau chiếu hết vua trong một vùng có kích thước 2 x 2.';
-
-  @override
-  String get puzzleThemeBishopEndgame => 'Cờ tàn tượng';
-
-  @override
-  String get puzzleThemeBishopEndgameDescription => 'Một thế cờ tàn chỉ có tượng và tốt.';
-
-  @override
-  String get puzzleThemeBodenMate => 'Chiếu hết kiểu Boden';
-
-  @override
-  String get puzzleThemeBodenMateDescription => 'Hai quân Tượng tấn công trên các đường chéo chéo nhau chiếu hết quân vua bị kẹt bởi đồng đội của nó.';
-
-  @override
-  String get puzzleThemeCastling => 'Nhập thành';
-
-  @override
-  String get puzzleThemeCastlingDescription => 'Chuyển quân vua đến vị trí an toàn và triển khai quân xe để tấn công.';
-
-  @override
-  String get puzzleThemeCapturingDefender => 'Ăn quân phòng thủ';
-
-  @override
-  String get puzzleThemeCapturingDefenderDescription => 'Loại bỏ một quân cực kỳ quan trọng đối với việc bảo vệ một quân cờ khác, khiến cho quân cờ hiện không được bảo vệ có thể bị ăn vào một nước sau đó.';
-
-  @override
-  String get puzzleThemeCollinearMove => 'Nước cờ cộng tuyến';
-
-  @override
-  String get puzzleThemeCollinearMoveDescription => 'Hai quân cờ đối diện nhau, và một quân di chuyển dọc theo đường tấn công mà không bắt được quân cờ đối phương.';
-
-  @override
-  String get puzzleThemeCornerMate => 'Góc chiếu hết chết chóc';
-
-  @override
-  String get puzzleThemeCornerMateKnightDeliversDescription => 'Dồn vua vào góc bàn cờ bằng quân xe hoặc quân hậu, rồi dùng quân mã để chiếu hết.';
+  String get puzzleThemeAdvantageDescription => 'Tận dụng cơ hội của bạn để chiếm lấy lợi thế áp đảo.';
 
   @override
   String get puzzleThemeCrushing => 'Áp đảo';
 
   @override
-  String get puzzleThemeCrushingDescription => 'Phát hiện sai lầm nghiêm trọng của đối phương để giành được lợi thế áp đảo. (đánh giá ≥ 600cp)';
-
-  @override
-  String get puzzleThemeDiscoveredCheck => 'Đòn chiếu mở';
-
-  @override
-  String get puzzleThemeDiscoveredCheckDescription => 'Đi một quân để lộ ra quân cờ tấn công đang ẩn núp, điều này thường dẫn đến lợi thế quyết định.';
-
-  @override
-  String get puzzleThemeDoubleBishopMate => 'Chiếu hết bằng cặp Tượng';
-
-  @override
-  String get puzzleThemeDoubleBishopMateDescription => 'Hai quân Tượng tấn công trên các đường chéo liền kề chiếu hết một quân vua bị cản trở bởi quân cờ.';
-
-  @override
-  String get puzzleThemeDovetailMate => 'Chiếu hết kiểu đuôi chim bồ câu';
-
-  @override
-  String get puzzleThemeDovetailMateDescription => 'Một Hậu chiếu hết vua ở ô liền kề, trong khi hai ô trốn thoát duy nhất của vua đã bị chặn bởi quân đồng minh.';
+  String get puzzleThemeCrushingDescription => 'Phát hiện sai lầm của đối phương để chiếm lợi thế áp đảo.';
 
   @override
   String get puzzleThemeEquality => 'Cân bằng';
 
   @override
-  String get puzzleThemeEqualityDescription => 'Lật kèo từ một thế cờ thua và giành được một thế trận hòa hoặc cân bằng. (đánh giá ≤ 200cp)';
-
-  @override
-  String get puzzleThemeKingsideAttack => 'Tấn công cánh vua';
-
-  @override
-  String get puzzleThemeKingsideAttackDescription => 'Tấn công vua đối phương sau khi họ nhập thành cánh vua.';
-
-  @override
-  String get puzzleThemeClearance => 'Dọn đường';
-
-  @override
-  String get puzzleThemeClearanceDescription => 'Một nước đi, thường đi kèm nhịp độ dùng để dọn đường một ô, cột hay đường chéo cho một đòn chiến thuật sắp tới.';
-
-  @override
-  String get puzzleThemeDefensiveMove => 'Nước cờ phòng thủ';
-
-  @override
-  String get puzzleThemeDefensiveMoveDescription => 'Một nước đi hoặc chuỗi nước đi chính xác cần để tránh mất quân hoặc một lợi thế khác.';
-
-  @override
-  String get puzzleThemeDeflection => 'Đánh lạc hướng';
-
-  @override
-  String get puzzleThemeDeflectionDescription => 'Một nước đi đánh lạc hướng một quân đối phương khỏi một nhiệm vụ nó đang làm, chẳng hạn như bảo vệ một ô trọng điểm. Còn được gọi là \"quá tải\".';
-
-  @override
-  String get puzzleThemeDiscoveredAttack => 'Tấn công mở';
-
-  @override
-  String get puzzleThemeDiscoveredAttackDescription => 'Đi một quân cờ đang chặn giữa đường tấn công của một quân đánh xa khác (ví dụ như đi một quân mã khỏi đường tấn công của quân xe).';
-
-  @override
-  String get puzzleThemeDoubleCheck => 'Chiếu đôi';
-
-  @override
-  String get puzzleThemeDoubleCheckDescription => 'Chiếu bằng hai quân một lúc, là kết quả của một đòn tấn công mở khi mà cả quân đứng sau và quân chặn đường đều tấn công vua đối phương.';
+  String get puzzleThemeEqualityDescription => 'Lật kèo từ một thế cờ thua, đảm bảo một thế hòa hoặc cân bằng.';
 
   @override
   String get puzzleThemeEndgame => 'Tàn cuộc';
@@ -3014,112 +2485,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzleThemeEndgameDescription => 'Chiến thuật trong phần kết thúc của ván cờ.';
 
   @override
-  String get puzzleThemeEnPassant => 'Bắt tốt qua đường';
-
-  @override
-  String get puzzleThemeEnPassantAdjacentCaptureDescription => 'Một chiến thuật sử dụng luật bắt tốt qua đường, trong đó một quân tốt có thể bắt quân tốt đối phương vừa di chuyển đến bên cạnh nó bằng nước đi hai ô đầu tiên.';
-
-  @override
-  String get puzzleThemeEpauletteMate => 'Chiếu hết kiểu cầu vai';
-
-  @override
-  String get puzzleThemeEpauletteMateDescription => 'Hai ô trốn thoát liền kề của vua bị chiếu bị các quân cờ khác chiếm kiểm soát.';
-
-  @override
-  String get puzzleThemeExposedKing => 'Vua bị hở';
-
-  @override
-  String get puzzleThemeExposedKingDescription => 'Một đòn chiến thuật bao gồm một quân vua với ít quân bảo vệ quanh quân vua đó, thường dẫn tới chiếu hết.';
-
-  @override
   String get puzzleThemeFork => 'Tấn công đôi';
 
   @override
-  String get puzzleThemeForkOpposingPiecesDescription => 'Một nước đi trong đó một quân cờ tấn công đồng thời hai hoặc nhiều quân cờ của đối thủ.';
-
-  @override
-  String get puzzleThemeHangingPiece => 'Quân bị treo';
-
-  @override
-  String get puzzleThemeHangingPieceDescription => 'Một chiến thuật liên quan đến quân cờ của đối phương không được phòng thủ hoặc phòng thủ không đủ dẫn tới việc có thể ăn quân cờ đấy.';
-
-  @override
-  String get puzzleThemeHookMate => 'Chiếu hết kiểu móc';
-
-  @override
-  String get puzzleThemeHookMateOpposingPawnDescription => 'Chiếu hết bằng quân xe, mã và tốt, trong đó quân tốt của đối phương cản đường thoát của vua.';
-
-  @override
-  String get puzzleThemeInterference => 'Can thiệp';
-
-  @override
-  String get puzzleThemeInterferenceDescription => 'Di chuyển một quân cờ giữa hai quân cờ đối thủ để một hoặc cả hai quân cờ đối thủ không bị cản trở, chẳng hạn như một quân Mã trên ô vuông được bảo vệ giữa hai quân Xe.';
-
-  @override
-  String get puzzleThemeIntermezzo => 'Xen giữa';
-
-  @override
-  String get puzzleThemeIntermezzoDescription => 'Thay vì chơi nước đi dự kiến, trước tiên hãy xen vào một nước đi khác gây ra mối đe dọa ngay lập tức mà đối thủ phải đáp trả. Còn được gọi là \"Zwischenzug\" hoặc \"Ở giữa\".';
-
-  @override
-  String get puzzleThemeKillBoxMate => 'Hộp chết chiếu hết';
-
-  @override
-  String get puzzleThemeKillBoxMateDescription => 'Một quân xe ở cạnh vua địch và được hỗ trợ bởi quân hậu cũng chặn các ô trốn thoát của vua địch. Xe và hậu bắt vua địch trong ô \"kill box\" chết chóc 3 x 3.';
-
-  @override
-  String get puzzleThemePillsburysMate => 'Chiếu hết kiểu Pillsbury';
-
-  @override
-  String get puzzleThemePillsburyMateRookAndBishopDescription => 'Quân xe chiếu hết vua, trong khi quân tượng giúp kìm hãm vua.';
-
-  @override
-  String get puzzleThemeMorphysMate => 'Chiếu hết kiểu Morphy';
-
-  @override
-  String get puzzleThemeMorphyMateBishopAndRookDescription => 'Quân tượng chiếu hết vua, trong khi quân xe giúp kìm hãm vua.';
-
-  @override
-  String get puzzleThemeSwallowstailMate => 'Chiếu hết kiểu đuôi chim én';
-
-  @override
-  String get puzzleThemeSwallowstailMateDescription => 'Một kiểu chiếu tướng có hình dáng trực quan giống đuôi chim én, tương tự như hình chữ V.';
-
-  @override
-  String get puzzleThemeTriangleMate => 'Chiếu hết kiểu tam giác';
-
-  @override
-  String get puzzleThemeTriangleMateDescription => 'Quân hậu và quân xe, cách quân vua của đối phương một ô, nằm trên cùng một hàng, cách nhau một ô, tạo thành một hình tam giác.';
-
-  @override
-  String get puzzleThemeVukovicMate => 'Chiếu hết kiểu Vukovic';
-
-  @override
-  String get puzzleThemeVukovicMateDescription => 'Một quân xe và mã hợp tác với vua. Quân xe thực hiện chiếu hết trong khi được hỗ trợ bởi quân thứ ba, và quân mã được sử dụng để chặn các ô thoát hiểm của vua.';
-
-  @override
-  String get puzzleThemeKnightEndgame => 'Tàn cuộc Mã';
-
-  @override
-  String get puzzleThemeKnightEndgameDescription => 'Một thế cờ tàn chỉ có mã và tốt.';
+  String get puzzleThemeForkDescription => 'Một nước đi mà quân được di chuyển tấn công hai hoặc nhiều quân cùng một lúc.';
 
   @override
   String get puzzleThemeLong => 'Câu đố dài';
 
   @override
-  String get puzzleThemeLongDescription => 'Thắng trong ba nước cờ.';
-
-  @override
-  String get puzzleThemeMaster => 'Ván đấu cao cấp';
-
-  @override
-  String get puzzleThemeMasterDescription => 'Câu đố từ các ván đấu của người có danh hiệu.';
-
-  @override
-  String get puzzleThemeMasterVsMaster => 'Ván đấu giữa 2 kiện tướng';
-
-  @override
-  String get puzzleThemeMasterVsMasterDescription => 'Câu đố từ các ván đấu giữa hai kiện tướng.';
+  String get puzzleThemeLongDescription => 'Thắng trong năm nước cờ.';
 
   @override
   String get puzzleThemeMate => 'Chiếu hết';
@@ -3131,188 +2506,115 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzleThemeMateIn1 => 'Chiếu hết trong 1 nước';
 
   @override
-  String get puzzleThemeMateIn1Description => 'Chiếu hết trong một nước cờ.';
-
-  @override
-  String get puzzleThemeMateIn2 => 'Chiếu hết trong 2 nước';
-
-  @override
-  String get puzzleThemeMateIn2Description => 'Chiếu hết trong hai nước cờ.';
+  String get puzzleThemeMateIn1Description => 'Dọa chiếu hết trong 1 nước.';
 
   @override
   String get puzzleThemeMateIn3 => 'Chiếu hết trong 3 nước';
 
   @override
-  String get puzzleThemeMateIn3Description => 'Chiếu hết trong ba nước cờ.';
+  String get puzzleThemeMateIn3Description => 'Dọa chiếu hết trong 3 nước.';
 
   @override
-  String get puzzleThemeMateIn4 => 'Chiếu hết trong 4 nước';
+  String get puzzleThemeMateIn5 => 'Chiếu hết trong 5 nước';
 
   @override
-  String get puzzleThemeMateIn4Description => 'Chiếu hết trong bốn nước cờ.';
+  String get puzzleThemeMateIn5Description => 'Dọa chiếu hết trong 5 nước';
 
   @override
-  String get puzzleThemeMateIn5 => 'Chiếu hết trong 5 nước hoặc hơn';
+  String get puzzleThemeMateIn7 => 'Chiếu hết trong 7 nước';
 
   @override
-  String get puzzleThemeMateIn5Description => 'Tìm ra một chuỗi dài các nước cờ dẫn đến chiếu hết.';
+  String get puzzleThemeMateIn7Description => 'Dọa chiếu hết trong 7 nước';
+
+  @override
+  String get puzzleThemeMateIn9 => 'Chiếu hết trong 9 nước cờ hoặc hơn';
+
+  @override
+  String get puzzleThemeMateIn9Description => 'Tìm ra một chuỗi dài các nước cờ chiếu hết';
 
   @override
   String get puzzleThemeMiddlegame => 'Trung cuộc';
 
   @override
-  String get puzzleThemeMiddlegameDescription => 'Chiến thuật trong giai đoạn thứ hai của ván cờ.';
+  String get puzzleThemeMiddlegameDescription => 'Một chiến thuật trong giai đoạn sau của ván cờ.';
 
   @override
   String get puzzleThemeOneMove => 'Câu đố một nước';
 
   @override
-  String get puzzleThemeOneMoveDescription => 'Câu đố mà chỉ có một nước đi.';
+  String get puzzleThemeOneMoveDescription => 'Câu đố chỉ kéo dài một nước đi.';
 
   @override
   String get puzzleThemeOpening => 'Khai cuộc';
 
   @override
-  String get puzzleThemeOpeningDescription => 'Chiến thuật trong phần mở đầu của ván cờ.';
-
-  @override
-  String get puzzleThemeOperaMate => 'Chiếu hết kiểu Opera';
-
-  @override
-  String get puzzleThemeOperaMateDescription => 'Dùng quân xe chiếu vua và dùng quân tượng để bảo vệ quân xe.';
-
-  @override
-  String get puzzleThemePawnEndgame => 'Tàn cuộc tốt';
-
-  @override
-  String get puzzleThemePawnEndgameDescription => 'Một thế cờ tàn chỉ có quân tốt.';
+  String get puzzleThemeOpeningDescription => 'Một chiến thuật trong phần đầu của ván cờ.';
 
   @override
   String get puzzleThemePin => 'Ghim';
 
   @override
-  String get puzzleThemePinDescription => 'Một chiến thuật khiến một quân cờ không thể di chuyển mà không để lộ mục tiêu là quân cờ đằng sau nó với giá trị lớn hơn.';
-
-  @override
-  String get puzzleThemePromotion => 'Phong cấp';
-
-  @override
-  String get puzzleThemePromotePawnToQueenRookOrMinor => 'Phong cấp một trong những quân tốt của bạn thành quân hậu, quân xe hoặc quân nhẹ khác.';
-
-  @override
-  String get puzzleThemeQueenEndgame => 'Tàn cuộc Hậu';
-
-  @override
-  String get puzzleThemeQueenEndgameDescription => 'Một thế cờ tàn chỉ có hậu và tốt.';
-
-  @override
-  String get puzzleThemeQueenRookEndgame => 'Hậu và Xe';
-
-  @override
-  String get puzzleThemeQueenRookEndgameDescription => 'Một thế cờ tàn chỉ có hậu, xe và tốt.';
-
-  @override
-  String get puzzleThemeQueensideAttack => 'Tấn công cánh hậu';
-
-  @override
-  String get puzzleThemeQueensideAttackDescription => 'Tấn công vua đối phương sau khi họ nhập thành cánh hậu.';
-
-  @override
-  String get puzzleThemeQuietMove => 'Nước đi tĩnh lặng';
-
-  @override
-  String get puzzleThemeQuietMoveDescription => 'Một nước cờ không chiếu hay ăn quân của đối phương, nhưng lại tạo ra một sự đe dọa không thể tránh khỏi cho một nước đi sau.';
-
-  @override
-  String get puzzleThemeRookEndgame => 'Tàn cuộc Xe';
-
-  @override
-  String get puzzleThemeRookEndgameDescription => 'Một thế cờ tàn chỉ có xe và tốt.';
+  String get puzzleThemePinDescription => 'Một chiến thuật liên quan tới ghim, trong đó một quân cờ không thể di chuyển mà không làm lộ quân cờ đằng sau nó với giá trị lớn hơn.';
 
   @override
   String get puzzleThemeSacrifice => 'Thí quân';
 
   @override
-  String get puzzleThemeSacrificeDescription => 'Một chiến thuật liên quan đến việc từ bỏ quân trong thời gian ngắn, để giành lại lợi thế sau một chuỗi nước đi bắt buộc.';
+  String get puzzleThemeSacrificeDescription => 'Một chiến thuật sử dụng việc thí quân, để giành lại lợi thế sau một chuỗi di chuyển bắt buộc.';
 
   @override
   String get puzzleThemeShort => 'Câu đố ngắn';
 
   @override
-  String get puzzleThemeShortDescription => 'Thắng trong hai nước cờ.';
+  String get puzzleThemeShortDescription => 'Thắng trong 3 nước cờ.';
 
   @override
-  String get puzzleThemeSkewer => 'Đòn xiên';
+  String get puzzleThemeHealthyMix => 'Phối hợp nhịp nhàng';
 
   @override
-  String get puzzleThemeSkewerDescription => 'Một mô típ liên quan tới việc một quân cờ có giá trị cao bị tấn công buộc phải di chuyển khỏi vị trí, dẫn tới một quân cờ giá trị thấp hơn ở phía sau bị tấn công hoặc ăn, ngược lại so với ghim.';
+  String get puzzleThemeHealthyMixDescription => 'Mỗi thứ một chút. Bạn không biết được thứ gì đang chờ mình, vậy nên bạn cần phải sẵn sàng cho mọi thứ! Như một ván cờ thật vậy!';
 
   @override
-  String get puzzleThemeSmotheredMate => 'Chiếu hết kiểu kẹt';
+  String get puzzleThemeTsume => 'Cờ thế chiếu hết';
 
   @override
-  String get puzzleThemeSmotheredMateDescription => 'Một nước chiếu hết với quân mã mà trong đó vua đối phương không thể di chuyển vì bị bao vây bởi chính các quân cờ khác của họ.';
+  String get puzzleThemeTsumeDescription => 'Mục tiêu là chiếu hết quân Vua của đối phương, mọi nước đi đều phải chiếu.';
 
   @override
-  String get puzzleThemeSuperGM => 'Các ván đấu từ Siêu Đại Kiện Tướng';
+  String get puzzleThemeStrikingPawn => 'Tốt tấn công';
 
   @override
-  String get puzzleThemeSuperGMDescription => 'Câu đố từ những ván đấu đã được chơi bởi những kỳ thủ giỏi nhất trên thế giới.';
+  String get puzzleThemeStrikingPawnDescription => 'Một kĩ thuật sử dụng việc thả tốt ngay trên đầu quân đối phương và tấn công nó.';
 
   @override
-  String get puzzleThemeTrappedPiece => 'Quân bị kẹt';
+  String get puzzleThemeJoiningPawn => 'Tốt tham gia';
 
   @override
-  String get puzzleThemeTrappedPieceDescription => 'Một quân cờ không thể thoát khỏi việc bị ăn vì nó bị giới hạn các nước đi.';
+  String get puzzleThemeJoiningPawnDescription => 'Một kĩ thuật sử dụng việc thả quân tốt ngay trên đầu quân đối phương.';
 
   @override
-  String get puzzleThemeUnderPromotion => 'Phong cấp thấp';
+  String get puzzleThemeEdgeAttack => 'Tấn công biên';
 
   @override
-  String get puzzleThemeUnderPromotionDescription => 'Phong cấp thành mã, tượng hoặc xe.';
+  String get puzzleThemeEdgeAttackDescription => 'Một chiến thuật phát triển việc tấn công cột 1 hoặc 9 của đối thủ.';
 
   @override
   String get puzzleThemeVeryLong => 'Câu đố rất dài';
 
   @override
-  String get puzzleThemeVeryLongDescription => 'Bốn nước cờ hoặc hơn để chiến thắng.';
+  String get puzzleThemeVeryLongDescription => '7 nước đi hoặc nhiều hơn để thắng.';
 
   @override
-  String get puzzleThemeXRayAttack => 'Đòn Tia X';
+  String get puzzleThemeLishogiGames => 'Từ những ván cờ của Lishogi';
 
   @override
-  String get puzzleThemeXRayAttackDescription => 'Một quân cờ tấn công hoặc phòng thủ một ô sau một quân cờ khác của đối phương.';
+  String get puzzleThemeLishogiGamesDescription => 'Câu đố được tạo ra dựa trên những ván đấu trên Lishogi.';
 
   @override
-  String get puzzleThemeZugzwang => 'Cưỡng ép';
+  String get puzzleThemeOtherSources => 'Từ những nguồn khác';
 
   @override
-  String get puzzleThemeZugzwangDescription => 'Đối phương bị giới hạn các nước mà họ có thể đi và tất cả các nước đi ấy đều hại họ.';
-
-  @override
-  String get puzzleThemeMix => 'Phối hợp nhịp nhàng';
-
-  @override
-  String get puzzleThemeMixDescription => 'Mỗi thứ một chút. Bạn không biết được thứ gì đang chờ mình, vậy nên bạn cần phải sẵn sàng cho mọi thứ! Như một ván cờ thật vậy!';
-
-  @override
-  String get puzzleThemePlayerGames => 'Các ván đấu của người chơi';
-
-  @override
-  String get puzzleThemePlayerGamesDescription => 'Những câu đố từ những ván cờ của bạn hoặc từ các ván cờ của những người chơi khác.';
-
-  @override
-  String puzzleThemePuzzleDownloadInformation(String param) {
-    return 'Những câu đố này thuộc phạm vi công khai và có thể tải về từ $param.';
-  }
-
-  @override
-  String get recapAwaitQuestion => 'Bạn đã làm được những gì trong năm nay nhỉ?';
-
-  @override
-  String recapRecapReady(String param) {
-    return 'Bản tóm tắt năm $param của bạn đã sẵn sàng rồi đây!';
-  }
+  String get puzzleThemeOtherSourcesDescription => 'Cảm ơn sâu sắc đến những người đã cho phép Lishogi sử dụng câu đố của họ!';
 
   @override
   String get searchSearch => 'Tìm kiếm';
@@ -3324,57 +2626,31 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsCloseAccount => 'Đóng tài khoản';
 
   @override
-  String get settingsManagedAccountCannotBeClosed => 'Tài khoản của bạn đang bị quản lý, hiện không thể đóng.';
+  String get settingsClosingIsDefinitive => 'Việc đóng tài khoản là vĩnh viễn. Không thể lấy lại. Bạn chắc chắn đóng chứ?';
 
   @override
   String get settingsCantOpenSimilarAccount => 'Bạn không được phép tạo tài khoản trùng tên, kể cả khác chữ hoa, thường.';
 
   @override
-  String get settingsCancelKeepAccount => 'Hủy và giữ lại tài khoản của tôi';
+  String get settingsChangedMindDoNotCloseAccount => 'Tôi đã đổi ý, đừng đóng tài khoản của tôi';
 
   @override
-  String get settingsCloseAccountAreYouSure => 'Bạn chắc chắn là bạn muốn đóng tài khoản của mình không?';
+  String get settingsCloseAccountExplanation => 'Bạn có chắc muốn đóng tài khoản? Việc đóng tài khoản là quyết định vĩnh viễn. Bạn sẽ KHÔNG BAO GIỜ có thể ĐĂNG NHẬP LẠI.';
 
   @override
-  String get settingsThisAccountIsClosed => 'Tài khoản này đã bị đóng';
+  String get settingsThisAccountIsClosed => 'Tài khoản này đã đóng';
 
   @override
-  String get settingsWereSorryToSeeYouGo => 'Chúng tôi rất tiếc khi thấy bạn rời đi.';
+  String get shogi => 'Shogi';
 
   @override
-  String get settingsCloseAccountForeverLabel => 'Đóng cửa vĩnh viễn: khiến việc mở lại tài khoản là không thể';
+  String get playWithAFriend => 'Chơi với bạn bè';
 
   @override
-  String get settingsCloseAccountForeverWarning => 'Ngăn việc mở lại tài khoản sau này. Nếu bạn chọn ô này, ngay cả các quản trị viên cũng không thể mở lại tài khoản của bạn theo yêu cầu của bạn.';
+  String get playWithTheMachine => 'Chơi với máy tính';
 
   @override
-  String get settingsDeleteYourAccount => 'Xóa tài khoản';
-
-  @override
-  String get settingsDeleteAccountWarning => 'Sau khi bạn xóa tài khoản, tài khoản đó sẽ bị xóa khỏi Lichess và quản trị viên của chúng tôi sẽ không thể khôi phục lại tài khoản đó cho bạn.';
-
-  @override
-  String settingsWouldYouLikeToXInstead(String param) {
-    return 'Thay vào đó bạn có muốn $param không?';
-  }
-
-  @override
-  String get settingsCloseYourAccount => 'đóng tài khoản của bạn';
-
-  @override
-  String get settingsDeleteAccountConfirmText => 'Tôi hiểu rằng các tài khoản bị xóa sẽ không thể khôi phục được';
-
-  @override
-  String get challengeAFriend => 'Thách đấu một người bạn';
-
-  @override
-  String get playAgainstComputer => 'Chơi với máy';
-
-  @override
-  String get gameMode => 'Chế độ chơi';
-
-  @override
-  String get createLobbyGame => 'Tạo ván đấu tại sảnh';
+  String get playOtherPlayers => 'Play other players';
 
   @override
   String get toInviteSomeoneToPlayGiveThisUrl => 'Để mời ai đó chơi, hãy gửi đường dẫn này';
@@ -3386,96 +2662,137 @@ class AppLocalizationsVi extends AppLocalizations {
   String get waitingForOpponent => 'Đang chờ đối thủ';
 
   @override
-  String get orLetYourOpponentScanQrCode => 'Hoặc để đối thủ của bạn quét mã QR này';
-
-  @override
-  String get reusableChallengeUrl => 'URL thách đấu có thể tái sử dụng';
-
-  @override
-  String get permanentLinkForAnyoneToChallengeYou => 'Một liên kết cố định để bất kỳ ai cũng có thể thách đấu bạn với chính xác các theo các thiết lập này.';
-
-  @override
   String get waiting => 'Đang chờ';
 
   @override
   String get yourTurn => 'Đến lượt bạn';
 
   @override
-  String aiNameLevelAiLevel(String param1, String param2) {
-    return '$param1 cấp độ $param2';
+  String defeatedAiNameAiLevel(String param1, String param2) {
+    return 'Đã đánh bại $param1 cấp độ $param2';
   }
 
   @override
   String get level => 'Cấp độ';
 
   @override
-  String get strength => 'Độ mạnh';
+  String levelX(String param) {
+    return 'Cấp $param';
+  }
 
   @override
   String get toggleTheChat => 'Bật/Tắt trò chuyện';
 
   @override
-  String get chat => 'Tán gẫu';
+  String get chat => 'Trò chuyện';
 
   @override
-  String get resign => 'Đầu hàng';
+  String get page => 'Trang';
+
+  @override
+  String get resign => 'Chịu thua';
 
   @override
   String get checkmate => 'Chiếu hết';
 
   @override
-  String get stalemate => 'Hết nước đi';
+  String get stalemate => 'Hòa pat';
 
   @override
-  String get white => 'Quân Trắng';
+  String get resignation => 'Resignation';
 
   @override
-  String get black => 'Quân Đen';
+  String get check => 'Chiếu';
 
   @override
-  String get asWhite => 'khi chơi quân trắng';
+  String get impasse => 'Bế tắc';
 
   @override
-  String get asBlack => 'khi chơi quân đen';
+  String get repetition => 'Lặp cờ';
+
+  @override
+  String get perpetualCheck => 'Chiếu liên tục';
+
+  @override
+  String get royalsLost => 'Mất tất cả các quân hoàng gia';
+
+  @override
+  String get bareKing => 'Vua đơn';
+
+  @override
+  String get lionCaptured => 'The lion was captured';
+
+  @override
+  String get tryRule => 'Try rule';
+
+  @override
+  String get illegalMove => 'Illegal move';
+
+  @override
+  String xPlayedY(String param1, String param2) {
+    return '$param1 đã chơi với $param2';
+  }
+
+  @override
+  String xIsPlayingY(String param1, String param2) {
+    return '$param1 đang chơi với $param2';
+  }
+
+  @override
+  String xWon(String param) {
+    return '$param thắng!';
+  }
+
+  @override
+  String xLost(String param) {
+    return '$param thua!';
+  }
+
+  @override
+  String get gameWasDraw => 'Trò chơi đã hòa';
+
+  @override
+  String get winnerIsNotYetDecided => 'Người chiến thắng vẫn chưa được quyết định.';
+
+  @override
+  String get gote => 'Hậu thủ';
+
+  @override
+  String get white => 'Trắng';
+
+  @override
+  String get sente => 'Tiên thủ';
+
+  @override
+  String get black => 'Đen';
+
+  @override
+  String get shitate => 'Người được chấp quân';
+
+  @override
+  String get uwate => 'Người chấp quân';
 
   @override
   String get randomColor => 'Chọn màu quân ngẫu nhiên';
 
   @override
-  String get createAGame => 'Tạo ván cờ mới';
+  String get createAGame => 'Khởi tạo ván cờ';
 
   @override
-  String get createTheGame => 'Khởi tạo ván cờ';
+  String xIsVictorious(String param) {
+    return '$param thắng cuộc';
+  }
 
   @override
-  String get whiteIsVictorious => 'Bên Trắng thắng';
-
-  @override
-  String get blackIsVictorious => 'Bên Đen thắng';
-
-  @override
-  String get youPlayTheWhitePieces => 'Bạn chơi quân trắng';
-
-  @override
-  String get youPlayTheBlackPieces => 'Bạn chơi quân đen';
+  String youPlayAsX(String param) {
+    return 'Bạn chơi quân $param';
+  }
 
   @override
   String get itsYourTurn => 'Đến lượt bạn!';
 
   @override
-  String get cheatDetected => 'Phát hiện gian lận';
-
-  @override
-  String get kingInTheCenter => 'Vua ở trung tâm';
-
-  @override
-  String get threeChecks => 'Ba lần chiếu';
-
-  @override
-  String get raceFinished => 'Cuộc đua kết thúc';
-
-  @override
-  String get variantEnding => 'Hết cờ theo luật biến thể';
+  String get cheatDetected => 'Phát hiện Gian lận';
 
   @override
   String get newOpponent => 'Đối thủ mới';
@@ -3487,13 +2804,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get joinTheGame => 'Tham gia ván cờ';
 
   @override
-  String get whitePlays => 'Lượt trắng đi';
+  String get registeredJoinTheGame => 'Only registered users can join games from other registered users';
 
   @override
-  String get blackPlays => 'Lượt đen đi';
+  String get outsideYourRating => 'Your rating is outside the allowed range for this game';
 
   @override
-  String get opponentLeftChoices => 'Đối thủ của bạn đã rời khỏi ván cờ. Bạn có thể tuyên bố chiến thắng, chọn hòa hoặc đợi.';
+  String get gameWasNotCreated => 'Game was not created';
+
+  @override
+  String get gamesOutsideYourRatingRange => 'Show games outside your rating range';
+
+  @override
+  String xPlays(String param) {
+    return 'Tới lượt $param';
+  }
+
+  @override
+  String get opponentLeftChoices => 'Đối thủ đã rời khỏi ván cờ. Bạn có thể buộc đối phương chịu thua, chọn hòa hoặc đợi.';
 
   @override
   String get forceResignation => 'Giành chiến thắng';
@@ -3505,46 +2833,76 @@ class AppLocalizationsVi extends AppLocalizations {
   String get talkInChat => 'Hãy cư xử thân thiện trong cuộc trò chuyện!';
 
   @override
-  String get theFirstPersonToComeOnThisUrlWillPlayWithYou => 'Người đầu tiên sử dụng đường dẫn này sẽ bắt đầu chơi với bạn.';
+  String get playersCannotSeeMessagesDuringGame => 'Players cannot see your messages during the game!';
 
   @override
-  String get whiteResigned => 'Bên trắng chịu thua';
+  String get noTeamAdsInChat => 'Please don\'t advertise teams in the chat.';
 
   @override
-  String get blackResigned => 'Bên đen chịu thua';
+  String get voiceChat => 'Voice chat';
 
   @override
-  String get whiteLeftTheGame => 'Bên trắng đã rời khỏi ván cờ';
+  String get theFirstPersonToComeOnThisUrlWillPlayWithYou => 'Người đầu tiên sử dụng url này sẽ bắt đầu chơi với bạn';
 
   @override
-  String get blackLeftTheGame => 'Bên đen đã rời khỏi ván cờ';
+  String xResigned(String param) {
+    return '$param chịu thua';
+  }
 
   @override
-  String get whiteDidntMove => 'Bên trắng không đi quân';
+  String xLeftTheGame(String param) {
+    return '$param rời ván đấu';
+  }
 
   @override
-  String get blackDidntMove => 'Bên đen không đi quân';
+  String xDidntMove(String param) {
+    return '$param không đi quân';
+  }
 
   @override
-  String get whiteAborted => 'Bên trắng đã hủy ván đấu';
+  String xPlayedIllegalMove(String param) {
+    return '$param played an illegal move';
+  }
 
   @override
-  String get blackAborted => 'Bên đen đã hủy ván đấu';
+  String playbanWarningAbort(String param) {
+    return 'Warning, $param. Aborting too many games will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningNoStart(String param) {
+    return 'Warning, $param. Failing to start games will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningRageQuit(String param) {
+    return 'Warning, $param. Leaving games without resigning will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningSitting(String param) {
+    return 'Warning, $param. Letting time run out instead of resigning will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningSandbag(String param) {
+    return 'Warning, $param. Losing games on purpose will result in a ban.';
+  }
 
   @override
   String get requestAComputerAnalysis => 'Yêu cầu máy tính phân tích';
 
   @override
-  String get computerAnalysis => 'Phân tích từ máy tính';
+  String get computerAnalysis => 'Máy tính phân tích';
 
   @override
-  String get computerAnalysisAvailable => 'Có sẵn phân tích từ máy tính';
+  String get computerAnalysisAvailable => 'Máy tính phân tích có sẵn';
 
   @override
-  String get computerAnalysisDisabled => 'Phân tích từ máy tính bị vô hiệu hóa';
+  String get analysis => 'Phân tích';
 
   @override
-  String get analysis => 'Bàn cờ phân tích';
+  String get analysisDescription => 'Phân tích các thế cờ Shogi và các biến thể trên bàn cờ Shogi tương tác';
 
   @override
   String depthX(String param) {
@@ -3552,176 +2910,90 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get usingServerAnalysis => 'Sử dụng phân tích nhờ máy chủ';
+  String get serverAnalysis => 'Phân tích trên máy chủ';
 
   @override
-  String get loadingEngine => 'Đang tải công cụ phân tích...';
+  String get usingServerAnalysis => 'Bạn đang sử dụng máy chủ để phân tích';
 
   @override
-  String get calculatingMoves => 'Đang tính nước đi...';
+  String get loadingEngine => 'Đang tải động cơ máy tính ...';
 
   @override
-  String get engineFailed => 'Lỗi khi đang tải công cụ phân tích';
+  String get engineFailedToLoad => 'Engine failed to load';
 
   @override
   String get cloudAnalysis => 'Phân tích đám mây';
 
   @override
-  String get goDeeper => 'Phân tích sâu hơn';
+  String get localAnalysis => 'Phân tích địa phương';
 
   @override
-  String get showThreat => 'Hiện các mối đe dọa';
+  String get goDeeper => 'Máy tính phân tích sâu hơn';
 
   @override
-  String get inLocalBrowser => 'trong trình duyệt cục bộ';
+  String get showThreat => 'Hiện những mối đe dọa';
 
   @override
-  String get toggleLocalEvaluation => 'Bật/Tắt đánh giá cục bộ';
+  String get inLocalBrowser => 'ở trình duyệt địa phương';
 
   @override
-  String get promoteVariation => 'Về biến chính';
+  String get toggleLocalEvaluation => 'Kích hoạt đánh giá địa phương';
 
   @override
-  String get makeMainLine => 'Trở thành biến chính';
+  String get promoteVariation => 'Thay đổi biến';
+
+  @override
+  String get makeMainLine => 'Biến chính';
 
   @override
   String get deleteFromHere => 'Xoá từ đây';
 
   @override
-  String get collapseVariations => 'Thu gọn các biến';
-
-  @override
-  String get expandVariations => 'Mở rộng các biến';
-
-  @override
   String get forceVariation => 'Đổi biến';
 
   @override
-  String get copyVariationPgn => 'Sao chép biến PGN';
+  String get move => 'Các nước đi';
 
   @override
-  String get copyMainLinePgn => 'Sao chép PGN chính';
-
-  @override
-  String get move => 'Nước cờ';
-
-  @override
-  String get variantLoss => 'Nước đi dẫn đến hết cờ';
-
-  @override
-  String get variantWin => 'Thắng theo luật biến thể';
-
-  @override
-  String get insufficientMaterial => 'Thiếu quân để chiếu hết';
-
-  @override
-  String get pawnMove => 'Tiến tốt';
-
-  @override
-  String get capture => 'Ăn quân';
+  String get capture => 'Ăn';
 
   @override
   String get close => 'Đóng';
 
   @override
-  String get winning => 'Đang thắng dần';
-
-  @override
-  String get losing => 'Đang thua dần';
-
-  @override
-  String get drawn => 'Hòa cờ';
-
-  @override
-  String get unknown => 'Không biết';
-
-  @override
-  String get database => 'Cơ sở dữ liệu';
-
-  @override
-  String get whiteDrawBlack => 'Trắng thắng / Hòa / Đen thắng';
+  String get unknown => 'Không chắc';
 
   @override
   String averageRatingX(String param) {
-    return 'Hệ số bình quân: $param';
+    return 'Điểm Trung Bình: $param';
   }
 
   @override
-  String minRatingX(String param) {
-    return 'Hệ số tối thiểu của $param';
-  }
+  String get noGameFound => 'Không tìm thấy trò chơi';
 
   @override
-  String maxRatingX(String param) {
-    return 'Hệ số tối đa $param';
-  }
+  String get pageNotFound => 'Page not found';
 
   @override
-  String get recentGames => 'Các ván cờ gần đây';
+  String get returnToHomepage => 'Return to homepage';
 
   @override
-  String get topGames => 'Các ván đấu hàng đầu';
+  String get kif => 'KIF';
 
   @override
-  String masterDbExplanation(String param1, String param2, String param3) {
-    return 'Các ván đấu OTB của các kỳ thủ có hệ số FIDE $param1+ từ năm $param2 đến $param3';
-  }
+  String get csa => 'CSA';
 
   @override
-  String get dtzWithRounding => 'DTZ50\" được làm tròn, dựa vào số nước đi quân cho tới nước ăn quân hoặc đi tiến tốt tiếp theo';
+  String get importKif => 'Nhập KIF';
 
   @override
-  String get noGameFound => 'Không tìm thấy ván nào';
-
-  @override
-  String get maxDepthReached => 'Đã đạt độ sâu tối đa!';
-
-  @override
-  String get maybeIncludeMoreGamesFromThePreferencesMenu => 'Bạn có muốn thêm nhiều ván đấu hơn từ mục lục?';
-
-  @override
-  String get openings => 'Các khai cuộc';
-
-  @override
-  String get openingExplorer => 'Khám phá khai cuộc';
-
-  @override
-  String get openingEndgameExplorer => 'Khám phá khai cuộc/tàn cuộc';
-
-  @override
-  String xOpeningExplorer(String param) {
-    return 'Khám phá khai cuộc $param';
-  }
-
-  @override
-  String get playFirstOpeningEndgameExplorerMove => 'Chơi nước khám phá khai cuộc/tàn cuộc đầu tiên';
-
-  @override
-  String get winPreventedBy50MoveRule => 'Chiến thắng bị ngăn cản bởi luật 50 nước';
-
-  @override
-  String get lossSavedBy50MoveRule => 'Ván đấu được cứu thua bởi luật 50 nước';
-
-  @override
-  String get winOr50MovesByPriorMistake => 'Giành chiến thắng hoặc 50 nước đi do sai lầm trước';
-
-  @override
-  String get lossOr50MovesByPriorMistake => 'Thua hoặc 50 lần nước đi do nhầm lẫn trước đó';
-
-  @override
-  String get unknownDueToRounding => 'Thắng/thua chỉ được đảm bảo nếu dòng tàn cuộc được đề xuất đã được tuân theo kể từ lần ăn quân hoặc tiến tốt cuối cùng, do có thể làm tròn các giá trị DTZ trong sách tàn cuộc Syzygy.';
-
-  @override
-  String get allSet => 'Đã xong!';
-
-  @override
-  String get importPgn => 'Nhập PGN';
+  String get importCsa => 'Nhập CSA';
 
   @override
   String get delete => 'Xóa';
 
   @override
-  String get deleteThisImportedGame => 'Bạn muốn xóa ván đấu đã nhập?';
+  String get deleteThisImportedGame => 'Bạn muốn xóa ván đấu đã được nhập?';
 
   @override
   String get replayMode => 'Chế độ xem lại';
@@ -3730,58 +3002,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get realtimeReplay => 'Thời gian thực';
 
   @override
-  String get byCPL => 'Theo phần trăm mất tốt (CPL)';
-
-  @override
-  String get enable => 'Bật';
+  String get byCPL => 'Theo CPL';
 
   @override
   String get bestMoveArrow => 'Mũi tên chỉ nước đi tốt nhất';
 
   @override
-  String get showVariationArrows => 'Hiển thị mũi tên biến';
+  String get evaluationGauge => 'Thang đo lợi thế';
 
   @override
-  String get visualMotifs => 'Họa tiết thị giác';
-
-  @override
-  String get undefendedPieces => 'Các quân cờ không được bảo vệ';
-
-  @override
-  String get pinnedPieces => 'Quân cờ bị ghim';
-
-  @override
-  String get checkableKing => 'Có thể chiếu tướng';
-
-  @override
-  String get multipleLines => 'Số hàng phân tích';
-
-  @override
-  String get multipleLinesDescription => 'Đặt số dòng tính toán và các mũi tên nước đi trên bàn cờ';
-
-  @override
-  String get searchTime => 'Thời gian tìm kiếm';
-
-  @override
-  String get searchTimeDescription => 'Dành thời gian để tính toán các thế cờ mới';
-
-  @override
-  String get threads => 'Số luồng';
-
-  @override
-  String get threadsDescription => 'Hãy đặt giá trị này thấp hơn số luồng của CPU, giá trị có dấu tick là một lựa chọn an toàn và hợp lý';
-
-  @override
-  String get threadsDescriptionMobile => 'Càng nhiều luồng xử lý sẽ càng tiêu hao nhiều pin để phân tích tốt hơn';
+  String get multipleLines => 'Phân tích nhiều hàng';
 
   @override
   String get cpus => 'CPU';
 
   @override
   String get memory => 'Bộ nhớ';
-
-  @override
-  String get memoryDescription => 'Giá trị cao hơn có thể cải thiện hiệu suất';
 
   @override
   String get infiniteAnalysis => 'Phân tích vô hạn';
@@ -3793,60 +3029,49 @@ class AppLocalizationsVi extends AppLocalizations {
   String get blunder => 'Sai lầm nghiêm trọng';
 
   @override
+  String get blunders => 'Nước đi ngớ ngẩn';
+
+  @override
   String get mistake => 'Sai lầm';
+
+  @override
+  String get mistakes => 'Nước đi sai lầm';
 
   @override
   String get inaccuracy => 'Không chính xác';
 
   @override
-  String get moveTimes => 'Thời gian nghĩ nước đi';
+  String get inaccuracies => 'Nước đi không chính xác';
+
+  @override
+  String get moveTimes => 'Thời gian đi';
 
   @override
   String get flipBoard => 'Quay bàn cờ';
 
   @override
-  String get toggleLocalEngine => 'Bật/tắt công cụ cục bộ';
+  String get offerDraw => 'Xin hoà';
 
   @override
-  String get engineSettings => 'Thiết đặt công cụ';
+  String get offerAdjournment => 'Đề nghị hoãn';
 
   @override
-  String get engine => 'Công cụ';
+  String get offerResumption => 'Đề nghị tiếp tục';
 
   @override
-  String get enginesFromStrongestToWeakest => 'Các công cụ từ mạnh nhất đến yếu nhất';
-
-  @override
-  String get illegalPosition => 'Thế cờ không hợp lệ';
-
-  @override
-  String get threefoldRepetition => 'Lặp cờ 3 lần';
-
-  @override
-  String get claimADraw => 'Nhận hòa';
-
-  @override
-  String get drawClaimed => 'Hòa cờ';
-
-  @override
-  String get offerDraw => 'Đề nghị hoà';
+  String get acceptResumption => 'Chấp nhận tiếp tục';
 
   @override
   String get draw => 'Hoà';
 
   @override
-  String get drawByMutualAgreement => 'Hòa theo thỏa thuận hai bên';
+  String get gameAdjourned => 'Ván cờ bị hoãn';
 
   @override
-  String get fiftyMovesWithoutProgress => '50 nước không có tiến triển';
+  String get gameResumed => 'Ván cờ được tiếp tục';
 
   @override
-  String get currentGames => 'Các ván cờ đang diễn ra';
-
-  @override
-  String joinedX(String param) {
-    return 'Đã tham gia $param';
-  }
+  String get currentGames => 'Những ván cờ đang diễn ra';
 
   @override
   String get viewInFullSize => 'Xem ở kích thước đầy đủ';
@@ -3858,39 +3083,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get signIn => 'Đăng nhập';
 
   @override
-  String get rememberMe => 'Duy trì trạng thái đăng nhập';
+  String get youNeedAnAccountToDoThat => 'Bạn cần một tài khoản để làm điều đó';
 
   @override
-  String get youNeedAnAccountToDoThat => 'Bạn cần một tài khoản để thực hiện điều đó';
+  String get signUp => 'Đăng kí';
 
   @override
-  String get signUp => 'Đăng ký';
+  String get computersAreNotAllowedToPlay => 'Máy tính và chơi với sự trợ giúp của máy tính không được chấp nhận. Đừng nhờ sự trợ giúp của máy chơi cờ, các dữ liệu, hoặc từ những người chơi khác khi chơi.';
 
   @override
-  String get computersAreNotAllowedToPlay => 'Máy tính và người chơi có máy tính hỗ trợ không được phép chơi. Vui lòng không nhận hỗ trợ từ các công cụ cờ vua, cơ sở dữ liệu, hoặc từ những người chơi khác khi chơi. Cũng lưu ý rằng việc lập nhiều tài khoản không được khuyến khích và bạn có thể bị cấm vĩnh viễn nếu tạo quá nhiều tài khoản.';
-
-  @override
-  String get games => 'Số ván cờ';
+  String get games => 'Các ván đấu';
 
   @override
   String get forum => 'Diễn đàn';
 
   @override
+  String get forumDescription => 'Các cuộc thảo luận và phản hồi về Shogi về sự phát triển của Lishogi';
+
+  @override
   String xPostedInForumY(String param1, String param2) {
-    return '$param1 đã viết trong diễn đàn $param2';
+    return '$param1 có viết trong diễn đàn $param2';
   }
 
   @override
-  String get latestForumPosts => 'Bài đăng diễn đàn mới nhất';
+  String get latestForumPosts => 'Bài đăng mới nhất';
 
   @override
   String get players => 'Kỳ thủ';
 
   @override
   String get friends => 'Bạn bè';
-
-  @override
-  String get otherPlayers => 'các kỳ thủ khác';
 
   @override
   String get discussions => 'Trò chuyện';
@@ -3911,10 +3133,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get variants => 'Biến thể';
 
   @override
-  String get variantsDescription => 'Nhiều cách chơi hơn';
-
-  @override
-  String get timeControl => 'Kiểu thời gian';
+  String get timeControl => 'Bảng điều khiển thời gian';
 
   @override
   String get realTime => 'Thời gian thực';
@@ -3923,7 +3142,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get correspondence => 'Cờ qua thư';
 
   @override
-  String get daysPerTurn => 'Số ngày cho mỗi nước đi';
+  String get daysPerTurn => 'Ngày đến lượt đi';
 
   @override
   String get oneDay => 'Một ngày';
@@ -3932,13 +3151,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get time => 'Thời gian';
 
   @override
-  String get rating => 'Hệ số';
+  String get rating => 'Hệ số Elo';
 
   @override
-  String get ratingStats => 'Các thống kê hệ số';
+  String get ratingStats => 'Thống kê elo';
 
   @override
-  String get username => 'Tên đăng nhập';
+  String get username => 'Tên truy cập';
 
   @override
   String get usernameOrEmail => 'Tên đăng nhập hoặc email';
@@ -3947,125 +3166,34 @@ class AppLocalizationsVi extends AppLocalizations {
   String get changeUsername => 'Thay đổi tên đăng nhập';
 
   @override
-  String get changeUsernameNotSame => 'Bạn chỉ có thể thay đổi cách viết hoa/thường. Ví dụ \"johndoe\" thành \"JohnDoe\".';
+  String get changeUsernameNotSame => 'Bạn chỉ có thể thay đổi cách viết hoa/viết thường của tên. Ví dụ \"johndoe\" thành \"JohnDoe\".';
 
   @override
-  String get changeUsernameDescription => 'Thay đổi tên người dùng của bạn. Điều này chỉ có thể thực hiện một lần và bạn chỉ được thay đổi cách viết hoa/viết thường các chữ trong tên người dùng của bạn.';
-
-  @override
-  String get signupUsernameHint => 'Hãy đảm bảo chọn tên người dùng thân thiện với mọi người. Bạn sẽ không thể thay đổi nó và bất kỳ tài khoản nào có tên người dùng không phù hợp sẽ bị đóng!';
-
-  @override
-  String get signupEmailPromise => 'Chúng tôi chỉ gửi tin nhắn qua email về tài khoản của bạn và sẽ không bao giờ chia sẻ địa chỉ email của bạn với người khác.';
+  String get changeUsernameDescription => 'Thay đổi tên người dùng của bạn. Điều này chỉ có thể được thực hiện một lần và bạn chỉ được thay đổi cách viết hoa/viết thường các chữ trong tên người dùng của bạn.';
 
   @override
   String get password => 'Mật khẩu';
 
   @override
-  String get showPassword => 'Hiện mật khẩu';
-
-  @override
   String get changePassword => 'Thay đổi mật khẩu';
 
   @override
-  String get changeEmail => 'Thay đổi thư điện tử';
+  String get changeEmail => 'Đổi thư điện tử';
 
   @override
   String get email => 'Thư điện tử';
 
   @override
-  String get passwordReset => 'Đặt lại mật khẩu';
+  String get passwordReset => 'Thiết lập lại mật khẩu đăng nhập';
 
   @override
-  String get forgotPassword => 'Quên mật khẩu?';
-
-  @override
-  String get error_weakPassword => 'Mật khẩu này quá phổ biến và quá dễ đoán.';
-
-  @override
-  String get error_namePassword => 'Vui lòng không sử dụng tên đăng nhập làm mật khẩu.';
-
-  @override
-  String get blankedPassword => 'Bạn đã sử dụng cùng một mật khẩu trên một trang web khác và trang web đó đã bị xâm nhập. Để đảm bảo an toàn cho tài khoản Lichess của bạn, chúng tôi cần bạn đặt mật khẩu mới. Cảm ơn vì bạn đã thông cảm.';
-
-  @override
-  String get youAreLeavingLichess => 'Bạn đang thoát Lichess';
-
-  @override
-  String get neverTypeYourPassword => 'Không bao giờ nhập mật khẩu Lichess của bạn trên bất kì trang web nào khác!';
-
-  @override
-  String proceedToX(String param) {
-    return 'Chuyển tới trang $param';
-  }
-
-  @override
-  String get passwordSuggestion => 'Đừng sử dụng mật khẩu được đề xuất bởi người khác. Họ có thể dùng nó để đánh cắp tài khoản của bạn.';
-
-  @override
-  String get emailSuggestion => 'Đừng đặt địa chỉ email được gợi ý bởi người khác. Họ có thể dùng nó để đánh cắp tài khoản của bạn.';
-
-  @override
-  String get emailConfirmHelp => 'Hỗ trợ việc xác nhận qua email';
-
-  @override
-  String get emailConfirmNotReceived => 'Không nhận được email xác nhận sau khi đăng ký?';
-
-  @override
-  String get whatSignupUsername => 'Tên người dùng mà bạn đã đăng ký là gì?';
-
-  @override
-  String usernameNotFound(String param) {
-    return 'Chúng tôi không tìm thấy bất kì người dùng nào có tên: $param.';
-  }
-
-  @override
-  String get usernameCanBeUsedForNewAccount => 'Bạn có thể dùng tên này để tạo một tài khoản mới';
-
-  @override
-  String emailSent(String param) {
-    return 'Chúng tôi đã gửi cho $param một email.';
-  }
-
-  @override
-  String get emailCanTakeSomeTime => 'Có thể sẽ mất một lúc để nhận được.';
-
-  @override
-  String get refreshInboxAfterFiveMinutes => 'Đợi 5 phút sau đó làm mới hộp thư đến trong email.';
-
-  @override
-  String get checkSpamOrJunkFolder => 'Nếu bạn không nhận được email xác nhận, hãy kiểm tra thư mục Spam hoặc Thư rác. Hãy nhớ đánh dấu các tin nhắn từ lichess.org là an toàn và \"không phải thư rác\" để bạn có thể nhận được thông báo quan trọng.';
-
-  @override
-  String sendEmailForAccountVerification(String param) {
-    return 'Nếu bạn không tìm thấy email xác minh, hãy gửi email đến $param và chúng tôi sẽ xác minh tài khoản cho bạn.';
-  }
-
-  @override
-  String accountConfirmed(String param) {
-    return 'Đã xác nhận người dùng $param thành công.';
-  }
-
-  @override
-  String accountCanLogin(String param) {
-    return 'Bạn đã có thể đăng nhập ngay bây giờ tại $param.';
-  }
-
-  @override
-  String get accountConfirmationEmailNotNeeded => 'Bạn không cần xác nhận email.';
-
-  @override
-  String accountClosed(String param) {
-    return 'Tài khoản $param đã bị đóng.';
-  }
-
-  @override
-  String accountRegisteredWithoutEmail(String param) {
-    return 'Tài khoản $param đã đăng ký mà không cần email.';
-  }
+  String get loginByEmail => 'Đăng nhập bằng Email';
 
   @override
   String get rank => 'Hạng';
+
+  @override
+  String get rankGrade => 'Rank';
 
   @override
   String rankX(String param) {
@@ -4073,55 +3201,116 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get gamesPlayed => 'Số ván đã chơi';
+  String get gamesPlayed => 'Ván đã chơi';
 
   @override
-  String get ok => 'OK';
+  String get confirm => 'Xác nhận';
 
   @override
-  String get cancel => 'Hủy';
+  String get cancel => 'Hủy bỏ';
 
   @override
-  String get whiteRanOutOfTime => 'Bên trắng hết giờ';
+  String get start => 'Start';
 
   @override
-  String get blackRanOutOfTime => 'Bên đen hết giờ';
+  String get timeOut => 'Hết giờ';
 
   @override
   String get drawOfferSent => 'Đã gửi đề nghị hòa';
 
   @override
-  String get drawOfferAccepted => 'Đề nghị hoà được chấp nhận';
+  String get drawOfferAccepted => 'Đồng ý hoà';
 
   @override
-  String get whiteOffersDraw => 'Bên trắng đề nghị hòa';
+  String get drawOfferCanceled => 'Yêu cầu hoà bị hủy bỏ';
 
   @override
-  String get blackOffersDraw => 'Bên đen đề nghị hòa';
+  String get adjournmentOfferSent => 'Đề nghị hoãn đã được gửi';
 
   @override
-  String get whiteDeclinesDraw => 'Bên trắng từ chối hòa';
+  String get adjournmentOfferCanceled => 'Đề nghị hoãn đã bị hủy bỏ';
 
   @override
-  String get blackDeclinesDraw => 'Bên đen từ chối hòa';
+  String get adjournmentOfferAccepted => 'Đề nghị hoãn đã được chấp nhận';
 
   @override
-  String get yourOpponentOffersADraw => 'Đối thủ xin hoà';
+  String get resumptionOfferSent => 'Đề nghị tiếp tục đã được gửi';
 
   @override
-  String get accept => 'Chấp nhận';
+  String get resumptionOfferCanceled => 'Đề nghị tiếp tục đã bị hủy bỏ';
+
+  @override
+  String xOffersDraw(String param) {
+    return '$param đề nghị hòa';
+  }
+
+  @override
+  String xDeclinesDraw(String param) {
+    return '$param từ chối hòa';
+  }
+
+  @override
+  String get yourOpponentOffersADraw => 'Đối phương xin hoà';
+
+  @override
+  String xOffersAdjournment(String param) {
+    return '$param đề nghị hoãn';
+  }
+
+  @override
+  String xDeclinesAdjournment(String param) {
+    return '$param từ chối hoãn';
+  }
+
+  @override
+  String get yourOpponentOffersAnAdjournment => 'Đối thủ xin hoãn';
+
+  @override
+  String xOffersResumption(String param) {
+    return '$param đề nghị tiếp tục';
+  }
+
+  @override
+  String xDeclinesResumption(String param) {
+    return '$param từ chối tiếp tục';
+  }
+
+  @override
+  String get yourOpponentProposesResumption => 'Đối thủ xin tiếp tục';
+
+  @override
+  String xGetsMoreTime(String param) {
+    return '$param gets more time';
+  }
+
+  @override
+  String get lishogiHasBeenUpdated => 'Lishogi has been updated! Sorry for the inconvenience.';
+
+  @override
+  String get makeASealedMove => 'Đi một nước sẽ được đi sau khi ván cờ được tiếp tục';
+
+  @override
+  String get waitingForASealedMove => 'Đang chờ đối thủ đi nước đi phong bàn';
+
+  @override
+  String get accept => 'Đồng ý';
 
   @override
   String get decline => 'Từ chối';
 
   @override
-  String get playingRightNow => 'Đang đánh';
+  String get playingRightNow => 'Ván đấu đang đánh';
 
   @override
-  String get eventInProgress => 'Đang diễn ra';
+  String get eventInProgress => 'Chơi từ đây';
 
   @override
-  String get finished => 'Đã hoàn thành';
+  String get finished => 'Hoàn thành';
+
+  @override
+  String finishesX(String param) {
+    return 'kết thúc $param';
+  }
 
   @override
   String get abortGame => 'Hủy ván cờ';
@@ -4130,16 +3319,52 @@ class AppLocalizationsVi extends AppLocalizations {
   String get gameAborted => 'Ván cờ đã bị hủy bỏ';
 
   @override
+  String get rules => 'Quy tắc';
+
+  @override
   String get standard => 'Tiêu chuẩn';
 
   @override
-  String get customPosition => 'Thế trận tùy chỉnh';
+  String get minishogi => 'Minishogi';
 
   @override
-  String get unlimited => 'Vô hạn';
+  String get chushogi => 'Chushogi';
 
   @override
-  String get unlimitedDescription => 'Hãy dành tất cả thời gian bạn cần';
+  String get annanshogi => 'Annan shogi';
+
+  @override
+  String get kyotoshogi => 'Kyoto shogi';
+
+  @override
+  String get checkshogi => 'Checkshogi';
+
+  @override
+  String get dobutsu => 'Dobutsu';
+
+  @override
+  String get standardDescription => 'Quy tắc tiêu chuẩn của cờ Shogi';
+
+  @override
+  String get minishogiDescription => 'Các quy tắc tương tự như cờ Shogi tiêu chuẩn, nhưng được chơi trên bàn cờ nhỏ hơn kích thước 5x5';
+
+  @override
+  String get chushogiDescription => 'Biến thể Shogi cổ đại nổi tiếng nhất trên bàn cờ 12x12';
+
+  @override
+  String get kyotoshogiDescription => 'Biến thể Shogi hiện đại với các nước phong cấp đặc biệt xen kẽ trên bàn cờ 5x5';
+
+  @override
+  String get annanshogiDescription => 'Biến thể tương tự cờ Shogi tiêu chuẩn, các quân đi như quân cùng bên đứng sau nó';
+
+  @override
+  String get checkshogiDescription => 'Luật chơi ương tự như cờ Shogi tiêu chuẩn, nhưng bên chiếu được vua đối phương trước sẽ thắng';
+
+  @override
+  String get dobutsuDescription => 'A beginner-friendly shogi variant on a very small board';
+
+  @override
+  String get unlimited => 'Không giới hạn';
 
   @override
   String get mode => 'Chế độ';
@@ -4157,28 +3382,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get ratedTournament => 'Có xếp hạng';
 
   @override
-  String get thisGameIsRated => 'Ván cờ này có xếp hạng';
+  String get rematch => 'Đấu lại';
 
   @override
-  String get rematch => 'Tái đấu';
-
-  @override
-  String get rematchOfferSent => 'Yêu cầu tái đấu đã được gửi';
+  String get rematchOfferSent => 'Yêu cầu đấu lại đã được gửi';
 
   @override
   String get rematchOfferAccepted => 'Yêu cầu đấu lại được chấp nhận';
 
   @override
-  String get rematchOfferCanceled => 'Yêu cầu tái đấu đã bị hủy';
+  String get rematchOfferCanceled => 'Hủy tái đấu';
 
   @override
-  String get rematchOfferDeclined => 'Từ chối đấu lại';
+  String get rematchOfferDeclined => 'Không chấp nhận đấu lại';
 
   @override
-  String get cancelRematchOffer => 'Hủy yêu cầu đấu lại';
-
-  @override
-  String get viewRematch => 'Xem trận tái đấu';
+  String get viewRematch => 'Xem đấu lại';
 
   @override
   String get confirmMove => 'Xác nhận nước đi';
@@ -4190,6 +3409,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get inbox => 'Hộp thư';
 
   @override
+  String get streamerManager => 'Quản lý trang Streamer';
+
+  @override
+  String get coachManager => 'Quản lý huấn luyện viên';
+
+  @override
   String get chatRoom => 'Phòng trò chuyện';
 
   @override
@@ -4199,13 +3424,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get youHaveBeenTimedOut => 'Bạn đã bị tạm dừng trò chuyện.';
 
   @override
-  String get spectatorRoom => 'Phòng khán giả';
-
-  @override
   String get composeMessage => 'Soạn tin nhắn';
 
   @override
-  String get subject => 'Tiêu đề';
+  String get subject => 'Chủ đề';
 
   @override
   String get send => 'Gửi';
@@ -4214,52 +3436,40 @@ class AppLocalizationsVi extends AppLocalizations {
   String get incrementInSeconds => 'Gia tăng theo giây';
 
   @override
-  String get freeOnlineChess => 'Chơi Cờ Vua Trực Tuyến Miễn Phí';
+  String get byoyomiInSeconds => 'Byoyomi theo giây';
 
   @override
-  String get exportGames => 'Xuất các ván cờ';
+  String get numberOfPeriods => 'Số các chu kì';
 
   @override
-  String get ratingFilter => 'Bộ lọc hệ số';
+  String get freeOnlineShogi => 'Chơi Cờ Shogi Trực Tuyến Miễn Phí';
 
   @override
-  String get thisAccountViolatedTos => 'Tài khoản này đã vi phạm Điều khoản Dịch vụ của Lichess';
+  String get exportGames => 'Xuất biên bản';
 
   @override
-  String get openingExplorerAndTablebase => 'Sách khai cuộc & tàn cuộc';
+  String get export => 'Xuất';
 
   @override
-  String get takeback => 'Đi lại';
+  String get ratingRange => 'Phạm vi Elo';
+
+  @override
+  String get thisAccountViolatedTos => 'Tài khoản này đã vi phạm Điều khoản Dịch vụ của Lishogi';
 
   @override
   String get proposeATakeback => 'Đề nghị lùi một nước';
 
   @override
-  String get whiteProposesTakeback => 'Trắng yêu cầu đi lại';
-
-  @override
-  String get blackProposesTakeback => 'Đen yêu cầu đi lại';
-
-  @override
   String get takebackPropositionSent => 'Đã gửi đề nghị lùi một nước';
 
   @override
-  String get whiteDeclinesTakeback => 'Trắng từ chối đi lại';
+  String get takebackPropositionDeclined => 'Đề nghị lùi một nước bị từ chối';
 
   @override
-  String get blackDeclinesTakeback => 'Đen từ chối đi lại';
+  String get takebackPropositionAccepted => 'Đề nghị lùi một nước được chấp thuận';
 
   @override
-  String get whiteAcceptsTakeback => 'Trắng chấp nhận đi lại';
-
-  @override
-  String get blackAcceptsTakeback => 'Đen chấp nhận đi lại';
-
-  @override
-  String get whiteCancelsTakeback => 'Trắng huỷ đi lại';
-
-  @override
-  String get blackCancelsTakeback => 'Đen huỷ đi lại';
+  String get takebackPropositionCanceled => 'Hủy đề nghị lùi một nước';
 
   @override
   String get yourOpponentProposesATakeback => 'Đối thủ của bạn đề nghị lùi một nước';
@@ -4271,7 +3481,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tournament => 'Giải đấu';
 
   @override
+  String get tournamentLeaderboard => 'Bảng xếp hạng giải đấu';
+
+  @override
   String get tournaments => 'Các giải đấu';
+
+  @override
+  String get myTournaments => 'My tournaments';
 
   @override
   String get tournamentPoints => 'Điểm giải đấu';
@@ -4280,45 +3496,39 @@ class AppLocalizationsVi extends AppLocalizations {
   String get viewTournament => 'Xem giải đấu';
 
   @override
-  String get backToTournament => 'Quay lại giải đấu';
+  String get backToTournament => 'Quay lại giải';
 
   @override
-  String get noDrawBeforeSwissLimit => 'Trong giải đấu hệ Thụy Sĩ, ván cờ dưới 30 nước đi không thể hòa.';
-
-  @override
-  String get thematic => 'Theo thế cờ';
+  String get thematic => 'Theo chủ đề';
 
   @override
   String yourPerfRatingIsProvisional(String param) {
-    return 'Hệ số $param của bạn là tạm thời';
+    return 'Elo của bạn $param là tạm thời';
   }
 
   @override
-  String get cannotFilterByUnstableRating => 'Không thể lọc theo hệ số vì hệ số của bạn không ổn định.\nChơi các trận đấu có xếp hạng sẽ giúp tăng tính ổn định của hệ số.';
-
-  @override
   String yourPerfRatingIsTooHigh(String param1, String param2) {
-    return 'Hệ số $param1 của bạn ($param2) quá cao';
+    return 'Elo của bạn $param1 ($param2) quá cao';
   }
 
   @override
   String yourTopWeeklyPerfRatingIsTooHigh(String param1, String param2) {
-    return 'Hệ số $param1 hàng tuần của bạn ($param2) quá cao';
+    return 'Elo theo tuần $param1 ($param2) của bạn quá cao';
   }
 
   @override
   String yourPerfRatingIsTooLow(String param1, String param2) {
-    return 'Hệ số $param1 ($param2) của bạn quá thấp';
+    return 'Elocủa bạn $param1 ($param2) quá thấp';
   }
 
   @override
   String ratedMoreThanInPerf(String param1, String param2) {
-    return 'Hệ số $param2 ≥ $param1';
+    return 'Elo ≥ $param1 trong $param2';
   }
 
   @override
   String ratedLessThanInPerf(String param1, String param2) {
-    return 'Hệ số $param2 tuần trước ≤ $param1';
+    return 'Elo ≤ $param1 trong $param2';
   }
 
   @override
@@ -4335,28 +3545,33 @@ class AppLocalizationsVi extends AppLocalizations {
   String get backToGame => 'Quay lại ván đấu';
 
   @override
-  String get siteDescription => 'Chơi cờ vua trực tuyến miễn phí. Chơi cờ vua với giao diện đẹp. Không cần đăng ký, không có quảng cáo, không yêu cầu plugin. Chơi cờ vua với máy tính, bạn bè hoặc đối thủ ngẫu nhiên.';
+  String get siteDescription => 'Chơi cờ Shogi trực tuyến miễn phí. Chơi cờ Shogi với giao diện đẹp. Không cần đăng ký, không quảng cáo, không yêu cầu plugin. Chơi cờ Shogi với máy tính, bạn bè hoặc đối thủ ngẫu nhiên.';
+
+  @override
+  String get shogiDescription => 'Shogi, còn được gọi là \"将棋\" trong tiếng Nhật, là một loại cờ chiến thuật hai người chơi đã được chơi ở Nhật Bản hàng thế kỷ. Nó thường được gọi là \"cờ vua Nhật Bản\" vì những điểm giống với cờ vua, nhưng nó có những đặc điểm riêng biến nó trở thành một trò chơi riêng biệt.';
+
+  @override
+  String learnShogiHereX(String param) {
+    return 'Nếu bạn không biết luật chơi cờ Shogi, hãy xem qua $param.';
+  }
 
   @override
   String xJoinedTeamY(String param1, String param2) {
-    return '$param1 đã gia nhập đội $param2';
+    return '$param1 tham gia đội $param2';
   }
 
   @override
   String xCreatedTeamY(String param1, String param2) {
-    return '$param1 đã tạo đội $param2';
+    return '$param1 tạo đội $param2';
   }
-
-  @override
-  String get startedStreaming => 'đã bắt đầu phát trực tiếp';
 
   @override
   String xStartedStreaming(String param) {
-    return '$param đã bắt đầu phát trực tiếp';
+    return '$param bắt đầu phát trực tuyến';
   }
 
   @override
-  String get averageElo => 'Hệ số bình quân';
+  String get averageElo => 'Hệ số Elo bình quân';
 
   @override
   String get location => 'Vị trí';
@@ -4365,7 +3580,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get filterGames => 'Lọc ván cờ';
 
   @override
-  String get reset => 'Đặt lại từ đầu';
+  String get reset => 'Khôi phục gốc';
 
   @override
   String get apply => 'Áp dụng';
@@ -4377,28 +3592,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get leaderboard => 'Bảng dẫn đầu';
 
   @override
-  String get positionAsImage => 'Ảnh chụp thế cờ hiện tại';
+  String get leaderboards => 'Bảng xếp hạng';
 
   @override
-  String get gameAsGIF => 'Ván cờ dưới dạng ảnh GIF';
+  String get bestPlayersInVariousCategories => 'Người chơi tốt nhất trong các hạng mục khác nhau';
 
   @override
-  String get playerNames => 'Tên người chơi';
+  String topXPlayersInY(String param1, String param2) {
+    return 'Người chơi giỏi nhất của $param1 trong $param2, được sắp xếp theo Elo';
+  }
 
   @override
-  String get moveAnnotations => 'Chú thích nước đi';
+  String get pasteTheKifCsaStringHere => 'Dán văn bản KIF hoặc CSA vào đây';
 
   @override
-  String get pasteTheFenStringHere => 'Dán chuỗi FEN vào đây';
+  String get orUploadKifCsaFile => 'Or upload a KIF/CSA file';
 
   @override
-  String get pasteThePgnStringHere => 'Dán chuỗi PGN vào đây';
-
-  @override
-  String get orUploadPgnFile => 'Hoặc tải lên tệp PGN';
-
-  @override
-  String get selectImage => 'Chọn ảnh';
+  String get fromPosition => 'Từ thế trận';
 
   @override
   String get continueFromHere => 'Tiếp tục từ đây';
@@ -4410,42 +3621,44 @@ class AppLocalizationsVi extends AppLocalizations {
   String get importGame => 'Nhập ván cờ';
 
   @override
-  String get importGameExplanation => 'Dán PGN của ván đấu để xem lại trên trình duyệt, phân tích bằng máy tính, \ntrò chuyện trong ván đấu và có một URL có thể chia sẻ công khai.';
+  String get importCategory => 'Import';
 
   @override
-  String get importGameDataPrivacyWarning => 'Ai cũng có thể truy cập PGN này. Để nhập ván cờ một cách riêng tư, hãy sử dụng nghiên cứu.';
+  String get importedGame => 'Ván cờ đã được nhập';
 
   @override
-  String get thisIsAChessCaptcha => 'Đây là mã CAPTCHA cờ vua.';
+  String importedByX(String param) {
+    return 'Imported by $param';
+  }
 
   @override
-  String get clickOnTheBoardToMakeYourMove => 'Nhấn vào bàn cờ để di chuyển, và chứng minh bạn là con người.';
+  String get importGameKifCsaExplanation => 'Dán CSA hoặc KIF của ván đấu để xem lại trên trình duyệt,\nphân tích bằng máy tính, trò chuyện trong ván đấu và có một URL có thể chia sẻ được.';
 
   @override
-  String get captcha_fail => 'Hãy giải mã captcha cờ vua.';
+  String get thisIsAShogiCaptcha => 'Đây là mã CAPTCHA shogi.';
+
+  @override
+  String get clickOnTheBoardToMakeYourMove => 'Bấm vào bàn cờ để di chuyển, chứng minh bạn là con người';
+
+  @override
+  String get captcha_fail => 'Hãy giải captcha shogi.';
 
   @override
   String get notACheckmate => 'Không phải là một nước chiếu hết';
 
   @override
-  String get whiteCheckmatesInOneMove => 'Bên trắng hãy chiếu hết trong một nước đi';
-
-  @override
-  String get blackCheckmatesInOneMove => 'Bên đen hãy chiếu hết trong một nước đi';
+  String xCheckmatesInOneMove(String param) {
+    return '$param chiếu hết trong một nước đi';
+  }
 
   @override
   String get retry => 'Thử lại';
 
   @override
-  String get reconnecting => 'Đang kết nối lại';
+  String get reconnecting => 'Kết nối lại';
 
   @override
-  String get noNetwork => 'Ngoại tuyến';
-
-  @override
-  String friendsOnlineAndPlaying(String param1, String param2) {
-    return 'Bạn bè đang trực tuyến: $param1\nBạn bè đang chơi: $param2';
-  }
+  String get noFriendsOnline => 'Không có bạn bè trực tuyến';
 
   @override
   String get favoriteOpponents => 'Đối thủ yêu thích';
@@ -4457,17 +3670,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get following => 'Đang theo dõi';
 
   @override
+  String get followingList => 'Following';
+
+  @override
+  String get followers => 'Followers';
+
+  @override
+  String get allYouFollow => 'All players you follow';
+
+  @override
   String get unfollow => 'Bỏ theo dõi';
-
-  @override
-  String followX(String param) {
-    return 'Theo dõi $param';
-  }
-
-  @override
-  String unfollowX(String param) {
-    return 'Bỏ theo dõi $param';
-  }
 
   @override
   String get block => 'Chặn';
@@ -4479,23 +3691,41 @@ class AppLocalizationsVi extends AppLocalizations {
   String get unblock => 'Bỏ chặn';
 
   @override
+  String get thanksForReport => 'Thanks for the report';
+
+  @override
+  String get reportedSomeoneBanned => 'Someone you reported was banned';
+
+  @override
+  String get moderatorsReportReview => 'The moderators will review it very soon, and take appropriate action.';
+
+  @override
+  String get blockSuggestions => 'In the meantime, you can block this user:';
+
+  @override
   String xStartedFollowingY(String param1, String param2) {
-    return '$param1 đã bắt đầu theo dõi $param2';
+    return '$param1 bắt đầu theo dõi $param2';
   }
 
   @override
-  String get less => 'Ẩn bớt';
-
-  @override
-  String get more => 'Xem thêm';
+  String get more => 'Thêm';
 
   @override
   String get memberSince => 'Thành viên từ';
 
   @override
   String lastSeenActive(String param) {
-    return 'Hoạt động $param';
+    return 'Lần đăng nhập cuối $param';
   }
+
+  @override
+  String get challengeToPlay => 'Yêu cầu chơi';
+
+  @override
+  String get viewChallenge => 'View challenge';
+
+  @override
+  String get noChallenges => 'No challenges';
 
   @override
   String get player => 'Người chơi';
@@ -4507,19 +3737,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get graph => 'Biểu đồ';
 
   @override
-  String get required => 'Bắt buộc.';
+  String get openTournaments => 'Những giải đấu mở';
 
   @override
-  String get openTournaments => 'Các giải đấu mở';
-
-  @override
-  String get duration => 'Thời lượng';
+  String get duration => 'Thời gian';
 
   @override
   String get winner => 'Người chiến thắng';
 
   @override
-  String get standings => 'Bảng xếp hạng';
+  String get standing => 'Đang suy nghĩ';
 
   @override
   String get createANewTournament => 'Tạo giải đấu mới';
@@ -4531,25 +3758,37 @@ class AppLocalizationsVi extends AppLocalizations {
   String get conditionOfEntry => 'Điều kiện tham gia:';
 
   @override
-  String get advancedSettings => 'Cài đặt nâng cao';
+  String get advancedSettings => 'Thiết lập nâng cao';
 
   @override
   String get safeTournamentName => 'Hãy chọn tên chuẩn mực cho giải đấu.';
 
   @override
-  String get inappropriateNameWarning => 'Một hành động dù chỉ một chút không thích hợp, tài khoản của bạn có thể bị khoá.';
+  String get inappropriateNameWarning => 'Chỉ một hành động dù không thích hợp, tài khoản của bạn có thể bị khoá.';
 
   @override
-  String get emptyTournamentName => 'Hãy để trống để lấy tên theo tên một kỳ thủ cờ vua nổi tiếng.';
+  String get emptyTournamentAnimalName => 'Để trống để đặt tên giải theo một con vật ngẫu nhiên.';
 
   @override
-  String get makePrivateTournament => 'Đặt giải đấu ở chế độ riêng tư và giới hạn tham gia bởi mật khẩu';
+  String get makePrivateTournament => 'Đặt giải đấu riêng tư và giới hạn truy cập bởi mật khẩu';
 
   @override
   String get join => 'Tham gia';
 
   @override
-  String get withdraw => 'Rút lui';
+  String get askToJoin => 'Ask to join';
+
+  @override
+  String get waitingForApproval => 'Waiting for approval';
+
+  @override
+  String get pause => 'Tạm rút';
+
+  @override
+  String get denied => 'Denied';
+
+  @override
+  String get withdraw => 'Xin rút';
 
   @override
   String get points => 'Điểm';
@@ -4561,27 +3800,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get losses => 'Thua';
 
   @override
-  String get startingIn => 'Bắt đầu trong';
+  String get tournamentPairingsAreNowClosed => 'Đã đóng việc sắp xếp cặp đấu.';
 
   @override
   String standByX(String param) {
-    return 'Hãy sẵn sàng, đang ghép cặp đấu, chuẩn bị chiến nhé $param!';
+    return '$param hãy đợi, đang xếp cặp người chơi, chuẩn bị nhé!';
   }
 
   @override
-  String get pause => 'Tạm rút';
+  String get waitingForPlayersToPair => 'Waiting for more players to start pairing...';
 
   @override
-  String get resume => 'Tiếp tục';
-
-  @override
-  String get stop => 'Dừng';
-
-  @override
-  String get youArePlaying => 'Bạn đã vào ván!';
+  String get youArePlaying => 'Đã vào ván!';
 
   @override
   String get winRate => 'Tỉ lệ thắng';
+
+  @override
+  String get berserkRate => 'Tỉ lệ Berserk';
 
   @override
   String get performance => 'Hiệu suất';
@@ -4593,117 +3829,87 @@ class AppLocalizationsVi extends AppLocalizations {
   String get movesPlayed => 'Số nước đi';
 
   @override
-  String get whiteWins => 'Tỉ lệ trắng thắng';
-
-  @override
-  String get blackWins => 'Tỉ lệ đen thắng';
-
-  @override
-  String get drawRate => 'Tỉ lệ hòa';
+  String xWins(String param) {
+    return '$param thắng';
+  }
 
   @override
   String get draws => 'Hoà';
 
   @override
-  String get averageOpponent => 'Hệ số Elo đối thủ trung bình';
+  String get averageOpponent => 'Elo đối thủ trung bình';
 
   @override
   String get boardEditor => 'Chỉnh sửa bàn cờ';
 
   @override
-  String get setTheBoard => 'Thiết lập bàn cờ';
+  String get editorDescription => 'Tải các thế cờ Shogi hoặc tạo thế cờ Shogi của riêng bạn trên trình chỉnh sửa bàn cờ Shogi';
 
   @override
-  String get popularOpenings => 'Khai cuộc phổ biến';
+  String get handicaps => 'Chấp quân';
 
   @override
-  String get endgamePositions => 'Các thế cờ trong tàn cuộc';
+  String get handicap => 'Chấp quân';
 
   @override
-  String chess960StartPosition(String param) {
-    return 'Ván đấu Chess960 bắt đầu bằng thế cờ: $param';
-  }
-
-  @override
-  String get randomChess960Position => 'Thế trận Chess960 ngẫu nhiên';
-
-  @override
-  String get startPosition => 'Thế cờ ban đầu';
+  String get startPosition => 'Thế trận ban đầu';
 
   @override
   String get clearBoard => 'Xóa bàn cờ';
 
   @override
-  String get loadPosition => 'Tải thế cờ';
+  String fillXHand(String param) {
+    return 'Lấp đầy tay $param';
+  }
 
   @override
   String get isPrivate => 'Riêng tư';
 
   @override
   String reportXToModerators(String param) {
-    return 'Báo cáo $param tới các điều hành viên';
+    return 'Báo cáo $param tới quản trị viên';
   }
 
   @override
-  String profileCompletion(String param) {
-    return 'Hoàn thành hồ sơ: $param';
+  String gameCompletionRate(String param) {
+    return 'Tỉ lệ hoàn thành ván cờ: $param';
   }
-
-  @override
-  String xRating(String param) {
-    return 'Hệ số $param';
-  }
-
-  @override
-  String get ifNoneLeaveEmpty => 'Nếu không có, hãy để trống';
 
   @override
   String get profile => 'Hồ sơ';
 
   @override
-  String get editProfile => 'Chỉnh sửa thông tin cá nhân';
+  String get editProfile => 'Chỉnh sửa hồ sơ';
 
   @override
-  String get realName => 'Tên thật';
+  String get firstName => 'Tên';
 
   @override
-  String get setFlair => 'Đặt biểu tượng của bạn';
-
-  @override
-  String get flair => 'Biểu tượng';
-
-  @override
-  String get youCanHideFlair => 'Có một cài đặt để ẩn tất cả biểu tượng của người dùng trên toàn bộ trang web.';
+  String get lastName => 'Họ';
 
   @override
   String get biography => 'Tiểu sử';
 
   @override
-  String get countryRegion => 'Quốc gia hoặc khu vực';
+  String get country => 'Quốc gia';
 
   @override
-  String get thankYou => 'Lời cảm ơn!';
+  String get socialMediaLinks => 'Liên kết mạng xã hội';
 
   @override
-  String get socialMediaLinks => 'Các liên kết mạng xã hội';
+  String get watchLishogiTV => 'Xem Lishogi TV';
 
   @override
-  String get oneUrlPerLine => 'Một URL/Link mỗi dòng.';
+  String get watchLishogiTVDescription => 'Ngồi thư giãn và xem những người chơi Lishogi giỏi nhất thi đấu trên Lishogi TV';
 
   @override
-  String get inlineNotation => 'Ký hiệu bên trong bàn cờ';
+  String get previouslyOnLishogiTV => 'Ván trước được lên Lishogi TV';
 
   @override
-  String get makeAStudy => 'Để bảo vệ và chia sẻ an toàn, hãy xem xét thực hiện một nghiên cứu.';
+  String get onlinePlayers => 'Các kỳ thủ có mặt';
 
   @override
-  String get clearLocalData => 'Xóa dữ liệu cục bộ';
-
-  @override
-  String get previouslyOnLichessTV => 'Ván trước được lên Lichess TV';
-
-  @override
-  String get onlinePlayers => 'Các kỳ thủ trực tuyến';
+  String get onlineBots => 'Các Bot đang trực tuyến';
 
   @override
   String get activePlayers => 'Các kỳ thủ tích cực';
@@ -4712,7 +3918,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get bewareTheGameIsRatedButHasNoClock => 'Lưu ý, ván cờ có xếp hạng nhưng không tính thời gian!';
 
   @override
+  String get goodMove => 'Nước tốt';
+
+  @override
+  String get brilliantMove => 'Brilliant move';
+
+  @override
+  String get bestMove => 'Nước tối ưu';
+
+  @override
   String get success => 'Thành công';
+
+  @override
+  String get thankYou => 'Cám ơn!';
+
+  @override
+  String fromGameLink(String param) {
+    return 'Từ ván cờ $param';
+  }
 
   @override
   String get automaticallyProceedToNextGameAfterMoving => 'Tự động chuyển đến ván tiếp theo sau khi thực hiện nước đi';
@@ -4724,22 +3947,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get puzzles => 'Câu đố';
 
   @override
-  String get onlineBots => 'Các Bot trực tuyến';
+  String get reportPuzzle => 'Report puzzle';
 
   @override
-  String get aboutBotsOnLichess => 'Thông tin về bot trên Lichess';
+  String get reportPuzzleReason => 'Why should the puzzle be removed?';
 
   @override
-  String get featuredBots => 'Các bot nổi bật';
-
-  @override
-  String get tryPlayingTheseInnovativeChessEngines => 'Hãy thử chơi những bot cờ vua sáng tạo này! Chúng là những chương trình mà chúng tôi yêu thích nhất.';
-
-  @override
-  String get communityBots => 'Các bot cộng đồng';
-
-  @override
-  String get moreChessEnginesCreatedByTheLichessCommunity => 'Thêm nhiều bot cờ vua khác được tạo ra bởi cộng đồng Lichess. Chúng được lưu trữ bởi chính những người tạo ra chúng và có thể không phải lúc nào cũng trực tuyến.';
+  String get tournamentWinners => 'Các nhà vô địch giải đấu';
 
   @override
   String get name => 'Tên';
@@ -4748,22 +3962,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get description => 'Mô tả';
 
   @override
-  String get descPrivate => 'Mô tả riêng tư';
-
-  @override
-  String get descPrivateHelp => 'Mô tả mà chỉ thành viên đội nhìn thấy. Nếu được đặt, sẽ thay thế mô tả thường cho thành viên đội.';
-
-  @override
   String get no => 'Không';
 
   @override
   String get yes => 'Có';
-
-  @override
-  String get website => 'Trang mạng';
-
-  @override
-  String get mobile => 'Điện thoại di động';
 
   @override
   String get help => 'Hỗ trợ:';
@@ -4772,37 +3974,53 @@ class AppLocalizationsVi extends AppLocalizations {
   String get createANewTopic => 'Tạo một chủ đề mới';
 
   @override
-  String get topics => 'Số chủ đề';
+  String get yourTeamBoards => 'Bảng đội của bạn';
 
   @override
-  String get posts => 'Số bài đăng';
+  String get topics => 'Các chủ đề';
+
+  @override
+  String get posts => 'Bài đăng';
 
   @override
   String get lastPost => 'Bài đăng gần đây nhất';
 
   @override
-  String get views => 'Lượt xem';
+  String get replies => 'Các câu trả lời';
 
   @override
-  String get replies => 'Số bình luận';
-
-  @override
-  String get replyToThisTopic => 'Bình luận chủ đề này';
+  String get replyToThisTopic => 'Trả lời chủ đề này';
 
   @override
   String get reply => 'Trả lời';
 
   @override
-  String get reopen => 'Mở lại';
-
-  @override
-  String get quote => 'Trích dẫn';
-
-  @override
-  String get postEdited => 'đã chỉnh sửa';
-
-  @override
   String get message => 'Tin nhắn';
+
+  @override
+  String xIsTyping(String param) {
+    return '$param is typing...';
+  }
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get thisConversationIsBlocked => 'This conversation is blocked.';
+
+  @override
+  String xDoesNotAcceptNewMessages(String param) {
+    return '$param doesn\'t accept new messages.';
+  }
+
+  @override
+  String get messageTooLong => 'The message is too long.';
+
+  @override
+  String get messageNotSent => 'Your message was not sent.';
+
+  @override
+  String get tooManyMessagesNotSent => 'You are sending too many messages. Your message was not sent.';
 
   @override
   String get createTheTopic => 'Tạo chủ đề';
@@ -4817,7 +4035,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get reason => 'Lý do';
 
   @override
+  String get whatIsIheMatter => 'Xảy ra vấn đề gì thế?';
+
+  @override
   String get cheat => 'Gian lận';
+
+  @override
+  String get insult => 'Xúc phạm';
 
   @override
   String get troll => 'Chọc tức, chơi khăm';
@@ -4826,13 +4050,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get other => 'Khác';
 
   @override
-  String get reportCheatBoostHelp => 'Dán đường dẫn đến (các) ván cờ và giải thích hành vi sai của kỳ thủ này. Đừng chỉ nói \"họ gian lận\", nhưng hãy cho chúng tôi biết bạn đã đi đến kết luận này như thế nào.';
+  String get reportDescriptionHelp => 'Dán liên kết tới (các) ván cờ và giải thích điều gì sai về hành vi của người dùng này. Đừng chỉ nói \"họ gian lận\" mà hãy cho chúng tôi biết bạn đi đến kết luận này như thế nào. Báo cáo của bạn sẽ được xử lý nhanh hơn nếu được viết bằng tiếng Anh.';
 
   @override
-  String get reportUsernameHelp => 'Giải thích những gì về tên người dùng này là xúc phạm. Đừng chỉ nói \"nó gây khó chịu/không phù hợp\", nhưng hãy cho chúng tôi biết bạn đã đi đến kết luận này như thế nào, đặc biệt nếu sự xúc phạm bị che giấu, không phải bằng tiếng Anh, là tiếng lóng, hoặc là một tài liệu tham khảo lịch sử/văn hóa.';
-
-  @override
-  String get processReportFasterInEnglish => 'Chúng tôi có thể xử lý báo cáo của bạn nhanh hơn nếu bạn viết bằng tiếng Anh.';
+  String get error_provideOneCheatedGameLink => 'Hãy cung cấp ít nhất một đường dẫn đến ván cờ bị gian lận.';
 
   @override
   String by(String param) {
@@ -4840,24 +4061,16 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String importedByX(String param) {
-    return 'Được nhập bởi $param';
-  }
+  String get thisTopicIsNowClosed => 'Chủ đề này bây giờ đã đóng';
 
   @override
-  String get thisTopicIsNowClosed => 'Chủ đề này hiện đã bị đóng.';
-
-  @override
-  String get blog => 'Blog';
-
-  @override
-  String get notes => 'Ghi chú';
+  String get notes => 'Chú thích';
 
   @override
   String get typePrivateNotesHere => 'Nhập ghi chú cá nhân ở đây';
 
   @override
-  String get writeAPrivateNoteAboutThisUser => 'Viết một ghi chú riêng về người dùng này';
+  String get writeAPrivateNoteAboutThisUser => 'Tạo một chú thích riêng dành cho người dùng này';
 
   @override
   String get noNoteYet => 'Chưa có ghi chú nào';
@@ -4866,22 +4079,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get invalidUsernameOrPassword => 'Tên tài khoản hoặc mật khẩu đăng nhập không đúng';
 
   @override
-  String get incorrectPassword => 'Mật khẩu sai';
+  String get incorrectPassword => 'Sai mật khẩu';
 
   @override
-  String get invalidAuthenticationCode => 'Mã xác thực không hợp lệ';
-
-  @override
-  String get clearField => 'Dọn sạch trường';
-
-  @override
-  String get orSeparator => 'Hoặc';
-
-  @override
-  String get logInByEmail => 'Đăng nhập bằng email';
-
-  @override
-  String get emailLoginInstructions => 'Chúng tôi sẽ gửi cho bạn một email chứa đường dẫn để đăng nhập.';
+  String get invalidAuthenticationCode => 'Mã xác thực sai';
 
   @override
   String get emailMeALink => 'Gửi cho tôi một liên kết trong Email';
@@ -4890,16 +4091,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get currentPassword => 'Nhập mật khẩu hiện tại';
 
   @override
-  String get newPassword => 'Nhập mật khẩu mới';
+  String get newPassword => 'Mật khẩu mới';
 
   @override
-  String get newPasswordAgain => 'Nhập (lại) mật khẩu mới';
-
-  @override
-  String get newPasswordsDontMatch => 'Mật khẩu mới không khớp';
-
-  @override
-  String get newPasswordStrength => 'Độ mạnh của mật khẩu';
+  String get newPasswordAgain => 'Nhập lại mật khẩu mới';
 
   @override
   String get clockInitialTime => 'Thời gian ban đầu';
@@ -4908,10 +4103,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get clockIncrement => 'Thời gian gia tăng';
 
   @override
-  String get privacy => 'Bảo mật';
+  String get clockByoyomi => 'Đồng hồ Byoyomi';
 
   @override
-  String get privacyPolicy => 'Chính sách bảo mật';
+  String get privacy => 'Riêng tư';
 
   @override
   String get letOtherPlayersFollowYou => 'Cho phép người khác theo dõi bạn';
@@ -4920,13 +4115,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get letOtherPlayersChallengeYou => 'Cho phép người khác thách đấu bạn';
 
   @override
-  String get letOtherPlayersInviteYouToStudy => 'Cho phép người khác mời bạn tham gia nghiên cứu';
+  String get letOtherPlayersInviteYouToStudy => 'Cho phép đối thủ khác mời bạn học';
 
   @override
   String get sound => 'Âm thanh';
 
   @override
-  String get none => 'Không có';
+  String get none => 'Không gì hết';
 
   @override
   String get fast => 'Nhanh';
@@ -4938,13 +4133,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get slow => 'Chậm';
 
   @override
+  String get compact => 'Thu gọn';
+
+  @override
   String get insideTheBoard => 'Bên trong bàn cờ';
 
   @override
   String get outsideTheBoard => 'Bên ngoài bàn cờ';
 
   @override
-  String get allSquaresOfTheBoard => 'Tất cả ô vuông của bàn cờ';
+  String get edgeOfTheBoard => 'Cạnh của bàn cờ';
 
   @override
   String get onSlowGames => 'Chỉ khi chơi cờ chậm';
@@ -4956,21 +4154,26 @@ class AppLocalizationsVi extends AppLocalizations {
   String get never => 'Không bao giờ';
 
   @override
-  String get defeatOnly => 'Chỉ khi thua';
-
-  @override
-  String get drawAndDefeat => 'Chỉ khi hòa hoặc thua';
-
-  @override
   String xCompetesInY(String param1, String param2) {
-    return '$param1 thi đấu ở $param2';
+    return '$param1 cạnh tranh $param2';
   }
 
   @override
   String get victory => 'Chiến thắng';
 
   @override
+  String get youWon => 'Bạn thắng';
+
+  @override
   String get defeat => 'Thua';
+
+  @override
+  String get youLost => 'Bạn thua';
+
+  @override
+  String xVsY(String param1, String param2) {
+    return '$param1 với $param2';
+  }
 
   @override
   String victoryVsYInZ(String param1, String param2, String param3) {
@@ -4991,19 +4194,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get timeline => 'Dòng thời gian';
 
   @override
-  String get starting => 'Bắt đầu đấu:';
+  String get starting => 'Bắt dầu đấu:';
 
   @override
-  String get allInformationIsPublicAndOptional => 'Tất cả thông tin đều công khai và không bắt buộc.';
+  String get ending => 'Ending:';
 
   @override
-  String get biographyDescription => 'Giới thiệu gì đó về bạn như sở thích, bạn thích gì ở cờ, khai cuộc yêu thích, ván cờ yêu thích, thần tượng, ...';
+  String get allInformationIsPublicAndOptional => 'Tất cả thông tin thì công khai và không bắt buộc.';
 
   @override
-  String get listBlockedPlayers => 'Danh sách các kỳ thủ mà bạn đang chặn';
+  String get biographyDescription => 'Giới thiệu gì đó về bạn như sở thích, bạn thích gì ở cờ Shogi, ván cờ yêu thích, thần tượng, ...';
+
+  @override
+  String get listBlockedPlayers => 'Danh sách các kỳ thủ mà bạn đã chặn';
 
   @override
   String get human => 'Con người';
+
+  @override
+  String get bots => 'Các Bot';
 
   @override
   String get computer => 'Máy tính';
@@ -5018,13 +4227,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get opponent => 'Đối thủ';
 
   @override
-  String get learnMenu => 'Học tập';
+  String get learnMenu => 'Học';
 
   @override
   String get studyMenu => 'Nghiên cứu';
-
-  @override
-  String get practice => 'Luyện tập';
 
   @override
   String get community => 'Cộng đồng';
@@ -5036,68 +4242,36 @@ class AppLocalizationsVi extends AppLocalizations {
   String get increment => 'Gia tăng';
 
   @override
-  String get error_unknown => 'Giá trị không hợp lệ';
+  String get byoyomi => 'Byoyomi';
 
   @override
-  String get error_required => 'Mục này là bắt buộc';
+  String get periods => 'Chu kỳ';
 
   @override
-  String get error_email => 'Địa chỉ email này không đúng';
+  String get error_required => 'Mục bắt buộc';
 
   @override
-  String get error_email_acceptable => 'Địa chỉ email này không được chấp nhận. Vui lòng kiểm tra và thử lại.';
+  String get error_email => 'Địa chỉ email này không hợp lệ';
 
   @override
-  String get error_email_unique => 'Địa chỉ email này không hợp lệ hoặc đã được dùng';
+  String get error_email_acceptable => 'Địa chỉ email này không được chấp nhận';
+
+  @override
+  String get error_email_unique => 'Địa chỉ email này đã được sử dụng';
 
   @override
   String get error_email_different => 'Đây đã là địa chỉ email hiện tại của bạn';
 
   @override
-  String error_minLength(String param) {
-    return 'Phải dài ít nhất $param ký tự';
-  }
-
-  @override
-  String error_maxLength(String param) {
-    return 'Chỉ được dài tối đa $param ký tự';
-  }
-
-  @override
-  String error_min(String param) {
-    return 'Phải ≥ $param';
-  }
-
-  @override
-  String error_max(String param) {
-    return 'Phải ≤ $param';
-  }
-
-  @override
   String ifRatingIsPlusMinusX(String param) {
-    return 'Nếu hệ số trong phạm vi ± $param';
+    return 'Nếu điểm hệ số trong phạm vi ± $param';
   }
-
-  @override
-  String get ifRegistered => 'Chỉ người có tài khoản';
-
-  @override
-  String get onlyExistingConversations => 'Chỉ từ các cuộc trò chuyện hiện tại';
 
   @override
   String get onlyFriends => 'Chỉ bạn bè';
 
   @override
   String get menu => 'Mục lục';
-
-  @override
-  String get castling => 'Nhập thành';
-
-  @override
-  String get whiteCastlingKingside => 'Trắng O-O';
-
-  @override
-  String get blackCastlingKingside => 'Đen O-O';
 
   @override
   String tpTimeSpentPlaying(String param) {
@@ -5109,26 +4283,17 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String tpTimeSpentOnTV(String param) {
-    return 'Thời gian được lên Lichess TV: $param';
+    return 'Thời gian được lên Lishogi TV: $param';
   }
 
   @override
   String get watch => 'Xem';
 
   @override
-  String get videoLibrary => 'Thư viện video';
-
-  @override
   String get streamersMenu => 'Các Streamer';
 
   @override
-  String get mobileApp => 'Ứng dụng Điện thoại';
-
-  @override
-  String get webmasters => 'Nhà phát triển web';
-
-  @override
-  String get about => 'Về chúng tôi';
+  String get webmasters => 'Các nhà phát triển web';
 
   @override
   String aboutX(String param) {
@@ -5136,36 +4301,35 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String xIsAFreeYLibreOpenSourceChessServer(String param1, String param2) {
-    return '$param1 là một máy chủ cờ vua miễn phí ($param2), có mã nguồn mở và không có quảng cáo.';
+  String xIsAFreeYLibreOpenSourceShogiServer(String param1, String param2) {
+    return '$param1 là một máy chủ cờ shogi mã nguồn mở ($param2), miễn phí, không có quảng cáo.';
   }
 
   @override
   String get really => 'thật sự';
 
   @override
-  String get lichessUpdates => 'Bản tin Lichess';
-
-  @override
   String get contribute => 'Đóng góp';
-
-  @override
-  String get changelog => 'Nhật kí thay đổi';
 
   @override
   String get termsOfService => 'Điều khoản Dịch vụ';
 
   @override
-  String get titleVerification => 'Xác nhận danh hiệu';
-
-  @override
   String get sourceCode => 'Mã Nguồn';
 
   @override
-  String get blockAds => 'Chặn quảng cáo';
+  String get simultaneousExhibitions => 'Đấu cờ đồng loạt';
 
   @override
-  String get simultaneousExhibitions => 'Đấu cờ đồng loạt';
+  String xSimul(String param) {
+    return '$param simul';
+  }
+
+  @override
+  String get simulComplete => 'Simul complete';
+
+  @override
+  String get backToSimul => 'Back to simul';
 
   @override
   String get host => 'Người chủ trì';
@@ -5176,139 +4340,106 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get yourPendingSimuls => 'Sự kiện đồng loạt đang chờ xử lý của bạn';
-
-  @override
   String get createdSimuls => 'Sự kiện cờ đồng loạt mới tạo';
 
   @override
   String get hostANewSimul => 'Chủ trì một sự kiện cờ đồng loạt mới';
 
   @override
-  String get signUpToHostOrJoinASimul => 'Đăng kí để tham gia hoặc chủ trì một sự kiện đồng loạt';
+  String get yourPendingSimuls => 'Your pending simuls';
 
   @override
-  String get noSimulFound => 'Không tìm thấy sự kiện cờ đồng loạt nào';
+  String get noSimulFound => 'Không tìm thấy ván cờ đồng loạt';
 
   @override
   String get noSimulExplanation => 'Sự kiện cờ đồng loạt này không tồn tại.';
 
   @override
-  String get returnToSimulHomepage => 'Trở về trang chủ cờ đồng loạt';
+  String get returnToSimulHomepage => 'Trở lại trang chủ sự kiện cờ đồng loạt';
 
   @override
-  String get aboutSimul => 'Đấu cờ đồng loạt gồm một người duy nhất chơi cùng lúc với nhiều người khác.';
+  String get aboutSimul => 'Cờ đồng loạt gồm một người chơi duy nhất chơi cùng lúc với nhiều người khác.';
 
   @override
-  String get aboutSimulImage => 'Trong số 50 đối thủ, Fischer thắng 47, hoà 2 và thua 1.';
+  String get aboutSimulImage => 'Trong số 50 đối thủ, Fischer thắng 47 ván, hoà 2 và thua 1.';
 
   @override
-  String get aboutSimulRealLife => 'Ý tưởng được lấy từ những sự kiện có thật. Trong thực tế, điều này bao gồm một người chủ trì cờ đồng loạt sẽ di chuyển từ bàn này qua bàn khác và đánh một nước mỗi bàn.';
+  String get aboutSimulRealLife => 'Ý tưởng lấy từ các sự kiện có thực. Trong đời thực, thể loại này gồm một người chủ trì cờ đồng loạt di chuyển từ bàn này qua bàn khác để đánh một nước.';
 
   @override
-  String get aboutSimulRules => 'Khi sự kiện đồng loạt bắt đầu, mỗi người chơi sẽ bắt đầu ván cờ với người chủ trì. Sự kiện đồng loạt kết thúc khi tất cả các ván cờ hoàn tất.';
+  String get aboutSimulRules => 'Khi cờ đồng loạt bắt đầu, mỗi người chơi bắt đầu một ván cờ với người chủ trì, người sẽ chơi quân trắng. Cờ đồng loạt kết thúc khi tất cả các ván cờ hoàn tất.';
 
   @override
   String get aboutSimulSettings => 'Cờ đồng loạt luôn không xếp hạng. Việc tái đấu, đi lại hay cho thêm thời gian đều bị vô hiệu.';
 
   @override
-  String get create => 'Tạo';
+  String get whenCreateSimul => 'Khi bạn tạo một sự kiện đồng loạt, bạn sẽ chơi với nhiều người cùng một lúc.';
 
   @override
-  String get creatingASimul => 'Việc tạo sự kiện cờ đồng loạt cho phép bạn chơi với nhiều đối thủ cùng một lúc.';
-
-  @override
-  String get simulVariantsHint => 'Nếu bạn chọn nhiều biến thể, mỗi người chơi sẽ được tự chọn biến thể mà họ muốn chơi.';
+  String get simulVariantsHint => 'Nếu bạn chọn nhiều biến thể, mỗi người chơi sẽ được lựa chọn chơi biến thể nào.';
 
   @override
   String get simulClockHint => 'Thiết lập Đồng hồ Fischer. Bạn càng chơi với nhiều người thì càng có thể cần nhiều thời gian.';
 
   @override
-  String get simulAddExtraTime => 'Bạn có thể cộng thêm thời gian ban đầu của mình để đấu cờ đồng loạt dễ hơn.';
+  String get simulAddExtraTime => 'Bạn có thể thêm thời gian cho đồng hồ của bạn để đấu cờ đồng loạt dễ hơn.';
 
   @override
-  String get extraClockTimeForHost => 'Thời gian cộng thêm cho người chủ trì:';
+  String get simulHostExtraTime => 'Thời gian thêm cho người chủ trì';
 
   @override
-  String get simulAddExtraTimePerPlayer => 'Thêm thời gian ban đầu của bạn khi đấu với mỗi người chơi tham gia sự kiện đồng loạt.';
+  String get numberOfByoyomiPeriods => 'Số chu kỳ Byoyomi';
 
   @override
-  String get simulHostExtraTimePerPlayer => 'Thời gian cộng thêm cho người chủ trì theo số người tham gia';
+  String get hostColorForEachGame => 'Làm chủ thứ tự chơi ở mỗi ván';
 
   @override
-  String get lichessTournaments => 'Các giải đấu của Lichess';
+  String get onlyMembersOfTeam => 'Chỉ dành cho thành viên trong đội';
 
   @override
-  String get tournamentFAQ => 'Các câu hỏi hay gặp về giải Đấu trường';
+  String get noRestriction => 'Không giới hạn';
 
   @override
-  String get timeBeforeTournamentStarts => 'Thời gian trước khi giải đấu bắt đầu';
+  String get estimatedStart => 'Thời gian bắt đầu dự kiến';
 
   @override
-  String get averageCentipawnLoss => 'Tỉ lệ mất tốt trung bình (ACPL)';
+  String get simulDescription => 'Mô tả sự kiện cờ đồng loạt';
 
   @override
-  String get accuracy => 'Độ chính xác';
+  String get anythingTellParticipants => 'Bạn có muốn nói gì với những người tham gia không?';
 
   @override
-  String get keyboardShortcuts => 'Các phím tắt';
+  String get lishogiTournaments => 'Giải đấu của Lishogi';
 
   @override
-  String get keyMoveBackwardOrForward => 'tua lại/đi tới';
+  String get tournamentShields => 'Giải đấu Khiên';
+
+  @override
+  String get averageCentipawnLoss => 'Phần trăm mất tốt trung bình mỗi nước (ACPL)';
+
+  @override
+  String get keyboardShortcuts => 'Phím tắt bàn phím';
+
+  @override
+  String get keyMoveBackwardOrForward => 'tiến tiếp/lùi lại';
 
   @override
   String get keyGoToStartOrEnd => 'chuyển đến nước đi đầu/cuối';
 
   @override
-  String get keyGoToPreviousOrNextLine => 'go to previous/next line';
-
-  @override
-  String get keyCycleSelectedVariation => 'Biến được chọn theo chu kỳ';
-
-  @override
   String get keyShowOrHideComments => 'hiện/ẩn bình luận';
 
   @override
-  String get keyShowOrHideCurrentVariation => 'ẩn/hiện thế cờ hiện tại';
-
-  @override
-  String get keyEnterOrExitVariation => 'vào/thoát biến';
-
-  @override
-  String get keyPreviousBranch => 'Nhánh trước';
-
-  @override
-  String get keyNextBranch => 'Nhánh tiếp theo';
-
-  @override
-  String get toggleVariationArrows => 'Đổi mũi tên của từng biến';
-
-  @override
-  String get cyclePreviousOrNextVariation => 'Chu kì của biến trước/tiếp theo';
-
-  @override
-  String get toggleGlyphAnnotations => 'Đổi chú thích nước cờ';
-
-  @override
-  String get togglePositionAnnotations => 'Chuyển đổi chú thích thế cờ';
-
-  @override
-  String get toggleObservationAnnotations => 'Chuyển đổi chú thích quan sát';
-
-  @override
-  String get variationArrowsInfo => 'Mũi tên của biến cho phép bạn điều hướng mà không cần sử dụng danh sách nước đi.';
-
-  @override
-  String get playSelectedMove => 'chơi nước đi đã chọn';
+  String get keyEnterOrExitVariation => 'vào/thoát thế cờ';
 
   @override
   String get newTournament => 'Giải đấu mới';
 
   @override
-  String get tournamentHomeTitle => 'Giải đấu cờ vua với nhiều thiết lập thời gian và biến thể phong phú';
+  String get tournamentHomeTitle => 'Giải đấu Shogi với nhiều thiết lập thời gian và biến thể phong phú';
 
   @override
-  String get tournamentHomeDescription => 'Chơi các giải đấu cờ vua nhịp độ nhanh! Tham gia một giải đấu chính thức hoặc tự tạo giải đấu của bạn. Cờ đạn, Cờ chớp, Cờ nhanh, Cờ chậm, Chess960, Vua lên đồi, ba lần chiếu tướng và nhiều lựa chọn khác cho niềm vui đánh cờ vô tận.';
+  String get tournamentHomeDescription => 'Chơi các giải đấu shogi tốc độ! Tham gia một giải đấu chính thức, hoặc tự tạo giải đấu của bạn. Cờ Chớp, cờ Nhanh, cờ Chậm, và nhiều lựa chọn khác cho niềm vui đánh cờ vô tận.';
 
   @override
   String get tournamentNotFound => 'Không tìm thấy giải đấu';
@@ -5317,19 +4448,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tournamentDoesNotExist => 'Giải đấu này không tồn tại.';
 
   @override
-  String get tournamentMayHaveBeenCanceled => 'Giải đấu có thể đã bị huỷ, nếu tất cả người chơi rời giải trước khi giải đấu bắt đầu.';
+  String get tournamentMayHaveBeenCanceled => 'Nó có thể đã bị huỷ, nếu tất cả người chơi rời giải trước khi giải đấu bắt đầu.';
 
   @override
   String get returnToTournamentsHomepage => 'Trở về trang chủ các giải đấu';
 
   @override
-  String weeklyPerfTypeRatingDistribution(String param) {
-    return 'Phân bổ hệ số $param hàng tuần';
+  String monthlyPerfTypeRatingDistribution(String param) {
+    return 'Monthly $param rating distribution';
   }
 
   @override
   String yourPerfTypeRatingIsRating(String param1, String param2) {
-    return 'Hệ số $param1 của bạn là $param2.';
+    return 'Điểm hệ số thứ hạng $param1 của bạn là $param2.';
   }
 
   @override
@@ -5343,48 +4474,30 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String betterThanPercentPlayers(String param1, String param2) {
-    return 'Bạn giỏi hơn $param1 người chơi $param2';
-  }
-
-  @override
   String youDoNotHaveAnEstablishedPerfTypeRating(String param) {
-    return 'Bạn chưa có hệ số $param được thiết lập.';
+    return 'Bạn chưa có xếp hạng $param.';
   }
 
   @override
-  String get yourRating => 'Hệ số của bạn';
+  String get yourRating => 'Chỉ số của bạn';
 
   @override
-  String get cumulative => 'Giỏi hơn so với còn lại';
+  String get cumulative => 'Tích luỹ';
 
   @override
-  String get glicko2Rating => 'Hệ số Glicko-2';
+  String get glicko2Rating => 'Xếp hạng Glicko-2';
 
   @override
   String get checkYourEmail => 'Kiểm tra Email của bạn';
 
   @override
-  String get weHaveSentYouAnEmailClickTheLink => 'Chúng tôi đã gửi cho bạn một email. Nhấn vào link trong Email để kích hoạt tài khoản của bạn.';
+  String get weHaveSentYouAnEmailClickTheLink => 'Chúng tôi gửi cho bạn một Email. Nhấn vào link trong Email để kích hoạt tài khoản của bạn';
 
   @override
-  String get ifYouDoNotSeeTheEmailCheckOtherPlaces => 'Nếu bạn không thấy ở trong email, kiểm tra lại ở các nơi khác có thể có, như thư mục rác, thư rác, mạng xã hội hay các thư mục khác.';
+  String get ifYourEmailMatchesWeHaveSentYouALink => 'If your email address matches an eligible account, we\'ve sent you an email with a link.';
 
   @override
-  String get ifYouDoNotGetTheEmail => 'Nếu bạn không nhận được email trong vòng 5 phút:';
-
-  @override
-  String get checkAllEmailFolders => 'Kiểm tra tất cả thư rác, thư spam và các thư mục khác';
-
-  @override
-  String verifyYourAddress(String param) {
-    return 'Xác minh rằng $param là địa chỉ email của bạn';
-  }
-
-  @override
-  String weHaveSentYouAnEmailTo(String param) {
-    return 'Chúng tôi đã gửi một email đến $param. Nhấp vào liên kết trong email để đặt lại mật khẩu của bạn.';
-  }
+  String get ifYouDoNotSeeTheEmailCheckOtherPlaces => 'Nếu bạn không thấy ở trong Email, kiểm tra lại ở các nơi khác có thể có, như rác, thư rác, xã hội hay các thư mục khác';
 
   @override
   String byRegisteringYouAgreeToBeBoundByOur(String param) {
@@ -5392,127 +4505,77 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String readAboutOur(String param) {
-    return 'Đọc về $param của chúng tôi.';
-  }
+  String get networkLagBetweenYouAndLishogi => 'Độ trễ mạng giữa bạn và Lishogi';
 
   @override
-  String get networkLagBetweenYouAndLichess => 'Độ trễ mạng giữa bạn và Lichess';
+  String get timeToProcessAMoveOnLishogiServer => 'Thời gian để tiến hành một nước đi trên máy chủ Lishogi';
 
   @override
-  String get timeToProcessAMoveOnLichessServer => 'Thời gian để tiến hành một nước đi trên máy chủ Lichess';
-
-  @override
-  String get downloadAnnotated => 'Tải về kèm chú thích';
-
-  @override
-  String get downloadRaw => 'Tải về bản thô';
-
-  @override
-  String get downloadImported => 'Tải về tệp đã được nhập';
-
-  @override
-  String get downloadMyGames => 'Tải về các ván đấu của tôi';
-
-  @override
-  String get downloadAllGames => 'Tải xuống tất cả các ván đấu';
-
-  @override
-  String get downloadResults => 'Tải xuống kết quả';
-
-  @override
-  String get crosstable => 'Tổng điểm đối đầu';
+  String get downloadImported => 'Tải tệp đã được nhập';
 
   @override
   String get youCanAlsoScrollOverTheBoardToMoveInTheGame => 'Bạn cũng có thể cuộn chuột trên bàn cờ để xem các nước đi của ván.';
 
   @override
-  String get scrollOverComputerVariationsToPreviewThem => 'Cuộn qua các biến máy tính để xem trước chúng.';
+  String get analysisShapesHowTo => 'Nhấn shift + click hoặc nhấp chuột phải để vẽ vòng tròn, mũi tên trên bàn cờ.';
 
   @override
-  String get analysisShapesHowTo => 'Nhấn Shift+click hoặc nhấp chuột phải để vẽ vòng tròn và mũi tên trên bàn cờ.';
+  String get letOtherPlayersMessageYou => 'Để những người chơi khác gửi tin nhắn cho bạn';
 
   @override
-  String get primaryColorArrowsHowTo => 'Ctrl hoặc shift = đỏ; command, alt hoặc meta = xanh; mỗi phím = vàng.';
-
-  @override
-  String get letOtherPlayersMessageYou => 'Cho phép người chơi khác gửi tin nhắn cho bạn';
-
-  @override
-  String get receiveForumNotifications => 'Nhận thông báo khi được đề cập trong diễn đàn';
-
-  @override
-  String get shareYourInsightsData => 'Chia sẻ dữ liệu chi tiết về cờ vua của bạn';
-
-  @override
-  String get withNobody => 'Không ai cả';
-
-  @override
-  String get withFriends => 'Với bạn bè';
-
-  @override
-  String get withEverybody => 'Với mọi người';
+  String get shareYourInsightsData => 'Chia sẻ dữ liệu chi tiết về Shogi của bạn';
 
   @override
   String get kidMode => 'Chế độ trẻ em';
 
   @override
-  String get kidModeIsEnabled => 'Chế độ trẻ em đã được bật.';
+  String get kidModeExplanation => 'Điều này là về an toàn. Trong chế độ trẻ em, tất cả mọi giao tiếp trên trang web đều bị cấm. Kích hoạt điều này cho con của bạn và học sinh để bảo vệ chúng từ những người dùng internet khác.';
 
   @override
-  String get kidModeExplanation => 'Điều này là để an toàn. Trong chế độ trẻ em, tất cả mọi giao tiếp trên trang web đều bị tắt. Kích hoạt điều này cho con của bạn và học viên trong lớp để bảo vệ chúng khỏi những người dùng khác trên Internet.';
-
-  @override
-  String inKidModeTheLichessLogoGetsIconX(String param) {
-    return 'Trong chế độ trẻ em, biểu tượng Lichess có một biểu tượng $param, từ đó bạn biết con bạn được an toàn.';
+  String inKidModeTheLishogiLogoGetsIconX(String param) {
+    return 'Trong chế độ trẻ em, biểu tượng Lishogi được một biểu tượng $param để bạn biết con bạn được an toàn.';
   }
 
   @override
-  String get askYourChessTeacherAboutLiftingKidMode => 'Tài khoản của bạn đang bị quản lý. Hỏi giáo viên dạy cờ của bạn để lấy lại quyền điều khiển.';
+  String get enableKidMode => 'Kích hoạt chế độ trẻ em';
 
   @override
-  String get enableKidMode => 'Kích hoạt chế độ Trẻ em';
-
-  @override
-  String get disableKidMode => 'Tắt chế độ Trẻ em';
+  String get disableKidMode => 'Tắt chế độ trẻ em';
 
   @override
   String get security => 'Bảo mật';
 
   @override
-  String activeSessionsDescription(String param1, String param2) {
-    return 'Đây là danh sách các thiết bị và ứng dụng đang đăng nhập vào tài khoản của bạn. Nếu bạn phát hiện bất kỳ hoạt động đáng ngờ nào, hãy <a href=\'$param1\'>kiểm tra địa chỉ email khôi phục</a> và <a href=\'$param2\'>thay đổi mật khẩu</a>.';
+  String alternativelyYouCanX(String param) {
+    return 'Ngoài ra, bạn có thể $param.';
   }
-
-  @override
-  String get sessions => 'Phiên';
 
   @override
   String get revokeAllSessions => 'xóa toàn bộ phiên đăng nhập';
 
   @override
-  String get playChessEverywhere => 'Chơi cờ ở bất cứ đâu';
+  String get features => 'Tính năng';
 
   @override
-  String get everybodyGetsAllFeaturesForFree => 'Mọi người đều được sử dụng tất cả các tính năng hoàn toàn miễn phí';
+  String get builtForTheLoveOfShogiNotMoney => 'Xây dựng trên nền tảng tình yêu dành cho shogi, không phải vì tiền bạc';
 
   @override
-  String get viewTheSolution => 'Xem đáp án';
+  String get everybodyGetsAllFeaturesForFree => 'Mọi người có tất cả các ứng dụng miễn phí';
 
   @override
-  String get noChallenges => 'Không có lời thách đấu nào.';
+  String get correspondenceShogi => 'Cờ qua thư';
 
   @override
-  String get browserNotificationsDenied => 'Thông báo bật lên đã bị vô hiệu bởi cài đặt của trình duyệt';
+  String get viewTheSolution => 'Xem lời giải';
 
   @override
   String xHostsY(String param1, String param2) {
-    return '$param1 chủ trì $param2';
+    return '$param1 đã chủ trì $param2';
   }
 
   @override
   String xJoinsY(String param1, String param2) {
-    return '$param1 tham gia $param2';
+    return '$param1 gia nhập $param2';
   }
 
   @override
@@ -5521,19 +4584,21 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get like => 'Thích';
-
-  @override
-  String get liked => 'Đã Thích';
-
-  @override
-  String get quickPairing => 'Xếp cặp nhanh';
+  String xCreatesStudyY(String param1, String param2) {
+    return '$param1 tạo nghiên cứu $param2';
+  }
 
   @override
   String get lobby => 'Phòng chờ';
 
   @override
+  String get presets => 'Có sẵn';
+
+  @override
   String get anonymous => 'Ẩn danh';
+
+  @override
+  String get anonymousUser => 'Anonymous';
 
   @override
   String yourScore(String param) {
@@ -5544,13 +4609,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get language => 'Ngôn ngữ';
 
   @override
-  String get allLanguages => 'Tất cả ngôn ngữ';
-
-  @override
   String get background => 'Nền';
-
-  @override
-  String get theme => 'Giao diện';
 
   @override
   String get light => 'Sáng';
@@ -5559,52 +4618,49 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dark => 'Tối';
 
   @override
-  String get picture => 'Hình ảnh';
+  String get systemBackground => 'System';
 
   @override
-  String get deviceTheme => 'Giao diện thiết bị';
+  String get transparent => 'Trong suốt';
 
   @override
-  String get roundness => 'Bo tròn';
-
-  @override
-  String get backgroundImage => 'Hình ảnh nền';
+  String get customTheme => 'Tùy chỉnh chủ đề';
 
   @override
   String get backgroundImageUrl => 'URL ảnh nền:';
 
   @override
-  String get imageOpacity => 'Độ mờ của ảnh';
+  String get backgroundColor => 'Màu nền';
+
+  @override
+  String get gridColor => 'Màu lưới';
+
+  @override
+  String get gridWidth => 'Grid width:';
 
   @override
   String get board => 'Bàn cờ';
 
   @override
-  String get size => 'Kích cỡ';
+  String get grid => 'Dạng lưới';
 
   @override
-  String get opacity => 'Độ trong suốt';
+  String get gridSlim => 'Gọn mặt';
 
   @override
-  String get brightness => 'Độ sáng';
+  String get gridThick => 'Đồ dày';
 
   @override
-  String get contrast => 'Độ tương phản';
+  String get gridVeryThick => 'Rất dày';
 
   @override
-  String get hue => 'Màu gốc';
+  String get hands => 'Ván bài';
 
   @override
-  String get boardReset => 'Đặt lại màu về mặc định';
+  String get boardTheme => 'Chủ đề bàn cờ';
 
   @override
   String get pieceSet => 'Bộ cờ';
-
-  @override
-  String get showLess => 'Show less';
-
-  @override
-  String get showMore => 'Show more';
 
   @override
   String get embedInYourWebsite => 'Nhúng vào trang web của bạn';
@@ -5619,74 +4675,87 @@ class AppLocalizationsVi extends AppLocalizations {
   String get usernameSuffixInvalid => 'Tên người dùng phải kết thúc với một chữ cái hoặc một số.';
 
   @override
-  String get usernameCharsInvalid => 'Tên người dùng chỉ được chứa chữ cái, số, dấu gạch nối và dấu gạch dưới. Dấu gạch dưới và dấu gạch nối không được liên tiếp nhau.';
+  String get usernameCharsInvalid => 'Tên người dùng chỉ được chứa chữ cái, số, dấu gạch dưới và dấu gạch nối. Dấu gạch dưới và dấu gạch nối không được liên tiếp nhau.';
 
   @override
-  String get usernameUnacceptable => 'Tên người dùng này không được chấp nhận.';
+  String get usernameUnacceptable => 'Username này không được chấp nhận.';
 
   @override
-  String get playChessInStyle => 'Chơi cờ vua theo phong cách';
+  String get directlySupportLishogi => 'Ủng hộ trực tiếp Lishogi';
 
   @override
-  String get chessBasics => 'Cờ cơ bản';
+  String get shogiBasics => 'Shogi cơ bản';
 
   @override
   String get coaches => 'Huấn luyện viên';
 
   @override
-  String get invalidPgn => 'PGN không hợp lệ';
+  String get invalidNotation => 'Ký hiệu bên trong bàn cờ';
 
   @override
-  String get invalidFen => 'FEN không hợp lệ';
+  String get invalidSfen => 'SFEN không hợp lệ';
 
   @override
-  String get custom => 'Tuỳ chỉnh';
+  String error_minLength(String param) {
+    return 'Độ dài tối thiểu là $param';
+  }
+
+  @override
+  String error_maxLength(String param) {
+    return 'Độ dài tối đa là $param';
+  }
+
+  @override
+  String error_min(String param) {
+    return 'Phải lớn hơn hoặc bằng $param';
+  }
+
+  @override
+  String error_max(String param) {
+    return 'Phải nhỏ hơn hoặc bằng $param';
+  }
+
+  @override
+  String get error_unknown => 'Lỗi';
+
+  @override
+  String get custom => 'Tùy chọn';
 
   @override
   String get notifications => 'Thông báo';
 
   @override
-  String notificationsX(String param1) {
-    return 'Số thông báo: $param1';
+  String get challenges => 'Thách đấu';
+
+  @override
+  String perfRatingX(String param) {
+    return 'Hệ số: $param';
   }
 
   @override
-  String perfRatingLabel(String param) {
-    return 'Hệ số: $param.';
-  }
-
-  @override
-  String yourRatingIsX(String param) {
-    return 'Hệ số của bạn là $param';
-  }
-
-  @override
-  String get practiceWithComputer => 'Luyện tập với máy tính';
+  String get practiceWithComputer => 'Luyện với máy tính';
 
   @override
   String anotherWasX(String param) {
-    return 'Nước đi khác là $param';
+    return 'Nước đi khác $param';
   }
 
   @override
   String bestWasX(String param) {
-    return 'Nước đi tốt nhất là $param';
+    return 'Nước đi tốt nhất $param';
   }
 
   @override
-  String get youBrowsedAway => 'Bạn đã duyệt xa';
+  String get youBrowsedAway => 'Bạn thử biến quá khác';
 
   @override
   String get resumePractice => 'Tiếp tục luyện';
 
   @override
-  String get drawByFiftyMoves => 'Ván đấu được xử hòa theo luật 50 nước.';
+  String get theGameIsADraw => 'Cờ hoà.';
 
   @override
-  String get theGameIsADraw => 'Ván cờ kết thúc hòa.';
-
-  @override
-  String get computerThinking => 'Máy tính đang nghĩ ...';
+  String get computerThinking => 'Máy đang nghĩ...';
 
   @override
   String get seeBestMove => 'Xem nước đi tốt nhất';
@@ -5698,16 +4767,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get getAHint => 'Xem gợi ý';
 
   @override
-  String get evaluatingYourMove => 'Đang đánh giá nước đi của bạn ...';
+  String get evaluatingYourMove => 'Đánh giá nước đi của bạn...';
 
   @override
-  String get whiteWinsGame => 'Trắng thắng';
+  String xWinsGame(String param) {
+    return '$param thắng';
+  }
 
   @override
-  String get blackWinsGame => 'Đen thắng';
-
-  @override
-  String get learnFromYourMistakes => 'Học từ sai lầm của bạn';
+  String get learnFromYourMistakes => 'Học từ sai lầm của mình';
 
   @override
   String get learnFromThisMistake => 'Học từ sai lầm này';
@@ -5719,66 +4787,83 @@ class AppLocalizationsVi extends AppLocalizations {
   String get next => 'Tiếp';
 
   @override
+  String get prev => 'Previous';
+
+  @override
   String xWasPlayed(String param) {
     return 'Đã chơi $param';
   }
 
   @override
-  String get findBetterMoveForWhite => 'Tìm nước đi tốt hơn cho bên trắng';
-
-  @override
-  String get findBetterMoveForBlack => 'Tìm nước đi tốt hơn cho đen';
+  String findBetterMoveForX(String param) {
+    return 'Tìm nước đi tốt hơn cho $param';
+  }
 
   @override
   String get resumeLearning => 'Tiếp tục học';
 
   @override
-  String get youCanDoBetter => 'Bạn có thể làm tốt hơn';
+  String get youCanDoBetter => 'Tôi tin là bạn có thể làm tốt hơn';
 
   @override
-  String get tryAnotherMoveForWhite => 'Tìm nước đi khác cho bên trắng';
+  String tryAnotherMoveForX(String param) {
+    return 'Tìm nước đi khác cho $param';
+  }
 
   @override
-  String get tryAnotherMoveForBlack => 'Tìm nước đi khác cho bên đen';
-
-  @override
-  String get solution => 'Đáp án';
+  String get solution => 'Lời giải';
 
   @override
   String get waitingForAnalysis => 'Đang chờ phân tích';
 
   @override
-  String get noMistakesFoundForWhite => 'Bên trắng không mắc sai lầm nào';
+  String noMistakesFoundForX(String param) {
+    return 'Bên $param không mắc sai lầm nào';
+  }
 
   @override
-  String get noMistakesFoundForBlack => 'Bên đen không mắc sai lầm nào';
+  String doneReviewingXMistakes(String param) {
+    return 'Đã hoàn thành kiểm tra lỗi của $param';
+  }
 
   @override
-  String get doneReviewingWhiteMistakes => 'Đã hoàn tất phân tích sai lầm của bên trắng';
+  String get doItAgain => 'Làm lại';
 
   @override
-  String get doneReviewingBlackMistakes => 'Đã hoàn tất phân tích sai lầm của bên đen';
-
-  @override
-  String get doItAgain => 'Thử lại một lần nữa';
-
-  @override
-  String get reviewWhiteMistakes => 'Xem lại sai lầm của bên trắng';
-
-  @override
-  String get reviewBlackMistakes => 'Xem lại sai lầm của bên đen';
+  String reviewXMistakes(String param) {
+    return 'Xem lại sai lầm của $param';
+  }
 
   @override
   String get advantage => 'Lợi thế';
 
   @override
-  String get opening => 'Khai cuộc';
+  String get registerToSendChallenges => 'Xin vui lòng đăng ký để gửi những lời thách đấu.';
 
   @override
-  String get middlegame => 'Trung cuộc';
+  String youCannotChallengeX(String param) {
+    return 'Bạn không thể thách đấu $param.';
+  }
 
   @override
-  String get endgame => 'Tàn cuộc';
+  String xDoesNotAcceptChallenges(String param) {
+    return '$param không chấp nhận những lời thách đấu.';
+  }
+
+  @override
+  String yourXRatingIsTooFarFromY(String param1, String param2) {
+    return 'Chỉ số $param1 của bạn quá xa so với $param2.';
+  }
+
+  @override
+  String cannotChallengeDueToProvisionalXRating(String param) {
+    return 'Không thể thách đấu do xếp hạng $param tạm thời.';
+  }
+
+  @override
+  String xOnlyAcceptsChallengesFromFriends(String param) {
+    return '$param chỉ chấp nhận những thách thức từ bạn bè.';
+  }
 
   @override
   String get conditionalPremoves => 'Nước đi trước có điều kiện';
@@ -5798,51 +4883,45 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String challengeX(String param) {
-    return 'Thách đấu $param';
-  }
-
-  @override
-  String get showUnreadLichessMessage => 'Bạn đã nhận được một tin nhắn riêng từ Lichess.';
-
-  @override
-  String get readTheMessage => 'Đọc tin nhắn';
-
-  @override
   String get sorry => 'Rất tiếc :(';
 
   @override
   String get weHadToTimeYouOutForAWhile => 'Chúng tôi phải ngừng bạn lại một thời gian.';
 
   @override
-  String get why => 'Tại sao?';
+  String timeoutExpires(String param) {
+    return 'Hết hiệu lực trong $param.';
+  }
 
   @override
-  String get pleasantChessExperience => 'Mục tiêu của chúng tôi là cung cấp trải nghiệm chơi cờ vui vẻ cho mọi người.';
+  String get why => 'Vì sao?';
+
+  @override
+  String get pleasantShogiExperience => 'Mục tiêu của chúng tôi là cung cấp trải nghiệm chơi cờ Shogi vui vẻ cho mọi người.';
 
   @override
   String get goodPractice => 'Để đạt được mục đích, chúng tôi phải chắc chắn rằng mọi người phải tuân thủ tốt.';
 
   @override
-  String get potentialProblem => 'Khi có vấn đề phát sinh, chúng tôi sẽ hiển thị thông báo này.';
+  String get potentialProblem => 'Khi có vấn đề tiềm ẩn, chúng tôi sẽ cho hiển thị lỗi này.';
 
   @override
   String get howToAvoidThis => 'Làm thế nào để tránh điều này?';
 
   @override
-  String get playEveryGame => 'Chơi tất cả các ván mà bạn đã tham gia.';
+  String get playEveryGame => 'Chơi tất cả các ván mà bạn bắt đầu.';
 
   @override
-  String get tryToWin => 'Cố gắng thắng (hoặc ít nhất hòa) mỗi ván mà bạn chơi.';
+  String get tryToWin => 'Cố gắng thắng (hoặc ít nhất hòa) mỗi ván bạn chơi.';
 
   @override
-  String get resignLostGames => 'Chịu thua những ván chắc chắn thua (đừng để đồng hồ chạy đến hết giờ).';
+  String get resignLostGames => 'Chịu thua những ván chắc chắn thua (đừng để đồng hồ chạy đến khi hết giờ).';
 
   @override
-  String get temporaryInconvenience => 'Chúng tôi rất tiếc vì những bất tiện tạm thời này,';
+  String get temporaryInconvenience => 'Chúng tôi xin lỗi vì tạm thời gây ra những bất tiện,';
 
   @override
-  String get wishYouGreatGames => 'và chúc bạn có những ván cờ tuyệt vời trên lichess.org.';
+  String get wishYouGreatGames => 'và mong bạn có những trận chiến đỉnh cao trên lishogi.org.';
 
   @override
   String get thankYouForReading => 'Cảm ơn bạn vì đã đọc!';
@@ -5851,17 +4930,23 @@ class AppLocalizationsVi extends AppLocalizations {
   String get lifetimeScore => 'Tổng điểm đối đầu';
 
   @override
-  String get currentMatchScore => 'Tỷ số của lần đối đầu hiện tại';
+  String get currentMatchScore => 'Tỷ số của lần đối đầu này';
 
   @override
-  String get agreementAssistance => 'Tôi đồng ý rằng, tôi sẽ không nhận sự trợ giúp trong lúc chơi (từ máy tính, sách, các cơ sở dữ liệu hoặc từ người khác).';
+  String get agreementAssistance => 'Tôi đồng ý rằng, tôi sẽ không nhận sự trợ giúp trong lúc chơi (từ máy tính, sách, các cơ sở dữ liệu, hoặc từ người khác).';
 
   @override
-  String get agreementNice => 'Tôi đồng ý rằng, tôi sẽ luôn luôn tôn trọng người chơi khác.';
+  String get agreementNice => 'Tôi đồng ý rằng, tôi luôn luôn tôn trọng người chơi khác.';
 
   @override
-  String agreementMultipleAccounts(String param) {
-    return 'Tôi đồng ý rằng, tôi sẽ không tạo nhiều tài khoản (trừ các lý do nêu trong $param).';
+  String get agreementAccount => 'Tôi đồng ý rằng, tôi sẽ không tạo nhiều tài khoản.';
+
+  @override
+  String get agreementPolicy => 'Tôi đồng ý rằng, tôi sẽ luôn tuân thủ các chính sách của Lishogi.';
+
+  @override
+  String agreeWithX(String param) {
+    return 'Tôi đồng ý với: $param.';
   }
 
   @override
@@ -5871,51 +4956,24 @@ class AppLocalizationsVi extends AppLocalizations {
   String get edit => 'Chỉnh sửa';
 
   @override
-  String get ultraBullet => 'Cờ siêu đạn';
+  String get veryFastShogi => 'Very fast shogi';
 
   @override
-  String get bullet => 'Cờ đạn';
+  String get fastShogi => 'Fast shogi';
 
   @override
-  String get blitz => 'Cờ chớp';
-
-  @override
-  String get rapid => 'Cờ nhanh';
-
-  @override
-  String get classical => 'Cờ chậm';
-
-  @override
-  String get ultraBulletDesc => 'Các ván cờ cực nhanh: ít hơn 30 giây';
-
-  @override
-  String get bulletDesc => 'Các ván cờ rất nhanh: ít hơn 3 phút';
-
-  @override
-  String get blitzDesc => 'Các ván cờ nhanh: 3 đến 8 phút';
-
-  @override
-  String get rapidDesc => 'Cờ nhanh: 8 tới 25 phút';
-
-  @override
-  String get classicalDesc => 'Cờ chậm: Nhiều hơn hoặc bằng 25 phút';
-
-  @override
-  String get correspondenceDesc => 'Cờ qua thư: Một hoặc vài ngày cho mỗi nước';
-
-  @override
-  String get puzzleDesc => 'Huấn luyện viên cờ thế';
+  String get puzzleDesc => 'Huấn luyện viên kĩ thuật Shogi';
 
   @override
   String get important => 'Chú ý';
 
   @override
   String yourQuestionMayHaveBeenAnswered(String param1) {
-    return 'Vấn đề của bạn có thể đã được giải đáp $param1';
+    return 'Vấn đề của bạn có thể được giải đáp $param1';
   }
 
   @override
-  String get inTheFAQ => 'tại các câu hỏi thường gặp';
+  String get inTheFAQ => 'tại các câu hỏi thường gặp.';
 
   @override
   String toReportSomeoneForCheatingOrBadBehavior(String param1) {
@@ -5934,18 +4992,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tryTheContactPage => 'hãy thử trang trợ giúp';
 
   @override
-  String makeSureToRead(String param1) {
-    return 'Hãy chắc rằng bạn đã đọc $param1';
-  }
-
-  @override
-  String get theForumEtiquette => 'quy tắc diễn đàn';
-
-  @override
-  String get pleaseBeNiceInTheForum => 'Hãy cư xử thân thiện trong diễn đàn.';
-
-  @override
-  String get thisTopicIsArchived => 'Chủ đề này đã được lưu trữ và không thể trả lời được nữa.';
+  String get thisTopicIsArchived => 'Đề tài này đã bị đóng nên bạn không thể bình luận nữa.';
 
   @override
   String joinTheTeamXToPost(String param1) {
@@ -5958,360 +5005,1309 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get youCannotPostYetPlaySomeGames => 'Bạn chưa thể đăng bài lên diễn đàn bây giờ. Hãy chơi vài ván đã!';
+  String get youCannotPostYetPlaySomeGames => 'Bạn bây giờ chưa thể đăng bài lên diễn đàn được. Hãy chơi vài ván đã!';
 
   @override
-  String get subscribe => 'Đăng ký theo dõi';
+  String get subscribe => 'Đăng kí';
 
   @override
-  String get unsubscribe => 'Hủy đăng ký theo dõi';
+  String get unsubscribe => 'Hủy đăng ký';
 
   @override
-  String mentionedYouInX(String param1) {
-    return 'đã nhắc đến bạn trong \"$param1\".';
+  String get notationSystem => 'Kí hiệu';
+
+  @override
+  String get invadingPieces => 'Invading pieces';
+
+  @override
+  String get enteringKing => 'Entering king';
+
+  @override
+  String get totalImpasseValue => 'Tổng giá trị';
+
+  @override
+  String get postGameStudy => 'Nghiên cứu sau trận đấu';
+
+  @override
+  String get postGameStudies => 'Phân tích sau ván cờ';
+
+  @override
+  String get postGameStudyExplanation => 'Các nghiên cứu sau trận đấu được liệt kê trong danh mục riêng của chúng và cho phép đưa ra các trận tái đấu trực tiếp hoặc tìm kiếm một trận đấu mới.';
+
+  @override
+  String get postGameStudiesOfGame => 'Các nghiên cứu sau trận đấu được liệt kê trong danh mục riêng của chúng và cho phép đưa ra các trận tái đấu trực tiếp hoặc tìm kiếm một trận đấu mới.';
+
+  @override
+  String get studyWithOpponent => 'Nghiên cứu cùng đối thủ';
+
+  @override
+  String get studyOfPlayers => 'Nghiên cứu của người chơi';
+
+  @override
+  String get studyWith => 'Nghiên cứu với:';
+
+  @override
+  String get optional => 'Tuỳ chọn';
+
+  @override
+  String get standardStudy => 'Học chuẩn';
+
+  @override
+  String welcomeToX(String param) {
+    return 'Chào mừng đến với $param';
   }
-
-  @override
-  String xMentionedYouInY(String param1, String param2) {
-    return '$param1 đã nhắc đến bạn trong \"$param2\".';
-  }
-
-  @override
-  String invitedYouToX(String param1) {
-    return 'đã mời bạn tham gia \"$param1\".';
-  }
-
-  @override
-  String xInvitedYouToY(String param1, String param2) {
-    return '$param1 đã mời bạn tham gia \"$param2\".';
-  }
-
-  @override
-  String get youAreNowPartOfTeam => 'Bây giờ bạn là một phần của đội.';
-
-  @override
-  String youHaveJoinedTeamX(String param1) {
-    return 'Bạn đã tham gia \"$param1\".';
-  }
-
-  @override
-  String get congratsYouWon => 'Chúc mừng, bạn đã giành chiến thắng!';
-
-  @override
-  String gameVsX(String param1) {
-    return 'Ván đấu với $param1';
-  }
-
-  @override
-  String resVsX(String param1, String param2) {
-    return '$param1 với $param2';
-  }
-
-  @override
-  String get lostAgainstTOSViolator => 'Bạn đã mất điểm hệ số vào người vi phạm Điều khoản Dịch vụ của Lichess';
-
-  @override
-  String refundXpointsTimeControlY(String param1, String param2) {
-    return 'Hoàn lại: $param1 điểm hệ số $param2.';
-  }
-
-  @override
-  String get timeAlmostUp => 'Thời gian sắp hết!';
-
-  @override
-  String get clickToRevealEmailAddress => '[Nhấp để tiết lộ địa chỉ email]';
-
-  @override
-  String get download => 'Tải về';
-
-  @override
-  String get coachManager => 'Quản lý huấn luyện viên';
-
-  @override
-  String get streamerManager => 'Quản lý trang Streamer';
-
-  @override
-  String get cancelTournament => 'Hủy giải đấu';
-
-  @override
-  String get tournDescription => 'Mô tả giải đấu';
-
-  @override
-  String get tournDescriptionHelp => 'Có điều gì đặc biệt bạn muốn nói với những người tham gia không? Cố gắng viết ngắn gọn. Các liên kết cấu trúc Markdown có sẵn: [Văn bản](https://url)';
-
-  @override
-  String get ratedFormHelp => 'Các ván đấu có xếp hạng và ảnh hưởng đến hệ số của người chơi';
-
-  @override
-  String get onlyMembersOfTeam => 'Chỉ dành cho thành viên của đội';
-
-  @override
-  String get noRestriction => 'Không giới hạn';
-
-  @override
-  String get minimumRatedGames => 'Số ván đã xếp hạng tối thiểu';
-
-  @override
-  String get minimumAccountAge => 'Tuổi tài khoản tối thiểu';
-
-  @override
-  String get titledPlayersBypassRestriction => 'Những kỳ thủ có danh hiệu sẽ không bị ràng buộc bởi hạn chế này.';
-
-  @override
-  String get minimumRating => 'Hệ số tối thiểu';
-
-  @override
-  String get maximumWeeklyRating => 'Hệ số cao nhất trong tuần';
-
-  @override
-  String positionInputHelp(String param) {
-    return 'Dán một FEN hợp lệ để bắt đầu tất cả ván đấu bằng một thế cờ nhất định đó.\nNó chỉ dùng được cho cờ vua tiêu chuẩn, không được với các biến thể.\nBạn có thể dùng $param để tạo ra một FEN rồi dán ở đây.\nBỏ trống để bắt đầu tất cả ván đấu bằng thế trận ban đầu bình thường.';
-  }
-
-  @override
-  String get cancelSimul => 'Hủy sự kiện cờ đồng loạt';
-
-  @override
-  String get simulHostcolor => 'Màu quân của người chủ trì cho mỗi ván đấu';
-
-  @override
-  String get estimatedStart => 'Thời gian bắt đầu dự kiến';
-
-  @override
-  String simulFeatured(String param) {
-    return 'Hiển thị trên $param';
-  }
-
-  @override
-  String simulFeaturedHelp(String param) {
-    return 'Hiển thị sự kiện cờ đồng loạt của bạn trên $param. Không áp dụng cho các sự kiện riêng tư.';
-  }
-
-  @override
-  String get simulDescription => 'Mô tả sự kiện cờ đồng loạt';
-
-  @override
-  String get simulDescriptionHelp => 'Bạn có điều gì muốn nói với những người tham gia không?';
-
-  @override
-  String youCanFormatTextUsing(String param) {
-    return 'Bạn cớ thể định dạng văn bản bằng $param.';
-  }
-
-  @override
-  String get embedsAvailable => 'Dán URL ván đấu hoặc URL chương nghiên cứu để nhúng.';
-
-  @override
-  String get inYourLocalTimezone => 'Tại múi giờ địa phương của bạn';
-
-  @override
-  String get tournChat => 'Trò chuyện trong giải đấu';
-
-  @override
-  String get noChat => 'Không trò chuyện';
-
-  @override
-  String get onlyTeamLeaders => 'Chỉ các chỉ huy';
-
-  @override
-  String get onlyTeamMembers => 'Chỉ thành viên đội';
-
-  @override
-  String get moveListNavigation => 'Di chuyển danh sách điều hướng nước cờ';
-
-  @override
-  String get mouseTricks => 'Mẹo sử dụng chuột';
-
-  @override
-  String get toggleLocalAnalysis => 'Bật/Tắt máy tính phân tích';
-
-  @override
-  String get toggleAllAnalysis => 'Bật/Tắt toàn bộ máy tính phân tích';
-
-  @override
-  String get playComputerMove => 'Chơi nước máy tính tốt nhất';
-
-  @override
-  String get analysisOptions => 'Tùy chọn phân tích';
-
-  @override
-  String get focusChat => 'Tiêu điểm trò chuyện';
-
-  @override
-  String get showHelpDialog => 'Hiển thị thông điệp trợ giúp này';
-
-  @override
-  String get reopenYourAccount => 'Mở lại tài khoản';
-
-  @override
-  String get reopenYourAccountDescription => 'Nếu bạn đã đóng tài khoản của mình nhưng sau đó thay đổi quyết định, bạn vẫn còn một cơ hội lấy lại được tài khoản của mình.';
-
-  @override
-  String get emailAssociatedToaccount => 'Địa chỉ email liên kết với tài khoản này';
-
-  @override
-  String get sentEmailWithLink => 'Chúng tôi vừa gửi bạn một email với một đường dẫn.';
-
-  @override
-  String get tournamentEntryCode => 'Mã tham gia giải đấu';
 
   @override
   String get hangOn => 'Từ đã!';
 
   @override
-  String gameInProgress(String param) {
+  String gameInProgressWithX(String param) {
     return 'Bạn đang có ván đấu với $param.';
   }
 
   @override
-  String get abortTheGame => 'Hủy ván đấu';
+  String get or => 'hoặc';
 
   @override
-  String get resignTheGame => 'Chịu thua';
+  String get gameInProgressDescription => 'Bạn không thể chơi ván mới cho đến khi xong ván này.';
 
   @override
-  String get youCantStartNewGame => 'Bạn không thể bắt đầu một ván cờ mới khi đang đến lượt mình.';
+  String get challengeDeclined => 'Lời thách đấu bị từ chối';
 
   @override
-  String get since => 'Từ';
+  String get challengeAccepted => 'Lời thách đấu được chấp nhận';
 
   @override
-  String get until => 'Cho tới';
+  String get challengeCanceled => 'Lời thách đấu đã bị hủy bỏ.';
 
   @override
-  String get lichessDbExplanation => 'Các ván đấu có xếp hạng được lấy từ tất cả các kỳ thủ trên Lichess';
+  String get challengeCorrespondenceDescription => 'Correspondence challenges stay active, even when you leave this page.';
 
   @override
-  String get switchSides => 'Đổi bên';
+  String get openChallenge => 'Thách đấu mở';
 
   @override
-  String get closingAccountWithdrawAppeal => 'Việc đóng tài khoản sẽ rút lại kháng cáo của bạn';
+  String get challengeDescription => 'Tiếp nhận lời thách đấu hoặc xem ván';
 
   @override
-  String get ourEventTips => 'Lời khuyên của chúng tôi để tổ chức các sự kiện';
-
-  @override
-  String get instructions => 'Hướng dẫn';
-
-  @override
-  String get showMeEverything => 'Cho tôi xem mọi thứ nào';
-
-  @override
-  String get lichessPatronInfo => 'Lichess là một tổ chức từ thiện và hoàn toàn là phần mềm mã nguồn mở miễn phí. Chúng tôi phụ thuộc vào sự đóng góp của người dùng để hỗ trợ chi phí hoạt động, phát triển và nội dung. Nếu không có cộng đồng hào phóng của chúng ta, chúng tôi sẽ không thể duy trì hoạt động của trang web. Cảm ơn bạn đã tham gia cùng chúng tôi!';
-
-  @override
-  String get nothingToSeeHere => 'Không có gì để xem ở đây vào lúc này.';
-
-  @override
-  String get stats => 'Thống kê';
-
-  @override
-  String get accessibility => 'Hỗ trợ tiếp cận';
-
-  @override
-  String get enableBlindMode => 'Bật chế độ mù';
-
-  @override
-  String get disableBlindMode => 'Tắt chế độ mù';
-
-  @override
-  String get copyToClipboard => 'Sao chép vào bảng nhớ tạm';
-
-  @override
-  String get online => 'trực tuyến';
-
-  @override
-  String get offline => 'ngoại tuyến';
-
-  @override
-  String get search => 'Tìm kiếm';
-
-  @override
-  String get clearSearch => 'Xóa nội dung tìm kiếm';
-
-  @override
-  String searchInX(String param) {
-    return 'Search in \"$param\"';
+  String challengeFromX(String param) {
+    return 'Lời thách đấu từ $param';
   }
 
   @override
-  String thereAreNoResultsForX(String param) {
-    return 'Không có kết quả nào cho \"$param\"';
+  String xChallengesY(String param1, String param2) {
+    return '$param1 thách đấu $param2';
   }
 
   @override
-  String get tags => 'Thẻ';
+  String pressXtoFocus(String param) {
+    return 'Nhấn $param để tập trung';
+  }
 
   @override
-  String get enPassant => 'Bắt tốt qua đường';
+  String pressXtoSubmit(String param) {
+    return 'Nhấn $param để gửi';
+  }
 
   @override
-  String get settings => 'Cài đặt';
+  String get clickGame => 'Nhấp để xem lại, phân tích và thảo luận về ván đấu!';
 
   @override
-  String get verifyingYourDevice => 'Đang xác minh thiết bị của bạn...';
+  String get analyse => 'Phân tích';
 
   @override
-  String get chessOpenings => 'Khai cuộc cờ vua';
+  String get back => 'Quay Lại';
 
   @override
-  String get boards => 'Các bàn đấu';
+  String get preview => 'Xem chi tiết';
 
   @override
-  String get write => 'Soạn thảo';
+  String get variantNotSupported => 'Biến thể không được hỗ trợ';
 
   @override
-  String get preview => 'Xem trước';
+  String get readyToPlay => 'Sẵn sàng chơi';
 
   @override
-  String get done => 'Hoàn thành';
+  String get generalShogiDiscussionForum => 'General Shogi Discussion';
+
+  @override
+  String get gameAnalysisForum => 'Game Analysis';
+
+  @override
+  String get lishogiFeedbackForum => 'Lishogi Feedback';
+
+  @override
+  String get offTopicDiscussionForum => 'Off-Topic Discussion';
+
+  @override
+  String get kickPlayer => 'Kick player';
+
+  @override
+  String get managePlayers => 'Manage players';
+
+  @override
+  String get notReversible => 'Not reversible';
+
+  @override
+  String get shareMainlineUrl => 'Share mainline URL';
+
+  @override
+  String get tourCreated => 'Created';
+
+  @override
+  String get tourRecent => 'Recently played';
+
+  @override
+  String get tourFormat => 'Format';
+
+  @override
+  String get tourUpcoming => 'Upcoming';
+
+  @override
+  String get bestResults => 'Best results';
+
+  @override
+  String get stats => 'Stats';
+
+  @override
+  String get dateStartedNewest => 'Date started (newest)';
+
+  @override
+  String get timeAlmostUp => 'Time is almost up!';
+
+  @override
+  String gameAgainstX(String param) {
+    return 'Game vs $param';
+  }
+
+  @override
+  String get pageReload => 'Page needs to be reloaded';
+
+  @override
+  String get acceptPlayersStartSimul => 'Once you\'ve accepted two or more players, you can start the simul.';
+
+  @override
+  String get acceptRandomCandidate => 'Accept random candidate';
+
+  @override
+  String get simulIsFull => 'Full';
+
+  @override
+  String get exploreSiteAndHaveFun => 'Explore the site and have fun :)';
+
+  @override
+  String get hakoiriMusumeExplanation => 'Help the king escape through the bottom opening of the board by sliding the pieces.';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String xJoinedTheGame(String param) {
+    return '$param joined the game';
+  }
+
+  @override
+  String get connectingToTheGame => 'Connecting to the game';
+
+  @override
+  String bestMoveWasX(String param) {
+    return 'Best move was $param';
+  }
+
+  @override
+  String get mateCreatedDescription => 'Checkmate is now unavoidable';
+
+  @override
+  String get mateDelayedDescription => 'Not the best checkmate sequence';
+
+  @override
+  String get mateLostDescription => 'Lost forced checkmate sequence';
+
+  @override
+  String get dotSymbol => '.';
+
+  @override
+  String get colonSymbol => ':';
+
+  @override
+  String get tournamentCandidates => 'Tournament candidates';
+
+  @override
+  String get kickedAndDeniedPlayers => 'Kicked and denied players';
+
+  @override
+  String get noPlayersJoinedYet => 'No players joined yet';
+
+  @override
+  String get tourClosed => 'Closed';
+
+  @override
+  String get proMode => 'Professional mode';
+
+  @override
+  String get proModeDescription => 'Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed';
+
+  @override
+  String get icon => 'Icon';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get ranks => 'Ranks';
+
+  @override
+  String get youRankedUp => 'You ranked up!';
+
+  @override
+  String get ranksAfterStable => 'Ranks are awarded only after stable rating is reached.';
+
+  @override
+  String get oneUrlPerLine => 'One URL per line.';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translationUnavailable => 'Translation unavailable';
+
+  @override
+  String get newPlayerIntro => 'Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.';
+
+  @override
+  String get newPlayerRegisterCta => 'Create an account to unlock all features';
+
+  @override
+  String get newPlayerPreferences => 'Customize the look and feel of the site - piece sets, boards, notation, sounds and more.';
+
+  @override
+  String get newPlayerLearn => 'Learn how each piece moves, understand the basic rules, and practice with guided lessons.';
+
+  @override
+  String get newPlayerPlayPeople => 'Play rated or casual games against other players, or challenge your friends.';
+
+  @override
+  String get newPlayerPlayAi => 'Practice against the computer and choose a difficulty that matches your level.';
+
+  @override
+  String get newPlayerTournaments => 'Play in shogi tournaments against other players or organize your own tournaments.';
+
+  @override
+  String get newPlayerPuzzles => 'Improve your skills by solving shogi puzzles.';
+
+  @override
+  String get newPlayerStudies => 'Studies and lessons created by the community - or create and share your own.';
+
+  @override
+  String get allLanguages => 'All languages';
+
+  @override
+  String get begForDonations => 'Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.';
+
+  @override
+  String get chooseFileOrDrag => 'Choose a file or drag it here';
+
+  @override
+  String get profilePicture => 'Picture';
+
+  @override
+  String get documentation => 'Documentation';
+
+  @override
+  String get lishogiUsername => 'Lishogi username';
+
+  @override
+  String get nothingHere => 'Nothing here, yet.';
+
+  @override
+  String mentionedYouInX(String param) {
+    return 'mentioned you in « $param ».';
+  }
+
+  @override
+  String xMentionedYouInY(String param1, String param2) {
+    return '$param1 mentioned you in « $param2 ».';
+  }
+
+  @override
+  String invitedYouToX(String param) {
+    return 'invited you to « $param ».';
+  }
+
+  @override
+  String xInvitedYouToY(String param1, String param2) {
+    return '$param1 invited you to « $param2 ».';
+  }
+
+  @override
+  String get youAreNowPartOfTeam => 'You are now part of the team.';
+
+  @override
+  String youHaveJoinedTeamX(String param) {
+    return 'You have joined « $param ».';
+  }
+
+  @override
+  String get tournamentComingUp => 'Tournament you signed up for is coming up';
+
+  @override
+  String get doNotForget => 'Do not forget!';
+
+  @override
+  String adjournedGameWithX(String param) {
+    return 'Adjourned game with $param';
+  }
+
+  @override
+  String get lostAgainstCheater => 'You lost to a cheater';
+
+  @override
+  String refundXPointsPerfY(String param1, String param2) {
+    return 'Refund: $param1 $param2 rating points.';
+  }
+
+  @override
+  String get noNotifications => 'No notifications.';
+
+  @override
+  String get browserNoNotificationPopups => 'Browser does not support notification popups';
+
+  @override
+  String get notificationPopupsDisabled => 'Notification popups disabled by browser setting';
+
+  @override
+  String get failedToLoadNotifications => 'Failed to load notifications';
+
+  @override
+  String get failedToClearNotifications => 'Failed to clear notifications';
+
+  @override
+  String get failedToLoadChallenges => 'Failed to load challenges';
+
+  @override
+  String get failedToDeclineChallenge => 'Failed to decline the challenge';
+
+  @override
+  String get failedToCancelChallenge => 'Failed to cancel the challenge';
+
+  @override
+  String get failedToUpdateSubscription => 'Failed to update the subscription';
+
+  @override
+  String get failedToSaveCategories => 'Failed to save categories';
+
+  @override
+  String get imageStillUploading => 'The image is still uploading, please wait before saving.';
+
+  @override
+  String get copyUrl => 'Copy URL';
+
+  @override
+  String get orInviteLishogiUser => 'Or invite a Lishogi user';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get dragToResize => 'Drag to resize';
+
+  @override
+  String get noPlayerFound => 'No player found';
+
+  @override
+  String get failure => 'Failure';
+
+  @override
+  String get counters => 'Counters';
+
+  @override
+  String get highlights => 'Highlights';
+
+  @override
+  String get aboutHeading => 'About';
+
+  @override
+  String get navigation => 'Navigation';
+
+  @override
+  String get enableBlindMode => 'Accessibility: Enable blind mode';
+
+  @override
+  String get disableBlindMode => 'Accessibility: Disable blind mode';
+
+  @override
+  String get reportSpamOrOffensiveLanguage => 'Report spam or offensive language';
+
+  @override
+  String get userNotFound => 'User not found';
+
+  @override
+  String get poorConnection => 'Poor connection';
+
+  @override
+  String get decentConnection => 'Decent connection';
+
+  @override
+  String get goodConnection => 'Good connection';
+
+  @override
+  String get excellentConnection => 'Excellent connection';
+
+  @override
+  String xChampion(String param) {
+    return '$param Champion!';
+  }
+
+  @override
+  String xTopTwo(String param) {
+    return '$param Top 2!';
+  }
+
+  @override
+  String xTopThree(String param) {
+    return '$param Top 3 player!';
+  }
+
+  @override
+  String xTopTen(String param) {
+    return '$param Top 10 player!';
+  }
+
+  @override
+  String congratulationsRatingThreshold(String param) {
+    return 'Congratulations for breaking the $param rating threshold!';
+  }
+
+  @override
+  String get titleVerificationReason => 'To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.';
+
+  @override
+  String titleVerificationContact(String param) {
+    return 'Please contact us by email at $param. You can also contact a moderator on lishogi.org.';
+  }
+
+  @override
+  String get gotItThanks => 'Got it, thanks!';
+
+  @override
+  String get noOfficialTitle => 'I don\'t have an official title';
+
+  @override
+  String get closedAccount => 'CLOSED';
+
+  @override
+  String get emailUsage => 'We will only use it for your account, such as signup confirmation, login links and password reset.';
+
+  @override
+  String get magicLinkExplanation => 'We will send you an email containing a link to log you in.';
+
+  @override
+  String almostThereX(String param1, String param2) {
+    return 'Almost there, $param1! Now check your email ($param2) for signup confirmation.';
+  }
+
+  @override
+  String get clickHereForHelp => 'Click here for help';
+
+  @override
+  String get torExitNode => 'Tor exit node';
+
+  @override
+  String get oops => 'Oops';
+
+  @override
+  String get torCannotSignup => 'Sorry, you can\'t sign up to Lishogi through Tor!';
+
+  @override
+  String get torPlayAnonymously => 'You can play, train and use almost all Lishogi features as an anonymous user.';
+
+  @override
+  String get notReceivingIt => 'Not receiving it?';
+
+  @override
+  String get makeSureEmailIsCorrect => 'Make sure your email address is correct:';
+
+  @override
+  String get changeIt => 'Change it';
+
+  @override
+  String get waitUpToFiveMinutes => 'Wait up to 5 minutes.';
+
+  @override
+  String get emailMayTakeAWhile => 'Depending on your email provider, it can take a while to arrive.';
+
+  @override
+  String get stillNotGettingIt => 'Still not getting it?';
+
+  @override
+  String get didYouMakeSureEmailIsCorrect => 'Did you make sure your email address is correct?';
+
+  @override
+  String get didYouWaitFiveMinutes => 'Did you wait 5 minutes?';
+
+  @override
+  String ifSoX(String param) {
+    return 'If so, $param.';
+  }
+
+  @override
+  String get proceedToHelpPage => 'proceed to this page to solve the issue';
+
+  @override
+  String get mustAgreeToPolicies => 'You must agree to the Lishogi policies listed below:';
+
+  @override
+  String get newPasswordsDontMatch => 'The new passwords don\'t match';
+
+  @override
+  String get signupFailed => 'Sign up failed. Please try again.';
+
+  @override
+  String get waitFewSecondsAndTryAgain => 'Please wait a few seconds and try again.';
+
+  @override
+  String get formExpired => 'This form has expired. Please try again.';
+
+  @override
+  String get linkInvalidOrExpired => 'This link is invalid or has expired. Please request a new one.';
+
+  @override
+  String get linkInvalidOrOtherAccount => 'This link is no longer valid, or is for a different account.';
+
+  @override
+  String get usernameAlreadyChanged => 'You have already changed your username';
+
+  @override
+  String get pleaseWaitBeforeTryingAgain => 'Please wait some time before trying again.';
+
+  @override
+  String errorOccurredX(String param) {
+    return 'Error occurred - $param';
+  }
+
+  @override
+  String get reopenYourAccount => 'Reopen your account';
+
+  @override
+  String get reopenAccountIntro => 'If you closed your account, but have since changed your mind, you can reopen it here.';
+
+  @override
+  String get reopenAccountConditions => 'You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.';
+
+  @override
+  String get reopenAccountCaptcha => 'Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.';
+
+  @override
+  String get emailOfTheAccount => 'Email address associated with the account';
+
+  @override
+  String get noAccountWithUsername => 'No account found with this username.';
+
+  @override
+  String get accountAlreadyActive => 'This account is already active.';
+
+  @override
+  String loggedInDevicesX(String param1, String param2) {
+    return 'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to $param1 and $param2.';
+  }
+
+  @override
+  String get checkYourRecoveryEmail => 'check your recovery email address';
+
+  @override
+  String get changeYourPassword => 'change your password';
+
+  @override
+  String get currentSession => 'CURRENT';
+
+  @override
+  String thirdPartyAppPermissionsX(String param) {
+    return 'Third party application with permissions: $param';
+  }
+
+  @override
+  String get thirdPartyAppPublicData => 'Third party application using only public data.';
+
+  @override
+  String lastUsedX(String param) {
+    return 'Last used $param';
+  }
+
+  @override
+  String get revoke => 'Revoke';
+
+  @override
+  String get failedToRevokeAccess => 'Failed to revoke access';
+
+  @override
+  String get emailConfirmHelp => 'Help with email confirmation';
+
+  @override
+  String get didNotReceiveConfirmation => 'You signed up, but didn\'t receive your confirmation email?';
+
+  @override
+  String get whatUsernameDidYouCreate => 'What username did you create?';
+
+  @override
+  String noUserByNameX(String param) {
+    return 'We couldn\'t find any user by this name: $param.';
+  }
+
+  @override
+  String youCanUseItToX(String param) {
+    return 'You can use it to $param.';
+  }
+
+  @override
+  String get createNewAccount => 'create a new account';
+
+  @override
+  String emailSentToX(String param) {
+    return 'We have sent an email to $param.';
+  }
+
+  @override
+  String get emailTakesTime => 'It can take some time to arrive.';
+
+  @override
+  String get waitTenMinutes => 'Wait 10 minutes and refresh your email inbox.';
+
+  @override
+  String get checkSpamFolder => 'Also check your spam folder, it might end up there. If so, mark it as NOT spam.';
+
+  @override
+  String get sendUsThisEmail => 'If everything else fails, then send us this email:';
+
+  @override
+  String copyAndSendToX(String param) {
+    return 'Copy and paste the above text and send it to $param';
+  }
+
+  @override
+  String get weWillComeBackToYou => 'We will come back to you shortly to help you complete your signup.';
+
+  @override
+  String userXIsConfirmed(String param) {
+    return 'The user $param is successfully confirmed.';
+  }
+
+  @override
+  String youCanX(String param) {
+    return 'You can $param.';
+  }
+
+  @override
+  String loginRightNowAsX(String param) {
+    return 'login right now as $param';
+  }
+
+  @override
+  String get noConfirmationNeeded => 'You do not need a confirmation email.';
+
+  @override
+  String accountXIsClosed(String param) {
+    return 'The account $param is closed.';
+  }
+
+  @override
+  String accountXHasNoEmail(String param) {
+    return 'The account $param doesn\'t have an email.';
+  }
+
+  @override
+  String visitTheX(String param) {
+    return 'Visit the $param.';
+  }
+
+  @override
+  String get contactPage => 'contact page';
+
+  @override
+  String youOrXTooManyGames(String param) {
+    return 'You or $param have too many ongoing games.';
+  }
+
+  @override
+  String alreadyPlayingX(String param) {
+    return 'You are already playing $param';
+  }
+
+  @override
+  String get failedToCreateRematch => 'Sorry, couldn\'t create the rematch.';
+
+  @override
+  String get thereIsAGameInProgress => 'There is a game in progress!';
+
+  @override
+  String get accessDenied => '403 - Access denied!';
+
+  @override
+  String get notAuthorizedToAccessPage => 'You tried to visit a page you\'re not authorized to access.';
+
+  @override
+  String get simultaneousExhibition => 'Simultaneous exhibition';
+
+  @override
+  String get simulLabel => 'SIMUL';
+
+  @override
+  String nbWinsShort(String param) {
+    return '$param W';
+  }
+
+  @override
+  String nbDrawsShort(String param) {
+    return '$param D';
+  }
+
+  @override
+  String nbLossesShort(String param) {
+    return '$param L';
+  }
+
+  @override
+  String nbOngoingShort(String param) {
+    return '$param ongoing';
+  }
+
+  @override
+  String get aboutSimulImageAlt => 'Simul IRL with Bobby Fischer';
+
+  @override
+  String get postEdited => 'edited';
+
+  @override
+  String get deleteTopic => 'Delete topic';
+
+  @override
+  String get deleteTopicConfirm => 'Delete the whole topic with all its replies?';
+
+  @override
+  String get postErased => 'erased';
+
+  @override
+  String xReactedWithY(String param1, String param2) {
+    return '$param1 reacted with $param2';
+  }
+
+  @override
+  String get cannotPostToCategory => 'You cannot post to this category';
+
+  @override
+  String postLengthXToY(String param1, String param2) {
+    return 'A post must have between $param1 and $param2 characters.';
+  }
+
+  @override
+  String get postNoLongerExists => 'Post no longer exists.';
+
+  @override
+  String get notAuthorizedToEditPost => 'You are not authorized to modify this post.';
+
+  @override
+  String get postCannotBeEdited => 'Post can no longer be edited';
+
+  @override
+  String get editWasNotSaved => 'Your edit was not saved:';
+
+  @override
+  String get tooManyRequests => 'Too many requests. Try again later.';
+
+  @override
+  String get failedToDeletePost => 'Failed to delete the post';
+
+  @override
+  String get failedToReact => 'Failed to send forum post reaction';
+
+  @override
+  String get importFailed => 'The game could not be imported, please try again later.';
+
+  @override
+  String get tooManyImports => 'Too many games imported, please try again later.';
+
+  @override
+  String get invalidClock => 'Invalid clock';
+
+  @override
+  String get variantTimeControlUnavailable => 'Can\'t play that time control with this variant';
+
+  @override
+  String get noRatedUnlimited => 'Can\'t create rated unlimited in lobby';
+
+  @override
+  String get invalidHandicap => 'Invalid handicap';
+
+  @override
+  String get chooseColorForHandicap => 'Choose a colour for a handicap game';
+
+  @override
+  String get invalidCharacters => 'Invalid characters';
+
+  @override
+  String get mustNotContainLishogi => 'Must not contain \"lishogi\"';
+
+  @override
+  String get atLeastOneVariant => 'At least one variant';
+
+  @override
+  String get customPositionOneVariant => 'Custom position allowed only with one variant';
+
+  @override
+  String get customPositionInvalid => 'Custom position is not valid';
+
+  @override
+  String get tooManySimuls => 'Too many simuls created, please try again later.';
+
+  @override
+  String get dateMustBeInFuture => 'The date must be set in the future';
+
+  @override
+  String get tooManyTournaments => 'Too many tournaments created, please try again later.';
+
+  @override
+  String get newTeamBattle => 'New Team Battle';
+
+  @override
+  String get entryConditions => 'Entry conditions';
+
+  @override
+  String get askToJoinHelp => 'Players can only join after you approve their request';
+
+  @override
+  String get maxPlayers => 'Max players allowed to join';
+
+  @override
+  String get maxPlayersHelp => 'Cannot be higher than format default';
+
+  @override
+  String get minimumRatedGames => 'Minimum rated games';
+
+  @override
+  String get minimumRating => 'Minimum rating';
+
+  @override
+  String get maximumWeeklyRating => 'Maximum weekly rating';
+
+  @override
+  String get ratedTournamentHelp => 'Games are rated and impact players ratings';
+
+  @override
+  String get tournamentChatHelp => 'Let players discuss in a chat room';
+
+  @override
+  String get positionHelp => 'Paste a valid SFEN to start every game from a given position.';
+
+  @override
+  String positionHelpEditorX(String param) {
+    return 'You can use the $param to generate a SFEN position, then paste it here.';
+  }
+
+  @override
+  String get positionHelpEditorLink => 'board editor';
+
+  @override
+  String get positionHelpEmpty => 'Leave empty to start games from the normal initial position.';
+
+  @override
+  String get leaveEmptyToStartNow => 'Leave empty to start now';
+
+  @override
+  String get tournamentDescriptionHelp => 'Anything special you want to tell the participants? Try to keep it short.';
+
+  @override
+  String get cannotReceiveChallenges => 'You cannot receive challenges from all users';
+
+  @override
+  String get notOrganizedByLishogi => 'This tournament is NOT organized by Lishogi.';
+
+  @override
+  String get notResponsibleForPrizes => 'If it has prizes, Lishogi is NOT responsible for paying them.';
+
+  @override
+  String get tourFinishInFuture => 'Finish date needs to be in the future';
+
+  @override
+  String get tourVariantLocked => 'Can\'t change variant after players have joined';
+
+  @override
+  String get tourClockLocked => 'Can\'t change clock control after players have joined';
+
+  @override
+  String get tourRatedLocked => 'Can\'t change rated mode after players have joined';
+
+  @override
+  String get tourProModeLocked => 'Can\'t change to professional mode after players have joined';
+
+  @override
+  String get tourFormatLocked => 'Can\'t change format after tournament is created';
+
+  @override
+  String get tourCandidatesLocked => 'Can\'t change tournament from \'candidates only\' to open, if candidates list is not empty';
+
+  @override
+  String get tourDurationLocked => 'Can\'t change tournament duration after tournament ends';
+
+  @override
+  String get tourInvalidPosition => 'Invalid starting position';
+
+  @override
+  String get tourInvalidDuration => 'Provide valid duration';
+
+  @override
+  String get tourEndTooEarly => 'End date needs to come at least 20 minutes after start date';
+
+  @override
+  String get tourCannotBeRated => 'Games with this time control cannot be rated';
+
+  @override
+  String get tourNoArenaCorrespondence => 'Cannot have correspondence in arena format';
+
+  @override
+  String get tourDurationTooShort => 'Increase tournament duration, or decrease game clock';
+
+  @override
+  String get tourDurationTooLong => 'Reduce tournament duration';
+
+  @override
+  String get tourTeamBattleArenaOnly => 'Team battle supports only arena format';
+
+  @override
+  String get tourTeamBattleNoCandidates => 'Team battle doesn\'t support candidates only option';
+
+  @override
+  String get tourInvalidMaxPlayers => 'Invalid max players - limit must be less than format default (faq) and greater than 1';
+
+  @override
+  String get tourInvalidRatings => 'Invalid ratings';
+
+  @override
+  String xTournamentStats(String param) {
+    return '$param tournament stats';
+  }
+
+  @override
+  String get rankAvgExplanation => 'The rank avg is a percentage of your ranking. Lower is better.';
+
+  @override
+  String get rankAvgExample => 'For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.';
+
+  @override
+  String averagesAreX(String param) {
+    return 'All averages on this page are $param.';
+  }
+
+  @override
+  String get medians => 'medians';
+
+  @override
+  String get pointsAvg => 'Points avg';
+
+  @override
+  String get pointsSum => 'Points sum';
+
+  @override
+  String get rankAvg => 'Rank avg';
+
+  @override
+  String get totalRow => 'Total';
+
+  @override
+  String xHasNotCreatedTournaments(String param) {
+    return '$param hasn\'t created any tournament yet!';
+  }
+
+  @override
+  String xHasNotPlayedTournaments(String param) {
+    return '$param hasn\'t played in any tournament yet!';
+  }
+
+  @override
+  String xHasNotJoinedTournaments(String param) {
+    return '$param hasn\'t joined any tournament yet!';
+  }
+
+  @override
+  String xUpcomingTournaments(String param) {
+    return '$param upcoming tournaments';
+  }
+
+  @override
+  String gameWithXIsOver(String param) {
+    return 'Your game with $param is over.';
+  }
+
+  @override
+  String xPlayedAMove(String param) {
+    return '$param played a move';
+  }
+
+  @override
+  String get takebackOffer => 'Takeback offer';
+
+  @override
+  String xProposesTakeback(String param) {
+    return '$param proposes a takeback';
+  }
+
+  @override
+  String get drawOffer => 'Draw offer';
+
+  @override
+  String aboutToLoseOnTimeAgainstX(String param) {
+    return 'You are about to lose on time against $param';
+  }
+
+  @override
+  String xChallengesYou(String param) {
+    return '$param challenges you!';
+  }
+
+  @override
+  String xAcceptsYourChallenge(String param) {
+    return '$param accepts your challenge!';
+  }
+
+  @override
+  String get navigateMoveTree => 'Navigate the move tree';
+
+  @override
+  String get analysisOptions => 'Analysis options';
+
+  @override
+  String get toggleLocalAnalysis => 'Toggle local computer analysis';
+
+  @override
+  String get toggleAllAnalysis => 'Toggle all computer analysis';
+
+  @override
+  String get computerArrows => 'Computer arrows';
+
+  @override
+  String get playComputerBestMove => 'Play computer best move';
+
+  @override
+  String get focusChat => 'Focus chat';
+
+  @override
+  String get showHelpDialog => 'Show this help dialog';
+
+  @override
+  String get studyActions => 'Study actions';
+
+  @override
+  String get mouseTricks => 'Mouse tricks';
+
+  @override
+  String cannotImportNotationX(String param) {
+    return 'Cannot import notation - $param';
+  }
+
+  @override
+  String get failedToSavePremoves => 'Failed to save conditional premoves. Reload the page to check the saved ones.';
+
+  @override
+  String get moveAnnotation => 'Move annotation';
+
+  @override
+  String get noEngineSupported => 'No engine supported';
+
+  @override
+  String get cannotAnalysePosition => 'Cannot analyse this position';
+
+  @override
+  String get cloud => 'Cloud';
+
+  @override
+  String fileSizeLimitX(String param) {
+    return 'File size must not exceed ${param}MB.';
+  }
+
+  @override
+  String get onlyJpgAndPng => 'Only JPG and PNG images are allowed.';
+
+  @override
+  String get uploadFailed => 'Upload failed. Please try again.';
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String uploadHintX(String param) {
+    return 'JPG, PNG; Max ${param}MB';
+  }
+
+  @override
+  String get uploadCoverImage => 'Upload cover image';
+
+  @override
+  String get coverImagePreview => 'Cover image preview';
+
+  @override
+  String get removeImage => 'Remove image';
+
+  @override
+  String unknownCommandX(String param) {
+    return 'Unknown command: \"$param\". Type /help for the list of commands';
+  }
+
+  @override
+  String get cliCommands => 'Commands';
+
+  @override
+  String get globalHotkeys => 'Global hotkeys';
+
+  @override
+  String get watchSomeonePlay => 'Watch someone play';
+
+  @override
+  String get challengeSomeone => 'Challenge someone to play';
+
+  @override
+  String get changeBackgroundTheme => 'Change the background theme';
+
+  @override
+  String get watchSomeoneStream => 'Watch someone stream';
+
+  @override
+  String get searchForUser => 'Search for a user';
+
+  @override
+  String get typeACommand => 'Type a command';
+
+  @override
+  String get focusChatInput => 'Focus the chat input';
+
+  @override
+  String get closeModals => 'Close modals like this one';
+
+  @override
+  String get clickToExpand => 'Click to expand';
+
+  @override
+  String get blocking => 'Blocking...';
+
+  @override
+  String get failedToBlock => 'Failed to block';
+
+  @override
+  String get failedToSavePreference => 'Failed to save preference';
+
+  @override
+  String get failedToLoadPage => 'Failed to load the page. Please try again.';
+
+  @override
+  String get fontColor => 'Font:';
+
+  @override
+  String colorNumberX(String param) {
+    return 'Color #$param:';
+  }
+
+  @override
+  String get notSupportedByBrowser => 'Your browser does not support this';
+
+  @override
+  String get helpTranslateLishogi => 'Help translate Lishogi';
+
+  @override
+  String keyboardX(String param) {
+    return 'Keyboard: $param';
+  }
+
+  @override
+  String get imageUrlHint => 'Use https:// or // and fewer than 350 bytes.';
+
+  @override
+  String get currentTournamentRank => 'Current tournament rank';
+
+  @override
+  String get voiceChatRequiresMediaDevices => 'Voice chat requires navigator.mediaDevices';
+
+  @override
+  String get voiceChatOff => 'off';
+
+  @override
+  String get voiceChatConnecting => 'connecting';
+
+  @override
+  String get voiceChatOn => 'on';
+
+  @override
+  String get voiceChatFailed => 'failed';
+
+  @override
+  String get searchTournamentPlayers => 'Search tournament players';
+
+  @override
+  String get tournamentIsStarting => 'Giải đấu đang diễn ra';
+
+  @override
+  String cannotChallengeX(String param) {
+    return 'Cannot challenge player - $param';
+  }
+
+  @override
+  String get tourFull => 'Full';
+
+  @override
+  String get waitingToRejoin => 'Waiting to be able to re-join the tournament';
+
+  @override
+  String get openJoining => 'Open joining';
+
+  @override
+  String get closeJoining => 'Close joining';
+
+  @override
+  String get topGames => 'Các ván đấu hàng đầu';
+
+  @override
+  String maxGamesReachedX(String param) {
+    return 'Maximum number of games reached: $param';
+  }
+
+  @override
+  String currentPerfRating(String param1, String param2) {
+    return 'Current $param1 rating: $param2.';
+  }
+
+  @override
+  String get initialPosition => 'Initial position';
+
+  @override
+  String get tourNotInProgress => 'The tournament is not in progress';
+
+  @override
+  String get arrangementHasGame => 'This pairing already has a game';
+
+  @override
+  String get arrangementPlayerLeft => 'One of the players has left the tournament';
+
+  @override
+  String get failedToCreateChallenge => 'Couldn\'t create the challenge';
 
   @override
   String opponentLeftCounter(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đối thủ đã rời khỏi ván cờ. Bạn có thể tuyên bố thắng cuộc trong $count giây.',
+      other: 'Đối thủ bỏ cuộc. Bạn có thể tuyên bố thắng cuộc trong $count giây.',
     );
     return '$_temp0';
   }
 
   @override
-  String mateInXHalfMoves(int count) {
+  String nbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Chiếu hết trong $count nước',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberBlunders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Sai lầm nghiêm trọng',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberMistakes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Sai lầm',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberInaccuracies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Không chính xác',
+      other: '$count nước',
     );
     return '$_temp0';
   }
@@ -6321,7 +6317,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count kỳ thủ',
+      other: '$count người chơi',
     );
     return '$_temp0';
   }
@@ -6337,21 +6333,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String ratingXOverYGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Hệ số Elo $count sau $param2 ván',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String nbBookmarks(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count đánh dấu',
+      other: '$count Đánh dấu',
     );
     return '$_temp0';
   }
@@ -6377,16 +6363,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String nbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count phút',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String rankIsUpdatedEveryNbMinutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6401,7 +6377,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count câu đố',
+      other: '$count cấu đố',
     );
     return '$_temp0';
   }
@@ -6417,11 +6393,22 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String xGetsNbMoreSeconds(int count, String param1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$param1 gets $count more seconds',
+      one: '$param1 gets $count more second',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String nbRated(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ván xếp hạng',
+      other: '$count có xếp hạng',
     );
     return '$_temp0';
   }
@@ -6461,7 +6448,17 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ván đang chơi',
+      other: '$count đang chơi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbAdjourned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count hoãn',
     );
     return '$_temp0';
   }
@@ -6497,21 +6494,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String nbSimuls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Sự Kiện Đồng Loạt',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String moreThanNbRatedGames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '≥ $count ván xếp hạng',
+      other: '≥ $count ván có xếp hạng',
     );
     return '$_temp0';
   }
@@ -6521,7 +6508,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã chơi ≥ $count ván $param2 xếp hạng',
+      other: '≥ $count ván $param2 xếp hạng',
     );
     return '$_temp0';
   }
@@ -6531,17 +6518,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Bạn cần chơi thêm $count ván $param2 xếp hạng',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String needNbMoreGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Bạn cần chơi thêm $count ván xếp hạng',
+      other: 'Bạn cần chơi $count ván $param2 có xếp hạng',
     );
     return '$_temp0';
   }
@@ -6551,17 +6528,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count ván cờ đã nhập',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbFriendsOnline(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count bạn trực tuyến',
+      other: '$count các ván cờ đã nhập',
     );
     return '$_temp0';
   }
@@ -6581,7 +6548,17 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đang theo dõi $count người',
+      other: '$count đang theo dõi',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playedXTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Đã chơi $count lần',
     );
     return '$_temp0';
   }
@@ -6611,7 +6588,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đang chặn $count thành viên',
+      other: '$count chặn',
     );
     return '$_temp0';
   }
@@ -6627,11 +6604,11 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String nbPerfTypePlayersThisWeek(int count, String param2) {
+  String nbPerfTypePlayersThisMonth(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count người chơi $param2 tuần này.',
+      other: '$count kỳ thủ $param2 tháng này',
     );
     return '$_temp0';
   }
@@ -6651,7 +6628,7 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count giây còn lại để đi nước đầu tiên',
+      other: 'Thời gian còn lại để đi nước đầu tiên: $count',
     );
     return '$_temp0';
   }
@@ -6667,42 +6644,132 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String andSaveNbPremoveLines(int count) {
+  String nbMinutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'và lưu $count nước đi trước',
+      other: '$count phút',
     );
     return '$_temp0';
   }
 
   @override
-  String get stormMoveToStart => 'Đi quân để bắt đầu';
+  String andSaveNbPremoveLines(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'và lưu $count biến đi trước',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get stormYouPlayTheWhitePiecesInAllPuzzles => 'Bạn cầm quân trắng ở tất cả các câu đố';
+  String nbCandidatePlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidate players',
+    );
+    return '$_temp0';
+  }
 
   @override
-  String get stormYouPlayTheBlackPiecesInAllPuzzles => 'Bạn cầm quân đen ở tất cả các câu đố';
+  String nbAcceptedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accepted players',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbOngoingGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ongoing games',
+      one: '$count ongoing game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ratingOverNbGames(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rating over $param2 games',
+      one: '$count rating over $param2 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannedForXMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Banned from playing for $count minutes. Reason: Too many aborts, unplayed games, or rage quits.',
+      one: 'Banned from playing for $count minute. Reason: Too many aborts, unplayed games, or rage quits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xAndNbOthers(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count and $param2 others',
+      one: '$count and $param2 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String userDescription(int count, String param2, String param3) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count played $param2 games since $param3.',
+      one: '$count played $param2 game since $param3.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '$count comment',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get stormMoveToStart => 'Di chuyển quân để bắt đầu';
 
   @override
   String get stormPuzzlesSolved => 'câu đố đã giải';
 
   @override
-  String get stormNewDailyHighscore => 'Điểm cao hàng ngày mới!';
+  String get stormNewDailyHighscore => 'Thành thích hàng ngày mới!';
 
   @override
-  String get stormNewWeeklyHighscore => 'Điểm cao hàng tuần mới!';
+  String get stormNewWeeklyHighscore => 'Thành tích hàng tuần mới!';
 
   @override
-  String get stormNewMonthlyHighscore => 'Điểm cao hàng tháng mới!';
+  String get stormNewMonthlyHighscore => 'Thành tích hàng tháng mới!';
 
   @override
-  String get stormNewAllTimeHighscore => 'Điểm cao mới!';
+  String get stormNewAllTimeHighscore => 'Thành tích mới!';
 
   @override
   String stormPreviousHighscoreWasX(String param) {
-    return 'Điểm cao trước đây là $param';
+    return 'Thành tích trước đây là $param';
   }
 
   @override
@@ -6710,14 +6777,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String stormHighscoreX(String param) {
-    return 'Điểm cao: $param';
+    return 'Thành tích: $param';
   }
 
   @override
   String get stormScore => 'Điểm';
 
   @override
-  String get stormMoves => 'Các nước đi';
+  String get stormMoves => 'Nước đi';
 
   @override
   String get stormAccuracy => 'Độ chính xác';
@@ -6732,115 +6799,68 @@ class AppLocalizationsVi extends AppLocalizations {
   String get stormTimePerMove => 'Thời gian trên mỗi nước đi';
 
   @override
-  String get stormHighestSolved => 'Câu giải được khó nhất';
+  String get stormHighestSolved => 'Câu đố khó nhất đã giải';
 
   @override
-  String get stormPuzzlesPlayed => 'Các thế cờ đã chơi';
+  String get stormPuzzlesPlayed => 'Câu đố đã chơi';
 
   @override
-  String get stormNewRun => 'Chạy lượt mới (phím nhanh: Dấu cách)';
+  String get stormNewRun => 'Chơi lại ( Nhấn nút Space )';
 
   @override
-  String get stormEndRun => 'Kết thúc (phím nhanh: Enter)';
+  String get stormEndRun => 'Kết thúc ( nhấn phím Enter )';
 
   @override
-  String get stormHighscores => 'Điểm cao';
+  String get stormHighscores => 'Thành tích';
 
   @override
-  String get stormViewBestRuns => 'Xem các lần chạy tốt nhất';
+  String get stormViewBestRuns => 'Xem lại lần chơi tốt nhất';
 
   @override
-  String get stormBestRunOfDay => 'Lần chạy tốt nhất của ngày';
+  String get stormBestRunOfDay => 'Lần chơi tốt nhất trong ngày';
 
   @override
-  String get stormRuns => 'Số lần chạy';
+  String get stormRuns => 'Lần chơi';
 
   @override
-  String get stormGetReady => 'Chuẩn bị!';
+  String get stormNoPuzzlesAvailable => 'No puzzles are available right now.';
 
   @override
-  String get stormWaitingForMorePlayers => 'Đang đợi thêm người chơi tham gia...';
+  String get stormAllTime => 'All-time';
 
   @override
-  String get stormRaceComplete => 'Cuộc đua kết thúc!';
+  String get stormFailedPuzzles => 'Failed puzzles';
 
   @override
-  String get stormSpectating => 'Đang xem';
+  String get stormSlowPuzzles => 'Slow puzzles';
 
   @override
-  String get stormJoinTheRace => 'Tham gia cuộc đua!';
+  String get stormThisRunHasExpired => 'This run has expired!';
 
   @override
-  String get stormStartTheRace => 'Bắt đầu cuộc đua';
+  String get stormThisRunWasOpenedInAnotherTab => 'This run was opened in another tab!';
 
   @override
-  String stormYourRankX(String param) {
-    return 'Thứ hạng của bạn: $param';
-  }
+  String get stormRunFromAnotherTabSaved => 'A run from another tab was saved, so this run would not count.';
 
   @override
-  String get stormWaitForRematch => 'Đang đợi đấu lại';
+  String get stormClickToReload => 'Click to reload';
 
   @override
-  String get stormNextRace => 'Cuộc đua kế tiếp';
+  String get stormRunNotSaved => 'This run was not saved.';
 
   @override
-  String get stormJoinRematch => 'Tham gia đấu lại';
+  String get stormRunNotSavedNotVerified => 'This run was not saved: it ended before it could be verified.';
 
   @override
-  String get stormWaitingToStart => 'Đang đợi bắt đầu';
-
-  @override
-  String get stormCreateNewGame => 'Đua thêm ván nữa';
-
-  @override
-  String get stormJoinPublicRace => 'Tham gia một cuộc đua công khai';
-
-  @override
-  String get stormRaceYourFriends => 'Đua với bạn bè của bạn';
-
-  @override
-  String get stormSkip => 'bỏ qua';
-
-  @override
-  String get stormSkipHelp => 'Bạn có thể bỏ qua một nước đi mỗi ván chơi:';
-
-  @override
-  String get stormSkipExplanation => 'Bỏ qua nước đi này để giữ chuỗi của bạn! Chỉ dùng được một lần mỗi cuộc đua.';
-
-  @override
-  String get stormFailedPuzzles => 'Các thế cờ đã giải sai';
-
-  @override
-  String get stormSlowPuzzles => 'Các thế cờ làm chậm';
-
-  @override
-  String get stormSkippedPuzzle => 'Câu đố đã bỏ qua';
-
-  @override
-  String get stormThisWeek => 'Tuần này';
-
-  @override
-  String get stormThisMonth => 'Tháng này';
-
-  @override
-  String get stormAllTime => 'Trước tới nay';
-
-  @override
-  String get stormClickToReload => 'Nhấn để tải lại';
-
-  @override
-  String get stormThisRunHasExpired => 'Lượt đua này đã quá hạn!';
-
-  @override
-  String get stormThisRunWasOpenedInAnotherTab => 'Lượt đua này đang được mở trong một tab khác!';
+  String get stormRunMayNotBeSaved => 'This run may not be saved: the request to the server failed. Check your connection.';
 
   @override
   String stormXRuns(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count lần chơi',
+      other: 'Một lần chơi \n\n$count lần chơi',
     );
     return '$_temp0';
   }
@@ -6850,19 +6870,19 @@ class AppLocalizationsVi extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Đã chơi $count lượt $param2',
+      other: 'Đã chơi một lần trong $param2 \n\nĐã chơi $count lần trong $param2',
     );
     return '$_temp0';
   }
 
   @override
-  String get streamerLichessStreamers => 'Các Streamer của Lichess';
+  String get streamerLishogiStreamers => 'Những Streamer của Lishogi';
 
   @override
   String get studyPrivate => 'Riêng tư';
 
   @override
-  String get studyMyStudies => 'Các nghiên cứu của tôi';
+  String get studyMyStudies => 'Nghiên cứu của tôi';
 
   @override
   String get studyStudiesIContributeTo => 'Các nghiên cứu tôi đóng góp';
@@ -6874,42 +6894,38 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyMyPrivateStudies => 'Nghiên cứu riêng tư của tôi';
 
   @override
-  String get studyMyFavoriteStudies => 'Các nghiên cứu yêu thích của tôi';
-
-  @override
-  String get studyWhatAreStudies => 'Nghiên cứu là gì?';
+  String get studyMyFavoriteStudies => 'Nghiên cứu yêu thích của tôi';
 
   @override
   String get studyAllStudies => 'Tất cả các nghiên cứu';
 
   @override
   String studyStudiesCreatedByX(String param) {
-    return 'Các nghiên cứu được tạo bởi $param';
+    return 'Nghiên cứu được tạo bởi $param';
+  }
+
+  @override
+  String studyStudyByX(String param) {
+    return 'Nghiên cứu cờ shogi của $param';
   }
 
   @override
   String get studyNoneYet => 'Chưa có gì cả.';
 
   @override
-  String get studyHot => 'Thịnh hành';
+  String get studyHot => 'Nổi bật';
 
   @override
-  String get studyDateAddedNewest => 'Ngày được thêm (mới nhất)';
+  String get studyDateAddedNewest => 'Ngày thêm (mới nhất)';
 
   @override
-  String get studyDateAddedOldest => 'Ngày được thêm (cũ nhất)';
+  String get studyDateAddedOldest => 'Ngày thêm (cũ nhất)';
 
   @override
   String get studyRecentlyUpdated => 'Được cập nhật gần đây';
 
   @override
   String get studyMostPopular => 'Phổ biến nhất';
-
-  @override
-  String get studyAlphabetical => 'Theo thứ tự chữ cái';
-
-  @override
-  String get studyRelevant => 'Liên quan';
 
   @override
   String get studyAddNewChapter => 'Thêm một chương mới';
@@ -6921,10 +6937,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyInviteToTheStudy => 'Mời vào nghiên cứu';
 
   @override
-  String get studyPleaseOnlyInvitePeopleYouKnow => 'Vui lòng chỉ mời những người bạn biết và những người tích cực muốn tham gia nghiên cứu này.';
+  String get studyPleaseOnlyInvitePeopleYouKnow => 'Xin chỉ mời những người bạn biết và những người thật sự muốn tham gia nghiên cứu.';
 
   @override
-  String get studySearchByUsername => 'Tìm kiếm theo tên người dùng';
+  String get studySearchByUsername => 'Tìm theo tên người dùng';
 
   @override
   String get studySpectator => 'Khán giả';
@@ -6933,19 +6949,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyContributor => 'Người đóng góp';
 
   @override
-  String get studyRemove => 'Loại bỏ';
+  String get studyKick => 'Đuổi';
 
   @override
   String get studyLeaveTheStudy => 'Rời khỏi nghiên cứu';
 
   @override
-  String get studyYouAreNowAContributor => 'Bây giờ bạn là một người đóng góp';
+  String get studyYouAreNowAContributor => 'Bây giờ bạn là người đóng góp';
 
   @override
-  String get studyYouAreNowASpectator => 'Bây giờ bạn là một khán giả';
+  String get studyYouAreNowASpectator => 'Bây giờ bạn là khán giả';
 
   @override
-  String get studyPgnTags => 'Nhãn PGN';
+  String get studyTags => 'Nhãn';
 
   @override
   String get studyLike => 'Thích';
@@ -6957,7 +6973,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyCommentThisPosition => 'Bình luận về thế cờ này';
 
   @override
-  String get studyCommentThisMove => 'Bình luận về nước cờ này';
+  String get studyCommentThisMove => 'Bình luận về nước đi này';
 
   @override
   String get studyAnnotateWithGlyphs => 'Chú thích bằng dấu';
@@ -6966,10 +6982,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyTheChapterIsTooShortToBeAnalysed => 'Chương này quá ngắn để có thể được phân tích.';
 
   @override
-  String get studyOnlyContributorsCanRequestAnalysis => 'Chỉ những người đóng góp nghiên cứu mới có thể yêu cầu máy tính phân tích.';
+  String get studyOnlyContributorsCanRequestAnalysis => 'Chỉ có những người đóng góp mới có thể yêu cầu máy tính phân tích.';
 
   @override
-  String get studyMakeSureTheChapterIsComplete => 'Hãy chắc chắn chương đã hoàn thành. Bạn chỉ có thể yêu cầu phân tích 1 lần.';
+  String get studyGetAFullComputerAnalysis => 'Nhận một phân tích đầy đủ từ máy tính.';
+
+  @override
+  String get studyMakeSureTheChapterIsComplete => 'Hãy chắc chắn rằng chương đã hoàn thành. Bạn chỉ có thể yêu cầu phân tích 1 lần.';
+
+  @override
+  String get studyAnalysisRequestDeclined => 'The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.';
 
   @override
   String get studyAllSyncMembersRemainOnTheSamePosition => 'Đồng bộ hóa tất cả các thành viên trên cùng một thế cờ';
@@ -6978,16 +7000,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyShareChanges => 'Chia sẻ các thay đổi với khán giả và lưu chúng trên máy chủ';
 
   @override
-  String get studyPlaying => 'Đang chơi';
+  String get studyFirst => 'Trang đầu';
 
   @override
-  String get studyShowResults => 'Kết quả';
+  String get studyPrevious => 'Trang trước';
 
   @override
-  String get studyShowEvalBar => 'Thanh lợi thế';
+  String get studyNext => 'Trang tiếp';
 
   @override
-  String get studyNext => 'Kế tiếp';
+  String get studyLast => 'Trang cuối';
 
   @override
   String get studyShareAndExport => 'Chia sẻ & xuất';
@@ -6996,19 +7018,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyCloneStudy => 'Nhân bản';
 
   @override
-  String get studyStudyPgn => 'PGN nghiên cứu';
+  String get studyChapterKif => 'PGN chương';
 
   @override
-  String get studyChapterPgn => 'PGN chương';
-
-  @override
-  String get studyCopyChapterPgn => 'Sao chép PGN';
-
-  @override
-  String get studyCopyRawChapterPgn => 'Sao chép bản PGN thô';
-
-  @override
-  String get studyDownloadGame => 'Tải về ván cờ';
+  String get studyChapterCsa => 'CSA chương';
 
   @override
   String get studyStudyUrl => 'URL nghiên cứu';
@@ -7017,10 +7030,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyCurrentChapterUrl => 'URL chương hiện tại';
 
   @override
-  String get studyPasteToEmbedChapterInForumOrBlog => 'Bạn có thể dán cái này vào diễn đàn hoặc blog Lichess của mình để nhúng chương này.';
+  String get studyCurrentGameUrl => 'URL ván cờ hiện tại';
 
   @override
-  String get studyStartAtInitialPosition => 'Bắt đầu từ thế cờ ban đầu';
+  String get studyYouCanPasteThisInTheForumToEmbed => 'Bạn có thể dán cái này vào diễn đàn để nhúng';
+
+  @override
+  String get studyStartAtInitialPosition => 'Bắt đầu từ thế trận ban đầu';
 
   @override
   String studyStartAtX(String param) {
@@ -7028,24 +7044,19 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get studyEmbedInYourWebsite => 'Nhúng vào trang web của bạn';
+  String get studyEmbedInYourWebsite => 'Nhúng vào trang web của bạn hoặc blog của bạn';
 
   @override
-  String get studyReadMoreAboutEmbedding => 'Đọc thêm về việc nhúng';
+  String get studyReadMoreAboutEmbedding => 'Đọc thêm về nhúng';
 
   @override
-  String get studyOnlyPublicStudiesCanBeEmbedded => 'Chỉ các nghiên cứu công khai mới được nhúng!';
+  String get studyOnlyPublicStudiesCanBeEmbedded => 'Chỉ có những nghiên cứu công khai mới được nhúng!';
 
   @override
   String get studyOpen => 'Mở';
 
   @override
-  String studyXBroughtToYouByY(String param1, String param2) {
-    return '$param1 được lấy từ $param2';
-  }
-
-  @override
-  String get studyStudyNotFound => 'Không tìm thấy nghiên cứu nào';
+  String get studyStudyNotFound => 'Không tìm thấy nghiên cứu';
 
   @override
   String get studyEditChapter => 'Sửa chương';
@@ -7054,18 +7065,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyNewChapter => 'Chương mới';
 
   @override
-  String studyImportFromChapterX(String param) {
-    return 'Nhập từ chương $param';
-  }
-
-  @override
-  String get studyOrientation => 'Nghiên cứu cho bên';
+  String get studyOrientation => 'Hướng';
 
   @override
   String get studyAnalysisMode => 'Chế độ phân tích';
 
   @override
-  String get studyPinnedChapterComment => 'Đã ghim bình luận chương';
+  String get studyPinnedChapterComment => 'Bình luận về chương được ghim';
 
   @override
   String get studySaveChapter => 'Lưu chương';
@@ -7074,28 +7080,25 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyClearAnnotations => 'Xóa chú thích';
 
   @override
-  String get studyClearVariations => 'Xóa các biến';
-
-  @override
   String get studyDeleteChapter => 'Xóa chương';
 
   @override
-  String get studyDeleteThisChapter => 'Xóa chương này. Sẽ không có cách nào để có thể khôi phục lại!';
+  String get studyDeleteThisChapter => 'Bạn muốn xóa chương này? Không thể khôi phục được đâu!';
 
   @override
-  String get studyClearAllCommentsInThisChapter => 'Xóa tất cả bình luận, dấu chú thích và hình vẽ trong chương này';
+  String get studyClearAllCommentsInThisChapter => 'Xóa tất cả bình luận, dấu và hình vẽ trong chương này?';
 
   @override
   String get studyRightUnderTheBoard => 'Ngay dưới bàn cờ';
 
   @override
-  String get studyNoPinnedComment => 'Không có';
+  String get studyNoPinnedComment => 'Trống';
 
   @override
   String get studyNormalAnalysis => 'Phân tích thường';
 
   @override
-  String get studyHideNextMoves => 'Ẩn các nước tiếp theo';
+  String get studyHideNextMoves => 'Ẩn nước tiếp theo';
 
   @override
   String get studyInteractiveLesson => 'Bài học tương tác';
@@ -7112,7 +7115,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyStartFromInitialPosition => 'Bắt đầu từ thế cờ ban đầu';
 
   @override
-  String get studyEditor => 'Chỉnh sửa bàn cờ';
+  String get studyEditor => 'Trình chỉnh sửa';
 
   @override
   String get studyStartFromCustomPosition => 'Bắt đầu từ thế cờ tùy chỉnh';
@@ -7121,19 +7124,21 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyLoadAGameByUrl => 'Tải ván cờ bằng URL';
 
   @override
-  String get studyLoadAPositionFromFen => 'Tải thế cờ từ chuỗi FEN';
-
-  @override
-  String get studyLoadAGameFromPgn => 'Tải ván cờ từ PGN';
+  String get studyLoadAPositionFromSfen => 'Tải thế cờ từ mã SFEN';
 
   @override
   String get studyAutomatic => 'Tự động';
 
   @override
-  String get studyUrlOfTheGame => 'URL của các ván, một URL mỗi dòng';
+  String get studyUrlOfTheGame => 'URL tới ván đấu, mỗi URL một dòng';
 
   @override
-  String get studyCreateChapter => 'Tạo chương';
+  String studyLoadAGameFromX(String param1) {
+    return 'Tải ván cờ từ $param1';
+  }
+
+  @override
+  String get studyCreateChapter => 'Tạo chương mới';
 
   @override
   String get studyCreateStudy => 'Tạo nghiên cứu';
@@ -7142,7 +7147,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyEditStudy => 'Chỉnh sửa nghiên cứu';
 
   @override
-  String get studyVisibility => 'Khả năng hiển thị';
+  String get studyVisibility => 'Hiển thị';
 
   @override
   String get studyPublic => 'Công khai';
@@ -7169,19 +7174,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyMembers => 'Thành viên';
 
   @override
-  String get studyEveryone => 'Mọi người';
+  String get studyEveryone => 'Tất cả mọi người';
 
   @override
-  String get studyEnableSync => 'Kích hoạt tính năng đồng bộ hóa';
+  String get studyEnableSync => 'Cho phép đồng bộ hóa';
 
   @override
-  String get studyYesKeepEveryoneOnTheSamePosition => 'Có: giữ tất cả mọi người trên 1 thế cờ';
+  String get studyYesKeepEveryoneOnTheSamePosition => 'Có: giữ tất cả mọi người trên một thế cờ';
 
   @override
   String get studyNoLetPeopleBrowseFreely => 'Không: để mọi người tự do xem xét';
-
-  @override
-  String get studyPinnedStudyComment => 'Bình luận nghiên cứu được ghim';
 
   @override
   String get studyStart => 'Bắt đầu';
@@ -7190,554 +7192,303 @@ class AppLocalizationsVi extends AppLocalizations {
   String get studyClearChat => 'Xóa trò chuyện';
 
   @override
-  String get studyDeleteTheStudyChatHistory => 'Xóa lịch sử trò chuyện nghiên cứu? Không thể khôi phục lại!';
+  String get studyDeleteTheStudyChatHistory => 'Xóa lịch sử trò chuyện? Không có cách nào để khôi phục lại!';
 
   @override
   String get studyDeleteStudy => 'Xóa nghiên cứu';
 
   @override
-  String studyConfirmDeleteStudy(String param) {
-    return 'Xóa toàn bộ nghiên cứu? Không có cách nào để khôi phục lại! Nhập tên của nghiên cứu để xác nhận: $param';
-  }
+  String get studyDeleteTheEntireStudy => 'Xóa toàn bộ nghiên cứu? Không thể khôi phục!';
 
   @override
   String get studyWhereDoYouWantToStudyThat => 'Bạn muốn nghiên cứu ở đâu?';
 
   @override
-  String get studyGoodMove => 'Nước cờ tốt';
+  String get studyStudyTopics => 'Chủ đề nghiên cứu';
 
   @override
-  String get studyBrilliantMove => 'Nước đi thiên tài';
-
-  @override
-  String get studyInterestingMove => 'Nước đi hay';
-
-  @override
-  String get studyDubiousMove => 'Nước đi mơ hồ';
-
-  @override
-  String get studyOnlyMove => 'Nước duy nhất';
-
-  @override
-  String get studyZugzwang => 'Zugzwang';
-
-  @override
-  String get studyEqualPosition => 'Thế trận cân bằng';
-
-  @override
-  String get studyUnclearPosition => 'Thế cờ không rõ ràng';
-
-  @override
-  String get studyWhiteIsSlightlyBetter => 'Bên trắng có một chút lợi thế';
-
-  @override
-  String get studyBlackIsSlightlyBetter => 'Bên đen có một chút lợi thế';
-
-  @override
-  String get studyWhiteIsBetter => 'Bên trắng lợi thế hơn';
-
-  @override
-  String get studyBlackIsBetter => 'Bên đen lợi thế hơn';
-
-  @override
-  String get studyWhiteIsWinning => 'Bên trắng đang thắng dần';
-
-  @override
-  String get studyBlackIsWinning => 'Bên đen đang thắng dần';
-
-  @override
-  String get studyNovelty => 'Mới lạ';
-
-  @override
-  String get studyDevelopment => 'Phát triển';
-
-  @override
-  String get studyInitiative => 'Chủ động';
-
-  @override
-  String get studyAttack => 'Tấn công';
-
-  @override
-  String get studyCounterplay => 'Phản công';
-
-  @override
-  String get studyTimeTrouble => 'Sắp hết thời gian';
-
-  @override
-  String get studyWithCompensation => 'Có bù đắp';
-
-  @override
-  String get studyWithTheIdea => 'Với ý tưởng';
-
-  @override
-  String get studyNextChapter => 'Chương tiếp theo';
-
-  @override
-  String get studyPrevChapter => 'Chương trước';
-
-  @override
-  String get studyStudyActions => 'Các thao tác trong nghiên cứu';
-
-  @override
-  String get studyTopics => 'Chủ đề';
+  String get studyTopicsDescription => 'Chủ đề để tổ chức nghiên cứu của bạn với';
 
   @override
   String get studyMyTopics => 'Chủ đề của tôi';
 
   @override
-  String get studyPopularTopics => 'Chủ đề phổ biến';
+  String get studyPopularTopics => 'Những chủ đề phổ biến';
 
   @override
   String get studyManageTopics => 'Quản lý chủ đề';
 
   @override
-  String get studyBack => 'Quay Lại';
+  String get studyStartTag => 'Bắt đầu';
 
   @override
-  String get studyPlayAgain => 'Chơi lại';
+  String get studyEndTag => 'Kết thúc';
 
   @override
-  String get studyWhatWouldYouPlay => 'Bạn sẽ làm gì ở thế cờ này?';
+  String get studySiteTag => 'Trang';
 
   @override
-  String get studyYouCompletedThisLesson => 'Chúc mừng! Bạn đã hoàn thành bài học này.';
+  String get studyEventTag => 'Sự kiện';
 
   @override
-  String studyPerPage(String param) {
-    return '$param mỗi trang';
+  String get studyTimeControlTag => 'Điều khiển thời gian';
+
+  @override
+  String studyXTeamTag(String param) {
+    return 'Đội $param';
   }
 
   @override
-  String get studyGetTheTour => 'Cần giúp đỡ? Khám phá nào!';
+  String get studyOpeningTag => 'Khai cuộc';
 
   @override
-  String get studyWelcomeToLichessStudyTitle => 'Chào mừng đến với Lichess Study!';
+  String get studyProblemNameTag => 'Tên vấn đề';
 
   @override
-  String get studyWelcomeToLichessStudyText => 'Đây là một bàn cờ phân tích được chia sẻ.<br><br>Sử dụng nó để phân tích và chú thích các ván đấu,<br>thảo luận về các thế cờ với bạn bè, <br>và tất nhiên cho các bài học cờ vua!<br><br>Đây là một công cụ mạnh mẽ. Hãy dành một chút thời gian để xem nó hoạt động như thế nào.';
+  String get studyProblemIdTag => 'ID vấn đề';
 
   @override
-  String get studySharedAndSaveTitle => 'Đã lưu và chia sẻ';
+  String get studyDateOfPublicationTag => 'Ngày công bố';
 
   @override
-  String get studySharedAndSavedText => 'Các thành viên khác có thể thấy các nước đi của bạn trong thời gian thực!<br>Ngoài ra, mọi thứ được lưu mãi mãi.';
+  String get studyComposerTag => 'Tác giả';
 
   @override
-  String get studyStudyMembersTitle => 'Thành viên nghiên cứu';
+  String get studyPublicationTag => 'Xuất bản';
 
   @override
-  String studyStudyMembersText(String param1, String param2) {
-    return '$param1 Khán giả có thể xem nghiên cứu và nói chuyện trong cuộc trò chuyện.<br><br>${param2}Người đóng góp có thể thực hiện các nước cờ và cập nhật nghiên cứu.';
+  String get studyCollectionTag => 'Bộ sưu tập';
+
+  @override
+  String get studyLengthTag => 'Độ dài';
+
+  @override
+  String get studyPrizeTag => 'Phần thưởng';
+
+  @override
+  String get studyInitHelp => 'Giúp người chơi tìm nước đi ban đầu, với một bình luận.';
+
+  @override
+  String get studyIntroGamebook => 'Giới thiệu khai cuộc ván cờ với một bình luận';
+
+  @override
+  String get studyPutFirstMove => 'Đặt nước đi đầu tiên của đối thủ trên bàn cờ.';
+
+  @override
+  String get studyExplainMove => 'Giải thích nước đi của đối thủ và giúp người chơi tìm nước đi tiếp theo, kèm theo nhận xét.';
+
+  @override
+  String get studyReflectOnMove => 'Bạn có thể phản ánh về nước đi chính xác của người chơi, với một nhận xét; hoặc bỏ trống để nhảy ngay sang nước đi tiếp theo.';
+
+  @override
+  String get studyVariationMoves => 'Thêm các động tác biến thể để giải thích tại sao các động tác cụ thể khác lại sai.';
+
+  @override
+  String get studyExplainWrongMove => 'Giải thích lý do tại sao di chuyển này là sai trong một bình luận';
+
+  @override
+  String get studyOrPromote => 'Hoặc khuyến khích nó như là dòng chính nếu đó là bước đi đúng đắn.';
+
+  @override
+  String get studyOtherMove => 'Khi thực hiện bất kỳ nước đi sai nào khác:';
+
+  @override
+  String get studyExplainAllWrong => 'Giải thích tại sao tất cả các nước đi khác đều sai';
+
+  @override
+  String get studyHintOnDemand => 'Gợi ý tùy chọn, theo yêu cầu cho người chơi:';
+
+  @override
+  String get studyPlayerTip => 'Cho người chơi một mẹo để họ có thể tìm ra nước đi phù hợp';
+
+  @override
+  String get studyPlayQuestion => 'Bạn sẽ làm gì ở thế cờ này?';
+
+  @override
+  String get studyInterestingMove => 'Interesting move';
+
+  @override
+  String get studyDubiousMove => 'Dubious move';
+
+  @override
+  String get studyOnlyMove => 'Only move';
+
+  @override
+  String get studyZugzwang => 'Zugzwang';
+
+  @override
+  String get studyEqualPosition => 'Equal position';
+
+  @override
+  String get studyUnclearPosition => 'Unclear position';
+
+  @override
+  String studyXIsSlightlyBetter(String param) {
+    return '$param is slightly better';
   }
 
   @override
-  String studyAddMembersText(String param) {
-    return 'Nhấp vào nút $param.<br>Sau đó, quyết định ai có thể đóng góp hay không.';
+  String studyXIsBetter(String param) {
+    return '$param is better';
   }
 
   @override
-  String get studyStudyChaptersTitle => 'Các chương nghiên cứu';
-
-  @override
-  String get studyStudyChaptersText => 'Một nghiên cứu có thể chứa vài chương.<br>Mỗi chương có một thế cờ ban đầu và nhánh nước đi riêng biệt.';
-
-  @override
-  String get studyCommentPositionTitle => 'Bình luận về một thế cờ';
-
-  @override
-  String studyCommentPositionText(String param) {
-    return 'Nhấp vào nút $param hoặc nhấp chuột phải vào danh sách nước cờ ở bên phải.<br>Nhận xét được chia sẻ và lưu.';
+  String studyXIsWinning(String param) {
+    return '$param is winning';
   }
 
   @override
-  String get studyAnnotatePositionTitle => 'Chú thích một thế cờ';
+  String get studyNovelty => 'Novelty';
 
   @override
-  String get studyAnnotatePositionText => 'Nhấp vào nút !? hoặc nhấp chuột phải vào danh sách nước đi ở bên phải.<br>Dấu chú thích được chia sẻ và lưu.';
+  String get studyDevelopment => 'Development';
 
   @override
-  String get studyConclusionTitle => 'Cảm ơn bạn đã dành thời gian';
+  String get studyInitiative => 'Initiative';
 
   @override
-  String get studyConclusionText => 'Bạn có thể tìm <a href=\'/study/mine/hot\'>nghiên cứu trước đó</a>từ trang hồ sơ của bạn.<br>Ngoài ra còn có một <a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'>bài blog về các nghiên cứu</a>.<br>Những người thành thạo có thể nhập \"?\" để xem các phím tắt.<br>Chúc vui vẻ!';
+  String get studyAttack => 'Attack';
 
   @override
-  String get studyCreateChapterTitle => 'Hãy tạo một chương nghiên cứu';
+  String get studyCounterplay => 'Counterplay';
 
   @override
-  String get studyCreateChapterText => 'Một nghiên cứu có thể có vài chương.<br>Mỗi chương có một cây nước cờ riêng biệt,<br>và có thể được tạo ra theo nhiều cách khác nhau.';
+  String get studyTimeTrouble => 'Time trouble';
 
   @override
-  String get studyFromInitialPositionTitle => 'Từ thế cờ ban đầu';
+  String get studyWithCompensation => 'With compensation';
 
   @override
-  String get studyFromInitialPositionText => 'Chỉ là một bàn cờ được thiết lập cho một ván cờ mới.<br>Phù hợp để khám phá khai cuộc.';
+  String get studyWithTheIdea => 'With the idea';
 
   @override
-  String get studyCustomPositionTitle => 'Thế cờ tùy chỉnh';
+  String studyXStudy(String param) {
+    return '$param\'s study';
+  }
 
   @override
-  String get studyCustomPositionText => 'Thiết lập bàn cờ theo cách của bạn.<br>phù hợp để khám phá cờ tàn, tàn cuộc.';
+  String get studyPrivateStudyNoAccess => 'Sorry! This study is private, you cannot access it.';
 
   @override
-  String get studyLoadGameFromTheWebTitle => 'Tải ván đấu từ trang web';
+  String get studyCloneCreatesPrivate => 'This will create a new private study with the same chapters.';
 
   @override
-  String get studyLoadGameFromTheWebText => 'Dán URL ván cờ<br>(ví dụ: lichess.org/game/7fHvU0XI)<br>để tải các nước đi của ván cờ trong chương.';
+  String get studyCloneOwner => 'You will be the owner of that new study.';
 
   @override
-  String get studyFromFenStringTitle => 'Từ một chuỗi FEN';
+  String get studyCloneSeparate => 'The two studies can be updated separately.';
 
   @override
-  String get studyFromFenStringText => 'Dán một thế cờ ở định dạng FEN<br><i>4K3/4RB2/8/7P/8/5Q2/1PP5/1K6 W</i><br>để bắt đầu chương từ một thế cờ.';
+  String get studyCloneDeleting => 'Deleting one study will not delete the other study.';
 
   @override
-  String get studyFromPgnGameTitle => 'Từ một PGN của ván cờ';
+  String get studyCloneTheStudy => 'Clone the study';
 
   @override
-  String get studyFromPgnGameText => 'Dán một ván cờ ở định dạng PGN.<br>Để tải các nước cờ, nhận xét và các biến trong chương.';
+  String get studySelectMoveToComment => 'Select a move to comment';
 
   @override
-  String get studyVariantsAreSupportedTitle => 'Nghiên cứu hỗ trợ các biến thể';
+  String get studyPressRecToComment => 'Press REC to comment moves';
 
   @override
-  String get studyVariantsAreSupportedText => 'Có, bạn có thể nghiên cứu Crazyhouse<br>và tất cả các biến thể của Lichess!';
+  String get studyOnlyMembersCanComment => 'Only the study members can comment on moves';
 
   @override
-  String get studyChapterConclusionText => 'Các chương được lưu mãi mãi.<br>Hãy vui vẻ tổ chức nội dung cờ vua của bạn!';
+  String get studyPressRecToAnnotate => 'Press REC to annotate moves';
 
   @override
-  String get studyDoubleDefeat => 'Đôi bại';
+  String get studySelectMoveToAnnotate => 'Select a move to annotate';
 
   @override
-  String get studyBlackDefeatWhiteCanNotWin => 'Bên Đen thua, nhưng bên Trắng không thể thắng';
+  String get studyDeletePinnedComment => 'Delete permanent description?';
 
   @override
-  String get studyWhiteDefeatBlackCanNotWin => 'Bên Trắng thua, nhưng bên Đen không thể thắng';
+  String get studyAnalysisDisabled => 'You disabled computer analysis.';
 
   @override
-  String get studyAnalysisEditor => 'Thiết lập trình phân tích';
+  String studyChapterLimitX(String param) {
+    return 'You have reached the limit of $param chapters per study. Please create a new study.';
+  }
 
   @override
-  String get studyClearLocal => 'Xóa phân tích cục bộ?';
+  String studyDeleteCommentOfX(String param) {
+    return 'Delete $param\'s comment?';
+  }
 
   @override
-  String get studyClearPublished => 'Xóa phân tích đã được công bố?';
+  String studyXOnY(String param1, String param2) {
+    return '$param1 on $param2';
+  }
 
   @override
-  String get studyRequestAServerAnalysis => 'Yêu cầu máy chủ phân tích';
+  String get studyOnlyOwnerCanInvite => 'Only the study owner or study creators can invite';
 
   @override
-  String get studyAnalyzeOnYourDevice => 'Phân tích trên thiết bị của bạn';
+  String studyMaxMembersX(String param) {
+    return 'Max study members reached: $param';
+  }
 
   @override
-  String get studySearchChapters => 'Tìm chương';
+  String get studyNoSuchUser => 'No such user';
 
   @override
-  String get studySearchGames => 'Tìm ván cờ';
+  String get studyAlreadyMember => 'Already a member';
+
+  @override
+  String get studyUserDoesNotWantToJoin => 'This user does not want to join';
+
+  @override
+  String get studyNoStudyInvitations => 'This user doesn\'t accept study invitations';
+
+  @override
+  String get studyOnlyFriendsInvitations => 'This user only accepts study invitations from friends';
+
+  @override
+  String get studyCannotInviteYourself => 'You can\'t invite yourself';
+
+  @override
+  String get studyGameNotFinished => 'The game doesn\'t exist or isn\'t finished yet';
+
+  @override
+  String get studyGameNotFinishedOrNotPlayer => 'The game doesn\'t exist, isn\'t finished yet or you are not a player in it';
 
   @override
   String studyNbChapters(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Chương',
+      other: '$count chương',
     );
     return '$_temp0';
   }
 
   @override
-  String studyNbGames(int count) {
+  String teamBattleOfXTeamsYLeaders(String param1, String param2) {
+    return 'Battle of $param1 teams and $param2 leaders';
+  }
+
+  @override
+  String get teamPickYourTeam => 'Pick your team';
+
+  @override
+  String get teamWhichTeam => 'Which team will you represent in this battle?';
+
+  @override
+  String teamNbMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count Ván cờ',
+      other: '$count thành viên',
     );
     return '$_temp0';
   }
 
   @override
-  String studyNbMembers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Thành viên',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String studyPasteYourPgnTextHereUpToNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Dán các ván đấu dưới dạng văn bản PGN vào đây. Mỗi ván cờ sẽ tạo thành một chương mới. Bài học có thể có tối đa $count chương.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get teamTeam => 'Đội';
-
-  @override
-  String get teamTeamUpdates => 'Tin cập nhật của đội';
-
-  @override
-  String get teamIncorrectEntryCode => 'Mã không chính xác.';
-
-  @override
-  String teamBattleOfNbTeams(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Trận chiến giữa $count đội',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String teamNbLeadersPerTeam(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'mỗi đội lấy $count người dẫn đầu',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get tfaTwoFactorAuth => 'Xác thực 2 bước';
+  String get tfaTwoFactorAuth => 'Xác thực hai yếu tố';
 
   @override
   String get tfaAuthenticationCode => 'Mã xác thực';
 
   @override
-  String get tfaOpenTwoFactorApp => 'Mở ứng dụng xác minh 2 bước trên thiết bị của bạn để xem mã xác minh của bạn và xác nhận danh tính.';
-
-  @override
-  String get timeagoJustNow => 'vừa mới đây';
-
-  @override
-  String get timeagoRightNow => 'ngay bây giờ';
-
-  @override
-  String get timeagoCompleted => 'đã hoàn thành';
-
-  @override
-  String timeagoInNbSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'trong $count giây',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'trong $count phút',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'trong $count giờ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'trong $count ngày',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'trong $count tuần',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'trong $count tháng',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'trong $count năm',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count phút trước',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count giờ trước',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ngày trước',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbWeeksAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tuần trước',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMonthsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tháng trước',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbYearsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count năm trước',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'còn $count phút',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'còn $count giờ',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ublogCommunity => 'Cộng đồng';
-
-  @override
-  String ublogXBlog(String param) {
-    return 'Bài viết của $param';
-  }
-
-  @override
-  String get variantStandard => 'Tiêu chuẩn';
-
-  @override
-  String get variantStandardTitle => 'Luật cờ vua tiêu chuẩn (FIDE)';
-
-  @override
-  String get variantChess960 => 'Chess960';
-
-  @override
-  String get variantChess960Title => 'Vị trí bắt đầu của các quân cờ hàng 1 và  8 được sắp xếp ngẫu nhiên.';
-
-  @override
-  String get variantKingOfTheHill => 'Vua lên đồi';
-
-  @override
-  String get variantKingOfTheHillTitle => 'Mang quân Vua của bạn vào 4 ô trung tâm để chiến thắng.';
-
-  @override
-  String get variantThreeCheck => '3 lần chiếu tướng';
-
-  @override
-  String get variantThreeCheckTitle => 'Chiếu vua đối thủ 3 lần để giành chiến thắng.';
-
-  @override
-  String get variantAntichess => 'Phản cờ vua';
-
-  @override
-  String get variantAntichessTitle => 'Để mất toàn bộ quân cờ của bạn (bao gồm cả vua hoặc làm bị hết nước đi) để chiến thắng.';
-
-  @override
-  String get variantAtomic => 'Cờ nguyên tử';
-
-  @override
-  String get variantAtomicTitle => 'Cho nổ vua đối phương để giành chiến thắng.';
-
-  @override
-  String get variantHorde => 'Đội quân tốt';
-
-  @override
-  String get variantHordeTitle => 'Một bên có số lượng quân tốt lớn, bên kia chỉ có đội quân bình thường.';
-
-  @override
-  String get variantRacingKings => 'Vua chạy đua';
-
-  @override
-  String get variantRacingKingsTitle => 'Đưa vua của bạn sang phía bên kia của bàn cờ để giành chiến thắng.';
-
-  @override
-  String get variantCrazyhouse => 'Cờ đặt quân';
-
-  @override
-  String get variantCrazyhouseTitle => 'Các quân cờ bắt được có thể được thả lại vào bàn cờ thay vì chỉ di chuyển một quân cờ.';
-
-  @override
-  String get variantFromPosition => 'Từ thế cờ';
-
-  @override
-  String get variantFromPositionTitle => 'Cờ tiêu chuẩn từ một thế trận tùy chỉnh';
+  String get tfaOpenAppToViewCode => 'Open the two-factor authentication app on your device to view your authentication code and verify your identity.';
 }

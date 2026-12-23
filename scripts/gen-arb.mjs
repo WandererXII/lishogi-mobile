@@ -2,7 +2,7 @@
 
 import { readFileSync, writeFileSync, existsSync } from 'fs'
 import { readdir, unlink } from 'node:fs/promises';
-import colors from 'colors/safe.js'
+import { styleText } from 'node:util'
 import { parseStringPromise } from 'xml2js'
 import { dirname, basename, extname, join } from 'path'
 import { fileURLToPath } from 'url'
@@ -18,21 +18,19 @@ const translationPath = `${__dirname}/../translation/dest`
 const modules = [
   // mobile is the only module managed by this project (of which we can edit the source)
   'mobile',
-  // below are modules from lichess/lila
+  // below are modules from lishogi
   'activity',
   'arena',
-  'broadcast',
-  'challenge',
+  'coach',
   'contact',
   'coordinates',
   'learn',
   'patron',
   'perfStat',
-  'practice',
+  'pieces',
   'preferences',
   'puzzle',
   'puzzleTheme',
-  'recap',
   'search',
   'settings',
   'site',
@@ -41,51 +39,49 @@ const modules = [
   'study',
   'team',
   'tfa',
-  'timeago',
-  'ublog',
-  'variant',
 ]
 
 // list of keys (per module) to include in the ARB file
 // If a module is not listed here, all keys will be included
 const whiteLists = {
-  'ublog': ['community', 'xBlog'],
-  'patron': ['donate', 'lichessPatron', 'becomePatron'],
-  'contact': ['contact', 'contactLichess'],
-  'recap': ['recapReady', 'awaitQuestion'],
-  'search': ['search'],
-  'streamer': ['lichessStreamers'],
-  'team': ['nbLeadersPerTeam', 'battleOfNbTeams', 'incorrectEntryCode', 'team', 'teamUpdates'],
-  'tfa': ['twoFactorAuth', 'authenticationCode', 'openTwoFactorApp'],
-  'variant': [
-    'standard',
-    'standardTitle',
-    'chess960',
-    'chess960Title',
-    'kingOfTheHill',
-    'kingOfTheHillTitle',
-    'threeCheck',
-    'threeCheckTitle',
-    'antichess',
-    'antichessTitle',
-    'atomic',
-    'atomicTitle',
-    'horde',
-    'hordeTitle',
-    'racingKings',
-    'racingKingsTitle',
-    'crazyhouse',
-    'crazyhouseTitle',
-    'fromPosition',
-    'fromPositionTitle',
+  'coach': ['alphabetical'],
+  'contact': ['contact', 'contactLishogi'],
+  'patron': ['donate', 'lishogiPatron', 'becomePatron'],
+  'pieces': [
+    'pawn',
+    'lance',
+    'knight',
+    'silver',
+    'gold',
+    'bishop',
+    'rook',
+    'king',
+    'tokin',
+    'promotedlance',
+    'promotedknight',
+    'promotedsilver',
+    'horse',
+    'dragon',
   ],
+  'search': ['search'],
+  'streamer': ['lishogiStreamers'],
+  'team': ['battleOfXTeamsYLeaders', 'nbMembers', 'pickYourTeam', 'whichTeam'],
+  'tfa': ['twoFactorAuth', 'authenticationCode', 'openAppToViewCode'],
 }
 
 // list of keys (per module) to exclude from the ARB file
-// Used when a module key would collide with an existing key once prefixed
+// Used when a module key cannot be a getter in Dart, or would collide with another one once prefixed
 const blackLists = {
+  // a reserved word
+  'site': ['default'],
   // `learn.menu` would become `learnMenu`, overwriting `site.learnMenu`
   'learn': ['menu'],
+}
+
+// The number that selects the form of a plural is its first argument, except in these ones.
+const pluralArguments = {
+  'activityRankedInTournament': 3,
+  'xGetsNbMoreSeconds': 2,
 }
 
 // Order of locales with variants matters: the fallback must always be first
@@ -94,39 +90,26 @@ const blackLists = {
 const locales = [
   'af-ZA',
   'ar-SA',
-  'az-AZ',
   'be-BY',
-  'bg-BG',
-  'bn-BD',
-  'bs-BA',
   'ca-ES',
   'cs-CZ',
   'da-DK',
   'de-DE',
   'el-GR',
   'en-US',
-  'eo-AA',
   'es-ES',
-  'et-EE',
-  'eu-ES',
   'fa-IR',
   'fi-FI',
   'fr-FR',
   'gl-ES',
-  'gsw-CH',
   'he-IL',
   'hi-IN',
-  'hr-HR',
   'hu-HU',
-  'hy-AM',
   'id-ID',
   'it-IT',
   'ja-JP',
-  'kk-KZ',
   'ko-KR',
   'lt-LT',
-  'lv-LV',
-  'mk-MK',
   'nb-NO',
   'nl-NL',
   'pl-PL',
@@ -134,30 +117,30 @@ const locales = [
   'pt-BR',
   'ro-RO',
   'ru-RU',
-  'sk-SK',
-  'sl-SI',
-  'sq-AL',
   'sr-SP',
   'sv-SE',
+  'th-TH',
+  'tl-PH',
   'tr-TR',
   'uk-UA',
-  'uz-UZ',
   'vi-VN',
   'zh-CN',
   'zh-TW',
 ]
 
 async function main() {
-  await generateTemplateARB()
+  const template = await generateTemplateARB()
 
-  await generateTranslationARB()
+  await generateTranslationARB(template)
 }
 
 main()
 
 // --
 
-async function generateTranslationARB() {
+// The files of lishogi can still have translations of keys that were removed from the source: only
+// the keys of the template are written.
+async function generateTranslationARB(template) {
   // load all translations into a single object
   const translations = {}
   for (const module of modules) {
@@ -167,7 +150,7 @@ async function generateTranslationARB() {
         const trans = transformTranslations(xml[locale], locale, module)
         translations[locale] = {
           ...translations[locale],
-          ...trans
+          ...Object.fromEntries(Object.entries(trans).filter(([key]) => key in template))
         }
       } catch (e) {
         console.error(e)
@@ -198,14 +181,14 @@ async function generateTranslationARB() {
       }
     } catch (e) {
       console.error(e)
-      console.error(colors.red(`Could not write translations for ${colors.bold(locale)}, skipping...`))
+      console.error(styleText('red', `Could not write translations for ${styleText('bold', locale)}, skipping...`))
     }
   })
 }
 
 async function generateTemplateARB() {
   // load en-GB and make ARB template file
-  console.log(colors.blue('Writing template file...'))
+  console.log(styleText('blue', 'Writing template file...'))
   const template = {}
   for (const module of modules) {
     const xml = await loadXml(['en-GB'], module)
@@ -218,7 +201,8 @@ async function generateTemplateARB() {
     }
   }
   writeTranslations(`${destDir}/app_en.arb`, template['en-GB']);
-  console.log(colors.green('   Template file successfully written.'))
+  console.log(styleText('green', '   Template file successfully written.'))
+  return template['en-GB']
 }
 
 function loadTranslations(module, locale) {
@@ -232,9 +216,10 @@ function loadTranslations(module, locale) {
     )
 }
 
-// in lila strings a percent sign is escaped with a double percent sign
+// In lila strings a percent sign is escaped with a double percent sign.
+// Braces are removed: ARB messages reserve them for placeholders.
 function unescape(str) {
-  return str.replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\'/g, '\'').replace(/%%/g, '%')
+  return str.replace(/[{}]/g, '').replace(/\\n/g, '\n').replace(/\\"/g, '"').replace(/\\'/g, '\'').replace(/%%/g, '%')
 }
 
 function fixKey(str, module) {
@@ -311,32 +296,19 @@ function transformTranslations(data, locale, module, makeTemplate = false) {
     const placeholders = {
       count: { type: 'int' }
     };
+    const transKey = fixKey(plural.$.name, module)
+    const countIndex = pluralArguments[transKey] ?? 1
     let pluralString = '{count, plural,'
 
     plural.item.forEach((child) => {
-      const string = unescape(child._);
-      let transformedString;
-      if (RegExp('%s', 'g').test(string)) {
-        transformedString = string.replace(/%s/g, '{count}')
-      } else if (/%\d\$s/.test(string)) {
-        transformedString = string.replace(/%1\$s/g, '{count}')
-        const regexp = /%(\d)\$s/g
-        let result
-        const params = []
-        while ((result = regexp.exec(string)) !== null) {
-          if (result[1] == '1') continue;
-          const param = `param${result[1]}`
-          params.push(param)
-          transformedString = transformedString.replace(result[0], `{${param}}`)
-        }
-        if (makeTemplate) {
-          for (const param of params) {
-            placeholders[param] = { type: 'String' }
-          }
-        }
-      } else {
-        transformedString = string;
-      }
+      const transformedString = unescape(child._)
+        .replace(/%s/g, '{count}')
+        .replace(/%(\d)\$s/g, (_, index) => {
+          if (Number(index) === countIndex) return '{count}'
+          const param = `param${index}`
+          placeholders[param] = { type: 'String' }
+          return `{${param}}`
+        })
       const quantity = child.$.quantity === 'zero' ? '=0' :
         child.$.quantity === 'one' ? '=1' :
           child.$.quantity === 'two' ? '=2' :
@@ -344,7 +316,6 @@ function transformTranslations(data, locale, module, makeTemplate = false) {
       pluralString += ` ${quantity}{${transformedString}}`
     })
     pluralString += '}'
-    const transKey = fixKey(plural.$.name, module)
     transformed[transKey] = pluralString
     if (makeTemplate) {
       transformed[`@${transKey}`] = { placeholders }
@@ -355,18 +326,20 @@ function transformTranslations(data, locale, module, makeTemplate = false) {
 }
 
 function writeTranslations(where, data) {
-  console.log(colors.blue(`Writing to ${where}`))
+  console.log(styleText('blue', `Writing to ${where}`))
   writeFileSync(where, JSON.stringify(data, null, 2))
 }
 
 async function loadXml(localesToLoad, module) {
   const sectionXml = {}
   for (const locale of localesToLoad) {
-    console.log(colors.blue(`Loading translations for ${colors.bold(locale)}...`))
+    console.log(styleText('blue', `Loading translations for ${styleText('bold', locale)}...`))
     try {
       sectionXml[locale] = await loadTranslations(module, locale)
-    } catch (_) {
-      console.warn(colors.yellow(`Could not load ${module} translations for locale: ${locale}`))
+    } catch (error) {
+      // A translation may be missing, but not the source, nor may a file be malformed.
+      if (locale === 'en-GB' || error.code !== 'ENOENT') throw error
+      console.warn(styleText('yellow', `Could not load ${module} translations for locale: ${locale}`))
     }
   }
   return sectionXml

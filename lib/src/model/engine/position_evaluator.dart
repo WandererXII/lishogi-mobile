@@ -1,31 +1,26 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/widgets.dart' show AppLifecycleListener, AppLifecycleState, WidgetsBinding;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/engine.dart';
 import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
 import 'package:lichess_mobile/src/model/engine/engine_factory.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_providers.dart';
-import 'package:lichess_mobile/src/model/engine/engine_slot.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
-import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine_repository.dart';
+import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart'
+    show kAvailableEngineSearchTimes;
 import 'package:lichess_mobile/src/model/engine/work.dart';
 import 'package:lichess_mobile/src/model/ui_events.dart';
-import 'package:lichess_mobile/src/service/weights_service.dart';
 import 'package:logging/logging.dart';
-import 'package:multistockfish/multistockfish.dart';
 
 final _logger = Logger('PositionEvaluator');
 
@@ -50,7 +45,7 @@ const _kUserNotificationThrottle = Duration(seconds: 10);
 
 /// The message shown to the user when the engine is gone for good.
 const _kUnrecoverableEngineMessage =
-    'The chess engine stopped responding. Please restart the app to use it again.';
+    'The engine stopped responding. Please restart the app to use it again.';
 
 /// The evaluator for one [EvaluationContext] — one game, study, puzzle or offline game.
 ///
@@ -62,39 +57,6 @@ final positionEvaluatorProvider = NotifierProvider.autoDispose
       PositionEvaluator.new,
       name: 'PositionEvaluatorProvider',
     );
-
-/// The flavor the evaluator will use for [variant], played from [position].
-///
-/// [enginePref] if given, else the user's preference, except where only Fairy-Stockfish will do:
-/// the variants Stockfish does not know how to play, and the positions it refuses to accept the
-/// material of (see [hasNonStandardMaterial]). Read when the work starts rather than carried on it,
-/// so that changing the preference is picked up by the next evaluation wherever it comes from.
-StockfishFlavor evaluatorFlavorFor(
-  Ref ref,
-  Variant variant,
-  Position position, {
-  ChessEnginePref? enginePref,
-}) => officialStockfishVariants.contains(variant) && !hasNonStandardMaterial(position)
-    ? (enginePref ?? ref.read(engineEvaluationPreferencesProvider).enginePref).flavor
-    : StockfishFlavor.variant;
-
-/// The engine the evaluator will run [variant] on, played from [position].
-///
-/// The slot rather than the [EngineSpec] because resolving a spec is asynchronous — it depends on
-/// whether the NNUE file is on disk — while the caller needs the answer now, in order to build a
-/// search request. What it is asked is whether some other role shares the evaluator's engine, and
-/// the slot settles that: the `latestNoNNUE` → `light` fallback can make this name the wrong
-/// Stockfish, but only a variant or an unplayable material ever resolves to Fairy.
-EngineSlot evaluatorEngineSlotFor(
-  Ref ref,
-  Variant variant,
-  Position position, {
-  ChessEnginePref? enginePref,
-}) => switch (evaluatorFlavorFor(ref, variant, position, enginePref: enginePref)) {
-  StockfishFlavor.variant => EngineSlot.fairy,
-  StockfishFlavor.light => EngineSlot.sfLight,
-  StockfishFlavor.latestNoNNUE => EngineSlot.sfLatest,
-};
 
 /// Evaluates positions for analysis.
 ///
@@ -108,13 +70,7 @@ class PositionEvaluator(
   final EvaluationContext context,
 ) extends Notifier<EngineEvaluationState> {
   /// What the UI sees before anything has been asked of the engine.
-  static const defaultState = (
-    engine: null,
-    engineSpec: null,
-    eval: null,
-    isComputing: false,
-    currentWork: null,
-  );
+  static const defaultState = (engine: null, eval: null, isComputing: false, currentWork: null);
 
   @override
   EngineEvaluationState build() {
@@ -132,8 +88,6 @@ class PositionEvaluator(
   /// How this device's engines share it.
   EngineBudget get budget => ref.read(engineBudgetProvider);
 
-  StockfishNnueService get _nnueService => ref.read(stockfishNnueServiceProvider);
-
   /// The live engine, or null while there is none.
   Engine? _engine;
 
@@ -143,13 +97,6 @@ class PositionEvaluator(
   /// What keeps the engine alive. Closing it is the whole of letting go of an engine: the provider
   /// disposes it once the grace window passes with nobody else watching.
   ProviderSubscription<AsyncValue<Engine>>? _engineSubscription;
-
-  /// The choice [_spec] was resolved from.
-  _EngineChoice? _engineChoice;
-
-  /// Set while the spec for a flavor is being resolved, which is async because it depends on
-  /// whether the NNUE file is on disk.
-  bool _resolvingSpec = false;
 
   /// Whether the user has turned the engine off with [release].
   ///
@@ -167,10 +114,6 @@ class PositionEvaluator(
   /// The work that was still running when the engine was let go of in the background, to be
   /// started again when the app comes back.
   EvalWork? _interruptedWork;
-
-  /// Distinguishes the engine the service is currently interested in from one a [quit] or a
-  /// failure has already let go of, so that a resolution still in flight cannot resurrect it.
-  int _generation = 0;
 
   /// The search whose `info` lines are being accumulated into [_currentEval].
   ///
@@ -239,16 +182,6 @@ class PositionEvaluator(
   /// The work being evaluated, if any.
   EvalWork? get currentWork => state.currentWork;
 
-  /// Whether the external engine the user chose is in use, including while it starts.
-  ///
-  /// False once it has fallen back to this device's engine.
-  bool get usesExternalEngine {
-    final id = _chosenExternalEngineId;
-    if (id == null) return false;
-    if (_resolvingSpec || _engineChoice?.externalEngineId != id) return true;
-    return _spec is ExternalEngineSpec;
-  }
-
   /// Stops the current evaluation.
   ///
   /// The engine stops computing further but the evaluation state is not cleared: it goes on
@@ -266,7 +199,7 @@ class PositionEvaluator(
   /// that start wait for the quit it follows. Nobody turning it back on within the window lets go
   /// of it for real, as leaving the screen does.
   void release() {
-    if (_spec == null && !_resolvingSpec) {
+    if (_spec == null) {
       _logger.fine('Engine already released or never asked for. Ignoring duplicate release call.');
       return;
     }
@@ -296,7 +229,7 @@ class PositionEvaluator(
   /// [kEngineBackgroundReleaseDelay].
   void _onAppPaused() {
     // Nothing held, or a paused engine already on its way out: see [release].
-    if ((_spec == null && !_resolvingSpec) || _paused) return;
+    if (_spec == null || _paused) return;
     _backgroundTimer?.cancel();
     _backgroundTimer = Timer(kEngineBackgroundReleaseDelay, _releaseInBackground);
   }
@@ -309,7 +242,6 @@ class PositionEvaluator(
     final interrupted = engine == null || engine.isSearching.value ? state.currentWork : null;
 
     _logger.info('Releasing the engine left in the background');
-    _generation++;
     _releaseEngine();
     _interruptedWork = interrupted;
     _setState();
@@ -331,7 +263,7 @@ class PositionEvaluator(
   // Engine lifecycle
   // ---------------------------------------------------------------------------
 
-  /// Starts the given [work], asking for a different engine first if it needs one.
+  /// Starts the given [work], asking for the engine first if there is none.
   void _startWork(EvalWork work) {
     // Work asked for means the engine is wanted again, whatever [release] did.
     _paused = false;
@@ -350,11 +282,9 @@ class PositionEvaluator(
 
     _setEvalWork(work);
 
-    final choice = _choiceFor(work);
-
-    if (_engineChoice == choice) {
-      // Already asking for the right engine. It may not be ready yet, in which case the work runs
-      // when it is.
+    if (_spec == kEngineSpec) {
+      // Already asking for the engine. It may not be ready yet, in which case the work runs when it
+      // is.
       if (_engine case final engine?) {
         // A pause hid the engine rather than letting go of it, so coming back is a matter of
         // saying which one it is again and searching on it.
@@ -364,30 +294,9 @@ class PositionEvaluator(
       return;
     }
 
-    if (_resolvingSpec) {
-      _logger.fine('Work requested while the engine is being chosen; it will run when it is ready');
-      return;
-    }
-
-    unawaited(_acquireEngine(choice));
-  }
-
-  /// Points the service at the engine [choice] needs, and lets go of the previous one.
-  Future<void> _acquireEngine(_EngineChoice choice) async {
-    final generation = _generation;
-    _resolvingSpec = true;
+    _logger.fine('Using engine: $kEngineSpec, budget: $budget');
     _setEngine(const AsyncLoading());
-
-    try {
-      final spec = await _resolveSpec(choice);
-      if (generation != _generation) return;
-
-      _logger.fine('Using engine: $spec, budget: $budget');
-      _engineChoice = choice;
-      _watchEngine(spec);
-    } finally {
-      if (generation == _generation) _resolvingSpec = false;
-    }
+    _watchEngine(kEngineSpec);
   }
 
   /// Subscribes to [spec]'s engine, replacing whatever was subscribed to before.
@@ -410,7 +319,7 @@ class PositionEvaluator(
 
     if (value case AsyncError(:final error, :final stackTrace)) {
       _detachEngine();
-      _handleFailure(_asFailure(error, stackTrace, spec), spec);
+      _handleFailure(_asFailure(error, stackTrace, spec));
       _releaseEngine(invalidate: true);
       _setEngine(AsyncError(error, stackTrace));
       _abandonPendingWork();
@@ -465,8 +374,6 @@ class PositionEvaluator(
     _engineSubscription = null;
     final spec = _spec;
     _spec = null;
-    _engineChoice = null;
-    _resolvingSpec = false;
     if (invalidate && spec != null) ref.invalidate(engineProvider(spec));
   }
 
@@ -482,66 +389,6 @@ class PositionEvaluator(
     ),
   }.withContext(maxMemoryInMb: budget.maxMemoryInMb);
 
-  /// The spec for [choice], falling back to this device's engine when the external one is
-  /// unavailable, and to the light engine when the NNUE file is not on disk.
-  Future<EngineSpec> _resolveSpec(_EngineChoice choice) async {
-    if (choice.externalEngineId case final id?) {
-      final engine = await _findExternalEngine(id);
-      if (engine != null) return ExternalEngineSpec(engine);
-      _logger.warning('External engine $id is unavailable, falling back to this device');
-    }
-
-    switch (choice.flavor) {
-      case StockfishFlavor.variant:
-        return const StockfishSpec.fairy();
-      case StockfishFlavor.light:
-        return const StockfishSpec.light();
-      case StockfishFlavor.latestNoNNUE:
-        if (await _nnueService.checkNNUEFile()) {
-          return StockfishSpec.latest(nnuePath: _nnueService.nnueFile.path);
-        }
-        _logger.warning('NNUE file not found or corrupted. Falling back to the light engine.');
-        return const StockfishSpec.light();
-    }
-  }
-
-  /// The registered engine [id], if the user still has it and it plays the context's variant.
-  Future<ExternalEngine?> _findExternalEngine(String id) async {
-    // The list is auto-disposed, so a bare read could let it go before the fetch completes.
-    final subscription = ref.listen(externalEnginesProvider, (_, _) {});
-    try {
-      final engines = await ref.read(externalEnginesProvider.future);
-      return findExternalEngine(engines, id, context.variant);
-    } catch (e, st) {
-      _logger.warning('Could not fetch the external engines', e, st);
-      return null;
-    } finally {
-      subscription.close();
-    }
-  }
-
-  /// The engine to evaluate [work] with.
-  ///
-  /// The material is read from the root of the tree rather than from the position being evaluated,
-  /// so that the engine cannot change under the user as pieces come off the board.
-  _EngineChoice _choiceFor(EvalWork work) => (
-    flavor: evaluatorFlavorFor(
-      ref,
-      work.variant,
-      work.initialPosition,
-      enginePref: context.enginePref,
-    ),
-    externalEngineId: _chosenExternalEngineId,
-  );
-
-  /// The external engine the user chose, if any.
-  ///
-  /// A context that names its own engine (practice mode, offline games) keeps it, and a logged out
-  /// user has no external engine.
-  String? get _chosenExternalEngineId => context.enginePref == null && ref.read(isLoggedInProvider)
-      ? ref.read(engineEvaluationPreferencesProvider).externalEngineId
-      : null;
-
   /// Runs whatever work is current on the engine that has just become available.
   void _computeCurrentWork() {
     final work = state.currentWork;
@@ -550,7 +397,6 @@ class PositionEvaluator(
 
   /// Lets go of the work that was waiting on an engine that is not coming back.
   void _abandonPendingWork() {
-    _generation++;
     _setEvalWork(null);
     _currentEval = null;
     _accumulatingFor = null;
@@ -576,10 +422,10 @@ class PositionEvaluator(
     final threatMode = work.threatMode;
     return SearchRequest(
       initialPosition: work.initialPosition,
-      moves: work.uciMoves,
+      moves: work.usiMoves,
       variant: work.variant,
       limit: SearchLimit.movetime(work.searchTime),
-      fenOverride: threatMode ? threatModePosition(work.position).fen : null,
+      sfenOverride: threatMode ? threatModePosition(work.position).sfen : null,
       threads: work.threads,
       multiPv: work.multiPv,
       // Nothing beyond the defaults: an evaluation names no options of its own, so the engine puts
@@ -592,7 +438,7 @@ class PositionEvaluator(
   }
 
   /// Accumulates one `info` line into the evaluation of [work].
-  void _onSearchInfo(EvalWork work, Search search, UciInfo info) {
+  void _onSearchInfo(EvalWork work, Search search, UsiInfo info) {
     // The engine has been let go of: whatever it is still saying is for nobody.
     if (_engine == null) return;
 
@@ -607,10 +453,21 @@ class PositionEvaluator(
 
     if (info.depth < minDepth && info.pv.isNotEmpty) return;
 
+    // What the engine says of a position that is already mate: the board tells it better.
+    if (info.mate == 0) return;
+
+    // The engine searches a mate with the drop of a pawn, which is illegal, as a move that loses. With
+    // several lines, or when everything loses, it can be one of them.
+    final position = work.threatMode ? threatModePosition(work.position) : work.position;
+    if (info.pv.firstOrNull case final usi?) {
+      final move = MoveOrDrop.parse(usi);
+      if (move == null || !position.isLegal(move)) return;
+    }
+
     final isMate = info.mate != null;
     final povEv = info.mate ?? info.cp!;
 
-    final pivot = work.threatMode ? Side.black : Side.white;
+    final pivot = work.threatMode ? Side.gote : Side.sente;
     final ev = work.position.turn == pivot ? povEv : -povEv;
 
     // For now, ignore most upperbound/lowerbound messages.
@@ -621,7 +478,7 @@ class PositionEvaluator(
 
     if (info.multiPv == 1) {
       _currentEval = LocalEval(
-        position: work.threatMode ? threatModePosition(work.position) : work.position,
+        position: position,
         searchTime: info.elapsed,
         depth: info.depth,
         nodes: info.nodes,
@@ -703,33 +560,24 @@ class PositionEvaluator(
 
   /// Logs a failure, reports it to Crashlytics, and tells the user about it if the engine is not
   /// coming back.
-  void _handleFailure(EngineFailure failure, EngineSpec spec) {
+  void _handleFailure(EngineFailure failure) {
     _logger.severe(failure.toString(), failure.error, failure.stackTrace);
 
     if (failure.isUnrecoverable) {
       _unrecoverableFailure = failure;
     }
 
-    // An unreachable provider is not an app defect.
-    if (spec is! ExternalEngineSpec) {
-      // Fire and forget: reportEngineFailure never throws.
-      reportEngineFailure(failure);
-    }
+    // Fire and forget: reportEngineFailure never throws.
+    reportEngineFailure(failure);
 
-    _notifyUser(failure, spec: spec);
+    _notifyUser(failure);
   }
 
-  /// Tells the user about a failure they can act on: an engine gone until the app restarts, or an
-  /// external engine, whose failures the lichess website shows too.
+  /// Tells the user about an engine that is gone until the app restarts.
   ///
   /// Other failures are left to the engine button, which already shows an error state.
-  void _notifyUser(EngineFailure failure, {EngineSpec? spec}) {
-    final message = switch (spec) {
-      ExternalEngineSpec() => failure.message,
-      _ when failure.isUnrecoverable => _kUnrecoverableEngineMessage,
-      _ => null,
-    };
-    if (message == null) return;
+  void _notifyUser(EngineFailure failure) {
+    if (!failure.isUnrecoverable) return;
 
     final now = DateTime.now();
     if (_lastUserNotification != null &&
@@ -737,7 +585,7 @@ class PositionEvaluator(
       return;
     }
 
-    ref.read(uiEventBusProvider).emit(ShowErrorEvent(message));
+    ref.read(uiEventBusProvider).emit(const ShowErrorEvent(_kUnrecoverableEngineMessage));
     _lastUserNotification = now;
   }
 
@@ -768,7 +616,6 @@ class PositionEvaluator(
     final current = state;
     final newState = (
       engine: engineFn != null ? engineFn() : current.engine,
-      engineSpec: _spec,
       eval: evalFn != null ? evalFn() : current.eval,
       isComputing: _engine?.isSearching.value ?? false,
       currentWork: workFn != null ? workFn() : current.currentWork,
@@ -785,20 +632,11 @@ class PositionEvaluator(
   }
 
   void _dispose() {
-    _generation++;
     _cancelEvalThrottle();
     _releaseEngine();
     _evalController.close();
   }
 }
-
-/// What the evaluator asked for: a flavor, and the external engine chosen over it if any.
-///
-/// The *requested* flavor, not the effective one, so that a latestNoNNUE→light fallback does not
-/// make every later latestNoNNUE request look like a change of engine. The same goes for an
-/// external engine that fell back to this device. The variant is not part of this: it is a
-/// per-search option now, so two variants share one Fairy-Stockfish engine.
-typedef _EngineChoice = ({StockfishFlavor flavor, String? externalEngineId});
 
 /// A record type holding the current engine evaluation state.
 typedef EngineEvaluationState = ({
@@ -808,12 +646,6 @@ typedef EngineEvaluationState = ({
   /// it is ready, and [AsyncError] when it could not start or has died. This is the whole of the
   /// engine's lifecycle as the UI sees it — there is no separate state machine to keep in step.
   AsyncValue<String?>? engine,
-
-  /// The engine the name came from, or null while there is none.
-  ///
-  /// What the name alone does not say: the two Stockfish flavors are the same version and report
-  /// the same `id name`, so only the spec tells the light one from the full-net one.
-  EngineSpec? engineSpec,
   LocalEval? eval,
 
   /// Whether the engine is searching right now.
@@ -836,7 +668,7 @@ final engineEvaluationProvider = Provider.autoDispose
     }, name: 'EngineEvaluationProvider');
 
 /// A type for filtering engine evaluation notifications.
-typedef EngineEvaluationFilters = ({EvaluationContext context, UciPath? path});
+typedef EngineEvaluationFilters = ({EvaluationContext context, UsiPath? path});
 
 typedef EngineGaugeParams = ({
   bool isLocalEngineAvailable,

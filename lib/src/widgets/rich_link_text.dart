@@ -20,7 +20,7 @@ class const RichLinkText({
   final TextScaler? textScaler,
 
   /// Whether links to images hosted on imgur, giphy, postimg or ibb are shown as the image they
-  /// point to instead of as a link, as lichess.org does (see [embeddedImageUrl]).
+  /// point to instead of as a link, as lishogi.org does (see [embeddedImageUrl]).
   final bool embedImages = false,
 
   /// Appended after the text, inside the same paragraph. For a caller that overlays something on
@@ -149,7 +149,7 @@ final _postimgRegex = RegExp(r'^https://(?:i\.)?postimg\.cc/([\w/-]+)(?:\.jpe?g|
 final _ibbRegex = RegExp(r'^https?://i\.ibb\.co/\w+/\w+\.(?:jpe?g|png|gif|webp)$');
 
 /// The URL of the image to show in place of a link to [url], or `null` if [url] is not a link to an
-/// image on a host that lichess.org embeds (imgur, giphy, postimg and ibb).
+/// image on a host that lishogi.org embeds (imgur, giphy, postimg and ibb).
 String? embeddedImageUrl(String url) {
   if (_imgurRegex.firstMatch(url) case final match?) {
     return 'https://i.imgur.com/${match.group(1)}.jpg';

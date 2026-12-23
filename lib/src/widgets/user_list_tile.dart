@@ -9,24 +9,16 @@ import 'package:material_ui/material_ui.dart';
 class const UserListTile._(
   final String username,
   final String? title,
-  final int? patronColor,
-  final String? flair,
+  final bool isPatron,
   final VoidCallback? onTap,
   final IMap<Perf, UserPerf>? userPerfs,
 ) extends StatelessWidget {
   factory fromUser(User user, {VoidCallback? onTap}) {
-    return UserListTile._(
-      user.username,
-      user.title,
-      user.patronColor,
-      user.flair,
-      onTap,
-      user.perfs,
-    );
+    return UserListTile._(user.username, user.title, user.isPatron, onTap, user.perfs);
   }
 
   factory fromLightUser(LightUser user, {VoidCallback? onTap}) {
-    return UserListTile._(user.name, user.title, user.patronColor, user.flair, onTap, null);
+    return UserListTile._(user.name, user.title, user.isPatron, onTap, null);
   }
 
   @override
@@ -38,8 +30,7 @@ class const UserListTile._(
           id: UserId.fromUserName(username),
           name: username,
           title: title,
-          flair: flair,
-          patronColor: patronColor,
+          isPatron: isPatron,
         ),
       ),
       trailing: userPerfs != null ? _UserRating(perfs: userPerfs!) : null,

@@ -1,10 +1,10 @@
-import 'package:dartchess/dartchess.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/study/study_controller.dart';
 import 'package:lichess_mobile/src/model/study/study_preferences.dart';
-import 'package:lichess_mobile/src/widgets/pgn.dart';
+import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/variations_bar.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -17,7 +17,7 @@ class const StudyTreeView(final StudyOptions options, {required final bool showT
         studyState.root ??
         // If root is null, the study chapter's position is illegal.
         // We still want to display the root comments though, so create a dummy root.
-        const ViewRoot(position: Chess.initial, children: IList.empty());
+        ViewRoot(position: positionFromSfen(kEmptySfen), children: const IList<ViewBranch>.empty());
 
     final studyPrefs = ref.watch(studyPreferencesProvider);
 
@@ -37,10 +37,9 @@ class const StudyTreeView(final StudyOptions options, {required final bool showT
                 crossAxisAlignment: .start,
                 children: [
                   Expanded(
-                    child: DebouncedPgnTreeView(
+                    child: DebouncedGameTreeView(
                       root: root,
                       currentPath: studyState.currentPath,
-                      pgnRootComments: studyState.pgnRootComments,
                       notifier: ref.read(studyControllerProvider(options).notifier),
                       showTopDivider: showTopDivider,
                       shouldShowAnnotations: studyPrefs.showAnnotations,

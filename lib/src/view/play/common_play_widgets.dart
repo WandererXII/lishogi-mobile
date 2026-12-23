@@ -40,7 +40,7 @@ class _PlayRatingRangeState() extends State<PlayRatingRange> {
     final isRatingRangeAvailable = widget.perf.provisional != true;
     return isRatingRangeAvailable
         ? ListTile(
-            title: Text(context.l10n.ratingFilter),
+            title: Text(context.l10n.ratingRange),
             subtitle: Row(
               mainAxisSize: MainAxisSize.max,
               children: [
@@ -105,7 +105,7 @@ class _PlayRatingRangeState() extends State<PlayRatingRange> {
             onTap: () => showAdaptiveDialog<void>(
               context: context,
               builder: (context) => PlatformAlertDialog(
-                content: Text(context.l10n.cannotFilterByUnstableRating),
+                content: Text(context.l10n.mobileCannotFilterByUnstableRating),
                 actions: [
                   PlatformDialogAction(
                     onPressed: () => Navigator.of(context).pop(),
@@ -116,7 +116,7 @@ class _PlayRatingRangeState() extends State<PlayRatingRange> {
             ),
             child: ListTile(
               enabled: false,
-              title: Text(context.l10n.ratingFilter),
+              title: Text(context.l10n.ratingRange),
               subtitle: Row(
                 mainAxisSize: MainAxisSize.max,
                 children: [

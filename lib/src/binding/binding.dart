@@ -42,7 +42,7 @@ abstract class LichessBinding() {
     assert(() {
       if (instance == null) {
         throw FlutterError.fromParts([
-          ErrorSummary('Lichess binding has not yet been initialized.'),
+          ErrorSummary('The binding has not yet been initialized.'),
           ErrorHint(
             'In the app, this is done by the ensureInitialized() call in the '
             '`Future<void> bootstrapApp()` function.',
@@ -67,7 +67,12 @@ abstract class LichessBinding() {
   /// have not yet been initialized.
   SharedPreferencesWithCache get sharedPreferences;
 
-  /// Initialize Firebase.
+  /// Whether the app has a Firebase project, for push notifications and crash reports.
+  ///
+  /// If it is false, nothing of Firebase is used.
+  bool get hasFirebase;
+
+  /// Initialize Firebase, if the app [hasFirebase].
   ///
   /// This wraps [Firebase.initializeApp].
   ///

@@ -1,5 +1,4 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_game.dart';
@@ -11,6 +10,7 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 const _kDefaultCardOpacity = 0.9;
 const kGameCarouselFlexWeights = [6, 2];
@@ -74,7 +74,8 @@ class _GamesCarouselState<T>() extends State<GamesCarousel<T>> {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
             child: AspectRatio(
-              aspectRatio: 1.15,
+              // A board is higher than wide, and the players are described below it.
+              aspectRatio: 1.05,
               child: CarouselView.weighted(
                 controller: _controller,
                 padding: kGameCarouselPadding,
@@ -105,7 +106,6 @@ class const OngoingGameCarouselItem({required final OngoingGame game}) extends S
         ? relativeDate(context.l10n, DateTime.now().add(Duration(seconds: game.secondsLeft!)))
         : null;
     final timeTextStyle = TextStyle(
-      color: Colors.white.withValues(alpha: game.isMyTurn ? 1.0 : 0.7),
       fontSize: TextTheme.of(context).labelMedium?.fontSize,
       fontWeight: FontWeight.w500,
     );
@@ -114,7 +114,7 @@ class const OngoingGameCarouselItem({required final OngoingGame game}) extends S
       opacity: game.isRealTime || game.isMyTurn ? _kDefaultCardOpacity : 0.7,
       child: _BoardCarouselItem(
         isRealTimeGame: game.isRealTime,
-        fen: game.fen,
+        sfen: game.sfen,
         orientation: game.orientation,
         lastMove: game.lastMove,
         description: Align(
@@ -128,7 +128,7 @@ class const OngoingGameCarouselItem({required final OngoingGame game}) extends S
                 Row(
                   children: [
                     if (game.isMyTurn) ...[
-                      const Icon(Icons.timer, size: 16.0, color: Colors.white),
+                      const Icon(Icons.timer, size: 16.0),
                       const SizedBox(width: 4.0),
                       if (timeLeft != null) Text(timeLeft, style: timeTextStyle),
                     ] else
@@ -140,9 +140,7 @@ class const OngoingGameCarouselItem({required final OngoingGame game}) extends S
                   user: game.opponent,
                   rating: game.opponentRating,
                   aiLevel: game.opponentAiLevel,
-                  style: Styles.boardPreviewTitle.copyWith(
-                    color: Colors.white.withValues(alpha: game.isMyTurn ? 1.0 : 0.7),
-                  ),
+                  style: Styles.boardPreviewTitle,
                 ),
               ],
             ),
@@ -157,12 +155,12 @@ class const _BoardCarouselItem({
   /// Side by which the board is oriented.
   required final Side orientation,
 
-  /// FEN string describing the position of the board.
-  required final String fen,
+  /// SFEN string describing the position of the board.
+  required final String sfen,
   required final Widget description,
 
   /// Last move played, used to highlight corresponding squares.
-  final Move? lastMove,
+  final MoveOrDrop? lastMove,
 
   /// Whether the game is a real-time game, so it will be highlighted differently.
   final bool isRealTimeGame = false,
@@ -173,7 +171,7 @@ class const _BoardCarouselItem({
     final brightness = ColorScheme.of(context).brightness;
 
     final backgroundColor = lighten(
-      isRealTimeGame ? context.lichessColors.brag : boardPrefs.boardTheme.colors.darkSquare,
+      isRealTimeGame ? context.lichessColors.brag : boardPrefs.boardTheme.colors.board,
       brightness == Brightness.light ? 0.25 : 0.0,
     );
 
@@ -188,48 +186,52 @@ class const _BoardCarouselItem({
       hsl.lightness,
     ).toColor();
 
+    final foregroundColor = switch (ThemeData.estimateBrightnessForColor(
+      backgroundColorWithHueFilter,
+    )) {
+      .light => Colors.black87,
+      .dark => Colors.white,
+    };
+
     final screenWidth = MediaQuery.widthOf(context);
     final totalFlex = kGameCarouselFlexWeights.reduce((a, b) => a + b);
     final double width = screenWidth - 16.0;
-    final boardSize =
+    final boardWidth =
         width * kGameCarouselFlexWeights[0] / totalFlex - kGameCarouselPadding.horizontal;
 
     return ColoredBox(
       color: backgroundColorWithHueFilter,
       child: OverflowBox(
-        maxWidth: boardSize,
-        minWidth: boardSize,
+        maxWidth: boardWidth,
+        minWidth: boardWidth,
         child: Stack(
           children: [
-            SizedBox(
-              height: boardSize,
-              child: StaticChessboard(
-                size: boardSize,
-                fen: fen,
-                orientation: orientation,
-                lastMove: lastMove,
-                settings: StaticChessboardSettings(
-                  hue: boardPrefs.hue,
-                  contrast: boardPrefs.contrast,
-                  brightness: boardPrefs.effectiveBrightness(Theme.of(context).brightness),
-                  enableCoordinates: false,
-                  borderRadius: const BorderRadius.only(
-                    topLeft: Radius.circular(10.0),
-                    topRight: Radius.circular(10.0),
-                  ),
-                  pieceAssets: boardPrefs.pieceSet.assets,
-                  colorScheme: isRealTimeGame
-                      ? realTimeColors(context)
-                      : boardPrefs.boardTheme.colors,
-                ),
+            StaticShogiboard(
+              width: boardWidth,
+              sfen: sfen,
+              orientation: orientation,
+              lastMove: lastMove,
+              settings: StaticShogiboardSettings(
+                hue: boardPrefs.hue,
+                contrast: boardPrefs.contrast,
+                brightness: boardPrefs.effectiveBrightness(brightness),
+                enableCoordinates: false,
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(10.0)),
+                pieceAssets: boardPrefs.pieceSet.assets,
+                colorScheme: isRealTimeGame
+                    ? realTimeColors(context)
+                    : boardPrefs.boardTheme.colors,
               ),
             ),
             Positioned(
               left: 0,
               bottom: 8,
-              child: DefaultTextStyle.merge(
-                style: const TextStyle(color: Colors.white),
-                child: description,
+              child: IconTheme.merge(
+                data: IconThemeData(color: foregroundColor),
+                child: DefaultTextStyle.merge(
+                  style: TextStyle(color: foregroundColor),
+                  child: description,
+                ),
               ),
             ),
           ],
@@ -238,29 +240,8 @@ class const _BoardCarouselItem({
     );
   }
 
-  ChessboardColorScheme realTimeColors(BuildContext context) {
+  ShogiboardColorScheme realTimeColors(BuildContext context) {
     final brag = context.lichessColors.brag;
-    final lightSquare = lighten(brag, 0.55);
-    final darkSquare = brag;
-    return ChessboardColorScheme(
-      lightSquare: lightSquare,
-      darkSquare: darkSquare,
-      background: SolidColorChessboardBackground(lightSquare: lightSquare, darkSquare: darkSquare),
-      whiteCoordBackground: SolidColorChessboardBackground(
-        lightSquare: lightSquare,
-        darkSquare: darkSquare,
-        coordinates: true,
-      ),
-      blackCoordBackground: SolidColorChessboardBackground(
-        lightSquare: lightSquare,
-        darkSquare: darkSquare,
-        coordinates: true,
-        orientation: Side.black,
-      ),
-      lastMove: const HighlightDetails(solidColor: Color(0x809cc700)),
-      selected: const HighlightDetails(solidColor: Color(0x6014551e)),
-      validMoves: const Color(0x4014551e),
-      validPremoves: const Color(0x40203085),
-    );
+    return ShogiboardColorScheme(board: lighten(brag, 0.45), grid: darken(brag, 0.4));
   }
 }

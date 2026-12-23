@@ -7,8 +7,6 @@ import 'package:lichess_mobile/src/utils/json.dart';
 
 part 'message.freezed.dart';
 
-typedef UnreadMessages = ({int unread, bool lichess});
-
 @freezed
 sealed class const Contacts._() with _$Contacts {
   const factory({required IList<Contact> contacts, required LightUser me, required bool isBot}) =
@@ -99,6 +97,7 @@ sealed class Contact with _$Contact {
   }
 }
 
+/// Whether the user is blocked or followed: `false` means blocked, null that there is no relation.
 typedef Relations = ({bool? inward, bool? outward});
 
 @freezed
@@ -108,7 +107,6 @@ sealed class Convo with _$Convo {
     required IList<Message> messages,
     required Relations relations,
     required bool postable,
-    ModDetails? modDetails,
   }) = _Convo;
 
   factory fromServerJson(Map<String, dynamic> json) {
@@ -119,16 +117,14 @@ sealed class Convo with _$Convo {
     return Convo(
       user: pick('user').asLightUserOrThrow(),
       messages: pick('msgs').asListOrThrow((it) => Message.fromPick(it)).toIList(),
-      relations: (inward: pick('in').asBoolOrNull(), outward: pick('out').asBoolOrNull()),
-      postable: pick('postable').asBoolOrThrow(),
-      modDetails: pick('modDetails').letOrNull(
-        (it) => (kid: it('kid').asBoolOrThrow(), openInbox: it('openInbox').asBoolOrThrow()),
+      relations: (
+        inward: pick('relations', 'in').asBoolOrNull(),
+        outward: pick('relations', 'out').asBoolOrNull(),
       ),
+      postable: pick('postable').asBoolOrThrow(),
     );
   }
 }
-
-typedef ModDetails = ({bool kid, bool openInbox});
 
 @freezed
 sealed class SearchResult with _$SearchResult {

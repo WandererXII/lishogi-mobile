@@ -5,7 +5,7 @@ import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 
 /// The [LobbyNumbers] provider is used to display the number of players and
-/// games on lichess in real time.
+/// games on lishogi in real time.
 final lobbyNumbersProvider =
     NotifierProvider.autoDispose<LobbyNumbers, ({int nbPlayers, int nbGames})?>(
       LobbyNumbers.new,

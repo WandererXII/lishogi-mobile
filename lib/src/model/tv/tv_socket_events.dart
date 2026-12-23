@@ -1,56 +1,27 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/tv/tv_channel.dart';
-import 'package:lichess_mobile/src/utils/json.dart';
 
 part 'tv_socket_events.freezed.dart';
 
 @freezed
-sealed class FenSocketEvent with _$FenSocketEvent {
-  const factory({
-    required GameId id,
-    required String fen,
-    required Move lastMove,
-    required Duration whiteClock,
-    required Duration blackClock,
-  }) = _FenSocketEvent;
+sealed class SfenSocketEvent with _$SfenSocketEvent {
+  const factory({required GameId id, required String sfen, required MoveOrDrop lastMove}) =
+      _SfenSocketEvent;
 
   factory fromJson(Map<String, dynamic> json) {
-    return _tvFenEventFromPick(pick(json).required());
+    return _tvSfenEventFromPick(pick(json).required());
   }
 }
 
-FenSocketEvent _tvFenEventFromPick(RequiredPick pick) {
-  return FenSocketEvent(
+SfenSocketEvent _tvSfenEventFromPick(RequiredPick pick) {
+  return SfenSocketEvent(
     id: pick('id').asGameIdOrThrow(),
-    fen: pick('fen').asStringOrThrow(),
-    lastMove: pick('lm').asUciMoveOrThrow(),
-    whiteClock: pick('wc').asDurationFromSecondsOrThrow(),
-    blackClock: pick('bc').asDurationFromSecondsOrThrow(),
-  );
-}
-
-@freezed
-sealed class FinishSocketEvent with _$FinishSocketEvent {
-  const factory({required GameId id, required Side? winner}) = _FinishSocketEvent;
-
-  factory fromJson(Map<String, dynamic> json) {
-    return _finishEventFromPick(pick(json).required());
-  }
-}
-
-FinishSocketEvent _finishEventFromPick(RequiredPick pick) {
-  final winner = pick('win').asStringOrNull();
-  return FinishSocketEvent(
-    id: pick('id').asGameIdOrThrow(),
-    winner: winner == 'w'
-        ? Side.white
-        : winner == 'b'
-        ? Side.black
-        : null,
+    sfen: pick('sfen').asStringOrThrow(),
+    lastMove: pick('lm').asUsiMoveOrThrow(),
   );
 }
 
@@ -75,7 +46,7 @@ TvSelectEvent _tvSelectEventFromPick(RequiredPick pick) {
     id: pick('id').asGameIdOrThrow(),
     orientation: side,
     player: (
-      // don't know why server returns null sometimes
+      // There is no player when neither of them has an account.
       name: pick('player', 'name').asStringOrNull() ?? '',
       title: pick('player', 'title').asStringOrNull(),
       rating: pick('player', 'rating').asIntOrNull(),

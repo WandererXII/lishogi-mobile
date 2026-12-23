@@ -1,9 +1,8 @@
 import 'dart:math' as math;
 
-import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
@@ -11,33 +10,34 @@ import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
+import 'package:lichess_mobile/src/widgets/side_indicator.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 /// A reusable table displaying game summary with player names, result, and analysis statistics.
 ///
-/// Shows player names, game result, accuracy, inaccuracies, mistakes, blunders, and ACPL
+/// Shows player names, game result, inaccuracies, mistakes, blunders, and ACPL
 /// in a formatted table layout.
 class const GameSummaryTable({
-  /// PGN headers containing player names, titles, and result
-  required final IMap<String, String> pgnHeaders,
+  required final AnalysisGameResult? result,
 
-  /// White and Black player's analysis summary
+  /// The names of the players, if they are not users.
+  final String? senteName,
+  final String? goteName,
+
+  /// The analysis summary of both players
   required final PlayersAnalysis playersAnalysis,
 
-  /// White player's lichess user, when known
-  final LightUser? whiteUser,
+  /// The user playing sente, when known
+  final LightUser? senteUser,
 
-  /// Black player's lichess user, when known
-  final LightUser? blackUser,
+  /// The user playing gote, when known
+  final LightUser? goteUser,
   super.key,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final result = pgnHeaders.get('Result') ?? '';
-
-    final whiteAnalysis = playersAnalysis.white;
-    final blackAnalysis = playersAnalysis.black;
+    final senteAnalysis = playersAnalysis.sente;
+    final goteAnalysis = playersAnalysis.gote;
 
     final bool usingCustomBackground = ref.watch(
       generalPreferencesProvider.select(
@@ -68,113 +68,50 @@ class const GameSummaryTable({
                   border: Border(bottom: BorderSide(color: Colors.grey)),
                 ),
                 children: [
-                  _SummaryPlayerName(.white, pgnHeaders, whiteUser),
+                  _SummaryPlayerName(side: .sente, name: senteName, user: senteUser),
                   Center(
-                    child: Text(result, style: const TextStyle(fontWeight: .bold)),
+                    child: Text(switch (result) {
+                      .senteWins => '1-0',
+                      .goteWins => '0-1',
+                      .draw => '½-½',
+                      .other || null => '',
+                    }, style: const TextStyle(fontWeight: .bold)),
                   ),
-                  _SummaryPlayerName(.black, pgnHeaders, blackUser),
+                  _SummaryPlayerName(side: .gote, name: goteName, user: goteUser),
                 ],
               ),
 
-              if (whiteAnalysis.accuracy != null && blackAnalysis.accuracy != null)
-                TableRow(
-                  children: [
-                    _SummaryNumber('${whiteAnalysis.accuracy}%'),
-                    Center(
-                      heightFactor: 1.8,
-                      child: InkWell(
-                        onTap: () {
-                          launchUrl(Uri.parse('https://lichess.org/page/accuracy'));
-                        },
-                        child: Text.rich(
-                          TextSpan(
-                            text: context.l10n.accuracy,
-                            children: [
-                              WidgetSpan(
-                                alignment: .middle,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(left: 4.0),
-                                  child: Icon(
-                                    Icons.info_outline,
-                                    size: 16,
-                                    color: Theme.of(context).colorScheme.primary,
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                          softWrap: true,
-                        ),
-                      ),
-                    ),
-                    _SummaryNumber('${blackAnalysis.accuracy}%'),
-                  ],
-                ),
-              for (final (whiteText, whiteTextColor, label, blackText, blackTextColor) in [
-                if (whiteAnalysis.phases?.opening != null && blackAnalysis.phases?.opening != null)
-                  (
-                    '${whiteAnalysis.phases!.opening}%',
-                    _accuracyColor(whiteAnalysis.phases!.opening!, context),
-                    context.l10n.opening,
-                    '${blackAnalysis.phases!.opening}%',
-                    _accuracyColor(blackAnalysis.phases!.opening!, context),
-                  ),
-                if (whiteAnalysis.phases?.middlegame != null &&
-                    blackAnalysis.phases?.middlegame != null)
-                  (
-                    '${whiteAnalysis.phases!.middlegame}%',
-                    _accuracyColor(whiteAnalysis.phases!.middlegame!, context),
-                    context.l10n.middlegame,
-                    '${blackAnalysis.phases!.middlegame}%',
-                    _accuracyColor(blackAnalysis.phases!.middlegame!, context),
-                  ),
-                if (whiteAnalysis.phases?.endgame != null && blackAnalysis.phases?.endgame != null)
-                  (
-                    '${whiteAnalysis.phases!.endgame}%',
-                    _accuracyColor(whiteAnalysis.phases!.endgame!, context),
-                    context.l10n.endgame,
-                    '${blackAnalysis.phases!.endgame}%',
-                    _accuracyColor(blackAnalysis.phases!.endgame!, context),
-                  ),
-              ])
-                TableRow(
-                  children: [
-                    _SummaryNumber(whiteText, color: usingCustomBackground ? null : whiteTextColor),
-                    Center(heightFactor: 1.2, child: Text(label, softWrap: true)),
-                    _SummaryNumber(blackText, color: usingCustomBackground ? null : blackTextColor),
-                  ],
-                ),
-              for (final (whiteText, label, blackText, color) in [
+              for (final (senteText, label, goteText, color) in [
                 (
-                  whiteAnalysis.inaccuracies.toString(),
-                  context.l10n.numberInaccuracies(2).replaceAll('2', '').trim(),
-                  blackAnalysis.inaccuracies.toString(),
+                  senteAnalysis.inaccuracies.toString(),
+                  context.l10n.inaccuracies,
+                  goteAnalysis.inaccuracies.toString(),
                   LichessColors.inaccuracy,
                 ),
                 (
-                  whiteAnalysis.mistakes.toString(),
-                  context.l10n.numberMistakes(2).replaceAll('2', '').trim(),
-                  blackAnalysis.mistakes.toString(),
+                  senteAnalysis.mistakes.toString(),
+                  context.l10n.mistakes,
+                  goteAnalysis.mistakes.toString(),
                   LichessColors.mistake,
                 ),
                 (
-                  whiteAnalysis.blunders.toString(),
-                  context.l10n.numberBlunders(2).replaceAll('2', '').trim(),
-                  blackAnalysis.blunders.toString(),
+                  senteAnalysis.blunders.toString(),
+                  context.l10n.blunders,
+                  goteAnalysis.blunders.toString(),
                   LichessColors.blunder,
                 ),
               ])
                 TableRow(
                   children: [
-                    _SummaryNumber(whiteText, color: errorCountColor(whiteText, color)),
+                    _SummaryNumber(senteText, color: errorCountColor(senteText, color)),
                     Center(heightFactor: 1.2, child: Text(label, softWrap: true)),
-                    _SummaryNumber(blackText, color: errorCountColor(blackText, color)),
+                    _SummaryNumber(goteText, color: errorCountColor(goteText, color)),
                   ],
                 ),
-              if (whiteAnalysis.acpl != null && blackAnalysis.acpl != null)
+              if (senteAnalysis.acpl != null && goteAnalysis.acpl != null)
                 TableRow(
                   children: [
-                    _SummaryNumber(whiteAnalysis.acpl.toString()),
+                    _SummaryNumber(senteAnalysis.acpl.toString()),
                     Center(
                       heightFactor: 1.5,
                       child: Text(
@@ -183,7 +120,7 @@ class const GameSummaryTable({
                         textAlign: .center,
                       ),
                     ),
-                    _SummaryNumber(blackAnalysis.acpl.toString()),
+                    _SummaryNumber(goteAnalysis.acpl.toString()),
                   ],
                 ),
             ],
@@ -203,37 +140,27 @@ class const _SummaryNumber(final String data, {final Color? color}) extends Stat
   }
 }
 
-class const _SummaryPlayerName(
-  final Side side,
-  final IMap<String, String> pgnHeaders,
-  final LightUser? user,
-) extends StatelessWidget {
+class const _SummaryPlayerName({
+  required final Side side,
+  required final String? name,
+  required final LightUser? user,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final playerTitle = side == .white
-        ? pgnHeaders.get('WhiteTitle')
-        : pgnHeaders.get('BlackTitle');
-    final playerName = side == .white
-        ? pgnHeaders.get('White') ?? context.l10n.white
-        : pgnHeaders.get('Black') ?? context.l10n.black;
-
-    final brightness = Theme.of(context).brightness;
-
+    final title = user?.title;
     final nameText = Text.rich(
       TextSpan(
         children: [
-          if (playerTitle != null)
+          if (title != null)
             TextSpan(
-              text: '$playerTitle ',
+              text: '$title ',
               style: TextStyle(
                 fontWeight: .bold,
-                color: playerTitle == 'BOT'
-                    ? context.lichessColors.fancy
-                    : context.lichessColors.brag,
+                color: title == 'BOT' ? context.lichessColors.fancy : context.lichessColors.brag,
               ),
             ),
           TextSpan(
-            text: playerName,
+            text: user?.name ?? name ?? context.l10n.sideName(side),
             style: const TextStyle(fontWeight: .bold),
           ),
         ],
@@ -249,16 +176,7 @@ class const _SummaryPlayerName(
           padding: const EdgeInsets.only(bottom: 5),
           child: Column(
             children: [
-              Icon(
-                side == .white
-                    ? brightness == .light
-                          ? CupertinoIcons.circle
-                          : CupertinoIcons.circle_filled
-                    : brightness == .light
-                    ? CupertinoIcons.circle_filled
-                    : CupertinoIcons.circle,
-                size: 14,
-              ),
+              SideIndicator(side: side, size: 14),
               if (user != null)
                 GestureDetector(
                   onTap: () => Navigator.of(context).push(UserOrProfileScreen.buildRoute(user!)),
@@ -272,18 +190,4 @@ class const _SummaryPlayerName(
       ),
     );
   }
-}
-
-Color _accuracyColor(int accuracy, BuildContext context) {
-  if (accuracy >= 85) {
-    return LichessColors.green;
-  }
-  if (accuracy >= 70) {
-    return LichessColors.inaccuracy;
-  }
-
-  if (accuracy >= 55) {
-    return LichessColors.mistake;
-  }
-  return LichessColors.blunder;
 }

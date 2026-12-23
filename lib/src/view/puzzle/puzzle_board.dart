@@ -1,28 +1,32 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_controller.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/service/puzzle_service.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/board_glyph.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 /// The board of a puzzle screen, driven by the [PuzzleController] of [initialPuzzleContext].
 ///
-/// Owns the [ChessboardController] and keeps it in sync with the puzzle state and the board
+/// Owns the [ShogiboardController] and keeps it in sync with the puzzle state and the board
 /// preferences without rebuilding the board, and plays a premove once the opponent has replied.
 /// Give it a [GlobalKey] when the layout can move it around, so that the board state survives.
 class const PuzzleBoard({
   required final PuzzleContext initialPuzzleContext,
-  required final double size,
+  required final BoardLayout layout,
   required final Side orientation,
-  required final ChessboardSettings settings,
+  required final ShogiboardSettings settings,
 
   /// External shapes to draw on the board (e.g. the hint circle).
   final Set<Shape> shapes = const {},
+
+  /// The pieces to circle in the hands.
+  final Map<Piece, Color> handHighlights = const {},
   super.key,
 }) extends ConsumerStatefulWidget {
   @override
@@ -30,19 +34,19 @@ class const PuzzleBoard({
 }
 
 class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
-  late final ChessboardController _controller;
+  late final ShogiboardController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = ChessboardController(game: _buildGameData());
+    _controller = ShogiboardController(game: _buildGameData());
   }
 
   @override
   void didUpdateWidget(PuzzleBoard oldWidget) {
     super.didUpdateWidget(oldWidget);
-    // The streak feeds new puzzles by swapping the puzzle context (and thus the controller
-    // provider), so push the new puzzle onto the board.
+    // Swapping the puzzle context swaps the controller provider, so push the new puzzle onto the
+    // board.
     if (oldWidget.initialPuzzleContext != widget.initialPuzzleContext) {
       _applyBoardUpdate(resetPremove: true);
     }
@@ -56,26 +60,23 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
 
   PlayerSide _playerSide(PuzzleState state) {
     return state.mode == PuzzleMode.load ||
-            state.currentPosition.isGameOver ||
+            state.currentPosition.isEnd() ||
             (state.mode == PuzzleMode.play && state.canGoNext)
         ? PlayerSide.none
         : state.mode == PuzzleMode.view
         ? PlayerSide.both
-        : state.pov == Side.white
-        ? PlayerSide.white
-        : PlayerSide.black;
+        : state.pov == Side.sente
+        ? PlayerSide.sente
+        : PlayerSide.gote;
   }
 
   GameData _buildGameData() {
     final state = ref.read(puzzleControllerProvider(widget.initialPuzzleContext));
     final boardPreferences = ref.read(boardPreferencesProvider);
     return buildGameData(
-      fen: state.currentPosition.fen,
-      variant: Variant.standard,
       position: state.currentPosition,
       playerSide: _playerSide(state),
       lastMove: state.lastMove,
-      castlingMethod: boardPreferences.castlingMethod,
       boardHighlights: boardPreferences.boardHighlights,
     );
   }
@@ -100,23 +101,18 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
   IMap<Square, BoardGlyph> _glyphs(PuzzleState state) {
     final feedback = state.currentMoveFeedback;
     final position = state.currentPosition;
-    final outcome = state.feedback == .win ? position.outcome : null;
+    final outcome = state.feedback == .win ? position.outcome() : null;
     if (feedback == null && outcome == null) return const IMapConst({});
 
-    final move = state.node.sanMove;
-    final destination = move.isCastles
-        ? position.board.kingOf(position.turn.opposite)!
-        : move.move.to;
+    final destination = state.lastMove?.to;
     return IMap({
-      if (feedback != null)
+      if (feedback != null && destination != null)
         destination: switch (feedback) {
           .good || .win => BoardGlyph.good,
           .bad => BoardGlyph.fail,
         },
       if (outcome case Outcome(winner: final winner?))
-        position.board.kingOf(winner.opposite)!: BoardGlyph.mate,
-      if (outcome case Outcome(winner: null))
-        for (final side in Side.values) position.board.kingOf(side)!: BoardGlyph.stalemate,
+        for (final king in position.kingsOf(winner.opposite).squares) king: BoardGlyph.mate,
     });
   }
 
@@ -129,8 +125,8 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
       ctrlProvider.select(
         (s) => (
           puzzleId: s.puzzle.puzzle.id,
-          fen: s.currentPosition.fen,
-          lastMoveUci: s.lastMove?.uci,
+          sfen: s.currentPosition.sfen,
+          lastMoveUsi: s.lastMove?.usi,
           side: _playerSide(s),
           ply: s.currentPosition.ply,
         ),
@@ -145,7 +141,7 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
       },
     );
     ref.listen(
-      boardPreferencesProvider.select((p) => (p.castlingMethod, p.boardHighlights)),
+      boardPreferencesProvider.select((p) => p.boardHighlights),
       (_, _) => _applyBoardUpdate(),
     );
 
@@ -162,7 +158,8 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
     });
 
     return BoardWidget(
-      size: widget.size,
+      layout: widget.layout,
+      handHighlights: widget.handHighlights,
       controller: _controller,
       onMove: (move, {viaDragAndDrop}) {
         ref.read(ctrlProvider.notifier).onUserMove(move);

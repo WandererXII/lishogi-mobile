@@ -1,5 +1,5 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
@@ -14,7 +14,6 @@ import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/model/user/user_repository_providers.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
-import 'package:lichess_mobile/src/utils/chessboard.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -50,7 +49,7 @@ class const TvScreen({
     return buildScreenRoute(
       screen: TvScreen(
         channel: channel,
-        initialGame: gameId != null ? (gameId, orientation ?? Side.white) : null,
+        initialGame: gameId != null ? (gameId, orientation ?? Side.sente) : null,
         user: user,
       ),
     );
@@ -67,8 +66,8 @@ class _TvScreenState() extends ConsumerState<TvScreen> {
   AsyncNotifierProvider<TvController, TvGameControllerParams> get _tvCtrl =>
       tvControllerProvider(_tvControllerParams);
 
-  final _whiteClockKey = GlobalKey(debugLabel: 'whiteClockOnTvScreen');
-  final _blackClockKey = GlobalKey(debugLabel: 'blackClockOnTvScreen');
+  final _senteClockKey = GlobalKey(debugLabel: 'senteClockOnTvScreen');
+  final _goteClockKey = GlobalKey(debugLabel: 'goteClockOnTvScreen');
 
   @override
   Widget build(BuildContext context) {
@@ -111,8 +110,8 @@ class _TvScreenState() extends ConsumerState<TvScreen> {
                     data: (gameParams) => _TvGameBody(
                       channel: widget.channel,
                       gameParams: gameParams,
-                      whiteClockKey: _whiteClockKey,
-                      blackClockKey: _blackClockKey,
+                      senteClockKey: _senteClockKey,
+                      goteClockKey: _goteClockKey,
                     ),
                     loading: () => const _TvLoadingBoard(),
                     error: (err, stackTrace) {
@@ -130,13 +129,47 @@ class _TvScreenState() extends ConsumerState<TvScreen> {
   }
 }
 
+/// The clock of [side] in the watched game.
+class const _TvClock({
+  required final TvGameState gameState,
+  required final Side side,
+  required final ClockTenths? clockTenths,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final clock = gameState.game.clock!;
+    final active = gameState.activeClockSide == side;
+    final byoyomi = Duration(seconds: gameState.game.meta.clock?.config.byoyomi ?? 0);
+    final totalPeriods = gameState.game.playerOf(side).berserk == true
+        ? 0
+        : gameState.game.meta.clock?.config.totalPeriods ?? 0;
+
+    return CountdownSideClockBuilder(
+      clock: clock.forSide(side),
+      byoyomi: byoyomi,
+      totalPeriods: totalPeriods,
+      delay: clock.lag ?? const Duration(milliseconds: 10),
+      clockUpdatedAt: clock.at,
+      active: active,
+      builder: (context, sideClock) => Clock.side(
+        sideClock,
+        byoyomi: byoyomi,
+        totalPeriods: totalPeriods,
+        active: active,
+        clockTenths: clockTenths,
+      ),
+    );
+  }
+}
+
 /// Displays the watched game once [TvController] has resolved which game to
 /// watch.
 class const _TvGameBody({
   required final TvChannel? channel,
   required final TvGameControllerParams gameParams,
-  required final GlobalKey whiteClockKey,
-  required final GlobalKey blackClockKey,
+  required final GlobalKey senteClockKey,
+  required final GlobalKey goteClockKey,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -157,12 +190,12 @@ class const _TvGameBody({
         final authUser = ref.watch(authControllerProvider);
         final chatOptions = TvChatOptions(gameParams, writeable: authUser != null);
 
-        // If Stockfish is playing, user is null
-        final crosstable = game.white.user != null && game.black.user != null
+        // If the computer is playing, user is null
+        final crosstable = game.sente.user != null && game.gote.user != null
             ? ref.watch(
                 crosstableProvider((
-                  userId1: game.white.user!.id,
-                  userId2: game.black.user!.id,
+                  userId1: game.sente.user!.id,
+                  userId2: game.gote.user!.id,
                   matchup: true,
                 )),
               )
@@ -170,76 +203,48 @@ class const _TvGameBody({
 
         final crosstableData = crosstable?.value;
         final matchupData = crosstableData?.matchup;
-        final blackPlayerWidget = GamePlayer(
-          game: game.copyWith(black: game.black.setOnGame(true)),
-          side: Side.black,
-          matchupScore: matchupData?.users[game.black.user!.id],
+        final gotePlayerWidget = GamePlayer(
+          game: game.copyWith(gote: game.gote.setOnGame(true)),
+          side: Side.gote,
+          matchupScore: matchupData?.users[game.gote.user!.id],
           clock: gameState.game.clock != null
-              ? CountdownClockBuilder(
-                  key: blackClockKey,
-                  timeLeft: gameState.game.clock!.black,
-                  delay: gameState.game.clock!.lag ?? const Duration(milliseconds: 10),
-                  clockUpdatedAt: gameState.game.clock!.at,
-                  active: gameState.activeClockSide == Side.black,
-                  builder: (context, timeLeft) {
-                    return Clock(
-                      timeLeft: timeLeft,
-                      active: gameState.activeClockSide == Side.black,
-                      clockTenths: clockTenths,
-                    );
-                  },
+              ? _TvClock(
+                  key: goteClockKey,
+                  gameState: gameState,
+                  side: .gote,
+                  clockTenths: clockTenths,
                 )
               : null,
-          materialDiff: game.materialDiffAt(gameState.stepCursor, Side.black),
         );
-        final whitePlayerWidget = GamePlayer(
-          game: game.copyWith(white: game.white.setOnGame(true)),
-          side: Side.white,
-          matchupScore: matchupData?.users[game.white.user!.id],
+        final sentePlayerWidget = GamePlayer(
+          game: game.copyWith(sente: game.sente.setOnGame(true)),
+          side: Side.sente,
+          matchupScore: matchupData?.users[game.sente.user!.id],
           clock: gameState.game.clock != null
-              ? CountdownClockBuilder(
-                  key: whiteClockKey,
-                  timeLeft: gameState.game.clock!.white,
-                  clockUpdatedAt: gameState.game.clock!.at,
-                  delay: gameState.game.clock!.lag ?? const Duration(milliseconds: 10),
-                  active: gameState.activeClockSide == Side.white,
-                  builder: (context, timeLeft) {
-                    return Clock(
-                      timeLeft: timeLeft,
-                      active: gameState.activeClockSide == Side.white,
-                      clockTenths: clockTenths,
-                    );
-                  },
+              ? _TvClock(
+                  key: senteClockKey,
+                  gameState: gameState,
+                  side: .sente,
+                  clockTenths: clockTenths,
                 )
               : null,
-          materialDiff: game.materialDiffAt(gameState.stepCursor, Side.white),
         );
 
         return GameLayout(
-          orientation: variantBoardOrientation(
-            variant: gameState.game.meta.variant,
-            youAre: gameState.orientation,
-            isBoardTurned: false,
-          ),
+          orientation: gameState.orientation,
           boardParams: GameBoardParams.readonly(
-            variant: gameState.game.meta.variant,
             position: position,
             lastMove: game.moveAt(gameState.stepCursor),
           ),
           boardSettingsOverrides: const BoardSettingsOverrides(animationDuration: Duration.zero),
-          topTable: gameState.orientation == Side.white ? blackPlayerWidget : whitePlayerWidget,
-          bottomTable: gameState.orientation == Side.white ? whitePlayerWidget : blackPlayerWidget,
-          moves: game.steps.skip(1).map((e) => e.sanMove!.san).toList(growable: false),
+          topTable: gameState.orientation == Side.sente ? gotePlayerWidget : sentePlayerWidget,
+          bottomTable: gameState.orientation == Side.sente ? sentePlayerWidget : gotePlayerWidget,
+          moves: game.movesText(ref.watch(moveNotationProvider)),
+          firstMoveNumber: game.initialPosition.moveNumber,
           currentMoveIndex: gameState.stepCursor,
           onSelectMove: (index) {
             ref.read(gameCtrl.notifier).goToMove(index);
           },
-          explosionSquares: gameState.stepCursor > 0
-              ? atomicExplosionSquares(
-                  game.positionAt(gameState.stepCursor - 1),
-                  game.moveAt(gameState.stepCursor),
-                )
-              : null,
           userActionsBar: BottomBar(
             cupertinoGlass: true,
             children: [
@@ -251,7 +256,7 @@ class const _TvGameBody({
               if (game.meta.tournament != null)
                 BottomBarButton(
                   label: context.l10n.viewTournament,
-                  icon: LichessIcons.tournament_cup,
+                  icon: LichessIcons.trophy,
                   onTap: () {
                     Navigator.of(context)
                         .pushHidingTabBar(TournamentScreen.buildRoute(game.meta.tournament!.id));
@@ -270,7 +275,7 @@ class const _TvGameBody({
                       onTap: ref.read(gameCtrl.notifier).canGoBack()
                           ? () => ref.read(gameCtrl.notifier).cursorBackward()
                           : null,
-                      label: 'Previous',
+                      label: context.l10n.prev,
                       icon: CupertinoIcons.chevron_back,
                       showTooltip: false,
                     ),
@@ -311,7 +316,7 @@ class const _TvLoadingBoard() extends StatelessWidget {
       child: GameLayout(
         topTable: LoadingPlayerWidget(),
         bottomTable: LoadingPlayerWidget(),
-        orientation: Side.white,
+        orientation: Side.sente,
         boardParams: GameBoardParams.emptyBoard,
         moves: [],
         userActionsBar: BottomBar.empty(),
@@ -324,7 +329,7 @@ class const _TvErrorBoard() extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const GameLayout(
-      orientation: Side.white,
+      orientation: Side.sente,
       boardParams: GameBoardParams.emptyBoard,
       errorMessage: 'Could not load TV stream.',
       moves: [],

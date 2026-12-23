@@ -4,6 +4,7 @@ import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/chat/chat.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/study/study_controller.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -97,7 +98,7 @@ class const _AnalysisBottomBar({
               child: BottomBarButton(
                 key: const ValueKey('goto-previous'),
                 onTap: onGoBack,
-                label: context.l10n.studyBack,
+                label: context.l10n.back,
                 icon: CupertinoIcons.chevron_back,
                 showTooltip: false,
               ),
@@ -143,7 +144,7 @@ class const _GamebookBottomBar({
                   ? ref.read(studyControllerProvider(options).notifier).reset
                   : null,
               icon: Icons.skip_previous,
-              label: context.l10n.studyBack,
+              label: context.l10n.back,
             ),
             BottomBarButton(
               icon: Icons.flag_outlined,
@@ -157,7 +158,7 @@ class const _GamebookBottomBar({
                   ? ref.read(studyControllerProvider(options).notifier).reset
                   : null,
               icon: Icons.skip_previous,
-              label: context.l10n.studyBack,
+              label: context.l10n.back,
             ),
             BottomBarButton(
               onTap: ref.read(studyControllerProvider(options).notifier).userNext,
@@ -172,7 +173,7 @@ class const _GamebookBottomBar({
                   ? ref.read(studyControllerProvider(options).notifier).reset
                   : null,
               icon: Icons.skip_previous,
-              label: context.l10n.studyBack,
+              label: context.l10n.back,
             ),
             BottomBarButton(
               onTap: ref.read(studyControllerProvider(options).notifier).userPrevious,
@@ -186,7 +187,7 @@ class const _GamebookBottomBar({
               BottomBarButton(
                 onTap: ref.read(studyControllerProvider(options).notifier).reset,
                 icon: Icons.refresh,
-                label: context.l10n.studyPlayAgain,
+                label: context.l10n.stormPlayAgain,
               ),
             _NextChapterButton(
               options: options,
@@ -198,10 +199,12 @@ class const _GamebookBottomBar({
               BottomBarButton(
                 onTap: () => Navigator.of(context).pushHidingTabBar(
                   AnalysisScreen.buildRoute(
-                    AnalysisOptions.pgn(
+                    AnalysisOptions.line(
                       id: options.id,
                       orientation: state.pov,
-                      pgn: state.pgn,
+                      usiLine: ref
+                          .read(studyControllerProvider(options).notifier)
+                          .makeUsiLine(state.currentPath),
                       isComputerAnalysisAllowed: true,
                       variant: state.variant,
                     ),
@@ -250,7 +253,7 @@ class _NextChapterButtonState() extends ConsumerState<_NextChapterButton> {
                   }
                 : null,
             icon: Icons.play_arrow,
-            label: context.l10n.studyNextChapter,
+            label: context.l10n.mobileNextChapter,
             blink: widget.blink,
           );
   }
@@ -315,12 +318,11 @@ class const _StudyMenuButton({required final StudyOptions options}) extends Cons
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.boardEditor),
             onPressed: () =>
-                openBoardEditor(context, state.variant, state.currentPosition!.fen, state.pov),
+                openBoardEditor(context, state.variant, state.currentPosition!.sfen, state.pov),
           ),
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.continueFromHere),
-            onPressed: () =>
-                showContinueFromHereMenu(context, state.variant, state.currentPosition!.fen),
+            onPressed: () => showContinueFromHereMenu(context, state.currentPosition!.sfen),
           ),
         ],
       ],
@@ -342,7 +344,7 @@ class const _StudyMembersSheet({
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16.0),
           child: Text(
-            context.l10n.studyNbMembers(state.study.members.length),
+            context.l10n.teamNbMembers(state.study.members.length),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),

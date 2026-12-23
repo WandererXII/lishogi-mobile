@@ -180,9 +180,7 @@ class ChallengeService(final Ref ref) {
       _logger.warning('Failed to cancel pending seek before accepting challenge:', e, st);
     }
 
-    final challengeRepo = ref.read(challengeRepositoryProvider);
-    await challengeRepo.accept(id);
-    final fullId = await challengeRepo.show(id).then((challenge) => challenge.gameFullId);
+    final fullId = await ref.read(challengeRepositoryProvider).accept(id);
 
     final context = ref.read(currentNavigatorKeyProvider).currentContext;
     if (context == null || !context.mounted) return;

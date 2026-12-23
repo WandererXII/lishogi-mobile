@@ -2,14 +2,13 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/clock/clock_tool_controller.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
+import 'package:lichess_mobile/src/view/clock/clock_config_modal.dart';
 import 'package:lichess_mobile/src/view/clock/clock_settings.dart';
-import 'package:lichess_mobile/src/view/clock/custom_clock_settings.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
@@ -112,16 +111,16 @@ class _ClockTileState() extends ConsumerState<ClockTile> with SingleTickerProvid
       vsync: this,
       duration: const Duration(milliseconds: 700),
     );
-    widget.clockState.getDuration(widget.playerType).addListener(_onTimeChanged);
+    widget.clockState.clockOf(widget.playerType).addListener(_onTimeChanged);
   }
 
   @override
   void didUpdateWidget(ClockTile oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.clockState.getDuration(oldWidget.playerType) !=
-        widget.clockState.getDuration(widget.playerType)) {
-      oldWidget.clockState.getDuration(oldWidget.playerType).removeListener(_onTimeChanged);
-      widget.clockState.getDuration(widget.playerType).addListener(_onTimeChanged);
+    if (oldWidget.clockState.clockOf(oldWidget.playerType) !=
+        widget.clockState.clockOf(widget.playerType)) {
+      oldWidget.clockState.clockOf(oldWidget.playerType).removeListener(_onTimeChanged);
+      widget.clockState.clockOf(widget.playerType).addListener(_onTimeChanged);
     }
     // Re-evaluate emergency when active side changes (e.g. after a tap).
     _onTimeChanged();
@@ -129,20 +128,24 @@ class _ClockTileState() extends ConsumerState<ClockTile> with SingleTickerProvid
 
   @override
   void dispose() {
-    widget.clockState.getDuration(widget.playerType).removeListener(_onTimeChanged);
+    widget.clockState.clockOf(widget.playerType).removeListener(_onTimeChanged);
     _blinkController.dispose();
     super.dispose();
   }
 
   void _onTimeChanged() {
     if (!mounted) return;
-    final initialTime = widget.playerType == ClockSide.top
-        ? widget.clockState.options.topTime
-        : widget.clockState.options.bottomTime;
-    final threshold = Duration(milliseconds: (initialTime.inMilliseconds * 0.1).round());
-    final timeLeft = widget.clockState.getDuration(widget.playerType).value;
-    final isActive = widget.clockState.isActivePlayer(widget.playerType);
-    final isEmergency = timeLeft > Duration.zero && timeLeft <= threshold && isActive;
+    final config = widget.clockState.options.configOf(widget.playerType);
+    final clock = widget.clockState.clockOf(widget.playerType).value;
+    final threshold = clock.isInByoyomi
+        ? Duration(seconds: config.byoyomi) * (1 / 3)
+        : config.hasByoyomi
+        ? Duration.zero
+        : config.startTime * 0.1;
+    final isEmergency =
+        clock.timeLeft > Duration.zero &&
+        clock.timeLeft <= threshold &&
+        widget.clockState.isActivePlayer(widget.playerType);
     if (isEmergency == _inEmergency) return;
     _inEmergency = isEmergency;
     if (isEmergency) {
@@ -295,32 +298,20 @@ class _ClockTileState() extends ConsumerState<ClockTile> with SingleTickerProvid
                                 ? null
                                 : () => showAdaptiveBottomSheet<void>(
                                     context: context,
-                                    builder: (BuildContext context) => CustomClockSettings(
-                                      clockType: clockState.options.type,
-                                      clock: playerType == ClockSide.top
-                                          ? TimeIncrement.fromDurations(
-                                              clockState.options.topTime,
-                                              clockState.options.topIncrement,
-                                            )
-                                          : TimeIncrement.fromDurations(
-                                              clockState.options.bottomTime,
-                                              clockState.options.bottomIncrement,
-                                            ),
-                                      onTimeSelected: (TimeIncrement clock) {
-                                        ref
-                                            .read(clockToolControllerProvider.notifier)
-                                            .updateOptionsCustom(clock, playerType);
-                                      },
+                                    isScrollControlled: true,
+                                    builder: (BuildContext context) => ClockConfigModal(
+                                      clock: clockState.options.configOf(playerType),
+                                      onSelected: (clock) => ref
+                                          .read(clockToolControllerProvider.notifier)
+                                          .updateOptionsCustom(clock, playerType),
                                     ),
                                   ),
                           ),
-                          if (clockState.options.hasIncrement(playerType)) ...[
-                            const SizedBox(width: 8),
-                            Text(
-                              '${clockState.options.type == ClockTimeControlType.increment ? '+' : 'd'}${clockState.options.getIncrement(playerType)}',
-                              style: TextStyle(fontSize: 28, color: clockStyle.textColor),
-                            ),
-                          ],
+                          const SizedBox(width: 8),
+                          Text(
+                            clockState.options.configOf(playerType).display,
+                            style: TextStyle(fontSize: 28, color: clockStyle.textColor),
+                          ),
                         ],
                       ),
                     ),
@@ -342,12 +333,15 @@ class const _ClockDisplay({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final config = clockState.options.configOf(playerType);
     return ValueListenableBuilder(
-      valueListenable: clockState.getDuration(playerType),
+      valueListenable: clockState.clockOf(playerType),
       builder: (context, value, _) {
-        return Clock(
+        return Clock.side(
+          value,
+          byoyomi: Duration(seconds: config.byoyomi),
+          totalPeriods: config.totalPeriods,
           clockStyle: clockStyle,
-          timeLeft: value,
           active: clockState.isActivePlayer(playerType),
           padding: EdgeInsets.zero,
         );

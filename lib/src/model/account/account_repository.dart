@@ -5,6 +5,7 @@ import 'package:lichess_mobile/src/model/account/account_pref_types.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_game.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/aggregator.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -86,7 +87,7 @@ class AccountRepository(final LichessClient client, final Aggregator aggregator)
     required String token,
     required bool forever,
   }) async {
-    final uri = Uri(path: '/account/close');
+    final uri = Uri(path: '/account/closeConfirm');
     await client.postRead(
       uri,
       body: {
@@ -111,11 +112,8 @@ class AccountRepository(final LichessClient client, final Aggregator aggregator)
 AccountPrefState _accountPreferencesFromPick(RequiredPick pick) {
   return AccountPrefState(
     zenMode: Zen.fromInt(pick('zen').asIntOrThrow()),
-    pieceNotation: PieceNotation.fromInt(pick('pieceNotation').asIntOrThrow()),
-    showRatings: ShowRatings.fromInt(pick('ratings').asIntOrThrow()),
+    notation: MoveNotation.fromServerId(pick('notation').asIntOrThrow()),
     premove: BooleanPref(pick('premove').asBoolOrThrow()),
-    autoQueen: AutoQueen.fromInt(pick('autoQueen').asIntOrThrow()),
-    autoThreefold: AutoThreefold.fromInt(pick('autoThreefold').asIntOrThrow()),
     takeback: Takeback.fromInt(pick('takeback').asIntOrThrow()),
     moretime: Moretime.fromInt(pick('moretime').asIntOrThrow()),
     clockTenths: ClockTenths.fromInt(pick('clockTenths').asIntOrThrow()),
@@ -125,6 +123,5 @@ AccountPrefState _accountPreferencesFromPick(RequiredPick pick) {
     follow: BooleanPref(pick('follow').asBoolOrThrow()),
     challenge: Challenge.fromInt(pick('challenge').asIntOrThrow()),
     message: Message.fromInt(pick('message').asIntOrThrow()),
-    favoriteFederation: pick('favFed').letOrNull((p) => FederationId.fromCode(p.asStringOrThrow())),
   );
 }

@@ -9,7 +9,7 @@ enum FriendListSort() {
   String l10n(AppLocalizations l10n) {
     switch (this) {
       case FriendListSort.alphabetical:
-        return l10n.studyAlphabetical;
+        return l10n.coachAlphabetical;
       case ratingDesc:
         return 'Rating Descending';
       case FriendListSort.ratingAsc:

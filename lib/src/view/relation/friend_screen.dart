@@ -85,7 +85,7 @@ class _FriendScreenState() extends ConsumerState<FriendScreen> with TickerProvid
         bottom: PlatformTabBar(
           controller: _tabController,
           tabs: [
-            context.l10n.nbFriendsOnline(onlineFriendsCount),
+            context.l10n.mobileNbFriendsOnline(onlineFriendsCount),
             context.l10n.nbFollowing(followingCount),
           ],
         ),
@@ -140,7 +140,7 @@ class const OnlineFriendsWidget({required final AsyncValue<IList<OnlineFriend>> 
       child: onlineFriends.when(
         data: (data) {
           return ListSection(
-            header: Text(context.l10n.nbFriendsOnline(data.length)),
+            header: Text(context.l10n.mobileNbFriendsOnline(data.length)),
             onHeaderTap: () => _handleTap(context),
             children: [
               for (final friend in data.take(10)) _OnlineFriendListTile(onlineFriend: friend),
@@ -225,7 +225,7 @@ class const _Online(
             if (value.isEmpty) {
               return _EmptyListMessage(
                 searchTerm.isEmpty
-                    ? context.l10n.nbFriendsOnline(0)
+                    ? context.l10n.mobileNbFriendsOnline(0)
                     : context.l10n.mobileNoSearchResults,
               );
             }

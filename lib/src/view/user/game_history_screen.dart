@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
@@ -57,7 +57,7 @@ class const GameHistoryScreen({
     final filtersInUse = ref.watch(gameFilterProvider(gameFilter));
     final nbGamesAsync = ref.watch(userNumberOfGamesProvider(user));
     final title = user != null && gameFilter.opponent != null
-        ? AppBarTitleText(context.l10n.resVsX(user!.name, gameFilter.opponent!.username))
+        ? AppBarTitleText(context.l10n.xVsY(user!.name, gameFilter.opponent!.username))
         : filtersInUse.count == 0
         ? nbGamesAsync.when(
             data: (nbGames) => AppBarTitleText(context.l10n.nbGames(nbGames).localizeNumbers()),
@@ -225,9 +225,9 @@ class _BodyState() extends ConsumerState<_Body> {
         );
 
         if (list.isEmpty) {
-          return const Padding(
-            padding: EdgeInsets.symmetric(vertical: 32.0),
-            child: Center(child: Text('No games found')),
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 32.0),
+            child: Center(child: Text(context.l10n.noGameFound)),
           );
         }
 
@@ -313,7 +313,7 @@ class _BodyState() extends ConsumerState<_Body> {
                 ),
               };
 
-              final opponent = pov == Side.white ? game.black : game.white;
+              final opponent = pov == Side.sente ? game.gote : game.sente;
 
               return ListSectionRow(
                 isFirst: isFirst,
@@ -337,7 +337,7 @@ class _BodyState() extends ConsumerState<_Body> {
                           : () {
                               showSnackBar(
                                 context,
-                                'This variant is not supported yet.',
+                                context.l10n.mobileVariantNotSupported,
                                 type: SnackBarType.info,
                               );
                             },
@@ -366,15 +366,13 @@ class _BodyState() extends ConsumerState<_Body> {
                             destUser: opponent.user,
                             variant: game.variant,
                             rated: game.rated,
-                            sideChoice: pov == Side.white ? SideChoice.black : SideChoice.white,
+                            sideChoice: pov == Side.sente ? SideChoice.gote : SideChoice.sente,
                             timeControl: game.clock != null
                                 ? ChallengeTimeControlType.clock
                                 : game.daysPerTurn != null
                                 ? ChallengeTimeControlType.correspondence
                                 : ChallengeTimeControlType.unlimited,
-                            clock: game.clock != null
-                                ? (time: game.clock!.initial, increment: game.clock!.increment)
-                                : null,
+                            clock: game.clock,
                             days: game.daysPerTurn,
                           );
                           final source = UserChallengeSource(request);
@@ -433,20 +431,14 @@ class _FilterGamesState() extends ConsumerState<_FilterGames> {
   }
 
   static const gamePerfs = [
-    Perf.ultraBullet,
-    Perf.bullet,
-    Perf.blitz,
-    Perf.rapid,
-    Perf.classical,
+    Perf.realTime,
     Perf.correspondence,
-    Perf.chess960,
-    Perf.antichess,
-    Perf.kingOfTheHill,
-    Perf.threeCheck,
-    Perf.atomic,
-    Perf.horde,
-    Perf.racingKings,
-    Perf.crazyhouse,
+    Perf.minishogi,
+    Perf.chushogi,
+    Perf.annanshogi,
+    Perf.kyotoshogi,
+    Perf.checkshogi,
+    Perf.dobutsu,
   ];
   static const filterGroupSpace = SizedBox(height: 12.0);
 
@@ -478,8 +470,8 @@ class _FilterGamesState() extends ConsumerState<_FilterGames> {
           choices: Side.values,
           choiceSelected: (choice) => filter.side == choice,
           choiceLabel: (t) => switch (t) {
-            Side.white => Text(context.l10n.white),
-            Side.black => Text(context.l10n.black),
+            Side.sente => Text(context.l10n.sente),
+            Side.gote => Text(context.l10n.gote),
           },
           onSelected: (value, selected) => setState(() {
             filter = filter.copyWith(side: selected ? value : null);

@@ -8,15 +8,6 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Color
-import android.graphics.Paint
-import android.graphics.PorterDuff
-import android.graphics.PorterDuffXfermode
-import android.graphics.Rect
-import android.graphics.RectF
 import android.net.Uri
 import android.os.Bundle
 import android.os.SystemClock
@@ -44,18 +35,17 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
 
   data class DailyPuzzle(
     val id: String,
-    val fen: String,
-    val lastMove: String
+    val position: ShogiPosition
   )
 
   // Since Android 15 the system cuts the network of an app idling in the background, and gives it
   // back only shortly after a broadcast wakes it up. An update that comes in before that fails
   // right away with an UnknownHostException, so retry it a few times before giving up.
-  private fun fetchDailyPuzzleWithRetry(lichessHost: String): DailyPuzzle {
+  private fun fetchDailyPuzzleWithRetry(host: String): DailyPuzzle {
     var attempt = 1
     while (true) {
       try {
-        return fetchDailyPuzzle(lichessHost)
+        return fetchDailyPuzzle(host)
       } catch (e: UnknownHostException) {
         if (attempt == FETCH_ATTEMPTS) throw e
         Log.w("DailyPuzzleWidget", "Network not ready (attempt $attempt), retrying: $e")
@@ -67,9 +57,9 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
 
   // Throws on network, HTTP or JSON errors: there is always a daily puzzle, so a failure is an
   // error to show, not an empty state.
-  private fun fetchDailyPuzzle(lichessHost : String): DailyPuzzle {
-    val scheme = if (lichessHost.startsWith("localhost")) "http" else "https"
-    val url = URL("$scheme://$lichessHost/api/puzzle/daily")
+  private fun fetchDailyPuzzle(host: String): DailyPuzzle {
+    val scheme = if (host.startsWith("localhost")) "http" else "https"
+    val url = URL("$scheme://$host/api/puzzle/daily")
 
     val connection = url.openConnection() as HttpURLConnection
     connection.connectTimeout = 10000
@@ -79,10 +69,12 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
       return connection.inputStream.use { stream ->
         val jsonString = stream.bufferedReader().use { it.readText() }
         val puzzle = JSONObject(jsonString).getJSONObject("puzzle")
+        val position = ShogiPosition.parse(puzzle.getString("initialSfen"))
+        // A puzzle from a game starts after a move of the opponent.
+        val opponentMove = puzzle.optString("initialUsi")
         DailyPuzzle(
           id = puzzle.getString("id"),
-          fen = puzzle.getString("fen"),
-          lastMove = puzzle.getString("lastMove")
+          position = if (opponentMove.isEmpty()) position else position.play(opponentMove)
         )
       }
     } finally {
@@ -153,7 +145,7 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
     puzzleId: String?
   ): PendingIntent {
     val intent = if (puzzleId != null) {
-      Intent(Intent.ACTION_VIEW, Uri.parse("org.lichess.mobile://training/daily/$puzzleId")).apply {
+      Intent(Intent.ACTION_VIEW, Uri.parse("org.lishogi.mobile://training/daily/$puzzleId")).apply {
         setClass(context, MainActivity::class.java)
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
       }
@@ -191,20 +183,18 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
     var puzzleId: String? = null
     try {
       val prefs = context.getSharedPreferences("HomeWidgetPreferences", Context.MODE_PRIVATE)
-      val lichessHost = prefs.getString("lichessHost", "lichess.org") ?: "lichess.org"
-      val puzzle = fetchDailyPuzzleWithRetry(lichessHost)
+      val host = prefs.getString("lichessHost", null) ?: "lishogi.org"
+      val puzzle = fetchDailyPuzzleWithRetry(host)
 
       puzzleId = puzzle.id
       remoteViews.setViewVisibility(R.id.no_puzzle, View.GONE)
       remoteViews.setViewVisibility(R.id.puzzle_board_image, View.VISIBLE)
 
-      val cornerRadiusPx = (12 * context.resources.displayMetrics.density).toInt()
-      val boardSizePx = boardSizePx(context, appWidgetManager.getAppWidgetOptions(appWidgetId))
-
-      val boardBitmap = getBoardBitmap(context, boardSizePx, puzzle.fen, puzzle.lastMove)
-      val roundBoard = getRoundedCornerBitmap(boardBitmap, cornerRadiusPx)
-      boardBitmap.recycle()
-      remoteViews.setImageViewBitmap(R.id.puzzle_board_image, roundBoard)
+      val (width, height) =
+        diagramSize(context, appWidgetManager.getAppWidgetOptions(appWidgetId))
+      val diagram = ShogiDiagram(context.assets)
+        .draw(puzzle.position, width, height, context.getColor(R.color.widget_text_primary))
+      remoteViews.setImageViewBitmap(R.id.puzzle_board_image, diagram)
       succeeded = true
     } catch (e: Exception) {
       // Log the exception itself: Log drops the stack trace of an UnknownHostException.
@@ -220,52 +210,9 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
     return succeeded
   }
 
-  private fun parseFen(fen : String): List<List<Char?>> {
-    val position = fen.split(" ").firstOrNull() ?: fen
-    val ranks = position.split('/')
-
-    if(ranks.size != 8) return emptyList()
-
-    return ranks.map { rank ->
-      val row = mutableListOf<Char?>()
-      for (ch in rank){
-        val emptyCount = ch.digitToIntOrNull()
-        if(emptyCount != null){
-          repeat(emptyCount) { row.add(null) }
-        } else {
-          row.add(ch)
-        }
-      }
-      row
-    }
-  }
-
-  private fun sqrName(rankIndex: Int, fileIndex: Int): String {
-    val files = "abcdefgh"
-    return "${files[fileIndex]}${8 - rankIndex}"
-  }
-
-  private fun highlightedSquare(lastMove: String): Set<String?>{
-    if(lastMove.length < 4) return emptySet()
-    return setOf(lastMove.substring(0, 2), lastMove.substring(2, 4))
-  }
-
-  private fun getPieceBitmap(context: Context, piece : Char): Bitmap?{
-    val color = if(piece.isUpperCase()) "w" else "b"
-    val kind = piece.lowercaseChar()
-    val name = "piece_cburnett_$color$kind"
-    val resId = context.resources.getIdentifier(name, "drawable", context.packageName)
-
-    if (resId == 0){
-      Log.e("DailyPuzzleWidget", "Missing piece asset: $name")
-      return null
-    }
-    return BitmapFactory.decodeResource(context.resources, resId)
-  }
-
-  // Side of the board in pixels: the largest multiple of 8 that fits in the widget once the
-  // layout's padding, header and board margin are taken out.
-  private fun boardSizePx(context: Context, options: Bundle): Int {
+  // The width and height left for the diagram, in pixels, once the layout's padding, header and
+  // margin are taken out.
+  private fun diagramSize(context: Context, options: Bundle): Pair<Float, Float> {
     val metrics = context.resources.displayMetrics
     val isPortrait =
       context.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT
@@ -282,85 +229,12 @@ class DailyPuzzleWidgetProvider : AppWidgetProvider() {
     ).takeIf { it > 0 } ?: 330
 
     // Keep in sync with widget_daily_puzzle.xml: 14dp horizontal and 10dp vertical padding,
-    // a header as tall as its 14sp title (16dp icon at least) and a 6dp margin above the board.
+    // a header as tall as its 14sp title (16dp icon at least) and a 6dp margin above the diagram.
     val titlePx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 14f, metrics) * 1.3f
     val headerPx = maxOf(16 * metrics.density, titlePx)
     val availableWidthPx = (widthDp - 2 * 14) * metrics.density
     val availableHeightPx = (heightDp - 2 * 10 - 6) * metrics.density - headerPx
 
-    val sizePx = minOf(availableWidthPx, availableHeightPx).toInt()
-    return maxOf(sizePx / 8, 1) * 8
-  }
-
-  private fun getBoardBitmap(
-    context : Context,
-    boardSizePx : Int,
-    fen : String,
-    lastMove: String,
-  ) : Bitmap
-  {
-    val bitmap = Bitmap.createBitmap(boardSizePx, boardSizePx, Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(bitmap)
-
-    val sqrSize = boardSizePx / 8
-    val lightPaint = Paint().apply { color = Color.parseColor("#F0D9B6")}
-    val darkPaint = Paint().apply { color = Color.parseColor("#B58863")}
-    val highlightedPaint = Paint().apply { color = Color.parseColor("#809CC700")}
-
-
-    val highlighted = highlightedSquare(lastMove)
-    val boardData = parseFen(fen)
-    val piecesInFen = boardData.flatten().filterNotNull().toSet()
-    val pieceBitmap = piecesInFen.associateWith { getPieceBitmap(context, it) }
-    val isWhiteToMove = fen.split(" ").getOrNull(1) == "w"
-    val flipped = !isWhiteToMove
-
-
-    for(row in 0 until 8){
-      for(col in 0 until 8){
-        val rankIndex = if (flipped) 7 - row else row
-        val fileIndex = if (flipped) 7 - col else col
-        val isLight = (rankIndex + fileIndex) % 2 == 0
-        val left = col *sqrSize
-        val top = row * sqrSize
-        val sqrRect = Rect(left, top, left + sqrSize, top + sqrSize)
-        val piece = boardData.getOrNull(rankIndex)?.getOrNull(fileIndex)
-        val name = sqrName(rankIndex, fileIndex)
-
-        canvas.drawRect(sqrRect, if (isLight) lightPaint else darkPaint)
-
-        if(highlighted.contains(name)){
-          canvas.drawRect(sqrRect, highlightedPaint)
-        }
-
-        if(piece != null){
-          val pieceBitmap = pieceBitmap[piece]
-          if(pieceBitmap != null){
-            val inset = (sqrSize * 0.05f).toInt()
-            val pieceRect = Rect(left + inset, top + inset, left + sqrSize - inset, top + sqrSize - inset)
-            canvas.drawBitmap(pieceBitmap, null, pieceRect, null)
-          }
-        }
-      }
-    }
-    pieceBitmap.values.forEach { it?.recycle() }
-    return bitmap
-  }
-
-  private fun getRoundedCornerBitmap(bitmap: Bitmap, pixels: Int): Bitmap {
-    val output = Bitmap.createBitmap(bitmap.width, bitmap.height, Bitmap.Config.ARGB_8888)
-    val canvas = Canvas(output)
-    val paint = Paint().apply { isAntiAlias = true }
-    val rect = Rect(0, 0, bitmap.width, bitmap.height)
-    val rectF = RectF(rect)
-    val roundPx = pixels.toFloat()
-
-    canvas.drawARGB(0, 0, 0, 0)
-    paint.color = Color.BLACK
-    canvas.drawRoundRect(rectF, roundPx, roundPx, paint)
-    paint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
-    canvas.drawBitmap(bitmap, rect, rect, paint)
-
-    return output
+    return Pair(availableWidthPx, availableHeightPx)
   }
 }

@@ -1,35 +1,20 @@
-import 'package:chessground/chessground.dart';
-import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'dart:math' as math;
+
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
-import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
+import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/move_list.dart';
-import 'package:lichess_mobile/src/widgets/pockets.dart';
 import 'package:material_ui/material_ui.dart';
-
-/// In crazyhouse, when displaying pockets above/below the board, add this much additional side padding to make the board smaller and avoid overflows.
-const _kAdditionalBoardSidePaddingForPockets = 70.0;
-
-Side variantBoardOrientation({
-  required Variant variant,
-  required Side youAre,
-  required bool isBoardTurned,
-}) {
-  // In racing kings, both side's pieces move in the same direction,
-  // so always orient the board as "white" regardless of who is playing, unless the board is explicitly turned.
-  if (variant == Variant.racingKings) {
-    return isBoardTurned ? Side.black : Side.white;
-  }
-
-  return isBoardTurned ? youAre.opposite : youAre;
-}
+import 'package:shogiground/shogiground.dart';
 
 /// Layout for game screens that adapts to screen size and aspect ratio
 ///
@@ -58,8 +43,11 @@ class GameLayout extends ConsumerStatefulWidget {
     this.bottomTableUpsideDown = false,
     this.topTableFlex = 1,
     this.bottomTableFlex = 1,
+    this.minBottomTableHeight,
+    this.handHighlights = const {},
     this.shapes,
     this.moves,
+    this.firstMoveNumber = 1,
     this.currentMoveIndex = 0,
     this.onSelectMove,
     this.moveListBuilder,
@@ -68,7 +56,6 @@ class GameLayout extends ConsumerStatefulWidget {
     this.boardKey,
     this.zenMode = false,
     this.userActionsBar,
-    this.explosionSquares,
     this.isReplaying = false,
     this.onPremove,
     super.key,
@@ -79,7 +66,7 @@ class GameLayout extends ConsumerStatefulWidget {
 
   /// Creates an empty game layout (useful for loading).
   const new empty({this.moves, this.errorMessage})
-    : orientation = Side.white,
+    : orientation = Side.sente,
       boardParams = GameBoardParams.emptyBoard,
       controllerParams = null,
       boardSettingsOverrides = null,
@@ -89,7 +76,10 @@ class GameLayout extends ConsumerStatefulWidget {
       bottomTableUpsideDown = false,
       topTableFlex = 1,
       bottomTableFlex = 1,
+      minBottomTableHeight = null,
+      handHighlights = const {},
       shapes = null,
+      firstMoveNumber = 1,
       currentMoveIndex = 0,
       onSelectMove = null,
       moveListBuilder = null,
@@ -97,7 +87,6 @@ class GameLayout extends ConsumerStatefulWidget {
       boardKey = null,
       zenMode = false,
       userActionsBar = null,
-      explosionSquares = null,
       isReplaying = false,
       onPremove = null;
 
@@ -108,7 +97,7 @@ class GameLayout extends ConsumerStatefulWidget {
   final GameBoardParams? boardParams;
 
   /// Board parameters for the high-performance path: the caller owns the
-  /// [ChessboardController] and drives it directly. [GameLayout] renders the
+  /// [ShogiboardController] and drives it directly. [GameLayout] renders the
   /// board with it but never creates, disposes, or drives it, and does no
   /// position work in [didUpdateWidget].
   ///
@@ -144,8 +133,17 @@ class GameLayout extends ConsumerStatefulWidget {
   /// Flex factor for the bottom table in portrait mode (default: 1).
   final int bottomTableFlex;
 
+  /// The height the bottom table needs in portrait mode, if it has more than a player.
+  final double? minBottomTableHeight;
+
+  /// The pieces to circle in the hands.
+  final Map<Piece, Color> handHighlights;
+
   /// Optional list of moves that will be displayed on top of the board.
   final List<String>? moves;
+
+  /// The number of the first of the [moves].
+  final int firstMoveNumber;
 
   /// Index of the current move in the [moves] list.
   final int currentMoveIndex;
@@ -174,16 +172,13 @@ class GameLayout extends ConsumerStatefulWidget {
   /// Displayed below the board, or below the move list if landscape mode is used.
   final Widget? userActionsBar;
 
-  /// Squares on which an atomic chess explosion should be shown.
-  final Set<Square>? explosionSquares;
-
   /// Whether the board is currently replaying move history (e.g. analysis navigation).
   ///
   /// When true, position changes animate and clear the premove (e.g. analysis navigation).
   final bool isReplaying;
 
   /// Called when a premove is ready to be executed after the opponent moves.
-  final void Function(Move)? onPremove;
+  final void Function(MoveOrDrop)? onPremove;
 
   @override
   ConsumerState<GameLayout> createState() => _GameLayoutState();
@@ -192,11 +187,11 @@ class GameLayout extends ConsumerStatefulWidget {
 class _GameLayoutState() extends ConsumerState<GameLayout> {
   /// The controller created and owned by this state, used only in the
   /// [GameBoardParams] path. Null in the [ControllerBoardParams] path.
-  ChessboardController? _ownController;
+  ShogiboardController? _ownController;
 
   /// The controller actually rendered by the board: the externally owned one if
   /// provided, otherwise the one we created.
-  ChessboardController? get _controller => widget.controllerParams?.controller ?? _ownController;
+  ShogiboardController? get _controller => widget.controllerParams?.controller ?? _ownController;
 
   @override
   void initState() {
@@ -204,12 +199,10 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
     if (widget.controllerParams == null) {
       _initController();
     }
-    _controller?.premoveNotifier.addListener(_onPremoveChanged);
   }
 
   @override
   void dispose() {
-    _controller?.premoveNotifier.removeListener(_onPremoveChanged);
     _ownController?.dispose();
     super.dispose();
   }
@@ -218,14 +211,6 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
   void didUpdateWidget(GameLayout old) {
     super.didUpdateWidget(old);
 
-    // If the externally owned controller instance changed, move the premove
-    // listener from the old controller to the new one.
-    final oldController = old.controllerParams?.controller ?? _ownController;
-    if (oldController != _controller) {
-      oldController?.premoveNotifier.removeListener(_onPremoveChanged);
-      _controller?.premoveNotifier.addListener(_onPremoveChanged);
-    }
-
     // External-controller path: the owner drives position updates.
     if (widget.controllerParams != null) return;
 
@@ -233,11 +218,11 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
     if (ctrl == null) return;
 
     final newParams = widget.boardParams!;
-    final newFen = newParams.fen;
-    final fenChanged = old.boardParams?.fen != newFen;
+    final newSfen = newParams.sfen;
+    final sfenChanged = old.boardParams?.sfen != newSfen;
     final newGameData = _gameDataFor(newParams);
 
-    if (!fenChanged) {
+    if (!sfenChanged) {
       // Only game metadata changed (e.g. playerSide, validMoves) — update without animation.
       ctrl.updatePosition(newGameData);
       return;
@@ -261,9 +246,6 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
     }
 
     ctrl.updatePosition(newGameData);
-    if (widget.explosionSquares != null) {
-      ctrl.triggerExplosion(widget.explosionSquares!);
-    }
     if (newParams is InteractiveBoardParams) {
       final onPremove = widget.onPremove;
       if (onPremove != null) {
@@ -275,11 +257,7 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
   void _initController() {
     final params = widget.boardParams;
     if (params == null) return;
-    _ownController = ChessboardController(game: _gameDataFor(params));
-  }
-
-  void _onPremoveChanged() {
-    if (mounted) setState(() {});
+    _ownController = ShogiboardController(game: _gameDataFor(params));
   }
 
   /// Whether a move list can be rendered (either inline moves or a builder).
@@ -293,7 +271,8 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
     if (builder != null) return builder(type);
     return MoveList(
       type: type,
-      slicedMoves: widget.moves!.asMap().entries.slices(2),
+      moves: widget.moves!,
+      firstMoveNumber: widget.firstMoveNumber,
       currentMoveIndex: widget.currentMoveIndex,
       onSelectMove: widget.onSelectMove,
     );
@@ -304,35 +283,25 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
   /// Readonly boards are still controller-backed; they are made non-interactive
   /// by using [PlayerSide.none] (so the user cannot move) with no valid moves.
   GameData _gameDataFor(GameBoardParams params) {
-    final boardPrefs = ref.read(boardPreferencesProvider);
+    final boardHighlights = ref.read(boardPreferencesProvider).boardHighlights;
     return switch (params) {
-      InteractiveBoardParams(:final variant, :final position, :final playerSide, :final lastMove) =>
-        buildGameData(
-          fen: position.fen,
-          variant: variant,
-          position: position,
-          playerSide: playerSide,
-          lastMove: lastMove,
-          castlingMethod: boardPrefs.castlingMethod,
-          boardHighlights: boardPrefs.boardHighlights,
-        ),
-      ReadonlyBoardParams(:final lastMove, :final position) => GameData(
-        fen: position.fen,
-        playerSide: PlayerSide.none,
-        sideToMove: position.turn,
-        validMoves: const <Square, Set<Square>>{},
+      InteractiveBoardParams(:final position, :final playerSide, :final lastMove) => buildGameData(
+        position: position,
+        playerSide: playerSide,
         lastMove: lastMove,
-        kingSquareInCheck: boardPrefs.boardHighlights && position.isCheck
-            ? position.board.kingOf(position.turn)
-            : null,
+        boardHighlights: boardHighlights,
       ),
-      EmptyBoardParams() => const GameData(
-        fen: kEmptyFEN,
+      ReadonlyBoardParams(:final lastMove, :final position) => buildGameData(
+        position: position,
         playerSide: PlayerSide.none,
-        sideToMove: Side.white,
-        validMoves: <Square, Set<Square>>{},
-        lastMove: null,
-        kingSquareInCheck: null,
+        lastMove: lastMove,
+        boardHighlights: boardHighlights,
+      ),
+      EmptyBoardParams() => GameData(
+        sfen: params.sfen,
+        playerSide: PlayerSide.none,
+        sideToMove: Side.sente,
+        validMoves: const {},
       ),
     };
   }
@@ -341,24 +310,8 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
   Widget build(BuildContext context) {
     final boardPrefs = ref.watch(boardPreferencesProvider);
 
-    // Board info needed for the layout, derived from whichever path is active.
-    // In the controller path, playerSide/sideToMove come from the controller's
-    // game data; in the owned path they come from the board params.
     final cp = widget.controllerParams;
-    final variant = cp?.variant ?? widget.boardParams!.variant;
-    final pockets = cp != null ? cp.pockets : widget.boardParams!.pockets;
-    final playerSide = cp != null
-        ? (_controller?.game.playerSide ?? PlayerSide.none)
-        : widget.boardParams!.playerSide;
-    final sideToMove = cp != null
-        ? (playerSide == PlayerSide.none ? null : _controller?.game.sideToMove)
-        : switch (widget.boardParams!) {
-            ReadonlyBoardParams() => null,
-            EmptyBoardParams() => null,
-            InteractiveBoardParams(:final position, :final playerSide) =>
-              playerSide == PlayerSide.none ? null : position.turn,
-          };
-    final void Function(Move, {bool? viaDragAndDrop})? rawOnMove = cp != null
+    final void Function(MoveOrDrop, {bool? viaDragAndDrop})? rawOnMove = cp != null
         ? cp.onMove
         : switch (widget.boardParams!) {
             InteractiveBoardParams(:final onMove) => onMove,
@@ -372,12 +325,7 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
             : Orientation.portrait;
         final isTablet = isTabletOrLarger(context);
 
-        final defaultSettings = boardPrefs
-            .toBoardSettings(variant, appBrightness: Theme.of(context).brightness)
-            .copyWith(
-              borderRadius: isTablet ? Styles.boardBorderRadius : BorderRadius.zero,
-              boxShadow: isTablet ? boardShadows : const <BoxShadow>[],
-            );
+        final defaultSettings = ref.watchBoardSettings(context).forPlay(context);
 
         final settings = widget.boardSettingsOverrides != null
             ? widget.boardSettingsOverrides!.merge(defaultSettings)
@@ -385,89 +333,66 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
 
         final shapes = widget.shapes?.unlock ?? const <Shape>{};
 
-        final premoveDropRole = switch (_controller?.premove) {
-          DropMove(:final role) => role,
-          _ => null,
-        };
-
-        Widget topTable({required double boardSize}) => RotatedBox(
+        final topTable = RotatedBox(
           quarterTurns: widget.topTableUpsideDown ? 2 : 0,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            verticalDirection: widget.topTableUpsideDown
-                ? VerticalDirection.up
-                : VerticalDirection.down,
-            children: [
-              if (pockets != null)
-                PocketsMenu(
-                  side: widget.orientation.opposite,
-                  sideToMove: sideToMove,
-                  playerSide: playerSide,
-                  pockets: pockets,
-                  squareSize: pocketSquareSize(boardSize: boardSize, isTablet: isTablet),
-                  isUpsideDown: widget.topTableUpsideDown,
-                  premoveDropRole: premoveDropRole,
-                ),
-              widget.topTable,
-            ],
+            children: [widget.topTable],
           ),
         );
 
-        Widget bottomTable({required double boardSize}) => RotatedBox(
+        final bottomTable = RotatedBox(
           quarterTurns: widget.bottomTableUpsideDown ? 2 : 0,
           child: Column(
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            verticalDirection: widget.bottomTableUpsideDown
-                ? VerticalDirection.up
-                : VerticalDirection.down,
-            children: [
-              widget.bottomTable,
-              if (pockets != null)
-                PocketsMenu(
-                  side: widget.orientation,
-                  sideToMove: sideToMove,
-                  playerSide: playerSide,
-                  pockets: pockets,
-                  squareSize: pocketSquareSize(boardSize: boardSize, isTablet: isTablet),
-                  isUpsideDown: widget.bottomTableUpsideDown,
-                  premoveDropRole: premoveDropRole,
-                ),
-            ],
+            children: [widget.bottomTable],
           ),
         );
 
+        final borderWidth = settings.border?.width ?? 0.0;
+        final rule =
+            widget.boardParams?.rule ?? widget.controllerParams?.controller.rule ?? Rule.shogi;
+
+        Widget board(BoardLayout layout) => BoardWidget(
+          layout: layout,
+          orientation: widget.orientation,
+          controller: _controller!,
+          onMove: rawOnMove,
+          shapes: shapes,
+          handHighlights: widget.handHighlights,
+          settings: settings,
+          boardKey: widget.boardKey,
+          boardOverlay: widget.boardOverlay,
+          error: widget.errorMessage,
+        );
+
         if (orientation == Orientation.landscape) {
-          final defaultBoardSize =
-              constraints.biggest.shortestSide - (kTabletBoardTableSidePadding * 2);
-          final sideWidth = constraints.biggest.longestSide - defaultBoardSize;
-          final boardSize = sideWidth >= 250
-              ? defaultBoardSize
-              : constraints.biggest.longestSide / kGoldenRatio - (kTabletBoardTableSidePadding * 2);
+          const padding = kTabletBoardTableSidePadding;
+          final layout = BoardLayout.fit(
+            rule: rule,
+            maxWidth: math.max(
+              constraints.maxWidth / kGoldenRatio,
+              constraints.maxWidth - kMinSideTableWidth,
+            ),
+            maxHeight: constraints.maxHeight - 2 * padding,
+            placement: .beside,
+            borderWidth: borderWidth,
+          );
 
           return Padding(
-            padding: const EdgeInsets.all(kTabletBoardTableSidePadding),
+            padding: const EdgeInsets.all(padding),
             child: Row(
               textDirection: boardPrefs.landscapeBoardPosition.textDirection,
               mainAxisSize: MainAxisSize.max,
               children: [
-                BoardWidget(
-                  size: boardSize,
-                  orientation: widget.orientation,
-                  controller: _controller!,
-                  onMove: rawOnMove,
-                  shapes: shapes,
-                  settings: settings,
-                  boardKey: widget.boardKey,
-                  boardOverlay: widget.boardOverlay,
-                  error: widget.errorMessage,
-                ),
+                board(layout),
                 const SizedBox(width: 16.0),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
-                      topTable(boardSize: boardSize),
+                      topTable,
                       if (boardPrefs.moveListDisplay && !widget.zenMode && _hasMoveList)
                         Expanded(
                           child: Padding(
@@ -484,108 +409,129 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
                           child: widget.userActionsBar,
                         ),
 
-                      bottomTable(boardSize: boardSize),
+                      bottomTable,
                     ],
                   ),
                 ),
               ],
             ),
           );
-        } else {
-          final defaultBoardSize = constraints.biggest.shortestSide;
-          final maxHeight = constraints.maxHeight;
-
-          final isShortScreen = isShortVerticalScreen(context);
-
-          final pocketsPadding = (pockets != null && (isTablet || isShortScreen))
-              ? _kAdditionalBoardSidePaddingForPockets
-              : 0;
-
-          double effectiveBoardSize =
-              (isTablet ? defaultBoardSize - kTabletBoardTableSidePadding * 2 : defaultBoardSize) -
-              pocketsPadding;
-
-          //Reserve vertical space for the top and bottom tables and the user actions bar if present.
-          final maxAllowedBoardSize = maxHeight - 180.0;
-          if (effectiveBoardSize > maxAllowedBoardSize) {
-            effectiveBoardSize = maxAllowedBoardSize;
-          }
-
-          if (isShortScreen) {
-            effectiveBoardSize -= 16;
-          }
-
-          return Column(
-            mainAxisSize: MainAxisSize.max,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              if (boardPrefs.moveListDisplay &&
-                  _hasMoveList &&
-                  !isShortScreen &&
-                  !(isTablet && pockets != null))
-                if (widget.zenMode)
-                  // display empty move list to keep the layout consistent in zen mode
-                  const MoveList(type: MoveListType.inline, slicedMoves: [], currentMoveIndex: 0)
-                else
-                  _moveListContent(MoveListType.inline),
-              Expanded(
-                flex: widget.topTableFlex,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
-                  ),
-                  child: topTable(boardSize: effectiveBoardSize),
-                ),
-              ),
-              Padding(
-                padding: isTablet
-                    ? const EdgeInsets.symmetric(horizontal: kTabletBoardTableSidePadding)
-                    : EdgeInsets.zero,
-                child: BoardWidget(
-                  size: effectiveBoardSize,
-                  orientation: widget.orientation,
-                  controller: _controller!,
-                  onMove: rawOnMove,
-                  shapes: shapes,
-                  settings: settings,
-                  boardKey: widget.boardKey,
-                  boardOverlay: widget.boardOverlay,
-                  error: widget.errorMessage,
-                ),
-              ),
-              Expanded(
-                flex: widget.bottomTableFlex,
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
-                  ),
-                  child: bottomTable(boardSize: effectiveBoardSize),
-                ),
-              ),
-              if (widget.userActionsBar != null) widget.userActionsBar!,
-            ],
-          );
         }
+
+        final isShortScreen = isShortVerticalScreen(context);
+        // On a short screen there is no room for the players above and below the hands.
+        final areTablesBesideHands =
+            isShortScreen && !widget.topTableUpsideDown && !widget.bottomTableUpsideDown;
+        final showMoveList = boardPrefs.moveListDisplay && _hasMoveList && !isShortScreen;
+        final barHeight = widget.userActionsBar != null ? BottomBar.heightOf(context) : 0.0;
+        final tablesHeight = areTablesBesideHands
+            ? 0.0
+            : isShortScreen
+            ? 2 * _kMinShortTableHeight
+            : _kMinTableHeight + (widget.minBottomTableHeight ?? _kMinTableHeight);
+        final sidePadding = isTablet ? kTabletBoardTableSidePadding : 0.0;
+        final layout = BoardLayout.fit(
+          rule: rule,
+          maxWidth: constraints.maxWidth - 2 * sidePadding,
+          maxHeight:
+              constraints.maxHeight -
+              barHeight -
+              tablesHeight -
+              (showMoveList ? MoveList.inlineHeight : 0.0),
+          placement: .aboveAndBelow,
+          borderWidth: borderWidth,
+        );
+        final tablePadding = EdgeInsets.symmetric(
+          horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
+        );
+
+        return Column(
+          mainAxisSize: MainAxisSize.max,
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            if (showMoveList)
+              if (widget.zenMode)
+                // display empty move list to keep the layout consistent in zen mode
+                const MoveList(type: MoveListType.inline, moves: [], currentMoveIndex: 0)
+              else
+                _moveListContent(MoveListType.inline),
+            Expanded(
+              flex: widget.topTableFlex,
+              child: areTablesBesideHands
+                  ? const SizedBox.shrink()
+                  : Padding(padding: tablePadding, child: topTable),
+            ),
+            // The board stays at the same place in the tree, so that its state is kept.
+            BoardWithCompanions(
+              layout: layout,
+              opponentCompanion: areTablesBesideHands
+                  ? CompactTable(child: Center(child: widget.topTable))
+                  : null,
+              playerCompanion: areTablesBesideHands
+                  ? CompactTable(child: Center(child: widget.bottomTable))
+                  : null,
+              board: board(layout),
+            ),
+            Expanded(
+              flex: widget.bottomTableFlex,
+              child: areTablesBesideHands
+                  ? const SizedBox.shrink()
+                  : Padding(padding: tablePadding, child: bottomTable),
+            ),
+            if (widget.userActionsBar != null) widget.userActionsBar!,
+          ],
+        );
       },
+    );
+  }
+}
+
+/// The height kept for each player above and below the board.
+const _kMinTableHeight = 46.0;
+
+/// The height kept for each player on short screens.
+const _kMinShortTableHeight = 38.0;
+
+/// Tells the widgets that show a player that they are in the small space next to a hand.
+class const CompactTable({super.key, required super.child}) extends InheritedWidget {
+  static bool isIn(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CompactTable>() != null;
+
+  @override
+  bool updateShouldNotify(CompactTable oldWidget) => false;
+}
+
+/// A player in a [CompactTable]: the [name] over the [clock], shrunk to the space available.
+class const CompactPlayerTable({required final Widget name, final Widget? clock, super.key})
+    extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: .center,
+      crossAxisAlignment: .start,
+      children: [
+        Flexible(child: name),
+        if (clock != null)
+          Flexible(
+            flex: 2,
+            child: FittedBox(fit: .scaleDown, alignment: .centerLeft, child: clock),
+          ),
+      ],
     );
   }
 }
 
 class const BoardSettingsOverrides({
   final Duration? animationDuration,
-  final bool? autoQueenPromotion,
-  final bool? autoQueenPromotionOnPremove,
   final bool? blindfoldMode,
   final DrawShapeOptions? drawShape,
   final PieceOrientationBehavior? pieceOrientationBehavior,
   final PieceAssets? pieceAssets,
   final bool? enablePremoves,
 }) {
-  ChessboardSettings merge(ChessboardSettings settings) {
+  ShogiboardSettings merge(ShogiboardSettings settings) {
     return settings.copyWith(
       animationDuration: animationDuration,
-      autoQueenPromotion: autoQueenPromotion,
-      autoQueenPromotionOnPremove: autoQueenPromotionOnPremove,
       blindfoldMode: blindfoldMode,
       drawShape: drawShape,
       pieceOrientationBehavior: pieceOrientationBehavior,

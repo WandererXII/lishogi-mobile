@@ -1,14 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/user/profile.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/service/app_links_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/utils/lichess_assets.dart';
 import 'package:lichess_mobile/src/view/user/countries.dart';
-import 'package:lichess_mobile/src/widgets/network_image.dart';
 import 'package:lichess_mobile/src/widgets/rich_link_text.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -62,36 +59,6 @@ class const UserProfileWidget({required final User user, final int bioMaxLines =
                 embedImages: true,
               ),
             if (userFullName != null || user.profile?.bio != null) const SizedBox(height: 10),
-            if (user.profile?.fideRating != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text('${context.l10n.xRating('FIDE')}: ${user.profile!.fideRating}'),
-              ),
-            if (user.profile?.uscfRating != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text('${context.l10n.xRating('USCF')}: ${user.profile!.uscfRating}'),
-              ),
-            if (user.profile?.ecfRating != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text('${context.l10n.xRating('ECF')}: ${user.profile!.ecfRating}'),
-              ),
-            if (user.profile?.rcfRating != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text('${context.l10n.xRating('RCF')}: ${user.profile!.rcfRating}'),
-              ),
-            if (user.profile?.cfcRating != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text('${context.l10n.xRating('CFC')}: ${user.profile!.cfcRating}'),
-              ),
-            if (user.profile?.dsbRating != null)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 5),
-                child: Text('${context.l10n.xRating('DSB')}: ${user.profile!.dsbRating}'),
-              ),
             if (user.profile != null)
               Padding(
                 padding: const EdgeInsets.only(bottom: 5),
@@ -140,16 +107,19 @@ class const Location({required final Profile profile, super.key}) extends Statel
           Flexible(flex: 2, child: Text(profile.location!)),
           const SizedBox(width: 5),
         ],
-        if (profile.country != null) ...[
-          HttpNetworkImageWidget(
-            lichessFlagSrc(profile.country!),
-            errorBuilder: (_, _, _) => kEmptyWidget,
-          ),
-          const SizedBox(width: 5),
-        ],
+        if (_flagEmoji(profile.country) case final flag?) ...[Text(flag), const SizedBox(width: 5)],
         if (countries[profile.country] != null)
           Expanded(flex: 3, child: Text(countries[profile.country]!)),
       ],
     );
   }
+}
+
+/// The flag of an ISO 3166 country, null for the other flags of lishogi, such as that of the earth.
+String? _flagEmoji(String? code) {
+  if (code == null || !RegExp(r'^[A-Z]{2}$').hasMatch(code)) return null;
+  const regionalIndicatorA = 0x1F1E6;
+  return String.fromCharCodes([
+    for (final letter in code.codeUnits) regionalIndicatorA + letter - 'A'.codeUnitAt(0),
+  ]);
 }

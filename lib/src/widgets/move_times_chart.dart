@@ -4,7 +4,6 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 // Only these two: intl also exports a `TextDirection` that would shadow the one used when
 // painting labels.
 import 'package:intl/intl.dart' show Intl, NumberFormat;
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/utils/duration.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -16,9 +15,6 @@ typedef MoveTimesChartParams = ({
 
   /// Clock remaining after each move, in ply order, starting at the ply following [rootPly]
   IList<Duration> clocks,
-
-  /// Game phase division information (opening/middlegame/endgame boundaries)
-  Division? division,
 
   /// The ply number at the root of the analysis tree
   int rootPly,
@@ -49,7 +45,7 @@ double scaleMoveTime(Duration moveTime) {
 
 /// A chart displaying the time spent on each move over the course of a game.
 ///
-/// White's moves are drawn above the axis and black's below it, with the remaining clock of each
+/// Sente's moves are drawn above the axis and gote's below it, with the remaining clock of each
 /// player overlaid as a line. Tapping the chart seeks the board to the matching ply.
 class const MoveTimesChart({required final MoveTimesChartParams params, super.key})
     extends StatelessWidget {
@@ -65,7 +61,7 @@ class const MoveTimesChart({required final MoveTimesChartParams params, super.ke
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
     final labelStyle = Theme.of(context).textTheme.labelMedium;
-    // The same colors as the eval chart: the lighter of the two greys stands for white in either
+    // The same colors as the eval chart: the lighter of the two greys stands for sente in either
     // theme.
     final surface = colorScheme.surfaceContainerHighest;
     final outline = colorScheme.outline;
@@ -104,8 +100,8 @@ class const MoveTimesChart({required final MoveTimesChartParams params, super.ke
                         painter: _MoveTimesPainter(
                           params: params,
                           currentIndex: currentIndex,
-                          whiteColor: isLight ? surface : outline,
-                          blackColor: isLight ? outline : surface,
+                          senteColor: isLight ? surface : outline,
+                          goteColor: isLight ? outline : surface,
                           axisColor: colorScheme.outlineVariant,
                           lineColor: colorScheme.secondary,
                           // The web client draws the remaining clocks in blue; the app's own
@@ -115,14 +111,6 @@ class const MoveTimesChart({required final MoveTimesChartParams params, super.ke
                           clockColor: isLight
                               ? LichessColors.primary.shade600
                               : LichessColors.primary.shade300,
-                          divisionColor: const Color(0xFF707070),
-                          divisionLabelColor:
-                              labelStyle?.color?.withValues(alpha: 0.3) ?? colorScheme.outline,
-                          divisionLabels: (
-                            opening: context.l10n.opening,
-                            middlegame: context.l10n.middlegame,
-                            endgame: context.l10n.endgame,
-                          ),
                         ),
                       ),
                     ),
@@ -172,13 +160,11 @@ class const MoveTimesChart({required final MoveTimesChartParams params, super.ke
   }
 }
 
-typedef _DivisionLabels = ({String opening, String middlegame, String endgame});
-
 class _MoveTimesPainter({
   required final MoveTimesChartParams params,
   required final int? currentIndex,
-  required final Color whiteColor,
-  required final Color blackColor,
+  required final Color senteColor,
+  required final Color goteColor,
   required final Color axisColor,
 
   /// Color of the current ply cursor.
@@ -186,12 +172,9 @@ class _MoveTimesPainter({
 
   /// Color of the remaining clock lines.
   required final Color clockColor,
-  required final Color divisionColor,
-  required final Color divisionLabelColor,
-  required final _DivisionLabels divisionLabels,
 }) extends CustomPainter {
-  /// Whether the move at [index] was played by white.
-  bool _isWhiteMove(int index) => (params.rootPly + index + 1).isOdd;
+  /// Whether the move at [index] was played by sente.
+  bool _isSenteMove(int index) => (params.rootPly + index + 1).isOdd;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -209,18 +192,18 @@ class _MoveTimesPainter({
         ? Duration.zero
         : params.clocks.reduce((a, b) => a > b ? a : b);
 
-    // Bars: white above the axis, black below it.
+    // Bars: sente above the axis, gote below it.
     for (var i = 0; i < scaled.length; i++) {
       if (maxScaled <= 0) break;
       final barHeight = scaled[i] / maxScaled * middle;
-      final isWhite = _isWhiteMove(i);
+      final isSente = _isSenteMove(i);
       final rect = Rect.fromLTRB(
         i * columnWidth,
-        isWhite ? middle - barHeight : middle,
+        isSente ? middle - barHeight : middle,
         (i + 1) * columnWidth,
-        isWhite ? middle : middle + barHeight,
+        isSente ? middle : middle + barHeight,
       );
-      canvas.drawRect(rect, Paint()..color = isWhite ? whiteColor : blackColor);
+      canvas.drawRect(rect, Paint()..color = isSente ? senteColor : goteColor);
     }
 
     // Remaining clock, one line per color, mirrored the same way as the bars.
@@ -230,14 +213,14 @@ class _MoveTimesPainter({
         ..color = clockColor.withValues(alpha: 0.7)
         ..strokeWidth = 1.0
         ..style = PaintingStyle.stroke;
-      for (final isWhite in const [true, false]) {
+      for (final isSente in const [true, false]) {
         final path = Path();
         var started = false;
         for (var i = 0; i < params.clocks.length && i < moveTimes.length; i++) {
-          if (_isWhiteMove(i) != isWhite) continue;
+          if (_isSenteMove(i) != isSente) continue;
           final ratio = params.clocks[i].inMilliseconds / maxClock.inMilliseconds;
           final x = (i + 0.5) * columnWidth;
-          final y = isWhite ? middle - ratio * middle : middle + ratio * middle;
+          final y = isSente ? middle - ratio * middle : middle + ratio * middle;
           if (started) {
             path.lineTo(x, y);
           } else {
@@ -257,8 +240,6 @@ class _MoveTimesPainter({
         ..strokeWidth = 0.5,
     );
 
-    _paintDivisionLines(canvas, size, columnWidth);
-
     final index = currentIndex;
     if (index != null) {
       final x = (index + 0.5) * columnWidth;
@@ -272,67 +253,18 @@ class _MoveTimesPainter({
     }
   }
 
-  void _paintDivisionLines(Canvas canvas, Size size, double columnWidth) {
-    final division = params.division;
-    if (division == null) return;
-
-    void phaseLine(int index, String label) {
-      final x = (index + 0.5) * columnWidth;
-      canvas.drawLine(
-        Offset(x, 0),
-        Offset(x, size.height),
-        Paint()
-          ..color = divisionColor
-          ..strokeWidth = 0.5,
-      );
-      // Rotated to read top-to-bottom on the right of the line, as the eval chart draws it.
-      final textPainter = TextPainter(
-        text: TextSpan(
-          text: label,
-          style: TextStyle(fontSize: 10, color: divisionLabelColor),
-        ),
-        textDirection: TextDirection.ltr,
-      )..layout(maxWidth: size.height);
-      canvas.save();
-      canvas.translate(math.min(x + 1 + textPainter.height, size.width), 1);
-      canvas.rotate(math.pi / 2);
-      textPainter.paint(canvas, Offset.zero);
-      canvas.restore();
-    }
-
-    if (division.middlegame != null) {
-      if (division.middlegame! > 0) {
-        phaseLine(0, divisionLabels.opening);
-        phaseLine(division.middlegame! - 1, divisionLabels.middlegame);
-      } else {
-        phaseLine(0, divisionLabels.middlegame);
-      }
-    }
-
-    if (division.endgame != null) {
-      if (division.endgame! > 0) {
-        phaseLine(division.endgame! - 1, divisionLabels.endgame);
-      } else {
-        phaseLine(0, divisionLabels.endgame);
-      }
-    }
-  }
-
   @override
   bool shouldRepaint(covariant _MoveTimesPainter oldDelegate) {
     // Compare cheap scalar fields first to avoid deep equality on IList fields inside `params`.
     if (oldDelegate.currentIndex != currentIndex ||
-        oldDelegate.whiteColor != whiteColor ||
-        oldDelegate.blackColor != blackColor ||
+        oldDelegate.senteColor != senteColor ||
+        oldDelegate.goteColor != goteColor ||
         oldDelegate.axisColor != axisColor ||
         oldDelegate.lineColor != lineColor ||
         oldDelegate.clockColor != clockColor ||
-        oldDelegate.divisionColor != divisionColor ||
-        oldDelegate.divisionLabelColor != divisionLabelColor ||
         oldDelegate.params.rootPly != params.rootPly ||
         oldDelegate.params.currentNodePly != params.currentNodePly ||
-        oldDelegate.params.isOnMainline != params.isOnMainline ||
-        oldDelegate.params.division != params.division) {
+        oldDelegate.params.isOnMainline != params.isOnMainline) {
       return true;
     }
 

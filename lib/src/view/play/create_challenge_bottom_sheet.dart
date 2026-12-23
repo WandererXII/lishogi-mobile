@@ -1,13 +1,11 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_preferences.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
 import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/service/create_game_service.dart';
@@ -19,17 +17,15 @@ import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
-import 'package:lichess_mobile/src/widgets/board_preview.dart';
-import 'package:lichess_mobile/src/widgets/expanded_section.dart';
+import 'package:lichess_mobile/src/widgets/clock_config_setting.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
-import 'package:lichess_mobile/src/widgets/non_linear_slider.dart';
+import 'package:lichess_mobile/src/widgets/start_position_setting.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
-import 'package:lichess_mobile/src/widgets/variant_app_bar_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const CreateChallengeBottomSheet({
   final LightUser? user,
-  final String? positionFen,
+  final String? positionSfen,
 
   /// The navigator where the game is pushed, by default the navigator of the sheet: for a sheet on
   /// the root navigator, the navigator of the screen that presents it, so that the game is pushed
@@ -42,32 +38,8 @@ class const CreateChallengeBottomSheet({
 
 class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBottomSheet> {
   Future<ChallengeDeclineReason?>? _pendingCorrespondenceChallenge;
-  final _controller = TextEditingController();
 
-  String? fromPositionFenInput;
-
-  @override
-  void initState() {
-    super.initState();
-    if (widget.positionFen != null) {
-      fromPositionFenInput = widget.positionFen;
-      _controller.text = widget.positionFen!;
-      ref.read(challengePreferencesProvider.notifier).setVariant(Variant.fromPosition);
-    } else {
-      fromPositionFenInput = null;
-    }
-    _controller.addListener(() {
-      setState(() {
-        fromPositionFenInput = _controller.text;
-      });
-    });
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
+  late String? _initialSfen = widget.positionSfen;
 
   @override
   Widget build(BuildContext context) {
@@ -76,13 +48,11 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
     final createGameService = ref.watch(createGameServiceProvider);
 
     final isValidTimeControl =
-        preferences.timeControl != ChallengeTimeControlType.clock ||
-        preferences.clock.time > Duration.zero ||
-        preferences.clock.increment > Duration.zero;
+        preferences.timeControl != ChallengeTimeControlType.clock || !preferences.clock.isInfinite;
 
-    final isValidPosition =
-        (fromPositionFenInput != null && fromPositionFenInput!.isNotEmpty) ||
-        preferences.variant != Variant.fromPosition;
+    final initialSfen = _initialSfen;
+    final isValidPosition = isValidStartPosition(initialSfen);
+    final isRatedAllowed = preferences.isRatedAllowed(fromPosition: initialSfen != null);
 
     switch (accountAsync) {
       case AsyncError():
@@ -115,161 +85,22 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
               ),
             ),
             if (timeControl == ChallengeTimeControlType.clock) ...[
-              Builder(
-                builder: (context) {
-                  int seconds = preferences.clock.time.inSeconds;
-                  return StatefulBuilder(
-                    builder: (context, setState) {
-                      return ListTile(
-                        title: Text.rich(
-                          TextSpan(
-                            text: '${context.l10n.minutesPerSide}: ',
-                            children: [
-                              TextSpan(
-                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                                text: clockLabelInMinutes(seconds),
-                              ),
-                            ],
-                          ),
-                        ),
-                        subtitle: NonLinearSlider(
-                          value: seconds,
-                          values: kAvailableTimesInSeconds,
-                          labelBuilder: clockLabelInMinutes,
-                          onChange: (num value) {
-                            setState(() {
-                              seconds = value.toInt();
-                            });
-                          },
-                          onChangeEnd: (num value) {
-                            setState(() {
-                              seconds = value.toInt();
-                            });
-                            ref
-                                .read(challengePreferencesProvider.notifier)
-                                .setClock(
-                                  Duration(seconds: value.toInt()),
-                                  preferences.clock.increment,
-                                );
-                          },
-                        ),
-                      );
-                    },
-                  );
-                },
-              ),
-              Builder(
-                builder: (context) {
-                  int incrementSeconds = preferences.clock.increment.inSeconds;
-                  return StatefulBuilder(
-                    builder: (context, setState) {
-                      return ListTile(
-                        title: Text.rich(
-                          TextSpan(
-                            text: '${context.l10n.incrementInSeconds}: ',
-                            children: [
-                              TextSpan(
-                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                                text: incrementSeconds.toString(),
-                              ),
-                            ],
-                          ),
-                        ),
-                        subtitle: NonLinearSlider(
-                          value: incrementSeconds,
-                          values: kAvailableIncrementsInSeconds,
-                          onChange: (num value) {
-                            setState(() {
-                              incrementSeconds = value.toInt();
-                            });
-                          },
-                          onChangeEnd: (num value) {
-                            setState(() {
-                              incrementSeconds = value.toInt();
-                            });
-                            ref
-                                .read(challengePreferencesProvider.notifier)
-                                .setClock(preferences.clock.time, Duration(seconds: value.toInt()));
-                          },
-                        ),
-                      );
-                    },
-                  );
-                },
+              ClockConfigSetting(
+                value: preferences.clock,
+                onChanged: ref.read(challengePreferencesProvider.notifier).setClock,
               ),
             ] else if (timeControl == ChallengeTimeControlType.correspondence) ...[
-              Builder(
-                builder: (context) {
-                  int daysPerTurn = preferences.days;
-                  return StatefulBuilder(
-                    builder: (context, setState) {
-                      return ListTile(
-                        title: Text.rich(
-                          TextSpan(
-                            text: '${context.l10n.daysPerTurn}: ',
-                            children: [
-                              TextSpan(
-                                style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
-                                text: _daysLabel(daysPerTurn),
-                              ),
-                            ],
-                          ),
-                        ),
-                        subtitle: NonLinearSlider(
-                          value: daysPerTurn,
-                          values: kAvailableDaysPerTurn,
-                          labelBuilder: _daysLabel,
-                          onChange: (num value) {
-                            setState(() {
-                              daysPerTurn = value.toInt();
-                            });
-                          },
-                          onChangeEnd: (num value) {
-                            setState(() {
-                              daysPerTurn = value.toInt();
-                            });
-                            ref.read(challengePreferencesProvider.notifier).setDays(value.toInt());
-                          },
-                        ),
-                      );
-                    },
-                  );
-                },
+              SliderSetting(
+                title: context.l10n.daysPerTurn,
+                value: preferences.days,
+                values: kAvailableDaysPerTurn,
+                onChanged: ref.read(challengePreferencesProvider.notifier).setDays,
               ),
             ],
-            ListTile(
-              title: Text(context.l10n.variant),
-              trailing: TextButton(
-                onPressed: () {
-                  showChoicePicker(
-                    context,
-                    choices: playSupportedVariants.toList(),
-                    selectedItem: preferences.variant,
-                    labelBuilder: (variant) => VariantLabel(variant),
-                    onSelectedItemChanged: (Variant variant) {
-                      ref.read(challengePreferencesProvider.notifier).setVariant(variant);
-                    },
-                  );
-                },
-                child: Text(preferences.variant.label(context.l10n)),
-              ),
-            ),
-            ExpandedSection(
-              expand: preferences.variant == Variant.fromPosition,
-              child: SmallBoardPreview(
-                orientation: preferences.sideChoice == SideChoice.black ? Side.black : Side.white,
-                fen: fromPositionFenInput ?? kEmptyFEN,
-                description: TextField(
-                  maxLines: 5,
-                  decoration: InputDecoration(
-                    labelText: context.l10n.pasteTheFenStringHere,
-                    suffixIcon: const Icon(Icons.paste),
-                  ),
-                  controller: _controller,
-                  readOnly: true,
-                  onTap: () => pasteFenFromClipboard(context, _controller),
-                ),
-              ),
+            StartPositionSetting(
+              sfen: initialSfen,
+              onChanged: (sfen) => setState(() => _initialSfen = sfen),
+              orientation: preferences.sideChoice == SideChoice.gote ? Side.gote : Side.sente,
             ),
             ListTile(
               title: Text(context.l10n.side),
@@ -292,8 +123,8 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
               ListTile(
                 title: Text(context.l10n.rated),
                 trailing: Switch.adaptive(
-                  value: preferences.isRatedAllowed && preferences.rated,
-                  onChanged: preferences.isRatedAllowed
+                  value: isRatedAllowed && preferences.rated,
+                  onChanged: isRatedAllowed
                       ? (bool value) {
                           ref.read(challengePreferencesProvider.notifier).setRated(value);
                         }
@@ -311,13 +142,7 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                         ? isValidTimeControl && isValidPosition
                               ? () {
                                   final source = UserChallengeSource(
-                                    preferences.makeRequest(
-                                      account,
-                                      widget.user,
-                                      preferences.variant != Variant.fromPosition
-                                          ? null
-                                          : fromPositionFenInput,
-                                    ),
+                                    preferences.makeRequest(account, widget.user, initialSfen),
                                   );
                                   // Invalidate any stale provider state from a previous game
                                   // with the same source (same opponent + settings), so the
@@ -339,13 +164,7 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                             setState(() {
                               _pendingCorrespondenceChallenge = createGameService
                                   .newCorrespondenceChallenge(
-                                    preferences.makeRequest(
-                                      account,
-                                      widget.user,
-                                      preferences.variant != Variant.fromPosition
-                                          ? null
-                                          : fromPositionFenInput,
-                                    ),
+                                    preferences.makeRequest(account, widget.user, initialSfen),
                                   );
                             });
 
@@ -361,7 +180,7 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                                 // A glass toast holds a text message only.
                                 showSnackBar(
                                   context,
-                                  '${context.l10n.challengeChallengeDeclined}\n${maybeDeclined.label(context.l10n)}',
+                                  '${context.l10n.challengeDeclined}\n${maybeDeclined.label(context.l10n)}',
                                   duration: const Duration(seconds: 5),
                                 );
                               } else if (maybeDeclined != null) {
@@ -371,7 +190,7 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                                       mainAxisAlignment: MainAxisAlignment.center,
                                       crossAxisAlignment: CrossAxisAlignment.center,
                                       children: [
-                                        Text(context.l10n.challengeChallengeDeclined),
+                                        Text(context.l10n.challengeDeclined),
                                         const SizedBox(height: 8.0),
                                         const Divider(height: 26.0, thickness: 0.0),
                                         Text(
@@ -419,8 +238,8 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                         : null,
                     child: Text(
                       widget.user != null
-                          ? context.l10n.challengeX(widget.user!.name)
-                          : context.l10n.challengeAFriend,
+                          ? context.l10n.mobileChallengeX(widget.user!.name)
+                          : context.l10n.playWithAFriend,
                     ),
                   ),
                 );
@@ -432,8 +251,4 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
         return const Center(child: CircularProgressIndicator.adaptive());
     }
   }
-}
-
-String _daysLabel(num days) {
-  return days == -1 ? '∞' : days.toString();
 }

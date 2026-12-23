@@ -96,6 +96,14 @@ class NotificationService(final Ref _ref) {
   /// This method should be called once the app is ready to receive notifications,
   /// and after [LichessBinding.initializeNotifications] has been called.
   Future<void> start() async {
+    if (!LichessBinding.instance.hasFirebase) {
+      // Without push notifications, only the app itself shows some.
+      await _notificationDisplay
+          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+          ?.requestNotificationsPermission();
+      return;
+    }
+
     // Firebase auto-init is disabled at build time (`FirebaseMessagingAutoInitEnabled` in
     // Info.plist, `firebase_messaging_auto_init_enabled` in AndroidManifest.xml) so that nothing
     // is registered with Firebase before the app actually starts its notification service.
@@ -265,7 +273,7 @@ class NotificationService(final Ref _ref) {
     switch (message) {
       // TODO: handle other notification types
       case UnhandledFcmMessage(:final data):
-        _logger.warning('Received unhandled FCM notification type: ${data['lichess.type']}');
+        _logger.warning('Received unhandled FCM notification type: ${data['lishogi.type']}');
       case MalformedFcmMessage(:final data):
         _logger.severe('Received malformed FCM message: $data');
       // Types with a local notification representation are never logged here.
@@ -273,9 +281,6 @@ class NotificationService(final Ref _ref) {
       case CorresGameUpdateFcmMessage():
       case CorresChallengeCreateFcmMessage():
       case CorresChallengeAcceptFcmMessage():
-      case BroadcastRoundFcmMessage():
-      case BroadcastPlayerFollowFcmMessage():
-      case RecapFcmMessage():
         break;
     }
   }
@@ -314,7 +319,7 @@ class NotificationService(final Ref _ref) {
   /// a [RemoteMessage.data] field used to update the application state according
   /// to the message type.
   ///
-  /// A special data field, 'lichess.iosBadge', is used to update the iOS app's
+  /// A special data field, 'lishogi.iosBadge', is used to update the iOS app's
   /// badge count according to the value held by the server.
   Future<void> _processFcmMessage(
     RemoteMessage message, {
@@ -339,7 +344,7 @@ class NotificationService(final Ref _ref) {
     }
 
     // update badge
-    final badge = message.data['lichess.iosBadge'] as String?;
+    final badge = message.data['lishogi.iosBadge'] as String?;
     if (badge != null) {
       try {
         await BadgeService.instance.setBadge(int.parse(badge));
@@ -391,7 +396,7 @@ class NotificationService(final Ref _ref) {
     if (settings.authorizationStatus == AuthorizationStatus.denied) {
       return false;
     }
-    _logger.info('will register fcmToken: $token');
+    _logger.info('will register the FCM token');
     final authUser = _ref.read(authControllerProvider);
     if (authUser == null) {
       return false;

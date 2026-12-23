@@ -1,17 +1,14 @@
-import 'dart:convert';
-
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/analysis/analysis_player.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi_line.dart';
 import 'package:lichess_mobile/src/model/study/study.dart';
 import 'package:lichess_mobile/src/model/study/study_repository.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/more/import_pgn_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/board_preview.dart';
@@ -20,26 +17,26 @@ import 'package:lichess_mobile/src/widgets/platform_segmented_control.dart';
 import 'package:material_ui/material_ui.dart';
 
 sealed class CreateStudyChapterParams() {
-  String? get pgn;
+  String? get usiLine;
   Side? get orientation;
 }
 
 class CreateChapterOfExistingStudy(
   final StudyId studyId, {
-  @override final String? pgn,
+  @override final String? usiLine,
   @override final Side? orientation,
 }) extends CreateStudyChapterParams;
 
 class CreateFirstChapterOfNewStudy(
   final CreateStudyPayload studyPayload, {
-  @override final String? pgn,
+  @override final String? usiLine,
   @override final Side? orientation,
 }) extends CreateStudyChapterParams;
 
 enum _ChapterSource() {
   empty,
-  fen,
-  pgn,
+  sfen,
+  game,
 }
 
 class const CreateStudyChapterBottomSheet({
@@ -59,14 +56,13 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
   final _textController = TextEditingController();
 
   _ChapterSource _source = _ChapterSource.empty;
-  Side orientation = Side.white;
-  Variant variant = Variant.standard;
+  Side orientation = Side.sente;
   String? errorText;
 
   /// Whether a chapter creation request is in flight.
   bool _isSubmitting = false;
 
-  bool get _hasExistingPgn => widget.params.pgn != null;
+  bool get _hasExistingLine => widget.params.usiLine != null;
 
   @override
   void initState() {
@@ -74,17 +70,10 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
       setState(() {
         chapterName = widget.initialChapterName;
 
-        if (_hasExistingPgn) {
-          _source = _ChapterSource.pgn;
-          _textController.text = widget.params.pgn!;
-          orientation = widget.params.orientation ?? Side.white;
-
-          final pgnHeaders = PgnGame.parsePgn(widget.params.pgn!).headers.lock;
-          final whitePlayer = AnalysisPlayer.fromPgnHeaders(pgnHeaders, Side.white);
-          final blackPlayer = AnalysisPlayer.fromPgnHeaders(pgnHeaders, Side.black);
-          if (whitePlayer != null && blackPlayer != null) {
-            chapterName = context.l10n.resVsX(whitePlayer.name, blackPlayer.name);
-          }
+        if (_hasExistingLine) {
+          _source = _ChapterSource.game;
+          _textController.text = widget.params.usiLine!;
+          orientation = widget.params.orientation ?? Side.sente;
         }
 
         _nameController.text = chapterName;
@@ -107,7 +96,7 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
     });
   }
 
-  /// Recomputes [errorText] from the current input, source and variant.
+  /// Recomputes [errorText] from the current input and source.
   void _validateInput() {
     errorText = null;
 
@@ -119,35 +108,12 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
     switch (_source) {
       case _ChapterSource.empty:
         break;
-      case _ChapterSource.fen:
-        try {
-          Position.setupPosition(variant.rule, Setup.parseFen(value));
-        } catch (_) {
-          errorText = context.l10n.invalidFen;
-        }
-      case _ChapterSource.pgn:
-        try {
-          errorText = _hasAnyPlayableGame(PgnGame.parseMultiGameLazy(value))
-              ? null
-              : context.l10n.invalidPgn;
-        } catch (_) {
-          errorText = context.l10n.invalidPgn;
-        }
+      case _ChapterSource.sfen:
+        if (tryPositionFromSfen(value) == null) errorText = context.l10n.invalidSfen;
+      case _ChapterSource.game:
+        if (UsiLine.tryParse(value) == null) errorText = context.l10n.mobileInvalidGame;
     }
   }
-
-  /// Whether at least one of the [games] holds something we can make a chapter out of.
-  ///
-  /// [PgnGame.parseMultiGameLazy] never rejects input: arbitrary text parses into a single game
-  /// with default headers and an empty move tree, so its emptiness cannot be used to tell a PGN
-  /// from prose. A game is only meaningful here if it has at least one move, or a FEN header
-  /// setting up a starting position.
-  ///
-  /// Games are parsed lazily and [Iterable.any] short-circuits, so a well-formed PGN — however
-  /// many games it holds — costs a single full parse.
-  bool _hasAnyPlayableGame(Iterable<PgnLazyGame> games) => games.any(
-    (game) => game.headers.containsKey('FEN') || game.toPgnGame().moves.children.isNotEmpty,
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -176,13 +142,13 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                 ),
                 // [expandedInsets] makes the control fill the available width, so its size does not
                 // depend on which segment is selected
-                if (!_hasExistingPgn)
+                if (!_hasExistingLine)
                   PlatformSegmentedControl<_ChapterSource>(
                     expandedInsets: const EdgeInsets.symmetric(horizontal: 20.0),
                     segments: [
                       (_ChapterSource.empty, context.l10n.studyEmpty),
-                      (_ChapterSource.fen, 'FEN'),
-                      (_ChapterSource.pgn, 'PGN'),
+                      (_ChapterSource.sfen, 'SFEN'),
+                      (_ChapterSource.game, 'USI'),
                     ],
                     selected: _source,
                     onChanged: (source) {
@@ -192,21 +158,21 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                         switch (_source) {
                           case _ChapterSource.empty:
                             break;
-                          case _ChapterSource.fen || _ChapterSource.pgn:
+                          case _ChapterSource.sfen || _ChapterSource.game:
                             _onTextChanged('');
                         }
                       });
                     },
                   ),
-                if (_source == _ChapterSource.fen)
+                if (_source == _ChapterSource.sfen)
                   SmallBoardPreview(
                     orientation: orientation,
-                    fen: errorText == null ? _textController.text : kEmptyFEN,
+                    sfen: errorText == null ? _textController.text : kEmptySfen,
                     description: TextField(
                       maxLines: 5,
                       decoration: InputDecoration(
                         errorText: errorText,
-                        labelText: context.l10n.pasteTheFenStringHere,
+                        labelText: context.l10n.mobilePasteSfenHere,
                         suffixIcon: IconButton(
                           icon: const Icon(Icons.paste),
                           onPressed: _getClipboardData,
@@ -218,7 +184,7 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                       onTap: () => _getClipboardData(),
                     ),
                   ),
-                if (_source == _ChapterSource.pgn && !_hasExistingPgn)
+                if (_source == _ChapterSource.game && !_hasExistingLine)
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
                     child: Column(
@@ -231,7 +197,7 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                             expands: true,
                             maxLines: null,
                             decoration: InputDecoration(
-                              hintText: context.l10n.pasteThePgnStringHere,
+                              hintText: context.l10n.mobilePasteGameHere,
                               errorText: errorText,
                               suffixIcon: IconButton(
                                 icon: const Icon(Icons.paste),
@@ -244,31 +210,7 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                             controller: _textController,
                           ),
                         ),
-                        OutlinedButton.icon(
-                          onPressed: _pickPgnFile,
-                          icon: const Icon(Icons.upload_file),
-                          label: Text(context.l10n.mobileOrImportPgnFile),
-                        ),
                       ],
-                    ),
-                  ),
-                if (_source != _ChapterSource.pgn)
-                  ListTile(
-                    title: Text(context.l10n.variant),
-                    trailing: TextButton(
-                      onPressed: () {
-                        showChoicePicker(
-                          context,
-                          choices: Variant.values,
-                          selectedItem: variant,
-                          labelBuilder: (Variant variant) => Text(variant.label(context.l10n)),
-                          onSelectedItemChanged: (Variant variant) => setState(() {
-                            this.variant = variant;
-                            _validateInput();
-                          }),
-                        );
-                      },
-                      child: Text(variant.label(context.l10n)),
                     ),
                   ),
                 ListTile(
@@ -279,11 +221,11 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                         context,
                         choices: Side.values,
                         selectedItem: orientation,
-                        labelBuilder: (Side side) => Text(_sideL10n(context, side)),
+                        labelBuilder: (Side side) => Text(context.l10n.sideName(side)),
                         onSelectedItemChanged: (Side side) => setState(() => orientation = side),
                       );
                     },
-                    child: Text(_sideL10n(context, orientation)),
+                    child: Text(context.l10n.sideName(orientation)),
                   ),
                 ),
               ],
@@ -295,21 +237,11 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
           child: FilledButton(
             onPressed: _canSubmit()
                 ? () async {
-                    final pgn = switch (_source) {
-                      _ChapterSource.empty => PgnGame.parsePgn(
-                        '',
-                        initHeaders: () => {'Variant': variant.pgnName},
-                      ).makePgn(),
-                      _ChapterSource.fen => PgnGame.parsePgn(
-                        '',
-                        initHeaders: () => {
-                          'FEN': _textController.text.trim(),
-                          'Variant': variant.pgnName,
-                        },
-                      ).makePgn(),
-                      _ChapterSource.pgn => _textController.text.trim(),
-                    };
-                    await _createChapter(pgn);
+                    await _createChapter(switch (_source) {
+                      _ChapterSource.empty => 'startpos',
+                      _ChapterSource.sfen ||
+                      _ChapterSource.game => UsiLine.parse(_textController.text).toString(),
+                    });
                   }
                 : null,
             child: _isSubmitting
@@ -321,12 +253,12 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
     );
   }
 
-  Future<void> _createChapter(String pgn) async {
+  Future<void> _createChapter(String usiLine) async {
     final chapterPayload = CreateStudyChapterPayload(
-      pgn: pgn,
+      usiLine: usiLine,
       name: chapterName,
       orientation: orientation,
-      variant: _source == _ChapterSource.pgn ? null : variant,
+      variant: Variant.standard,
     );
 
     setState(() => _isSubmitting = true);
@@ -360,7 +292,7 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
     switch (_source) {
       case _ChapterSource.empty:
         return true;
-      case _ChapterSource.fen || _ChapterSource.pgn:
+      case _ChapterSource.sfen || _ChapterSource.game:
         return errorText == null && _textController.text.trim().isNotEmpty;
     }
   }
@@ -379,28 +311,4 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
 
     _onTextChanged(text);
   }
-
-  Future<void> _pickPgnFile() async {
-    try {
-      final file = await ref.read(pickPgnFileProvider)();
-
-      if (file != null) {
-        final content = await const Utf8Decoder(allowMalformed: true)
-            .bind(file.readAsByteStream())
-            .join();
-        if (mounted) {
-          _onTextChanged(content);
-        }
-      }
-    } catch (e) {
-      if (mounted) {
-        showSnackBar(context, 'Error loading file: $e', type: SnackBarType.error);
-      }
-    }
-  }
 }
-
-String _sideL10n(BuildContext context, Side side) => switch (side) {
-  Side.white => context.l10n.white,
-  Side.black => context.l10n.black,
-};

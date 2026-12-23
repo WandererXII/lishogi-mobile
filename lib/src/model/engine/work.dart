@@ -1,11 +1,11 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 
 part 'work.freezed.dart';
 
@@ -22,7 +22,7 @@ sealed class const EvalWork._() with _$EvalWork {
     required int threads,
 
     /// The path in the position tree. Nullable for contexts without a tree (e.g., offline games).
-    UciPath? path,
+    UsiPath? path,
 
     /// How long the engine may search.
     required Duration searchTime,
@@ -41,10 +41,7 @@ sealed class const EvalWork._() with _$EvalWork {
   /// The position to evaluate.
   Position get position => steps.lastOrNull?.position ?? initialPosition;
 
-  IList<UCIMove> get uciMoves => IList([
-    for (final (i, step) in steps.indexed)
-      (i == 0 ? initialPosition : steps[i - 1].position).normalizeMove(step.sanMove.move).uci,
-  ]);
+  IList<UsiMove> get usiMoves => steps.map((step) => step.playedMove.usi).toIList();
 
   /// Cached eval for the work position.
   ClientEval? get evalCache => steps.lastOrNull?.eval;
@@ -52,9 +49,10 @@ sealed class const EvalWork._() with _$EvalWork {
 
 @freezed
 sealed class const Step._() with _$Step {
-  const factory({required Position position, required SanMove sanMove, ClientEval? eval}) = _Step;
+  const factory({required Position position, required PlayedMove playedMove, ClientEval? eval}) =
+      _Step;
 
   factory fromNode(Branch node) {
-    return Step(position: node.position, sanMove: node.sanMove, eval: node.eval);
+    return Step(position: node.position, playedMove: node.playedMove, eval: node.eval);
   }
 }

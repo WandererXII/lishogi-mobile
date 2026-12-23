@@ -14,7 +14,7 @@ class const SwipeAction({
 
   /// The color of the icon and label.
   ///
-  /// Defaults to white on iOS 26 and later, and to a color contrasting with [backgroundColor]
+  /// Defaults to sente on iOS 26 and later, and to a color contrasting with [backgroundColor]
   /// elsewhere.
   final Color? foregroundColor,
 });

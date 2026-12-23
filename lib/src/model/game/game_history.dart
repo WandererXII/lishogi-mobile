@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -29,7 +29,7 @@ const _nbPerPage = 20;
 /// A provider that fetches the current app user's recent games.
 ///
 /// If the user is logged in, the recent games are fetched from the server.
-/// If the user is not logged in, there is no connectivity, or the lichess
+/// If the user is not logged in, there is no connectivity, or the lishogi
 /// server is unavailable, the recent games stored locally are fetched instead.
 final myRecentGamesProvider = FutureProvider.autoDispose<IList<LightExportedGameWithPov>>((
   Ref ref,
@@ -51,7 +51,7 @@ final myRecentGamesProvider = FutureProvider.autoDispose<IList<LightExportedGame
           (value) => value
               // we can assume that `youAre` is not null either for logged
               // in users or for anonymous users
-              .map((e) => (game: e.game.data, pov: e.game.youAre ?? Side.white))
+              .map((e) => (game: e.game.data, pov: e.game.youAre ?? Side.sente))
               .toIList(),
         );
   }
@@ -60,7 +60,7 @@ final myRecentGamesProvider = FutureProvider.autoDispose<IList<LightExportedGame
 /// A provider that fetches the total number of games played by given user, or the current app user if no user is provided.
 ///
 /// If the user is logged in, the number of games is fetched from the server.
-/// If the user is not logged in, there is no connectivity, or the lichess
+/// If the user is not logged in, there is no connectivity, or the lishogi
 /// server is unavailable, the number of games stored locally are fetched instead.
 final userNumberOfGamesProvider = FutureProvider.autoDispose.family<int, LightUser?>((
   Ref ref,
@@ -145,7 +145,7 @@ class UserGameHistoryNotifier(final UserGameHistoryNotifierParams params)
                 (value) => value
                     // we can assume that `youAre` is not null either for logged
                     // in users or for anonymous users
-                    .map((e) => (game: e.game.data, pov: e.game.youAre ?? Side.white))
+                    .map((e) => (game: e.game.data, pov: e.game.youAre ?? Side.sente))
                     .toIList(),
               );
 
@@ -194,7 +194,7 @@ class UserGameHistoryNotifier(final UserGameHistoryNotifierParams params)
                   (value) => value
                       // we can assume that `youAre` is not null either for logged
                       // in users or for anonymous users
-                      .map((e) => (game: e.game.data, pov: e.game.youAre ?? Side.white))
+                      .map((e) => (game: e.game.data, pov: e.game.youAre ?? Side.sente))
                       .toIList(),
                 ));
 

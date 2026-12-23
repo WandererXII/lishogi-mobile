@@ -21,18 +21,18 @@ class MainActivity: FlutterActivity() {
   private val SHARE_CHANNEL = "mobile.lichess.org/share"
   private val SHARE_EVENTS_CHANNEL = "mobile.lichess.org/share/events"
 
-  // PGN the app was cold-started with, served once via the `getInitialPgn` method
-  // call. Also holds a PGN shared while running if Flutter isn't listening yet.
-  private var initialPgn: String? = null
+  // Text the app was cold-started with, served once via the `getInitialText` method
+  // call. Also holds a text shared while running if Flutter isn't listening yet.
+  private var initialText: String? = null
   private var shareEventSink: EventChannel.EventSink? = null
 
   override fun onCreate(savedInstanceState: Bundle?) {
     installSplashScreen()
-    initialPgn = readPgnFromIntent(intent)
+    initialText = readTextFromIntent(intent)
     super.onCreate(savedInstanceState)
   }
 
-  // Deep links (study/broadcast/puzzle/share/open-web, etc.) delivered while the app is already
+  // Deep links (study/puzzle/share/open-web, etc.) delivered while the app is already
   // running arrive here. Flutter's default handling leaves getIntent() pointing at the stale launch
   // intent, so app_links would read the wrong URI; setIntent() updates the activity's current intent
   // to the freshly received one so app_links surfaces it correctly. (OAuth callbacks no longer pass
@@ -40,14 +40,14 @@ class MainActivity: FlutterActivity() {
   override fun onNewIntent(intent: Intent) {
     setIntent(intent)
     super.onNewIntent(intent)
-    readPgnFromIntent(intent)?.let { pgn ->
+    readTextFromIntent(intent)?.let { text ->
       val sink = shareEventSink
-      if (sink != null) sink.success(pgn) else initialPgn = pgn
+      if (sink != null) sink.success(text) else initialText = text
     }
   }
 
-  // Reads the text of a shared/opened PGN file or shared plain text.
-  private fun readPgnFromIntent(intent: Intent?): String? {
+  // Reads the text of a shared file, or shared plain text.
+  private fun readTextFromIntent(intent: Intent?): String? {
     if (intent?.action == Intent.ACTION_SEND) {
       val text = intent.getStringExtra(Intent.EXTRA_TEXT)
       if (!text.isNullOrBlank()) {
@@ -55,7 +55,6 @@ class MainActivity: FlutterActivity() {
       }
     }
     val uri: Uri? = when (intent?.action) {
-      Intent.ACTION_VIEW -> intent.data
       Intent.ACTION_SEND -> {
         @Suppress("DEPRECATION")
         intent.getParcelableExtra(Intent.EXTRA_STREAM)
@@ -68,7 +67,7 @@ class MainActivity: FlutterActivity() {
           stream.readBytes().toString(Charsets.UTF_8)
         }
       } catch (e: Exception) {
-        Log.w("SharePgn", "Failed to read shared PGN", e)
+        Log.w("ShareText", "Failed to read shared text", e)
         null
       }
     }
@@ -117,9 +116,9 @@ class MainActivity: FlutterActivity() {
 
     MethodChannel(flutterEngine.dartExecutor.binaryMessenger, SHARE_CHANNEL).setMethodCallHandler {
       call, result ->
-      if (call.method == "getInitialPgn") {
-        result.success(initialPgn)
-        initialPgn = null
+      if (call.method == "getInitialText") {
+        result.success(initialText)
+        initialText = null
       } else {
         result.notImplemented()
       }
@@ -165,7 +164,7 @@ private fun decodeExclusionRects(inputRects: List<Map<String, Int>>): List<Rect>
   private fun getDefaultBrowserInfo(): Map<String, String?>? {
     return try {
       val pm = packageManager
-      val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://lichess.org"))
+      val browserIntent = Intent(Intent.ACTION_VIEW, Uri.parse("https://lishogi.org"))
       val resolveInfo = pm.resolveActivity(browserIntent, PackageManager.MATCH_DEFAULT_ONLY)
       val pkg = resolveInfo?.activityInfo?.packageName ?: return null
       val version = try {

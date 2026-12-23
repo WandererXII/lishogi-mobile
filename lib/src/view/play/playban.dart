@@ -14,7 +14,7 @@ void showPlaybanDialog(BuildContext context, TemporaryBan playban) {
         content: PlaybanMessage(playban: playban, centerText: true),
         actions: [
           PlatformDialogAction(
-            child: const Text('OK'),
+            child: Text(context.l10n.mobileOkButton),
             onPressed: () {
               Navigator.of(context).pop();
             },
@@ -56,7 +56,7 @@ class const PlaybanMessage({
           tickInterval: const Duration(seconds: 1),
           builder: (BuildContext context, Duration timeleft) => Center(
             child: Text(
-              context.l10n.timeagoNbMinutesRemaining(timeleft.inMinutes),
+              context.l10n.mobileTimeagoNbMinutesRemaining(timeleft.inMinutes),
               style: const TextStyle(fontWeight: FontWeight.w600),
               textAlign: TextAlign.center,
             ),
@@ -68,7 +68,7 @@ class const PlaybanMessage({
           child: Text(context.l10n.why, style: const TextStyle(fontSize: 20.0)),
         ),
         const SizedBox(height: 6.0),
-        Text(context.l10n.pleasantChessExperience),
+        Text(context.l10n.pleasantShogiExperience),
         Text(context.l10n.goodPractice),
         Text(context.l10n.potentialProblem),
         const SizedBox(height: 6.0),

@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/db/secure_storage.dart';
+import 'package:lichess_mobile/src/model/auth/auth_repository.dart' show isTokenValid;
 import 'package:lichess_mobile/src/model/auth/auth_storage.dart';
 import 'package:lichess_mobile/src/model/auth/auth_user.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
@@ -65,11 +66,8 @@ final preloadedDataProvider = FutureProvider<PreloadedData>((Ref ref) async {
       deviceInfo: deviceInfo,
       sri: sri,
     );
-    client
-        .postReadJson(lichessUri('/api/token/test'), mapper: (json) => json, body: token)
-        .timeout(const Duration(seconds: 5))
-        .then((data) {
-          final isValid = data[token] != null;
+    isTokenValid(client, token)
+        .then((isValid) {
           if (!isValid) {
             _logger.info('The stored token of ${authUser!.user.id} is invalid, deleting it');
             authStorage.delete();

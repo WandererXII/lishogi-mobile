@@ -9,6 +9,7 @@ import 'package:lichess_mobile/src/model/account/ongoing_games_notifier.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/model/correspondence/correspondence_game_storage.dart';
 import 'package:lichess_mobile/src/model/correspondence/offline_correspondence_game.dart';
@@ -136,6 +137,7 @@ class CorrespondenceService(final Logger _log, {required final Ref ref}) {
         .then((games) => games.map((e) => e.$2).toList());
 
     final channelFactory = ref.read(webSocketChannelFactoryProvider);
+    final sri = ref.read(preloadedDataProvider).requireValue.sri;
     final wsHeaders = {
       'User-Agent': ref.read(userAgentProvider),
       if (_authUser != null) 'Authorization': 'Bearer ${signBearerToken(_authUser!.token)}',
@@ -146,16 +148,31 @@ class CorrespondenceService(final Logger _log, {required final Ref ref}) {
     final resolver = ref.read(socketHostResolverProvider);
 
     for (final gameToSync in games) {
-      if (gameToSync.registeredMoveAtPgn == null) {
+      final move = gameToSync.registeredMove;
+      if (move == null) {
         continue;
       }
-      // Resolved for each game, so that a failure moves the next ones to another host. The games
-      // share one request for the socket domains, and the wait for it is capped.
-      final host = await resolver.resolve();
-      final uri = lichessWSUri('/play/${gameToSync.fullId}/v6', host: host);
       WebSocketChannel? channel;
       StreamSubscription<SocketEvent>? streamSubscription;
       try {
+        final RoundData(game: playableGame, :socketVersion) = await ref
+            .read(gameRepositoryProvider)
+            .getRound(gameToSync.fullId);
+
+        if (!playableGame.playable || playableGame.lastPly != gameToSync.registeredMoveAtPly) {
+          _log.info('Cannot play game ${gameToSync.id} move because its state has changed');
+          await updateStoredGame(gameToSync.fullId, playableGame);
+          continue;
+        }
+
+        // Resolved for each game, so that a failure moves the next ones to another host. The games
+        // share one request for the socket domains, and the wait for it is capped.
+        final host = await resolver.resolve();
+        final uri = lichessWSUri(
+          '/play/${gameToSync.fullId}/v6',
+          queryParameters: {'sri': sri, 'v': socketVersion.toString()},
+          host: host,
+        );
         try {
           channel = await channelFactory.create(
             uri.toString(),
@@ -171,46 +188,31 @@ class CorrespondenceService(final Logger _log, {required final Ref ref}) {
             .where((e) => e != '0')
             .map((e) => SocketEvent.fromJson(jsonDecode(e as String) as Map<String, dynamic>));
 
-        final Completer<PlayableGame> gameCompleter = Completer();
         final Completer<void> movePlayedCompleter = Completer();
 
         streamSubscription = eventStream.listen((event) {
-          switch (event.topic) {
-            case 'full':
-              final playableGame = GameFullEvent.fromJson(event.data as Map<String, dynamic>).game;
-              gameCompleter.complete(playableGame);
-
-            case 'move':
-              final moveEvent = MoveEvent.fromJson(event.data as Map<String, dynamic>);
-              // move acknowledged
-              if (moveEvent.uci == gameToSync.registeredMoveAtPgn!.$2.uci) {
-                movesPlayed++;
-                movePlayedCompleter.complete();
-                streamSubscription?.cancel();
-              }
+          if (event.topic != 'usi') return;
+          final moveEvent = MoveEvent.fromJson(event.data as Map<String, dynamic>);
+          // move acknowledged
+          if (moveEvent.usi == move.usi && !movePlayedCompleter.isCompleted) {
+            movePlayedCompleter.complete();
           }
         });
 
-        final playableGame = await gameCompleter.future;
-        if (playableGame.sanMoves == gameToSync.registeredMoveAtPgn!.$1) {
-          _log.info(
-            'Playing move ${gameToSync.registeredMoveAtPgn!.$2} on game ${gameToSync.id} now...',
-          );
-          channel.sink.add(
-            jsonEncode({
-              't': 'move',
-              'd': {'u': gameToSync.registeredMoveAtPgn!.$2.uci},
-            }),
-          );
+        _log.info('Playing move $move on game ${gameToSync.id} now...');
+        channel.sink.add(
+          jsonEncode({
+            't': 'usi',
+            'd': {'u': move.usi, 'p': playableGame.lastPly},
+          }),
+        );
 
-          await movePlayedCompleter.future.timeout(const Duration(seconds: 3));
+        await movePlayedCompleter.future.timeout(const Duration(seconds: 3));
+        movesPlayed++;
 
-          (await ref.read(correspondenceGameStorageProvider.future))
-              .save(gameToSync.copyWith(registeredMoveAtPgn: null));
-        } else {
-          _log.info('Cannot play game ${gameToSync.id} move because its state has changed');
-          updateStoredGame(gameToSync.fullId, playableGame);
-        }
+        await (await _storage).save(
+          gameToSync.copyWith(registeredMove: null, registeredMoveAtPly: null),
+        );
       } catch (e, st) {
         _log.severe('Failed to sync correspondence game ${gameToSync.id}', e, st);
       } finally {
@@ -240,18 +242,16 @@ class CorrespondenceService(final Logger _log, {required final Ref ref}) {
         meta: game.meta,
         rated: game.meta.rated,
         steps: game.steps,
-        initialFen: game.initialFen,
+        initialSfen: game.initialSfen,
         status: game.status,
         variant: game.meta.variant,
-        speed: game.meta.speed,
         perf: game.meta.perf,
-        white: game.white,
-        black: game.black,
+        sente: game.sente,
+        gote: game.gote,
         youAre: game.youAre,
         daysPerTurn: game.meta.daysPerTurn,
         clock: game.correspondenceClock,
         winner: game.winner,
-        isThreefoldRepetition: game.isThreefoldRepetition,
       ),
     );
   }

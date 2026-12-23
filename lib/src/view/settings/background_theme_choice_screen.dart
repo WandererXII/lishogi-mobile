@@ -2,13 +2,12 @@ import 'dart:io';
 import 'dart:math' show max;
 import 'dart:ui' as ui;
 
-import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart' show Side, kInitialFEN;
+import 'package:dartshogi/dartshogi.dart' show Side;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -23,6 +22,7 @@ import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_color_utilities/score/score.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:path/path.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const BackgroundChoiceScreen({super.key}) extends StatelessWidget {
   static Route<dynamic> buildRoute() {
@@ -273,15 +273,14 @@ class _ConfirmColorBackgroundScreenState() extends State<ConfirmColorBackgroundS
                         padding: EdgeInsets.only(
                           left: orientation == Orientation.portrait ? 0 : 16.0,
                         ),
-                        child: StaticChessboard(
-                          size: orientation == Orientation.portrait
+                        child: StaticShogiboard(
+                          width: orientation == Orientation.portrait
                               ? constraints.maxWidth
                               : constraints.maxHeight - landscapeBoardPadding * 2,
-                          fen: kInitialFEN,
-                          orientation: Side.white,
-                          settings: StaticChessboardSettings.fromBoardSettings(
+                          sfen: kInitialSfen,
+                          orientation: Side.sente,
+                          settings: StaticShogiboardSettings.fromBoardSettings(
                             widget.boardPrefs.toBoardSettings(
-                              Variant.standard,
                               appBrightness: Theme.of(context).brightness,
                             ),
                           ),
@@ -471,15 +470,14 @@ class _ConfirmImageBackgroundScreenState() extends State<ConfirmImageBackgroundS
                       padding: EdgeInsets.only(
                         left: widget.viewportOrientation == Orientation.portrait ? 0 : 16.0,
                       ),
-                      child: StaticChessboard(
-                        size: widget.viewportOrientation == Orientation.portrait
+                      child: StaticShogiboard(
+                        width: widget.viewportOrientation == Orientation.portrait
                             ? widget.viewport.width
                             : widget.viewport.height - landscapeBoardPadding * 2,
-                        fen: kInitialFEN,
-                        orientation: Side.white,
-                        settings: StaticChessboardSettings.fromBoardSettings(
+                        sfen: kInitialSfen,
+                        orientation: Side.sente,
+                        settings: StaticShogiboardSettings.fromBoardSettings(
                           widget.boardPrefs.toBoardSettings(
-                            Variant.standard,
                             appBrightness: Theme.of(context).brightness,
                           ),
                         ),

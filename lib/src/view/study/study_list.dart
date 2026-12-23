@@ -8,13 +8,11 @@ import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/utils/lichess_assets.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/bottom_search_bar.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
-import 'package:lichess_mobile/src/widgets/network_image.dart';
 import 'package:lichess_mobile/src/widgets/platform_choice_chip.dart';
 import 'package:lichess_mobile/src/widgets/platform_search_bar.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
@@ -167,7 +165,6 @@ class _StudyListState() extends ConsumerState<StudyList> {
         if (studies != null) {
           return StudyListItem(
             study: studies[index - leadingItems.length],
-            flairSize: 30.0,
             onTap: (context, study) {
               if (!_tapUnfocusesSearch) widget.onStudyTap(context, study);
             },
@@ -214,7 +211,6 @@ class _StudyListState() extends ConsumerState<StudyList> {
 
 class const StudyListItem({
   required final StudyPageItem study,
-  final double? flairSize,
   final int? titleMaxLines,
   required final void Function(BuildContext, StudyPageItem) onTap,
   super.key,
@@ -222,7 +218,7 @@ class const StudyListItem({
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: _StudyFlair(flair: study.flair, size: flairSize ?? 24.0),
+      leading: const Icon(LichessIcons.study, size: 28.0),
       title: Text(study.name, overflow: TextOverflow.ellipsis, maxLines: titleMaxLines ?? 2),
       subtitle: _StudySubtitle(study: study),
       onTap: () => onTap(context, study),
@@ -286,34 +282,12 @@ class const StudyCategoryChips({
   }
 }
 
-class const _StudyFlair({required final String? flair, required final double size})
-    extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final iconIfNoFlair = Icon(LichessIcons.study, size: size);
-
-    return (flair != null)
-        ? HttpNetworkImageWidget(
-            lichessFlairSrc(flair!),
-            errorBuilder: (_, _, _) => iconIfNoFlair,
-            width: size,
-            height: size,
-          )
-        : iconIfNoFlair;
-  }
-}
-
 class const _StudySubtitle({required final StudyPageItem study}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Text.rich(
       TextSpan(
         children: [
-          if (study.visibility != StudyVisibility.public)
-            const WidgetSpan(
-              alignment: PlaceholderAlignment.middle,
-              child: Icon(Icons.lock_rounded, size: 14),
-            ),
           WidgetSpan(
             alignment: PlaceholderAlignment.middle,
             child: Icon(study.liked ? Icons.favorite : Icons.favorite_outline, size: 14),
@@ -323,7 +297,7 @@ class const _StudySubtitle({required final StudyPageItem study}) extends Statele
           if (study.owner != null) ...[
             WidgetSpan(
               alignment: PlaceholderAlignment.middle,
-              child: UserFullNameWidget(user: study.owner, showFlair: false),
+              child: UserFullNameWidget(user: study.owner),
             ),
             const TextSpan(text: ' • '),
           ],
@@ -385,10 +359,8 @@ class const _StudyMembers({required final StudyPageItem study}) extends Stateles
         ...study.members.map(
           (member) => ListTile(
             dense: true,
-            leading: Icon(
-              member.role == 'w' ? LichessIcons.radio_tower_lichess : Icons.remove_red_eye,
-            ),
-            title: UserFullNameWidget(user: member.user, showFlair: false),
+            leading: Icon(member.role == 'w' ? LichessIcons.pencil : Icons.remove_red_eye),
+            title: UserFullNameWidget(user: member.user),
           ),
         ),
       ],

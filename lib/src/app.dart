@@ -7,29 +7,26 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:home_widget/home_widget.dart';
 import 'package:intl/intl.dart';
-import 'package:l10n_esperanto/l10n_esperanto.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/intl.dart';
-import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_games_notifier.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/game/game_live_activity.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
+import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/account_service.dart';
 import 'package:lichess_mobile/src/service/announce_service.dart';
 import 'package:lichess_mobile/src/service/app_links_service.dart';
 import 'package:lichess_mobile/src/service/app_log_service.dart';
-import 'package:lichess_mobile/src/service/broadcast_service.dart';
 import 'package:lichess_mobile/src/service/challenge_service.dart';
 import 'package:lichess_mobile/src/service/correspondence_service.dart';
 import 'package:lichess_mobile/src/service/message_service.dart';
 import 'package:lichess_mobile/src/service/notification_service.dart';
 import 'package:lichess_mobile/src/service/quick_actions.dart';
-import 'package:lichess_mobile/src/service/recap_service.dart';
-import 'package:lichess_mobile/src/service/shared_pgn_service.dart';
+import 'package:lichess_mobile/src/service/shared_game_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/tab_scaffold.dart';
 import 'package:lichess_mobile/src/theme.dart';
@@ -42,15 +39,7 @@ import 'package:material_ui/material_ui.dart';
 
 final _logger = Logger('App');
 
-const List<String> _kAndroidKidModeWidgetProviders = [
-  'org.lichess.mobileV2.widgets.CommunityWidgetProvider',
-];
 const String _kIosAppGroupId = 'group.org.lichess.mobileV2.LichessWidgets';
-const List<String> _kIosBlogWidgetKinds = [
-  'OfficialBlogWidget',
-  'CommunityBlogWidget',
-  'UserBlogFeedWidget',
-];
 
 /// Application initialization and main entry point.
 class const AppInitializationScreen({super.key}) extends ConsumerWidget {
@@ -103,9 +92,11 @@ class _AppState() extends ConsumerState<Application> {
     ref.read(quickActionServiceProvider).start();
     ref.read(announceServiceProvider).start();
     ref.read(appLinksServiceProvider).start();
-    ref.read(sharedPgnServiceProvider).start();
-    ref.read(broadcastServiceProvider).start();
-    ref.read(recapServiceProvider).start();
+    ref.read(sharedGameServiceProvider).start();
+
+    // The socket is how challenges and messages arrive while the app is open: it does not wait for
+    // the first screen that needs one.
+    ref.read(socketPoolProvider).currentClient.connect();
 
     if (Platform.isIOS) {
       HomeWidget.setAppGroupId(_kIosAppGroupId);
@@ -116,22 +107,6 @@ class _AppState() extends ConsumerState<Application> {
     HomeWidget.saveWidgetData<String>('lichessHost', kLichessHost);
 
     if (Platform.isIOS || Platform.isAndroid) {
-      ref.listenManual(kidModeProvider, (prev, state) async {
-        if (state.hasValue && prev?.value != state.value) {
-          try {
-            await HomeWidget.saveWidgetData<bool>('isKidMode', state.value);
-            await Future.wait([
-              if (Platform.isIOS)
-                for (final kind in _kIosBlogWidgetKinds) HomeWidget.updateWidget(iOSName: kind),
-              if (Platform.isAndroid)
-                for (final name in _kAndroidKidModeWidgetProviders)
-                  HomeWidget.updateWidget(qualifiedAndroidName: name),
-            ]);
-          } catch (e, st) {
-            _logger.warning('Could not update home widgets after a kid mode change', e, st);
-          }
-        }
-      }, fireImmediately: true);
       ref.listenManual(boardPreferencesProvider, (prev, state) async {
         if (prev == null ||
             prev.boardTheme != state.boardTheme ||
@@ -216,11 +191,9 @@ class _AppState() extends ConsumerState<Application> {
       localizationsDelegates: const [
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
-        MaterialLocalizationsEo.delegate,
-        CupertinoLocalizationsEo.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
-      title: 'lichess.org',
+      title: 'Lishogi',
       locale: themeConfig.$5,
       theme: theme.copyWith(
         navigationBarTheme: isIOS

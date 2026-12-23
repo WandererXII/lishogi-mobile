@@ -20,15 +20,14 @@ final Map<Uri, ISet<({String key, RegExp pathRegexp})>> _targetUris = {
     (key: 'account', pathRegexp: RegExp(r'^\/api\/account$')),
     (key: 'recentGames', pathRegexp: RegExp(r'^\/api\/games\/user\/[\w-]+$')),
     (key: 'ongoingGames', pathRegexp: RegExp(r'^\/api\/account\/playing$')),
-    (key: 'challenges', pathRegexp: RegExp(r'^\/api\/challenge$')),
+    (key: 'challenges', pathRegexp: RegExp(r'^\/challenge$')),
     (key: 'tournaments', pathRegexp: RegExp(r'^\/tournament\/featured$')),
     (key: 'inbox', pathRegexp: RegExp(r'^\/inbox\/unread-count$')),
     (key: 'friends', pathRegexp: RegExp(r'^\/api\/mobile\/following$')),
   }),
   _watchUri: ISet({
-    (key: 'broadcast', pathRegexp: RegExp(r'^\/api\/broadcast\/top$')),
     (key: 'tv', pathRegexp: RegExp(r'^\/api\/tv\/channels$')),
-    (key: 'streamers', pathRegexp: RegExp(r'^\/api\/streamer\/live$')),
+    (key: 'streamers', pathRegexp: RegExp(r'^\/streamer\/live$')),
   }),
 };
 
@@ -92,6 +91,13 @@ class Aggregator(
     mapper: (json) => decodeObjectList<T>(json, mapper: mapper),
   );
 
+  /// Reads a response that is a bare number.
+  Future<int> readInt(Uri url) => _call<int>(
+    url,
+    atomicClientCall: () async => int.parse(await client.read(url)),
+    mapper: (json) => json as int,
+  );
+
   Future<IList<T>> readNdJsonList<T>(
     Uri url, {
     Map<String, String>? headers,
@@ -150,16 +156,19 @@ class Aggregator(
         if (hasEnoughUris &&
             // test that list of uris matches all the group uris
             uris.every((e) => group.value.any((g) => g.pathRegexp.hasMatch(e.path)))) {
-          _groupRequests.putIfAbsent(
-            uris,
-            () => (targetGroupUri: group.key, future: client.readJson(group.key, mapper: (x) => x)),
-          );
+          _groupRequests.putIfAbsent(uris, () {
+            final future = client.readJson(group.key, mapper: (x) => x);
+            // A failure is not worth keeping: the next requests ask again.
+            future.then<void>((_) {}, onError: (_) => _groupRequests.remove(uris));
+            return (targetGroupUri: group.key, future: future);
+          });
           break;
         }
       }
     }
 
-    final uris = _groupRequests.keys.firstWhereOrNull((key) => key.any((e) => e.path == uri.path));
+    // The last one has the most recent data.
+    final uris = _groupRequests.keys.lastWhereOrNull((key) => key.any((e) => e.path == uri.path));
     if (uris != null) {
       final entry = _groupRequests[uris]!;
       final aggregated = await entry.future;

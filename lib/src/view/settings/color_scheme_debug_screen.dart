@@ -44,7 +44,7 @@ class _ColorSchemeDebugScreenState() extends ConsumerState<ColorSchemeDebugScree
     final boardSeed = ref
         .watch(boardPreferencesProvider.select((prefs) => prefs.boardTheme))
         .colors
-        .darkSquare;
+        .board;
     // Same seed as `makeAppTheme`.
     final backgroundSeed = ref.watch(
       generalPreferencesProvider.select(

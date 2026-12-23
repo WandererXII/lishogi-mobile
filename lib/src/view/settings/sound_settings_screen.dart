@@ -24,10 +24,6 @@ class const SoundSettingsScreen({super.key}) extends StatelessWidget {
   }
 }
 
-/// Localize the sound theme.
-String soundThemeL10n(BuildContext context, SoundTheme theme) =>
-    theme == SoundTheme.standard ? context.l10n.standard : theme.label;
-
 /// Returns a volume label in percentage.
 String volumeLabel(double value) => '${(value * 100).round()}%';
 
@@ -35,11 +31,6 @@ class const _Body() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final generalPrefs = ref.watch(generalPreferencesProvider);
-
-    void onChanged(SoundTheme? value) {
-      ref.read(generalPreferencesProvider.notifier).setSoundTheme(value ?? SoundTheme.standard);
-      ref.read(soundServiceProvider).changeTheme(value ?? SoundTheme.standard, playSound: true);
-    }
 
     return ListView(
       children: [
@@ -57,11 +48,24 @@ class const _Body() extends ConsumerWidget {
           ],
         ),
         ChoicePicker(
-          notchedTile: true,
+          header: SettingsSectionTitle(context.l10n.preferencesSystemSound),
           choices: SoundTheme.values,
           selectedItem: generalPrefs.soundTheme,
-          titleBuilder: (t) => Text(soundThemeL10n(context, t)),
-          onSelectedItemChanged: onChanged,
+          titleBuilder: (theme) => Text(theme.label(context.l10n)),
+          onSelectedItemChanged: (theme) async {
+            await ref.read(generalPreferencesProvider.notifier).setSoundTheme(theme);
+            await ref.read(soundServiceProvider).reload(preview: Sound.move);
+          },
+        ),
+        ChoicePicker(
+          header: SettingsSectionTitle(context.l10n.clock),
+          choices: ClockSoundTheme.values,
+          selectedItem: generalPrefs.clockSoundTheme,
+          titleBuilder: (theme) => Text(theme.label(context.l10n)),
+          onSelectedItemChanged: (theme) async {
+            await ref.read(generalPreferencesProvider.notifier).setClockSoundTheme(theme);
+            await ref.read(soundServiceProvider).reload(preview: Sound.byoyomi);
+          },
         ),
       ],
     );

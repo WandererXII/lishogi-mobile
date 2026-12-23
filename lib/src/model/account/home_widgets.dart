@@ -11,7 +11,6 @@ enum HomeEditableWidget(
   perfCards(false),
   friends(false),
   ongoingGames(true),
-  blogCarousel(false),
   quickPairing(false),
   featuredTournaments(false),
   recentGames(false);
@@ -23,9 +22,8 @@ enum HomeEditableWidget(
     // not shown in the UI, so no need to localize
     HomeEditableWidget.perfCards => 'Performance Cards',
     HomeEditableWidget.friends => l10n.friends,
-    HomeEditableWidget.quickPairing => l10n.quickPairing,
+    HomeEditableWidget.quickPairing => l10n.mobileQuickPairing,
     HomeEditableWidget.featuredTournaments => l10n.openTournaments,
-    HomeEditableWidget.recentGames => l10n.recentGames,
-    HomeEditableWidget.blogCarousel => l10n.blog,
+    HomeEditableWidget.recentGames => l10n.mobileRecentGames,
   };
 }

@@ -1,6 +1,5 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
@@ -8,7 +7,6 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/view/puzzle/opening_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
@@ -17,7 +15,7 @@ import 'package:material_ui/material_ui.dart';
 
 final _themesProvider =
     FutureProvider.autoDispose<
-      (bool, IMap<PuzzleThemeKey, int>, IMap<PuzzleThemeKey, PuzzleThemeData>?, bool)
+      (bool, IMap<PuzzleThemeKey, int>, IMap<PuzzleThemeKey, PuzzleThemeData>?)
     >((ref) async {
       final isOnline = await ref.watch(
         connectivityChangesProvider.selectAsync((status) => status.isOnline),
@@ -31,8 +29,7 @@ final _themesProvider =
           onlineThemes = null;
         }
       }
-      final savedOpenings = await ref.watch(savedOpeningBatchesProvider.future);
-      return (isOnline, savedThemes, onlineThemes, savedOpenings.isNotEmpty);
+      return (isOnline, savedThemes, onlineThemes);
     });
 
 class const PuzzleThemesScreen({super.key}) extends StatefulWidget {
@@ -59,7 +56,7 @@ class _PuzzleThemesScreenState() extends State<PuzzleThemesScreen> {
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
     final searchBar = PlatformSearchBar(
       controller: _searchController,
-      hintText: context.l10n.search,
+      hintText: context.l10n.searchSearch,
       // On iOS, below the large title, sticking below the app bar buttons when scrolled.
       inAppBar: isIOS,
       onChanged: (String query) => setState(() => _searchQuery = query),
@@ -103,9 +100,8 @@ class const _Body({required final String searchQuery, required final Widget? sea
 
     return themes.when(
       data: (data) {
-        final (hasConnectivity, savedThemes, onlineThemes, hasSavedOpenings) = data;
+        final (hasConnectivity, savedThemes, onlineThemes) = data;
 
-        final openingsAvailable = hasConnectivity || hasSavedOpenings;
         if (searchQuery.isNotEmpty) {
           final query = searchQuery.toLowerCase();
           final matched = [
@@ -139,16 +135,6 @@ class const _Body({required final String searchQuery, required final Widget? sea
         return ListView(
           children: [
             ?searchBar,
-            ListTile(
-              enabled: openingsAvailable,
-              title: Text(context.l10n.puzzleByOpenings),
-              trailing: const Icon(Icons.keyboard_arrow_right),
-              onTap: openingsAvailable
-                  ? () {
-                      Navigator.of(context).push(OpeningThemeScreen.buildRoute());
-                    }
-                  : null,
-            ),
             for (final category in list)
               _Category(
                 hasConnectivity: hasConnectivity,
@@ -202,8 +188,7 @@ class const _ThemeTile({
       ),
       onTap: isThemeAvailable
           ? () {
-              Navigator.of(context)
-                  .pushHidingTabBar(PuzzleScreen.buildRoute(angle: PuzzleTheme(theme)));
+              Navigator.of(context).pushHidingTabBar(PuzzleScreen.buildRoute(angle: theme));
             }
           : null,
     );

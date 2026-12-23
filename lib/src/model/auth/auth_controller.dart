@@ -50,12 +50,6 @@ final closeAccountMutation = Mutation<void>();
 /// Mutation for deleting the account of the signed in user.
 final deleteAccountMutation = Mutation<void>();
 
-/// Mutation for requesting the login code email.
-final emailLoginCodeRequestMutation = Mutation<void>();
-
-/// Mutation for exchanging the login code for a session.
-final emailLoginCodeSignInMutation = Mutation<void>();
-
 class const AccountSessionExpiredException() implements Exception {
   @override
   String toString() => 'The account session has expired.';
@@ -70,23 +64,6 @@ class AuthController() extends Notifier<AuthUser?> {
   /// Signs in the user with the OAuth browser flow.
   Future<void> signIn() async {
     final authUser = await ref.read(authRepositoryProvider).signIn();
-    await _onSignedIn(authUser);
-  }
-
-  /// Asks lichess to email a login code for the [username] account to [email].
-  Future<void> requestEmailLoginCode({required String username, required String email}) {
-    return ref.read(authRepositoryProvider).requestEmailLoginCode(username: username, email: email);
-  }
-
-  /// Signs in the user on the [username] account with the login code they received by [email].
-  Future<void> signInWithEmailCode({
-    required String username,
-    required String email,
-    required String code,
-  }) async {
-    final authUser = await ref
-        .read(authRepositoryProvider)
-        .signInWithEmailCode(username: username, email: email, code: code);
     await _onSignedIn(authUser);
   }
 
@@ -152,7 +129,7 @@ class AuthController() extends Notifier<AuthUser?> {
   /// Remembers the loaded [profile] of the active account, and stores it with its session.
   ///
   /// When another account becomes active, it is applied to the session moved to the other accounts,
-  /// so that the account switcher shows its current name, flair and real name. It is also stored
+  /// so that the account switcher shows its current name, country and real name. It is also stored
   /// with the active session right away, so that the switcher shows it even if the account is left
   /// before its profile loads again, e.g. after a restart offline. Not applied to the state, which
   /// would make every provider that watches the session rebuild.

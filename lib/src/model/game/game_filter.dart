@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -38,9 +38,9 @@ sealed class const GameFilterState._() with _$GameFilterState {
           (field) => field is ISet<Perf>
               ? field.map((e) => e.shortLabel(l10n)).join(', ')
               : (field as Side?) != null
-              ? field == Side.white
-                    ? l10n.white
-                    : l10n.black
+              ? field == Side.sente
+                    ? 'Sente'
+                    : 'Gote'
               : null,
         )
         .where((label) => label != null && label.isNotEmpty)

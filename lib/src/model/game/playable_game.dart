@@ -1,18 +1,18 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/chat/chat_message.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
-import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
@@ -39,11 +39,11 @@ sealed class const PlayableGame._()
     required GameMeta meta,
     required GameSource source,
     required IList<GameStep> steps,
-    String? initialFen,
+    String? initialSfen,
     required GameStatus status,
     Side? winner,
-    required Player white,
-    required Player black,
+    required Player sente,
+    required Player gote,
     required bool moretimeable,
     required bool takebackable,
     IList<ExternalEval>? evals,
@@ -58,7 +58,6 @@ sealed class const PlayableGame._()
     CorrespondenceClockData? correspondenceClock,
     CorrespondenceForecast? correspondenceForecast,
     bool? boosted,
-    bool? isThreefoldRepetition,
     ({Duration idle, Duration timeToMove, DateTime movedAt})? expiration,
     ChatData? chat,
 
@@ -66,75 +65,70 @@ sealed class const PlayableGame._()
     GameId? rematch,
   }) = _PlayableGame;
 
-  /// Create a playable game from the lichess api json.
+  /// Create a playable game from the round data of the server.
   ///
-  /// Currently, those endpoints are supported:
+  /// The endpoints that give it are:
+  /// - GET /:gameFullId, for a player
+  /// - GET /:gameId/:side, for a spectator
   /// - GET /api/mobile/my-games
-  /// - player game socket (/play/:gameFullId/v6) 'full' event
-  /// - watcher game socket (/watch/:gameId/:side/v6) 'full' event
   factory fromServerJson(Map<String, dynamic> json) {
     return _playableGameFromPick(pick(json).required());
   }
 
   Side get sideToMove => lastPosition.turn;
 
-  Duration? clockOf(Side side) {
-    return clock != null
-        ? side == Side.white
-              ? clock!.white
-              : clock!.black
-        : null;
-  }
+  SideClock? clockOf(Side side) => clock?.forSide(side);
 
-  bool get hasAI => white.isAI || black.isAI;
+  bool get hasAI => sente.isAI || gote.isAI;
 
   bool get imported => source == GameSource.import;
 
   /// Whether it is the current player's turn.
   bool get isMyTurn => sideToMove == youAre;
 
-  bool get abortable =>
-      playable &&
-      lastPosition.fullmoves <= 1 &&
-      (meta.rules == null || !meta.rules!.contains(GameRule.noAbort)) &&
-      meta.tournament == null;
+  bool get abortable => status == GameStatus.started && !bothPlayersHavePlayed && !meta.isMandatory;
   bool get resignable => playable && !abortable;
+
+  /// Whether a draw can be offered: only chushogi knows draws by agreement.
   bool get drawable =>
-      playable && lastPosition.fullmoves >= 2 && !(me?.offeringDraw == true) && !hasAI;
+      meta.variant == Variant.chushogi &&
+      playable &&
+      !abortable &&
+      !(me?.offeringDraw == true) &&
+      !hasAI;
+
+  /// Whether adjourning the game can be offered. The server only accepts it in chushogi.
+  bool get pausable =>
+      meta.variant == Variant.chushogi &&
+      !meta.isMandatory &&
+      playable &&
+      lastPly >= 20 &&
+      !(me?.offeringPause == true) &&
+      !hasAI;
   bool get rematchable =>
-      (meta.rules == null || !meta.rules!.contains(GameRule.noRematch)) &&
-      (finished ||
-          (aborted && (!meta.rated || !{GameSource.lobby, GameSource.pool}.contains(source)))) &&
+      (finished || (aborted && (!meta.rated || source != GameSource.lobby))) &&
       meta.tournament == null &&
       boosted != true;
   bool get canTakeback =>
       takebackable &&
       playable &&
-      lastPosition.fullmoves >= 2 &&
+      bothPlayersHavePlayed &&
       !(me?.proposingTakeback == true) &&
       !(opponent?.proposingTakeback == true);
   bool get canGiveTime => moretimeable && playable && clock != null;
 
   /// The side whose clock is ticking, or null if no clock is.
   ///
-  /// Like lila's `tickingClockColor`, the clock ticks once both players have moved, or earlier if
-  /// the server says it runs (e.g. a Swiss game whose clock was started before the first move).
-  /// Plies are counted from the game's initial position, so that a game from a position does not
-  /// start the clock early.
+  /// The clock ticks once both players have moved, or earlier if the server says it runs.
   Side? get activeClockSide {
     if (clock == null && correspondenceClock == null) return null;
     if (status != GameStatus.started) return null;
-    if (lastPly - initialPly > 1 || clock?.running == true) return sideToMove;
+    if (bothPlayersHavePlayed || clock?.running == true) return sideToMove;
     return null;
   }
 
   bool get canClaimWin =>
-      opponent?.isGone == true &&
-      playable &&
-      youAre != null &&
-      !isMyTurn &&
-      resignable &&
-      (meta.rules == null || !meta.rules!.contains(GameRule.noClaimWin));
+      opponent?.isGone == true && playable && youAre != null && !isMyTurn && resignable;
 
   bool get userAnalysable =>
       finished && steps.length > 4 || (playable && (clock == null || youAre == null));
@@ -148,28 +142,23 @@ sealed class const PlayableGame._()
         id: id,
         variant: meta.variant,
         lastMoveAt: finishedAt,
-        lastFen: lastPosition.fen,
+        lastSfen: lastPosition.sfen,
         lastMove: lastMove,
         createdAt: meta.createdAt,
         perf: meta.perf,
-        speed: meta.speed,
         rated: meta.rated,
         winner: winner,
         status: status,
-        white: white,
-        black: black,
-        clock: meta.clock != null
-            ? (initial: meta.clock!.initial, increment: meta.clock!.increment)
-            : null,
-        opening: meta.opening,
+        sente: sente,
+        gote: gote,
+        clock: meta.clock?.config,
       ),
-      initialFen: initialFen,
+      initialSfen: this.initialSfen,
       steps: steps,
       status: status,
       winner: winner,
-      isThreefoldRepetition: isThreefoldRepetition,
-      white: white,
-      black: black,
+      sente: sente,
+      gote: gote,
       youAre: youAre,
       evals: evals,
       clocks: clocks,
@@ -181,8 +170,8 @@ sealed class const PlayableGame._()
 sealed class const PlayableClockData._() with _$PlayableClockData {
   const factory({
     required bool running,
-    required Duration white,
-    required Duration black,
+    required SideClock sente,
+    required SideClock gote,
 
     /// The network lag of the clock.
     ///
@@ -193,57 +182,50 @@ sealed class const PlayableClockData._() with _$PlayableClockData {
     required DateTime at,
   }) = _PlayableClockData;
 
-  Duration forSide(Side side) => side == Side.white ? white : black;
+  SideClock forSide(Side side) => side == Side.sente ? sente : gote;
 }
 
 PlayableGame _playableGameFromPick(RequiredPick pick) {
-  final requiredGamePick = pick('game').required();
+  final gamePick = pick('game').required();
   final meta = _playableGameMetaFromPick(pick);
-  final initialFen = requiredGamePick('initialFen').asStringOrNull();
+  final initialSfen = gamePick('initialSfen').asStringOrNull();
+  // Whoever watches a game sees it from the side of `player`, but does not play it.
+  final side = pick('player', 'color').asSideOrThrow();
+  final isSpectator = pick('player', 'spectator').asBoolOrFalse();
+  final player = pick('player').letOrThrow(_playerFromPick);
+  final opponent = pick('opponent').letOrThrow(_playerFromPick);
 
-  // assume lichess always send initialFen with fromPosition and chess960
-  Position position = (meta.variant == Variant.fromPosition || meta.variant == Variant.chess960)
-      ? Chess.fromSetup(Setup.parseFen(initialFen!))
+  Position position = initialSfen != null
+      ? positionFromSfen(initialSfen, rule: meta.variant.rule)
       : meta.variant.initialPosition;
 
   final steps = [GameStep(position: position)];
-  final pgn = pick('game', 'pgn').asStringOrNull();
-  final moves = pgn != null && pgn != '' ? pgn.split(' ') : null;
-  if (moves != null && moves.isNotEmpty) {
-    for (final san in moves) {
-      final move = position.parseSan(san);
-      // assume lichess only sends correct moves
-      position = position.playUnchecked(move!);
-      steps.add(
-        GameStep(
-          sanMove: SanMove(san, move),
-          position: position,
-          diff: MaterialDiff.fromPosition(position),
-        ),
-      );
-    }
+  for (final usi in pick('steps').asListOrThrow((step) => step('usi').asUsiMoveOrNull()).skip(1)) {
+    final (next, playedMove) = position.playMove(usi!);
+    position = next;
+    steps.add(GameStep(playedMove: playedMove, position: position));
   }
 
   return PlayableGame(
-    id: requiredGamePick('id').asGameIdOrThrow(),
+    id: gamePick('id').asGameIdOrThrow(),
     meta: meta,
-    source: requiredGamePick('source')
-        .letOrThrow((pick) => GameSource.nameMap[pick.asStringOrThrow()] ?? GameSource.unknown),
-    initialFen: initialFen,
+    source:
+        gamePick('source').letOrNull((pick) => GameSource.nameMap[pick.asStringOrThrow()]) ??
+        GameSource.unknown,
+    initialSfen: initialSfen,
     steps: steps.toIList(),
-    white: pick('white').letOrThrow(_playerFromUserGamePick),
-    black: pick('black').letOrThrow(_playerFromUserGamePick),
+    sente: side == Side.sente ? player : opponent,
+    gote: side == Side.gote ? player : opponent,
     clock: pick('clock').letOrNull(_playableClockDataFromPick),
     correspondenceClock: pick('correspondence').letOrNull(_correspondenceClockDataFromPick),
-    correspondenceForecast: pick('forecast').letOrNull(_correspondenceForecastFromPick),
-    status: pick('game', 'status').asGameStatusOrThrow(),
-    winner: pick('game', 'winner').asSideOrNull(),
-    boosted: pick('game', 'boosted').asBoolOrNull(),
-    isThreefoldRepetition: pick('game', 'threefold').asBoolOrNull(),
+    correspondenceForecast: pick('forecast', 'steps').letOrNull(_correspondenceForecastFromPick),
+    status: gamePick('status').asGameStatusOrThrow(),
+    winner: gamePick('winner').asSideOrNull(),
+    boosted: gamePick('boosted').asBoolOrNull(),
     moretimeable: pick('moretimeable').asBoolOrFalse(),
     takebackable: pick('takebackable').asBoolOrFalse(),
-    youAre: pick('youAre').asSideOrNull(),
-    prefs: pick('prefs').letOrNull(_gamePrefsFromPick),
+    youAre: isSpectator ? null : side,
+    prefs: isSpectator ? null : pick('pref').letOrNull(_gamePrefsFromPick),
     bookmarked: pick('bookmarked').asBoolOrNull(),
     expiration: pick('expiration').letOrNull((it) {
       final idle = it('idleMillis').asDurationFromMilliSecondsOrThrow();
@@ -254,7 +236,7 @@ PlayableGame _playableGameFromPick(RequiredPick pick) {
       );
     }),
     chat: pick('chat').letOrNull((p) => chatDataFromPick(p)),
-    rematch: pick('game', 'rematch').asGameIdOrNull(),
+    rematch: gamePick('rematch').asGameIdOrNull(),
   );
 }
 
@@ -262,64 +244,57 @@ GameMeta _playableGameMetaFromPick(RequiredPick pick) {
   return GameMeta(
     createdAt: pick('game', 'createdAt').asDateTimeFromMillisecondsOrThrow(),
     rated: pick('game', 'rated').asBoolOrThrow(),
-    speed: pick('game', 'speed').asSpeedOrThrow(),
     perf: pick('game', 'perf').asPerfOrThrow(),
     variant: pick('game', 'variant').asVariantOrThrow(),
-    clock: pick('clock').letOrNull((cPick) {
-      final initial = cPick('initial').asDurationFromSecondsOrThrow();
-      return (
-        initial: initial,
-        increment: cPick('increment').asDurationFromSecondsOrThrow(),
-        emergency:
-            const Duration(seconds: 1) *
-            (initial < const Duration(minutes: 1)
-                ? (initial.inSeconds * 0.2).clamp(2, 60)
-                : (initial.inSeconds * 0.125).clamp(10, 60)),
-        moreTime: cPick('moretime').asDurationFromSecondsOrNull(),
-      );
-    }),
-    daysPerTurn: pick('correspondence').letOrNull((ccPick) => ccPick('daysPerTurn').asIntOrThrow()),
-    startedAtTurn: pick('game', 'startedAtTurn').asIntOrNull(),
-    rules: pick('game', 'rules').letOrNull(
-      (it) =>
-          ISet(it.asListOrThrow((e) => GameRule.nameMap[e.asStringOrThrow()] ?? GameRule.unknown)),
+    clock: pick('clock').letOrNull(
+      (it) => (
+        config: ClockConfig.fromPick(it),
+        emergency: it('emerg').asDurationFromSecondsOrNull(),
+        moreTime: it('moretime').asDurationFromSecondsOrNull(),
+      ),
     ),
-    division: pick('division').letOrNull(_divisionFromPick),
-    tournament: pick('tournament').letOrNull(_playableGameTournamentDataFromPick),
+    daysPerTurn: pick('correspondence').letOrNull((it) => it('daysPerTurn').asIntOrThrow()),
+    isSimul: pick('simul').value != null,
+    tournament: pick('tournament').letOrNull(_tournamentMetaFromPick),
   );
 }
 
-TournamentMeta? _playableGameTournamentDataFromPick(RequiredPick pick) => TournamentMeta(
+TournamentMeta _tournamentMetaFromPick(RequiredPick pick) => TournamentMeta(
   id: pick('id').asTournamentIdOrThrow(),
   name: pick('name').asStringOrThrow(),
-  clock: (timeLeft: Duration(seconds: pick('secondsLeft').asIntOrThrow()), at: DateTime.now()),
+  format: TournamentFormat.nameMap[pick('format').asStringOrNull() ?? ''] ?? TournamentFormat.arena,
+  clock: pick('secondsToFinish')
+      .letOrNull((it) => (timeLeft: it.asDurationFromSecondsOrThrow(), at: DateTime.now())),
   berserkable: pick('berserkable').asBoolOrFalse(),
   ranks: pick('ranks')
-      .letOrNull((p) => (white: p('white').asIntOrThrow(), black: p('black').asIntOrThrow())),
+      .letOrNull((p) => (sente: p('sente').asIntOrThrow(), gote: p('gote').asIntOrThrow())),
 );
 
 ServerGamePrefs _gamePrefsFromPick(RequiredPick pick) {
   return ServerGamePrefs(
-    showRatings: pick('showRatings').asBoolOrFalse(),
     enablePremove: pick('enablePremove').asBoolOrFalse(),
-    autoQueen: AutoQueen.fromInt(pick('autoQueen').asIntOrThrow()),
     confirmResign: pick('confirmResign').asBoolOrFalse(),
     submitMove: pick('submitMove').asBoolOrFalse(),
-    zenMode: Zen.fromInt(pick('zen').asIntOrThrow()),
+    zenMode: Zen.fromInt(pick('zen').asIntOrNull() ?? 0),
   );
 }
 
-Player _playerFromUserGamePick(RequiredPick pick) {
+Player _playerFromPick(RequiredPick pick) {
   return Player(
     user: pick('user').asLightUserOrNull(),
+    name: pick('name').asStringOrNull(),
     rating: pick('rating').asIntOrNull(),
     provisional: pick('provisional').asBoolOrNull(),
     ratingDiff: pick('ratingDiff').asIntOrNull(),
-    aiLevel: pick('aiLevel').asIntOrNull(),
+    aiLevel: pick('ai').asIntOrNull(),
+    aiCode: pick('aiCode').asStringOrNull(),
     onGame: pick('onGame').asBoolOrNull(),
     isGone: pick('isGone').asBoolOrNull(),
+    berserk: pick('berserk').asBoolOrNull(),
     offeringDraw: pick('offeringDraw').asBoolOrNull(),
     offeringRematch: pick('offeringRematch').asBoolOrNull(),
+    offeringPause: pick('offeringPause').asBoolOrNull(),
+    offeringResume: pick('offeringResume').asBoolOrNull(),
     proposingTakeback: pick('proposingTakeback').asBoolOrNull(),
   );
 }
@@ -327,32 +302,27 @@ Player _playerFromUserGamePick(RequiredPick pick) {
 PlayableClockData _playableClockDataFromPick(RequiredPick pick) {
   return PlayableClockData(
     running: pick('running').asBoolOrThrow(),
-    white: pick('white').asDurationFromSecondsOrThrow(),
-    black: pick('black').asDurationFromSecondsOrThrow(),
-    lag: pick('lag').letOrNull((it) => Duration(milliseconds: it.asIntOrThrow() * 10)),
+    sente: SideClock(
+      timeLeft: pick('sente').asDurationFromSecondsOrThrow(),
+      spentPeriods: pick('sPeriods').asIntOrNull() ?? 0,
+    ),
+    gote: SideClock(
+      timeLeft: pick('gote').asDurationFromSecondsOrThrow(),
+      spentPeriods: pick('gPeriods').asIntOrNull() ?? 0,
+    ),
+    lag: pick('lag').asDurationFromCentiSecondsOrNull(),
     at: DateTime.now(),
   );
 }
 
 CorrespondenceClockData _correspondenceClockDataFromPick(RequiredPick pick) {
   return CorrespondenceClockData(
-    white: pick('white').asDurationFromSecondsOrThrow(),
-    black: pick('black').asDurationFromSecondsOrThrow(),
+    sente: pick('sente').asDurationFromSecondsOrThrow(),
+    gote: pick('gote').asDurationFromSecondsOrThrow(),
     resetId: DateTime.now().millisecondsSinceEpoch,
   );
 }
 
 CorrespondenceForecast _correspondenceForecastFromPick(RequiredPick pick) => IList(
-  pick('steps').asListOrThrow(
-    (pick) => IList(
-      pick.asListOrThrow(
-        (pick) =>
-            SanMove(pick('san').asStringOrThrow(), Move.parse(pick('uci').asStringOrThrow())!),
-      ),
-    ),
-  ),
+  pick.asListOrThrow((line) => IList(line.asListOrThrow((step) => step('usi').asUsiMoveOrThrow()))),
 );
-
-Division _divisionFromPick(RequiredPick pick) {
-  return Division(middlegame: pick('middle').asIntOrNull(), endgame: pick('end').asIntOrNull());
-}

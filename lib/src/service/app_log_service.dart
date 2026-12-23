@@ -10,7 +10,7 @@ import 'package:lichess_mobile/src/model/settings/log_preferences.dart';
 import 'package:lichess_mobile/src/utils/lru_list.dart';
 import 'package:logging/logging.dart';
 
-const _loggersToShowInTerminal = {'HttpClient', 'Socket', 'PositionEvaluator', 'Stockfish', 'Lc0'};
+const _loggersToShowInTerminal = {'HttpClient', 'Socket', 'PositionEvaluator', 'Stockfish'};
 
 /// Loggers whose severe records are worth a non-fatal Crashlytics report on their own.
 ///
@@ -19,7 +19,7 @@ const _loggersToShowInTerminal = {'HttpClient', 'Socket', 'PositionEvaluator', '
 /// the app any other way. The app's own engine layer is deliberately absent: it reports its
 /// failures through `reportEngineFailure`, with the backend, variant and diagnostics attached as
 /// custom keys.
-const _loggersReportedToCrashlytics = {'Stockfish', 'Lc0'};
+const _loggersReportedToCrashlytics = {'Stockfish'};
 
 /// Provides an instance of [AppLogService] using Riverpod.
 final appLogServiceProvider = Provider<AppLogService>(

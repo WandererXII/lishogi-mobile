@@ -9,6 +9,7 @@ import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/chat/chat_context_menu.dart';
+import 'package:lichess_mobile/src/view/chat/server_message_l10n.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
@@ -107,7 +108,7 @@ class _ChatScreenState() extends ConsumerState<ChatScreen> with RouteAware {
         AsyncValue(:final value?, hasValue: true) => PlatformScaffold(
           appBar: PlatformAppBar(
             title: widget.options is TvChatOptions
-                ? Text(context.l10n.spectatorRoom)
+                ? Text(context.l10n.chatRoom)
                 : widget.options.isPublic
                 ? Text(context.l10n.chatRoom)
                 : widget.options.opponent == null
@@ -155,8 +156,16 @@ class _ChatScreenState() extends ConsumerState<ChatScreen> with RouteAware {
                               itemCount: value.messages.length,
                               itemBuilder: (context, index) {
                                 final message = value.messages[value.messages.length - index - 1];
-                                return (message.username == 'lichess')
-                                    ? _MessageAction(message: message.message)
+                                return message.isFromServer
+                                    ? _MessageAction(
+                                        message: switch (message.serverMessage) {
+                                          final serverMessage? => serverMessageL10n(
+                                            context.l10n,
+                                            serverMessage,
+                                          ),
+                                          null => message.message,
+                                        },
+                                      )
                                     : (message.username == authUser?.user.name)
                                     ? _MessageBubble(
                                         options: widget.options,
@@ -215,7 +224,7 @@ class const _MessageBubble({
         if (you == false && message.user != null)
           ContextMenuAction(
             icon: Icons.report_problem_outlined,
-            label: 'Report',
+            label: context.l10n.mobileReport,
             onPressed: () async {
               final result = await showAdaptiveDialog<bool>(
                 context: context,

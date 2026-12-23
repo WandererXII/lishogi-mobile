@@ -1,8 +1,7 @@
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,9 +9,6 @@ import 'package:material_ui/material_ui.dart';
 typedef AcplChartParams = ({
   /// The evaluation data points to display on the chart
   IList<ExternalEval> acplChartData,
-
-  /// Game phase division information (opening/middlegame/endgame boundaries)
-  Division? division,
 
   /// The ply number at the root of the analysis tree
   int rootPly,
@@ -29,24 +25,22 @@ typedef AcplChartParams = ({
 
 /// A chart displaying average centipawn loss (ACPL) analysis over the course of a game.
 ///
-/// This widget shows the evaluation curve for the chess game, with lines indicating
-/// for game phases (opening, middlegame, endgame) and the current position.
+/// This widget shows the evaluation curve for the game, with a line at the
+/// current position.
 class const AcplChart({required final AcplChartParams params, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mainLineColor = Theme.of(context).colorScheme.secondary;
     final brightness = Theme.of(context).brightness;
-    final white = Theme.of(context).colorScheme.surfaceContainerHighest;
-    final black = Theme.of(context).colorScheme.outline;
+    final sente = Theme.of(context).colorScheme.surfaceContainerHighest;
+    final gote = Theme.of(context).colorScheme.outline;
     // Note: below/above are inverted in fl_chart
-    final belowLineColor = brightness == .light ? white : black;
-    final aboveLineColor = brightness == .light ? black : white;
+    final belowLineColor = brightness == .light ? sente : gote;
+    final aboveLineColor = brightness == .light ? gote : sente;
 
     final spots = params.acplChartData
-        .mapIndexed((i, e) => FlSpot(i.toDouble(), e.winningChances(Side.white)))
+        .mapIndexed((i, e) => FlSpot(i.toDouble(), e.winningChances(Side.sente)))
         .toList(growable: false);
-
-    final divisionLines = _buildDivisionLines(context, params.division);
 
     return Center(
       child: AspectRatio(
@@ -104,7 +98,6 @@ class const AcplChart({required final AcplChartParams params, super.key}) extend
                               color: mainLineColor,
                               strokeWidth: 1.0,
                             ),
-                          ...divisionLines,
                         ],
                       ),
                       gridData: const FlGridData(show: false),
@@ -119,45 +112,5 @@ class const AcplChart({required final AcplChartParams params, super.key}) extend
         ),
       ),
     );
-  }
-
-  List<VerticalLine> _buildDivisionLines(BuildContext context, Division? division) {
-    final divisionLines = <VerticalLine>[];
-
-    VerticalLine phaseVerticalBar(int x, String label) => VerticalLine(
-      x: x.toDouble(),
-      color: const Color(0xFF707070),
-      strokeWidth: 0.5,
-      label: VerticalLineLabel(
-        style: TextStyle(
-          fontSize: 10,
-          color: Theme.of(context).textTheme.labelMedium?.color?.withValues(alpha: 0.3),
-        ),
-        labelResolver: (line) => label,
-        padding: const EdgeInsets.only(right: 1),
-        alignment: .topRight,
-        direction: .vertical,
-        show: true,
-      ),
-    );
-
-    if (division?.middlegame != null) {
-      if (division!.middlegame! > 0) {
-        divisionLines.add(phaseVerticalBar(0, context.l10n.opening));
-        divisionLines.add(phaseVerticalBar(division.middlegame! - 1, context.l10n.middlegame));
-      } else {
-        divisionLines.add(phaseVerticalBar(0, context.l10n.middlegame));
-      }
-    }
-
-    if (division?.endgame != null) {
-      if (division!.endgame! > 0) {
-        divisionLines.add(phaseVerticalBar(division.endgame! - 1, context.l10n.endgame));
-      } else {
-        divisionLines.add(phaseVerticalBar(0, context.l10n.endgame));
-      }
-    }
-
-    return divisionLines;
   }
 }

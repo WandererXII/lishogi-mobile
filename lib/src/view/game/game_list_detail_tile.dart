@@ -1,8 +1,9 @@
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
@@ -32,8 +33,8 @@ class const GameListDetailTile({
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final (:game, pov: youAre) = item;
-    final me = youAre == Side.white ? game.white : game.black;
-    final opponent = youAre == Side.white ? game.black : game.white;
+    final me = youAre == Side.sente ? game.sente : game.gote;
+    final opponent = youAre == Side.sente ? game.gote : game.sente;
     final isTablet = isTabletOrLarger(context);
 
     final titleFontSize = isTablet ? 24.0 : 16.0;
@@ -76,10 +77,10 @@ class const GameListDetailTile({
             return Row(
               mainAxisSize: MainAxisSize.max,
               children: [
-                if (game.lastFen != null)
+                if (game.lastSfen != null)
                   BoardThumbnail(
-                    size: boardSize,
-                    fen: game.lastFen!,
+                    width: boardSize,
+                    sfen: game.lastSfen!,
                     orientation: mySide,
                     lastMove: game.lastMove,
                   ),
@@ -103,12 +104,8 @@ class const GameListDetailTile({
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                 children: [
                                   Text(
-                                    // Like the website, show when the game started. For an imported
-                                    // game that's the import date, so prefer the PGN date if we
-                                    // have it.
-                                    (game.importDate != null
-                                            ? formatPgnDate(game.importDate!)
-                                            : timeOnly
+                                    // Like the website, show when the game started.
+                                    (timeOnly
                                             ? formatTimeOfDay(context, game.createdAt)
                                             : relativeDate(context.l10n, game.createdAt))
                                         .toUpperCase(),
@@ -137,13 +134,13 @@ class const GameListDetailTile({
                                 ],
                               ),
                               const SizedBox(height: 2),
-                              // An imported game is not tied to a lichess account: the point of
+                              // An imported game is not tied to a lishogi account: the point of
                               // view is arbitrary, so show both players.
                               if (game.isImported)
                                 Text(
-                                  context.l10n.resVsX(
-                                    game.white.fullName(context.l10n),
-                                    game.black.fullName(context.l10n),
+                                  context.l10n.xVsY(
+                                    game.sente.fullName(context.l10n),
+                                    game.gote.fullName(context.l10n),
                                   ),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
@@ -155,7 +152,7 @@ class const GameListDetailTile({
                               else
                                 UserFullNameWidget.player(
                                   user: opponent.user,
-                                  name: opponent.name,
+                                  name: opponent.displayName(context.l10n),
                                   aiLevel: opponent.aiLevel,
                                   rating: opponent.rating,
                                   provisional: opponent.provisional,
@@ -164,19 +161,19 @@ class const GameListDetailTile({
                                     fontWeight: FontWeight.w600,
                                   ),
                                 ),
-                              if (game.arenaTournamentId != null) ...[
+                              if (game.tournamentId != null) ...[
                                 const SizedBox(height: 2),
                                 Row(
                                   children: [
                                     Icon(
-                                      LichessIcons.tournament_cup,
+                                      LichessIcons.trophy,
                                       size: subtitleFontSize + 1,
                                       color: textShade(context, Styles.subtitleOpacity),
                                     ),
                                     const SizedBox(width: 4),
                                     Expanded(
                                       child: Text(
-                                        game.arenaTournamentName ?? context.l10n.tournament,
+                                        context.l10n.tournament,
                                         maxLines: 2,
                                         overflow: .ellipsis,
                                         style: TextStyle(
@@ -191,57 +188,44 @@ class const GameListDetailTile({
                               ],
                             ],
                           ),
-                          if (game.lastFen != null)
-                            Consumer(
-                              builder: (context, ref, child) {
-                                final showRatingAsync = ref.watch(showRatingsPrefProvider);
-                                return Text.rich(
-                                  TextSpan(
-                                    text: gameStatusL10n(
-                                      context,
-                                      variant: game.variant,
-                                      status: game.status,
-                                      lastPosition: Position.setupPosition(
-                                        game.variant.rule,
-                                        Setup.parseFen(game.lastFen!),
-                                      ),
-                                      winner: game.winner,
-                                    ),
-                                    style: TextStyle(
-                                      fontSize: subtitleFontSize,
-                                      color: game.winner == null
-                                          ? textShade(context, Styles.subtitleOpacity)
-                                          : game.winner == mySide
-                                          ? context.lichessColors.green
-                                          : context.lichessColors.red,
-                                    ),
-                                    children: [
-                                      if (me.ratingDiff != null)
-                                        switch (showRatingAsync) {
-                                          AsyncData(
-                                            value: ShowRatings.yes || ShowRatings.exceptInGame,
-                                          ) =>
-                                            TextSpan(
-                                              text:
-                                                  ' (${me.ratingDiff == 0
-                                                      ? '±'
-                                                      : me.ratingDiff! > 0
-                                                      ? '+'
-                                                      : ''}${me.ratingDiff})',
-                                            ),
-
-                                          _ => const TextSpan(),
-                                        },
-                                    ],
+                          if (game.lastSfen != null)
+                            Text.rich(
+                              TextSpan(
+                                text: gameStatusL10n(
+                                  context,
+                                  status: game.status,
+                                  lastPosition: positionFromSfen(
+                                    game.lastSfen!,
+                                    rule: game.variant.rule,
                                   ),
-                                );
-                              },
+                                  winner: game.winner,
+                                ),
+                                style: TextStyle(
+                                  fontSize: subtitleFontSize,
+                                  color: game.winner == null
+                                      ? textShade(context, Styles.subtitleOpacity)
+                                      : game.winner == mySide
+                                      ? context.lichessColors.green
+                                      : context.lichessColors.red,
+                                ),
+                                children: [
+                                  if (me.ratingDiff != null)
+                                    TextSpan(
+                                      text:
+                                          ' (${me.ratingDiff == 0
+                                              ? '±'
+                                              : me.ratingDiff! > 0
+                                              ? '+'
+                                              : ''}${me.ratingDiff})',
+                                    ),
+                                ],
+                              ),
                             ),
                           if (isTablet || scaledTitleFontSize <= 26)
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                if (game.opening != null || moveList?.isNotEmpty == true)
+                                if (moveList != null && moveList.length > 1)
                                   Text.rich(
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
@@ -250,31 +234,17 @@ class const GameListDetailTile({
                                       fontSize: subtitleFontSize,
                                     ),
                                     TextSpan(
-                                      text: game.opening?.name,
-                                      style: const TextStyle(fontWeight: FontWeight.w600),
                                       children: [
-                                        if (moveList != null && moveList.length > 1) ...[
-                                          const TextSpan(text: '\n'),
-                                          ...moveList
-                                              .take(isTablet ? 6 : 4)
-                                              .toList()
-                                              .asMap()
-                                              .entries
-                                              .slices(2)
-                                              .mapIndexed((index, moves) {
-                                                return TextSpan(
-                                                  text:
-                                                      '${index + 1}. ${moves.map((e) => '${e.value} ').join()}',
-                                                  style: const TextStyle(
-                                                    fontWeight: FontWeight.normal,
-                                                  ),
-                                                );
-                                              }),
-                                          TextSpan(
-                                            text: '\u2026 ${(moveList.length / 2).ceil()} moves',
-                                            style: const TextStyle(fontWeight: FontWeight.normal),
-                                          ),
-                                        ],
+                                        ...game
+                                            .firstMovesText(
+                                              ref.watch(moveNotationProvider),
+                                              isTablet ? 6 : 4,
+                                            )
+                                            .mapIndexed(
+                                              (index, move) =>
+                                                  TextSpan(text: '${index + 1}. $move '),
+                                            ),
+                                        TextSpan(text: '\u2026 ${moveList.length} moves'),
                                       ],
                                     ),
                                   ),

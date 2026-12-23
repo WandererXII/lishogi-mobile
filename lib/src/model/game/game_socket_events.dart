@@ -1,11 +1,14 @@
 import 'package:clock/clock.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:collection/collection.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
@@ -13,83 +16,60 @@ import 'package:lichess_mobile/src/utils/json.dart';
 
 part 'game_socket_events.freezed.dart';
 
+/// The data of a round, with the version of the last socket event it includes.
 @freezed
-sealed class GameFullEvent with _$GameFullEvent {
-  const factory({required PlayableGame game, required int socketEventVersion}) = _GameFullEvent;
+sealed class RoundData with _$RoundData {
+  const factory({required PlayableGame game, required int socketVersion}) = _RoundData;
 
-  factory fromJson(Map<String, dynamic> json) {
-    return GameFullEvent(
-      game: PlayableGame.fromServerJson(json),
-      socketEventVersion: json['socket'] as int,
-    );
-  }
+  factory fromJson(Map<String, dynamic> json) => RoundData(
+    game: PlayableGame.fromServerJson(json),
+    socketVersion: pick(json, 'player', 'version').asIntOrThrow(),
+  );
 }
 
 @freezed
 sealed class const MoveEvent._() with _$MoveEvent {
   const factory({
+    /// The ply of the position after the move.
     required int ply,
-    required String uci,
-    required String san,
-    bool? threefold,
-    bool? whiteOfferingDraw,
-    bool? blackOfferingDraw,
+    required String usi,
     GameStatus? status,
     Side? winner,
-    ({Duration white, Duration black, Duration? lag, DateTime at})? clock,
+    ({SideClock sente, SideClock gote, Duration? lag, DateTime at})? clock,
   }) = _MoveEvent;
 
-  factory fromJson(Map<String, dynamic> json) => _socketMoveEventFromPick(pick(json).required());
+  factory fromJson(Map<String, dynamic> json) => _moveEventFromPick(pick(json).required());
 }
 
-MoveEvent _socketMoveEventFromPick(RequiredPick pick) {
-  String uci = pick('uci').asStringOrThrow();
-
-  final promotion = pick('promotion', 'pieceClass').asStringOrNull();
-  switch (promotion) {
-    case 'queen':
-      uci += 'q';
-    case 'rook':
-      uci += 'r';
-    case 'bishop':
-      uci += 'b';
-    case 'knight':
-      uci += 'n';
-    // variants support
-    case 'pawn':
-      uci += 'p';
-    case 'king':
-      uci += 'k';
-  }
-
-  return MoveEvent(
-    ply: pick('ply').asIntOrThrow(),
-    uci: uci,
-    san: pick('san').asStringOrThrow(),
-    status: pick('status').asGameStatusOrNull(),
-    winner: pick('winner').asSideOrNull(),
-    threefold: pick('threefold').asBoolOrNull(),
-    whiteOfferingDraw: pick('wDraw').asBoolOrNull(),
-    blackOfferingDraw: pick('bDraw').asBoolOrNull(),
-    clock: pick('clock').letOrNull(
-      (it) => (
-        at: clock.now(),
-        white: it('white').asDurationFromSecondsOrThrow(),
-        black: it('black').asDurationFromSecondsOrThrow(),
-        lag: it('lag').letOrNull((it) => Duration(milliseconds: it.asIntOrThrow() * 10)),
+MoveEvent _moveEventFromPick(RequiredPick pick) => MoveEvent(
+  ply: pick('ply').asIntOrThrow(),
+  usi: pick('usi').asStringOrThrow(),
+  status: pick('status').asGameStatusOrNull(),
+  winner: pick('winner').asSideOrNull(),
+  clock: pick('clock').letOrNull(
+    (it) => (
+      at: clock.now(),
+      sente: SideClock(
+        timeLeft: it('sente').asDurationFromSecondsOrThrow(),
+        spentPeriods: it('sPer').asIntOrNull() ?? 0,
       ),
+      gote: SideClock(
+        timeLeft: it('gote').asDurationFromSecondsOrThrow(),
+        spentPeriods: it('gPer').asIntOrNull() ?? 0,
+      ),
+      lag: it('lag').asDurationFromCentiSecondsOrNull(),
     ),
-  );
-}
+  ),
+);
 
 @freezed
 sealed class const GameEndEvent._() with _$GameEndEvent {
   const factory({
     required GameStatus status,
     Side? winner,
-    ({int white, int black})? ratingDiff,
+    ({int sente, int gote})? ratingDiff,
     bool? boosted,
-    ({Duration white, Duration black})? clock,
+    ({SideClock sente, SideClock gote})? clock,
   }) = _GameEndEvent;
 
   factory fromJson(Map<String, dynamic> json) => _gameEndEventFromPick(pick(json).required());
@@ -100,150 +80,92 @@ GameEndEvent _gameEndEventFromPick(RequiredPick pick) {
     status: pick('status').asGameStatusOrThrow(),
     winner: pick('winner').asSideOrNull(),
     ratingDiff: pick('ratingDiff')
-        .letOrNull((it) => (white: it('white').asIntOrThrow(), black: it('black').asIntOrThrow())),
+        .letOrNull((it) => (sente: it('sente').asIntOrThrow(), gote: it('gote').asIntOrThrow())),
     boosted: pick('boosted').asBoolOrNull(),
     clock: pick('clock').letOrNull(
       (it) => (
-        white: Duration(milliseconds: it('wc').asIntOrThrow() * 10),
-        black: Duration(milliseconds: it('bc').asIntOrThrow() * 10),
+        sente: SideClock(
+          timeLeft: it('sc').asDurationFromCentiSecondsOrThrow(),
+          spentPeriods: it('sp').asIntOrNull() ?? 0,
+        ),
+        gote: SideClock(
+          timeLeft: it('gc').asDurationFromCentiSecondsOrThrow(),
+          spentPeriods: it('gp').asIntOrNull() ?? 0,
+        ),
       ),
     ),
   );
 }
 
+/// The progress of a computer analysis on the server, of a game or of the chapter of a study.
 @freezed
 sealed class const ServerEvalEvent._() with _$ServerEvalEvent {
   const factory({
-    required IList<ExternalEval> evals,
-    required Map<String, dynamic> tree,
+    /// The tree of the game, with the evals known so far.
+    required Root tree,
     ServerAnalysis? analysis,
-    GameDivision? division,
     required bool isAnalysisComplete,
   }) = _ServerEvalEvent;
 
-  factory fromJson(Map<String, dynamic> json) => _serverEvalEventFromPick(pick(json).required());
-}
-
-ServerEvalEvent _serverEvalEventFromPick(RequiredPick pick) {
-  final tree = pick('tree').asMapOrThrow<String, dynamic>();
-  Map<String, dynamic>? node = tree;
-  final List<ExternalEval> evals = [];
-
-  bool isAnalysisIncomplete = false;
-
-  String? nextVariation;
-
-  while (node != null) {
-    final ply = node['ply'] as int;
-    final san = node['san'] as String?;
-    final children = node['children'] as List<dynamic>?;
-    final firstChild = children?.firstOrNull as Map<String, dynamic>?;
-    final eval = node['eval'] as Map<String, dynamic>?;
-
-    if (eval == null && firstChild != null && ply <= 300 && ply > 0) {
-      isAnalysisIncomplete = true;
-    }
-
-    final glyphs = node['glyphs'] as List<dynamic>?;
-    final glyph = glyphs?.first as Map<String, dynamic>?;
-    final comments = node['comments'] as List<dynamic>?;
-    final comment = comments?.first as Map<String, dynamic>?;
-    final judgment = glyph != null && comment != null
-        ? (name: _nagToJugdmentName(glyph['id'] as int), comment: comment['text'] as String)
-        : null;
-
-    final variation = nextVariation;
-
-    final buffer = StringBuffer();
-    if (children != null && children.length > 1) {
-      Map<String, dynamic>? variationNode = children[1] as Map<String, dynamic>;
-      while (variationNode != null) {
-        final san = variationNode['san'] as String;
-        if (buffer.isEmpty) {
-          buffer.write(san);
-        } else {
-          buffer.write(' $san');
-        }
-        final nestedChildren = variationNode['children'] as List<dynamic>?;
-        if (nestedChildren != null && nestedChildren.isNotEmpty) {
-          variationNode = nestedChildren.first as Map<String, dynamic>;
-        } else {
-          break;
-        }
-      }
-    }
-    nextVariation = buffer.isEmpty ? null : buffer.toString();
-    // make it compatible with lichess API GET /game/export which doesn't return
-    // an eval of the starting position
-    // also make sure to not add an empty eval for checkmate (or stalemate) which
-    // would be the leaf node with no eval
-    if (san != null && (eval != null || firstChild != null)) {
-      evals.add(
-        ExternalEval(
-          cp: eval?['cp'] as int?,
-          mate: eval?['mate'] as int?,
-          bestMove: eval?['best'] as String?,
-          judgment: judgment,
-          variation: variation,
-        ),
-      );
-    }
-    node = firstChild;
+  factory fromJson(Map<String, dynamic> json, {Rule rule = Rule.shogi}) {
+    final analysis = pick(json, 'analysis');
+    final tree = Root.fromServerPick(pick(json, 'tree'), rule: rule);
+    return ServerEvalEvent(
+      tree: tree,
+      analysis: analysis.letOrNull(ServerAnalysis.fromPick),
+      isAnalysisComplete: switch ((
+        analysis('partial').asBoolOrNull(),
+        pick(json, 'serverEval', 'done').asBoolOrNull(),
+      )) {
+        (final partial?, _) => !partial,
+        // The chapter of a study tells it apart from the summary.
+        (_, final done?) => done,
+        _ => tree.mainline.every((node) => node.serverEval != null || node.children.isEmpty),
+      },
+    );
   }
 
-  return ServerEvalEvent(
-    tree: tree,
-    evals: evals.lock,
-    analysis: pick('analysis').letOrNull(
-      (it) => (
-        id: GameId(it('id').asStringOrThrow()),
-        white: it('white').letOrThrow(
-          (pa) => PlayerAnalysis(
-            inaccuracies: pa('inaccuracy').asIntOrThrow(),
-            mistakes: pa('mistake').asIntOrThrow(),
-            blunders: pa('blunder').asIntOrThrow(),
-            acpl: pa('acpl').asIntOrNull(),
-            accuracy: pa('accuracy').asIntOrNull(),
-            phases: pa('phases').letOrNull(
-              (p) => (
-                opening: p('opening').asIntOrNull(),
-                middlegame: p('middlegame').asIntOrNull(),
-                endgame: p('endgame').asIntOrNull(),
-              ),
-            ),
-          ),
-        ),
-        black: it('black').letOrThrow(
-          (pa) => PlayerAnalysis(
-            inaccuracies: pa('inaccuracy').asIntOrThrow(),
-            mistakes: pa('mistake').asIntOrThrow(),
-            blunders: pa('blunder').asIntOrThrow(),
-            acpl: pa('acpl').asIntOrNull(),
-            accuracy: pa('accuracy').asIntOrNull(),
-            phases: pa('phases').letOrNull(
-              (p) => (
-                opening: p('opening').asIntOrNull(),
-                middlegame: p('middlegame').asIntOrNull(),
-                endgame: p('endgame').asIntOrNull(),
-              ),
-            ),
-          ),
-        ),
+  /// The evals of the moves, as an exported game has them.
+  IList<ExternalEval> get evals => IList([
+    for (final (index, node) in tree.mainline.indexed)
+      (node.serverEval ?? const ExternalEval(cp: null, mate: null)).copyWith(
+        variation: _variationUsi(index == 0 ? tree : tree.mainline.elementAt(index - 1)),
+        judgment: _judgmentOf(node),
       ),
-    ),
-    isAnalysisComplete: !isAnalysisIncomplete,
-    division: pick('division')
-        .letOrNull((it) => (middle: it('middle').asIntOrNull(), end: it('end').asIntOrNull())),
-  );
+  ]);
 }
 
-String _nagToJugdmentName(int nag) => switch (nag) {
-  6 => 'Inaccuracy',
-  2 => 'Mistake',
-  4 => 'Blunder',
-  int() => '',
-};
+String? _variationUsi(Node parent) {
+  final variation = parent.children.skip(1).where((node) => node.isComputerVariation).firstOrNull;
+  if (variation == null) return null;
+  return [variation, ...variation.mainline].map((node) => node.playedMove.usi).join(' ');
+}
 
-typedef ServerAnalysis = ({GameId id, PlayerAnalysis white, PlayerAnalysis black});
+({String name, String comment})? _judgmentOf(Branch node) {
+  final glyph = node.annotations.glyphs.firstOrNull;
+  final comment = node.annotations.comments.firstWhereOrNull((comment) => comment.isComputer);
+  if (glyph == null || comment == null) return null;
+  final name = switch (glyph) {
+    .dubious => 'inaccuracy',
+    .mistake => 'mistake',
+    .blunder => 'blunder',
+    _ => null,
+  };
+  return name != null ? (name: name, comment: comment.text) : null;
+}
 
-typedef GameDivision = ({int? middle, int? end});
+/// The summary of the computer analysis of a game, for both players.
+@freezed
+sealed class ServerAnalysis with _$ServerAnalysis {
+  const factory({
+    required StringId id,
+    required PlayerAnalysis sente,
+    required PlayerAnalysis gote,
+  }) = _ServerAnalysis;
+
+  factory fromPick(RequiredPick pick) => ServerAnalysis(
+    id: pick('id').asStringIdOrThrow(),
+    sente: pick('sente').letOrThrow(PlayerAnalysis.fromPick),
+    gote: pick('gote').letOrThrow(PlayerAnalysis.fromPick),
+  );
+}

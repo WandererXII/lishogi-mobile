@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
-import 'package:multistockfish/multistockfish.dart';
 
 part 'evaluation_preferences.freezed.dart';
 part 'evaluation_preferences.g.dart';
@@ -18,7 +17,6 @@ final engineEvaluationPreferencesProvider =
 /// Same preferences are used in various screens where engine evaluation is used:
 /// - Analysis screen
 /// - Study screen
-/// - Broadcast game screen
 class EngineEvaluationPreferences()
     extends Notifier<EngineEvaluationPrefState>
     with PreferencesStorage<EngineEvaluationPrefState> {
@@ -56,37 +54,6 @@ class EngineEvaluationPreferences()
   Future<void> setEngineSearchTime(Duration engineSearchTime) {
     return save(state.copyWith(engineSearchTime: engineSearchTime));
   }
-
-  Future<void> setEvaluationFunction(ChessEnginePref enginePref) {
-    return save(state.copyWith(enginePref: enginePref));
-  }
-
-  Future<void> setExternalEngine(String? engineId) {
-    return save(state.copyWith(externalEngineId: engineId));
-  }
-}
-
-enum ChessEnginePref() {
-  /// Stockfish 19 with the small net embedded in the app, ready to evaluate right away.
-  sfLight,
-
-  /// Stockfish 19 with the full net, which has to be downloaded first.
-  sfLatest;
-
-  String get label => switch (this) {
-    ChessEnginePref.sfLight => 'Stockfish 19 ($lightNetSizeMB)',
-    ChessEnginePref.sfLatest => 'Stockfish 19 ($latestNetSizeMB)',
-  };
-
-  String get shortLabel => switch (this) {
-    ChessEnginePref.sfLight => 'SF 19 $lightNetSizeMB',
-    ChessEnginePref.sfLatest => 'SF 19',
-  };
-
-  StockfishFlavor get flavor => switch (this) {
-    ChessEnginePref.sfLight => StockfishFlavor.light,
-    ChessEnginePref.sfLatest => StockfishFlavor.latestNoNNUE,
-  };
 }
 
 @Freezed(fromJson: true, toJson: true)
@@ -104,13 +71,6 @@ sealed class const EngineEvaluationPrefState._()
       toJson: _searchTimeToJson,
     )
     required Duration engineSearchTime,
-    @JsonKey(defaultValue: ChessEnginePref.sfLight, unknownEnumValue: ChessEnginePref.sfLight)
-    required ChessEnginePref enginePref,
-
-    /// The external engine to evaluate with, or null for the engine on this device.
-    ///
-    /// Kept when the engine is unavailable: the evaluator falls back to this device on its own.
-    String? externalEngineId,
   }) = _EngineEvaluationPrefState;
 
   static const defaults = EngineEvaluationPrefState(
@@ -118,7 +78,6 @@ sealed class const EngineEvaluationPrefState._()
     numEvalLines: 2,
     numEngineCores: 1,
     engineSearchTime: Duration(seconds: 4),
-    enginePref: ChessEnginePref.sfLight,
   );
 
   factory fromJson(Map<String, dynamic> json) {

@@ -32,14 +32,11 @@ class CorrespondenceSeeks() extends AsyncNotifier<IList<CorrespondenceSeek>> {
 }
 
 class LobbyRepository(final LichessClient client) {
+  /// Creates a seek: a hook in the real time lobby, removed when the socket of [sri] leaves it, or a
+  /// correspondence seek.
   Future<void> createSeek(GameSeek seek, {required String sri}) async {
-    final uri = Uri(path: '/api/board/seek', queryParameters: {'sri': sri});
+    final uri = Uri(path: '/setup/hook/$sri');
     await client.postRead(uri, body: seek.requestBody);
-  }
-
-  Future<void> cancelSeek({required String sri}) async {
-    final uri = Uri(path: '/api/board/seek', queryParameters: {'sri': sri});
-    await client.deleteRead(uri);
   }
 
   /// Fetches the current correspondence seeks.
@@ -55,7 +52,7 @@ class LobbyRepository(final LichessClient client) {
             ? {'_': DateTime.now().millisecondsSinceEpoch.toString()}
             : null,
       ),
-      headers: {'Accept': 'application/vnd.lichess.v5+json'},
+      headers: {'Accept': 'application/json'},
       mapper: CorrespondenceSeek.fromServerJson,
     );
   }

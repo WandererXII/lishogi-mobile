@@ -34,7 +34,7 @@ class const RecentGamesWidget({
         }
         final list = data.take(maxGamesToShow);
         return ListSection(
-          header: Text(context.l10n.recentGames),
+          header: Text(context.l10n.mobileRecentGames),
           hasLeading: true,
           onHeaderTap: nbOfGames > list.length
               ? () {

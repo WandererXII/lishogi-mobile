@@ -66,7 +66,7 @@ class const _Body({required final void Function(LightUser) onUserTap}) extends C
       children: [
         switch (online) {
           AsyncData(:final value) when value.isNotEmpty => ListSection(
-            header: Text(context.l10n.nbFriendsOnline(value.length)),
+            header: Text(context.l10n.mobileNbFriendsOnline(value.length)),
             children: [
               for (final friend in value) _FriendTile(friend: friend.user, onUserTap: onUserTap),
             ],

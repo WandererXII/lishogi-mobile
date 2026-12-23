@@ -1,13 +1,13 @@
 import 'dart:math' as math;
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_prefs.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
@@ -15,21 +15,21 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/view/analysis/game_analysis_board.dart';
 import 'package:lichess_mobile/src/view/analysis/retro_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_game_screen.dart';
 import 'package:lichess_mobile/src/view/study/study_screen.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/board_glyph.dart';
-import 'package:lichess_mobile/src/widgets/pgn.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
+import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 /// An abstract widget that provides the common interface for three types of analysis boards:
 /// - [GameAnalysisBoard]
-/// - [BroadcastAnalysisBoard]
 /// - [StudyAnalysisBoard]
 /// - [RetroAnalysisBoard]
 abstract class const AnalysisBoard({
   super.key,
-  required final double boardSize,
+  required final BoardLayout layout,
   final BorderRadiusGeometry? boardRadius,
 }) extends ConsumerStatefulWidget;
 
@@ -51,7 +51,7 @@ abstract class AnalysisBoardState<
   /// Override this to hide the best move arrow in certain states, even if enabled in [analysisPrefs].
   bool get hideBestMoveArrow => false;
 
-  void onUserMove(Move move);
+  void onUserMove(MoveOrDrop move);
 
   /// Reads the current analysis state without subscribing.
   ///
@@ -66,13 +66,13 @@ abstract class AnalysisBoardState<
   /// The subscription is managed by Riverpod and cancelled automatically on dispose.
   void listenToStateChanges(void Function(AnalysisState? prev, AnalysisState? next) listener);
 
-  /// Computes the board FEN string from [state].
+  /// Computes the board SFEN string from [state].
   ///
-  /// Each board defines its own FEN semantics and is responsible for handling
+  /// Each board defines its own SFEN semantics and is responsible for handling
   /// (or asserting the absence of) a null [CommonAnalysisState.currentPosition].
-  String computeFen(AnalysisState state);
+  String computeSfen(AnalysisState state);
 
-  String get fen => computeFen(analysisState);
+  String get sfen => computeSfen(analysisState);
 
   /// Whether the board should be interactive for [state].
   ///
@@ -82,13 +82,13 @@ abstract class AnalysisBoardState<
   /// Whether the board should be interactive for the current [analysisState].
   bool get interactive => computeInteractive(analysisState);
 
-  /// E.g. for the study board to add pgn shapes and variations arrows.
+  /// E.g. for the study board to add the shapes and variations arrows.
   ISet<Shape> get extraShapes => ISet();
 
   /// Filters to identify the correct engine evaluation provider instance.
   EngineEvaluationFilters get engineEvaluationFilters;
 
-  ChessboardController? _controller;
+  ShogiboardController? _controller;
 
   /// Clears all user-drawn shapes from the board.
   void clearDrawnShapes() => _controller?.clearDrawnShapes();
@@ -113,26 +113,18 @@ abstract class AnalysisBoardState<
   GameData? _buildGameData(AnalysisState state, BoardPrefs boardPrefs) {
     final position = state.currentPosition;
     if (position == null) return null;
-    final playerSide = !computeInteractive(state) || position.isGameOver
-        ? PlayerSide.none
-        : position.turn == Side.white
-        ? PlayerSide.white
-        : PlayerSide.black;
     return buildGameData(
-      fen: computeFen(state),
-      variant: state.variant,
       position: position,
-      playerSide: playerSide,
+      playerSide: computeInteractive(state) ? playerSideToMove(position) : PlayerSide.none,
       lastMove: state.lastMove,
-      castlingMethod: boardPrefs.castlingMethod,
       boardHighlights: boardPrefs.boardHighlights,
     );
   }
 
-  ChessboardController? _createController(AnalysisState state, BoardPrefs boardPrefs) {
+  ShogiboardController? _createController(AnalysisState state, BoardPrefs boardPrefs) {
     final gameData = _buildGameData(state, boardPrefs);
     if (gameData == null) return null;
-    return ChessboardController(game: gameData);
+    return ShogiboardController(game: gameData);
   }
 
   void _onAnalysisStateChanged(AnalysisState? prev, AnalysisState? next) {
@@ -152,15 +144,11 @@ abstract class AnalysisBoardState<
       if (ctrl != null) setState(() => _controller = ctrl);
       return;
     }
-    final newFen = computeFen(next);
-    final prevFen = prev != null ? computeFen(prev) : null;
-    if (prevFen != newFen) {
+    final newSfen = computeSfen(next);
+    final prevSfen = prev != null ? computeSfen(prev) : null;
+    if (prevSfen != newSfen) {
       controller.pendingPromotion = null;
       controller.updatePosition(gameData, resetPremove: true);
-      final explosionSquares = next.explosionSquares;
-      if (explosionSquares != null) {
-        controller.triggerExplosion(explosionSquares.toSet());
-      }
     } else {
       controller.updatePosition(gameData);
     }
@@ -200,7 +188,7 @@ abstract class AnalysisBoardState<
       return {};
     }
 
-    if (eval.position.fen != currentPosition.fen) {
+    if (eval.position.sfen != currentPosition.sfen) {
       // Eval is out of sync, this usually happens after making a move on the board.
       // While waiting for the updated eval we don't want to show the best moves from the previous position.
       return {};
@@ -209,7 +197,7 @@ abstract class AnalysisBoardState<
     final bestMoveShapes = computeBestMoveShapes(
       // cloud eval might have more lines than local eval so make sure to only show as many as allowed
       eval.bestMoves.take(math.max(1, enginePrefs.numEvalLines)).toIList(),
-      currentPosition.turn,
+      currentPosition,
       pieceAssets,
       // Same colors as in the Web UI with a slightly different opacity
       // The best move has a different color than the other moves
@@ -220,7 +208,7 @@ abstract class AnalysisBoardState<
     if (localEval?.threatMode == true) {
       final threatMoveShapes = computeBestMoveShapes(
         localEval!.bestMoves,
-        currentPosition.turn.opposite,
+        threatModePosition(currentPosition),
         pieceAssets,
         bestMoveColor: LichessColors.red.withValues(alpha: 0.6),
         nextBestMovesColor: LichessColors.red.withValues(alpha: 0.4),
@@ -233,68 +221,53 @@ abstract class AnalysisBoardState<
 
   @override
   Widget build(BuildContext context) {
-    final boardPrefs = ref.watch(boardPreferencesProvider);
+    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
 
     final currentNode = analysisState.currentNode;
-    final annotation = showAnnotations ? makeAnnotation(currentNode.nags) : null;
-    final sanMove = currentNode.sanMove;
+    final annotation = showAnnotations ? makeAnnotation(currentNode.glyphs) : null;
+    final playedMove = currentNode.playedMove;
 
     final position = analysisState.currentPosition;
     final externalShapes = {
-      ..._bestMoveShapes(boardPrefs.pieceSet.assets),
+      ..._bestMoveShapes(pieceAssets),
       ...extraShapes.unlock,
       if (showEndgameGlyphs && position != null)
         if (position.isCheckmate)
-          BoardGlyph.mate.shape(context, position.board.kingOf(position.turn)!)
-        else if (position.isStalemate && position.outcome?.winner == null)
-          for (final side in Side.values)
-            if (position.board.kingOf(side) case final king?)
-              BoardGlyph.stalemate.shape(context, king),
+          for (final king in position.kingsOf(position.turn).squares)
+            BoardGlyph.mate.shape(context, king),
     };
-    final castleDestination = sanMove != null && sanMove.isCastles && position != null
-        ? position.board.kingOf(position.turn.opposite)
-        : null;
-    final boardAnnotations = sanMove != null && annotation != null
-        ? {castleDestination ?? sanMove.move.to: annotation}
+    final boardAnnotations = playedMove != null && annotation != null
+        ? {playedMove.move.to: annotation}
         : const <Square, Annotation>{};
+
+    final settings = ref
+        .watchBoardSettings(context)
+        .copyWith(
+          borderRadius: widget.boardRadius,
+          boxShadow: widget.boardRadius != null ? boardShadows : const <BoxShadow>[],
+        );
 
     // The controller is normally created in initState. If it is somehow absent,
     // fall back to a non-interactive board rather than crashing.
     final ctrl = _controller;
     if (ctrl == null) {
-      return StaticChessboard(
-        size: widget.boardSize,
+      return StaticBoardWidget(
+        layout: widget.layout,
         orientation: analysisState.pov,
-        fen: fen,
+        sfen: sfen,
         lastMove: analysisState.lastMove,
         shapes: externalShapes,
-        settings: StaticChessboardSettings.fromBoardSettings(
-          boardPrefs
-              .toBoardSettings(analysisState.variant, appBrightness: Theme.of(context).brightness)
-              .copyWith(
-                borderRadius: widget.boardRadius,
-                boxShadow: widget.boardRadius != null ? boardShadows : const <BoxShadow>[],
-              ),
-        ),
+        settings: settings,
       );
     }
 
     return BoardWidget(
-      size: widget.boardSize,
+      layout: widget.layout,
       orientation: analysisState.pov,
       controller: ctrl,
       onMove: (move, {viaDragAndDrop}) => onUserMove(move),
       shapes: externalShapes,
-      settings: boardPrefs
-          .toBoardSettings(analysisState.variant, appBrightness: Theme.of(context).brightness)
-          .copyWith(
-            borderRadius: widget.boardRadius,
-            boxShadow: widget.boardRadius != null ? boardShadows : const <BoxShadow>[],
-            drawShape: DrawShapeOptions(
-              enable: boardPrefs.enableShapeDrawings,
-              newShapeColor: boardPrefs.shapeColor.color,
-            ),
-          ),
+      settings: settings,
       annotations: boardAnnotations,
     );
   }

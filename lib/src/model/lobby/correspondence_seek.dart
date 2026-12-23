@@ -1,11 +1,11 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 
 part 'correspondence_seek.freezed.dart';
 
@@ -27,6 +27,9 @@ sealed class CorrespondenceSeek with _$CorrespondenceSeek {
     int? days,
     Side? side,
     bool? provisional,
+
+    /// The initial position, when the game is played with a handicap.
+    String? handicapSfen,
   }) = _CorrespondenceSeek;
 
   factory fromServerJson(Map<String, dynamic> json) =>
@@ -39,11 +42,13 @@ CorrespondenceSeek _correspondenceSeekFromPick(RequiredPick pick) {
     username: pick('username').asStringOrThrow(),
     title: pick('title').asStringOrNull(),
     rating: pick('rating').asIntOrThrow(),
-    variant: pick('variant').asVariantOrThrow(),
+    // Only given when it is not the standard one.
+    variant: pick('variant').asVariantOrNull() ?? pick('perf').asPerfOrThrow().variant,
     perf: pick('perf').asPerfOrThrow(),
     rated: pick('mode').asIntOrThrow() == 1,
     days: pick('days').asIntOrNull(),
     side: pick('color').asSideOrNull(),
     provisional: pick('provisional').asBoolOrNull(),
+    handicapSfen: pick('handicap').asStringOrNull(),
   );
 }

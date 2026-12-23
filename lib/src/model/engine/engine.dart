@@ -1,13 +1,12 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_diagnostics.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
-import 'package:lichess_mobile/src/model/engine/engine_slot.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_transport.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
@@ -17,38 +16,38 @@ final _logger = Logger('Engine');
 
 final _spaceRegex = RegExp(r'\s+');
 
-/// The keywords that end an option's `default` value in a UCI `option` declaration.
+/// The keywords that end an option's `default` value in a USI `option` declaration.
 const _optionValueTerminators = {'min', 'max', 'var'};
+
+const _variantOption = 'USI_Variant';
 
 /// Defaults for the options the app sets, used when the engine did not declare its own.
 ///
-/// The declarations from the `uci` handshake are the real source (see [Engine._declaredDefaults]);
+/// The declarations from the `usi` handshake are the real source (see [Engine._declaredDefaults]);
 /// this is the fallback that keeps option hygiene working against an engine — or a fake — that
-/// answers `uciok` without listing what it supports.
+/// answers `usiok` without listing what it supports.
 const _fallbackOptionDefaults = {
   'Threads': '1',
-  'Hash': '16',
-  'MultiPV': '1',
-  'Skill Level': '20',
-  'UCI_Chess960': 'false',
-  'UCI_Variant': 'chess',
-  'UCI_LimitStrength': 'false',
-  // LC0's sampling options.
-  'Temperature': '0',
-  'TempDecayMoves': '0',
-  'TempDecayDelayMoves': '0',
-  'TempEndgame': '0',
+  'USI_Hash': '16',
+  'USI_MultiPV': '1',
+  'Skill_Level': '20',
+  _variantOption: 'shogi',
 };
 
 /// How long a search may run.
 sealed class const SearchLimit() {
-  const factory movetime(Duration duration) = MoveTimeLimit;
+  const factory movetime(Duration duration, {int? depth}) = MoveTimeLimit;
   const factory nodes(int nodes) = NodesLimit;
   const factory depth(int depth) = DepthLimit;
   const factory infinite() = InfiniteLimit;
 }
 
-final class const MoveTimeLimit(final Duration duration) extends SearchLimit;
+final class const MoveTimeLimit(
+  final Duration duration, {
+
+  /// The depth that ends the search, if it is reached before [duration] has passed.
+  final int? depth,
+}) extends SearchLimit;
 
 final class const NodesLimit(final int nodes) extends SearchLimit;
 
@@ -62,16 +61,19 @@ class const SearchRequest({
   /// The position the [moves] are played from.
   required final Position initialPosition,
 
-  /// The moves leading to the position to search, already normalised for [variant].
-  required final IList<UCIMove> moves,
+  /// The moves leading to the position to search.
+  required final IList<UsiMove> moves,
 
-  /// The variant being played. Sent as `UCI_Variant` to an engine that has the option.
+  /// The variant being played. Sent as `USI_Variant` to an engine that has the option.
   required final Variant variant,
   required final SearchLimit limit,
 
   /// A position to search instead of the one [moves] leads to — threat mode searches a doctored
-  /// FEN that no sequence of moves can reach.
-  final String? fenOverride,
+  /// SFEN that no sequence of moves can reach.
+  final String? sfenOverride,
+
+  /// The only moves the engine may consider, or null for all of them.
+  final IList<UsiMove>? searchMoves,
   final int threads = 1,
   final int multiPv = 1,
 
@@ -82,7 +84,7 @@ class const SearchRequest({
   ///
   /// An engine is shared and outlives whoever used it: two analysis screens, or an offline game's
   /// opponent and the hints computed beside it, search on the same one, and nothing in a `position`
-  /// command tells it that the game moved on. This does — the engine is told `ucinewgame`, and so
+  /// command tells it that the game moved on. This does — the engine is told `usinewgame`, and so
   /// clears the table it filled for the previous game, whenever this differs from the last
   /// search's. Anything with value equality does: a game id, an analysis context.
   required final Object game,
@@ -90,17 +92,17 @@ class const SearchRequest({
 
 /// One `info` line, in the engine's point of view.
 @immutable
-class const UciInfo({
+class const UsiInfo({
   required final int depth,
   required final int nodes,
   required final int multiPv,
   required final Duration elapsed,
-  required final IList<UCIMove> pv,
+  required final IList<UsiMove> pv,
 
   /// Centipawns, from the point of view of the side to move. Null for a mate score.
   final int? cp,
 
-  /// Moves to mate, from the point of view of the side to move. Null for a centipawn score.
+  /// Plies to mate, from the point of view of the side to move. Null for a centipawn score.
   final int? mate,
   final bool isLowerBound = false,
   final bool isUpperBound = false,
@@ -112,17 +114,17 @@ abstract class Search() {
   SearchRequest get request;
 
   /// The engine's `info` lines for this search. Closed when the search ends.
-  Stream<UciInfo> get infos;
+  Stream<UsiInfo> get infos;
 
   /// The engine's `bestmove`, or null if the search was superseded, stopped before the engine
   /// answered, or cut short by the engine dying.
-  Future<UCIMove?> get bestMove;
+  Future<UsiMove?> get bestMove;
 
   /// Asks the engine to stop. It still emits results until its `bestmove`.
   void stop();
 }
 
-/// A UCI engine.
+/// A USI engine.
 ///
 /// Owns the option state — so `setoption` is only sent when the value actually changes, and an
 /// option one search set is returned to its default before the next one runs — the
@@ -138,7 +140,7 @@ class Engine(
   ///
   /// A creation parameter and not a search one, because **the table belongs to the engine**:
   /// `setoption name Hash` frees the old table and allocates and zeroes a new one, synchronously,
-  /// on the thread running the UCI loop — so an engine two callers shared, each asking for a
+  /// on the thread running the USI loop — so an engine two callers shared, each asking for a
   /// different size, would rebuild its table on every hand-off and be unable to read a command,
   /// `quit` included, while it did. That is not a hypothetical: on a variant offline game the
   /// opponent and the evaluator are literally the same engine.
@@ -146,6 +148,9 @@ class Engine(
 }) {
   this {
     _linesSubscription = _transport.lines.listen(_onLine);
+    // The plugin starts its engines in another protocol. This one makes the engine write moves and
+    // name its options as USI does, and declare the options again.
+    _transport.send('usi');
     unawaited(_transport.death.then(_onDeath));
   }
 
@@ -154,7 +159,7 @@ class Engine(
   /// The option values currently set on the engine, seeded with the defaults it declared.
   final Map<String, String> _options = {};
 
-  /// The defaults the engine declared in its `uci` handshake.
+  /// The defaults the engine declared in its `usi` handshake.
   final Map<String, String> _declaredDefaults = {};
 
   final _name = ValueNotifier<String?>(null);
@@ -178,7 +183,7 @@ class Engine(
   /// actually gone.
   bool get isDisposed => _disposed;
 
-  /// The engine's `id name`, e.g. "Stockfish 16.1", "Fairy-Stockfish 14".
+  /// The engine's `id name`, e.g. "Fairy-Stockfish 14".
   ValueListenable<String?> get name => _name;
 
   /// Whether a search is running.
@@ -210,6 +215,15 @@ class Engine(
       return search;
     }
 
+    // The engine does not check what it is given: too many pieces, for example, crash it, and the app
+    // with it. The moves played from a position that is fine don't have to be checked.
+    if (!request.initialPosition.isSearchable) {
+      _logger.severe('Refusing to search from ${request.initialPosition}');
+      stop();
+      search._finish(null);
+      return search;
+    }
+
     _next?._finish(null);
     _next = search;
     _stopRunning();
@@ -222,7 +236,7 @@ class Engine(
     if (_lastGame != request.game) {
       _lastGame = request.game;
       search._newGameSent = true;
-      _transport.send('ucinewgame');
+      _transport.send('usinewgame');
     }
 
     _transport.send('isready');
@@ -265,10 +279,17 @@ class Engine(
       case 'option':
         _parseOptionDeclaration(parts);
       case 'uciok':
+        // The options declared so far go by the names of another protocol.
+        _declaredDefaults.clear();
+      case 'usiok':
         // Every option is at its default until we change one, so the declarations are also the
         // engine's current state — which is what makes `setoption` deduplication correct from the
         // first search rather than from the first time we happen to set something.
-        _options.addAll(_declaredDefaults);
+        //
+        // Except for the variant: changing protocol changes its default, not its value.
+        _options
+          ..addAll(_declaredDefaults)
+          ..remove(_variantOption);
       case 'readyok':
         _swapSearch();
       case 'bestmove':
@@ -281,7 +302,8 @@ class Engine(
   void _onBestMove(List<String> parts) {
     final finished = _running;
     _running = null;
-    final move = parts.length > 1 && parts[1] != '(none)' ? parts[1] : null;
+    // The engine can also answer `resign` or `win`.
+    final move = parts.length > 1 ? MoveOrDrop.parse(parts[1])?.usi : null;
     finished?._finish(move);
     // [_swapSearch] is what settles [isSearching]: a search that is immediately followed by
     // another must not look like a pause to whoever is watching.
@@ -306,7 +328,7 @@ class Engine(
     _isSearching.value = false;
   }
 
-  UciInfo? _parseInfo(List<String> parts) {
+  UsiInfo? _parseInfo(List<String> parts) {
     int depth = 0;
     int nodes = 0;
     int multiPv = 1;
@@ -315,7 +337,7 @@ class Engine(
     bool isLowerBound = false;
     bool isUpperBound = false;
     int? score;
-    IList<UCIMove> pv = const IListConst([]);
+    IList<UsiMove> pv = const IListConst([]);
 
     for (int i = 1; i < parts.length; i++) {
       if (i + 1 >= parts.length && parts[i] != 'pv') break;
@@ -346,7 +368,7 @@ class Engine(
 
     if (score == null) return null;
 
-    return UciInfo(
+    return UsiInfo(
       depth: depth,
       nodes: nodes,
       multiPv: multiPv,
@@ -371,7 +393,7 @@ class Engine(
     if (name.isEmpty) return;
     // A `button` has no value to hold. Recording one would put it in [_options], where option
     // hygiene could later "reset" it — and setting a button is what presses it, so resetting
-    // `Clear Hash` would wipe the transposition table.
+    // `Clear_Hash` would wipe the transposition table.
     if (i + 1 < parts.length && parts[i + 1] == 'button') return;
 
     String? value;
@@ -436,21 +458,24 @@ class Engine(
     // holding a position set up under the old ones. This one cannot go in front of the handshake
     // like the [SearchRequest.game] one above, because the option it answers is only sent here.
     final variantChanged = _applyOptions(next.request);
-    if (variantChanged && !next._newGameSent) _transport.send('ucinewgame');
+    if (variantChanged && !next._newGameSent) _transport.send('usinewgame');
 
     _transport.send(_positionCommand(next.request));
-    _transport.send('go ${_goArguments(next.request.limit)}');
+    _transport.send(
+      [
+        'go ${_goArguments(next.request.limit)}',
+        // The engine reads every word after `searchmoves` as a move, so it comes last.
+        if (next.request.searchMoves case final moves?) ...['searchmoves', ...moves],
+      ].join(' '),
+    );
     _isSearching.value = true;
   }
 
   /// Brings the engine's options in line with [request], and says whether the variant changed.
   bool _applyOptions(SearchRequest request) {
-    // What [Engine] asks for on its own behalf. These names are Stockfish's vocabulary and are a
-    // guess at any other engine's — LC0 has no `Hash`, and sending it one is an
-    // `error Unknown option` on every search — so they are dropped when the engine did not declare
-    // them. The caller's own options are not: it named them deliberately, and an engine may accept
-    // an option it does not advertise (LC0's `Temperature` is declared "pro only" and never
-    // listed).
+    // What [Engine] asks for on its own behalf, dropped when the engine did not declare it. The
+    // caller's own options are not: it named them deliberately, and an engine may accept an option
+    // it does not advertise.
 
     // `Threads` before `Hash`, and the order is load-bearing. Setting `Threads` reallocates and
     // zeroes the table at whatever `Hash` currently is, so on a new engine this way round costs one
@@ -460,19 +485,15 @@ class Engine(
       'Threads': math.min(request.threads, maxEngineCores).toString(),
       // Not from the request: see [hashSizeInMb]. Sent once, on the first search, and then held by
       // the deduplication in [_setOption] for the life of the engine.
-      'Hash': hashSizeInMb.toString(),
-      'MultiPV': math.max(1, request.multiPv).toString(),
-      // Affects notation only. Life would be easier if everyone would always unconditionally use
-      // this mode.
-      'UCI_Chess960': 'true',
-      if (spec.slot == EngineSlot.fairy || spec.slot == EngineSlot.external)
-        'UCI_Variant': request.variant.fairy,
+      'USI_Hash': hashSizeInMb.toString(),
+      'USI_MultiPV': math.max(1, request.multiPv).toString(),
+      _variantOption: request.variant.engineName,
     }..removeWhere((name, _) => !_declaresOption(name));
 
     final wanted = {...own, ...request.options.unlock};
 
     final variantChanged =
-        wanted.containsKey('UCI_Variant') && _options['UCI_Variant'] != wanted['UCI_Variant'];
+        wanted.containsKey(_variantOption) && _options[_variantOption] != wanted[_variantOption];
 
     // Options this search does not name go back to their default first, so that it cannot inherit
     // anything from whoever ran last.
@@ -508,16 +529,19 @@ class Engine(
   }
 
   String _positionCommand(SearchRequest request) {
-    if (request.fenOverride case final fen?) return 'position fen $fen';
+    if (request.sfenOverride case final sfen?) return 'position sfen $sfen';
     return [
-      'position fen',
-      request.initialPosition.fen,
+      'position sfen',
+      request.initialPosition.sfen,
       if (request.moves.isNotEmpty) ...['moves', ...request.moves],
     ].join(' ');
   }
 
   String _goArguments(SearchLimit limit) => switch (limit) {
-    MoveTimeLimit(:final duration) => 'movetime ${duration.inMilliseconds}',
+    MoveTimeLimit(:final duration, :final depth) => [
+      'movetime ${duration.inMilliseconds}',
+      if (depth != null) 'depth $depth',
+    ].join(' '),
     NodesLimit(:final nodes) => 'nodes $nodes',
     DepthLimit(:final depth) => 'depth $depth',
     InfiniteLimit() => 'infinite',
@@ -525,20 +549,20 @@ class Engine(
 }
 
 class _RunningSearch(@override final SearchRequest request) implements Search {
-  /// Whether `ucinewgame` was already sent on this search's behalf, so that a variant change does
+  /// Whether `usinewgame` was already sent on this search's behalf, so that a variant change does
   /// not send a second one.
   bool _newGameSent = false;
 
-  final _infos = StreamController<UciInfo>.broadcast();
-  final _bestMove = Completer<UCIMove?>();
+  final _infos = StreamController<UsiInfo>.broadcast();
+  final _bestMove = Completer<UsiMove?>();
 
   Engine? _engine;
 
   @override
-  Stream<UciInfo> get infos => _infos.stream;
+  Stream<UsiInfo> get infos => _infos.stream;
 
   @override
-  Future<UCIMove?> get bestMove => _bestMove.future;
+  Future<UsiMove?> get bestMove => _bestMove.future;
 
   @override
   void stop() {
@@ -546,12 +570,12 @@ class _RunningSearch(@override final SearchRequest request) implements Search {
     _engine?._stopSearch(this);
   }
 
-  void _emit(UciInfo info) {
+  void _emit(UsiInfo info) {
     if (!_infos.isClosed) _infos.add(info);
   }
 
   /// Ends the search, with the engine's answer or null if there will not be one.
-  void _finish(UCIMove? move) {
+  void _finish(UsiMove? move) {
     if (!_bestMove.isCompleted) _bestMove.complete(move);
     if (!_infos.isClosed) _infos.close();
   }

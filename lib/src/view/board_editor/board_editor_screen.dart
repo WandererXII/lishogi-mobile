@@ -1,43 +1,38 @@
 import 'dart:math' as math;
 
-import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/board_editor/board_editor_controller.dart';
-import 'package:lichess_mobile/src/model/board_editor/board_vision.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/common/chess960.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi_line.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
-import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_filters.dart';
-import 'package:lichess_mobile/src/view/board_editor/board_editor_positions_screen.dart';
-import 'package:lichess_mobile/src/view/board_editor/board_from_image.dart';
 import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
 import 'package:lichess_mobile/src/view/over_the_board/over_the_board_screen.dart';
 import 'package:lichess_mobile/src/view/play/create_challenge_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/user/pick_player_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/variant_app_bar_title.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const BoardEditorScreen({super.key, final BoardEditorControllerParams? params})
     extends ConsumerWidget {
@@ -48,220 +43,324 @@ class const BoardEditorScreen({super.key, final BoardEditorControllerParams? par
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final boardEditorState = ref.watch(boardEditorControllerProvider(params));
-    final boardReader = ref.watch(boardReaderProvider);
 
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
       appBar: PlatformAppBar(
-        title: VariantAppBarTitle(
-          variant: boardEditorState.variant,
-          title: context.l10n.boardEditor,
-        ),
+        title: Text(context.l10n.boardEditor),
         actions: [
-          IconButton(
-            icon: const Icon(Icons.photo_camera_outlined),
-            tooltip: 'Camera',
-            onPressed: () async {
-              final board = await showBoardFromImageSheet(context, boardReader);
-              if (board == null || !context.mounted) return;
-              final notifier = ref.read(boardEditorControllerProvider(params).notifier);
-              notifier.loadFen(board.placement);
-              notifier.setOrientation(board.orientation);
-            },
-          ),
           SemanticIconButton(
-            semanticsLabel: context.l10n.mobileSharePositionAsFEN,
-            onPressed: () => launchShareDialog(context, ShareParams(text: boardEditorState.fen)),
+            semanticsLabel: context.l10n.mobileSharePositionAsSfen,
+            onPressed: () => launchShareDialog(context, ShareParams(text: boardEditorState.sfen)),
             icon: const PlatformShareIcon(),
           ),
         ],
       ),
-      body: Center(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final aspectRatio = constraints.biggest.aspectRatio;
-
-            final isTablet = isTabletOrLarger(context);
-            // The board and the two piece menus (one square thick each) must fit along the main
-            // axis, so the board can take at most 8/10 of the longest side.
-            final maxBoardSize = math.min(
-              constraints.biggest.shortestSide,
-              constraints.biggest.longestSide * 8 / 10,
-            );
-            final boardSize = isTablet
-                ? maxBoardSize - kTabletBoardTableSidePadding * 2
-                : maxBoardSize;
-
-            final direction = aspectRatio > 1 ? Axis.horizontal : Axis.vertical;
-
-            return Flex(
-              direction: direction,
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              mainAxisSize: MainAxisSize.max,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                _PieceMenu(
-                  boardSize,
-                  params: params,
-                  direction: flipAxis(direction),
-                  side: boardEditorState.orientation.opposite,
-                  isTablet: isTablet,
-                ),
-                _BoardEditor(
-                  boardSize,
-                  params: params,
-                  orientation: boardEditorState.orientation,
-                  isTablet: isTablet,
-                  // unlockView is safe because chessground will never modify the pieces
-                  pieces: boardEditorState.pieces.unlockView,
-                ),
-                _PieceMenu(
-                  boardSize,
-                  params: params,
-                  direction: flipAxis(direction),
-                  side: boardEditorState.orientation,
-                  isTablet: isTablet,
-                ),
-              ],
-            );
-          },
+      body: SafeArea(
+        child: BoardTableLayout(
+          rule: boardEditorState.variant.rule,
+          minBottomHeight: _PiecePalette.heightFor(MediaQuery.widthOf(context)),
+          boardBuilder: (layout) => _BoardEditor(layout: layout, params: params),
+          bottom: Center(child: _PiecePalette(params: params)),
+          side: Center(child: _PiecePalette(params: params)),
+          bottomBar: _BottomBar(params),
         ),
       ),
-      bottomNavigationBar: _BottomBar(params),
     );
   }
 }
 
-class const _BoardEditor(
-  final double boardSize, {
+/// The board and the hands.
+///
+/// A piece is put in hand by dragging it there, or by touching its place in the hand. In delete mode,
+/// touching it takes it away.
+class const _BoardEditor({
+  required final BoardLayout layout,
   required final BoardEditorControllerParams? params,
-  required final bool isTablet,
-  required final Side orientation,
-  required final Pieces pieces,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final editorState = ref.watch(boardEditorControllerProvider(params));
-    final boardPrefs = ref.watch(boardPreferencesProvider);
+    final provider = boardEditorControllerProvider(params);
+    final editorState = ref.watch(provider);
+    final controller = ref.read(provider.notifier);
+    final settings = ref.watchBoardSettings(context).forPlay(context);
+    final BoardEditorState(:orientation, :hands) = editorState;
+    final rule = layout.rule;
 
-    return ChessboardEditor(
-      size: boardSize,
-      pieces: pieces,
-      orientation: orientation,
-      settings: boardPrefs
-          .toBoardSettings(editorState.variant, appBrightness: Theme.of(context).brightness)
-          .copyWith(
-            borderRadius: isTablet ? Styles.boardBorderRadius : BorderRadius.zero,
-            boxShadow: isTablet ? boardShadows : const <BoxShadow>[],
-          ),
-      pointerMode: editorState.editorPointerMode,
-      onDiscardedPiece: (Square square) =>
-          ref.read(boardEditorControllerProvider(params).notifier).discardPiece(square),
-      onDroppedPiece: (Square? origin, Square dest, Piece piece) =>
-          ref.read(boardEditorControllerProvider(params).notifier).movePiece(origin, dest, piece),
-      onEditedSquare: (Square square) =>
-          ref.read(boardEditorControllerProvider(params).notifier).editSquare(square),
-    );
-  }
-}
-
-class const _PieceMenu(
-  final double boardSize, {
-  required final BoardEditorControllerParams? params,
-  required final Axis direction,
-  required final Side side,
-  required final bool isTablet,
-}) extends ConsumerStatefulWidget {
-  @override
-  ConsumerState<_PieceMenu> createState() => _PieceMenuState();
-}
-
-class _PieceMenuState() extends ConsumerState<_PieceMenu> {
-  @override
-  Widget build(BuildContext context) {
-    final boardPrefs = ref.watch(boardPreferencesProvider);
-    final editorController = boardEditorControllerProvider(widget.params);
-    final editorState = ref.watch(editorController);
-
-    final squareSize = widget.boardSize / 8;
-
-    return Container(
-      clipBehavior: Clip.hardEdge,
-      decoration: BoxDecoration(
-        borderRadius: widget.isTablet ? Styles.boardBorderRadius : BorderRadius.zero,
-        boxShadow: widget.isTablet ? boardShadows : const <BoxShadow>[],
-      ),
-      child: ColoredBox(
-        color: Theme.of(context).disabledColor,
-        child: Flex(
-          direction: widget.direction,
-          mainAxisAlignment: MainAxisAlignment.center,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              width: squareSize,
-              height: squareSize,
-              child: ColoredBox(
-                key: Key('drag-button-${widget.side.name}'),
-                color: editorState.editorPointerMode == EditorPointerMode.drag
-                    ? context.lichessColors.green
-                    : Colors.transparent,
-                child: GestureDetector(
-                  onTap: () =>
-                      ref.read(editorController.notifier).updateMode(EditorPointerMode.drag),
-                  child: Icon(CupertinoIcons.hand_draw, size: 0.9 * squareSize),
+    return SizedBox.fromSize(
+      size: layout.size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          for (final side in Side.values) ...[
+            Positioned.fromRect(
+              rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
+              child: HandBackground(
+                child: StaticShogiHand(
+                  rule: rule,
+                  sfen: editorState.sfen,
+                  side: side,
+                  orientation: orientation,
+                  squareWidth: layout.handSquareWidth,
+                  axis: layout.handAxis,
+                  pieceAssets: settings.pieceAssets,
                 ),
               ),
             ),
-            ...Role.values.map((role) {
-              final piece = Piece(role: role, color: widget.side);
-              final pieceWidget = PieceWidget(
-                piece: piece,
-                size: squareSize,
-                pieceAssets: boardPrefs.pieceSet.assets,
-              );
-
-              return ColoredBox(
-                key: Key('piece-button-${piece.color.name}-${piece.role.name}'),
-                color:
-                    ref.read(boardEditorControllerProvider(widget.params)).activePieceOnEdit ==
-                        piece
-                    ? ColorScheme.of(context).primary
-                    : Colors.transparent,
-                child: GestureDetector(
-                  child: Draggable(
-                    dragAnchorStrategy: pointerDragAnchorStrategy,
-                    data: Piece(role: role, color: widget.side),
-                    feedback: PieceDragFeedback(
-                      piece: piece,
-                      squareSize: squareSize,
-                      pieceAssets: boardPrefs.pieceSet.assets,
-                    ),
-                    child: pieceWidget,
-                    onDragEnd: (_) =>
-                        ref.read(editorController.notifier).updateMode(EditorPointerMode.drag),
+            for (final role in handRoles(rule))
+              Positioned.fromRect(
+                rect: layout.handPieceRect(role, isPlayer: side == orientation),
+                child: _HandPieceButton(
+                  piece: Piece(side: side, role: role),
+                  count: hands.side(side).countOf(role),
+                  feedback: PieceDragFeedback(
+                    piece: Piece(side: side, role: role),
+                    squareSize: _squareSize(layout.squareWidth),
+                    pieceAssets: settings.pieceAssets,
+                    facingUp: side == orientation,
                   ),
-                  onTap: () =>
-                      ref.read(editorController.notifier).updateMode(EditorPointerMode.edit, piece),
+                  onTap: () {
+                    final piece = Piece(side: side, role: role);
+                    editorState.deletePiecesActive
+                        ? controller.removeFromHand(piece)
+                        : controller.addToHand(piece);
+                  },
+                  onMovedAway: () => controller.removeFromHand(Piece(side: side, role: role)),
                 ),
-              );
-            }),
-            SizedBox(
-              key: Key('delete-button-${widget.side.name}'),
-              width: squareSize,
-              height: squareSize,
-              child: ColoredBox(
-                color: editorState.deletePiecesActive
-                    ? context.lichessColors.red
-                    : Colors.transparent,
-                child: GestureDetector(
-                  onTap: () =>
-                      ref.read(editorController.notifier).updateMode(EditorPointerMode.edit, null),
-                  child: Icon(CupertinoIcons.delete, size: 0.8 * squareSize),
+              ),
+            // Over the buttons, which would otherwise hide it from the piece that is dropped. It lets
+            // the touches through.
+            Positioned.fromRect(
+              rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
+              child: DragTarget<Piece>(
+                onAcceptWithDetails: (details) =>
+                    controller.addToHand(Piece(side: side, role: details.data.role)),
+                builder: (context, candidates, _) => IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: candidates.isNotEmpty
+                          ? Border.all(color: ColorScheme.of(context).primary, width: 2.0)
+                          : null,
+                      borderRadius: const BorderRadius.all(Radius.circular(5.0)),
+                    ),
+                    child: const SizedBox.expand(),
+                  ),
                 ),
               ),
             ),
           ],
+          Positioned(
+            left: layout.boardRect.left,
+            top: layout.boardRect.top,
+            child: ShogiboardEditor(
+              width: layout.boardWidth,
+              rule: rule,
+              // unlockView is safe because shogiground will never modify the pieces
+              pieces: editorState.pieces.unlockView,
+              orientation: orientation,
+              settings: settings,
+              pointerMode: editorState.editorPointerMode,
+              onDiscardedPiece: controller.discardPiece,
+              onDroppedPiece: controller.movePiece,
+              onEditedSquare: controller.editSquare,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+Size _squareSize(double width) => Size(width, width / kSquareAspectRatio);
+
+/// The invisible button over a piece in hand.
+class const _HandPieceButton({
+  required final Piece piece,
+  required final int count,
+  required final Widget feedback,
+  required final VoidCallback onTap,
+
+  /// Called when the piece was dragged to the board or to another hand.
+  required final VoidCallback onMovedAway,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final button = Semantics(
+      button: true,
+      label: '${context.l10n.sideName(piece.side)} ${context.l10n.roleName(piece.role)}: $count',
+      child: GestureDetector(
+        key: Key('hand-button-${piece.side.name}-${piece.role.name}'),
+        behavior: .opaque,
+        onTap: onTap,
+        child: const SizedBox.expand(),
+      ),
+    );
+    if (count == 0) return button;
+    return Draggable<Piece>(
+      dragAnchorStrategy: pointerDragAnchorStrategy,
+      data: piece,
+      feedback: feedback,
+      onDragCompleted: onMovedAway,
+      child: button,
+    );
+  }
+}
+
+/// The tools and the pieces of one side at a time, to put on the board or in hand.
+///
+/// Each promoted piece is below the piece it is made from.
+class const _PiecePalette({required final BoardEditorControllerParams? params})
+    extends ConsumerStatefulWidget {
+  static const _columns = 9;
+  static const _padding = 6.0;
+  static const _maxSquareWidth = 64.0;
+
+  static double _squareWidthFor(double width, int columns) =>
+      math.min(_maxSquareWidth, width / columns);
+
+  /// The height of the palette in portrait.
+  static double heightFor(double width) =>
+      2 * _squareSize(_squareWidthFor(width - 24.0, _columns)).height + 2 * _padding;
+
+  @override
+  ConsumerState<_PiecePalette> createState() => _PiecePaletteState();
+}
+
+class _PiecePaletteState() extends ConsumerState<_PiecePalette> {
+  Side? _side;
+
+  @override
+  Widget build(BuildContext context) {
+    final provider = boardEditorControllerProvider(widget.params);
+    final editorState = ref.watch(provider);
+    final controller = ref.read(provider.notifier);
+    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
+    final rule = editorState.variant.rule;
+    final side = _side ?? editorState.orientation;
+    final basicRoles = [Role.king, ...handRoles(rule)];
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Next to the board there is less width, but more height.
+        final isWide = constraints.maxWidth >= _PiecePalette._columns * 34.0;
+        final columns = isWide ? _PiecePalette._columns : 6;
+        final squareSize = _squareSize(
+          _PiecePalette._squareWidthFor(constraints.maxWidth, columns),
+        );
+
+        Widget pieceButton(Role role) {
+          final piece = Piece(side: side, role: role);
+          final isFacingUp = side == editorState.orientation;
+          final pieceWidget = PieceWidget(
+            piece: piece,
+            size: squareSize,
+            pieceAssets: pieceAssets,
+            facingUp: isFacingUp,
+          );
+          return _PaletteButton(
+            key: Key('piece-button-${side.name}-${role.name}'),
+            size: squareSize,
+            label: '${context.l10n.sideName(side)} ${context.l10n.roleName(role)}',
+            isActive: editorState.activePieceOnEdit == piece,
+            onTap: () => controller.updateMode(EditorPointerMode.edit, piece),
+            child: Draggable<Piece>(
+              dragAnchorStrategy: pointerDragAnchorStrategy,
+              data: piece,
+              feedback: PieceDragFeedback(
+                piece: piece,
+                squareSize: squareSize,
+                pieceAssets: pieceAssets,
+                facingUp: isFacingUp,
+              ),
+              onDragStarted: () => controller.updateMode(EditorPointerMode.drag),
+              child: pieceWidget,
+            ),
+          );
+        }
+
+        return Container(
+          margin: const EdgeInsets.symmetric(vertical: _PiecePalette._padding),
+          clipBehavior: .hardEdge,
+          width: columns * squareSize.width,
+          decoration: BoxDecoration(
+            color: ColorScheme.of(context).surfaceContainerHighest,
+            borderRadius: const BorderRadius.all(Radius.circular(5.0)),
+          ),
+          child: Wrap(
+            children: [
+              _PaletteButton(
+                key: const Key('drag-button'),
+                size: squareSize,
+                label: context.l10n.preferencesDragPiece,
+                isActive: editorState.editorPointerMode == EditorPointerMode.drag,
+                onTap: () => controller.updateMode(EditorPointerMode.drag),
+                child: Icon(CupertinoIcons.hand_draw, size: 0.7 * squareSize.width),
+              ),
+              ...basicRoles.map(pieceButton),
+              _PaletteButton(
+                key: const Key('delete-button'),
+                size: squareSize,
+                label: context.l10n.delete,
+                isActive: editorState.deletePiecesActive,
+                activeColor: context.lichessColors.red,
+                onTap: () => controller.updateMode(EditorPointerMode.edit),
+                child: Icon(CupertinoIcons.delete, size: 0.6 * squareSize.width),
+              ),
+              _PaletteButton(
+                key: const Key('side-button'),
+                size: squareSize,
+                label: context.l10n.sideName(side.opposite),
+                onTap: () {
+                  setState(() => _side = side.opposite);
+                  if (editorState.activePieceOnEdit case final piece?) {
+                    controller.updateMode(
+                      EditorPointerMode.edit,
+                      Piece(side: side.opposite, role: piece.role),
+                    );
+                  }
+                },
+                child: Icon(Icons.swap_vert, size: 0.7 * squareSize.width),
+              ),
+              for (final role in handRoles(rule))
+                if (promote(rule, role) case final promoted?)
+                  pieceButton(promoted)
+                else if (isWide)
+                  SizedBox.fromSize(size: squareSize),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
+
+/// A square of the palette.
+class const _PaletteButton({
+  required final Size size,
+  required final String label,
+  required final VoidCallback onTap,
+  required final Widget child,
+  final bool isActive = false,
+  final Color? activeColor,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      selected: isActive,
+      label: label,
+      child: GestureDetector(
+        behavior: .opaque,
+        onTap: onTap,
+        child: SizedBox.fromSize(
+          size: size,
+          child: ColoredBox(
+            color: isActive
+                ? activeColor ?? ColorScheme.of(context).primary.withValues(alpha: 0.6)
+                : Colors.transparent,
+            child: child,
+          ),
         ),
       ),
     );
@@ -273,7 +372,7 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
   Widget build(BuildContext context, WidgetRef ref) {
     final editorController = boardEditorControllerProvider(params);
     final editorState = ref.watch(editorController);
-    final pieceCount = editorState.pieces.length;
+    final position = editorState.position;
 
     return BottomBar(
       cupertinoGlass: true,
@@ -284,107 +383,69 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
           onTap: () => showAdaptiveActionSheet<void>(
             context: context,
             actions: [
-              if (editorState.variant != Variant.chess960 &&
-                  editorState.variant != Variant.fromPosition)
-                BottomSheetAction(
-                  makeLabel: (context) => Text(context.l10n.startPosition),
-                  onPressed: () {
-                    ref
-                        .read(editorController.notifier)
-                        .loadFen(editorState.variant.initialPosition.fen);
-                  },
-                ),
-              if (editorState.variant == .chess960)
-                BottomSheetAction(
-                  makeLabel: (context) => const Text('Chess960 Position'),
-                  onPressed: () {
-                    showDialog<void>(
-                      context: context,
-                      builder: (_) => _Chess960PositionDialog(
-                        onFenLoaded: (fen) {
-                          ref.read(editorController.notifier).loadFen(fen);
-                        },
-                      ),
-                    );
-                  },
-                ),
-              if (editorState.variant == .standard)
-                BottomSheetAction(
-                  makeLabel: (context) => Text(context.l10n.loadPosition),
-                  onPressed: () {
-                    final notifier = ref.read(editorController.notifier);
-                    Navigator.of(context).push(
-                      BoardEditorPositionsScreen.buildRoute(
-                        params,
-                        onPositionSelected: (String position) => {
-                          notifier.loadFen(position),
-                          Navigator.of(context).pop(),
-                        },
-                      ),
-                    );
-                  },
-                ),
-              if (editorState.variant == Variant.standard)
-                BottomSheetAction(
-                  makeLabel: (context) => Text(context.l10n.mobileChallengeFromPosition),
-                  onPressed: () {
-                    final authUser = ref.read(authControllerProvider);
-                    if (authUser == null) {
-                      showSnackBar(
-                        context,
-                        context.l10n.challengeRegisterToSendChallenges,
-                        type: SnackBarType.error,
-                      );
-                      return;
-                    }
-                    Navigator.of(context).push(
-                      PickPlayerScreen.buildRoute(
-                        onUserTap: (user) {
-                          if (user.id == authUser.user.id) {
-                            showSnackBar(
-                              context,
-                              context.l10n.mobileYouCannotChallengeYourself,
-                              type: SnackBarType.error,
-                            );
-                          }
-                          showAdaptiveBottomSheet<void>(
-                            context: context,
-                            isScrollControlled: true,
-                            useRootNavigator: true,
-                            builder: (_) => CreateChallengeBottomSheet(
-                              user: user,
-                              positionFen: editorState.fen,
-                              navigator: Navigator.of(context),
-                            ),
-                          );
-                        },
-                        title: Text(context.l10n.mobileChallengeFromPosition),
-                      ),
-                    );
-                  },
-                ),
               BottomSheetAction(
-                makeLabel: (context) => Text(context.l10n.variant),
-                onPressed: () => showChoicePicker<Variant>(
-                  context,
-                  choices: readSupportedVariants
-                      .where((variant) => variant != .fromPosition)
-                      .toList(),
-                  selectedItem: editorState.variant,
-                  labelBuilder: (variant) => VariantLabel(variant),
-                  onSelectedItemChanged: (Variant variant) {
-                    if (variant != editorState.variant) {
-                      ref.read(editorController.notifier).setVariant(variant);
-                    }
-                  },
+                makeLabel: (context) => Text(context.l10n.startPosition),
+                onPressed: () {
+                  ref
+                      .read(editorController.notifier)
+                      .loadSfen(editorState.variant.initialPosition.sfen);
+                },
+              ),
+              BottomSheetAction(
+                makeLabel: (context) => Text(context.l10n.mobileLoadPosition),
+                onPressed: () => showDialog<void>(
+                  context: context,
+                  builder: (_) =>
+                      _SfenDialog(onSfenLoaded: ref.read(editorController.notifier).loadSfen),
                 ),
               ),
-              if (editorState.pgn != null && pieceCount > 0 && pieceCount <= 32)
+              BottomSheetAction(
+                makeLabel: (context) => Text(context.l10n.mobileChallengeFromPosition),
+                onPressed: () {
+                  final authUser = ref.read(authControllerProvider);
+                  if (authUser == null) {
+                    showSnackBar(
+                      context,
+                      context.l10n.registerToSendChallenges,
+                      type: SnackBarType.error,
+                    );
+                    return;
+                  }
+                  Navigator.of(context).push(
+                    PickPlayerScreen.buildRoute(
+                      onUserTap: (user) {
+                        if (user.id == authUser.user.id) {
+                          showSnackBar(
+                            context,
+                            context.l10n.mobileYouCannotChallengeYourself,
+                            type: SnackBarType.error,
+                          );
+                        }
+                        showAdaptiveBottomSheet<void>(
+                          context: context,
+                          isScrollControlled: true,
+                          useRootNavigator: true,
+                          builder: (_) => CreateChallengeBottomSheet(
+                            user: user,
+                            positionSfen: editorState.sfen,
+                            navigator: Navigator.of(context),
+                          ),
+                        );
+                      },
+                      title: Text(context.l10n.mobileChallengeFromPosition),
+                    ),
+                  );
+                },
+              ),
+              if (position != null && !position.isEnd())
                 BottomSheetAction(
                   makeLabel: (context) => Text(context.l10n.continueFromHere),
-                  onPressed: () =>
-                      _showContinueFromHereMenu(context, editorState.variant, editorState.fen),
+                  onPressed: () => _showContinueFromHereMenu(context, editorState.sfen),
                 ),
+              BottomSheetAction(
+                makeLabel: (context) => Text(context.l10n.fillXHand(context.l10n.gote)),
+                onPressed: ref.read(editorController.notifier).fillGoteHand,
+              ),
               BottomSheetAction(
                 makeLabel: (context) => Text(context.l10n.clearBoard),
                 onPressed: () {
@@ -403,15 +464,14 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
         BottomBarButton(
           key: const Key('analysis-board-button'),
           label: context.l10n.analysis,
-          // The evaluator uses Fairy-Stockfish for nonstandard material.
-          onTap: editorState.pgn != null && pieceCount > 0
+          onTap: position != null
               ? () {
                   Navigator.of(context).push(
                     AnalysisScreen.buildRoute(
-                      AnalysisOptions.pgn(
+                      AnalysisOptions.line(
                         id: const StringId('board_editor_position'),
                         orientation: editorState.orientation,
-                        pgn: editorState.pgn!,
+                        usiLine: UsiLine(position: position, moves: const []).toString(),
                         isComputerAnalysisAllowed: true,
                         variant: editorState.variant,
                       ),
@@ -435,35 +495,33 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
     );
   }
 
-  Future<void> _showContinueFromHereMenu(BuildContext context, Variant variant, String fen) {
+  Future<void> _showContinueFromHereMenu(BuildContext context, String sfen) {
     return showAdaptiveActionSheet(
       context: context,
       actions: [
         BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.playAgainstComputer),
-          onPressed: () => Navigator.of(context)
-              .push(OfflineComputerGameScreen.buildRoute(initialVariant: variant, initialFen: fen)),
+          makeLabel: (context) => Text(context.l10n.playWithTheMachine),
+          onPressed: () =>
+              Navigator.of(context).push(OfflineComputerGameScreen.buildRoute(initialSfen: sfen)),
         ),
         BottomSheetAction(
           makeLabel: (context) => Text(context.l10n.mobileOverTheBoard),
           onPressed: () =>
-              Navigator.of(context)
-                  .push(OverTheBoardScreen.buildRoute(initialVariant: variant, initialFen: fen)),
+              Navigator.of(context).push(OverTheBoardScreen.buildRoute(initialSfen: sfen)),
         ),
       ],
     );
   }
 }
 
-class const _Chess960PositionDialog({required final void Function(String fen) onFenLoaded})
+class const _SfenDialog({required final void Function(String sfen) onSfenLoaded})
     extends StatefulWidget {
   @override
-  State<_Chess960PositionDialog> createState() => _Chess960PositionDialogState();
+  State<_SfenDialog> createState() => _SfenDialogState();
 }
 
-class _Chess960PositionDialogState() extends State<_Chess960PositionDialog> {
+class _SfenDialogState() extends State<_SfenDialog> {
   final _controller = TextEditingController();
-  String? _errorText;
 
   @override
   void dispose() {
@@ -471,69 +529,40 @@ class _Chess960PositionDialogState() extends State<_Chess960PositionDialog> {
     super.dispose();
   }
 
-  void _generateRandom() {
-    final randomId = math.Random().nextInt(960);
-    setState(() {
-      _controller.text = randomId.toString();
-      _errorText = null;
-    });
-  }
+  Future<void> _pasteFromClipboard() async {
+    final ClipboardData? data = await Clipboard.getData(Clipboard.kTextPlain);
+    if (data?.text == null || !mounted) return;
 
-  void _validateInput(String value) {
-    final id = int.tryParse(value);
-    setState(() {
-      if (id != null && id > 959) {
-        _errorText = 'Max ID is 959';
-      } else {
-        _errorText = null;
-      }
-    });
-  }
+    final text = data!.text!.trim();
+    if (text.isEmpty) return;
 
-  void _loadPosition() {
-    final id = int.tryParse(_controller.text);
-    if (id == null) return;
-
-    final fen = chess960Position(id).fen;
-    widget.onFenLoaded(fen);
-    Navigator.of(context, rootNavigator: true).pop();
+    _controller.text = text;
+    try {
+      widget.onSfenLoaded(text);
+    } catch (_) {
+      showSnackBar(context, context.l10n.invalidSfen, type: SnackBarType.error);
+    } finally {
+      Navigator.of(context, rootNavigator: true).pop();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Chess960 Position'),
-      content: Column(
-        mainAxisSize: .min,
-        children: [
-          TextField(
-            controller: _controller,
-            keyboardType: .number,
-            onChanged: _validateInput,
-            decoration: InputDecoration(
-              hintText: 'Position ID (0-959)',
-              errorText: _errorText,
-              suffixIcon: IconButton(
-                icon: const Icon(LichessIcons.die_six),
-                onPressed: _generateRandom,
-                tooltip: context.l10n.randomChess960Position,
-              ),
-            ),
-            inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-            onSubmitted: (_) => _loadPosition(),
+      content: TextField(
+        controller: _controller,
+        readOnly: true,
+        onTap: _pasteFromClipboard,
+        decoration: InputDecoration(
+          hintText: context.l10n.mobilePasteSfenHere,
+          hintMaxLines: 2,
+          suffixIcon: IconButton(
+            icon: const Icon(Icons.paste),
+            onPressed: _pasteFromClipboard,
+            tooltip: context.l10n.mobilePasteFromClipboard,
           ),
-        ],
+        ),
       ),
-      actions: [
-        TextButton(
-          onPressed: () => Navigator.of(context, rootNavigator: true).pop(),
-          child: Text(context.l10n.cancel),
-        ),
-        TextButton(
-          onPressed: _errorText == null && _controller.text.isNotEmpty ? _loadPosition : null,
-          child: Text(context.l10n.loadPosition),
-        ),
-      ],
     );
   }
 }

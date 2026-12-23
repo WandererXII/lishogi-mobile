@@ -1,20 +1,17 @@
-import 'package:chessground/chessground.dart';
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/correspondence/correspondence_game_storage.dart';
 import 'package:lichess_mobile/src/model/correspondence/offline_correspondence_game.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
-import 'package:lichess_mobile/src/model/game/material_diff.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
-import 'package:lichess_mobile/src/utils/chessboard.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
@@ -26,6 +23,7 @@ import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const OfflineCorrespondenceGameScreen({
   required final (DateTime, OfflineCorrespondenceGame) initialGame,
@@ -95,7 +93,7 @@ class const _Body({
 class _BodyState() extends ConsumerState<_Body> {
   late OfflineCorrespondenceGame game;
   int stepCursor = 0;
-  (String, Move)? moveToConfirm;
+  (int, MoveOrDrop)? moveToConfirm;
   bool isBoardTurned = false;
 
   bool get isReplaying => stepCursor < game.steps.length - 1;
@@ -122,53 +120,45 @@ class _BodyState() extends ConsumerState<_Body> {
 
   @override
   Widget build(BuildContext context) {
-    final materialDifference = ref.watch(
-      boardPreferencesProvider.select((prefs) => prefs.materialDifferenceFormat),
-    );
-
     final offlineOngoingGames = ref.watch(offlineOngoingCorrespondenceGamesProvider);
 
     final position = game.positionAt(stepCursor);
     final youAre = game.youAre;
 
-    final black = GamePlayer(
+    final gote = GamePlayer(
       game: game,
-      side: Side.black,
-      materialDiff: materialDifference.visible ? game.materialDiffAt(stepCursor, Side.black) : null,
-      materialDifferenceFormat: materialDifference,
+      side: Side.gote,
       shouldLinkToUserProfile: false,
-      mePlaying: youAre == Side.black,
-      confirmMoveCallbacks: youAre == Side.black && moveToConfirm != null
+      mePlaying: youAre == Side.gote,
+      confirmMoveCallbacks: youAre == Side.gote && moveToConfirm != null
           ? (confirm: confirmMove, cancel: cancelMove)
           : null,
-      clock: youAre == Side.black && game.clock != null
+      clock: youAre == Side.gote && game.clock != null
           ? CorrespondenceClock(
-              duration: activeClockSide == Side.black
-                  ? game.estimatedTimeLeft(Side.black, widget.lastModified)!
-                  : game.clock!.forSide(Side.black),
-              active: activeClockSide == Side.black,
+              duration: activeClockSide == Side.gote
+                  ? game.estimatedTimeLeft(Side.gote, widget.lastModified)!
+                  : game.clock!.forSide(Side.gote),
+              active: activeClockSide == Side.gote,
               // lastModified changes on every move write, so it serves as a
               // reliable signal that the server sent a new authoritative clock reading.
               resetId: widget.lastModified.millisecondsSinceEpoch,
             )
           : null,
     );
-    final white = GamePlayer(
+    final sente = GamePlayer(
       game: game,
-      side: Side.white,
-      materialDiff: materialDifference.visible ? game.materialDiffAt(stepCursor, Side.white) : null,
-      materialDifferenceFormat: materialDifference,
+      side: Side.sente,
       shouldLinkToUserProfile: false,
-      mePlaying: youAre == Side.white,
-      confirmMoveCallbacks: youAre == Side.white && moveToConfirm != null
+      mePlaying: youAre == Side.sente,
+      confirmMoveCallbacks: youAre == Side.sente && moveToConfirm != null
           ? (confirm: confirmMove, cancel: cancelMove)
           : null,
       clock: game.clock != null
           ? CorrespondenceClock(
-              duration: activeClockSide == Side.white
-                  ? game.estimatedTimeLeft(Side.white, widget.lastModified)!
-                  : game.clock!.forSide(Side.white),
-              active: activeClockSide == Side.white,
+              duration: activeClockSide == Side.sente
+                  ? game.estimatedTimeLeft(Side.sente, widget.lastModified)!
+                  : game.clock!.forSide(Side.sente),
+              active: activeClockSide == Side.sente,
               // lastModified changes on every move write, so it serves as a
               // reliable signal that the server sent a new authoritative clock reading.
               resetId: widget.lastModified.millisecondsSinceEpoch,
@@ -176,29 +166,21 @@ class _BodyState() extends ConsumerState<_Body> {
           : null,
     );
 
-    final topPlayer = youAre == Side.white ? black : white;
-    final bottomPlayer = youAre == Side.white ? white : black;
+    final topPlayer = youAre == Side.sente ? gote : sente;
+    final bottomPlayer = youAre == Side.sente ? sente : gote;
 
     return Column(
       children: [
         Expanded(
           child: SafeArea(
             child: GameLayout(
-              orientation: variantBoardOrientation(
-                variant: game.meta.variant,
-                youAre: youAre!,
-                isBoardTurned: isBoardTurned,
-              ),
-              explosionSquares: stepCursor > 0
-                  ? atomicExplosionSquares(game.positionAt(stepCursor - 1), game.moveAt(stepCursor))
-                  : null,
+              orientation: isBoardTurned ? youAre!.opposite : youAre!,
               boardParams: GameBoardParams.interactive(
-                variant: game.meta.variant,
                 position: position,
                 playerSide: game.playable && !isReplaying
-                    ? youAre == Side.white
-                          ? PlayerSide.white
-                          : PlayerSide.black
+                    ? youAre == Side.sente
+                          ? PlayerSide.sente
+                          : PlayerSide.gote
                     : PlayerSide.none,
                 lastMove: game.moveAt(stepCursor),
                 onMove: (move, {viaDragAndDrop}) {
@@ -207,7 +189,8 @@ class _BodyState() extends ConsumerState<_Body> {
               ),
               topTable: topPlayer,
               bottomTable: bottomPlayer,
-              moves: game.steps.skip(1).map((e) => e.sanMove!.san).toList(growable: false),
+              moves: game.movesText(ref.watch(moveNotationProvider)),
+              firstMoveNumber: game.steps.first.position.moveNumber,
               currentMoveIndex: stepCursor,
               onSelectMove: (moveIndex) {
                 // ref.read(ctrlProvider.notifier).cursorAt(moveIndex);
@@ -229,10 +212,10 @@ class _BodyState() extends ConsumerState<_Body> {
                     onTap: () {
                       Navigator.of(context).push(
                         AnalysisScreen.buildRoute(
-                          AnalysisOptions.pgn(
+                          AnalysisOptions.line(
                             id: game.id,
                             orientation: game.youAre!,
-                            pgn: game.makePgn(),
+                            usiLine: game.usiLine.toString(),
                             isComputerAnalysisAllowed: false,
                             variant: game.variant,
                             initialMoveCursor: stepCursor,
@@ -245,7 +228,7 @@ class _BodyState() extends ConsumerState<_Body> {
                     icon: Icons.biotech,
                   ),
                   BottomBarButton(
-                    label: 'Go to the next game',
+                    label: context.l10n.mobileNextGame,
                     icon: Icons.skip_next,
                     onTap: offlineOngoingGames.maybeWhen(
                       data: (games) {
@@ -263,7 +246,7 @@ class _BodyState() extends ConsumerState<_Body> {
                   ),
                   BottomBarButton(
                     label: context.l10n.mobileCorrespondenceClearSavedMove,
-                    onTap: game.registeredMoveAtPgn != null
+                    onTap: game.registeredMove != null
                         ? () {
                             showConfirmDialog<void>(
                               context,
@@ -282,7 +265,7 @@ class _BodyState() extends ConsumerState<_Body> {
                         onLongPress: canGoBackward ? () => moveBackward() : null,
                         child: BottomBarButton(
                           onTap: canGoBackward ? () => moveBackward() : null,
-                          label: 'Previous',
+                          label: context.l10n.prev,
                           icon: CupertinoIcons.chevron_back,
                           showTooltip: false,
                         ),
@@ -325,27 +308,25 @@ class _BodyState() extends ConsumerState<_Body> {
     }
   }
 
-  void onUserMove(Move move) {
-    final (newPos, newSan) = game.lastPosition.makeSan(move);
-    final sanMove = SanMove(newSan, move);
-    final newStep = GameStep(
-      position: newPos,
-      sanMove: sanMove,
-      diff: MaterialDiff.fromPosition(newPos),
-    );
+  void onUserMove(MoveOrDrop move) {
+    final (position, playedMove) = game.lastPosition.playMove(move);
+    final newStep = GameStep(position: position, playedMove: playedMove);
 
     setState(() {
-      moveToConfirm = (game.sanMoves, move);
+      moveToConfirm = (game.lastPosition.ply, move);
       game = game.copyWith(steps: game.steps.add(newStep));
       stepCursor = stepCursor + 1;
     });
 
-    ref.read(moveFeedbackServiceProvider).playedMove(sanMove, variant: game.variant);
+    ref.read(moveFeedbackServiceProvider).playedMove(playedMove);
   }
 
   Future<void> confirmMove() async {
     setState(() {
-      game = game.copyWith(registeredMoveAtPgn: (moveToConfirm!.$1, moveToConfirm!.$2));
+      game = game.copyWith(
+        registeredMoveAtPly: moveToConfirm!.$1,
+        registeredMove: moveToConfirm!.$2,
+      );
       moveToConfirm = null;
     });
 
@@ -364,7 +345,11 @@ class _BodyState() extends ConsumerState<_Body> {
   Future<void> deleteRegisteredMove() async {
     setState(() {
       stepCursor = stepCursor - 1;
-      game = game.copyWith(steps: game.steps.removeLast(), registeredMoveAtPgn: null);
+      game = game.copyWith(
+        steps: game.steps.removeLast(),
+        registeredMove: null,
+        registeredMoveAtPly: null,
+      );
     });
 
     final storage = await ref.read(correspondenceGameStorageProvider.future);
@@ -374,7 +359,7 @@ class _BodyState() extends ConsumerState<_Body> {
   Side? get activeClockSide {
     if (game.status == GameStatus.started) {
       final pos = game.lastPosition;
-      if (pos.fullmoves > 1) {
+      if (game.steps.length > 2) {
         return moveToConfirm != null ? pos.turn.opposite : pos.turn;
       }
     }
@@ -382,8 +367,6 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 
   void _replayCurrentMove() {
-    ref
-        .read(moveFeedbackServiceProvider)
-        .replayedMove(game.stepAt(stepCursor).sanMove, variant: game.variant);
+    ref.read(moveFeedbackServiceProvider).replayedMove(game.stepAt(stepCursor).playedMove);
   }
 }

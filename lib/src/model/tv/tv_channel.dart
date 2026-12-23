@@ -4,60 +4,15 @@ import 'package:flutter/widgets.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 
+/// The channels of lishogi TV that the app can show: those of the variants are left out.
 enum TvChannel(final IconData icon) {
-  best(LichessIcons.crown),
-  bullet(LichessIcons.bullet),
-  blitz(LichessIcons.blitz),
-  rapid(LichessIcons.rapid),
-  classical(LichessIcons.classical),
-  chess960(LichessIcons.die_six),
-  kingOfTheHill(LichessIcons.flag),
-  threeCheck(LichessIcons.three_check),
-  antichess(LichessIcons.antichess),
-  atomic(LichessIcons.atom),
-  horde(LichessIcons.horde),
-  racingKings(LichessIcons.racing_kings),
-  crazyhouse(LichessIcons.h_square),
-  ultraBullet(LichessIcons.ultrabullet),
-  bot(LichessIcons.cogs),
+  standard(LichessIcons.crown),
   computer(LichessIcons.cogs);
 
-  String label(AppLocalizations l10n) {
-    switch (this) {
-      case TvChannel.best:
-        return l10n.topGames;
-      case TvChannel.bullet:
-        return l10n.bullet;
-      case TvChannel.blitz:
-        return l10n.blitz;
-      case TvChannel.rapid:
-        return l10n.rapid;
-      case TvChannel.classical:
-        return l10n.classical;
-      case TvChannel.chess960:
-        return l10n.variantChess960;
-      case TvChannel.kingOfTheHill:
-        return l10n.variantKingOfTheHill;
-      case TvChannel.threeCheck:
-        return l10n.variantThreeCheck;
-      case TvChannel.antichess:
-        return l10n.variantAntichess;
-      case TvChannel.atomic:
-        return l10n.variantAtomic;
-      case TvChannel.horde:
-        return l10n.variantHorde;
-      case TvChannel.racingKings:
-        return l10n.variantRacingKings;
-      case TvChannel.crazyhouse:
-        return l10n.variantCrazyhouse;
-      case TvChannel.ultraBullet:
-        return l10n.ultraBullet;
-      case TvChannel.bot:
-        return l10n.onlineBots;
-      case TvChannel.computer:
-        return l10n.computer;
-    }
-  }
+  String label(AppLocalizations l10n) => switch (this) {
+    TvChannel.standard => l10n.topGames,
+    TvChannel.computer => l10n.computer,
+  };
 
   static final IMap<String, TvChannel> nameMap = IMap(TvChannel.values.asNameMap());
 }

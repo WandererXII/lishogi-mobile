@@ -1,15 +1,15 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/lobby/lobby_numbers.dart';
@@ -20,7 +20,6 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/utils/string.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
 import 'package:lichess_mobile/src/view/game/game_body.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
@@ -49,7 +48,7 @@ class _LobbyScreenLoadingContentState() extends State<LobbyScreenLoadingContent>
   Widget build(BuildContext context) {
     return SafeArea(
       child: GameLayout(
-        orientation: Side.white,
+        orientation: Side.sente,
         boardParams: GameBoardParams.emptyBoard,
         moves: const [],
         boardOverlay: _BoardOverlayCard(
@@ -65,11 +64,9 @@ class _LobbyScreenLoadingContentState() extends State<LobbyScreenLoadingContent>
               if (widget.seek.ratingRange != null &&
                   !(widget.seek.ratingRange!.$1 + 1000 == widget.seek.ratingRange!.$2)) ...[
                 const SizedBox(height: 8.0),
-                RatingPrefAware(
-                  child: Text(
-                    '${widget.seek.ratingRange!.$1}-${widget.seek.ratingRange!.$2}',
-                    style: TextTheme.of(context).titleMedium,
-                  ),
+                Text(
+                  '${widget.seek.ratingRange!.$1}-${widget.seek.ratingRange!.$2}',
+                  style: TextTheme.of(context).titleMedium,
                 ),
               ],
               const SizedBox(height: 16.0),
@@ -133,7 +130,7 @@ class _UserChallengeLoadingContentState() extends State<UserChallengeLoadingCont
   Widget build(BuildContext context) {
     return SafeArea(
       child: GameLayout(
-        orientation: Side.white,
+        orientation: Side.sente,
         boardParams: GameBoardParams.emptyBoard,
         moves: const [],
         boardOverlay: _BoardOverlayCard(
@@ -209,7 +206,7 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
 
   @override
   Widget build(BuildContext context) {
-    final challengeLink = 'https://$kLichessHost/game/${widget.id}';
+    final challengeLink = 'https://$kLichessHost/${widget.id}';
     final authUser = ref.watch(authControllerProvider);
 
     final qrColor = ref.watch(currentBrightnessProvider) == Brightness.dark
@@ -221,7 +218,7 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
         Expanded(
           child: SafeArea(
             child: GameLayout(
-              orientation: Side.white,
+              orientation: Side.sente,
               boardParams: GameBoardParams.emptyBoard,
               moves: const [],
               boardOverlay: _BoardOverlayCard(
@@ -268,7 +265,7 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
                       FilledButton.tonalIcon(
                         onPressed: () => Navigator.of(context).push(
                           PickPlayerScreen.buildRoute(
-                            title: Text(context.l10n.challengeAFriend),
+                            title: Text(context.l10n.playWithAFriend),
                             onUserTap: (user) async {
                               // Capture everything that needs BuildContext before the async gap.
                               final navigator = Navigator.of(context);
@@ -321,7 +318,7 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
                             },
                           ),
                         ),
-                        label: Text(context.l10n.challengeInviteLichessUser.replaceAll(':', '')),
+                        label: Text(context.l10n.orInviteLishogiUser.replaceAll(':', '')),
                         icon: const Icon(Icons.person_search),
                       ),
 
@@ -344,7 +341,7 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
                       ),
                     ),
 
-                    Text(context.l10n.orLetYourOpponentScanQrCode),
+                    Text(context.l10n.mobileOrLetYourOpponentScanQrCode),
                   ],
                 ),
               ),
@@ -401,17 +398,17 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
 }
 
 class _GameParamsDisplay extends StatelessWidget {
-  const new({required this.perf, required this.timeIncrement, required this.days});
+  const new({required this.perf, required this.clockConfig, required this.days});
 
-  new seek(GameSeek seek) : perf = seek.perf, timeIncrement = seek.timeIncrement, days = seek.days;
+  new seek(GameSeek seek) : perf = seek.perf, clockConfig = seek.clock, days = seek.days;
 
   new challengeRequest(ChallengeRequest challenge)
     : perf = challenge.perf,
-      timeIncrement = challenge.timeIncrement,
+      clockConfig = challenge.clock,
       days = challenge.days;
 
   final Perf perf;
-  final TimeIncrement? timeIncrement;
+  final ClockConfig? clockConfig;
   final int? days;
 
   @override
@@ -423,7 +420,7 @@ class _GameParamsDisplay extends StatelessWidget {
         Icon(perf.icon, color: DefaultTextStyle.of(context).style.color),
         const SizedBox(width: 8.0),
         Text(
-          timeIncrement?.display ??
+          clockConfig?.display ??
               (days != null ? '${context.l10n.daysPerTurn}: $days' : context.l10n.unlimited),
           style: TextTheme.of(context).titleLarge,
         ),
@@ -439,42 +436,19 @@ class const StandaloneGameLoadingContent({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final loadingFen = loadingParam?.fen;
+    final loadingSfen = loadingParam?.sfen;
     final variant = loadingParam?.variant ?? Variant.standard;
-    Position? loadingPosition;
-    if (loadingFen != null) {
-      try {
-        loadingPosition = Position.setupPosition(
-          variant.rule,
-          Setup.parseFen(loadingFen),
-          ignoreImpossibleCheck: true,
-        );
-      } catch (_) {
-        loadingPosition = null;
-      }
-    }
+    final loadingPosition = loadingSfen != null
+        ? tryPositionFromSfen(loadingSfen, rule: variant.rule, strict: false)
+        : null;
     final lastMove = loadingParam?.lastMove;
     return Shimmer(
       child: SafeArea(
         child: GameLayout(
-          orientation: loadingParam?.orientation ?? Side.white,
+          orientation: loadingParam?.orientation ?? Side.sente,
           boardParams: loadingPosition == null
               ? GameBoardParams.emptyBoard
-              : GameBoardParams.readonly(
-                  variant: variant,
-                  position: loadingPosition,
-                  lastMove: switch (lastMove) {
-                    // In crazyhouse games, the "ongoing games" endpoint does not return the correct UCI for crazyhouse games,
-                    // e.g. instead of P@c4 the UCI will be c4c4.
-                    // This leads to a "duplicate key" error, since chessground would try to highlight the same square twice.
-                    // The dropped role does not matter, since we just use it for the square highlight.
-                    NormalMove(:final from, :final to) when from == to => DropMove(
-                      to: to,
-                      role: Role.pawn,
-                    ),
-                    _ => lastMove,
-                  },
-                ),
+              : GameBoardParams.readonly(position: loadingPosition, lastMove: lastMove),
           topTable: const LoadingPlayerWidget(),
           bottomTable: const LoadingPlayerWidget(),
           moves: const [],
@@ -540,7 +514,7 @@ class const LoadGameError(final String errorMessage, {final bool showBottomBar =
         Expanded(
           child: SafeArea(
             child: GameLayout(
-              orientation: Side.white,
+              orientation: Side.sente,
               boardParams: GameBoardParams.emptyBoard,
               moves: const [],
               errorMessage: errorMessage,
@@ -578,7 +552,7 @@ class const ChallengeDeclinedBoard({
         Expanded(
           child: SafeArea(
             child: GameLayout(
-              orientation: Side.white,
+              orientation: Side.sente,
               boardParams: GameBoardParams.emptyBoard,
               moves: const [],
               boardOverlay: _BoardOverlayCard(
@@ -587,10 +561,7 @@ class const ChallengeDeclinedBoard({
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(
-                      context.l10n.challengeChallengeDeclined,
-                      style: TextTheme.of(context).titleMedium,
-                    ),
+                    Text(context.l10n.challengeDeclined, style: TextTheme.of(context).titleMedium),
                     const SizedBox(height: 8.0),
                     Divider(height: 26.0, thickness: 0.0, color: textColor),
                     Text(declineReason, style: const TextStyle(fontStyle: FontStyle.italic)),

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_diagnostics.dart';
 
 /// What the engine was doing when it failed.
@@ -19,7 +19,7 @@ enum EngineFailureKind() {
   runtime,
 }
 
-/// A failure of the local chess engine, with everything known about it at the moment it was
+/// A failure of the local engine, with everything known about it at the moment it was
 /// detected.
 ///
 /// The interesting part is [diagnostics]: the engine runs on a thread Dart does not own, so
@@ -33,14 +33,14 @@ class const EngineFailure({
   /// A human-readable description of what went wrong, without the diagnostics.
   required final String message,
 
-  /// A short name for the engine that failed: `light`, `variant`, `lc0`.
+  /// A short name for the engine that failed: `light`, `variant`.
   required final String engine,
 
   /// The state the plugin reported for the engine when the failure was detected, or null when
   /// there was no engine handle to ask — a start that never handed one back.
   final String? engineState,
 
-  /// The chess variant the engine was searching, when the failure was detected somewhere that
+  /// The variant the engine was searching, when the failure was detected somewhere that
   /// knows it. The variant is a per-search option now, so the layers close to the engine — where
   /// most failures surface — do not.
   final Variant? variant,

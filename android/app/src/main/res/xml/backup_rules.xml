@@ -2,4 +2,7 @@
 <full-backup-content>
   <include domain="sharedpref" path="."/>
   <exclude domain="sharedpref" path="FlutterSecureStorage"/>
+  <exclude domain="sharedpref" path="FlutterSecureKeyStorage"/>
+  <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration"/>
+  <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage"/>
 </full-backup-content>

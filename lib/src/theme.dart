@@ -40,7 +40,7 @@ ColorScheme makeIOSAccentColorScheme({required Color seedColor, required Brightn
 const _kIOSPrimaryChroma = 48.0;
 
 /// Tone of the iOS accent primary color in light mode: the iOS system colors are around tone 50
-/// (e.g. systemBlue is 53), dark enough for white content on top.
+/// (e.g. systemBlue is 53), dark enough for sente content on top.
 const _kIOSAccentLightTone = 50;
 
 /// Tone of the iOS accent primary color in dark mode: the iOS system colors are 3 to 5 tones
@@ -92,7 +92,7 @@ ThemeData makeAppTheme(
   // The elements next to the board don't follow the app color scheme (system colors, background,
   // iOS accent colors): the fidelity variant keeps their colors close to the board ones.
   final boardColorScheme = ColorScheme.fromSeed(
-    seedColor: boardTheme.colors.darkSquare,
+    seedColor: boardTheme.colors.board,
     brightness: brightness,
     dynamicSchemeVariant: .fidelity,
   );
@@ -101,7 +101,7 @@ ThemeData makeAppTheme(
   );
 }
 
-/// A custom theme extension that adds lichess custom properties to the theme.
+/// A custom theme extension that adds custom properties to the theme.
 @immutable
 class const CustomTheme({
   required final Color rowEven,
@@ -163,13 +163,13 @@ ThemeData _makeDefaultTheme(
   final hasSystemColors = systemScheme != null && systemColors;
 
   final neutralScheme = ColorScheme.fromSeed(
-    seedColor: boardTheme.colors.darkSquare,
+    seedColor: boardTheme.colors.board,
     brightness: brightness,
     dynamicSchemeVariant: isIOS ? .monochrome : .neutral,
   );
   final defaultScheme = isIOS
-      ? makeIOSAccentColorScheme(seedColor: boardTheme.colors.darkSquare, brightness: brightness)
-      : ColorScheme.fromSeed(seedColor: boardTheme.colors.darkSquare, brightness: brightness);
+      ? makeIOSAccentColorScheme(seedColor: boardTheme.colors.board, brightness: brightness)
+      : ColorScheme.fromSeed(seedColor: boardTheme.colors.board, brightness: brightness);
   // makes a theme with neutral surfaces and default colors
   final boardScheme = defaultScheme.copyWith(
     surface: neutralScheme.surface,

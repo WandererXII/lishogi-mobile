@@ -8,8 +8,8 @@ import 'package:lichess_mobile/src/db/database.dart';
 import 'package:lichess_mobile/src/db/json_row.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
+import 'package:logging/logging.dart';
 import 'package:sqflite/sqflite.dart';
 
 part 'puzzle_batch_storage.freezed.dart';
@@ -20,6 +20,8 @@ final puzzleBatchStorageProvider = FutureProvider<PuzzleBatchStorage>((Ref ref) 
   final database = await ref.watch(databaseProvider.future);
   return PuzzleBatchStorage(database, ref);
 }, name: 'PuzzleBatchStorageProvider');
+
+final _logger = Logger('PuzzleBatchStorage');
 
 const _anonUserKey = '**anon**';
 const _tableName = 'puzzle_batchs';
@@ -38,52 +40,59 @@ int _nbUnsolved(String raw) {
 
 /// Local storage for puzzles.
 class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
+  /// Reads the saved batch of [angle].
+  ///
+  /// A batch that can't be read is deleted, so that a new one is downloaded in its place.
   Future<PuzzleBatch?> fetch({
     required UserId? userId,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
-  }) {
-    return _db.fetchJsonRow(
-      table: _tableName,
-      where: '''
-      userId = ? AND
-      angle = ?
-    ''',
-      whereArgs: [userId ?? _anonUserKey, angle.key],
-      fromJson: PuzzleBatch.fromJson,
-      errorMessage: '[PuzzleBatchStorage] cannot fetch puzzles: expected an object',
-    );
+    PuzzleThemeKey angle = PuzzleThemeKey.mix,
+  }) async {
+    const where = 'userId = ? AND angle = ?';
+    final whereArgs = [userId ?? _anonUserKey, angle.name];
+    try {
+      return await _db.fetchJsonRow(
+        table: _tableName,
+        where: where,
+        whereArgs: whereArgs,
+        fromJson: PuzzleBatch.fromJson,
+        errorMessage: '[PuzzleBatchStorage] cannot fetch puzzles: expected an object',
+      );
+    } on DatabaseException {
+      rethrow;
+    } catch (e, st) {
+      _logger.warning('Deleting the unreadable puzzle batch of ${angle.name}:', e, st);
+      await _db.deleteJsonRow(_tableName, where: where, whereArgs: whereArgs);
+      return null;
+    }
   }
 
   Future<void> save({
     required UserId? userId,
     required PuzzleBatch data,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
+    PuzzleThemeKey angle = PuzzleThemeKey.mix,
   }) async {
     await _db.saveJsonRow(_tableName, {
       'userId': userId ?? _anonUserKey,
-      'angle': angle.key,
+      'angle': angle.name,
       'data': jsonEncode(data.toJson()),
     });
     if (_ref.mounted) _ref.invalidateSelf();
   }
 
-  Future<void> delete({
-    required UserId? userId,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
-  }) async {
+  Future<void> delete({required UserId? userId, PuzzleThemeKey angle = PuzzleThemeKey.mix}) async {
     await _db.deleteJsonRow(
       _tableName,
       where: '''
       userId = ? AND
       angle = ?
     ''',
-      whereArgs: [userId ?? _anonUserKey, angle.key],
+      whereArgs: [userId ?? _anonUserKey, angle.name],
     );
     if (_ref.mounted) _ref.invalidateSelf();
   }
 
   /// Fetches the angles of all saved puzzle batches (except mix) for the given user.
-  Future<IList<PuzzleAngle>> fetchAllAngles({required UserId? userId}) async {
+  Future<IList<PuzzleThemeKey>> fetchAllAngles({required UserId? userId}) async {
     final list = await _db.query(
       _tableName,
       columns: ['angle'],
@@ -93,15 +102,10 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
     );
     return list
         .map((entry) {
-          final angleStr = entry['angle'] as String?;
+          final key = entry['angle'] as String?;
+          final angle = key != null ? puzzleThemeNameMap.get(key) : null;
 
-          if (angleStr == null) return null;
-
-          final angle = PuzzleAngle.fromKey(angleStr);
-
-          if (angle == const PuzzleTheme(PuzzleThemeKey.mix)) return null;
-
-          return angle;
+          return angle == PuzzleThemeKey.mix ? null : angle;
         })
         .nonNulls
         .toIList();
@@ -126,28 +130,13 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
     });
   }
 
-  /// Fetches the keys of all saved opening batches for the given user.
-  ///
-  /// Counting their puzzles is left to [fetchNbUnsolved], because the openings list only displays
-  /// a handful of them at a time.
-  Future<ISet<String>> fetchSavedOpenings({required UserId? userId}) async {
-    final list = await _db.query(
-      _tableName,
-      columns: ['angle'],
-      where: 'userId = ? AND angle NOT IN ($_themeKeysPlaceholders)',
-      whereArgs: [userId ?? _anonUserKey, ..._themeKeys],
-    );
-
-    return list.map((map) => map['angle'] as String?).nonNulls.toISet();
-  }
-
   /// Returns the number of unsolved puzzles saved for [angle], or 0 if it has no saved batch.
-  Future<int> fetchNbUnsolved({required UserId? userId, required PuzzleAngle angle}) async {
+  Future<int> fetchNbUnsolved({required UserId? userId, required PuzzleThemeKey angle}) async {
     final list = await _db.query(
       _tableName,
       columns: ['data'],
       where: 'userId = ? AND angle = ?',
-      whereArgs: [userId ?? _anonUserKey, angle.key],
+      whereArgs: [userId ?? _anonUserKey, angle.name],
     );
 
     final raw = list.firstOrNull?['data'] as String?;

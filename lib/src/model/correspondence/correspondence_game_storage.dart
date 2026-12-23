@@ -68,7 +68,7 @@ class const CorrespondenceGameStorage(final Database _db, final Ref ref) {
     try {
       final list = await _db.query(
         kCorrespondenceStorageTable,
-        where: "json_extract(data, '\$.registeredMoveAtPgn') IS NOT NULL",
+        where: "json_extract(data, '\$.registeredMove') IS NOT NULL",
       );
       return _decodeGames(list);
     } catch (e) {
@@ -80,7 +80,7 @@ class const CorrespondenceGameStorage(final Database _db, final Ref ref) {
 
       return _decodeGames(list).where((e) {
         final (_, game) = e;
-        return game.registeredMoveAtPgn != null;
+        return game.registeredMove != null;
       }).toIList();
     }
   }

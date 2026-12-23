@@ -6,7 +6,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
@@ -21,9 +20,9 @@ part 'puzzle_service.freezed.dart';
 
 /// Maximum number of solutions sent in a single solve batch request.
 ///
-/// Lichess rejects a solve batch of 100 or more solutions with a 400 (`PuzzleForm.batch.isValid`
-/// in lila), so a larger backlog of offline solves is sent over several syncs.
-const kMaxSolvedPerBatch = 99;
+/// The server ignores those after the first 30 (`maxOfflineBatch` in its `Puzzle` controller), so a
+/// larger backlog of offline solves is sent over several syncs.
+const kMaxSolvedPerBatch = 30;
 
 /// A provider for [PuzzleService].
 final puzzleServiceProvider = FutureProvider<PuzzleService>((Ref ref) {
@@ -53,18 +52,17 @@ class PuzzleServiceFactory(final Ref _ref) {
 sealed class PuzzleContext with _$PuzzleContext {
   const factory({
     required Puzzle puzzle,
-    required PuzzleAngle angle,
+    required PuzzleThemeKey angle,
     required UserId? userId,
 
-    /// Current Glicko rating of the user if available.
-    PuzzleGlicko? glicko,
+    /// Current rating of the user if available.
+    PuzzleUserRating? userRating,
 
     /// List of solved puzzle results if available.
     IList<PuzzleRound>? rounds,
 
     /// If true, the result won't be recorded on the server for this puzzle.
     bool? casual,
-    bool? isPuzzleStreak,
 
     /// Remaining puzzle IDs to replay after the current one.
     IList<PuzzleId>? replayRemaining,
@@ -79,13 +77,13 @@ class PuzzleService(
 }) {
   final Logger _log = Logger('PuzzleService');
 
-  /// Loads the next puzzle from database and the glicko rating if available.
+  /// Loads the next puzzle from database and the rating of the user if available.
   ///
   /// Will sync with server if necessary.
   /// This future should never fail on network errors.
   Future<PuzzleContext?> nextPuzzle({
     required UserId? userId,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
+    PuzzleThemeKey angle = PuzzleThemeKey.mix,
   }) {
     return Result.release(
       _syncAndLoadData(userId, angle).map(
@@ -94,7 +92,7 @@ class PuzzleService(
                 puzzle: data.$1!.unsolved[0],
                 angle: angle,
                 userId: userId,
-                glicko: data.$2,
+                userRating: data.$2,
                 rounds: data.$3,
               )
             : null,
@@ -103,14 +101,14 @@ class PuzzleService(
   }
 
   /// Update puzzle queue with the solved puzzle, sync with server and returns
-  /// the next puzzle with the glicko rating if available.
+  /// the next puzzle with the rating of the user if available.
   ///
   /// This future should never fail on network errors.
   Future<PuzzleContext?> solve({
     required UserId? userId,
     required PuzzleSolution solution,
     required Puzzle puzzle,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
+    PuzzleThemeKey angle = PuzzleThemeKey.mix,
   }) async {
     puzzleStorage.save(puzzle: puzzle);
     const emptyBatch = PuzzleBatch(solved: IListConst([]), unsolved: IListConst([]));
@@ -129,14 +127,14 @@ class PuzzleService(
   /// Clears the current puzzle batch, fetches a new one and returns the next puzzle.
   Future<PuzzleContext?> resetBatch({
     required UserId? userId,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
+    PuzzleThemeKey angle = PuzzleThemeKey.mix,
   }) async {
     await batchStorage.delete(userId: userId, angle: angle);
     return await nextPuzzle(userId: userId, angle: angle);
   }
 
   /// Deletes the puzzle batch of [angle] from the local storage.
-  Future<void> deleteBatch({required UserId? userId, required PuzzleAngle angle}) async {
+  Future<void> deleteBatch({required UserId? userId, required PuzzleThemeKey angle}) async {
     await batchStorage.delete(userId: userId, angle: angle);
   }
 
@@ -148,9 +146,9 @@ class PuzzleService(
   ///
   /// This method should never fail, as if the network is down it will fallback
   /// to the local database.
-  FutureResult<(PuzzleBatch?, PuzzleGlicko?, IList<PuzzleRound>?)> _syncAndLoadData(
+  FutureResult<(PuzzleBatch?, PuzzleUserRating?, IList<PuzzleRound>?)> _syncAndLoadData(
     UserId? userId,
-    PuzzleAngle angle,
+    PuzzleThemeKey angle,
   ) async {
     final data = await batchStorage.fetch(userId: userId, angle: angle);
 
@@ -177,7 +175,7 @@ class PuzzleService(
     }
 
     if (deficit > 0 || solved.isNotEmpty) {
-      _log.fine('Will sync puzzles with lichess (deficit: $deficit, solved: ${solved.length})');
+      _log.fine('Will sync puzzles with the server (deficit: $deficit, solved: ${solved.length})');
 
       final difficulty = _ref.read(puzzlePreferencesProvider).difficulty;
 
@@ -197,9 +195,15 @@ class PuzzleService(
             (value) => Result.value((
               PuzzleBatch(
                 solved: isSolving ? unsentSolved : IList(const []),
-                unsolved: IList([...unsolved, ...value.puzzles]),
+                // The server does not know which puzzles are already in the queue.
+                unsolved: IList([
+                  ...unsolved,
+                  ...value.puzzles.where(
+                    (p) => !unsolved.any((other) => other.puzzle.id == p.puzzle.id),
+                  ),
+                ]),
               ),
-              value.glicko,
+              value.userRating,
               value.rounds,
               true, // should save the batch
             )),
@@ -215,11 +219,11 @@ class PuzzleService(
             },
           )
           .flatMap((tuple) async {
-            final (newBatch, glicko, rounds, shouldSave) = tuple;
+            final (newBatch, userRating, rounds, shouldSave) = tuple;
             if (newBatch != null && shouldSave) {
               await batchStorage.save(userId: userId, angle: angle, data: newBatch);
             }
-            return Result.value((newBatch, glicko, rounds));
+            return Result.value((newBatch, userRating, rounds));
           });
     }
 

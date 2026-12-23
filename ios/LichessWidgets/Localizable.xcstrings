@@ -30,322 +30,10 @@
     "Broadcasts" : {
       "extractionState" : "manual",
       "localizations" : {
-        "af" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uitsendings"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "البثوث"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yayım"
-          }
-        },
-        "be" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Трансляцыі"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Излъчвания"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সম্প্রচার"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emitovanja"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Retransmissions"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vysílání"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Udsendelser"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Übertragungen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Μεταδόσεις"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Broadcasts"
-          }
-        },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Elsendoj"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emisiones"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Otseülekanded"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emanaldiak"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "پخش همگانی"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lähetykset"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Diffusions"
-          }
-        },
-        "gl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emisións en directo"
-          }
-        },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Überträgige"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הקרנות"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "प्रसारण"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prijenosi"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Versenyközvetítések"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Հեռարձակումներ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siaran"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dirette"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "イベント中継"
-          }
-        },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Көрсетілімдер"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "방송"
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transliacijos"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raidījumi"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Емитувања"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Overføringer"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uitzendingen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transmisje"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transmissões"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transmissões"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transmisiuni"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Трансляции"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vysielanie"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prenosi"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Transmetime"
-          }
-        },
-        "sr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Преноси"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sändningar"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Canlı Turnuvalar"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Трансляції"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Translyatsiyalar"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Các phát sóng"
-          }
-        },
-        "zh" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "转播"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "比賽直播"
           }
         }
       }
@@ -359,238 +47,10 @@
     "Community" : {
       "extractionState" : "manual",
       "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "المجتمع"
-          }
-        },
-        "be" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Супольнасць"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Общност"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zajednica"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comunitat"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Komunita"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fællesskab"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemeinschaft"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Κοινότητα"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Community"
-          }
-        },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Komunumo"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comunidad"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Komunitatea"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "همدارگان"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yhteisön blogit"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Communauté"
-          }
-        },
-        "gl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comunidade"
-          }
-        },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "G'meinschaft"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Közösség"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comunità"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "コミュニティ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "커뮤니티"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fellesskap"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemeenschap"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Społeczność"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comunidade"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comunidade"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Comunitate"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сообщество"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Komunita"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Skupnost"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bashkësi"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gemenskap"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Topluluk"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Спільнота"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hamjamiyat"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cộng đồng"
-          }
-        },
-        "zh" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "社区"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "社群"
           }
         }
       }
@@ -604,82 +64,28 @@
     "Daily Puzzle" : {
       "extractionState" : "manual",
       "localizations" : {
-        "af" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daaglikse Raaisel"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اللغز اليومي"
-          }
-        },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Штодзённыя задачы"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Задача на деня"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "দৈনিক ধাঁধা"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Problem dana"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Problema del dia"
+            "value" : "Задача дня"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Denní úloha"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Daglig taktikopgave"
+            "value" : "Puzzle dne"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Taktikaufgabe des Tages"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Τακτικό της ημέρας"
+            "value" : "Aufgabe des Tages"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Daily Puzzle"
-          }
-        },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taga puzlo"
+            "value" : "Puzzle of the day"
           }
         },
         "es" : {
@@ -688,28 +94,10 @@
             "value" : "Ejercicio del día"
           }
         },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Päeva pusle"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eguneroko ariketa"
-          }
-        },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "معمای روزانه"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Päivän tehtävä"
+            "value" : "مسئله روز"
           }
         },
         "fr" : {
@@ -724,52 +112,22 @@
             "value" : "Crebacabezas do día"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Täglichi Ufgab"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "החידה היומית"
-          }
-        },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "दैनिक पहेली"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dnevna zagonetka"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Napi feladvány"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ամենօրյա Խնդիր"
+            "value" : "दिन की पहेली"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Teka-teki harian"
+            "value" : "Teka-teki hari ini"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tattica di oggi"
+            "value" : "Problema del giorno"
           }
         },
         "ja" : {
@@ -778,28 +136,10 @@
             "value" : "本日の問題"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Күнделікті жұмбақ"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "일일 퍼즐"
-          }
-        },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dienos Galvosūkis"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Šodienas uzdevums"
+            "value" : "Dienos užduotis"
           }
         },
         "nb" : {
@@ -808,34 +148,16 @@
             "value" : "Dagens nøtt"
           }
         },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dagelijkse Puzzel"
-          }
-        },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Zadanie dnia"
           }
         },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Problema diário"
-          }
-        },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Problema diário"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Puzzle Zilnic"
+            "value" : "Problema do dia"
           }
         },
         "ru" : {
@@ -844,58 +166,34 @@
             "value" : "Задача дня"
           }
         },
-        "sk" : {
+        "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Úloha na tento deň"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uganka dneva"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dagens problem"
+            "value" : "ปริศนาประจำวัน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Günlük Bulmaca"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Щоденна задача"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kun masalasi"
+            "value" : "Günün bulmacası"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Câu đố Hàng ngày"
+            "value" : "Câu đố của ngày"
           }
         },
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每日棋谜"
+            "value" : "每日一题"
           }
         },
         "zh-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "每日謎題"
+            "value" : "每日一題"
           }
         }
       }
@@ -915,34 +213,10 @@
             "value" : "هزيمة"
           }
         },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Məğlubiyyət"
-          }
-        },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Параза"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Загуба"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "হার"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poraz"
           }
         },
         "ca" : {
@@ -981,34 +255,16 @@
             "value" : "Defeat"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Malvenko"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Derrota"
           }
         },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kaotus"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porrota"
-          }
-        },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "شکست"
+            "value" : "شکست!"
           }
         },
         "fi" : {
@@ -1029,12 +285,6 @@
             "value" : "Derrota"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Niderlag"
-          }
-        },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1047,22 +297,10 @@
             "value" : "हार"
           }
         },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poraz"
-          }
-        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vereség"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Պարտություն"
           }
         },
         "id" : {
@@ -1083,12 +321,6 @@
             "value" : "負け"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Жеңіліс"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1099,18 +331,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pralaimėjimas"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaudējums"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Пораз"
           }
         },
         "nb" : {
@@ -1155,24 +375,6 @@
             "value" : "Поражение"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Porážka"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Poraz"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Humbje"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1183,6 +385,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Förlust"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ปราชัย"
           }
         },
         "tr" : {
@@ -1197,12 +405,6 @@
             "value" : "Поразка"
           }
         },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mağlubiyat"
-          }
-        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1212,7 +414,7 @@
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "负局"
+            "value" : "败"
           }
         },
         "zh-TW" : {
@@ -1238,34 +440,10 @@
             "value" : "تعادل"
           }
         },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Heç-heçə"
-          }
-        },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Нічыя"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Реми"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সমান"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remi"
           }
         },
         "ca" : {
@@ -1304,28 +482,10 @@
             "value" : "Draw"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Egalvenko"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tablas"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Viik"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Berdinketa"
           }
         },
         "fa" : {
@@ -1352,12 +512,6 @@
             "value" : "Táboas"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remis"
-          }
-        },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1367,25 +521,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खेल बराबरी पे समाप्त"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remi"
+            "value" : "ड्रा"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Döntetlen"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ոչ-ոքի"
           }
         },
         "id" : {
@@ -1406,12 +548,6 @@
             "value" : "引き分け"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Тепе-теңдік"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1422,18 +558,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Lygiosios"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Neizšķirts"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Реми"
           }
         },
         "nb" : {
@@ -1478,24 +602,6 @@
             "value" : "Ничья"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remíza"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Remi"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Barazim"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1506,6 +612,18 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Remi"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เสมอ"
+          }
+        },
+        "tl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tabla"
           }
         },
         "tr" : {
@@ -1520,12 +638,6 @@
             "value" : "Нічия"
           }
         },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Durang"
-          }
-        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1535,7 +647,7 @@
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "平局"
+            "value" : "和棋"
           }
         },
         "zh-TW" : {
@@ -1564,34 +676,10 @@
             "value" : "اللعبة ألغيت"
           }
         },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oyun ləğv olundu"
-          }
-        },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Гульня скасавана"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Играта е отменена"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "খেলা বন্ধ করা হয়েছে"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partija otkazana"
           }
         },
         "ca" : {
@@ -1621,7 +709,7 @@
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η παρτίδα ματαιώθηκε"
+            "value" : "Παιχνίδι εγκατελήφθη"
           }
         },
         "en" : {
@@ -1630,34 +718,16 @@
             "value" : "Game aborted"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ludo estis ĉesigita"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partida cancelada"
           }
         },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mäng katkestatud"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Geldiarazitako partida"
-          }
-        },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بازی لغوید"
+            "value" : "بازی لغو شد"
           }
         },
         "fi" : {
@@ -1678,16 +748,10 @@
             "value" : "Partida abortada"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schpil abbroche"
-          }
-        },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשחק בוטל"
+            "value" : "משחק בוטל"
           }
         },
         "hi" : {
@@ -1696,22 +760,10 @@
             "value" : "खेल रद्द किया गया"
           }
         },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Igra prekinuta"
-          }
-        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Játszma elvetve"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Խաղը կասեցված է"
           }
         },
         "id" : {
@@ -1732,34 +784,16 @@
             "value" : "対局を中止しました"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ойын тоқтатылды"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "대국 중단됨"
+            "value" : "게임 중단됨"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partija nutraukta"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spēle atcelta"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Играта е откажана"
           }
         },
         "nb" : {
@@ -1777,7 +811,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partia została przerwana"
+            "value" : "Gra została przerwana"
           }
         },
         "pt" : {
@@ -1804,24 +838,6 @@
             "value" : "Игра отменена"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partia zrušená"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Igra je opuščena"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loja u ndërpre"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1834,6 +850,18 @@
             "value" : "Partiet avbröts"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "เกมถูกยกเลิก"
+          }
+        },
+        "tl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Itinigal ang laro"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -1843,13 +871,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Гру скасовано"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öyin bekor qilindi"
+            "value" : "Гру перервано"
           }
         },
         "vi" : {
@@ -1861,7 +883,7 @@
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "对局已终止"
+            "value" : "棋局已中止"
           }
         },
         "zh-TW" : {
@@ -1884,37 +906,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "انتهت اللعبة"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Oyun Bitdi"
+            "value" : "انتهت المباراة"
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Гульня скончана"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Край на партията"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "খেলা সমাপ্ত"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partija je gotova"
+            "value" : "Канец Гульні"
           }
         },
         "ca" : {
@@ -1938,13 +936,13 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Partie beendet"
+            "value" : "Spiel vorbei"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Τέλος παρτίδας"
+            "value" : "Τέλος παιχνιδιού"
           }
         },
         "en" : {
@@ -1953,28 +951,10 @@
             "value" : "Game Over"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ludo finiĝis"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Fin de la partida"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mäng läbi"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Partida amaitu da"
           }
         },
         "fa" : {
@@ -2001,40 +981,22 @@
             "value" : "Partida rematada"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Schpil verbi"
-          }
-        },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "המשחק הסתיים"
+            "value" : "המשחק נגמר"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "खेल समाप्त"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Igra gotova"
+            "value" : "खेल ख़त्म"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Játszma vége"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Խաղն ավարտված է"
           }
         },
         "id" : {
@@ -2055,34 +1017,16 @@
             "value" : "終局"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ойын аяқталды"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "대국 종료"
+            "value" : "게임 종료"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partija baigta"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Spēle galā"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Крај на играта"
           }
         },
         "nb" : {
@@ -2127,34 +1071,28 @@
             "value" : "Партия окончена"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Koniec partie"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konec igre"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Loja mbaroi"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Партија Завршена"
+            "value" : "Крај партије"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Partiet är slut"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "จบเกม"
+          }
+        },
+        "tl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tapos"
           }
         },
         "tr" : {
@@ -2166,13 +1104,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Гру завершено"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öyin tugadi"
+            "value" : "Кінець гри"
           }
         },
         "vi" : {
@@ -2184,7 +1116,7 @@
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "对局结束"
+            "value" : "棋局结束"
           }
         },
         "zh-TW" : {
@@ -2228,34 +1160,10 @@
             "value" : "إعادة الإتصال"
           }
         },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yenidən qoşulur"
-          }
-        },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перападлучэнне"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Свързване"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "পুনঃসংযোগের চেষ্টা চলছে"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ponovno spajanje"
           }
         },
         "ca" : {
@@ -2294,34 +1202,16 @@
             "value" : "Reconnecting"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rekonektante"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Reconectando"
           }
         },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Taasühendamine"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Konektatuz"
-          }
-        },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "بازاتصال..."
+            "value" : "در حال اتصال دوباره"
           }
         },
         "fi" : {
@@ -2342,12 +1232,6 @@
             "value" : "Conectando de novo"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Widerverbinde"
-          }
-        },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2357,25 +1241,13 @@
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "फिर से जुड़ने की कोशिश (रीकनेक्ट)"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ponovno spajanje"
+            "value" : "रीकनेक्ट होने"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Újrakapcsolódás"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Կապի միացում"
           }
         },
         "id" : {
@@ -2396,34 +1268,16 @@
             "value" : "再接続"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Байланыс қайта орнауда"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "연결 중"
+            "value" : "연결 재시도 중"
           }
         },
         "lt" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jungiamasi"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atjauno savienojumu"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Повторно конектирање"
           }
         },
         "nb" : {
@@ -2447,7 +1301,7 @@
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A reconectar"
+            "value" : "Reconectando"
           }
         },
         "pt-BR" : {
@@ -2468,34 +1322,22 @@
             "value" : "Переподключение"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pripájanie"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ponovno vzpostavljanje povezave"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Po rilidhet"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Поново повезујемо"
+            "value" : "Поновно повезивање"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Återansluter"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังเชื่อมต่อใหม่"
           }
         },
         "tr" : {
@@ -2507,19 +1349,13 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Повторне підключення"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qaytadan ulanmoqda"
+            "value" : "Перепідключення"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đang kết nối lại"
+            "value" : "Kết nối lại"
           }
         },
         "zh" : {
@@ -2575,34 +1411,10 @@
             "value" : "أحسنت!"
           }
         },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Qələbə"
-          }
-        },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Перамога"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Победа"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "বিজয়"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pobjeda"
           }
         },
         "ca" : {
@@ -2641,28 +1453,10 @@
             "value" : "Victory"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Venko!"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Victoria"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Võit"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Garaipena"
           }
         },
         "fa" : {
@@ -2674,7 +1468,7 @@
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Voitto"
+            "value" : "Voitit"
           }
         },
         "fr" : {
@@ -2689,40 +1483,22 @@
             "value" : "Vitoria"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sieg"
-          }
-        },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ניצחון"
+            "value" : "ניצחון!"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "जीत!"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pobjeda"
+            "value" : "जीत"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Győzelem"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Հաղթանակ"
+            "value" : "Helyes megoldás"
           }
         },
         "id" : {
@@ -2743,12 +1519,6 @@
             "value" : "勝ち"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Жеңіс"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2759,18 +1529,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Pergalė"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uzvara"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Победа"
           }
         },
         "nb" : {
@@ -2815,24 +1573,6 @@
             "value" : "Победа"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Výhra"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zmaga"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fitore"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2843,6 +1583,12 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Vinst"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ชัยชนะ"
           }
         },
         "tr" : {
@@ -2857,12 +1603,6 @@
             "value" : "Перемога"
           }
         },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ğalaba"
-          }
-        },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
@@ -2872,13 +1612,13 @@
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "胜局"
+            "value" : "胜"
           }
         },
         "zh-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "勝利"
+            "value" : "成功！"
           }
         }
       }
@@ -2895,37 +1635,13 @@
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "في انتظار المنافس"
-          }
-        },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rəqib gözlənilir"
+            "value" : "في إنتظار المنافس"
           }
         },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Чакаем апанента"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Изчакване на противник"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "প্রতিপক্ষের জন্য অপেক্ষারত"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čekanje na protivnika"
+            "value" : "Чаканне ворага"
           }
         },
         "ca" : {
@@ -2964,34 +1680,16 @@
             "value" : "Waiting for opponent"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Atendante kontraŭulon"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Esperando al oponente"
           }
         },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ootan vastast"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aurkariaren zain"
-          }
-        },
         "fa" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "در انتظار حریف"
+            "value" : "انتطار برای حریف"
           }
         },
         "fi" : {
@@ -3003,19 +1701,13 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En attente de votre adversaire"
+            "value" : "En attente d'un adversaire"
           }
         },
         "gl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Agardando polo rival"
-          }
-        },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uf de/d'Gägner*i warte"
+            "value" : "Agardando un rival"
           }
         },
         "he" : {
@@ -3030,22 +1722,10 @@
             "value" : "आप प्रतिद्वंदी की प्रतीक्षा कर रहे हैं"
           }
         },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čekam protivnika"
-          }
-        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Várakozás az ellenfélre"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Սպասում եմ հակառակորդին"
           }
         },
         "id" : {
@@ -3066,12 +1746,6 @@
             "value" : "相手を待っています"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Қарсыласты тосып тұрмыз"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3082,18 +1756,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Laukiama varžovo"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gaidām pretinieku"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Се чека противникот"
           }
         },
         "nb" : {
@@ -3111,13 +1773,13 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oczekiwanie na ruch przeciwnika"
+            "value" : "Oczekiwanie na przeciwnika"
           }
         },
         "pt" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aguardando oponente"
+            "value" : "Aguardando pelo adversário"
           }
         },
         "pt-BR" : {
@@ -3138,24 +1800,6 @@
             "value" : "Ожидание соперника"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čaká sa na súpera"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Čakam nasprotnika"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Në pritje të kundërshtarit"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3168,6 +1812,18 @@
             "value" : "Väntar på motståndare"
           }
         },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "กำลังรอคู่แข่ง"
+          }
+        },
+        "tl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Naghihintay ng Kalaban"
+          }
+        },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3177,13 +1833,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Очікування на суперника"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raqib kutilmoqda"
+            "value" : "Очік на противника"
           }
         },
         "vi" : {
@@ -3195,13 +1845,13 @@
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在等待对手"
+            "value" : "等待对手"
           }
         },
         "zh-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "正在等待對手"
+            "value" : "等待對手"
           }
         }
       }
@@ -3209,292 +1859,10 @@
     "xBlog %@" : {
       "extractionState" : "manual",
       "localizations" : {
-        "af" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ se webjoernaal"
-          }
-        },
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مدونة %@"
-          }
-        },
-        "be" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блог %@"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блогът на %@"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog korisnika %@"
-          }
-        },
-        "ca" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog de %@"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog hráče %@"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog - %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog von %@"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ιστολόγιο του χρήστη %@"
-          }
-        },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@'s Blog"
-          }
-        },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blogo de %@"
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog de %@"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kasutaja %@ blogi"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ erabiltzailearen Bloga"
-          }
-        },
-        "fa" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "وبنوشتِ %@"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Käyttäjän %@ blogi"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blogue de %@"
-          }
-        },
-        "gl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O Blog de %@"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הבלוג של %@"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ का ब्लॉग"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog korisnika %@"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ blogja"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@-ի բլոգ"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog dari %@"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog di %@"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ のブログ"
-          }
-        },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ блогі"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@의 블로그"
-          }
-        },
-        "lt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ Tinklaraštis"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lietotāja %@ blogs"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bloggen til %@"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog van %@"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog gracza %@"
-          }
-        },
-        "pt" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog de %@"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog do(a) %@"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog-ul lui %@"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блог %@"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blog užívateľa %@"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ blog"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blogu i %@"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@s blogg"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ Bloğu"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Блог %@"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@'ning blogi"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bài viết của %@"
-          }
-        },
-        "zh" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ 的博客"
-          }
-        },
-        "zh-TW" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@的部落格"
           }
         }
       }
@@ -3520,34 +1888,10 @@
             "value" : "دورك"
           }
         },
-        "az" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sizin növbənizdir"
-          }
-        },
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваша чарга"
-          }
-        },
-        "bg" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Вашият ход"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনার চাল"
-          }
-        },
-        "bs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vi ste na potezu"
+            "value" : "Ваш ход"
           }
         },
         "ca" : {
@@ -3586,28 +1930,10 @@
             "value" : "Your turn"
           }
         },
-        "eo" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Via vico"
-          }
-        },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Tu turno"
-          }
-        },
-        "et" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sinu käik"
-          }
-        },
-        "eu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zure txanda"
           }
         },
         "fa" : {
@@ -3634,12 +1960,6 @@
             "value" : "A túa quenda"
           }
         },
-        "gsw" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Du bisch dra"
-          }
-        },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3652,22 +1972,10 @@
             "value" : "आपकी चाल"
           }
         },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tvoj potez"
-          }
-        },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Te következel"
-          }
-        },
-        "hy" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ձեր հերթն է"
           }
         },
         "id" : {
@@ -3688,12 +1996,6 @@
             "value" : "あなたの手番です"
           }
         },
-        "kk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Сіз жүресіз"
-          }
-        },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
@@ -3704,18 +2006,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Jūsų ėjimas"
-          }
-        },
-        "lv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jūsu gājiens"
-          }
-        },
-        "mk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ти си на ред"
           }
         },
         "nb" : {
@@ -3751,7 +2041,7 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Rândul tău"
+            "value" : "Rândul dvs."
           }
         },
         "ru" : {
@@ -3760,34 +2050,22 @@
             "value" : "Ваш ход"
           }
         },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ste na ťahu"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ti si na potezi"
-          }
-        },
-        "sq" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Radha juaj"
-          }
-        },
         "sr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Твој потез"
+            "value" : "Ваш потез"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "Din tur"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ตาคุณ"
           }
         },
         "tr" : {
@@ -3799,13 +2077,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ваш хід"
-          }
-        },
-        "uz" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Siz yurasiz"
+            "value" : "Твій хід"
           }
         },
         "vi" : {
@@ -3817,13 +2089,13 @@
         "zh" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "轮到您走棋"
+            "value" : "你的回合"
           }
         },
         "zh-TW" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "該您走"
+            "value" : "輪到您了"
           }
         }
       }

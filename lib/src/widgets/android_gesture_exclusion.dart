@@ -1,14 +1,15 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 Future<bool>? _isSupportedFuture;
 bool? _debugIsSupported;
@@ -151,9 +152,11 @@ class const _ImmersiveModeScope({required final bool isImmersiveMode, required s
 ///
 /// The excluded squares are updated whenever the board [controller] changes.
 class const AndroidBoardGesturesExclusion({
-  required final ChessboardController controller,
+  required final ShogiboardController controller,
   required final Side orientation,
-  required final double size,
+
+  /// Where the board and the hands are in this widget.
+  required final BoardLayout layout,
   required final Widget child,
   super.key,
 }) extends StatefulWidget {
@@ -246,20 +249,26 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
     }
 
     final origin = box.localToGlobal(Offset.zero);
-    final squareSize = widget.size / 8;
+    final layout = widget.layout;
     final rects = !widget.controller.interactive
         ? const <Rect>[]
-        : _isImmersiveMode
-        ? _edgeColumnRects(squareSize)
-        : _draggableEdgeSquareRects(squareSize);
+        : [
+            if (_isImmersiveMode)
+              ..._edgeColumnRects(layout)
+            else
+              ..._draggableEdgeSquareRects(layout),
+            ..._draggableHandRects(layout),
+          ];
     // The board is usually inset from the screen edges by a small margin, where a navigation
-    // gesture meant for the board would start: the rects of the edge columns extend to the edges.
+    // gesture meant for the board would start: the rects at the edges of the board and the hands
+    // extend to the edges of the screen.
+    final threshold = layout.squareWidth / 2;
     _boardsExcludedRects.set(this, [
       for (final rect in rects)
         Rect.fromLTRB(
-          (rect.left < squareSize / 2 ? 0.0 : origin.dx + rect.left) * _devicePixelRatio,
+          (rect.left < threshold ? 0.0 : origin.dx + rect.left) * _devicePixelRatio,
           (origin.dy + rect.top) * _devicePixelRatio,
-          (rect.right > widget.size - squareSize / 2 ? _screenWidth : origin.dx + rect.right) *
+          (rect.right > layout.size.width - threshold ? _screenWidth : origin.dx + rect.right) *
               _devicePixelRatio,
           (origin.dy + rect.bottom) * _devicePixelRatio,
         ),
@@ -267,46 +276,51 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
   }
 
   /// The left and right columns of the board, from slightly above it.
-  List<Rect> _edgeColumnRects(double squareSize) {
+  List<Rect> _edgeColumnRects(BoardLayout layout) {
     const verticalThreshold = 10.0;
+    final BoardLayout(:boardRect, :squareWidth) = layout;
+    final top = boardRect.top - verticalThreshold;
     return [
-      Rect.fromLTWH(0, -verticalThreshold, squareSize, widget.size + verticalThreshold),
-      Rect.fromLTWH(
-        widget.size - squareSize,
-        -verticalThreshold,
-        squareSize,
-        widget.size + verticalThreshold,
-      ),
+      Rect.fromLTRB(boardRect.left, top, boardRect.left + squareWidth, boardRect.bottom),
+      Rect.fromLTRB(boardRect.right - squareWidth, top, boardRect.right, boardRect.bottom),
     ];
   }
 
+  bool _isDraggable(Side side) => switch (widget.controller.game.playerSide) {
+    PlayerSide.none => false,
+    PlayerSide.both => true,
+    PlayerSide.sente => side == Side.sente,
+    PlayerSide.gote => side == Side.gote,
+  };
+
   /// The squares of the left and right columns of the board that hold a piece the user can drag.
-  List<Rect> _draggableEdgeSquareRects(double squareSize) {
-    final playerSide = widget.controller.game.playerSide;
-    bool isDraggable(Piece piece) => switch (playerSide) {
-      PlayerSide.none => false,
-      PlayerSide.both => true,
-      PlayerSide.white => piece.color == Side.white,
-      PlayerSide.black => piece.color == Side.black,
-    };
+  List<Rect> _draggableEdgeSquareRects(BoardLayout layout) {
+    final geometry = ShogiboardGeometry.fromRule(
+      layout.rule,
+      width: layout.boardWidth - 2 * layout.borderWidth,
+      orientation: widget.orientation,
+    );
+    final origin = layout.boardRect.topLeft + Offset(layout.borderWidth, layout.borderWidth);
 
     return [
       for (final MapEntry(key: square, value: piece) in widget.controller.pieces.entries)
-        if (isDraggable(piece))
-          if (_squareColumn(square) case final column when column == 0 || column == 7)
-            Rect.fromLTWH(
-              column * squareSize,
-              _squareRow(square) * squareSize,
-              squareSize,
-              squareSize,
-            ),
+        if (_isDraggable(piece.side))
+          if (geometry.columnOf(square) case final column
+              when column == 0 || column == geometry.files - 1)
+            geometry.squareRect(square).shift(origin),
     ];
   }
 
-  int _squareColumn(Square square) =>
-      widget.orientation == Side.white ? square.file : 7 - square.file;
-
-  int _squareRow(Square square) => widget.orientation == Side.white ? 7 - square.rank : square.rank;
+  /// The end of each hand that is at the edge of the board, if the user can drop its pieces.
+  List<Rect> _draggableHandRects(BoardLayout layout) {
+    if (layout.placement == .none) return const [];
+    final hands = readHandsSfen(layout.rule, widget.controller.sfen);
+    return [
+      for (final side in Side.values)
+        if (_isDraggable(side) && hands.side(side).nonEmpty)
+          if (side == widget.orientation) layout.playerHandRect else layout.opponentHandRect,
+    ];
+  }
 
   @override
   Widget build(BuildContext context) => FocusDetector(

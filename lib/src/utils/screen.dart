@@ -1,16 +1,22 @@
 import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/widgets/pockets.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// Returns the estimated height of what is left after removing the height of the board from the screen.
+/// Returns the estimated height of what is left after removing the height of the board and its hands
+/// from the screen.
 double estimateHeightMinusBoard(MediaQueryData mediaQuery) {
   final size = mediaQuery.size;
   final viewPadding = mediaQuery.viewPadding;
-  final boardSize = size.width;
-  return size.height - viewPadding.vertical - boardSize - kToolbarHeight - kBottomBarHeight;
+  final boardHeight = BoardLayout.fit(
+    maxWidth: size.width,
+    maxHeight: double.infinity,
+    placement: .aboveAndBelow,
+  ).size.height;
+  return size.height - viewPadding.vertical - boardHeight - kToolbarHeight - kBottomBarHeight;
 }
 
-/// Returns the estimated height of what is left after removing the height of the board from the screen.
+/// Returns the estimated height of what is left after removing the height of the board and its hands
+/// from the screen.
 ///
 /// This function uses the top-level MediaQuery to ensure that computed height is consistent regardless of the context used.
 double estimateHeightMinusBoardFromContext(BuildContext context) {
@@ -42,14 +48,6 @@ ScreenType getScreenType(BuildContext context) {
 /// Returns true if the device form factor is at least as large as a tablet
 bool isTabletOrLarger(BuildContext context) {
   return getScreenType(context) >= ScreenType.tablet;
-}
-
-/// How big a square in the [PocketsMenu] should be, based on the size of the board and whether the device is a tablet.
-double pocketSquareSize({required double boardSize, required bool isTablet}) {
-  final squareSize = boardSize / 8;
-  // On tablets, displaying the pockets at the same size as regular pieces
-  // can lead to overflows and looks weird, so reduce the size a bit.
-  return isTablet ? 0.7 * squareSize : squareSize;
 }
 
 enum ScreenType() {

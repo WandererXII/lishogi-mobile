@@ -144,7 +144,7 @@ class _AppLogSettingsScreenState() extends ConsumerState<AppLogSettingsScreen> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text(context.l10n.nothingToSeeHere),
+              Text(context.l10n.mobileNothingToSeeHere),
               TextButton(onPressed: _onRefresh, child: const Text('Tap to refresh')),
             ],
           ),

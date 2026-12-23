@@ -2,26 +2,35 @@ import 'dart:async';
 import 'dart:core';
 import 'dart:math' as math;
 
-import 'package:async/async.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
+import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/storm.dart';
+import 'package:lichess_mobile/src/model/puzzle/storm_signer.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
-import 'package:result_extensions/result_extensions.dart';
+import 'package:logging/logging.dart';
 
 part 'storm_controller.freezed.dart';
 
 const malus = Duration(seconds: 10);
 const moveDelay = Duration(milliseconds: 200);
 const startTime = Duration(minutes: 3);
+
+/// How long after the puzzles are loaded the run is signed, as on the website.
+const kStormSignDelay = Duration(seconds: 40);
+
+/// How long the end of a run waits for a signature that is on its way.
+const _kSignatureWait = Duration(seconds: 3);
+
+final _logger = Logger('StormController');
 
 typedef StormControllerParams = (IList<LitePuzzle> puzzles, DateTime timestamp);
 
@@ -32,31 +41,35 @@ final stormControllerProvider = NotifierProvider.autoDispose
     );
 
 class StormController(final StormControllerParams params) extends Notifier<StormState> {
-  Timer? _firstMoveTimer;
-
   IList<LitePuzzle> get _puzzles => params.$1;
+
+  Timer? _signTimer;
+  Future<String?>? _signature;
 
   @override
   StormState build() {
-    final pov = Chess.fromSetup(Setup.parseFen(_puzzles.first.fen));
+    final position = _puzzles.first.position;
     final clock = StormClock();
 
-    ref.onDispose(() {
-      _firstMoveTimer?.cancel();
-      clock.dispose();
-    });
+    ref.onDispose(clock.dispose);
+
+    // The server only gives a key to the users who are signed in.
+    final key = ref.read(stormProvider).value?.key;
+    if (key != null) {
+      _signTimer = Timer(kStormSignDelay, () => _signature = _sign(key));
+      ref.onDispose(() => _signTimer?.cancel());
+    }
 
     final newState = StormState(
-      firstMovePlayed: false,
       mode: StormMode.initial,
       puzzleIndex: 0,
       puzzle: _puzzles.first,
       moves: 0,
       errors: 0,
       history: const IList.empty(),
-      position: pov,
-      pov: pov.turn.opposite,
-      moveIndex: -1,
+      position: position,
+      pov: position.turn,
+      moveIndex: 0,
       numSolved: 0,
       clock: clock,
       combo: const StormCombo(current: 0, best: 0),
@@ -64,16 +77,6 @@ class StormController(final StormControllerParams params) extends Notifier<Storm
       lastSolvedTime: null,
     );
 
-    _firstMoveTimer = Timer(
-      const Duration(seconds: 1),
-      () => _addMove(
-        newState.expectedMove!,
-        ComboState.noChange,
-        runStarted: false,
-        userMove: false,
-        isFirstMove: true,
-      ),
-    );
     newState.clock.timeStream.listen((e) {
       if (e.$1 == Duration.zero && clock.endAt == null) {
         end();
@@ -82,7 +85,7 @@ class StormController(final StormControllerParams params) extends Notifier<Storm
     return newState;
   }
 
-  Future<void> onUserMove(Move move) async {
+  Future<void> onUserMove(MoveOrDrop move) async {
     if (state.clock.endAt != null) return;
     state.clock.start();
 
@@ -90,28 +93,33 @@ class StormController(final StormControllerParams params) extends Notifier<Storm
     final expected = state.expectedMove;
     _addMove(move, ComboState.noChange, runStarted: true, userMove: true);
     state = state.copyWith(moves: state.moves + 1);
-    if (state.position.isGameOver ||
-        (expected != null && before.normalizeMove(move) == before.normalizeMove(expected))) {
+    final isWon = isPuzzleWin(state.position);
+    if (isWon || (expected != null && isSamePuzzleMove(before, move, expected))) {
       final bonus = state.combo.bonus(getNext: true);
       if (bonus != null) {
         state.clock.addTime(bonus);
       }
-      if (state.position.isGameOver || state.isOver) {
+      if (isWon || state.isOver) {
+        _pushToHistory(success: true);
         if (!_isNextPuzzleAvailable()) {
-          state.clock.sendEnd();
+          state = state.copyWith(
+            numSolved: state.numSolved + 1,
+            combo: state.combo.apply(.increase),
+          );
+          _finish();
           return;
         }
         ref.read(soundServiceProvider).play(Sound.confirmation);
-        _pushToHistory(success: true);
-        await _loadNextPuzzle(true, ComboState.increase);
+        _loadNextPuzzle(true, ComboState.increase);
         return;
       }
 
       await Future<void>.delayed(moveDelay);
+      if (!ref.mounted || state.clock.endAt != null) return;
       _addMove(state.expectedMove!, ComboState.increase, runStarted: true, userMove: false);
     } else {
       state = state.copyWith(errors: state.errors + 1);
-      ref.read(soundServiceProvider).play(Sound.error);
+      ref.read(soundServiceProvider).play(Sound.stormWrong);
       HapticFeedback.heavyImpact();
       state.clock.subtractTime(malus);
       if (state.clock.flag() || !_isNextPuzzleAvailable()) {
@@ -119,103 +127,96 @@ class StormController(final StormControllerParams params) extends Notifier<Storm
         return;
       }
       _pushToHistory(success: false);
-      await _loadNextPuzzle(false, ComboState.reset);
+      _loadNextPuzzle(false, ComboState.reset);
     }
   }
 
-  Future<void> end() async {
-    ref.read(soundServiceProvider).play(Sound.puzzleStormEnd);
+  /// Ends the run during a puzzle, which counts as failed.
+  Future<void> end() {
+    _pushToHistory(success: false);
+    return _finish();
+  }
+
+  Future<void> _finish() async {
+    ref.read(soundServiceProvider).play(Sound.stormEnd);
 
     state.clock.reset();
-    _pushToHistory(success: false);
 
     final stats = _getStats();
+    // Only the server knows the highscores. It refuses a run without a solved puzzle.
+    final record = stats.score > 0 && ref.read(authControllerProvider) != null
+        ? await _record(stats)
+        : null;
+    if (!ref.mounted) return;
 
-    final authUser = ref.read(authControllerProvider);
-    if (authUser != null) {
-      final res = await Result.capture(
-        ref.read(puzzleRepositoryProvider).postStormRun(stats).timeout(const Duration(seconds: 2)),
+    state = state.copyWith(
+      stats: stats.copyWith(newHigh: record?.newHigh, saveError: record?.error),
+      mode: StormMode.ended,
+    );
+  }
+
+  Future<({StormNewHigh? newHigh, StormSaveError? error})> _record(StormRunStats stats) async {
+    try {
+      final signature = await _signature?.timeout(_kSignatureWait, onTimeout: () => null);
+      final (:isSaved, :newHigh) = await ref
+          .read(puzzleRepositoryProvider)
+          .postStormRun(stats, signature: signature)
+          .timeout(const Duration(seconds: 2));
+      return (
+        newHigh: newHigh,
+        error: isSaved
+            ? null
+            : signature == null
+            ? StormSaveError.notVerified
+            : StormSaveError.refused,
       );
-
-      final newState = state.copyWith(stats: stats, mode: StormMode.ended);
-
-      res.match(
-        onSuccess: (newHigh) {
-          if (newHigh != null) {
-            state = newState.copyWith(stats: stats.copyWith(newHigh: newHigh));
-          } else {
-            state = newState;
-          }
-        },
-        onError: (_, _) {
-          state = newState;
-        },
-      );
-    } else {
-      state = state.copyWith(stats: stats, mode: StormMode.ended);
+    } catch (e, st) {
+      _logger.warning('Could not save the run', e, st);
+      return (newHigh: null, error: StormSaveError.unknown);
     }
   }
 
-  Future<void> _loadNextPuzzle(bool result, ComboState comboChange) async {
-    int newComboCurrent;
-    switch (comboChange) {
-      case ComboState.increase:
-        newComboCurrent = state.combo.current + 1;
-      case ComboState.reset:
-        newComboCurrent = 0;
-      case ComboState.noChange:
-        newComboCurrent = state.combo.current;
+  Future<String?> _sign(String key) async {
+    try {
+      return await ref.read(stormSignerProvider).sign(key);
+    } catch (e, st) {
+      _logger.warning('Could not get the signature of the run', e, st);
+      return null;
     }
+  }
 
+  void _loadNextPuzzle(bool result, ComboState comboChange) {
     final int newPuzzleIndex = state.puzzleIndex + 1;
+    final position = _puzzles[newPuzzleIndex].position;
 
     state = state.copyWith(
       puzzleIndex: newPuzzleIndex,
       puzzle: _puzzles[newPuzzleIndex],
-      position: Chess.fromSetup(Setup.parseFen(_puzzles[newPuzzleIndex].fen)),
-      moveIndex: -1,
+      position: position,
+      pov: position.turn,
+      moveIndex: 0,
       numSolved: result ? state.numSolved + 1 : state.numSolved,
       lastSolvedTime: DateTime.now(),
-      combo: StormCombo(
-        current: newComboCurrent,
-        best: math.max(state.combo.best, state.combo.current + 1),
-      ),
+      combo: state.combo.apply(comboChange),
     );
-    await Future<void>.delayed(moveDelay);
-    _addMove(state.expectedMove!, ComboState.noChange, runStarted: true, userMove: false);
   }
 
   void _addMove(
-    Move move,
+    MoveOrDrop move,
     ComboState comboChange, {
     required bool runStarted,
     required bool userMove,
-    bool isFirstMove = false,
   }) {
-    int newComboCurrent;
-    switch (comboChange) {
-      case ComboState.increase:
-        newComboCurrent = state.combo.current + 1;
-      case ComboState.reset:
-        newComboCurrent = 0;
-      case ComboState.noChange:
-        newComboCurrent = state.combo.current;
-    }
-    final (position, san) = state.position.makeSan(move);
-    final sanMove = SanMove(san, move);
+    final (position, playedMove) = state.position.playMove(move);
     state = state.copyWith(
-      firstMovePlayed: isFirstMove || state.firstMovePlayed,
       mode: runStarted ? StormMode.running : state.mode,
       position: position,
       moveIndex: state.moveIndex + 1,
-      combo: StormCombo(
-        current: newComboCurrent,
-        best: math.max(state.combo.best, state.combo.current + 1),
-      ),
+      combo: state.combo.apply(comboChange),
     );
     Future<void>.delayed(userMove ? Duration.zero : const Duration(milliseconds: 250), () {
       if (!ref.mounted) return;
-      ref.read(moveFeedbackServiceProvider).playedMove(sanMove);
+      ref.read(moveFeedbackServiceProvider).playedMove(playedMove);
     });
   }
 
@@ -269,10 +270,10 @@ sealed class const StormState._() with _$StormState {
     /// Current puzzle being played
     required LitePuzzle puzzle,
 
-    /// Side of the run. This stays the same throughout the run
+    /// Side to play in the current puzzle
     required Side pov,
 
-    /// Index of the move based on [puzzle.solution]. For a new puzzle it is at -1
+    /// Number of moves of [puzzle.solution] already played
     required int moveIndex,
 
     /// Position of the current puzzle based on moveIndex
@@ -304,16 +305,14 @@ sealed class const StormState._() with _$StormState {
 
     /// State mode of the storm run
     required StormMode mode,
-
-    /// bool to indicate that the first move has been played
-    required bool firstMovePlayed,
   }) = _StormState;
 
-  Move? get expectedMove => Move.parse(puzzle.solution[moveIndex + 1]);
+  MoveOrDrop? get expectedMove => isOver ? null : MoveOrDrop.parse(puzzle.solution[moveIndex]);
 
-  Move? get lastMove => moveIndex == -1 ? null : Move.parse(puzzle.solution[moveIndex]);
+  MoveOrDrop? get lastMove =>
+      moveIndex == 0 ? puzzle.lastMove : MoveOrDrop.parse(puzzle.solution[moveIndex - 1]);
 
-  bool get isOver => moveIndex >= puzzle.solution.length - 1;
+  bool get isOver => moveIndex >= puzzle.solution.length;
 }
 
 enum StormMode() {
@@ -333,9 +332,6 @@ enum ComboState() {
 sealed class const StormCombo._() with _$StormCombo {
   const factory({required int current, required int best}) = _StormCombo;
 
-  /// List representing the bonus awared at each level
-  static const levelBonus = [3, 5, 6, 10];
-
   /// List of pair of level and the bonus
   static const levelsAndBonus = [
     (level: 0, bonus: 0),
@@ -344,6 +340,19 @@ sealed class const StormCombo._() with _$StormCombo {
     (level: 20, bonus: 7),
     (level: 30, bonus: 10),
   ];
+
+  /// The bonus awarded at each level
+  static final levelBonus = [for (final level in levelsAndBonus.skip(1)) level.bonus];
+
+  /// The combo after a move.
+  StormCombo apply(ComboState change) {
+    final next = switch (change) {
+      .increase => current + 1,
+      .reset => 0,
+      .noChange => current,
+    };
+    return StormCombo(current: next, best: math.max(best, next));
+  }
 
   int currentLevel() {
     final lvl = levelsAndBonus.indexWhere((element) => element.level > current);

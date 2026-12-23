@@ -1,10 +1,8 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
-import 'package:lichess_mobile/src/model/broadcast/broadcast.dart';
-import 'package:lichess_mobile/src/model/broadcast/broadcast_providers.dart';
 import 'package:lichess_mobile/src/model/tv/featured_player.dart';
 import 'package:lichess_mobile/src/model/tv/tv_channel.dart';
 import 'package:lichess_mobile/src/model/tv/tv_game.dart';
@@ -15,13 +13,9 @@ import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
-import 'package:lichess_mobile/src/utils/image.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_calendar_screen.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_carousel.dart';
-import 'package:lichess_mobile/src/view/broadcast/broadcast_list_screen.dart';
 import 'package:lichess_mobile/src/view/watch/live_tv_channels_screen.dart';
 import 'package:lichess_mobile/src/view/watch/streamer_screen.dart';
 import 'package:lichess_mobile/src/view/watch/tv_screen.dart';
@@ -45,11 +39,11 @@ final featuredChannelsProvider = FutureProvider.autoDispose<IList<TvGameSnapshot
         (entry) => TvGameSnapshot(
           channel: entry.key,
           id: entry.value!.id,
-          orientation: entry.value!.side ?? Side.white,
+          orientation: entry.value!.side ?? Side.sente,
           player: FeaturedPlayer(
             name: entry.value!.user.name,
             title: entry.value!.user.title,
-            side: entry.value!.side ?? Side.white,
+            side: entry.value!.side ?? Side.sente,
             rating: entry.value!.rating,
           ),
         ),
@@ -96,27 +90,23 @@ class _WatchScreenState() extends ConsumerState<WatchTabScreen> {
             actions: const [AccountMenuButton()],
           ),
           body: switch (connectionStatus) {
-            LichessConnectionStatus.online => OrientationBuilder(
-              builder: (context, orientation) {
-                return HapticRefreshIndicator(
-                  key: _androidRefreshKey,
-                  onRefresh: _refreshData,
-                  child: _Body(orientation),
-                );
-              },
+            LichessConnectionStatus.online => HapticRefreshIndicator(
+              key: _androidRefreshKey,
+              onRefresh: _refreshData,
+              child: const _Body(),
             ),
             // Pulling to refresh is not gated on the connectivity status: the device may be marked
             // offline while its network is back, and the responses to these requests are what tell
             // the connectivity check to run again.
             LichessConnectionStatus.networkDown => HapticRefreshIndicator(
               onRefresh: _refreshData,
-              child: const CustomScrollView(
-                physics: AlwaysScrollableScrollPhysics(),
+              child: CustomScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
                   SliverFillRemaining(
                     hasScrollBody: false,
                     child: Center(
-                      child: Text('No internet connection.', style: Styles.noResultTextStyle),
+                      child: Text(context.l10n.mobileNoInternet, style: Styles.noResultTextStyle),
                     ),
                   ),
                 ],
@@ -145,38 +135,9 @@ class _WatchScreenState() extends ConsumerState<WatchTabScreen> {
   }
 }
 
-class const _Body(final Orientation orientation) extends ConsumerStatefulWidget {
+class const _Body() extends ConsumerWidget {
   @override
-  ConsumerState<_Body> createState() => _BodyState();
-}
-
-class _BodyState() extends ConsumerState<_Body> {
-  ImageColorWorker? _worker;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadImageWorker();
-  }
-
-  @override
-  void dispose() {
-    _worker?.close();
-    super.dispose();
-  }
-
-  Future<void> _loadImageWorker() async {
-    final worker = await ref.read(imageWorkerFactoryProvider).spawn();
-    if (mounted) {
-      setState(() {
-        _worker = worker;
-      });
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final broadcastList = ref.watch(broadcastsPaginatorProvider);
+  Widget build(BuildContext context, WidgetRef ref) {
     final featuredChannels = ref.watch(featuredChannelsProvider);
     final isKidMode = ref.watch(kidModeProvider).value ?? false;
     final streamers = isKidMode
@@ -185,8 +146,6 @@ class _BodyState() extends ConsumerState<_Body> {
     final isTablet = isTabletOrLarger(context);
 
     final content = [
-      if (_worker != null) _BroadcastWidget(broadcastList, _worker!),
-      const _BroadcastCalendarCard(),
       if (isTablet)
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -208,7 +167,6 @@ class _BodyState() extends ConsumerState<_Body> {
 Future<void> _doRefreshDataForRef(WidgetRef ref) async {
   try {
     await Future.wait([
-      ref.refresh(broadcastsPaginatorProvider.future),
       ref.refresh(featuredChannelsProvider.future),
       if (!(ref.read(kidModeProvider).value ?? false)) ref.refresh(liveStreamersProvider.future),
     ]);
@@ -219,92 +177,20 @@ Future<void> _doRefreshDataForRef(WidgetRef ref) async {
   }
 }
 
-class const _BroadcastWidget(
-  final AsyncValue<BroadcastList> broadcastList,
-  final ImageColorWorker worker,
-) extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 16.0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: Styles.horizontalBodyPadding,
-            child: ListSectionHeader(
-              title: Text(context.l10n.broadcastBroadcasts),
-              onTap: () {
-                Navigator.of(context).push(BroadcastListScreen.buildRoute());
-              },
-            ),
-          ),
-          switch (broadcastList) {
-            AsyncData(:final value) => BroadcastCarousel(broadcasts: value, worker: worker),
-            AsyncError() => const Padding(
-              padding: Styles.bodySectionPadding,
-              child: Text('Could not load broadcasts'),
-            ),
-            _ => Shimmer(
-              child: ShimmerLoading(
-                isLoading: true,
-                child: BroadcastCarousel.loading(worker: worker),
-              ),
-            ),
-          },
-        ],
-      ),
-    );
-  }
-}
-
-class const _BroadcastCalendarCard() extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ListSection(
-      margin: Styles.bodySectionPadding.copyWith(top: 12.0),
-      hasLeading: true,
-      children: [
-        ListTile(
-          leading: const Icon(Icons.calendar_month),
-          trailing: Theme.of(context).platform == TargetPlatform.iOS
-              ? const CupertinoListTileChevron()
-              : null,
-          title: Text(context.l10n.broadcastBroadcastCalendar),
-          onTap: () => Navigator.of(context).push(BroadcastCalendarScreen.buildRoute()),
-        ),
-      ],
-    );
-  }
-}
-
 class const _WatchTvWidget(final AsyncValue<IList<TvGameSnapshot>> featuredChannels)
     extends ConsumerWidget {
-  static const _handsetFeaturedChannelsSet = ISetConst({
-    TvChannel.best,
-    TvChannel.bullet,
-    TvChannel.blitz,
-    TvChannel.rapid,
-    TvChannel.classical,
-  });
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final isTablet = isTabletOrLarger(context);
     return featuredChannels.when(
       data: (data) {
         if (data.isEmpty) {
           return const SizedBox.shrink();
         }
         return ListSection(
-          header: const Text('Lichess TV'),
+          header: const Text('Lishogi TV'),
           hasLeading: true,
           onHeaderTap: () => Navigator.of(context).push(LiveTvChannelsScreen.buildRoute()),
           children: data
-              .where((snapshot) {
-                if (isTablet) return true;
-                return _handsetFeaturedChannelsSet.contains(snapshot.channel);
-              })
               .map((snapshot) {
                 return ListTile(
                   leading: Icon(snapshot.channel.icon),

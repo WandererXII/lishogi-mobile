@@ -1,19 +1,21 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/widgets/board_thumbnail.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 /// A board preview with a description.
 class SmallBoardPreview extends ConsumerWidget {
   const new({
     required this.orientation,
-    required this.fen,
+    required this.sfen,
     required this.description,
     this.padding,
     this.lastMove,
@@ -21,8 +23,8 @@ class SmallBoardPreview extends ConsumerWidget {
   }) : _showLoadingPlaceholder = false;
 
   const new loading({this.padding})
-    : orientation = Side.white,
-      fen = kEmptyFEN,
+    : orientation = Side.sente,
+      sfen = kEmptySfen,
       lastMove = null,
       description = const SizedBox.shrink(),
       onTap = null,
@@ -31,11 +33,11 @@ class SmallBoardPreview extends ConsumerWidget {
   /// Side by which the board is oriented.
   final Side orientation;
 
-  /// FEN string describing the position of the board.
-  final String fen;
+  /// SFEN string describing the position of the board.
+  final String sfen;
 
   /// Last move played, used to highlight corresponding squares.
-  final Move? lastMove;
+  final MoveOrDrop? lastMove;
 
   final Widget description;
 
@@ -49,34 +51,38 @@ class SmallBoardPreview extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final boardPrefs = ref.watch(boardPreferencesProvider);
 
+    final hasHands = readHandsSfen(Rule.shogi, sfen).nonEmpty;
+
     final content = LayoutBuilder(
       builder: (context, constraints) {
-        final boardSize =
+        final boardWidth =
             constraints.biggest.shortestSide - (constraints.biggest.shortestSide / 1.518);
+        final boardHeight = boardWidth / kSquareAspectRatio;
+        final handHeight = boardHeight / 8;
         return Padding(
           padding:
               padding ??
               Styles.horizontalBodyPadding.add(const EdgeInsets.symmetric(vertical: 8.0)),
           child: SizedBox(
-            height: boardSize,
+            height: boardHeight,
             child: Row(
               children: [
                 if (_showLoadingPlaceholder)
                   Container(
-                    width: boardSize,
-                    height: boardSize,
+                    width: boardWidth,
+                    height: boardHeight,
                     decoration: const BoxDecoration(
                       color: Colors.black,
                       borderRadius: Styles.boardBorderRadius,
                     ),
                   )
                 else
-                  StaticChessboard(
-                    size: boardSize,
-                    fen: fen,
+                  StaticShogiboard(
+                    width: boardWidth,
+                    sfen: sfen,
                     orientation: orientation,
                     lastMove: lastMove,
-                    settings: StaticChessboardSettings(
+                    settings: StaticShogiboardSettings(
                       pieceAssets: boardPrefs.pieceSet.assets,
                       colorScheme: boardPrefs.boardTheme.colors,
                       brightness: boardPrefs.effectiveBrightness(Theme.of(context).brightness),
@@ -137,7 +143,31 @@ class SmallBoardPreview extends ConsumerWidget {
                     ),
                   )
                 else
-                  Expanded(child: description),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        if (hasHands)
+                          ThumbnailHand(
+                            sfen: sfen,
+                            side: orientation.opposite,
+                            orientation: orientation,
+                            height: handHeight,
+                          ),
+                        Expanded(child: description),
+                        if (hasHands)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: ThumbnailHand(
+                              sfen: sfen,
+                              side: orientation,
+                              orientation: orientation,
+                              height: handHeight,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
               ],
             ),
           ),
@@ -149,19 +179,16 @@ class SmallBoardPreview extends ConsumerWidget {
   }
 }
 
-/// Reads a FEN from the clipboard, validates it, and sets it on [controller].
+/// Reads a SFEN from the clipboard, validates it, and sets it on [controller].
 ///
-/// Shows a snackbar if the clipboard content is not a valid FEN.
-Future<void> pasteFenFromClipboard(BuildContext context, TextEditingController controller) async {
+/// Shows a snackbar if the clipboard content is not a valid SFEN.
+Future<void> pasteSfenFromClipboard(BuildContext context, TextEditingController controller) async {
   final data = await Clipboard.getData(Clipboard.kTextPlain);
-  if (data != null) {
-    try {
-      Chess.fromSetup(Setup.parseFen(data.text!.trim()));
-      controller.text = data.text!.trim();
-    } catch (_) {
-      if (context.mounted) {
-        showSnackBar(context, context.l10n.invalidFen, type: SnackBarType.error);
-      }
-    }
+  final text = data?.text?.trim();
+  if (text == null) return;
+  if (tryPositionFromSfen(text, strict: true) != null) {
+    controller.text = text;
+  } else if (context.mounted) {
+    showSnackBar(context, context.l10n.invalidSfen, type: SnackBarType.error);
   }
 }

@@ -1,5 +1,4 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_controller.dart';
@@ -7,13 +6,16 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/string.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const PuzzleFeedbackWidget({
   required final Puzzle puzzle,
   required final PuzzleState state,
-  required final bool onStreak,
+
+  /// Called when the user says whether they liked the puzzle, null if they cannot.
+  final void Function(bool isUp)? onVote,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -25,28 +27,43 @@ class const PuzzleFeedbackWidget({
           leading: state.result == PuzzleResult.win
               ? Icon(Icons.check, size: 36, color: context.lichessColors.green)
               : null,
-          title: onStreak && state.result == PuzzleResult.lose
-              ? const Text(
-                  'GAME OVER',
-                  style: TextStyle(fontSize: 24, letterSpacing: 2.0),
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.ellipsis,
-                )
-              : Text(
-                  state.result == PuzzleResult.win
-                      ? context.l10n.puzzlePuzzleSuccess
-                      : context.l10n.puzzlePuzzleComplete,
-                  overflow: TextOverflow.ellipsis,
-                ),
-          subtitle: onStreak && state.result == PuzzleResult.lose
+          title: Text(
+            state.result == PuzzleResult.win
+                ? context.l10n.puzzlePuzzleSuccess
+                : context.l10n.puzzlePuzzleComplete,
+            overflow: TextOverflow.ellipsis,
+          ),
+          subtitle: Text(
+            '$puzzleRating. $playedXTimes.',
+            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
+          ),
+          trailing: onVote == null
               ? null
-              : RatingPrefAware(
-                  orElse: Text('$playedXTimes.', overflow: TextOverflow.ellipsis, maxLines: 2),
-                  child: Text(
-                    '$puzzleRating. $playedXTimes.',
-                    overflow: TextOverflow.ellipsis,
-                    maxLines: 2,
-                  ),
+              : Row(
+                  mainAxisSize: .min,
+                  children: [
+                    for (final (isUp, icon, selectedIcon, label) in [
+                      (
+                        true,
+                        Icons.thumb_up_outlined,
+                        Icons.thumb_up,
+                        context.l10n.mobilePuzzleUpVote,
+                      ),
+                      (
+                        false,
+                        Icons.thumb_down_outlined,
+                        Icons.thumb_down,
+                        context.l10n.mobilePuzzleDownVote,
+                      ),
+                    ])
+                      SemanticIconButton(
+                        icon: Icon(state.vote == isUp ? selectedIcon : icon),
+                        color: state.vote == isUp ? ColorScheme.of(context).primary : null,
+                        semanticsLabel: label,
+                        onPressed: () => onVote!(isUp),
+                      ),
+                  ],
                 ),
         );
       case PuzzleMode.load:
@@ -72,9 +89,7 @@ class const PuzzleFeedbackWidget({
             leading: SideToPlayPiece(side: state.pov),
             title: Text(context.l10n.yourTurn, overflow: TextOverflow.ellipsis),
             subtitle: Text(
-              state.pov == Side.white
-                  ? context.l10n.puzzleFindTheBestMoveForWhite
-                  : context.l10n.puzzleFindTheBestMoveForBlack,
+              context.l10n.puzzleFindTheBestMoveForX(context.l10n.sideName(state.pov)),
               overflow: TextOverflow.ellipsis,
               maxLines: 2,
             ),
@@ -84,43 +99,31 @@ class const PuzzleFeedbackWidget({
   }
 }
 
-/// Displays the side to move's king pience on a square matching the board's theme.
+/// The king of the [side] that plays, on a square of the board.
 class const SideToPlayPiece({required final Side side}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pieceSet = ref.watch(boardPreferencesProvider.select((value) => value.pieceSet));
     final boardPrefs = ref.watch(boardPreferencesProvider);
+    // Gote's pieces are drawn upside down, but here the king is that of the user.
+    final asset = boardPrefs.pieceSet.assets.assetFor(
+      Piece(side: side, role: Role.king),
+      facingUp: true,
+    );
+    const height = 48.0;
 
-    final brightness = Theme.of(context).brightness;
-    final piece = side == Side.white ? PieceKind.whiteKing : PieceKind.blackKing;
-    final asset = pieceSet.assets[piece]!;
-
-    return Stack(
-      alignment: Alignment.center,
-      clipBehavior: Clip.none,
-      children: [
-        ColorAdjustFilter(
-          brightness: boardPrefs.effectiveBrightness(brightness),
-          hue: boardPrefs.hue,
-          child: Container(
-            width: 50,
-            height: 50,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(4.0),
-              color: brightness == Brightness.light
-                  ? boardPrefs.boardTheme.colors.lightSquare
-                  : boardPrefs.boardTheme.colors.darkSquare,
-            ),
-          ),
+    return ColorAdjustFilter(
+      brightness: boardPrefs.effectiveBrightness(Theme.of(context).brightness),
+      hue: boardPrefs.hue,
+      child: Container(
+        width: height * kSquareAspectRatio,
+        height: height,
+        padding: const EdgeInsets.all(2.0),
+        decoration: BoxDecoration(
+          borderRadius: const BorderRadius.all(Radius.circular(4.0)),
+          color: boardPrefs.boardTheme.colors.board,
         ),
-        Image.asset(
-          asset.assetName,
-          width: 48,
-          height: 48,
-          bundle: asset.bundle,
-          package: asset.package,
-        ),
-      ],
+        child: Image.asset(asset.assetName, bundle: asset.bundle, package: asset.package),
+      ),
     );
   }
 }
@@ -129,6 +132,7 @@ class const FeedbackTile({
   final Widget? leading,
   required final Widget title,
   final Widget? subtitle,
+  final Widget? trailing,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -154,6 +158,7 @@ class const FeedbackTile({
             ],
           ),
         ),
+        ?trailing,
       ],
     );
   }

@@ -6,9 +6,6 @@
 # Called from Dart through JNI (lib/src/network/ok_http_bindings.jni.dart)
 -keep class org.lichess.mobileV2.network.** { *; }
 
-# ONNX Runtime (from flutter_onnxruntime)
--keep class ai.onnxruntime.** { *; }
-
 ##---------------Begin: proguard configuration for Gson  ----------
 # Gson uses generic type information stored in a class file when working with fields. Proguard
 # removes such information by default, so configure it to keep all of it.

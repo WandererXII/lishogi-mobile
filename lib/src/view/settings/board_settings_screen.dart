@@ -1,6 +1,4 @@
-import 'package:chessground/chessground.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
@@ -17,6 +15,7 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const BoardSettingsScreen({super.key}) extends ConsumerStatefulWidget {
   static Route<dynamic> buildRoute() {
@@ -69,13 +68,10 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
     // Correspondence and unlimited time controls require an account, so anonymous
     // players cannot enable move confirmation for them.
     final submitMoveChoices = authUser == null
-        ? SubmitMoveChoice.values
-              .where((c) => c != SubmitMoveChoice.correspondence && c != SubmitMoveChoice.unlimited)
+        ? SubmitMove.values
+              .where((v) => v != .correspondence && v != .correspondenceAndUnlimited)
               .toList()
-        : SubmitMoveChoice.values;
-    final submitMove = authUser == null
-        ? SubmitMove(accountPrefs.submitMove.choices.where(submitMoveChoices.contains))
-        : accountPrefs.submitMove;
+        : SubmitMove.values;
 
     return PlatformScaffold(
       appBar: PlatformAppBar(
@@ -85,7 +81,7 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
       body: ListView(
         children: [
           ListSection(
-            header: SettingsSectionTitle(context.l10n.preferencesDisplay),
+            header: SettingsSectionTitle(context.l10n.preferencesGameDisplay),
             hasLeading: false,
             children: [
               SettingsListTile(
@@ -122,19 +118,18 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
               ),
               SettingsListTile(
                 enabled: accountPrefsEnabled,
-                settingsLabel: Text(context.l10n.preferencesPgnPieceNotation),
-                settingsValue: accountPrefs.pieceNotation.label(context.l10n),
+                settingsLabel: Text(context.l10n.notationSystem),
+                settingsValue: accountPrefs.notation.label,
                 onTap: accountPrefsEnabled
                     ? () {
                         showChoicePicker(
                           context,
-                          choices: PieceNotation.values,
-                          selectedItem: accountPrefs.pieceNotation,
-                          labelBuilder: (t) => Text(t.label(context.l10n)),
-                          onSelectedItemChanged: (PieceNotation? value) {
+                          choices: MoveNotation.values,
+                          selectedItem: accountPrefs.notation,
+                          labelBuilder: (t) => Text('${t.label} (${t.example})'),
+                          onSelectedItemChanged: (MoveNotation? value) {
                             _setAccountPref(
-                              (prefs) =>
-                                  prefs.setPieceNotation(value ?? accountPrefs.pieceNotation),
+                              (prefs) => prefs.setNotation(value ?? accountPrefs.notation),
                             );
                           },
                         );
@@ -207,7 +202,7 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
                 },
               ),
               SwitchSettingTile(
-                title: Text(context.l10n.preferencesBoardHighlights),
+                title: Text(context.l10n.mobileBoardHighlights),
                 value: boardPrefs.boardHighlights,
                 onChanged: (value) {
                   ref.read(boardPreferencesProvider.notifier).toggleBoardHighlights();
@@ -221,25 +216,6 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
                     ref.read(boardPreferencesProvider.notifier).toggleMoveListDisplay();
                   },
                 ),
-              SettingsListTile(
-                settingsLabel: Text(context.l10n.preferencesMaterialDifference),
-                settingsValue: boardPrefs.materialDifferenceFormat.l10n(
-                  AppLocalizations.of(context),
-                ),
-                onTap: () {
-                  showChoicePicker(
-                    context,
-                    choices: MaterialDifferenceFormat.values,
-                    selectedItem: boardPrefs.materialDifferenceFormat,
-                    labelBuilder: (t) => Text(t.l10n(context.l10n)),
-                    onSelectedItemChanged: (MaterialDifferenceFormat? value) => ref
-                        .read(boardPreferencesProvider.notifier)
-                        .setMaterialDifferenceFormat(
-                          value ?? MaterialDifferenceFormat.materialDifference,
-                        ),
-                  );
-                },
-              ),
               SettingsListTile(
                 settingsLabel: Text(context.l10n.mobileSettingsClockPosition),
                 settingsValue: boardPrefs.clockPosition.label(context.l10n),
@@ -308,74 +284,28 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
                 ),
               SettingsListTile(
                 enabled: accountPrefsEnabled,
-                settingsLabel: Text(context.l10n.preferencesPromoteToQueenAutomatically),
-                settingsValue: accountPrefs.autoQueen.label(context.l10n),
+                settingsLabel: Text(context.l10n.preferencesMoveConfirmation),
+                settingsValue: accountPrefs.submitMove.label(context.l10n),
                 onTap: accountPrefsEnabled
                     ? () {
                         showChoicePicker(
                           context,
-                          choices: AutoQueen.values,
-                          selectedItem: accountPrefs.autoQueen,
+                          choices: submitMoveChoices,
+                          selectedItem: accountPrefs.submitMove,
                           labelBuilder: (t) => Text(t.label(context.l10n)),
-                          onSelectedItemChanged: (AutoQueen? value) {
-                            _setAccountPref(
-                              (prefs) => prefs.setAutoQueen(value ?? accountPrefs.autoQueen),
-                            );
+                          onSelectedItemChanged: (SubmitMove value) {
+                            _setAccountPref((prefs) => prefs.setSubmitMove(value));
                           },
                         );
                       }
                     : null,
-              ),
-              // Auto threefold is decided server side, so hide the setting for anonymous players.
-              if (authUser != null)
-                SettingsListTile(
-                  enabled: accountPrefsEnabled,
-                  settingsLabel: Text(
-                    context.l10n.preferencesClaimDrawOnThreefoldRepetitionAutomatically,
-                  ),
-                  settingsValue: accountPrefs.autoThreefold.label(context.l10n),
-                  onTap: accountPrefsEnabled
-                      ? () {
-                          showChoicePicker(
-                            context,
-                            choices: AutoThreefold.values,
-                            selectedItem: accountPrefs.autoThreefold,
-                            labelBuilder: (t) => Text(t.label(context.l10n)),
-                            onSelectedItemChanged: (AutoThreefold? value) {
-                              _setAccountPref(
-                                (prefs) =>
-                                    prefs.setAutoThreefold(value ?? accountPrefs.autoThreefold),
-                              );
-                            },
-                          );
-                        }
-                      : null,
-                ),
-              SettingsListTile(
-                enabled: accountPrefsEnabled,
-                settingsLabel: Text(context.l10n.preferencesMoveConfirmation),
-                settingsValue: submitMove.label(context.l10n),
-                onTap: accountPrefsEnabled
-                    ? () {
-                        showMultipleChoicesPicker(
-                          context,
-                          choices: submitMoveChoices,
-                          selectedItems: submitMove.choices,
-                          labelBuilder: (t) => Text(t.label(context.l10n)),
-                        ).then((value) {
-                          if (value != null) {
-                            _setAccountPref((prefs) => prefs.setSubmitMove(SubmitMove(value)));
-                          }
-                        });
-                      }
-                    : null,
-                explanation: context.l10n.preferencesExplainCanThenBeTemporarilyDisabled,
+                explanation: context.l10n.mobileCanBeDisabledDuringGame,
               ),
               SwitchSettingTile(
                 title: Text(context.l10n.preferencesConfirmResignationAndDrawOffers),
-                value: boardPrefs.confirmResignAndDraw,
+                value: boardPrefs.confirmResign,
                 onChanged: (value) {
-                  ref.read(boardPreferencesProvider.notifier).toggleConfirmResignAndDraw();
+                  ref.read(boardPreferencesProvider.notifier).toggleConfirmResign();
                 },
               ),
               SwitchSettingTile(
@@ -411,25 +341,6 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
                   ref.read(boardPreferencesProvider.notifier).toggleMoveOnRelease();
                 },
               ),
-              SettingsListTile(
-                settingsLabel: Text(
-                  context.l10n.preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook,
-                ),
-                settingsValue: boardPrefs.castlingMethod.l10n(context.l10n),
-                onTap: () {
-                  showChoicePicker(
-                    context,
-                    choices: CastlingMethod.values,
-                    selectedItem: boardPrefs.castlingMethod,
-                    labelBuilder: (t) => Text(t.l10n(context.l10n)),
-                    onSelectedItemChanged: (CastlingMethod? value) {
-                      ref
-                          .read(boardPreferencesProvider.notifier)
-                          .setCastlingMethod(value ?? CastlingMethod.kingOverRook);
-                    },
-                  );
-                },
-              ),
               SwitchSettingTile(
                 title: Text(context.l10n.mobileSettingsShapeDrawing),
                 subtitle: Text(context.l10n.mobileSettingsShapeDrawingSubtitle, maxLines: 5),
@@ -441,7 +352,7 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
             ],
           ),
           ListSection(
-            header: SettingsSectionTitle(context.l10n.preferencesChessClock),
+            header: SettingsSectionTitle(context.l10n.preferencesShogiClock),
             hasLeading: false,
             children: [
               // Give more time is always enabled for anonymous players, so hide the setting.

@@ -1,13 +1,18 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_preferences.dart';
+import 'package:lichess_mobile/src/network/http.dart';
+import 'package:logging/logging.dart';
 
 part 'coordinate_training_controller.freezed.dart';
+
+final _logger = Logger('CoordinateTraining');
 
 enum Guess() {
   correct,
@@ -63,14 +68,14 @@ class CoordinateTrainingController() extends Notifier<CoordinateTrainingState> {
   }
 
   void _finishTraining() {
+    if (ref.read(authControllerProvider) != null) {
+      unawaited(_sendScore(side: state.orientation, score: state.score));
+    }
     unawaited(
       ref
           .read(coordinateTrainingPreferencesProvider.notifier)
           .addScore(side: state.orientation, score: state.score),
     );
-    // TODO display high score and/or average score in UI. Scores are already stored per side in
-    // CoordinateScores, and the coordinatesAverageScoreAsWhiteX / coordinatesAverageScoreAsBlackX
-    // strings are translated but unused.
     final orientation = _getOrientation(ref.read(coordinateTrainingPreferencesProvider).sideChoice);
     _updateTimer?.cancel();
     _stopwatch.stop();
@@ -81,6 +86,20 @@ class CoordinateTrainingController() extends Notifier<CoordinateTrainingState> {
     );
   }
 
+  /// Adds the score to those of the account, which the website shows.
+  Future<void> _sendScore({required Side side, required int score}) async {
+    try {
+      await ref
+          .read(lichessClientProvider)
+          .postRead(
+            Uri(path: '/training/coordinate/score'),
+            body: {'color': side.name, 'score': '$score'},
+          );
+    } catch (e, st) {
+      _logger.warning('Could not send the score', e, st);
+    }
+  }
+
   void abortTraining() {
     final orientation = _getOrientation(ref.read(coordinateTrainingPreferencesProvider).sideChoice);
     _updateTimer?.cancel();
@@ -89,8 +108,8 @@ class CoordinateTrainingController() extends Notifier<CoordinateTrainingState> {
   }
 
   Side _getOrientation(SideChoice choice) => switch (choice) {
-    SideChoice.white => Side.white,
-    SideChoice.black => Side.black,
+    SideChoice.sente => Side.sente,
+    SideChoice.gote => Side.gote,
     SideChoice.random => _randomSide(),
   };
 
@@ -99,8 +118,12 @@ class CoordinateTrainingController() extends Notifier<CoordinateTrainingState> {
 
   /// Generate a random square that is not the same as the [previous] square
   Square _randomCoord({Square? previous}) {
+    final dims = dimensions(Rule.shogi);
     while (true) {
-      final square = Square.values[_random.nextInt(Square.values.length)];
+      final square = Square.fromCoords(
+        File(_random.nextInt(dims.files)),
+        Rank(_random.nextInt(dims.ranks)),
+      );
       if (square != previous) {
         return square;
       }

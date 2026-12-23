@@ -177,8 +177,8 @@ Widget _buildActionButtons(BuildContext context, WidgetRef ref, FollowingUser fr
             },
           ),
           ContextMenuAction(
-            icon: LichessIcons.crossed_swords,
-            label: context.l10n.challengeChallengeToPlay,
+            icon: LichessIcons.challenge,
+            label: context.l10n.challengeToPlay,
             onPressed: () {
               UserScreen.challengeUser(friend.user, context: context, ref: ref);
             },

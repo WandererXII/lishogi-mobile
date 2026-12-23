@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
@@ -11,7 +11,7 @@ import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/over_the_board_game.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
-import 'package:lichess_mobile/src/model/tournament/tournament_controller.dart';
+import 'package:lichess_mobile/src/model/tournament/tournament_repository.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/game/status_l10n.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
@@ -145,7 +145,7 @@ class _GameResultDialogState() extends ConsumerState<GameResultDialog> {
                           }
                         }
                       },
-                      tooltip: context.l10n.cancelRematchOffer,
+                      tooltip: context.l10n.mobileCancelRematchOffer,
                       icon: const Icon(Icons.cancel),
                     ),
                   ] else if (value.canOfferRematch)
@@ -220,17 +220,17 @@ class _GameResultDialogState() extends ConsumerState<GameResultDialog> {
                 onPressed: () => _backToTournament(value.tournament!.id),
                 label: Text(context.l10n.backToTournament, textAlign: TextAlign.center),
               ),
-              FilledButton.tonalIcon(
-                icon: const Icon(Icons.pause),
-                onPressed: () {
-                  // Pause the tournament
-                  ref
-                      .read(tournamentControllerProvider(value.tournament!.id).notifier)
-                      .joinOrPause();
-                  _backToTournament(value.tournament!.id);
-                },
-                label: Text(context.l10n.pause, textAlign: TextAlign.center),
-              ),
+              // There is nothing to pause where the players choose when to play.
+              if (value.tournament!.format == .arena)
+                FilledButton.tonalIcon(
+                  icon: const Icon(Icons.pause),
+                  onPressed: () {
+                    // The tournament screen shows whether it worked.
+                    ref.read(tournamentRepositoryProvider).withdraw(value.tournament!.id).ignore();
+                    _backToTournament(value.tournament!.id);
+                  },
+                  label: Text(context.l10n.pause, textAlign: TextAlign.center),
+                ),
             ],
             if (value.game.userAnalysable)
               FilledButton.tonal(
@@ -274,10 +274,12 @@ class const OverTheBoardGameResultDialog({
           onPressed: () {
             Navigator.pop(context);
             onAnalysis(
-              AnalysisOptions.pgn(
+              AnalysisOptions.line(
                 id: const StringId('otb_finished_game_analysis'),
-                orientation: Side.white,
-                pgn: game.makePgn(),
+                orientation: .sente,
+                usiLine: game.usiLine.toString(),
+                clocks: game.clocks,
+                clockConfig: game.meta.clock?.config,
                 isComputerAnalysisAllowed: true,
                 variant: game.meta.variant,
               ),
@@ -295,8 +297,9 @@ class const OverTheBoardGameResultDialog({
 class const GameResult({required final BaseGame game, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
+    final isHandicap = isHandicapSfen(game.initialSfen);
     final showWinner = game.winner != null
-        ? ' • ${game.winner == Side.white ? context.l10n.whiteIsVictorious : context.l10n.blackIsVictorious}'
+        ? ' • ${context.l10n.xIsVictorious(context.l10n.sideName(game.winner!, isHandicap: isHandicap))}'
         : '';
 
     return Column(
@@ -306,7 +309,7 @@ class const GameResult({required final BaseGame game, super.key}) extends Statel
           Text(
             game.winner == null
                 ? '½-½'
-                : game.winner == Side.white
+                : game.winner == Side.sente
                 ? '1-0'
                 : '0-1',
             style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
@@ -314,7 +317,7 @@ class const GameResult({required final BaseGame game, super.key}) extends Statel
           ),
         const SizedBox(height: 6.0),
         Text(
-          '${gameStatusL10n(context, variant: game.meta.variant, status: game.status, lastPosition: game.lastPosition, winner: game.winner, isThreefoldRepetition: game.isThreefoldRepetition)}$showWinner',
+          '${gameStatusL10n(context, status: game.status, lastPosition: game.lastPosition, winner: game.winner, isHandicap: isHandicap)}$showWinner',
           style: const TextStyle(fontStyle: FontStyle.italic),
           textAlign: TextAlign.center,
         ),

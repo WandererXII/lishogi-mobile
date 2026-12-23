@@ -2,7 +2,7 @@ import SwiftUI
 import WidgetKit
 
 private let displayName = "Daily Puzzle"
-private let widgetDescription = "Today's chess puzzle from lichess.org."
+private let widgetDescription = "Today's shogi puzzle from lishogi.org."
 
 struct DailyPuzzleWidget: Widget {
     let kind = "DailyPuzzleLargeWidget"

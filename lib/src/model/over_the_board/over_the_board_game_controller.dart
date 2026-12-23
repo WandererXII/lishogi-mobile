@@ -1,19 +1,16 @@
 import 'dart:math';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/common/chess960.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/local_game_clock.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
-import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/game/over_the_board_game.dart';
 import 'package:lichess_mobile/src/model/over_the_board/over_the_board_clock.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
@@ -33,30 +30,20 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
   LocalGameClock get _clock => ref.read(overTheBoardClockProvider.notifier);
 
   @override
-  OverTheBoardGameState build() =>
-      OverTheBoardGameState.fromVariant(Variant.standard, const TimeIncrement.infinite());
+  OverTheBoardGameState build() => OverTheBoardGameState.initial(const ClockConfig.infinite());
 
-  void startNewGame(Variant variant, TimeIncrement timeIncrement, {String? initialFen}) {
-    state = OverTheBoardGameState.fromVariant(variant, timeIncrement, initialFen: initialFen);
+  void startNewGame(ClockConfig clockConfig, {String? initialSfen}) {
+    state = OverTheBoardGameState.initial(clockConfig, initialSfen: initialSfen);
   }
 
-  void loadOngoingGame(OverTheBoardGame game, TimeIncrement timeIncrement) {
-    // A game saved before the time control was part of its metadata carries it alongside instead,
-    // so the saved value is what fills the gap — a rematch reads the time control off the game.
-    final meta = game.meta.clock == null && !timeIncrement.isInfinite
-        ? game.meta.copyWith(clock: clockMetaOf(timeIncrement))
-        : game.meta;
-    state = OverTheBoardGameState(
-      game: game.copyWith(meta: meta),
-      stepCursor: game.steps.length - 1,
-    );
+  void loadOngoingGame(OverTheBoardGame game) {
+    state = OverTheBoardGameState(game: game, stepCursor: game.steps.length - 1);
   }
 
   void rematch() {
-    state = OverTheBoardGameState.fromVariant(
-      state.game.meta.variant,
-      state.game.timeIncrement,
-      initialFen: state.game.initialFen,
+    state = OverTheBoardGameState.initial(
+      state.game.clockConfig,
+      initialSfen: state.game.initialSfen,
     );
   }
 
@@ -70,19 +57,17 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
     state = state.copyWith(game: state.game.copyWith(status: GameStatus.draw));
   }
 
-  void makeMove(Move move) {
-    final (newPos, newSan) = state.currentPosition.makeSan(Move.parse(move.uci)!);
-    final sanMove = SanMove(newSan, move);
+  void makeMove(MoveOrDrop move) {
+    final (newPos, playedMove) = state.currentPosition.playMove(move);
     final movedSide = state.currentPosition.turn;
 
     // The clock changes hands before the step is built, so that the step records the time the
-    // mover is left with once their increment has been added — the same reading lichess stores.
+    // mover is left with once their increment has been added — the same reading the server stores.
     _clock.onMove(newSideToMove: newPos.turn);
 
     final newStep = GameStep(
       position: newPos,
-      sanMove: sanMove,
-      diff: MaterialDiff.fromPosition(newPos),
+      playedMove: playedMove,
       clock: ref.read(overTheBoardClockProvider).timeLeft(movedSide),
     );
 
@@ -98,42 +83,13 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
       stepCursor: state.stepCursor + 1,
     );
 
-    // check for threefold repetition
-    if (state.game.steps.count(
-          (p) =>
-              p.position.board == newStep.position.board &&
-              p.position.castles == newStep.position.castles &&
-              p.position.epSquareOf(.legal) == newStep.position.epSquareOf(.legal) &&
-              p.position.turn == newStep.position.turn &&
-              p.position.pockets == newStep.position.pockets,
-        ) ==
-        3) {
-      state = state.copyWith(game: state.game.copyWith(isThreefoldRepetition: true));
-    } else {
-      state = state.copyWith(game: state.game.copyWith(isThreefoldRepetition: false));
-    }
-
-    if (state.currentPosition.isCheckmate) {
+    if (newPos.outcome() case final outcome?) {
       state = state.copyWith(
-        game: state.game.copyWith(status: GameStatus.mate, winner: state.turn.opposite),
+        game: state.game.copyWith(
+          status: GameStatus.fromResult(outcome.result),
+          winner: outcome.winner,
+        ),
       );
-    } else if (state.currentPosition.variantOutcome != null) {
-      switch (state.currentPosition.variantOutcome!.winner) {
-        case Side.white:
-          state = state.copyWith(
-            game: state.game.copyWith(status: GameStatus.variantEnd, winner: Side.white),
-          );
-        case Side.black:
-          state = state.copyWith(
-            game: state.game.copyWith(status: GameStatus.variantEnd, winner: Side.black),
-          );
-        case null:
-          state = state.copyWith(game: state.game.copyWith(status: GameStatus.variantEnd));
-      }
-    } else if (state.currentPosition.isStalemate) {
-      state = state.copyWith(game: state.game.copyWith(status: GameStatus.stalemate));
-    } else if (state.currentPosition.isInsufficientMaterial) {
-      state = state.copyWith(game: state.game.copyWith(status: GameStatus.draw));
     }
 
     // Don't let the clock keep running on a game-ending move.
@@ -141,7 +97,7 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
       _clock.pause();
     }
 
-    ref.read(moveFeedbackServiceProvider).playedMove(sanMove, variant: state.game.meta.variant);
+    ref.read(moveFeedbackServiceProvider).playedMove(playedMove);
   }
 
   void onFlag(Side side) {
@@ -168,38 +124,22 @@ sealed class const OverTheBoardGameState._() with _$OverTheBoardGameState {
   const factory({required OverTheBoardGame game, @Default(0) int stepCursor}) =
       _OverTheBoardGameState;
 
-  factory fromVariant(Variant variant, TimeIncrement timeIncrement, {String? initialFen}) {
-    final Position position;
-    final Variant effectiveVariant;
-    final String? effectiveInitialFen;
-    if (initialFen != null) {
-      effectiveVariant = variant == Variant.standard ? Variant.fromPosition : variant;
-      position = Position.setupPosition(effectiveVariant.rule, Setup.parseFen(initialFen));
-      effectiveInitialFen = initialFen;
-    } else if (variant == Variant.chess960) {
-      position = randomChess960Position();
-      effectiveVariant = variant;
-      effectiveInitialFen = position.fen;
-    } else {
-      position = variant.initialPosition;
-      effectiveVariant = variant;
-      effectiveInitialFen = null;
-    }
+  factory initial(ClockConfig clockConfig, {String? initialSfen}) {
+    const variant = Variant.standard;
+    final position = initialSfen != null ? positionFromSfen(initialSfen) : variant.initialPosition;
     final sessionId = StringId('otb_${_random.nextInt(1 << 32).toRadixString(16).padLeft(8, '0')}');
-    final speed = Speed.fromTimeIncrement(timeIncrement);
     return OverTheBoardGameState(
       game: OverTheBoardGame(
         id: sessionId,
         steps: [GameStep(position: position)].lock,
         status: GameStatus.started,
-        initialFen: effectiveInitialFen,
+        initialSfen: initialSfen,
         meta: GameMeta(
           createdAt: DateTime.now(),
           rated: false,
-          variant: effectiveVariant,
-          speed: speed,
-          perf: Perf.fromVariantAndSpeed(effectiveVariant, speed),
-          clock: clockMetaOf(timeIncrement),
+          variant: variant,
+          perf: Perf.realTime,
+          clock: clockMetaOf(clockConfig),
         ),
       ),
     );
@@ -208,14 +148,7 @@ sealed class const OverTheBoardGameState._() with _$OverTheBoardGameState {
   Position get currentPosition => game.stepAt(stepCursor).position;
   Side get turn => currentPosition.turn;
   bool get finished => game.finished;
-  Move? get lastMove =>
-      stepCursor > 0 ? Move.parse(game.steps[stepCursor].sanMove!.move.uci) : null;
-
-  MaterialDiffSide? currentMaterialDiff(Side side) {
-    return game.steps[stepCursor].diff?.bySide(side);
-  }
-
-  List<String> get moves => game.steps.skip(1).map((e) => e.sanMove!.san).toList(growable: false);
+  MoveOrDrop? get lastMove => stepCursor > 0 ? game.steps[stepCursor].playedMove!.move : null;
 
   bool get canGoForward => stepCursor < game.steps.length - 1;
   bool get canGoBack => stepCursor > 0;

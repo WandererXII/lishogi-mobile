@@ -1,10 +1,9 @@
-import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
@@ -21,7 +20,9 @@ import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
+import 'package:lichess_mobile/src/widgets/shogi_piece_icon.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const ThemeSettingsScreen({super.key}) extends ConsumerWidget {
   static Route<dynamic> buildRoute() {
@@ -37,11 +38,11 @@ class const ThemeSettingsScreen({super.key}) extends ConsumerWidget {
   }
 }
 
-String shapeColorL10n(ShapeColor shapeColor) => switch (shapeColor) {
-  ShapeColor.green => 'Green',
-  ShapeColor.red => 'Red',
-  ShapeColor.blue => 'Blue',
-  ShapeColor.yellow => 'Yellow',
+String shapeColorL10n(AppLocalizations l10n, ShapeColor shapeColor) => switch (shapeColor) {
+  ShapeColor.green => l10n.mobileColorGreen,
+  ShapeColor.red => l10n.mobileColorRed,
+  ShapeColor.blue => l10n.mobileColorBlue,
+  ShapeColor.yellow => l10n.mobileColorYellow,
 };
 
 class const _Body() extends ConsumerStatefulWidget {
@@ -132,7 +133,7 @@ class _BodyState() extends ConsumerState<_Body> {
                       settingsValue: isCustomBackground
                           ? backgroundColor?.label ??
                                 (generalPrefs.backgroundImage != null
-                                    ? context.l10n.backgroundImage
+                                    ? context.l10n.mobileBackgroundImage
                                     : context.l10n.mobileCustomizeButton)
                           : generalPrefs.themeMode.title(context.l10n),
                       trailing: backgroundColor != null
@@ -187,7 +188,7 @@ class _BodyState() extends ConsumerState<_Body> {
                         onTap: pickCustomBackground,
                       ),
                     SettingsListTile(
-                      icon: const Icon(LichessIcons.chess_board),
+                      icon: const Icon(Icons.grid_on),
                       settingsLabel: Text(context.l10n.board),
                       settingsValue: boardPrefs.boardTheme.label,
                       onTap: () {
@@ -196,14 +197,14 @@ class _BodyState() extends ConsumerState<_Body> {
                     ),
                     SwitchSettingTile(
                       leading: const Icon(Icons.dark_mode_outlined),
-                      title: const Text('Dim board in dark mode'),
+                      title: Text(context.l10n.mobileDimBoard),
                       value: boardPrefs.dimInDarkMode,
                       onChanged: (value) {
                         ref.read(boardPreferencesProvider.notifier).toggleDimInDarkMode();
                       },
                     ),
                     SettingsListTile(
-                      icon: const Icon(LichessIcons.chess_pawn),
+                      icon: const ShogiPieceIcon(),
                       settingsLabel: Text(context.l10n.pieceSet),
                       settingsValue: boardPrefs.pieceSet.label,
                       onTap: () {
@@ -211,10 +212,10 @@ class _BodyState() extends ConsumerState<_Body> {
                       },
                     ),
                     SettingsListTile(
-                      icon: const Icon(LichessIcons.arrow_full_upperright),
+                      icon: const Icon(LichessIcons.upRight),
                       settingsLabel: Text(context.l10n.mobileSettingsDrawnShapeColor),
                       explanation: context.l10n.mobileSettingsDrawnShapeColorHelp,
-                      settingsValue: shapeColorL10n(boardPrefs.shapeColor),
+                      settingsValue: shapeColorL10n(context.l10n, boardPrefs.shapeColor),
                       trailing: _ColorCircle(color: boardPrefs.shapeColor.color),
                       onTap: () {
                         showChoicePicker(
@@ -261,7 +262,7 @@ class _BodyState() extends ConsumerState<_Body> {
                           enabled: !isDimmed,
                           leading: const Icon(Icons.brightness_6),
                           subtitle: isDimmed
-                              ? const Text('Not available while "Dim board in dark mode" is on')
+                              ? Text(context.l10n.mobileDimBoardHint(context.l10n.mobileDimBoard))
                               : null,
                           title: Slider.adaptive(
                             min: 0.2,
@@ -330,7 +331,7 @@ class _BodyState() extends ConsumerState<_Body> {
                             color: hasAjustedColors ? lichessCustomColors.red : null,
                           ),
                           title: Text(
-                            context.l10n.boardReset,
+                            context.l10n.mobileBoardReset,
                             style: TextStyle(
                               color: hasAjustedColors ? lichessCustomColors.red : null,
                             ),
@@ -398,22 +399,22 @@ class const _BoardPreview({
   @override
   Widget build(BuildContext context) {
     return Center(
-      child: StaticChessboard(
-        size: size,
-        orientation: Side.white,
-        lastMove: const NormalMove(from: Square.e2, to: Square.e4),
-        fen: 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1',
+      child: StaticShogiboard(
+        width: size,
+        orientation: Side.sente,
+        lastMove: MoveOrDrop.parse('2g2f'),
+        sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL w - 2',
         shapes: {
-          Circle(color: boardPrefs.shapeColor.color, orig: Square.fromName('b8')),
+          Circle(color: boardPrefs.shapeColor.color, orig: Square.parse('3c')!),
           Arrow(
             color: boardPrefs.shapeColor.color,
-            orig: Square.fromName('b8'),
-            dest: Square.fromName('c6'),
+            orig: Square.parse('3c')!,
+            dest: Square.parse('3d')!,
           ),
         },
-        settings: StaticChessboardSettings.fromBoardSettings(
+        settings: StaticShogiboardSettings.fromBoardSettings(
           boardPrefs
-              .toBoardSettings(Variant.standard, appBrightness: Theme.of(context).brightness)
+              .toBoardSettings(appBrightness: Theme.of(context).brightness)
               .copyWith(
                 brightness: brightness,
                 contrast: contrast,

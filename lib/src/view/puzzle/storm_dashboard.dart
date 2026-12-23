@@ -62,7 +62,7 @@ class const _Body({required final LightUser user}) extends ConsumerWidget {
                   contentPadding: _statCardPadding,
                 ),
                 StatCard(
-                  context.l10n.stormThisMonth,
+                  context.l10n.mobileStormThisMonth,
                   value: data.highScore.month.toString(),
                   valueFontSize: 22,
                   contentPadding: _statCardPadding,
@@ -73,7 +73,7 @@ class const _Body({required final LightUser user}) extends ConsumerWidget {
               padding: Styles.horizontalBodyPadding,
               child: StatCardRow([
                 StatCard(
-                  context.l10n.stormThisWeek,
+                  context.l10n.mobileStormThisWeek,
                   value: data.highScore.week.toString(),
                   valueFontSize: 22,
                   contentPadding: _statCardPadding,

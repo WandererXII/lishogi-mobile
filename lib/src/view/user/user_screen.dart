@@ -17,7 +17,6 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/view/message/conversation_screen.dart';
-import 'package:lichess_mobile/src/view/play/challenge_odd_bots_screen.dart';
 import 'package:lichess_mobile/src/view/play/create_challenge_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/user/game_history_screen.dart';
 import 'package:lichess_mobile/src/view/user/perf_cards.dart';
@@ -55,24 +54,15 @@ class const UserScreen({required final LightUser user, super.key}) extends Consu
   }) {
     final authUser = ref.read(authControllerProvider);
     if (authUser == null) {
-      showSnackBar(
-        context,
-        context.l10n.challengeRegisterToSendChallenges,
-        type: SnackBarType.error,
-      );
+      showSnackBar(context, context.l10n.registerToSendChallenges, type: SnackBarType.error);
       return;
     }
-    final isOddBot = oddBots.contains(user.name.toLowerCase());
-    if (isOddBot) {
-      Navigator.of(context).push(ChallengeOddBotsScreen.buildRoute(user));
-    } else {
-      showAdaptiveBottomSheet<void>(
-        context: context,
-        isScrollControlled: true,
-        useRootNavigator: true,
-        builder: (_) => CreateChallengeBottomSheet(user: user, navigator: Navigator.of(context)),
-      );
-    }
+    showAdaptiveBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useRootNavigator: true,
+      builder: (_) => CreateChallengeBottomSheet(user: user, navigator: Navigator.of(context)),
+    );
   }
 
   @override
@@ -130,7 +120,7 @@ class _UserScreenState() extends ConsumerState<UserScreen> {
             return Center(
               child: Text(
                 textAlign: TextAlign.center,
-                context.l10n.usernameNotFound(widget.user.name),
+                context.l10n.noUserByNameX(widget.user.name),
                 style: Styles.bold,
               ),
             );
@@ -210,8 +200,8 @@ class const _UserProfileListView(
                         if (user.canChallenge != null)
                           Expanded(
                             child: _UserActionButton(
-                              icon: LichessIcons.crossed_swords,
-                              label: context.l10n.challengeChallengeToPlay,
+                              icon: LichessIcons.challenge,
+                              label: context.l10n.challengeToPlay,
                               onPressed: user.canChallenge == true
                                   ? () => UserScreen.challengeUser(
                                       user.lightUser,
@@ -220,7 +210,7 @@ class const _UserProfileListView(
                                     )
                                   : () => showSnackBar(
                                       context,
-                                      context.l10n.challengeXDoesNotAcceptChallenges(user.username),
+                                      context.l10n.xDoesNotAcceptChallenges(user.username),
                                     ),
                             ),
                           ),

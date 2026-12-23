@@ -1,4 +1,5 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
+import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
@@ -6,6 +7,7 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game_filter.dart';
+import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/model/game/game_storage.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/network/aggregator.dart';
@@ -24,17 +26,43 @@ class const GameRepository(
   final Aggregator aggregator,
   final Future<GameStorage> storage,
 ) {
-  /// Fetches a game from lichess API, or from local storage if there is no connectivity.
+  /// Fetches the data of a round for the player with that id.
+  Future<RoundData> getRound(GameFullId id) {
+    return client.readJson(
+      Uri(path: '/$id'),
+      headers: {'Accept': 'application/json'},
+      mapper: RoundData.fromJson,
+    );
+  }
+
+  /// Fetches the data of a round as a spectator, seen from [side].
+  Future<RoundData> watchRound(GameId id, Side side) {
+    return client.readJson(
+      Uri(path: '/$id/${side.name}'),
+      headers: {'Accept': 'application/json'},
+      mapper: RoundData.fromJson,
+    );
+  }
+
+  /// Finds the id that lets the current user play the game [id].
+  ///
+  /// The server only gives the id of the game in some cases, like a rematch: it knows the player
+  /// from the session.
+  Future<GameFullId> getFullId(GameId id) {
+    return client.readJson(
+      Uri(path: '/$id'),
+      headers: {'Accept': 'application/json'},
+      mapper: (json) => gameFullIdFromRound(pick(json).required()),
+    );
+  }
+
+  /// Fetches a game from the server API, or from local storage if there is no connectivity.
   Future<ExportedGame> getGame(GameId id, {bool withBookmarked = false}) async {
     try {
       return await client.readJson(
         Uri(
           path: '/game/export/$id',
-          queryParameters: {
-            'clocks': '1',
-            'accuracy': '1',
-            if (withBookmarked) 'withBookmarked': '1',
-          },
+          queryParameters: {'clocks': '1', if (withBookmarked) 'withBookmarked': '1'},
         ),
         headers: {'Accept': 'application/json'},
         mapper: (json) => ExportedGame.fromServerJson(json, withBookmarked: withBookmarked),
@@ -52,7 +80,7 @@ class const GameRepository(
   }
 
   Future<void> requestServerAnalysis(GameId id) async {
-    await client.postRead(Uri(path: '/game/$id/request-analysis'));
+    await client.postRead(Uri(path: '/$id/request-analysis'));
   }
 
   Future<IList<LightExportedGameWithPov>> getUserGames(
@@ -63,10 +91,8 @@ class const GameRepository(
     bool withBookmarked = false,
     bool withMoves = false,
   }) {
-    assert(!filter.perfs.contains(Perf.fromPosition));
     assert(!filter.perfs.contains(Perf.puzzle));
     assert(!filter.perfs.contains(Perf.storm));
-    assert(!filter.perfs.contains(Perf.streak));
     return aggregator
         .readNdJsonList(
           Uri(
@@ -75,9 +101,7 @@ class const GameRepository(
               'max': max.toString(),
               if (until != null) 'until': until.millisecondsSinceEpoch.toString(),
               'moves': withMoves ? 'true' : 'false',
-              'lastFen': 'true',
-              'accuracy': 'true',
-              'opening': 'true',
+              'lastSfen': 'true',
               if (filter.perfs.isNotEmpty)
                 'perfType': filter.perfs.map((perf) => perf.name).join(','),
               if (filter.side != null) 'color': filter.side!.name,
@@ -94,7 +118,7 @@ class const GameRepository(
                 (e) => (
                   game: e,
                   // we know here user is not null for at least one of the players
-                  pov: e.white.user?.id == userId ? Side.white : Side.black,
+                  pov: e.sente.user?.id == userId ? Side.sente : Side.gote,
                 ),
               )
               .toIList(),
@@ -114,9 +138,7 @@ class const GameRepository(
               'max': max.toString(),
               if (until != null) 'until': until.millisecondsSinceEpoch.toString(),
               'moves': 'false',
-              'lastFen': 'true',
-              'accuracy': 'true',
-              'opening': 'true',
+              'lastSfen': 'true',
             },
           ),
           headers: {'Accept': 'application/x-ndjson'},
@@ -128,7 +150,7 @@ class const GameRepository(
                 (e) => (
                   game: e,
                   // we know here user is not null for at least one of the players
-                  pov: e.white.user?.id == authUser.user.id ? Side.white : Side.black,
+                  pov: e.sente.user?.id == authUser.user.id ? Side.sente : Side.gote,
                 ),
               )
               .toIList(),
@@ -148,7 +170,7 @@ class const GameRepository(
 
   Future<IList<LightExportedGame>> getGamesByIds(ISet<GameId> ids) {
     return client.postReadNdJsonList(
-      Uri(path: '/api/games/export/_ids', queryParameters: {'moves': 'false', 'lastFen': 'true'}),
+      Uri(path: '/games/export/_ids', queryParameters: {'moves': 'false', 'lastSfen': 'true'}),
       headers: {'Accept': 'application/x-ndjson'},
       body: ids.join(','),
       mapper: LightExportedGame.fromServerJson,
@@ -158,21 +180,23 @@ class const GameRepository(
   Future<void> saveForecast({
     required GameFullId gameId,
     required String forecast,
-    Move? moveToPlay,
+    MoveOrDrop? moveToPlay,
   }) async {
-    final uri = Uri(
-      path: moveToPlay != null
-          ? '/game/$gameId/forecasts/${moveToPlay.uci}'
-          : '/game/$gameId/forecasts',
-    );
+    final path = '/${gameId.gameId}/forecasts';
+    final uri = Uri(path: moveToPlay != null ? '$path/${moveToPlay.usi}' : path);
     await client.postRead(uri, body: forecast, headers: {'Content-type': 'application/json'});
   }
 
   Future<PlayableGame> getActiveCorrespondenceGame(GameFullId id) {
     return client.readJson(
-      Uri(path: '/game/$id/forecasts'),
+      Uri(path: '/$id'),
       headers: {'Accept': 'application/json'},
       mapper: PlayableGame.fromServerJson,
     );
   }
 }
+
+/// The full id of the player whose round is in [round], as the server gives it to that player.
+GameFullId gameFullIdFromRound(RequiredPick round) => GameFullId(
+  '${round('game', 'id').asStringOrThrow()}${round('player', 'id').asStringOrThrow()}',
+);

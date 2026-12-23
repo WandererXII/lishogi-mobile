@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:clock/clock.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
@@ -12,10 +11,8 @@ import 'package:lichess_mobile/src/model/account/home_widgets.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_game.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_games_notifier.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/blog/blog.dart';
-import 'package:lichess_mobile/src/model/blog/blog_repository.dart';
 import 'package:lichess_mobile/src/model/challenge/challenges.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/correspondence/correspondence_game_storage.dart';
 import 'package:lichess_mobile/src/model/correspondence/offline_correspondence_game.dart';
 import 'package:lichess_mobile/src/model/game/game_history.dart';
@@ -25,27 +22,22 @@ import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_providers.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
-import 'package:lichess_mobile/src/utils/image.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
 import 'package:lichess_mobile/src/view/auth/sign_in_error.dart';
-import 'package:lichess_mobile/src/view/auth/sign_in_options.dart';
 import 'package:lichess_mobile/src/view/correspondence/offline_correspondence_game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/game/offline_correspondence_games_screen.dart';
-import 'package:lichess_mobile/src/view/home/blog_carousel.dart';
 import 'package:lichess_mobile/src/view/home/following_carousel.dart';
 import 'package:lichess_mobile/src/view/home/games_carousel.dart';
-import 'package:lichess_mobile/src/view/message/conversation_screen.dart';
 import 'package:lichess_mobile/src/view/play/ongoing_games_screen.dart';
 import 'package:lichess_mobile/src/view/play/play_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/play/play_menu.dart';
@@ -60,7 +52,6 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/server_outage_display.dart';
-import 'package:lichess_mobile/src/widgets/shimmer.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -102,28 +93,12 @@ class const _IsEditingHome({required super.child, required final bool isEditingW
 const String kHideHomeWidgetCustomizationTip = 'app_hide_home_widget_customization_tip';
 
 class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
-  ImageColorWorker? _worker;
   final _refreshKey = GlobalKey<RefreshIndicatorState>();
 
   DateTime? _focusLostAt;
 
   bool wasOnline = true;
   bool hasRefreshed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadImageWorker();
-  }
-
-  Future<void> _loadImageWorker() async {
-    final worker = await ref.read(imageWorkerFactoryProvider).spawn();
-    if (mounted) {
-      setState(() {
-        _worker = worker;
-      });
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -150,14 +125,13 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
           data: (connectivity) {
             final isOnline = connectivity.isOnline;
             final authUser = ref.watch(authControllerProvider);
-            final unreadLichessMessage = ref.watch(unreadMessagesProvider).value?.lichess == true;
             final ongoingGames = ref.watch(ongoingGamesProvider);
             final offlineCorresGames = ref.watch(offlineOngoingCorrespondenceGamesProvider);
             final recentGames = ref.watch(myRecentGamesProvider);
             final nbOfGames = ref.watch(userNumberOfGamesProvider(null)).value ?? 0;
             final isTablet = isTabletOrLarger(context);
 
-            // Everything the lichess server provides is unavailable both when the
+            // Everything the lishogi server provides is unavailable both when the
             // device is offline and when the server itself is down. Widgets backed
             // by local data (recent games, offline correspondence games) keep
             // working in either case, so only the server-backed ones are hidden,
@@ -171,9 +145,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
             final featuredTournaments = hasServerContent
                 ? ref.watch(featuredTournamentsProvider)
                 : const AsyncValue.data(IListConst<LightTournament>([]));
-            final blogPosts = hasServerContent
-                ? ref.watch(blogCarouselProvider)
-                : const AsyncValue.data(IListConst<BlogPost>([]));
             final followingAsync = authUser != null && hasServerContent
                 ? ref.watch(followingCarouselProvider)
                 : const AsyncValue.data(IListConst<FollowingUser>([]));
@@ -188,8 +159,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
               data: (following) => following.isNotEmpty,
               orElse: () => true,
             );
-
-            final isKidMode = ref.watch(kidModeProvider).value ?? false;
 
             // Show the welcome screen if not logged in and there are no recent games and no stored games
             // (i.e. first installation, or the user has never played a game)
@@ -217,7 +186,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                     Center(
                       child: FilledButton.tonal(
                         onPressed: () {
-                          launchUrl(Uri.parse('https://lichess.org/patron'));
+                          launchUrl(Uri.parse('https://lishogi.org/patron'));
                         },
                         child: Text(context.l10n.patronDonate),
                       ),
@@ -227,9 +196,9 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                   Center(
                     child: FilledButton.tonal(
                       onPressed: () {
-                        launchUrl(Uri.parse('https://lichess.org/about'));
+                        launchUrl(Uri.parse('https://lishogi.org/about'));
                       },
-                      child: Text(context.l10n.aboutX('Lichess...')),
+                      child: Text(context.l10n.aboutX('Lishogi...')),
                     ),
                   ),
                   const _HomeCustomizationTip(),
@@ -267,12 +236,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                     shouldShow: hasServerContent && hasFeaturedTournaments,
                     child: FeaturedTournamentsWidget(featured: featuredTournaments),
                   ),
-                  if (_worker != null && !isKidMode)
-                    _EditableWidget(
-                      widget: HomeEditableWidget.blogCarousel,
-                      shouldShow: hasServerContent,
-                      child: _BlogCarouselWidget(blogPosts, _worker!),
-                    ),
                 ],
               ];
             } else if (isTablet) {
@@ -312,12 +275,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                         children: [
                           const SizedBox(height: 8.0),
                           FeaturedTournamentsWidget(featured: featuredTournaments),
-                          if (_worker != null && !isKidMode)
-                            _EditableWidget(
-                              widget: HomeEditableWidget.blogCarousel,
-                              shouldShow: hasServerContent,
-                              child: _BlogCarouselWidget(blogPosts, _worker!),
-                            ),
                           RecentGamesWidget(
                             recentGames: recentGames,
                             nbOfGames: nbOfGames,
@@ -374,12 +331,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                   shouldShow: hasServerContent && hasFeaturedTournaments,
                   child: FeaturedTournamentsWidget(featured: featuredTournaments),
                 ),
-                if (_worker != null && !isKidMode)
-                  _EditableWidget(
-                    widget: HomeEditableWidget.blogCarousel,
-                    shouldShow: hasServerContent,
-                    child: _BlogCarouselWidget(blogPosts, _worker!),
-                  ),
                 _EditableWidget(
                   widget: HomeEditableWidget.recentGames,
                   shouldShow: true,
@@ -395,12 +346,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
             final content = ListView(
               physics: const AlwaysScrollableScrollPhysics(),
               controller: homeScrollController,
-              children: [
-                if (unreadLichessMessage) const _LichessMessageBanner(),
-                if (authUser != null && hasServerContent && !widget.editModeEnabled)
-                  const _YearRecapBanner(),
-                ...widgets,
-              ],
+              children: widgets,
             );
 
             return FocusDetector(
@@ -424,7 +370,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                           title: Text(context.l10n.mobileSettingsHomeWidgets),
                           leading: TextButton(
                             onPressed: () => Navigator.of(context).pop(),
-                            child: Text(context.l10n.ok),
+                            child: Text(context.l10n.mobileOkButton),
                           ),
                           leadingWidth: 80.0,
                           automaticallyImplyLeading: false,
@@ -476,115 +422,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
   }
 }
 
-class const _LichessMessageBanner() extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final theme = Theme.of(context);
-    return Material(
-      color: theme.colorScheme.tertiaryContainer,
-      child: InkWell(
-        onTap: () {
-          Navigator.of(context)
-              .pushHidingTabBar(
-                ConversationScreen.buildRoute(
-                  user: const LightUser(id: UserId('lichess'), name: 'lichess'),
-                ),
-              )
-              .then((_) => ref.invalidate(unreadMessagesProvider));
-        },
-        child: Padding(
-          padding: Styles.bodyPadding,
-          child: Column(
-            children: [
-              Text(
-                context.l10n.showUnreadLichessMessage,
-                style: TextStyle(
-                  color: theme.colorScheme.onTertiaryContainer,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(height: 4.0),
-              Text(
-                context.l10n.readTheMessage,
-                style: TextStyle(color: theme.colorScheme.onTertiaryContainer),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-const String kHideYearRecapBannerPrefix = 'app_hide_year_recap_banner_';
-const kYearRecapBannerFirstDecemberDay = 10;
-const kYearRecapBannerLastJanuaryDay = 5;
-
-/// The year whose recap is promoted on [date], or null outside the recap season (December from
-/// [kYearRecapBannerFirstDecemberDay], and January until [kYearRecapBannerLastJanuaryDay]).
-@visibleForTesting
-int? yearRecapBannerYear(DateTime date) => switch (date.month) {
-  12 when date.day >= kYearRecapBannerFirstDecemberDay => date.year,
-  1 when date.day <= kYearRecapBannerLastJanuaryDay => date.year - 1,
-  _ => null,
-};
-
-/// Promotes the year end recap on lichess.org during the recap season, until dismissed.
-class const _YearRecapBanner() extends StatefulWidget {
-  @override
-  State<_YearRecapBanner> createState() => _YearRecapBannerState();
-}
-
-class _YearRecapBannerState() extends State<_YearRecapBanner> {
-  @override
-  Widget build(BuildContext context) {
-    final year = yearRecapBannerYear(clock.now());
-    final prefs = LichessBinding.instance.sharedPreferences;
-    if (year == null || prefs.getBool('$kHideYearRecapBannerPrefix$year') == true) {
-      return const SizedBox.shrink();
-    }
-
-    final theme = Theme.of(context);
-    final textColor = theme.colorScheme.onTertiaryContainer;
-    return Material(
-      color: theme.colorScheme.tertiaryContainer,
-      child: InkWell(
-        onTap: () => launchUrl(lichessUri('/recap')),
-        child: Padding(
-          padding: Styles.bodyPadding.copyWith(right: 0.0),
-          child: Row(
-            children: [
-              Icon(Icons.celebration_outlined, color: textColor),
-              const SizedBox(width: 12.0),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      context.l10n.recapRecapReady('$year'),
-                      style: TextStyle(color: textColor, fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4.0),
-                    Text(context.l10n.recapAwaitQuestion, style: TextStyle(color: textColor)),
-                  ],
-                ),
-              ),
-              SemanticIconButton(
-                icon: Icon(Icons.close, color: textColor),
-                semanticsLabel: context.l10n.close,
-                onPressed: () {
-                  prefs.setBool('$kHideYearRecapBannerPrefix$year', true);
-                  setState(() {});
-                },
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 class const _SignInWidget() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -595,7 +432,7 @@ class const _SignInWidget() extends ConsumerWidget {
     return FilledButton(
       onPressed: switch (signInState) {
         MutationPending() => null,
-        _ => () => showSignInOptions(context, ref),
+        _ => () => startSignIn(ref),
       },
       child: Text(context.l10n.signIn),
     );
@@ -730,7 +567,7 @@ class const _GreetingWidget(
           ),
           if (!isOnline)
             Text(
-              context.l10n.noNetwork,
+              context.l10n.offline,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextTheme.of(context).bodySmall
@@ -759,37 +596,6 @@ class const _TabletCreateAGameSection() extends StatelessWidget {
   }
 }
 
-class const _BlogCarouselWidget(
-  final AsyncValue<IList<BlogPost>> posts,
-  final ImageColorWorker worker,
-) extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Padding(
-      padding: Styles.verticalBodyPadding,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
-            padding: Styles.horizontalBodyPadding,
-            child: ListSectionHeader(title: Text(context.l10n.blog)),
-          ),
-          switch (posts) {
-            AsyncData(:final value) => BlogCarousel(posts: value, worker: worker),
-            AsyncError() => const Padding(
-              padding: Styles.bodySectionPadding,
-              child: Text('Could not load blog posts.'),
-            ),
-            _ => Shimmer(
-              child: ShimmerLoading(isLoading: true, child: BlogCarousel.loading(worker: worker)),
-            ),
-          },
-        ],
-      ),
-    );
-  }
-}
-
 class const _OngoingGamesCarousel(
   final AsyncValue<IList<OngoingGame>> games, {
   required final int maxGamesToShow,
@@ -813,7 +619,7 @@ class const _OngoingGamesCarousel(
                 source: ExistingGameSource(game.fullId),
                 loadingPosition: (
                   variant: game.variant,
-                  fen: game.fen,
+                  sfen: game.sfen,
                   orientation: game.orientation,
                   lastMove: game.lastMove,
                 ),
@@ -854,9 +660,8 @@ class const _OfflineCorrespondenceCarousel(
               id: el.$2.id,
               fullId: el.$2.fullId,
               orientation: el.$2.orientation,
-              fen: el.$2.lastPosition.fen,
+              sfen: el.$2.lastPosition.sfen,
               perf: el.$2.perf,
-              speed: el.$2.speed,
               variant: el.$2.variant,
               opponent: el.$2.opponent!.user,
               isMyTurn: el.$2.isMyTurn,
@@ -978,9 +783,9 @@ class const _ChallengeScreenButton() extends ConsumerWidget {
       icon: Badge.count(
         count: inwardCount,
         isLabelVisible: inwardCount > 0,
-        child: const Icon(LichessIcons.crossed_swords, size: 18.0),
+        child: const Icon(LichessIcons.challenge, size: 18.0),
       ),
-      semanticsLabel: context.l10n.preferencesNotifyChallenge,
+      semanticsLabel: context.l10n.challenges,
       onPressed: connectionStatus != LichessConnectionStatus.online
           ? null
           : () {

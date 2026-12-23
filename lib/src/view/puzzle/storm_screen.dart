@@ -1,13 +1,10 @@
-import 'package:chessground/chessground.dart';
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/storm.dart';
@@ -20,7 +17,6 @@ import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_error_board_widget.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_history_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/storm_clock.dart';
@@ -28,6 +24,7 @@ import 'package:lichess_mobile/src/view/puzzle/storm_dashboard.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
@@ -36,6 +33,7 @@ import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const StormScreen({super.key}) extends ConsumerStatefulWidget {
   static Route<dynamic> buildRoute() {
@@ -53,10 +51,10 @@ class _StormScreenState() extends ConsumerState<StormScreen> {
       child: PlatformScaffold(
         extendBodyBehindAppBar: false,
         appBar: PlatformAppBar(
-          title: const Text('Puzzle Storm'),
+          title: const Text('Tsume Storm'),
           actionsBuilder: (context, ref) => [
             SemanticIconButton(
-              semanticsLabel: context.l10n.aboutX('Puzzle Storm'),
+              semanticsLabel: context.l10n.aboutX('Tsume Storm'),
               onPressed: () => _showStormInfo(context),
               icon: const Icon(Icons.info_outline),
             ),
@@ -115,12 +113,12 @@ class const _Body({required final PuzzleStormResponse data}) extends ConsumerSta
 
 class _BodyState() extends ConsumerState<_Body> {
   final _boardKey = GlobalKey(debugLabel: 'boardOnStormScreen');
-  late final ChessboardController _controller;
+  late final ShogiboardController _controller;
 
   @override
   void initState() {
     super.initState();
-    _controller = ChessboardController(game: _buildGameData());
+    _controller = ShogiboardController(game: _buildGameData());
   }
 
   @override
@@ -140,23 +138,20 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 
   PlayerSide _playerSide(StormState state) {
-    return !state.firstMovePlayed || state.mode == StormMode.ended || state.position.isGameOver
+    return state.mode == StormMode.ended || state.position.isEnd()
         ? PlayerSide.none
-        : state.pov == Side.white
-        ? PlayerSide.white
-        : PlayerSide.black;
+        : state.pov == Side.sente
+        ? PlayerSide.sente
+        : PlayerSide.gote;
   }
 
   GameData _buildGameData() {
     final state = ref.read(stormControllerProvider((widget.data.puzzles, widget.data.timestamp)));
     final boardPreferences = ref.read(boardPreferencesProvider);
     return buildGameData(
-      fen: state.position.fen,
-      variant: Variant.standard,
       position: state.position,
       playerSide: _playerSide(state),
       lastMove: state.lastMove,
-      castlingMethod: boardPreferences.castlingMethod,
       boardHighlights: boardPreferences.boardHighlights,
     );
   }
@@ -183,6 +178,16 @@ class _BodyState() extends ConsumerState<_Body> {
     final ctrlProvider = stormControllerProvider((widget.data.puzzles, widget.data.timestamp));
     final boardPreferences = ref.watch(boardPreferencesProvider);
     final stormState = ref.watch(ctrlProvider);
+    final boardSettings = ref
+        .watchBoardSettings(context)
+        .forPlay(context)
+        .copyWith(
+          enablePremoves: boardPreferences.premoves,
+          drawShape: DrawShapeOptions(
+            enable: boardPreferences.enableShapeDrawings,
+            newShapeColor: boardPreferences.shapeColor.color,
+          ),
+        );
 
     ref.listen(ctrlProvider, (prev, state) {
       if (prev?.mode != StormMode.ended && state.mode == StormMode.ended) {
@@ -199,8 +204,8 @@ class _BodyState() extends ConsumerState<_Body> {
       ctrlProvider.select(
         (s) => (
           puzzleIndex: s.puzzleIndex,
-          fen: s.position.fen,
-          lastMoveUci: s.lastMove?.uci,
+          sfen: s.position.sfen,
+          lastMoveUsi: s.lastMove?.usi,
           side: _playerSide(s),
           ply: s.position.ply,
         ),
@@ -215,7 +220,7 @@ class _BodyState() extends ConsumerState<_Body> {
       },
     );
     ref.listen(
-      boardPreferencesProvider.select((p) => (p.castlingMethod, p.boardHighlights)),
+      boardPreferencesProvider.select((p) => p.boardHighlights),
       (_, _) => _applyBoardUpdate(),
     );
 
@@ -245,193 +250,28 @@ class _BodyState() extends ConsumerState<_Body> {
         // view padding can change on Android when immersive mode is enabled, so to prevent any
         // board vertical shift, we set `maintainBottomViewPadding` to true.
         maintainBottomViewPadding: true,
-        child: Column(
-          children: [
-            Expanded(
-              child: Center(
-                child: SafeArea(
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final orientation = constraints.maxWidth > constraints.maxHeight
-                          ? Orientation.landscape
-                          : Orientation.portrait;
-                      final isTablet = isTabletOrLarger(context);
-
-                      final defaultSettings = boardPreferences
-                          .toBoardSettings(
-                            Variant.standard,
-                            appBrightness: Theme.of(context).brightness,
-                          )
-                          .copyWith(
-                            borderRadius: isTablet ? Styles.boardBorderRadius : BorderRadius.zero,
-                            boxShadow: isTablet ? boardShadows : const <BoxShadow>[],
-                            enablePremoves: boardPreferences.premoves,
-                            drawShape: DrawShapeOptions(
-                              enable: boardPreferences.enableShapeDrawings,
-                              newShapeColor: boardPreferences.shapeColor.color,
-                            ),
-                          );
-
-                      if (orientation == Orientation.landscape) {
-                        final defaultBoardSize =
-                            constraints.biggest.shortestSide - (kTabletBoardTableSidePadding * 2);
-                        final sideWidth = constraints.biggest.longestSide - defaultBoardSize;
-                        final boardSize = sideWidth >= 250
-                            ? defaultBoardSize
-                            : constraints.biggest.longestSide / kGoldenRatio -
-                                  (kTabletBoardTableSidePadding * 2);
-                        return Padding(
-                          padding: const EdgeInsets.all(kTabletBoardTableSidePadding),
-                          child: Row(
-                            textDirection: boardPreferences.landscapeBoardPosition.textDirection,
-                            mainAxisSize: MainAxisSize.max,
-                            children: [
-                              BoardWidget(
-                                boardKey: _boardKey,
-                                size: boardSize,
-                                controller: _controller,
-                                onMove: (move, {viaDragAndDrop}) =>
-                                    ref.read(ctrlProvider.notifier).onUserMove(move),
-                                orientation: stormState.pov,
-                                settings: defaultSettings,
-                              ),
-                              const SizedBox(width: 16.0),
-                              Expanded(
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        StormClockWidget(clock: stormState.clock),
-                                        if (stormState.mode == StormMode.initial)
-                                          Column(
-                                            mainAxisAlignment: MainAxisAlignment.center,
-                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                            children: [
-                                              Text(
-                                                context.l10n.stormMoveToStart,
-                                                maxLines: 1,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: const TextStyle(
-                                                  fontSize: 16,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              Text(
-                                                stormState.pov == Side.white
-                                                    ? context
-                                                          .l10n
-                                                          .stormYouPlayTheWhitePiecesInAllPuzzles
-                                                    : context
-                                                          .l10n
-                                                          .stormYouPlayTheBlackPiecesInAllPuzzles,
-                                                maxLines: 2,
-                                                overflow: TextOverflow.ellipsis,
-                                                style: const TextStyle(fontSize: 12),
-                                              ),
-                                            ],
-                                          ),
-                                      ],
-                                    ),
-
-                                    Padding(
-                                      padding: EdgeInsets.symmetric(
-                                        horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
-                                        vertical: 32.0,
-                                      ),
-                                      child: Center(
-                                        child: Card(
-                                          child: Padding(
-                                            padding: const EdgeInsets.all(24.0),
-                                            child: Row(
-                                              mainAxisSize: MainAxisSize.min,
-                                              children: [
-                                                Icon(
-                                                  LichessIcons.storm,
-                                                  size: 150.0,
-                                                  color: ColorScheme.of(context).primary,
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Text(
-                                                  stormState.numSolved.toString().padRight(2),
-                                                  style: TextStyle(
-                                                    fontSize: 90.0,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: ColorScheme.of(context).primary,
-                                                    fontFeatures: const [
-                                                      FontFeature.tabularFigures(),
-                                                    ],
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-
-                                    _Combo(stormState.combo),
-                                    _BottomBar(widget.data),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        );
-                      } else {
-                        final defaultBoardSize = constraints.biggest.shortestSide;
-                        final double boardSize = isTablet
-                            ? defaultBoardSize - kTabletBoardTableSidePadding * 2
-                            : defaultBoardSize;
-
-                        return Column(
-                          mainAxisSize: MainAxisSize.max,
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Expanded(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
-                                ),
-                                child: _TopTable(widget.data),
-                              ),
-                            ),
-                            Padding(
-                              padding: isTablet
-                                  ? const EdgeInsets.symmetric(
-                                      horizontal: kTabletBoardTableSidePadding,
-                                    )
-                                  : EdgeInsets.zero,
-                              child: BoardWidget(
-                                boardKey: _boardKey,
-                                size: boardSize,
-                                controller: _controller,
-                                onMove: (move, {viaDragAndDrop}) =>
-                                    ref.read(ctrlProvider.notifier).onUserMove(move),
-                                orientation: stormState.pov,
-                                settings: defaultSettings,
-                              ),
-                            ),
-                            Expanded(
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(
-                                  horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
-                                ),
-                                child: _Combo(stormState.combo),
-                              ),
-                            ),
-                            _BottomBar(widget.data),
-                          ],
-                        );
-                      }
-                    },
-                  ),
-                ),
-              ),
-            ),
-          ],
+        child: BoardTableLayout(
+          minTopHeight: 70.0,
+          minBottomHeight: 56.0,
+          boardBuilder: (layout) => BoardWidget(
+            boardKey: _boardKey,
+            layout: layout,
+            controller: _controller,
+            onMove: (move, {viaDragAndDrop}) => ref.read(ctrlProvider.notifier).onUserMove(move),
+            orientation: stormState.pov,
+            settings: boardSettings,
+          ),
+          top: _TopTable(widget.data),
+          bottom: Center(child: _Combo(stormState.combo)),
+          side: Column(
+            children: [
+              SizedBox(height: 70.0, child: _TopTable(widget.data)),
+              const Spacer(),
+              _Combo(stormState.combo),
+              const SizedBox(height: 16.0),
+            ],
+          ),
+          bottomBar: _BottomBar(widget.data),
         ),
       ),
     );
@@ -451,44 +291,27 @@ Future<void> _showStormInfo(BuildContext context) {
   return showAdaptiveNavigationSheet<void>(
     context: context,
     builder: (context) => PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.aboutX('Puzzle Storm'))),
+      appBar: PlatformAppBar(title: Text(context.l10n.aboutX('Tsume Storm'))),
       body: ListView(
-        children: const [
+        children: [
           Padding(
             padding: Styles.bodyPadding,
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(
-                    text: 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.',
-                  ),
-                  TextSpan(text: '\n\n'),
-                  TextSpan(text: 'Combo bar\n', style: TextStyle(fontSize: 18)),
-                  TextSpan(
-                    text: 'Each correct ',
-                    children: [
-                      TextSpan(
-                        text: 'move',
-                        style: TextStyle(fontWeight: FontWeight.bold),
-                      ),
-                      TextSpan(
-                        text: ' fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.',
-                      ),
-                    ],
-                  ),
-                  TextSpan(text: '\n\n'),
-                  TextSpan(text: 'Bonus values:\n'),
-                  TextSpan(text: '• 5 moves: +3s\n'),
-                  TextSpan(text: '• 12 moves: +5s\n'),
-                  TextSpan(text: '• 20 moves: +7s\n'),
-                  TextSpan(text: '• 30 moves: +10s\n'),
-                  TextSpan(text: '• Then +10s every 10 other moves.\n'),
-                  TextSpan(text: '\n'),
-                  TextSpan(
-                    text: 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.',
-                  ),
-                ],
-              ),
+            child: Column(
+              crossAxisAlignment: .start,
+              children: [
+                Text(context.l10n.mobileStormGoal),
+                const SizedBox(height: 16.0),
+                Text(context.l10n.mobileStormComboBar, style: Styles.sectionTitle),
+                const SizedBox(height: 4.0),
+                Text(context.l10n.mobileStormComboRule),
+                const SizedBox(height: 16.0),
+                Text(context.l10n.mobileStormBonusTitle),
+                for (final (moves, seconds) in const [(5, 3), (12, 5), (20, 7), (30, 10)])
+                  Text('• ${context.l10n.mobileStormBonusItem('$moves', '$seconds')}'),
+                Text('• ${context.l10n.mobileStormBonusAfter}'),
+                const SizedBox(height: 16.0),
+                Text(context.l10n.mobileStormWrongMove),
+              ],
             ),
           ),
         ],
@@ -526,9 +349,7 @@ class const _TopTable(final PuzzleStormResponse data) extends ConsumerWidget {
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                     Text(
-                      stormState.pov == Side.white
-                          ? context.l10n.stormYouPlayTheWhitePiecesInAllPuzzles
-                          : context.l10n.stormYouPlayTheBlackPiecesInAllPuzzles,
+                      context.l10n.xPlays(context.l10n.sideName(stormState.pov)),
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
                       style: const TextStyle(fontSize: 12),
@@ -747,7 +568,7 @@ class const _BottomBar(final PuzzleStormResponse data) extends ConsumerWidget {
         ),
         if (stormState.mode == StormMode.running)
           BottomBarButton(
-            icon: LichessIcons.flag,
+            icon: LichessIcons.surrender,
             label: context.l10n.stormEndRun.split('(').first.trimRight(),
             showLabel: true,
             onTap: stormState.puzzleIndex >= 1
@@ -761,7 +582,7 @@ class const _BottomBar(final PuzzleStormResponse data) extends ConsumerWidget {
         if (stormState.mode == StormMode.ended && stormState.stats != null)
           BottomBarButton(
             icon: Icons.open_in_new,
-            label: 'Result',
+            label: context.l10n.mobileResult,
             showLabel: true,
             onTap: () => _showStats(context, stormState.stats!),
           ),
@@ -800,7 +621,6 @@ class _RunStatsPopupState() extends ConsumerState<_RunStatsPopup> {
   @override
   Widget build(BuildContext context) {
     final puzzleList = widget.stats.historyFilter(filter);
-    final showRatings = ref.watch(showRatingsPrefProvider).value;
     final highScoreWidgets = widget.stats.newHigh != null
         ? [
             const SizedBox(height: 16),
@@ -833,12 +653,25 @@ class _RunStatsPopupState() extends ConsumerState<_RunStatsPopup> {
     return ListView(
       children: [
         ...?highScoreWidgets,
+        if (widget.stats.saveError case final error?)
+          Padding(
+            padding: Styles.bodySectionPadding,
+            child: Text(
+              switch (error) {
+                .notVerified => context.l10n.stormRunNotSavedNotVerified,
+                .refused => context.l10n.stormRunNotSaved,
+                .unknown => context.l10n.stormRunMayNotBeSaved,
+              },
+              textAlign: .center,
+              style: TextStyle(color: ColorScheme.of(context).error),
+            ),
+          ),
         ListSection(
           header: Text('${widget.stats.score} ${context.l10n.stormPuzzlesSolved}'),
           children: [
             _StatsRow(context.l10n.stormMoves, widget.stats.moves.toString()),
             _StatsRow(
-              context.l10n.accuracy,
+              context.l10n.stormAccuracy,
               percentFormat.format((widget.stats.moves - widget.stats.errors) / widget.stats.moves),
             ),
             _StatsRow(context.l10n.stormCombo, widget.stats.comboBest.toString()),
@@ -898,11 +731,7 @@ class _RunStatsPopupState() extends ConsumerState<_RunStatsPopup> {
               ),
               const SizedBox(height: 3.0),
               if (puzzleList.isNotEmpty)
-                PuzzleHistoryPreview(
-                  puzzleList,
-                  shouldOpenCasualPuzzleRun: true,
-                  showRatings: showRatings != null && showRatings != .no,
-                )
+                PuzzleHistoryPreview(puzzleList, shouldOpenCasualPuzzleRun: true, showRatings: true)
               else
                 Center(child: Text(context.l10n.mobilePuzzleStormFilterNothingToShow)),
             ],

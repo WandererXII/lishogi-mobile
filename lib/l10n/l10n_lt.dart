@@ -9,7 +9,13 @@ class AppLocalizationsLt extends AppLocalizations {
   AppLocalizationsLt([String locale = 'lt']) : super(locale);
 
   @override
-  String get mobileAcceptDraw => 'Priimti lygiąsias?';
+  String get mobileAbortTraining => 'Abort training';
+
+  @override
+  String get mobileAbout => 'Apie';
+
+  @override
+  String get mobileAcceptRematch => 'Accept rematch';
 
   @override
   String get mobileAccount => 'Paskyra';
@@ -18,7 +24,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileAccountPreferences => 'Paskyros nuostatos';
 
   @override
-  String get mobileAccountPreferencesHelp => 'Šie nustatymai taikomi jūsų „Lichess“ paskyrai ir bus naudojami visuose įrenginiuose.';
+  String get mobileAccountPreferencesHelp => 'Šie nustatymai taikomi jūsų „Lishogi“ paskyrai ir bus naudojami visuose įrenginiuose.';
+
+  @override
+  String get mobileAddAccount => 'Add account';
 
   @override
   String get mobileAddToStudy => 'Pridėti prie studijų';
@@ -30,42 +39,102 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileAllowTakebacksAndHints => 'Leisti atšaukti ėjimus ir rodyti patarimus';
 
   @override
-  String get mobileAppLogs => 'App logs';
+  String get mobileAmoledBlack => 'Amoled black';
 
   @override
-  String get mobileAmoledBlack => 'Amoled black';
+  String get mobileAnalyseImport => 'Open on the analysis board';
+
+  @override
+  String get mobileAppLogs => 'App logs';
 
   @override
   String get mobileAreYouSure => 'Are you sure?';
 
   @override
-  String mobileAreYouSureDownloadNnue(String param) {
-    return 'Are you sure you want to download the NNUE file ($param)?';
-  }
+  String get mobileBackgroundImage => 'Background image';
+
+  @override
+  String get mobileBlindfold => 'Blindfold';
+
+  @override
+  String get mobileBoardHighlights => 'Lentos paryškinimai (paskutinis ėjimas ir šachas)';
 
   @override
   String get mobileBoardPositionLandscape => 'Board position in landscape mode';
 
   @override
+  String get mobileBoardReset => 'Atstatyti spalvas į pradines';
+
+  @override
   String get mobileBoardSettings => 'Board settings';
 
   @override
-  String get mobileBronsteinDelay => 'Bronstein delay';
+  String get mobileBotCannotChat => 'Bot accounts cannot send nor receive messages.';
+
+  @override
+  String get mobileCalculatingMoves => 'Apskaičiuojami ėjimai...';
+
+  @override
+  String get mobileCanBeDisabledDuringGame => 'Gali būti išjungta partijos metu per lentos meniu';
+
+  @override
+  String get mobileCancelRematchOffer => 'Atšaukti revanšo pasiūlymą';
 
   @override
   String get mobileCancelTakebackOffer => 'Cancel takeback offer';
 
   @override
+  String get mobileCannotFilterByUnstableRating => 'It is not possible to filter by rating because your rating is not stable.\nPlaying rated games will increase stability.';
+
+  @override
   String get mobileChallengeCreated => 'Challenge created: You will be notified when the game starts.\nYou can access it from the home tab.';
+
+  @override
+  String get mobileChallengeDeclineCasual => 'Vietoje šio iššūkio atsiųskite nevertinamą iššūkį.';
+
+  @override
+  String get mobileChallengeDeclineGeneric => 'Šiuo metu iššūkių nepriimu.';
+
+  @override
+  String get mobileChallengeDeclineLater => 'Šiuo metu nepriimu iššūkių, pabandykite dar kartą vėliau.';
+
+  @override
+  String get mobileChallengeDeclineNoBot => 'Nepriimu iššūkių iš programų.';
+
+  @override
+  String get mobileChallengeDeclineOnlyBot => 'Priimu iššūkius tik iš programų.';
+
+  @override
+  String get mobileChallengeDeclineRated => 'Vietoje šio iššūkio atsiųskite vertinamą iššūkį.';
+
+  @override
+  String get mobileChallengeDeclineStandard => 'Šiuo metu nepriimu variantų iššūkių.';
+
+  @override
+  String get mobileChallengeDeclineTimeControl => 'Nepriimu iššūkių su šia laiko kontrole.';
+
+  @override
+  String get mobileChallengeDeclineTooFast => 'Ši laiko kontrolė man per greita, kitame iššūkyje nurodykite lėtesnį žaidimą.';
+
+  @override
+  String get mobileChallengeDeclineTooSlow => 'Ši laiko kontrolė man per lėta, kitame iššūkyje nurodykite greitesnį žaidimą.';
+
+  @override
+  String get mobileChallengeDeclineVariant => 'Šiuo metu nenoriu žaisti šio varianto.';
 
   @override
   String get mobileChallengeFromPosition => 'Challenge from position';
 
   @override
-  String get mobileChapterName => 'Chapter Name';
+  String mobileChallengeX(String param) {
+    return 'Teikti iššūkį $param';
+  }
 
   @override
-  String get mobileChessEngine => 'Chess engine';
+  String get mobileChapterMoves => 'Chapter moves (USI)';
+
+  @override
+  String get mobileChapterName => 'Chapter Name';
 
   @override
   String get mobileChooseCustomBackground => 'Choose a custom background';
@@ -77,21 +146,61 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileClearMoves => 'Clear moves';
 
   @override
-  String get mobileCodeExpiresMessage => 'The code expires after 5 minutes and can only be used once.';
+  String get mobileCloseAccountForeverLabel => 'Close forever: make it impossible to reopen';
 
   @override
-  String get mobileCodeFieldLabel => 'Code';
+  String get mobileCloseAccountForeverWarning => 'Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.';
 
   @override
-  String mobileCodeLengthMessage(String param) {
-    return 'The code is $param characters long.';
-  }
+  String get mobileCloseYourAccount => 'close your account';
+
+  @override
+  String get mobileCollapseVariations => 'Slėpti variantus';
+
+  @override
+  String get mobileColorBlue => 'Blue';
+
+  @override
+  String get mobileColorGreen => 'Green';
+
+  @override
+  String get mobileColorRed => 'Red';
+
+  @override
+  String get mobileColorYellow => 'Yellow';
+
+  @override
+  String get mobileComputerAnalysisDisabled => 'Kompiuterinė analizė išjungta';
+
+  @override
+  String get mobileConversationBlocked => 'This conversation is blocked.';
+
+  @override
+  String get mobileCoordinatesFindSquare => 'Rasti langelį';
+
+  @override
+  String get mobileCoordinatesNameSquare => 'Pavadinti langelį';
+
+  @override
+  String get mobileCoordinatesYouHaveThirtySeconds => 'Turite 30 sekundžių pažymėti kiek galima daugiau langelių!';
 
   @override
   String get mobileCopied => 'Copied.';
 
   @override
+  String get mobileCopyMainLine => 'Copy main line (USI)';
+
+  @override
+  String get mobileCopyToClipboard => 'Kopijuoti į iškarpinę';
+
+  @override
+  String get mobileCopyVariation => 'Copy variation (USI)';
+
+  @override
   String get mobileCorrespondenceClearSavedMove => 'Clear saved move';
+
+  @override
+  String get mobileCorrespondenceGameUpdates => 'Korespondencinių partijų naujienos';
 
   @override
   String get mobileCustomizeButton => 'Customize';
@@ -103,13 +212,36 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileCustomizeHomeTipDismiss => 'Dismiss';
 
   @override
-  String get mobileDeleteAllLogsConfirmation => 'Do you want to delete all logs?';
-
-  @override
   String get mobileDangerZone => 'Danger zone';
 
   @override
+  String get mobileDeclineRematch => 'Decline rematch';
+
+  @override
+  String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
+
+  @override
+  String get mobileDeleteAccountWarning => 'Once you delete your account, it\'s removed from Lishogi and our administrators won\'t be able to bring it back for you.';
+
+  @override
+  String get mobileDeleteAllLogsConfirmation => 'Do you want to delete all logs?';
+
+  @override
+  String get mobileDeleteConversation => 'Delete conversation';
+
+  @override
+  String get mobileDeleteConversationConfirm => 'Are you sure you want to delete this conversation?';
+
+  @override
   String get mobileDeleteYourAccount => 'Delete your account';
+
+  @override
+  String get mobileDimBoard => 'Dim board in dark mode';
+
+  @override
+  String mobileDimBoardHint(String param) {
+    return 'Not available while “$param” is on';
+  }
 
   @override
   String get mobileDisplayModeCompact => 'Compact';
@@ -118,13 +250,37 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileDisplayModeDetailed => 'Detailed';
 
   @override
-  String get mobileDoYouAcceptChallenge => 'Do you accept the challenge?';
+  String get mobileDownloadAnnotated => 'Siųstis anotuotą';
 
   @override
   String get mobileDownloadMyGames => 'Download my games';
 
   @override
+  String get mobileDownloadRaw => 'Siųstis neapdorotą';
+
+  @override
+  String get mobileDoYouAcceptChallenge => 'Do you accept the challenge?';
+
+  @override
+  String get mobileDrawRate => 'Lygiųjų dažnumas';
+
+  @override
+  String get mobileEnable => 'Įjungti';
+
+  @override
+  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
+
+  @override
+  String get mobileEngineSettings => 'Engine settings';
+
+  @override
+  String get mobileEvenGame => 'Even game';
+
+  @override
   String get mobileFeedbackButton => 'Feedback';
+
+  @override
+  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
 
   @override
   String get mobileFilters => 'Filters';
@@ -134,6 +290,15 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get mobileFlipPiecesAfterMove => 'Flip pieces and opponent info after move';
+
+  @override
+  String get mobileFollowUs => 'To get updates, follow us on social media.';
+
+  @override
+  String get mobileGameAsGIF => 'Žaidimas kaip GIF animacija';
+
+  @override
+  String get mobileGameInformation => 'Game information';
 
   @override
   String get mobileGetFeedbackOnMoves => 'Get feedback on your moves';
@@ -158,7 +323,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileGoodMoveButThereIsBetter => 'Good move, but there\'s better';
 
   @override
+  String get mobileGoOnlineForPuzzles => 'No more puzzles. Go online to get more.';
+
+  @override
   String get mobileHello => 'Hello';
+
+  @override
+  String get mobileHideEvaluation => 'Hide evaluation';
 
   @override
   String get mobileHomeTab => 'Namai';
@@ -167,15 +338,25 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileHttpLogs => 'Network logs';
 
   @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'If an account matches $param1, a $param2 character code was sent to it. Check your inbox and enter the code below.';
-  }
+  String get mobileInlineNotation => 'Įterptas žymėjimas';
 
   @override
-  String get mobileInvalidOrExpiredLoginCode => 'This code is invalid or has expired.';
+  String get mobileInvalidGame => 'This is not a valid position or game.';
+
+  @override
+  String get mobileKidModeIsEnabled => 'Vaiko funkcija įjungta.';
+
+  @override
+  String get mobileLess => 'Less';
+
+  @override
+  String get mobileLoadPosition => 'Įkelti poziciją';
 
   @override
   String get mobileLocalDatabaseSize => 'Local database size';
+
+  @override
+  String get mobileManagedAccountCannotBeClosed => 'Jūsų paskyra yra valdoma ir negali būti uždaryta.';
 
   @override
   String get mobileMoveOnRelease => 'Move on release';
@@ -184,16 +365,42 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileMoveOnReleaseSubtitle => 'When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.';
 
   @override
+  String get mobileMovesCopied => 'Moves copied.';
+
+  @override
   String get mobileMustBeLoggedIn => 'You must be logged in to view this page.';
 
   @override
   String get mobileNbOfflinePuzzles => 'Offline puzzles';
 
   @override
+  String get mobileNewDirectMessage => 'New direct message';
+
+  @override
   String get mobileNewGame => 'New game';
 
   @override
+  String get mobileNextChapter => 'Kitas skyrius';
+
+  @override
+  String get mobileNextGame => 'Go to the next game';
+
+  @override
   String get mobileNextMistake => 'Next mistake';
+
+  @override
+  String get mobileNoInternet => 'No internet connection.';
+
+  @override
+  String mobileNoMessagesFromX(String param) {
+    return '$param doesn’t accept new messages.';
+  }
+
+  @override
+  String get mobileNoPracticeClock => 'Practice mode is played without a clock.';
+
+  @override
+  String get mobileNoPuzzlesToReplay => 'No more puzzles to replay.';
 
   @override
   String get mobileNoSearchResults => 'No results';
@@ -202,13 +409,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileNotFollowingAnyUser => 'You are not following any users.';
 
   @override
+  String get mobileNothingToSeeHere => 'Nieko naujo.';
+
+  @override
   String get mobileOkButton => 'OK';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Opening Explorer is not available offline.';
+  String get mobileOngoing => 'Vykstančios';
 
   @override
-  String get mobileOrImportPgnFile => 'Or import a PGN file';
+  String get mobileOnlyExistingConversations => 'Tik esami pokalbiai';
+
+  @override
+  String get mobileOrLetYourOpponentScanQrCode => 'Arba leiskite priešininkui nuskenuoti šį QR kodą';
 
   @override
   String get mobileOverTheBoard => 'Žaidimas lentoje';
@@ -217,55 +430,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobilePasteFromClipboard => 'Paste from clipboard';
 
   @override
-  String get mobilePerfShortAntichess => 'Antichess';
+  String get mobilePasteGameHere => 'Paste a position (SFEN) or moves (USI), for example:';
 
   @override
-  String get mobilePerfShortAtomic => 'Atomic';
-
-  @override
-  String get mobilePerfShortBlitz => 'Blitz';
-
-  @override
-  String get mobilePerfShortBullet => 'Bullet';
-
-  @override
-  String get mobilePerfShortChess960 => '960';
-
-  @override
-  String get mobilePerfShortClassical => 'Classical';
+  String get mobilePasteSfenHere => 'Paste the SFEN text here';
 
   @override
   String get mobilePerfShortCorrespondence => 'Corresp.';
 
   @override
-  String get mobilePerfShortCrazyhouse => 'Crazy';
-
-  @override
-  String get mobilePerfShortFromPosition => 'From Pos.';
-
-  @override
-  String get mobilePerfShortHorde => 'Horde';
-
-  @override
-  String get mobilePerfShortKingOfTheHill => 'KotH';
-
-  @override
   String get mobilePerfShortPuzzle => 'Puzzle';
 
   @override
-  String get mobilePerfShortRacingKings => 'Racing';
+  String get mobilePlayerJoined => 'Joined the game';
 
   @override
-  String get mobilePerfShortRapid => 'Rapid';
-
-  @override
-  String get mobilePerfShortThreeCheck => '3check';
-
-  @override
-  String get mobilePerfShortUltraBullet => 'Ultra';
-
-  @override
-  String get mobilePgnCopied => 'PGN copied.';
+  String get mobilePlayerLeft => 'Left the game';
 
   @override
   String mobilePlayersMatchingSearchTerm(String param) {
@@ -282,13 +462,25 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobilePracticeMode => 'Practice mode';
 
   @override
+  String get mobilePracticeSettings => 'Practice settings';
+
+  @override
   String get mobilePrefMagnifyDraggedPiece => 'Magnify dragged piece';
 
   @override
   String get mobilePreviousPage => 'Previous';
 
   @override
+  String get mobilePuzzleDownVote => 'Prabalsuoti prieš';
+
+  @override
   String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
+
+  @override
+  String get mobilePuzzleNoPuzzlesToShow => 'Nėra ką rodyti, pirma išspręskite galvosūkių!';
+
+  @override
+  String get mobilePuzzlesTab => 'Užduotys';
 
   @override
   String get mobilePuzzleStormConfirmEndRun => 'Do you want to end this run?';
@@ -297,19 +489,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobilePuzzleStormFilterNothingToShow => 'Nothing to show, please change the filters';
 
   @override
-  String get mobilePuzzleStormNothingToShow => 'Nothing to show. Play some runs of Puzzle Storm.';
+  String get mobilePuzzleStormNothingToShow => 'Nothing to show. Play some runs of Tsume Storm.';
 
   @override
   String get mobilePuzzleStormSubtitle => 'Solve as many puzzles as possible in 3 minutes.';
 
   @override
-  String get mobilePuzzleThemesSubtitle => 'Play puzzles from your favorite openings, or choose a theme.';
+  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
-  String get mobilePuzzlesTab => 'Užduotys';
+  String get mobilePuzzleUpVote => 'Prabalsuoti už';
 
   @override
-  String get mobileRateThisApp => 'Rate this app';
+  String get mobileQuickPairing => 'Greitas suporavimas';
+
+  @override
+  String get mobileRecentGames => 'Paskiausios partijos';
 
   @override
   String get mobileRecentSearches => 'Recent searches';
@@ -318,13 +513,42 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileRemoveBookmark => 'Remove bookmark';
 
   @override
+  String get mobileReport => 'Report';
+
+  @override
+  String mobileResignAsX(String param) {
+    return 'Are you sure you want to resign as $param?';
+  }
+
+  @override
+  String get mobileResignTheGame => 'Pasiduoti';
+
+  @override
+  String get mobileResult => 'Result';
+
+  @override
+  String get mobileResume => 'Tęsti';
+
+  @override
+  String get mobileSearchTime => 'Search time';
+
+  @override
+  String get mobileSearchTimeDescription => 'Set time to evaluate fresh positions';
+
+  @override
   String get mobileSelectAStudy => 'Select a study';
 
   @override
-  String get mobileSendMeACode => 'Send me a code';
+  String get mobileServerAnalysis => 'Server analysis';
 
   @override
-  String get mobileServerAnalysis => 'Server analysis';
+  String get mobileServerDown => 'Lishogi is down. We expect to be back very soon. Thanks for your patience.';
+
+  @override
+  String get mobileServerMaintenance => 'Lishogi is undergoing scheduled maintenance. We expect to be back very soon.';
+
+  @override
+  String get mobileSessionExpired => 'Your session has expired, please sign in again.';
 
   @override
   String get mobileSettingsClockPosition => 'Laikrodžio vieta';
@@ -357,9 +581,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileSettingsImmersiveModeSubtitle => 'Hide system UI while playing. Use this if you are bothered by the system\'s navigation gestures at the edges of the screen. Applies to game and puzzle screens.';
 
   @override
-  String get mobileSettingsMaterialDifferenceCapturedPieces => 'Captured pieces';
-
-  @override
   String get mobileSettingsPickAnImage => 'Pick an image';
 
   @override
@@ -384,7 +605,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Tap two squares';
 
   @override
-  String get mobileSettingsPreferencesSaved => 'Your preferences have been saved in your Lichess account. They will be synchronized across all your devices.';
+  String get mobileSettingsPreferencesSaved => 'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.';
 
   @override
   String get mobileSettingsShapeDrawing => 'Shape drawing';
@@ -408,19 +629,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileShareChallengeUrl => 'Share challenge URL';
 
   @override
-  String get mobileShareGamePGN => 'Dalintis PGN';
-
-  @override
   String get mobileShareGameURL => 'Pasidalinti žaidimo adresu';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Share local analysis PGN';
+  String get mobileShareMoves => 'Share moves (USI)';
 
   @override
-  String get mobileSharePositionAsFEN => 'Share position as FEN';
+  String get mobileSharePositionAsSfen => 'Share position as SFEN';
 
   @override
   String get mobileSharePuzzle => 'Share this puzzle';
+
+  @override
+  String get mobileShogiEngine => 'Shogi engine';
 
   @override
   String get mobileShowComments => 'Show comments';
@@ -432,16 +653,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileShowEvaluationGauge => 'Show evaluation gauge';
 
   @override
+  String get mobileShowPassword => 'Show password';
+
+  @override
+  String get mobileShowPieces => 'Show pieces';
+
+  @override
   String get mobileShowResult => 'Show result';
 
   @override
-  String get mobileSignInWithBrowser => 'Sign in with the browser';
-
-  @override
-  String get mobileSignInWithEmail => 'Sign in with an email';
-
-  @override
-  String get mobileSimpleDelay => 'Simple delay';
+  String get mobileShowVariationArrows => 'Rodyti variacijų rodykles';
 
   @override
   String get mobileSmallBoard => 'Small board';
@@ -453,19 +674,77 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileSortFriends => 'Sort friends';
 
   @override
+  String mobileSpectatorsX(String param) {
+    return 'Spectators ($param)';
+  }
+
+  @override
+  String get mobileStartingIn => 'Prasidės po';
+
+  @override
   String get mobileStopShowingThreat => 'Stop showing threat';
+
+  @override
+  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
+
+  @override
+  String mobileStormBonusItem(String param1, String param2) {
+    return '$param1 moves: +${param2}s';
+  }
+
+  @override
+  String get mobileStormBonusTitle => 'Bonus values:';
+
+  @override
+  String get mobileStormComboBar => 'Combo bar';
+
+  @override
+  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
+
+  @override
+  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
+
+  @override
+  String get mobileStormThisMonth => 'Šį mėnesį';
+
+  @override
+  String get mobileStormThisWeek => 'Šią savaitę';
+
+  @override
+  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
+
+  @override
+  String get mobileStudiesOffline => 'Studies are not available offline.';
+
+  @override
+  String get mobileStudyYouCompletedThisLesson => 'Sveikiname! Jūs pabaigėte šią pamoką.';
+
+  @override
+  String get mobileSwitchAccount => 'Switch account';
 
   @override
   String get mobileSystemColors => 'System colors';
 
   @override
-  String get mobileTablebaseOffline => 'Tablebase is not available offline.';
+  String get mobileTakeback => 'Atsiimti ėjimą';
+
+  @override
+  String get mobileTeamStandings => 'Team standings';
 
   @override
   String get mobileTheme => 'Theme';
 
   @override
-  String get mobileToBeAnnounced => 'To be announced';
+  String get mobileThreads => 'Threads';
+
+  @override
+  String get mobileThreadsDescription => 'More threads will use more battery for better analysis';
+
+  @override
+  String get mobileTimeagoRightNow => 'dabar';
+
+  @override
+  String get mobileToggleGlyphAnnotations => 'Įjungti ėjimų komentarus';
 
   @override
   String get mobileTooManyLoginAttempts => 'Too many attempts. Please try again later.';
@@ -474,7 +753,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileTournamentCompleted => 'Completed';
 
   @override
+  String get mobileTournamentFAQ => 'Arenos turnyrų DUK';
+
+  @override
   String get mobileTournamentJumpToMyPage => 'Jump to my page';
+
+  @override
+  String get mobileUnlike => 'Stop liking';
+
+  @override
+  String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
   String mobileUnsupportedVariant(String param) {
@@ -482,7 +770,7 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get mobileUseSymmetricPieces => 'Use symmetric pieces';
+  String get mobileVariantNotSupported => 'This variant is not supported yet.';
 
   @override
   String get mobileViewGame => 'View Game';
@@ -497,10 +785,210 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileWatchTab => 'Žiūrėk';
 
   @override
-  String get mobileWeWillEmailYouCode => 'We will email you a code to sign in with.';
+  String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';
+
+  @override
+  String mobileWouldYouLikeToXInstead(String param) {
+    return 'Would you like to $param instead?';
+  }
 
   @override
   String get mobileYouCannotChallengeYourself => 'You cannot challenge yourself';
+
+  @override
+  String mobileNbFriendsOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count prisijungusių draugų',
+      many: '$count prisijungusių draugų',
+      few: '$count prisijungę draugai',
+      one: '$count prisijungęs draugas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sužaista',
+      many: '$count sužaista',
+      few: '$count sužaisti',
+      one: '$count sužaistas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbToReplay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sužaisti',
+      many: '$count sužaisti',
+      few: '$count sužaisti',
+      one: '$count sužaisti',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'po $count dienų',
+      many: 'po $count dienos',
+      few: 'po $count dienų',
+      one: 'po $count dienos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'po $count valandų',
+      many: 'po $count valandos',
+      few: 'po $count valandų',
+      one: 'po $count valandos',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'po $count minučių',
+      many: 'po $count minutės',
+      few: 'po $count minučių',
+      one: 'po $count minutės',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'po $count mėnesių',
+      many: 'po $count mėnesio',
+      few: 'po $count mėnesių',
+      one: 'po $count mėnesio',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'po $count sekundžių',
+      many: 'po $count sekundės',
+      few: 'po $count sekundžių',
+      one: 'po $count sekundės',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'po $count savaičių',
+      many: 'po $count savaitės',
+      few: 'po $count savaičių',
+      one: 'po $count savaitės',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prieš $count dienų',
+      many: 'Prieš $count dienos',
+      few: 'Prieš $count dienas',
+      one: 'Prieš $count dieną',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prieš $count valandų',
+      many: 'Prieš $count valandos',
+      few: 'Prieš $count valandas',
+      one: 'Prieš $count valandą',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prieš $count minučių',
+      many: 'Prieš $count minutės',
+      few: 'Prieš $count minutes',
+      one: 'Prieš $count minutę',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Liko $count minučių',
+      many: 'Liko $count minučių',
+      few: 'Liko $count minutės',
+      one: 'Liko $count minutė',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prieš $count mėnesių',
+      many: 'Prieš $count mėnesio',
+      few: 'Prieš $count mėnesius',
+      one: 'Prieš $count mėnesį',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Prieš $count savaičių',
+      many: 'Prieš $count savaitės',
+      few: 'Prieš $count savaites',
+      one: 'Prieš $count savaitę',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get activityActivity => 'Veikla';
@@ -509,35 +997,17 @@ class AppLocalizationsLt extends AppLocalizations {
   String get activityHostedALiveStream => 'Organizavo transliaciją';
 
   @override
-  String activityRankedInSwissTournament(String param1, String param2) {
-    return 'Reitinguotas #$param1 iš $param2';
-  }
-
-  @override
-  String get activitySignedUp => 'Užsiregistravo „Lichess“';
+  String get activitySignedUp => 'Užsiregistravo „Lishogi“';
 
   @override
   String activitySupportedNbMonths(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Remia lichess.org $count mėn. kaip „$param2“',
-      many: 'Remia lichess.org $count mėn. kaip „$param2“',
-      few: 'Remia lichess.org $count mėn. kaip „$param2“',
-      one: 'Remia lichess.org $count mėn. kaip „$param2“',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityPracticedNbPositions(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Praktikavosi $count pozicijų per „$param2“',
-      many: 'Praktikavosi $count pozicijų per „$param2“',
-      few: 'Praktikavosi $count pozicijas per „$param2“',
-      one: 'Praktikavosi $count poziciją per „$param2“',
+      other: 'Remia lishogi.org $count mėn. kaip „$param2“',
+      many: 'Remia lishogi.org $count mėn. kaip „$param2“',
+      few: 'Remia lishogi.org $count mėn. kaip „$param2“',
+      one: 'Remia lishogi.org $count mėn. kaip „$param2“',
     );
     return '$_temp0';
   }
@@ -621,19 +1091,6 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String activityCompletedNbVariantGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Baigta $count $param2 korespondencinių partijų',
-      many: 'Baigta $count $param2 korespondencinių partijų',
-      few: 'Baigtos $count $param2 korespondencinės partijos',
-      one: 'Baigta $count $param2 korespondencinės partija',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String activityFollowedNbPlayers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -712,27 +1169,14 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String activityRankedInTournament(int count, String param2, String param3, String param4) {
+  String activityRankedInTournament(int count, String param1, String param2, String param4) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Užėmė #$count (tarp $param2% geriausiųjų) su $param3 partijų, žaidžiant „$param4“',
-      many: 'Užėmė #$count (tarp $param2% geriausiųjų) su $param3 partijų, žaidžiant „$param4“',
-      few: 'Užėmė #$count (tarp $param2% geriausiųjų) su $param3 partijomis, žaidžiant „$param4“',
-      one: 'Užėmė #$count (tarp $param2% geriausiųjų) su $param3 partija, žaidžiant „$param4“',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompetedInNbSwissTournaments(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Dalyvavo $count šveicariškų turnyrų',
-      many: 'Dalyvavo $count šveicariško turnyro',
-      few: 'Dalyvavo $count šveicariškuose turnyruose',
-      one: 'Dalyvavo $count šveicariškame turnyre',
+      other: 'Užėmė #$param1 (tarp $param2% geriausiųjų) su $count partijų, žaidžiant „$param4“',
+      many: 'Užėmė #$param1 (tarp $param2% geriausiųjų) su $count partijų, žaidžiant „$param4“',
+      few: 'Užėmė #$param1 (tarp $param2% geriausiųjų) su $count partijomis, žaidžiant „$param4“',
+      one: 'Užėmė #$param1 (tarp $param2% geriausiųjų) su $count partija, žaidžiant „$param4“',
     );
     return '$_temp0';
   }
@@ -754,13 +1198,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get arenaArena => 'Arena';
 
   @override
-  String get arenaArenaTournaments => 'Arenos turnyrai';
-
-  @override
   String get arenaIsItRated => 'Ar jis vertinamas?';
-
-  @override
-  String get arenaWillBeNotified => 'Jums bus pranešta apie turnyro pradžią, tad laukdami galite saugiai žaisti kitoje kortelėje.';
 
   @override
   String get arenaIsRated => 'Šis turnyras yra vertinamas ir turės įtakos jūsų reitingui.';
@@ -790,7 +1228,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get arenaHowIsTheWinnerDecidedAnswer => 'Žaidėjas (-ai), surinkęs (-ę) daugiausiai taškų pasibaigus nustatytam turnyro laiko limitui, bus paskelbtas (-i) laimėtoju (-ais).';
 
   @override
-  String get arenaHowArePlayersPaired => 'How are players paired?';
+  String get arenaHowDoesPairingWork => 'Kaip veikia suporavimas?';
 
   @override
   String get arenaHowDoesPairingWorkAnswer => 'Turnyro pradžioje žaidėjai suporuojami atsižvelgiant į jų reitingus.\nKai tik baigiate partiją, grįžkite į turnyro laukiamąjį: tuomet būsite suporuoti su žaidėju, artimus jūsų reitingui. Tai užtikrina mažiausią laukimo laiką, visgi jūs galite nesusidurti su visais kitais turnyro žaidėjais.\nŽaisdami greitai ir grįždami į laukiamąjį sužaisite daugiau partijų ir galėsite pelnyti daugiau taškų.';
@@ -816,148 +1254,70 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String arenaDrawStreakStandard(String param) {
-    return 'Lygiųjų sekos: kai žaidėjas turi vienas po kitos einančias lygiąsias arenoje, tik pirmosios, arba trunkančios ilgiau nei $param ėjimų standartiniuose žaidimuose, lygiosios suteiks tašką. Lygiųjų seka gali būti nutraukta tik pergale, ne pralaimėjimu ar lygiosiomis.';
+  String arenaDrawStreak(String param) {
+    return 'Draw streaks: When a player has consecutive draws in an arena, only the first draw will result in a point, or draws lasting more than $param moves. The draw streak can only be broken by a win, not a loss or a draw.';
   }
 
   @override
-  String get arenaDrawStreakVariants => 'Minimalus ėjimų skaičius lygiųjų partijose, užtikrinantis taškus, skiriasi pagal variantą. Pateiktoje lentelėje nurodomos ribinės reikšmės kiekvienam variantui.';
+  String get arenaNoBerserkAllowed => 'No Berserk allowed';
 
   @override
-  String get arenaVariant => 'Variantas';
+  String get arenaNoArenaStreaks => 'No Arena streaks';
 
   @override
-  String get arenaMinimumGameLength => 'Minimalus partijos ilgis';
+  String get arenaAveragePerformance => 'Average performance';
 
   @override
-  String get arenaHistory => 'Arenų istorija';
+  String get arenaAverageScore => 'Average score';
 
   @override
-  String get arenaNewTeamBattle => 'Nauja komandinė kova';
+  String get arenaHowManyPlayersCanJoin => 'How many players can join?';
 
   @override
-  String get arenaStartDate => 'Start date';
-
-  @override
-  String get arenaEntryConditions => 'Entry conditions';
-
-  @override
-  String get arenaCustomStartDate => 'Kita pradžios data';
-
-  @override
-  String get arenaCustomStartDateHelp => 'Jūsų laiko zonoje. Turi pirmenybę prieš \"Laikas iki turnyro pradžios\" nustatymą';
-
-  @override
-  String get arenaAllowBerserk => 'Leisti \"įsiūtį\"';
-
-  @override
-  String get arenaAllowBerserkHelp => 'Leisti žaidėjams, perpus susimažinusiems savo laiką, gauti papildomą tašką';
-
-  @override
-  String get arenaAllowChatHelp => 'Leisti žaidėjams kalbėtis pokalbių kambaryje';
-
-  @override
-  String get arenaArenaStreaks => 'Arenos serijos';
-
-  @override
-  String get arenaArenaStreaksHelp => 'Po dviejų pergalių kiti laimėjimai suteikia keturis taškus vietoje dviejų.';
-
-  @override
-  String get arenaNoBerserkAllowed => 'Negalimas Įsiutis';
-
-  @override
-  String get arenaNoArenaStreaks => 'Negalimos Arenos sekos';
-
-  @override
-  String get arenaAveragePerformance => 'Vidutinis pasirodymas';
-
-  @override
-  String get arenaAverageScore => 'Vidutiniškai taškų';
-
-  @override
-  String get arenaMyTournaments => 'Mano turnyrai';
-
-  @override
-  String get arenaEditTournament => 'Redaguoti turnyrą';
-
-  @override
-  String get arenaEditTeamBattle => 'Redaguoti komandų turnyrą';
-
-  @override
-  String get arenaDefenderLabel => 'Defender:';
-
-  @override
-  String get arenaPickYourTeam => 'Pasirinkti savo komandą';
-
-  @override
-  String get arenaWhichTeamWillYouRepresentInThisBattle => 'Kuriai komandai atstovausite šiame mūšyje?';
-
-  @override
-  String get arenaYouMustJoinOneOfTheseTeamsToParticipate => 'Norėdami dalyvauti, turite prisijungti prie vienos iš šių komandų!';
-
-  @override
-  String get arenaCreated => 'Sukurtas';
-
-  @override
-  String get arenaRecentlyPlayed => 'Neseniai žaista';
-
-  @override
-  String get arenaBestResults => 'Geriausi rezultatai';
-
-  @override
-  String get arenaTournamentStats => 'Turnyro statistika';
-
-  @override
-  String get arenaRankAverageHelp => 'Your rank average represents your typical finishing position, relative to the total number of players in each tournament.\nThis is a measure of your tournament placement, not your general rating.\n\nFor example, a rank average of 3% means you typically finish in the top 3% (such as 30th place out of 1,000 players).';
-
-  @override
-  String get arenaMedians => 'medianos';
-
-  @override
-  String arenaAllAveragesAreX(String param) {
-    return 'Visi vidurkiai šiame puslapyje yra $param.';
+  String arenaHowManyPlayersCanJoinAnswerDefault(String param) {
+    return 'By default, a tournament of this format can be joined by $param players.';
   }
 
   @override
-  String get arenaTotal => 'Iš viso';
-
-  @override
-  String get arenaPointsAvg => 'Taškų vidurkis';
-
-  @override
-  String get arenaPointsSum => 'Taškų suma';
-
-  @override
-  String get arenaRankAvg => 'Reitingo vidurkis';
-
-  @override
-  String get arenaTournamentWinners => 'Turnyro nugalėtojai';
-
-  @override
-  String get arenaTournamentShields => 'Turnyro trofėjus';
-
-  @override
-  String get arenaOnlyTitled => 'Tik tituluoti žaidėjai';
-
-  @override
-  String get arenaOnlyTitledHelp => 'Prisijungti į turnyrą būtinas oficialus titulas';
-
-  @override
-  String get arenaTournamentPairingsAreNowClosed => 'Suporavimai turnyrui jau baigėsi.';
-
-  @override
-  String get arenaBerserkRate => 'Įsiūčio dažnis';
-
-  @override
-  String get arenaLeaguesAndStreamerBattles => 'Leagues & Streamer Battles';
-
-  @override
-  String get arenaAllowBotAccounts => 'Allow bot accounts';
-
-  @override
-  String arenaAllowBotAccountsDescription(String param) {
-    return 'Let <a href=\'$param\' target=\'_blank\'>bots</a> join the tournament and play with their engines. This often repels human players.';
+  String arenaHowManyPlayersCanJoinAnswer(String param) {
+    return 'This tournament can be joined by $param players.';
   }
+
+  @override
+  String get arenaHowManyPlayersCanJoinDenied => 'After the tournament starts, players who are kicked out still count toward the total player limit.';
+
+  @override
+  String get arenaDefender => 'Defender';
+
+  @override
+  String get arenaBerserkHelp => 'Let players halve their clock time to gain an extra point';
+
+  @override
+  String get arenaStreaks => 'Streaks';
+
+  @override
+  String get arenaStreaksHelp => 'After 2 wins, consecutive wins grant 4 points instead of 2.';
+
+  @override
+  String get arenaBerserked => 'Berserk';
+
+  @override
+  String get arenaGoBerserk => 'GO BERSERK!';
+
+  @override
+  String get arenaHalfTheTime => 'Half the time';
+
+  @override
+  String get arenaFullMainTime => 'Full main time';
+
+  @override
+  String get arenaNoIncrement => 'no increment';
+
+  @override
+  String get arenaNoByoyomi => 'no byoyomi';
+
+  @override
+  String get arenaBonusPoint => 'bonus point';
 
   @override
   String arenaDrawingWithinNbMoves(int count) {
@@ -977,472 +1337,22 @@ class AppLocalizationsLt extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Peržvelgti visas $count komandų',
-      many: 'Peržvelgti visas $count komandų',
-      few: 'Peržvelgti visas $count komandas',
-      one: 'Peržvelgti komandą',
+      other: 'View all $count teams',
+      many: 'View all $count teams',
+      few: 'View all $count teams',
+      one: 'View the team',
     );
     return '$_temp0';
   }
 
   @override
-  String get broadcastBroadcasts => 'Transliacijos';
-
-  @override
-  String get broadcastMyBroadcasts => 'Mano transliacijos';
-
-  @override
-  String get broadcastLiveBroadcasts => 'Vykstančios turnyrų transliacijos';
-
-  @override
-  String get broadcastBroadcastCalendar => 'Transliavimo kalendorius';
-
-  @override
-  String get broadcastNewBroadcast => 'Nauja transliacija';
-
-  @override
-  String get broadcastSubscribedBroadcasts => 'Prenumeruojamos transliacijos';
-
-  @override
-  String get broadcastAboutBroadcasts => 'Apie transliacijas';
-
-  @override
-  String get broadcastHowToUseLichessBroadcasts => 'Kaip naudotis Lichess transliacijomis.';
-
-  @override
-  String get broadcastTheNewRoundHelp => 'Naujajame ture bus tie patys nariai ir bendradarbiai, kaip ir ankstesniame.';
-
-  @override
-  String get broadcastAddRound => 'Pridėti raundą';
-
-  @override
-  String get broadcastOngoing => 'Vykstančios';
-
-  @override
-  String get broadcastUpcoming => 'Artėjančios';
-
-  @override
-  String get broadcastRoundName => 'Raundo pavadinimas';
-
-  @override
-  String get broadcastTournamentName => 'Turnyro pavadinimas';
-
-  @override
-  String get broadcastTournamentDescription => 'Trumpas turnyro aprašymas';
-
-  @override
-  String get broadcastFullDescription => 'Pilnas renginio aprašymas';
-
-  @override
-  String broadcastFullDescriptionHelp(String param1, String param2) {
-    return 'Neprivalomas pilnas transliacijos aprašymas. Galima naudoti $param1. Ilgis negali viršyti $param2 simbolių.';
-  }
-
-  @override
-  String get broadcastSourceSingleUrl => 'PGN šaltinio URL';
-
-  @override
-  String get broadcastSourceUrlHelp => 'URL, į kurį „Lichess“ kreipsis gauti PGN atnaujinimus. Privalo būti viešai pasiekiamas internete.';
-
-  @override
-  String get broadcastSourceGameIds => 'Iki 64 Lichess žaidimo ID, atskirtų tarpais.';
-
-  @override
-  String broadcastStartDateTimeZone(String param) {
-    return 'Turnyro pradžia vietos laiku: $param';
-  }
-
-  @override
-  String get broadcastStartDateHelp => 'Neprivaloma; tik jeigu žinote, kada prasideda renginys';
-
-  @override
-  String get broadcastCurrentGameUrl => 'Dabartinio žaidimo adresas';
-
-  @override
-  String get broadcastDownloadAllRounds => 'Atsisiųsti visus raundus';
-
-  @override
-  String get broadcastShareThisBroadcastByUrl => 'Share this broadcast by URL';
-
-  @override
-  String get broadcastDownloadPgn => 'Download PGN';
-
-  @override
-  String get broadcastResetRound => 'Atstatyti raundą';
-
-  @override
-  String get broadcastDeleteRound => 'Ištrinti raundą';
-
-  @override
-  String get broadcastPermanentlyDeleteRound => 'Permanently delete this round and all its games?';
-
-  @override
-  String get broadcastDeleteAllGamesOfThisRound => 'Ištrinti visas partijas šiame raunde. Norint jas perkurti reikės aktyvaus šaltinio.';
-
-  @override
-  String get broadcastEditRoundStudy => 'Keisti raundo studiją';
-
-  @override
-  String get broadcastDeleteTournament => 'Ištrinti šį turnyrą';
-
-  @override
-  String get broadcastPermanentlyDeleteTournament => 'Permanently delete this tournament, including all rounds and games?';
-
-  @override
-  String get broadcastShowScores => 'Rodyti žaidėjų balus pagal partijų rezultatus';
-
-  @override
-  String get broadcastReplacePlayerTags => 'Pasirenkama: pakeiskite žaidėjų vardus, reitingus ir titulus';
-
-  @override
-  String get broadcastFideFederations => 'FIDE federacijos';
-
-  @override
-  String get broadcastTop10Rating => '10 aukščiausių reitingų';
-
-  @override
-  String get broadcastFidePlayers => 'FIDE žaidėjai';
-
-  @override
-  String get broadcastFidePlayerNotFound => 'FIDE žaidėjas nerastas';
-
-  @override
-  String get broadcastFideProfile => 'FIDE profilis';
-
-  @override
-  String get broadcastFederation => 'Federacija';
-
-  @override
-  String get broadcastAge => 'Age';
-
-  @override
-  String get broadcastUnrated => 'Nereitinguota(s)';
-
-  @override
-  String get broadcastRecentTournaments => 'Neseniai sukurti turnyrai';
-
-  @override
-  String get broadcastOpenLichess => 'Atverti Lichess-e';
-
-  @override
-  String get broadcastTeams => 'Komandos';
-
-  @override
-  String get broadcastBoards => 'Lentos';
-
-  @override
-  String get broadcastOverview => 'Apžvalga';
-
-  @override
-  String get broadcastSubscribeTitle => 'Užsakykite pranešimą apie kiekvieno turo pradžią. Paskyros nustatymuose galite perjungti transliacijų skambėjimo signalą arba tiesioginius pranešimus.';
-
-  @override
-  String get broadcastUploadImage => 'Įkelkite turnyro paveikslėlį';
-
-  @override
-  String get broadcastNoBoardsYet => 'Dar nėra lentų. Jos bus rodomos, kai bus įkeltos partijos.';
-
-  @override
-  String get broadcastNoPlayersYet => 'No players yet. They will appear once games are uploaded.';
-
-  @override
-  String broadcastBoardsCanBeLoaded(String param) {
-    return 'Lentas galima įkelti iš šaltinio arba per $param';
-  }
-
-  @override
-  String broadcastStartsAfter(String param) {
-    return 'Pradedama po $param';
-  }
-
-  @override
-  String get broadcastStartVerySoon => 'Transliacija prasidės visai netrukus.';
-
-  @override
-  String get broadcastNotYetStarted => 'Transliacija dar neprasidėjo.';
-
-  @override
-  String get broadcastOfficialWebsite => 'Oficialus tinklapis';
-
-  @override
-  String get broadcastOfficialStandings => 'Oficialūs rezultatai';
-
-  @override
-  String get broadcastRegulations => 'Regulations';
-
-  @override
-  String broadcastIframeHelp(String param) {
-    return 'Daugiau parinkčių $param';
-  }
-
-  @override
-  String get broadcastWebmastersPage => 'žiniatinklio valdytojų puslapis';
-
-  @override
-  String get broadcastEmbedThisBroadcast => 'Įterpkite šią transliaciją į savo svetainę';
-
-  @override
-  String get broadcastRatingDiff => 'Reitingo skirtumas';
-
-  @override
-  String get broadcastGamesThisTournament => 'Partijos šiame turnyre';
-
-  @override
-  String get broadcastScore => 'Taškų skaičius';
-
-  @override
-  String get broadcastStandingsDisclaimer => 'Standings are calculated using broadcasted games and may differ from official results.';
-
-  @override
-  String get broadcastAllTeams => 'Visos komandos';
-
-  @override
-  String get broadcastTournamentFormat => 'Turnyro formatas';
-
-  @override
-  String get broadcastTournamentLocation => 'Turnyro vieta';
-
-  @override
-  String get broadcastTopPlayers => 'Geriausi žaidėjai';
-
-  @override
-  String get broadcastTimezone => 'Laiko juosta';
-
-  @override
-  String get broadcastFideRatingCategory => 'FIDE reitingo kategorija';
-
-  @override
-  String get broadcastOptionalDetails => 'Papildoma informacija';
-
-  @override
-  String get broadcastPastBroadcasts => 'Ankstesnės transliacijos';
-
-  @override
-  String get broadcastAllBroadcastsByMonth => 'Rodyti visas transliacijas pagal mėnesį';
-
-  @override
-  String get broadcastBackToLiveMove => 'Grįžti prie esamo ėjimo';
-
-  @override
-  String get broadcastSinceHideResults => 'Kadangi pasirinkote nerodyti rezutatų, visos peržiūros lentos yra tuščios, kad neišduotų jų.';
-
-  @override
-  String get broadcastLiveboard => 'Esama lenta';
-
-  @override
-  String get broadcastCommunityBroadcast => 'Bendruomenės transliacija';
-
-  @override
-  String broadcastCreatedAndManagedBy(String param) {
-    return 'Sukūrė ir valdo $param.';
-  }
-
-  @override
-  String get broadcastMatchPoints => 'Match Points';
-
-  @override
-  String get broadcastGamePoints => 'Game Points';
-
-  @override
-  String get broadcastMatches => 'Matches';
-
-  @override
-  String get broadcastMatchHistory => 'Match History';
-
-  @override
-  String get broadcastTeamResults => 'Team Results';
-
-  @override
-  String broadcastTermsAutomaticallyTranslated(String param) {
-    return 'The following term(s) will be automatically translated: $param.';
-  }
-
-  @override
-  String broadcastRoundX(String param) {
-    return 'Round $param';
-  }
-
-  @override
-  String get broadcastDefaultRoundNameHelp => 'Keeping the default name will automatically translate it to all other languages.';
-
-  @override
-  String get broadcastOpenTournament => 'Open';
-
-  @override
-  String get broadcastWomenTournament => 'Women';
-
-  @override
-  String get broadcastMenTournament => 'Men';
-
-  @override
-  String get broadcastGirlsTournament => 'Girls';
-
-  @override
-  String get broadcastBoysTournament => 'Boys';
-
-  @override
-  String broadcastOpenUnderXAgeTournament(String param) {
-    return 'Open U$param';
-  }
-
-  @override
-  String broadcastGirlsUnderXAgeTournament(String param) {
-    return 'Girls U$param';
-  }
-
-  @override
-  String broadcastBoysUnderXAgeTournament(String param) {
-    return 'Boys U$param';
-  }
-
-  @override
-  String get broadcastQuarterfinals => 'Quarterfinals';
-
-  @override
-  String get broadcastSemifinals => 'Semifinals';
-
-  @override
-  String get broadcastFinals => 'Finals';
-
-  @override
-  String get broadcastTiebreaks => 'Tiebreaks';
-
-  @override
-  String broadcastGameX(String param) {
-    return 'Game $param';
-  }
-
-  @override
-  String get broadcastKnockouts => 'Knockouts';
-
-  @override
-  String get broadcastPinPlayer => 'Pin player';
-
-  @override
-  String broadcastUnderXAgeTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String broadcastUnderXEloTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String get broadcastMentionPositionInChat => 'Mention this position in chat';
-
-  @override
-  String broadcastNbBroadcasts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count transliacijų',
-      many: '$count transliacijos',
-      few: '$count transliacijos',
-      one: '$count transliacija',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String broadcastNbViewers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count žiūrovų',
-      many: '$count žiūrovų',
-      few: '$count žiūrovai',
-      one: '$count žiūrovas',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String challengeChallengesX(String param1) {
-    return 'Iššūkiai: $param1';
-  }
-
-  @override
-  String get challengeChallengeToPlay => 'Iškelti iššūkį';
-
-  @override
-  String get challengeChallengeDeclined => 'Iššūkis atmestas';
-
-  @override
-  String get challengeChallengeAccepted => 'Iššūkis priimtas!';
-
-  @override
-  String get challengeChallengeCanceled => 'Iššūkis atšauktas.';
-
-  @override
-  String get challengeRegisterToSendChallenges => 'Norėdami kurti iššūkius užsiregistruokite.';
-
-  @override
-  String challengeYouCannotChallengeX(String param) {
-    return 'Negalite kelti iššūkio $param.';
-  }
-
-  @override
-  String challengeXDoesNotAcceptChallenges(String param) {
-    return '$param nepriima iššūkių.';
-  }
-
-  @override
-  String challengeYourXRatingIsTooFarFromY(String param1, String param2) {
-    return 'Jūsų $param1 reitingas per toli nuo $param2.';
-  }
-
-  @override
-  String challengeCannotChallengeDueToProvisionalXRating(String param) {
-    return 'Negalima sukurti iššūkio dėl laikino $param reitingo.';
-  }
-
-  @override
-  String challengeXOnlyAcceptsChallengesFromFriends(String param) {
-    return '$param priima iššūkius tik iš draugų.';
-  }
-
-  @override
-  String get challengeDeclineGeneric => 'Šiuo metu iššūkių nepriimu.';
-
-  @override
-  String get challengeDeclineLater => 'Šiuo metu nepriimu iššūkių, pabandykite dar kartą vėliau.';
-
-  @override
-  String get challengeDeclineTooFast => 'Ši laiko kontrolė man per greita, kitame iššūkyje nurodykite lėtesnį žaidimą.';
-
-  @override
-  String get challengeDeclineTooSlow => 'Ši laiko kontrolė man per lėta, kitame iššūkyje nurodykite greitesnį žaidimą.';
-
-  @override
-  String get challengeDeclineTimeControl => 'Nepriimu iššūkių su šia laiko kontrole.';
-
-  @override
-  String get challengeDeclineRated => 'Vietoje šio iššūkio atsiųskite vertinamą iššūkį.';
-
-  @override
-  String get challengeDeclineCasual => 'Vietoje šio iššūkio atsiųskite nevertinamą iššūkį.';
-
-  @override
-  String get challengeDeclineStandard => 'Šiuo metu nepriimu variantų iššūkių.';
-
-  @override
-  String get challengeDeclineVariant => 'Šiuo metu nenoriu žaisti šio varianto.';
-
-  @override
-  String get challengeDeclineNoBot => 'Nepriimu iššūkių iš programų.';
-
-  @override
-  String get challengeDeclineOnlyBot => 'Priimu iššūkius tik iš programų.';
-
-  @override
-  String get challengeInviteLichessUser => 'Arba pakvieskite Lichess vartotoją:';
+  String get coachAlphabetical => 'Alphabetical';
 
   @override
   String get contactContact => 'Susisiekite';
 
   @override
-  String get contactContactLichess => 'Susisiekite su „Lichess“';
+  String get contactContactLishogi => 'Susisiekite su „Lishogi“';
 
   @override
   String get coordinatesCoordinates => 'Koordinatės';
@@ -1451,70 +1361,30 @@ class AppLocalizationsLt extends AppLocalizations {
   String get coordinatesCoordinateTraining => 'Koordinačių treniruotė';
 
   @override
-  String coordinatesAverageScoreAsWhiteX(String param) {
-    return 'Vidutinis rezultatas baltaisiais: $param';
+  String coordinatesAverageScoreAsXY(String param1, String param2) {
+    return 'Average score as $param1: $param2';
   }
 
   @override
-  String coordinatesAverageScoreAsBlackX(String param) {
-    return 'Vidutinis rezultatas juodaisiais: $param';
-  }
+  String get coordinatesKnowingTheShogiBoard => 'Knowing the shogiboard coordinates is a very important shogi skill:';
 
   @override
-  String get coordinatesKnowingTheChessBoard => 'Šachmatų lentos koordinačių žinojimas yra ypač svarbus įgūdis:';
+  String get coordinatesMostShogiCourses => 'All shogi courses and exercises use some kind of a shogi notation. You can pick between the Japanese one and the western one.';
 
   @override
-  String get coordinatesMostChessCourses => 'Dauguma šachmatų kursų ir pratimų plačiai naudoja algebrinį žymėjimą.';
-
-  @override
-  String get coordinatesTalkToYourChessFriends => 'Tai leidžia paprasčiau kalbėti su jūsų šachmatų draugais, kadangi abu suprantate „šachmatų kalbą“.';
+  String get coordinatesTalkToYourShogiFriends => 'It makes it easier to talk to your shogi friends, since you both understand the \'language of shogi\'.';
 
   @override
   String get coordinatesYouCanAnalyseAGameMoreEffectively => 'Galite efektyviau analizuoti partijas, kadangi nereikia ieškoti langelių pavadinimų.';
 
   @override
-  String get coordinatesACoordinateAppears => 'Ant lentos pateikiama koordinatė ir jums reikia spustelti ant atitinkamo langelio.';
-
-  @override
-  String get coordinatesASquareIsHighlightedExplanation => 'Ant lentos paryškinamas langelis ir jums reikia spustelti ant atitinkamos koordinatės (pvz. \"e4\").';
-
-  @override
-  String get coordinatesYouHaveThirtySeconds => 'Turite 30 sekundžių pažymėti kiek galima daugiau langelių!';
-
-  @override
-  String get coordinatesGoAsLongAsYouWant => 'Žymėkite kiek tik norite, laiko limito nėra!';
-
-  @override
-  String get coordinatesShowCoordinates => 'Rodyti koordinates';
-
-  @override
-  String get coordinatesShowCoordsOnAllSquares => 'Kiekvieno laukelio koordinatės';
-
-  @override
-  String get coordinatesShowPieces => 'Rodyti figūras';
+  String get coordinatesASquareNameAppears => 'A coordinate appears on the board and you must click on the corresponding square. You have 30 seconds to correctly map as many squares as possible!';
 
   @override
   String get coordinatesStartTraining => 'Pradėti treniruotę';
 
   @override
-  String get coordinatesFindSquare => 'Rasti langelį';
-
-  @override
-  String get coordinatesNameSquare => 'Pavadinti langelį';
-
-  @override
-  String get coordinatesPracticeOnlySomeFilesAndRanks => 'Treniruotis tik kai kurias statines ir gulstines';
-
-  @override
-  String get coordinatesEnterTheCoordinate => 'Enter the coordinate';
-
-  @override
-  String coordinatesPressEnterToStart(String param) {
-    return 'Press $param to start';
-  }
-
-  @override
-  String get learnLearnChess => 'Išmokite šachmatus';
+  String get learnLearnShogi => 'Išmokite žaisti šogį';
 
   @override
   String get learnByPlaying => 'žaisdami!';
@@ -1534,7 +1404,31 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnPlay => 'Žaisk!';
 
   @override
-  String get learnChessPieces => 'Šachmatų figūros';
+  String get learnShogiPieces => 'Šogio figūros';
+
+  @override
+  String get learnTheIntroduction => 'Įvadas';
+
+  @override
+  String get learnIntroBasics => 'Išmokime pradmenis';
+
+  @override
+  String get learnIntroIntro => 'Jūsų kelionė prasideda čia.';
+
+  @override
+  String get learnClickHereAfterYouveChosen => 'Paspauskite čia, kai jau būsite išsirinkę mėgstamą figūrų dizainą.';
+
+  @override
+  String get learnChoosePieceDesign => 'Svarbu, kad gebėtumėte atskirti figūras viena nuo kitos. Dėl to išsirinkite tinkamą figūrų rinkinį. Kad tą padaryti, paspauskite ant savo vardo (viršuj dešinėj) ir tada paspauskit ten kur parašyta „figūrų rinkinys“.';
+
+  @override
+  String get learnPromotionZone => 'When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.';
+
+  @override
+  String get learnSenteGoesFirst => 'In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.';
+
+  @override
+  String get learnIntroCompleteTwo => 'You now know some basics! Now learn how individual pieces move.';
 
   @override
   String get learnTheRook => 'Bokštas';
@@ -1549,13 +1443,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnRookGoal => 'Spustelėkite ant boškto, \nkad perkeltumėte jį ant žvaigždės!';
 
   @override
+  String get learnGrabAllTheStarsRemember => 'Grab all the stars! Remember, look outside of the board.';
+
+  @override
+  String get learnRookPromotion => 'The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.';
+
+  @override
+  String get learnRookSummary => 'The rook can go up, down, left or right as much as it wants.';
+
+  @override
+  String get learnDragonSummaryTwo => 'The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.';
+
+  @override
   String get learnGrabAllTheStars => 'Surinkite visas žvaigždes!';
 
   @override
   String get learnTheFewerMoves => 'Kuo mažiau ėjimų atliksite,\ntuo daugiau taškų gausite!';
-
-  @override
-  String get learnUseTwoRooks => 'Naudokite abu bokštus, \nkad surinktumėte greičiau!';
 
   @override
   String get learnRookComplete => 'Sveikinimai! Sėkmingai įvaldėte bokštą.';
@@ -1570,22 +1473,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnBishopIntro => 'Toliau mes išmoksime, \nkaip reikia judėti rikiu!';
 
   @override
-  String get learnYouNeedBothBishops => 'Vienas rikis baltuose laukeliuose,\nkitas rikis juoduose laukeliuose.\nJums reikės abiejų!';
+  String get learnEhThereIsNoPiece => 'Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.';
+
+  @override
+  String get learnBishopPromotion => 'Promoting your bishop will make it stronger, it will turn into a piece called \"the horse\".';
+
+  @override
+  String get learnBishopSummary => 'The bishop moves in any diagonal direction.';
+
+  @override
+  String get learnHorseSummary => 'The promoted bishop moves also diagonally, but it can also go one square up, down, left or right as well.';
 
   @override
   String get learnBishopComplete => 'Sveikinimai! Sėkmingai įvaldėte rikį.';
-
-  @override
-  String get learnTheQueen => 'Valdovė';
-
-  @override
-  String get learnQueenCombinesRookAndBishop => 'Valdovė = bokštas + rikis';
-
-  @override
-  String get learnQueenIntro => 'Te pasirodo stipriausioji šachmatų figūra, jos didenybė valdovė!';
-
-  @override
-  String get learnQueenComplete => 'Sveikinimai! Valdovės tau nekelia jokių problemų.';
 
   @override
   String get learnTheKing => 'Karalius';
@@ -1600,7 +1500,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnTheKingIsSlow => 'Karalius yra lėtas.';
 
   @override
-  String get learnLastOne => 'Paskutinis!';
+  String get learnKingSummary => 'King can move in any direction, but only by one sqaure.';
 
   @override
   String get learnKingComplete => 'Dabar gebate vadovauti vadui!';
@@ -1618,7 +1518,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnKnightsHaveAFancyWay => 'Žirgai geba šokinėti \npo lentą įdomiu būdu!';
 
   @override
-  String get learnKnightsCanJumpOverObstacles => 'Žirgai geba šokinėti per kliūtis!\nIštrūkite ir nugalėkite žvaigždes!';
+  String get learnKnightSummary => 'The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.';
+
+  @override
+  String get learnPknightSummary => 'Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.';
+
+  @override
+  String get learnKnightPromotion => 'The knight can also be promoted. His movements change a lot after that, so pay attention.';
 
   @override
   String get learnKnightComplete => 'Sveikinimai! Įvaldėte žirgą.';
@@ -1636,37 +1542,79 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnPawnsMoveOneSquareOnly => 'Pėstininkai juda tik vienu laukeliu į priekį.\nTačiau pasiekę kitą lentos pusę, jie tampa stipresnėmis figūromis!';
 
   @override
-  String get learnMostOfTheTimePromotingToAQueenIsBest => 'Dažniausiai geriausia paversti pėstininką valdove.\nTačiau kartais gali praversti ir žirgas!';
-
-  @override
-  String get learnPawnsMoveForward => 'Pėstininkai eina į priekį,\ntačiau kerta įstrižai!';
-
-  @override
-  String get learnCaptureThenPromote => 'Nukirskite ir paaukštinkite!';
-
-  @override
-  String get learnUseAllThePawns => 'Naudok visus pėstininkus! Nebūtina juos paaukštinti.';
-
-  @override
-  String get learnAPawnOnTheSecondRank => 'Nuo antros gulstinės pėstininkai gali judėti per du laukelius iš karto!';
-
-  @override
-  String get learnGrabAllTheStarsNoNeedToPromote => 'Griebk visas žvaigždes!\nPaaukštinti nebūtina.';
+  String get learnPawnPromotion => 'Pėstininkų pavertimas';
 
   @override
   String get learnPawnComplete => 'Sveikiname! Pėstininkai nebeturi tau jokių paslapčių.';
 
   @override
-  String get learnPawnPromotion => 'Pėstininkų pavertimas';
+  String get learnPawnSummary => 'The pawn is a rather straightforward piece to understand.';
 
   @override
-  String get learnYourPawnReachedTheEndOfTheBoard => 'Tavo pėstininkas pasiekė lentos galą!';
+  String get learnTokinSummary => 'You should already be familiar with this pattern by now.';
 
   @override
-  String get learnItNowPromotesToAStrongerPiece => 'Jis dabar paaukštinamas į stipresnę figūrą.';
+  String get learnTheLance => 'The lance';
 
   @override
-  String get learnSelectThePieceYouWant => 'Pasirink, kurios figūros nori!';
+  String get learnItMovesStraightForward => 'It can go only forward.';
+
+  @override
+  String get learnLanceIntro => 'Use it wisely.';
+
+  @override
+  String get learnLancesAreStraighforward => 'Just move forward as much as you can, this should be easy for you.';
+
+  @override
+  String get learnLancePromotion => 'After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.';
+
+  @override
+  String get learnLanceSummary => 'Moves forward, this is really easy.';
+
+  @override
+  String get learnPlanceSummaryTwo => 'The promoted lance moves the same as the gold general.';
+
+  @override
+  String get learnLanceComplete => 'Great job!';
+
+  @override
+  String get learnTheGold => 'The gold general';
+
+  @override
+  String get learnItMovesInAnyDirectionExceptDiagonallyBack => 'The gold general moves in any direction EXCEPT diagonally back.';
+
+  @override
+  String get learnGoldIntro => 'The gold general movements might be a bit harder to remember at first, but you can surely do it.';
+
+  @override
+  String get learnGoldDoesntPromote => 'The gold general together with the king is the only piece you CAN\'T promote.';
+
+  @override
+  String get learnGoldSummary => 'Try to remember these moves, many pieces move the same after they are promoted.';
+
+  @override
+  String get learnGoldComplete => 'Congratulations! You got this.';
+
+  @override
+  String get learnTheSilver => 'The silver general';
+
+  @override
+  String get learnItMovesEitherForwardOrDiagonallyBack => 'The silver general moves either forward or diagonally back.';
+
+  @override
+  String get learnSilverIntro => 'Another piece with unusual movements, but this is the last one. Promise!';
+
+  @override
+  String get learnSilverPromotion => 'When you promote the silver general his movements are the same as the gold general.';
+
+  @override
+  String get learnSilverSummary => 'You will surely remember these moves with some practice.';
+
+  @override
+  String get learnPsilverSummary => 'Same as the gold general, you will see this a lot.';
+
+  @override
+  String get learnSilverComplete => 'Congratulations! You are on a roll.';
 
   @override
   String get learnFundamentals => 'Pagrindai';
@@ -1681,13 +1629,28 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnCaptureIntro => 'Indentifikuoti neapgintas priešo figūras ir jas nukirsti!';
 
   @override
-  String get learnTakeTheBlackPieces => 'Nukirskite juodąsias figūras!';
-
-  @override
-  String get learnTakeTheBlackPiecesAndDontLoseYours => 'Nukirskite juodąsias figūras.\nIr nepraraskite savųjų.';
+  String get learnTakeTheEnemyPiecesAndDontLoseYours => 'Take the enemy pieces!\nAnd don\'t lose yours.';
 
   @override
   String get learnCaptureComplete => 'Sveikiname. Jūs žinote kaip kautis su šachmatų figūromis!';
+
+  @override
+  String get learnPieceDrops => 'Piece drops';
+
+  @override
+  String get learnReuseCapturedPieces => 'Reuse captured pieces!';
+
+  @override
+  String get learnDropIntro => 'Once again, capture all the opponent\'s pieces, without losing yours!';
+
+  @override
+  String get learnCapturedPiecesCanBeDropped => 'Captured pieces can be dropped back on the board on your turn!';
+
+  @override
+  String get learnDropLimitations => 'You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.\nTake the enemy pieces!';
+
+  @override
+  String get learnYouCannotHaveTwoUnpromotedPawns => 'You cannot have two unpromoted pawns in the same file.';
 
   @override
   String get learnProtection => 'Apsauga';
@@ -1708,19 +1671,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnNoEscape => 'Pabėgti negalite, tačiau galite apsiginti!';
 
   @override
+  String get learnMakeSureAllSafe => 'Make sure all your pieces are safe!';
+
+  @override
+  String get learnDontForgetYouCanDropToDefend => 'Don’t forget you can drop pieces to defend!';
+
+  @override
   String get learnDontLetThemTakeAnyUndefendedPiece => 'Neleiskite jiems nukirsti neapgintų figūrų!';
-
-  @override
-  String get learnCombat => 'Mūšis';
-
-  @override
-  String get learnCaptureAndDefendPieces => 'Nukirskite ir apsaugokite figūras';
-
-  @override
-  String get learnCombatIntro => 'Geras karys moka ir pulti, ir gintis!';
-
-  @override
-  String get learnCombatComplete => 'Sveikiname. Jūs žinote kaip kautis su šachmatų figūromis!';
 
   @override
   String get learnCheckInOne => 'Šachas vienu ėjimu';
@@ -1747,6 +1704,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnOutOfCheckIntro => 'Jums šachas. Privalote pabėgti arba blokuoti ataką.';
 
   @override
+  String get learnIfYourKingIsAttacked => 'If your king is attacked, you must deal with the attack.';
+
+  @override
   String get learnEscapeWithTheKing => 'Pabėkite su karaliumi!';
 
   @override
@@ -1756,10 +1716,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnYouCanGetOutOfCheckByTaking => 'Jūs galite išvengti šacho nukirsdami šachuojančią figūrą.';
 
   @override
-  String get learnThisKnightIsCheckingThroughYourDefenses => 'Žirgas šachuoja kiaurai per jūsų gynybą!';
+  String get learnGetOutOfCheck => 'Get out of check!';
 
   @override
-  String get learnEscapeOrBlock => 'Pabėkite su karaliumi arba blokuokite ataką!';
+  String get learnWatchOutForYourOpponentsReply => 'Watch out for your opponent\'s reply!';
 
   @override
   String get learnOutOfCheckComplete => 'Sveikiname. Jūsų karalius negali būti nukirstas, todėl ginkites nuo šacho!';
@@ -1774,7 +1734,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnMateInOneIntro => 'Jūs laimite, kai priešas negali apsiginti nuo šacho.';
 
   @override
+  String get learnToWinInShogi => 'To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.';
+
+  @override
+  String get learnDropsCommonDeliverMate => 'Drops are a very common way to deliver mate.';
+
+  @override
   String get learnAttackYourOpponentsKing => 'Atakuokite priešo karalių taip, kad jis negalėtų apsiginti!';
+
+  @override
+  String get learnChooseYourPieceCarefully => 'Choose your piece carefully!';
+
+  @override
+  String get learnMateWithADroppedPawnIs => 'Mate with a dropped pawn is illegal - in a real game you would be forfeited!';
+
+  @override
+  String get learnMateWithAPushedPawnIs => 'Mate with a pushed pawn is fine.';
 
   @override
   String get learnMateInOneComplete => 'Sveikiname! Štai kaip laimimos šachmatų partijos!';
@@ -1795,103 +1770,52 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnThisIsTheInitialPosition => 'Tai pradinė šachmatų padėtis.\nNorėdami pradėti padarykite ėjimą.';
 
   @override
-  String get learnFirstPlaceTheRooks => 'Pradėkite sudėkite bokštus. Jie keliauja į kampus.';
+  String get learnFirstPlaceTheKing => 'There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank’s center square.\n';
 
   @override
-  String get learnThenPlaceTheKnights => 'Tada sudėkite žirgus. Jie statomi prie bokštų.';
+  String get learnDropAGold => 'Drop a gold on the left side of the king, then place another gold on the right.';
 
   @override
-  String get learnPlaceTheBishops => 'Tada sudėkite rikius. Jie keliauja prie žirgų.';
+  String get learnThenPlaceASilver => 'Then place the silver next to the left-side gold, and a silver beside the right gold.';
 
   @override
-  String get learnPlaceTheQueen => 'Tada padėkite valdovę. Ji keliaują į savo spalvos laukelį.';
+  String get learnDropTheKnights => 'Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.';
 
   @override
-  String get learnPlaceTheKing => 'Padėkite karalių, jo vieta šalia valdovės.';
+  String get learnDropTheLances => 'Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.';
 
   @override
-  String get learnPawnsFormTheFrontLine => 'Pėstininkai sudaro priekinę liniją. Darykite ėjimą tam, kad pradėti.';
+  String get learnPlaceTheBishopThenRook => 'Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.';
+
+  @override
+  String get learnPlaceThePawns => 'Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.';
+
+  @override
+  String get learnPushingThe3rdPawn => 'Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.';
 
   @override
   String get learnBoardSetupComplete => 'Sveikiname. Jūs žinote kaip sudėti šachmatų figūras.';
 
   @override
-  String get learnCastling => 'Rokiruotė';
+  String get learnRepetition => 'Repetition';
 
   @override
-  String get learnEnPassant => 'Kirtimas prasilenkiant';
+  String get learnFourfoldRepetitionIsADrawExcept => 'Fourfold repetition is a draw, EXCEPT...';
 
   @override
-  String get learnTheSpecialKingMove => 'Specialus karaliaus ėjimas';
+  String get learnRepetitionIntro => 'Fourfold repetition is a draw Perpetual check is a loss.';
 
   @override
-  String get learnCastlingIntro => 'Paslėpk savo karalių saugioje vietoje bei išvesk bokštą į puolimą!';
+  String get learnIfTheSamePositionOccurs => 'If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.';
 
   @override
-  String get learnCastleKingSide => 'Pajudink savo karalių per du laukelius,\nkad atliktum trumpą rokiruotę!';
+  String get learnPerpetualCheckIsALoss => 'But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.';
 
   @override
-  String get learnCastleQueenSide => 'Pajudink savo karalių per du laukelius,\nkad atliktum ilgą rokiruotę!';
+  String get learnBoardFlippedFindBestMove => 'The board was just flipped. What is the best move here?';
 
   @override
-  String get learnTheKnightIsInTheWay => 'Žirgas painiojasi tavo kelyje!\nIšvesk jį, tada atlik trumpą rokiruotę.';
-
-  @override
-  String get learnCastleKingSideMovePiecesFirst => 'Rokiruok karaliaus flange!\nPirma tu turi išvesti savo figūras.';
-
-  @override
-  String get learnCastleQueenSideMovePiecesFirst => 'Rokiruok valdovės flange!\nPirma tu turi išvesti savo figūras.';
-
-  @override
-  String get learnYouCannotCastleIfMoved => 'Negali atlikti rokiruotės\njeigu karalius jau pajudėjęs\narba bokštas jau pajudėjęs.';
-
-  @override
-  String get learnYouCannotCastleIfAttacked => 'Negali atlikti rokiruotės\njeigu karalius bus užpultas judėjimo metu.\nApsigink nuo šacho ir tik tada atlik rokiruotę!';
-
-  @override
-  String get learnFindAWayToCastleKingSide => 'Rask būdą\natlikti trumpąją rokiruotę!';
-
-  @override
-  String get learnFindAWayToCastleQueenSide => 'Rask būdą\natlikti ilgąją rokiruotę!';
-
-  @override
-  String get learnCastlingComplete => 'Sveikiname! Partijos metu beveik visada gera mintis atlikti rokiruotę.';
-
-  @override
-  String get learnTheSpecialPawnMove => 'Specialusis ėjimas pėstininku';
-
-  @override
-  String get learnEnPassantIntro => 'Kai varžovo pėstininkas pajudėjo per du laukelius, gali kirsti jį lyg būtų paėjęs vieną.';
-
-  @override
-  String get learnBlackJustMovedThePawnByTwoSquares => 'Juodieji ką tik paėjo pėstininku\nper du laukelius!\nNukirsk jį prasilenkiamuoju būdu.';
-
-  @override
-  String get learnEnPassantOnlyWorksImmediately => 'Kirtimas prasilenkiant veikia tik\nvaržovui iš karto pajudinus\npėstininką.';
-
-  @override
-  String get learnEnPassantOnlyWorksOnFifthRank => 'Kertimas prasilenkiant veikia tik tada\nkai tavo pėstininkas stovi 5-oje gulstinėje.';
-
-  @override
-  String get learnTakeAllThePawnsEnPassant => 'Iškirsk visus pėstininkus praeinančiuoju metodu!';
-
-  @override
-  String get learnEnPassantComplete => 'Sveikiname! Jau gali kirsti pėstininkus praeinančiuoju būdu.';
-
-  @override
-  String get learnStalemate => 'Patas';
-
-  @override
-  String get learnTheGameIsADraw => 'Partija baigėsi lygiosiomis';
-
-  @override
-  String get learnStalemateIntro => 'Kai žaidėjas nėra po šachu ir negali atlikti legalaus ėjimo, tai vadinama patu. Partija baigiasi lygiosiomis - niekas nelaimi ir nepralaimi.';
-
-  @override
-  String get learnStalemateGoal => 'Kad duoti patą juodiems:\n- Juodieji negali niekur paeiti\n- Nėra šacho.';
-
-  @override
-  String get learnStalemateComplete => 'Sveikiname! Geriau gauti patą nei matą!';
+  String get learnRepetitionComplete => 'The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.';
 
   @override
   String get learnAdvanced => 'Aukštesnis lygis';
@@ -1903,67 +1827,58 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnEvaluatePieceStrength => 'Įvertink figūrų galią';
 
   @override
-  String get learnPieceValueIntro => 'Paslankesnės figūros turi didesnę vertę!\nValdovė = 9\nBokštas = 5\nRikis = 3\nŽirgas = 3\nPėstininkas = 1\nKaralius neįkainojamas! Prarasti jį reiškia pralaimėti.';
+  String get learnPieceValueIntroNew => 'Pieces with high mobility have a higher value.\nThe king is priceless! Losing it means losing the game.';
 
   @override
-  String get learnQueenOverBishop => 'Nukirsk didžiausios\nvertės figūrą!\nValdovė > Rikis';
+  String get learnPawnsAreTheLeastValuable => 'Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.\nTake the most valuable piece.';
 
   @override
-  String get learnPieceValueExchange => 'Nukirskite didžiausios vertės figūrą!\n Neiškeiskite savo vertingesnės\n figūros į mažiau vertingą priešininko figūrą.';
+  String get learnKnightSilverGold => 'Knight < Silver < Gold\nTake the most valuable piece without losing your own.';
 
   @override
-  String get learnPieceValueLegal => 'Nukirskite didžiausios\nvertės figūrą!\nĖjimas turi būti galimas!';
+  String get learnGoldBishopRook => 'Gold < Bishop < Rook\nTake the most valuable piece.';
 
   @override
-  String get learnTakeThePieceWithTheHighestValue => 'Nukirsk didžiausios\nvertės figūrą!';
+  String get learnTakeAllThePiecesStartingFromTheMost => 'Take all the pieces in order, starting from the most valuable until the least valuable!';
 
   @override
-  String get learnPieceValueComplete => 'Sveikiname! Žinai figūrų vertę ir pajėgumą!\nValdovė = 9\nBokštas = 5\nRikis = 3\nŽirgas = 3\nPėstininkas = 1';
+  String get learnAnExchangeIs => 'An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?';
 
   @override
-  String get learnCheckInTwo => 'Šachas dviem ėjimais';
+  String get learnTheOpponentJustGaveAway => 'The opponent just gave away his valuable rook for free! Do you take it?';
 
   @override
-  String get learnTwoMovesToGiveCheck => 'Du ėjimai duoti šachą';
+  String get learnYourKingsValueIsInfinite => 'The king\'s value is infinite, compared to a rook. What is the best move here?';
 
   @override
-  String get learnCheckInTwoIntro => 'Surask teisingą dviejų ėjimų seką kuri duoda šachą varžovo karaliui!';
+  String get learnTwoGeneralsAreBetter => 'Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.';
 
   @override
-  String get learnCheckInTwoGoal => 'Pagrasink varžovo karaliui\ndviem ėjimais!';
+  String get learnRememberWhichPieceIsTheMostValuable => 'Do you remember which piece is the most valuable?';
 
   @override
-  String get learnCheckInTwoComplete => 'Sveikiname! Davei šachą savo varžovui ir privertei jį ginti savo karalių!';
+  String get learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined => 'The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!';
 
   @override
   String get learnWhatNext => 'Kas toliau?';
 
   @override
-  String get learnYouKnowHowToPlayChess => 'Jau žinai, kaip žaisti šachmatus, sveikiname! Ar norėtum tapti stipresniu žaidėju?';
+  String get learnYouKnowHowToPlayShogi => 'You know how to play shogi, congratulations! Do you want to become a stronger player?';
 
   @override
   String get learnRegister => 'Užsiregistruok';
 
   @override
-  String get learnGetAFreeLichessAccount => 'Susikurk nemokamą Lichess paskyrą';
-
-  @override
-  String get learnPractice => 'Treniruokis';
-
-  @override
-  String get learnLearnCommonChessPositions => 'Išmok dažnas šachmatų pozicijas';
-
-  @override
-  String get learnPuzzles => 'Užduotys';
+  String get learnGetAFreeLishogiAccount => 'Susikurk nemokamą Lishogi paskyrą';
 
   @override
   String get learnExerciseYourTacticalSkills => 'Tobulink savo taktinį matymą';
 
   @override
-  String get learnVideos => 'Vaizdo įrašai';
+  String get learnShogiResources => 'Shogi resources';
 
   @override
-  String get learnWatchInstructiveChessVideos => 'Žiūrėti mokomuosius vaizdo įrašus';
+  String get learnCuratedShogiResources => 'See our curated list of shogi resources';
 
   @override
   String get learnPlayPeople => 'Žaisti su žmonėmis';
@@ -2024,11 +1939,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnNext => 'Sekantis';
 
   @override
-  String learnNextX(String param) {
-    return 'Kita: $param';
-  }
-
-  @override
   String get learnBackToMenu => 'Grįžti į meniu';
 
   @override
@@ -2038,13 +1948,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get learnRetry => 'Bandykite dar kartą';
 
   @override
+  String get learnFailedToSaveScore => 'Failed to save your score';
+
+  @override
+  String get learnFailedToResetProgress => 'Failed to reset your progress';
+
+  @override
   String get patronDonate => 'Paremti';
 
   @override
-  String get patronLichessPatron => 'Lichess rėmėjas';
+  String get patronLishogiPatron => 'Lishogi Rėmėjas';
 
   @override
-  String get patronBecomePatron => 'Tapkite Lichess rėmėju';
+  String get patronBecomePatron => 'Tapkite Lishogi Rėmėju';
 
   @override
   String perfStatPerfStats(String param) {
@@ -2071,8 +1987,8 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String perfStatRatingDeviationTooltip(String param1, String param2, String param3) {
-    return 'Žemesnė vertė reiškia, kad reitingas stabilesnis. Reikšmei esant virš $param1, reitingas laikomas laikinuoju. Norint būti paskelbtam reitingavimuose, ši reikšmė turi būti mažesnė, nei $param2 (standartiniuose šachmatuose) ar $param3 (variantuose).';
+  String perfStatRatingDeviationHelp(String param) {
+    return 'Lower value means the rating is more stable. Above $param, the rating is considered provisional.';
   }
 
   @override
@@ -2140,6 +2056,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get perfStatBestRated => 'Geriausios reitinguotos pergalės';
 
   @override
+  String get perfStatWorstRated => 'Blogiausia reitinguoti pralaimėjimai';
+
+  @override
   String get perfStatGamesInARow => 'Partijų žaista iš eilės';
 
   @override
@@ -2152,229 +2071,79 @@ class AppLocalizationsLt extends AppLocalizations {
   String get perfStatNow => 'dabar';
 
   @override
-  String get practiceMakesPerfect => 'makes your chess perfect';
+  String get piecesPawn => 'Pawn';
 
   @override
-  String get practiceSignUpToSaveYourProgress => 'Sign up to save your progress';
+  String get piecesLance => 'Lance';
 
   @override
-  String get practiceSecHeadCheckmates => 'Checkmates';
+  String get piecesKnight => 'Knight';
 
   @override
-  String get practiceSecHeadFundamentalTactics => 'Fundamental tactics';
+  String get piecesSilver => 'Silver';
 
   @override
-  String get practiceSecHeadAdvancedTactics => 'Advanced tactics';
+  String get piecesGold => 'Gold';
 
   @override
-  String get practiceSecHeadPawnEndgames => 'Pawn Endgames';
+  String get piecesBishop => 'Bishop';
 
   @override
-  String get practiceSecHeadRookEndgames => 'Rook Endgames';
+  String get piecesRook => 'Rook';
 
   @override
-  String get practiceStNamPieceCheckmatesI => 'Piece Checkmates I';
+  String get piecesKing => 'King';
 
   @override
-  String get practiceStNamCheckmatePatternsI => 'Checkmate Patterns I';
+  String get piecesTokin => 'Tokin';
 
   @override
-  String get practiceStNamCheckmatePatternsII => 'Checkmate Patterns II';
+  String get piecesPromotedlance => 'Promoted lance';
 
   @override
-  String get practiceStNamCheckmatePatternsIII => 'Checkmate Patterns III';
+  String get piecesPromotedknight => 'Promoted knight';
 
   @override
-  String get practiceStNamCheckmatePatternsIV => 'Checkmate Patterns IV';
+  String get piecesPromotedsilver => 'Promoted silver';
 
   @override
-  String get practiceStNamPieceCheckmatesII => 'Piece Checkmates II';
+  String get piecesHorse => 'Horse';
 
   @override
-  String get practiceStNamKnightAndBishopMate => 'Knight & Bishop Mate';
-
-  @override
-  String get practiceStNamThePin => 'The Pin';
-
-  @override
-  String get practiceStNamTheSkewer => 'The Skewer';
-
-  @override
-  String get practiceStNamTheFork => 'The Fork';
-
-  @override
-  String get practiceStNamDiscoveredAttacks => 'Discovered Attacks';
-
-  @override
-  String get practiceStNamDoubleCheck => 'Double Check';
-
-  @override
-  String get practiceStNamOverloadedPieces => 'Overloaded Pieces';
-
-  @override
-  String get practiceStNamZwischenzug => 'Zwischenzug';
-
-  @override
-  String get practiceStNamXRay => 'X-Ray';
-
-  @override
-  String get practiceStNamZugzwang => 'Zugzwang';
-
-  @override
-  String get practiceStNamInterference => 'Interference';
-
-  @override
-  String get practiceStNamGreekGift => 'Greek Gift';
-
-  @override
-  String get practiceStNamDeflection => 'Deflection';
-
-  @override
-  String get practiceStNamAttraction => 'Attraction';
-
-  @override
-  String get practiceStNamUnderpromotion => 'Underpromotion';
-
-  @override
-  String get practiceStNamDesperado => 'Desperado';
-
-  @override
-  String get practiceStNamCounterCheck => 'Counter Check';
-
-  @override
-  String get practiceStNamUndermining => 'Undermining';
-
-  @override
-  String get practiceStNamClearance => 'Clearance';
-
-  @override
-  String get practiceStNamKeySquares => 'Key Squares';
-
-  @override
-  String get practiceStNamOpposition => 'Opposition';
-
-  @override
-  String get practiceStNam7thRankRookPawn => '7th-Rank Rook Pawn';
-
-  @override
-  String get practiceStNamBasicRookEndgames => 'Basic Rook Endgames';
-
-  @override
-  String get practiceStNamIntermediateRookEndings => 'Intermediate Rook Endings';
-
-  @override
-  String get practiceStNamPracticalRookEndings => 'Practical Rook Endings';
-
-  @override
-  String get practiceStDesBasicCheckmates => 'Basic checkmates';
-
-  @override
-  String get practiceStDesRecognizeThePatterns => 'Recognize the patterns';
-
-  @override
-  String get practiceStDesChallengingCheckmates => 'Challenging checkmates';
-
-  @override
-  String get practiceStDesInteractiveLesson => 'Interactive lesson';
-
-  @override
-  String get practiceStDesPinItToWinIt => 'Pin it to win it';
-
-  @override
-  String get practiceStDesYumSkewers => 'Yum - skewers!';
-
-  @override
-  String get practiceStDesUseTheForkLuke => 'Use the fork, Luke';
-
-  @override
-  String get practiceStDesIncludingDiscoveredChecks => 'Including discovered checks';
-
-  @override
-  String get practiceStDesAVeryPowerfulTactic => 'A very powerful tactic';
-
-  @override
-  String get practiceStDesTheyHaveTooMuchWork => 'They have too much work';
-
-  @override
-  String get practiceStDesInBetweenMoves => 'In-between moves';
-
-  @override
-  String get practiceStDesAttackingThroughAnEnemyPiece => 'Attacking through an enemy piece';
-
-  @override
-  String get practiceStDesBeingForcedToMove => 'Being forced to move';
-
-  @override
-  String get practiceStDesInterposeAPieceToGreatEffect => 'Interpose a piece to great effect';
-
-  @override
-  String get practiceStDesStudyTheGreekGiftSacrifice => 'Study the greek gift sacrifice';
-
-  @override
-  String get practiceStDesDistractingADefender => 'Distracting a defender';
-
-  @override
-  String get practiceStDesLureAPieceToABadSquare => 'Lure a piece to a bad square';
-
-  @override
-  String get practiceStDesPromoteButNotToAQueen => 'Promote - but not to a queen!';
-
-  @override
-  String get practiceStDesAPieceIsLostButItCanStillHelp => 'A piece is lost, but it can still help';
-
-  @override
-  String get practiceStDesRespondToACheckWithACheck => 'Respond to a check with a check';
-
-  @override
-  String get practiceStDesRemoveTheDefendingPiece => 'Remove the defending piece';
-
-  @override
-  String get practiceStDesGetOutOfTheWay => 'Get out of the way!';
-
-  @override
-  String get practiceStDesReachAKeySquare => 'Reach a key square';
-
-  @override
-  String get practiceStDesTakeTheOpposition => 'Take the opposition';
-
-  @override
-  String get practiceStDesVersusAQueen => 'Versus a Queen';
-
-  @override
-  String get practiceStDesAndPassiveRookVsRook => 'And Passive Rook vs Rook';
-
-  @override
-  String get practiceStDesLucenaAndPhilidor => 'Lucena and Philidor';
-
-  @override
-  String get practiceStDesBroadenYourKnowledge => 'Broaden your knowledge';
-
-  @override
-  String get practiceStDesRookEndingsWithSeveralPawns => 'Rook endings with several pawns';
+  String get piecesDragon => 'Dragon';
 
   @override
   String get preferencesPreferences => 'Nuostatos';
 
   @override
-  String get preferencesDisplay => 'Rodymas';
+  String get preferencesGameDisplay => 'Game display';
 
   @override
-  String get preferencesPrivacy => 'Privatumas';
+  String get preferencesBoardLayout => 'Game board layout';
 
   @override
-  String get preferencesNotifications => 'Pranešimai';
+  String get preferencesDefaultBoardLayout => 'Default';
+
+  @override
+  String get preferencesClearHands => 'Hide ghosts of pieces in hand';
+
+  @override
+  String get preferencesHandsBackground => 'Show background behind pieces in hand';
 
   @override
   String get preferencesPieceAnimation => 'Figūrų animacija';
 
   @override
-  String get preferencesMaterialDifference => 'Figūrų vertės skirtumas';
+  String get preferencesBoardHighlightsLastDests => 'Board highlights - last move/drop';
 
   @override
-  String get preferencesBoardHighlights => 'Lentos paryškinimai (paskutinis ėjimas ir šachas)';
+  String get preferencesBoardHighlightsCheck => 'Board highlights - check';
 
   @override
   String get preferencesPieceDestinations => 'Leistini (galimi) ėjimai';
+
+  @override
+  String get preferencesDropDestinations => 'Drop destinations (valid drops and predrops)';
 
   @override
   String get preferencesBoardCoordinates => 'Lentos koordinatės (A-H, 1-8)';
@@ -2383,25 +2152,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get preferencesMoveListWhilePlaying => 'Ėjimų sąrašas žaidžiant';
 
   @override
-  String get preferencesPgnPieceNotation => 'Ėjimų žymėjimas';
+  String get preferencesColorName => 'Name used for individual players';
 
   @override
-  String get preferencesChessPieceSymbol => 'Šachmatų figūrų simboliai';
-
-  @override
-  String get preferencesPgnLetter => 'Raidės (K, Q, R, B, N)';
+  String get preferencesDisplayTouchSquareOverlay => 'Square highlight overlay on touch devices';
 
   @override
   String get preferencesZenMode => '„Zen“ režimas';
-
-  @override
-  String get preferencesShowPlayerRatings => 'Rodyti žaidėjų reitingus';
-
-  @override
-  String get preferencesShowFlairs => 'Parodykite žaidėjo emociją';
-
-  @override
-  String get preferencesExplainShowPlayerRatings => 'Tai leidžia iš svetainės paslėpti visus reitingus ir padeda susifokusuoti ties šachmatais. Partijos vis dar gali būti reitinguojamos. Šis pasirinkimas skirtas tik nustatyti, ką galite matyti.';
 
   @override
   String get preferencesDisplayBoardResizeHandle => 'Rodyti lentos dydžio keitimo simbolį';
@@ -2410,22 +2167,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get preferencesOnlyOnInitialPosition => 'Tik pradinėje padėtyje';
 
   @override
-  String get preferencesInGameOnly => 'Tik žaidimo metu';
-
-  @override
-  String get preferencesExceptInGame => 'Išskyrus žaidime';
-
-  @override
-  String get preferencesChessClock => 'Žaidimo laikrodis';
+  String get preferencesShogiClock => 'Shogi clock';
 
   @override
   String get preferencesTenthsOfSeconds => 'Dešimtosios sekundės dalys';
 
   @override
   String get preferencesWhenTimeRemainingLessThanTenSeconds => 'Kai lieka mažiau nei 10 sekundžių';
-
-  @override
-  String get preferencesHorizontalGreenProgressBars => 'Horizontalios, žalios eigos juostos';
 
   @override
   String get preferencesSoundWhenTimeGetsCritical => 'Garsas pasiekus kritinę laiko ribą';
@@ -2458,25 +2206,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get preferencesInCasualGamesOnly => 'Tik nevertinamose partijose';
 
   @override
-  String get preferencesPromoteToQueenAutomatically => 'Automatiškai paaukštinti į valdovę';
-
-  @override
-  String get preferencesExplainPromoteToQueenAutomatically => 'Hold the ctrl key while promoting to temporarily disable auto-promotion';
-
-  @override
-  String get preferencesWhenPremoving => 'Per išankstinį ėjimą';
-
-  @override
-  String get preferencesClaimDrawOnThreefoldRepetitionAutomatically => 'Automatiškai įskaityti lygiąsias pozicijai pasikartojus tris kartus';
-
-  @override
-  String get preferencesWhenTimeRemainingLessThanThirtySeconds => 'Kai lieka mažiau nei 30 sekundžių';
-
-  @override
   String get preferencesMoveConfirmation => 'Ėjimo patvirtinimas';
-
-  @override
-  String get preferencesExplainCanThenBeTemporarilyDisabled => 'Gali būti išjungta partijos metu per lentos meniu';
 
   @override
   String get preferencesInCorrespondenceGames => 'Korespondenciniuose';
@@ -2488,160 +2218,55 @@ class AppLocalizationsLt extends AppLocalizations {
   String get preferencesConfirmResignationAndDrawOffers => 'Patvirtinti pasidavimo ir lygiųjų pasiūlymus';
 
   @override
-  String get preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook => 'Rokiruotės būdas';
-
-  @override
-  String get preferencesCastleByMovingTwoSquares => 'Eiti su karaliumi per du langelius';
-
-  @override
-  String get preferencesCastleByMovingOntoTheRook => 'Eiti su karaliumi ant bokšto';
-
-  @override
   String get preferencesInputMovesWithTheKeyboard => 'Ėjimų įvedimas su klaviatūra';
-
-  @override
-  String get preferencesInputMovesWithVoice => 'Įvesti ėjimus balsu';
-
-  @override
-  String get preferencesSnapArrowsToValidMoves => 'Rodykles užfiksuoti ties leistinais ėjimais';
-
-  @override
-  String get preferencesSayGgWpAfterLosingOrDrawing => 'Nepamirškite nugalėti ar po lygiųjų pasakyti, \"Gera partija, ačiū\"';
-
-  @override
-  String get preferencesYourPreferencesHaveBeenSaved => 'Jūsų nuostatos buvo išsaugotos.';
 
   @override
   String get preferencesScrollOnTheBoardToReplayMoves => 'Sukite ratuką ant lentos norėdami dar kartą pamatyti ėjimus';
 
   @override
-  String get preferencesCorrespondenceEmailNotification => 'Kasdieniame laiške pateikti korespondensinių žaidimų išrašus';
+  String get preferencesWesternNotation => 'Western notation';
 
   @override
-  String get preferencesNotifyStreamStart => 'Transliuotojas pradeda transliaciją';
+  String get preferencesJapaneseNotation => 'Japanese notatation';
 
   @override
-  String get preferencesNotifyDirectMessage => 'New direct message';
+  String get preferencesKitaoKawasakiNotation => 'Kitao-Kawasaki notation';
 
   @override
-  String get preferencesNotifyForumMentions => 'Forum mentions';
+  String get preferencesKifNotation => 'Kif notation';
 
   @override
-  String get preferencesNotifyStudyInvites => 'Study invites';
+  String get preferencesYorozuyaNotation => 'Yorozuya notation';
 
   @override
-  String get preferencesNotifyGameEvent => 'Korespondencinių partijų naujienos';
+  String get preferencesYourPreferencesHaveBeenSaved => 'Jūsų nuostatos buvo išsaugotos.';
 
   @override
-  String get preferencesNotifyChallenge => 'Iššūkiai';
+  String get preferencesSmallMoves => 'Small moves';
 
   @override
-  String get preferencesNotifyTournamentStartReminders => 'Tournaments start reminders';
+  String get preferencesTraditional => 'Traditional';
 
   @override
-  String get preferencesNotifyBroadcasts => 'Broadcasts';
+  String get preferencesAudibleClocks => 'Clocks allowed to make sounds';
 
   @override
-  String get preferencesNotifyTimeAlarm => 'Baigiasi korespondencinės partijos laikmatis';
+  String get preferencesSystemSound => 'System';
 
   @override
-  String get preferencesNotifyBell => 'Varpelio pranešimai Lichess';
+  String get preferencesMyClock => 'My clock';
 
   @override
-  String get preferencesNotifyPush => 'Pranešimai prietaisuose kai nesate Lichess';
+  String get preferencesMyAndOpponentClock => 'My and my opponent\'s clock';
 
   @override
-  String get preferencesNotifyWeb => 'Naršyklėje';
+  String get preferencesAllClocks => 'All clocks';
 
   @override
-  String get preferencesNotifyDevice => 'Įrenginyje';
+  String get preferencesNoFlags => 'Hide all flags';
 
   @override
-  String get preferencesBellNotificationSound => 'Pranešimų varpelio garsas';
-
-  @override
-  String get preferencesBlindfold => 'Blindfold';
-
-  @override
-  String get preferencesShowClockOnTheLeft => 'Show on the left on mobile devices';
-
-  @override
-  String get preferencesInlineNotation => 'Inline notation';
-
-  @override
-  String get preferencesShowMainlineAnalysis => 'Show mainline analysis';
-
-  @override
-  String get preferencesShowBestMoveArrows => 'Show best move arrows';
-
-  @override
-  String get preferencesShowManeuverArrows => 'Show maneuver arrows';
-
-  @override
-  String get preferencesShowGauge => 'Show evaluation gauge';
-
-  @override
-  String get preferencesShowMoveAnnotationsOnBoard => 'Show move annotations';
-
-  @override
-  String get preferencesShowVariationArrows => 'Show variation arrows';
-
-  @override
-  String get preferencesShowLiveGlyphs => 'Live engine annotations';
-
-  @override
-  String get preferencesShowUndefendedPieces => 'Show undefended pieces';
-
-  @override
-  String get preferencesShowPinnedPieces => 'Show pinned pieces';
-
-  @override
-  String get preferencesShowCheckableKing => 'Show checkable king';
-
-  @override
-  String get preferencesShowTrappedPieces => 'Show trapped pieces';
-
-  @override
-  String get preferencesDisclosureMode => 'Enable variation hiding';
-
-  @override
-  String get preferencesGeneralSettings => 'General';
-
-  @override
-  String get preferencesMoveListSettings => 'Move list';
-
-  @override
-  String get preferencesBoardSettings => 'Board';
-
-  @override
-  String get preferencesAnalysisSettings => 'Analysis settings';
-
-  @override
-  String get preferencesManeuverArrowsHelp => 'Sequence of engine moves for one piece';
-
-  @override
-  String get preferencesHoverOverSettingLabelsForHelp => 'Hover over setting labels for help';
-
-  @override
-  String get preferencesNetwork => 'Network';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingDirectRouting => 'You are currently using direct routing.';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingCdnRouting => 'You are currently using Content Delivery Network (CDN) routing.';
-
-  @override
-  String get preferencesFrequentDisconnectsAdvice => 'If you have frequent disconnects, try changing the routing.';
-
-  @override
-  String get preferencesUseDirectRouting => 'Use direct routing';
-
-  @override
-  String get preferencesUseCdnRouting => 'Use CDN routing';
-
-  @override
-  String get puzzlePuzzles => 'Užduotys';
+  String get preferencesNoRanks => 'Hide all ranks';
 
   @override
   String get puzzlePuzzleThemes => 'Užduočių temos';
@@ -2656,16 +2281,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleMotifs => 'Motyvai';
 
   @override
-  String get puzzleAdvanced => 'Pažengusiems';
-
-  @override
   String get puzzleLengths => 'Ilgiai';
 
   @override
   String get puzzleMates => 'Matai';
-
-  @override
-  String get puzzleMateThemes => 'Mate themes';
 
   @override
   String get puzzleGoals => 'Tikslai';
@@ -2674,25 +2293,20 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleOrigin => 'Kilmė';
 
   @override
-  String get puzzleSpecialMoves => 'Ypatingi ėjimai';
-
-  @override
   String get puzzleDidYouLikeThisPuzzle => 'Ar jums patiko ši užduotis?';
 
   @override
-  String get puzzleUpVote => 'Prabalsuoti už';
+  String get puzzleVoteToLoadNextOne => 'Nubalsuokite norėdami pakrauti kitą!';
 
   @override
-  String get puzzleDownVote => 'Prabalsuoti prieš';
+  String puzzleYourPuzzleRatingX(String param) {
+    return 'Jūsų užduočių sprendimo reitingas: $param';
+  }
 
   @override
-  String get puzzleYourPuzzleRatingWillNotChange => 'Jūsų galvosūkių reitingas nesikeis. Pažymėtina, kad galvosūkiai nėra rungtynės. Reitingas padeda išrinkti tinkamiausius galvosūkius pagal jūsų gebėjimus.';
-
-  @override
-  String get puzzleFindTheBestMoveForWhite => 'Raskite geriausią ėjimą baltiems.';
-
-  @override
-  String get puzzleFindTheBestMoveForBlack => 'Raskite geriausią ėjimą juodiems.';
+  String puzzleFindTheBestMoveForX(String param) {
+    return 'Find the best move for $param.';
+  }
 
   @override
   String get puzzleToGetPersonalizedPuzzles => 'Norėdami gauti suasmenintas užduotis:';
@@ -2706,13 +2320,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzlePuzzleOfTheDay => 'Dienos užduotis';
 
   @override
-  String get puzzleDailyPuzzle => 'Dienos Galvosūkis';
-
-  @override
   String get puzzleClickToSolve => 'Norėdami spręsti spustelkite';
-
-  @override
-  String get puzzleGoodMove => 'Geras ėjimas';
 
   @override
   String get puzzleBestMove => 'Geriausias ėjimas!';
@@ -2725,21 +2333,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get puzzlePuzzleComplete => 'Užduotis išspręsta!';
-
-  @override
-  String get puzzleByOpenings => 'Pagal debiutus';
-
-  @override
-  String get puzzlePuzzlesByOpenings => 'Galvosūkiai pagal debiutus';
-
-  @override
-  String get puzzleOpeningsYouPlayedTheMost => 'Debiutai, kuriuos žaidėte paskutinėse reitinguotose partijose';
-
-  @override
-  String get puzzleUseFindInPage => 'Naudokite \"Rasti puslapyje\" savo naršyklės meniu norėdami rasti savo mėgiamiausią debiutą!';
-
-  @override
-  String get puzzleUseCtrlF => 'Naudokite Ctrl+f norėdami rasti savo mėgiamiausią debiutą!';
 
   @override
   String get puzzleNotTheMove => 'Ne toks ėjimas!';
@@ -2756,8 +2349,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleHidden => 'paslėpta';
 
   @override
-  String puzzleFromGameLink(String param) {
-    return 'Iš žaidimo $param';
+  String puzzlePuzzleSource(String param) {
+    return 'Source: $param';
   }
 
   @override
@@ -2782,13 +2375,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleHardest => 'Sunkiausias';
 
   @override
-  String get puzzleExample => 'Pavyzdys';
-
-  @override
   String get puzzleAddAnotherTheme => 'Pridėti dar vieną temą';
-
-  @override
-  String get puzzleNextPuzzle => 'Kitas uždavinys';
 
   @override
   String get puzzleJumpToNextPuzzleImmediately => 'Iš karto pereiti į kitą užduotį';
@@ -2797,10 +2384,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzlePuzzleDashboard => 'Užduočių centras';
 
   @override
+  String get puzzlePuzzleDashboardSubtitle => 'Train, analyse, improve';
+
+  @override
   String get puzzleImprovementAreas => 'Vietos tobulėjimui';
 
   @override
+  String get puzzleImprovementAreasSubtitle => 'Train these to optimize your progress!';
+
+  @override
   String get puzzleStrengths => 'Striprybės';
+
+  @override
+  String get puzzleStrengthsSubtitle => 'You perform the best in these themes';
 
   @override
   String get puzzleHistory => 'Užduočių istorija';
@@ -2812,50 +2408,110 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleFailed => 'nepavyko';
 
   @override
-  String get puzzleStreakDescription => 'Spręskite vis sunkėjančias užduotis ir kaupkite pergalių seriją. Galite neskubėti, kadangi nėra laikrodžio. Vienas neteisingas ėjimas ir žaidimas baigtas! Per sesiją galite praleisti vieną ėjimą.';
+  String get puzzleFromMyGames => 'From my games';
 
   @override
-  String puzzleYourStreakX(String param) {
-    return 'Jūsų serija: $param';
+  String get puzzleLookupOfPlayer => 'Lookup puzzles from a player\'s games';
+
+  @override
+  String puzzleFromXGames(String param) {
+    return 'Puzzles from $param\' games';
   }
 
   @override
-  String get puzzleStreakSkipExplanation => 'Praleiskite ėjimą norėdami išsaugoti savo seriją! Veikia tik vieną kartą per bandymą.';
+  String get puzzleSubmissions => 'Puzzle submissions';
 
   @override
-  String get puzzleContinueTheStreak => 'Tęsti seriją';
+  String get puzzleSearchPuzzles => 'Search puzzles';
 
   @override
-  String get puzzleNewStreak => 'Nauja serija';
-
-  @override
-  String get puzzleFromMyGames => 'Iš mano partijų';
-
-  @override
-  String get puzzleLookupOfPlayer => 'Peržiūrėti galvosūkius iš žaidėjo partijų';
-
-  @override
-  String get puzzleSearchPuzzles => 'Ieškoti galvosūkių';
-
-  @override
-  String get puzzleFromMyGamesNone => 'Jūs galvosūkių duomenų bazėje neturite, bet Lichess vis tiek jus labai myli.\nŽaiskite greituosius ir klasikinius žaidimus ir taip padidinkite šansus, kad bus pridėtas galvosūkis iš jūsų partijos!';
-
-  @override
-  String get puzzlePuzzleDashboardDescription => 'Treniruokitės, analizuokite, tobulinkitės';
-
-  @override
-  String puzzlePercentSolved(String param) {
-    return '$param išspręsta';
+  String puzzleFromXGamesFound(String param1, String param2) {
+    return '$param1 puzzles found in $param2 games';
   }
 
   @override
-  String get puzzleNoPuzzlesToShow => 'Nėra ką rodyti, pirma išspręskite galvosūkių!';
+  String get puzzleMarkedForDeletion => 'This puzzle is marked for deletion';
 
   @override
-  String get puzzleImprovementAreasDescription => 'Treniruokitės su šiomis norėdami pagerinti savo progresą!';
+  String get puzzleNothingToShow => 'Nothing to show.';
 
   @override
-  String get puzzleStrengthDescription => 'Jums geriausiai sekasi šiose temose';
+  String get puzzlePlayMorePuzzles => 'Nothing to show, go play some more puzzles!';
+
+  @override
+  String get puzzlePlayPuzzlesFirst => 'Nothing to show, go play some puzzles first!';
+
+  @override
+  String get puzzleMetricPlayed => 'played';
+
+  @override
+  String get puzzleMetricPerformance => 'performance';
+
+  @override
+  String get puzzleMetricSolved => 'solved';
+
+  @override
+  String get puzzleMetricToReplay => 'to replay';
+
+  @override
+  String get puzzleSubmitNewPuzzles => 'Submit new puzzles';
+
+  @override
+  String get puzzleSubmitIntro => 'If you found an interesting position and want to share the problem with others, you can submit it here.';
+
+  @override
+  String get puzzleSubmitOneSolution => 'A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.';
+
+  @override
+  String get puzzleSubmitQueue => 'Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.';
+
+  @override
+  String get puzzleSubmitRejection => 'Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.';
+
+  @override
+  String get puzzleSubmitAuthorship => 'Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.';
+
+  @override
+  String get puzzlePuzzlesInSfen => 'Puzzles in SFEN format';
+
+  @override
+  String puzzleOneSfenPerLineX(String param) {
+    return 'One SFEN per line (max $param)';
+  }
+
+  @override
+  String get puzzleSource => 'Source';
+
+  @override
+  String get puzzleSourceHelp => 'Optional - will be shown next to the puzzle';
+
+  @override
+  String puzzleTooManySubmittedX(String param) {
+    return 'You can submit at most $param positions per day. Try again later.';
+  }
+
+  @override
+  String get puzzleNoPuzzlesFromGames => 'You have no puzzles in the database, but Lishogi still loves you very much.';
+
+  @override
+  String get puzzleNoSubmissions => 'You have not submitted any puzzles, but you can always change that.';
+
+  @override
+  String get puzzlePlayerGames => 'Player games';
+
+  @override
+  String get puzzlePlayerGamesDescription => 'Lookup puzzles generated from your games, or from another player\'s games.';
+
+  @override
+  String get puzzleNoMorePuzzles => 'No more puzzles available! Try another theme.';
+
+  @override
+  String get puzzleUnknownAuthor => 'Unknown author';
+
+  @override
+  String puzzleReplayingXPuzzles(String param) {
+    return 'Replaying $param puzzles';
+  }
 
   @override
   String puzzlePlayedXTimes(int count) {
@@ -2871,73 +2527,37 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String puzzleNbPointsBelowYourPuzzleRating(int count) {
+  String puzzleSubmissionsBeingVerified(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count taškų aukščiau jūsų užduočių reitingo',
-      many: '$count taško aukščiau jūsų užduočių reitingo',
-      few: '$count taškais aukščiau jūsų užduočių reitingo',
-      one: 'Vienu tašku aukščiau jūsų užduočių reitingo',
+      other: 'Puzzles you have submitted are being verified ($count puzzles in queue). Thank you!',
+      one: 'Puzzles you have submitted are being verified ($count puzzle in queue). Thank you!',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzleNbPointsAboveYourPuzzleRating(int count) {
+  String puzzleNbSubmittedByX(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count taškų aukščiau jūsų užduočių reitingo',
-      many: '$count taško aukščiau jūsų užduočių reitingo',
-      few: '$count taškais aukščiau jūsų užduočių reitingo',
-      one: 'Vienu tašku aukščiau jūsų užduočių reitingo',
+      other: '$count puzzles submitted by $param2',
+      one: '$count puzzle submitted by $param2',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzlePuzzlesFoundInUserGames(int count, String param2) {
+  String puzzleNbInQueue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count puzzles found in games by $param2',
-      one: 'One puzzle found in games by $param2',
+      other: '$count puzzles in queue',
+      one: '$count puzzle in queue',
     );
     return '$_temp0';
   }
-
-  @override
-  String puzzleNbPlayed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count sužaista',
-      many: '$count sužaista',
-      few: '$count sužaisti',
-      one: '$count sužaistas',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String puzzleNbToReplay(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count sužaisti',
-      many: '$count sužaisti',
-      few: '$count sužaisti',
-      one: '$count sužaisti',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get puzzleThemeAdvancedPawn => 'Pažengęs pėstininkas';
-
-  @override
-  String get puzzleThemeAdvancedPawnDescription => 'Pėstininkas, kuris keičiamas kita figūra, ar tuoj tai darys, čia yra esminė taktika.';
 
   @override
   String get puzzleThemeAdvantage => 'Pranašumas';
@@ -2946,106 +2566,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleThemeAdvantageDescription => 'Pasinaudokite proga įgauti esminį pranašumą. (200cp ≤ eval ≤ 600cp)';
 
   @override
-  String get puzzleThemeAnastasiaMate => 'Anastasijos matas';
-
-  @override
-  String get puzzleThemeAnastasiaMateDescription => 'Žirgas ir valdovė arba bokštas bendromis jėgomis įkalina priešininko karalių tarp lentos krašto ir kitos figūros.';
-
-  @override
-  String get puzzleThemeArabianMate => 'Arabiškasis matas';
-
-  @override
-  String get puzzleThemeArabianMateDescription => 'Žirgas ir bokštas suvienija jėgas įkalindami priešininko karalių lentos kampe.';
-
-  @override
-  String get puzzleThemeAttackingF2F7 => 'f2 arba f7 puolimas';
-
-  @override
-  String get puzzleThemeAttackingF2F7Description => 'Puolimas, koncentruotas ties f2 ar f7 pėstininkais, panašiai kaip keptų kepenų debiute.';
-
-  @override
-  String get puzzleThemeAttraction => 'Trauka';
-
-  @override
-  String get puzzleThemeAttractionDescription => 'Apsikeitimas ar paaukojimas, skatinantis ar priverčiantis priešininko figūrą pajudėti į langelį, kuris leidžia kitą taktiką.';
-
-  @override
-  String get puzzleThemeBackRankMate => 'Paskutinės eilės matas';
-
-  @override
-  String get puzzleThemeBackRankMateDescription => 'Matas karaliui, esančiam namų eilėje, kai jis užblokuotas savo paties figūrų.';
-
-  @override
-  String get puzzleThemeBalestraMate => 'Balestra mate';
-
-  @override
-  String get puzzleThemeBalestraMateDescription => 'A bishop delivers the checkmate, while a queen blocks the remaining escape squares';
-
-  @override
-  String get puzzleThemeBlindSwineMate => 'Blind Swine mate';
-
-  @override
-  String get puzzleThemeBlindSwineMateDescription => 'Two rooks team up to mate the king in an area of 2 by 2 squares.';
-
-  @override
-  String get puzzleThemeBishopEndgame => 'Rikių endšpilis';
-
-  @override
-  String get puzzleThemeBishopEndgameDescription => 'Endšpilis tik su rikiais ir pėstininkais.';
-
-  @override
-  String get puzzleThemeBodenMate => 'Bodeno matas';
-
-  @override
-  String get puzzleThemeBodenMateDescription => 'Du puolantys rikiai susikryžiojančiose įstrižainėse atlieka matą priešininko karaliui, įkalintam draugiškų figūrų.';
-
-  @override
-  String get puzzleThemeCastling => 'Rokiruotės';
-
-  @override
-  String get puzzleThemeCastlingDescription => 'Parveskite karalių į saugią vietą ir panaudokite atakai bokštą.';
-
-  @override
-  String get puzzleThemeCapturingDefender => 'Nukirskite gynėją';
-
-  @override
-  String get puzzleThemeCapturingDefenderDescription => 'Pašalinkite figūrą, kuri yra kritiškai svarbi kitos figūros gynybai, paruošdami naujai neapsaugotą figūrą kirtimui kitu ėjimu.';
-
-  @override
-  String get puzzleThemeCollinearMove => 'Collinear move';
-
-  @override
-  String get puzzleThemeCollinearMoveDescription => 'Two opposing pieces face each other, and one slides along the line of attack without capturing the enemy piece.';
-
-  @override
-  String get puzzleThemeCornerMate => 'Corner mate';
-
-  @override
-  String get puzzleThemeCornerMateKnightDeliversDescription => 'Confine the king to the corner using a rook or queen, and use a knight to deliver the checkmate.';
-
-  @override
   String get puzzleThemeCrushing => 'Suspaudimas';
 
   @override
   String get puzzleThemeCrushingDescription => 'Pastebėkite priešininko klaidą ir įgaukite ryškią persvarą. (eval ≥ 600cp)';
-
-  @override
-  String get puzzleThemeDiscoveredCheck => 'Discovered check';
-
-  @override
-  String get puzzleThemeDiscoveredCheckDescription => 'Move a piece to reveal a check from a hidden attacking piece, which often leads to a decisive advantage.';
-
-  @override
-  String get puzzleThemeDoubleBishopMate => 'Dvigubų rikių matas';
-
-  @override
-  String get puzzleThemeDoubleBishopMateDescription => 'Du gretimose įstrižainėse puolantys rikiai atlieka matą priešininko karaliui, įkalintam draugiškų figūrų.';
-
-  @override
-  String get puzzleThemeDovetailMate => 'Kozio matas';
-
-  @override
-  String get puzzleThemeDovetailMateDescription => 'Valdovė atlieka matą greta esančiam priešininko karaliui, kurio vieninteliai pabėgimo langeliai užimti draugiškų figūrų.';
 
   @override
   String get puzzleThemeEquality => 'Lygybė';
@@ -3054,154 +2578,22 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleThemeEqualityDescription => 'Grįžkite iš pralaiminčios pozicijos ir užsitikrinkite lygiąsias arba balansuotą poziciją. (eval ≤ 200cp)';
 
   @override
-  String get puzzleThemeKingsideAttack => 'Karaliaus pusės ataka';
-
-  @override
-  String get puzzleThemeKingsideAttackDescription => 'Ataka į priešininko karalių po to, kai jis rokiravosi karaliaus pusėje.';
-
-  @override
-  String get puzzleThemeClearance => 'Išvalymas';
-
-  @override
-  String get puzzleThemeClearanceDescription => 'Ėjimas, dažnai su tempu, kuris išvalo langelį, eilutę ar įstrižainę kitai taktinei idėjai.';
-
-  @override
-  String get puzzleThemeDefensiveMove => 'Apsisaugantis ėjimas';
-
-  @override
-  String get puzzleThemeDefensiveMoveDescription => 'Tikslus ėjimas ar ėjimų seka kuri skirta išvengti figūrų praradimo ar kito priešininko pranašumo.';
-
-  @override
-  String get puzzleThemeDeflection => 'Atmušimas';
-
-  @override
-  String get puzzleThemeDeflectionDescription => 'Ėjimas, kuris nukreipia priešininko figūros dėmesį nuo kitos svarbios jos rolės, pavyzdžiui: langelio šalia karaliaus saugojimo.';
-
-  @override
-  String get puzzleThemeDiscoveredAttack => 'Atidengimo ataka';
-
-  @override
-  String get puzzleThemeDiscoveredAttackDescription => 'Blokuojančios figūros patraukimas nuo ilgų distancijų figūros, pavyzdžiui žirgo patraukimas nuo bokšto trajektorijos.';
-
-  @override
-  String get puzzleThemeDoubleCheck => 'Dvigubas šachas';
-
-  @override
-  String get puzzleThemeDoubleCheckDescription => 'Šachas dviem figūrom vienu metu. Įvyksta po atidengimo atakos, kai ir perkelta figūra ir atidengta figūra puola priešininko karalių.';
-
-  @override
   String get puzzleThemeEndgame => 'Endšpilis';
 
   @override
   String get puzzleThemeEndgameDescription => 'Taktika, skirta paskutinei žaidimo fazei.';
 
   @override
-  String get puzzleThemeEnPassant => 'Kirtimas prasilenkiant';
-
-  @override
-  String get puzzleThemeEnPassantAdjacentCaptureDescription => 'A tactic involving the en passant rule, where a pawn can capture an opposing pawn that has just moved next to it with its initial two-square move.';
-
-  @override
-  String get puzzleThemeEpauletteMate => 'Epaulette mate';
-
-  @override
-  String get puzzleThemeEpauletteMateDescription => 'Two adjacent escape squares for a checked king are occupied by other pieces.';
-
-  @override
-  String get puzzleThemeExposedKing => 'Atidengtas karalius';
-
-  @override
-  String get puzzleThemeExposedKingDescription => 'Taktika, susijusi su karaliumi, kuris neturi daug gynejų aplink save. Tai dažnai priveda prie mato.';
-
-  @override
   String get puzzleThemeFork => 'Šakutė';
 
   @override
-  String get puzzleThemeForkOpposingPiecesDescription => 'A move where a piece attacks two or more opposing pieces simultaneously.';
-
-  @override
-  String get puzzleThemeHangingPiece => 'Kabanti figūra';
-
-  @override
-  String get puzzleThemeHangingPieceDescription => 'Taktika, susijusi su neapginta ar nepakankamai apginta ir lengvai nukertama priešininko figūra.';
-
-  @override
-  String get puzzleThemeHookMate => 'Kablio matas';
-
-  @override
-  String get puzzleThemeHookMateOpposingPawnDescription => 'Checkmate using a rook, knight, and pawn, where an opposing pawn blocks the king\'s escape.';
-
-  @override
-  String get puzzleThemeInterference => 'Trukdymas';
-
-  @override
-  String get puzzleThemeInterferenceDescription => 'Figūros perkėlimas tarp dviejų priešininko figūrų, paliekant vieną ar abi jų neapgintas. Pavyzdžiui: perkeliant žirgą į apgintą laukelį tarp dviejų bokštų.';
-
-  @override
-  String get puzzleThemeIntermezzo => 'Tarpinis ėjimas';
-
-  @override
-  String get puzzleThemeIntermezzoDescription => 'Vietoje to, kad būtų padarytas ėjimas, kurio tikėtasi, įterpiamas kitas ėjimas, kuris apgaulingai pateikiamas kaip staigi ataka priešininkui, į kurią jis turi atsakyti. Dar žinomas kaip \"intermezzo\" ar \"zwischenzug\".';
-
-  @override
-  String get puzzleThemeKillBoxMate => 'Mirtinos dėžutės matas';
-
-  @override
-  String get puzzleThemeKillBoxMateDescription => 'Bokštas yra šalia varžovo karaliaus ir jį palaiko karalienė, kuri tuo pačiu uždaro karaliaus pabėgimo langelius. Bokštas ir karalienė sugauna varžovo karalių 3×3 langelių „mirties dėžutėje“.';
-
-  @override
-  String get puzzleThemePillsburysMate => 'Pillsbury\'s mate';
-
-  @override
-  String get puzzleThemePillsburyMateRookAndBishopDescription => 'A rook delivers checkmate to the king, while a bishop helps confine it.';
-
-  @override
-  String get puzzleThemeMorphysMate => 'Morphy\'s mate';
-
-  @override
-  String get puzzleThemeMorphyMateBishopAndRookDescription => 'A bishop delivers checkmate to the king, while a rook helps confine it.';
-
-  @override
-  String get puzzleThemeSwallowstailMate => 'Swallow\'s tail mate';
-
-  @override
-  String get puzzleThemeSwallowstailMateDescription => 'A checkmate pattern that visually resembles the appearance of a swallow’s tail, similar to a V shape.';
-
-  @override
-  String get puzzleThemeTriangleMate => 'Triangle mate';
-
-  @override
-  String get puzzleThemeTriangleMateDescription => 'The queen and rook, one square away from the enemy king, are on the same rank or file, separated by one square, forming a triangle.';
-
-  @override
-  String get puzzleThemeVukovicMate => 'Vukovic matas';
-
-  @override
-  String get puzzleThemeVukovicMateDescription => 'Bokštas ir žirgas kartu matuoja karalių. Bokštas atlieka matą, jį palaiko trečioji figūra, o žirgas naudojamas uždaryti karaliaus pabėgimo langelius.';
-
-  @override
-  String get puzzleThemeKnightEndgame => 'Žirgų endšpilis';
-
-  @override
-  String get puzzleThemeKnightEndgameDescription => 'Endšpilis tik su žirgais ir pėstininkais.';
+  String get puzzleThemeForkDescription => 'Ėjimas, kurio metu perkelta figūra puola dvi ar daugiau priešininko figūrų vienu metu.';
 
   @override
   String get puzzleThemeLong => 'Ilgas galvosūkis';
 
   @override
   String get puzzleThemeLongDescription => 'Trys ėjimai laimėti.';
-
-  @override
-  String get puzzleThemeMaster => 'Meistrų partijos';
-
-  @override
-  String get puzzleThemeMasterDescription => 'Užduotys iš tituluotų žaidėjų partijų.';
-
-  @override
-  String get puzzleThemeMasterVsMaster => 'Meistrų prieš meistrus partijos';
-
-  @override
-  String get puzzleThemeMasterVsMasterDescription => 'Užduotys iš partijų tarp tituluotų žaidėjų.';
 
   @override
   String get puzzleThemeMate => 'Matas';
@@ -3216,28 +2608,28 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleThemeMateIn1Description => 'Atlikite matą vienu ėjimu.';
 
   @override
-  String get puzzleThemeMateIn2 => 'Matas dviem ėjimais';
-
-  @override
-  String get puzzleThemeMateIn2Description => 'Atlikite matą dviem ėjimais.';
-
-  @override
   String get puzzleThemeMateIn3 => 'Matas trimis ėjimais';
 
   @override
   String get puzzleThemeMateIn3Description => 'Atlikite matą trimis ėjimais.';
 
   @override
-  String get puzzleThemeMateIn4 => 'Matas keturiais ėjimais';
-
-  @override
-  String get puzzleThemeMateIn4Description => 'Atlikite matą keturiais ėjimais.';
-
-  @override
   String get puzzleThemeMateIn5 => 'Matas penkiais ar daugiau ėjimų';
 
   @override
   String get puzzleThemeMateIn5Description => 'Atskleiskite ilgą seką vedančią iki mato.';
+
+  @override
+  String get puzzleThemeMateIn7 => 'Mate in 7';
+
+  @override
+  String get puzzleThemeMateIn7Description => 'Deliver checkmate in seven moves.';
+
+  @override
+  String get puzzleThemeMateIn9 => 'Mate in 9 or more';
+
+  @override
+  String get puzzleThemeMateIn9Description => 'Figure out a long mating sequence.';
 
   @override
   String get puzzleThemeMiddlegame => 'Mitelšpilis';
@@ -3258,58 +2650,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleThemeOpeningDescription => 'Taktika, kuri galioja pirmoje žaidimo fazėje.';
 
   @override
-  String get puzzleThemeOperaMate => 'Opera mate';
-
-  @override
-  String get puzzleThemeOperaMateDescription => 'Check the king with a rook and use a bishop to defend the rook.';
-
-  @override
-  String get puzzleThemePawnEndgame => 'Pėstininkų endšpilis';
-
-  @override
-  String get puzzleThemePawnEndgameDescription => 'Endšpilis tik su pėstininkais.';
-
-  @override
   String get puzzleThemePin => 'Surišimas';
 
   @override
   String get puzzleThemePinDescription => 'Taktika susijusi su surišimais, kai figūra negali pajudėti neatidengdama atakos į kitą, vertingesnę figūrą.';
-
-  @override
-  String get puzzleThemePromotion => 'Paaukštinimas';
-
-  @override
-  String get puzzleThemePromotePawnToQueenRookOrMinor => 'Promote one of your pawns to a queen, rook or minor piece.';
-
-  @override
-  String get puzzleThemeQueenEndgame => 'Valdovės endšpilis';
-
-  @override
-  String get puzzleThemeQueenEndgameDescription => 'Endšpilis tik su valdovėmis ir pėstininkais.';
-
-  @override
-  String get puzzleThemeQueenRookEndgame => 'Valdovės ir bokšto endšpilis';
-
-  @override
-  String get puzzleThemeQueenRookEndgameDescription => 'Endšpilis tik su valdovėmis, bokštais ir pėstininkais.';
-
-  @override
-  String get puzzleThemeQueensideAttack => 'Valdovės pusės ataka';
-
-  @override
-  String get puzzleThemeQueensideAttackDescription => 'Ataka priešininko karaliui po to, kai jis atliko rokiruotę valdovės pusėje.';
-
-  @override
-  String get puzzleThemeQuietMove => 'Tylus ėjimas';
-
-  @override
-  String get puzzleThemeQuietMoveDescription => 'Ėjimas, kuris nei atlieka šachą, nei kerta, tačiau paruošia neišvengiamam pavojui vėliasneme ėjime.';
-
-  @override
-  String get puzzleThemeRookEndgame => 'Bokštų endšpilis';
-
-  @override
-  String get puzzleThemeRookEndgameDescription => 'Endšpilis tik su bokštais ir pėstininkais.';
 
   @override
   String get puzzleThemeSacrifice => 'Auka';
@@ -3324,34 +2668,34 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleThemeShortDescription => 'Du ėjimai laimėti.';
 
   @override
-  String get puzzleThemeSkewer => 'Pradūrimas';
+  String get puzzleThemeHealthyMix => 'Visko po truputį';
 
   @override
-  String get puzzleThemeSkewerDescription => 'Motyvas įtraukiantis brangią figūrą, kuri puolama. Jai pasitraukiant atveriamas kelias nukirsti už jos stovinčią mažiau brangią figūrą.';
+  String get puzzleThemeHealthyMixDescription => 'Nežinote ko tikėtis, todėl būkite pasiruošę bet kam! Visai kaip tikruose žaidimuose.';
 
   @override
-  String get puzzleThemeSmotheredMate => 'Uždusintas matas';
+  String get puzzleThemeTsume => 'Tsume';
 
   @override
-  String get puzzleThemeSmotheredMateDescription => 'Matas, kurį atlieka žirgas, kai matuojamas karalius negali pajudėti nes yra apsuptas savo paties figūrų.';
+  String get puzzleThemeTsumeDescription => 'Your goal is to checkmate your opponent. Every move you make has to be a check.';
 
   @override
-  String get puzzleThemeSuperGM => 'Super GM partijos';
+  String get puzzleThemeStrikingPawn => 'Striking pawn';
 
   @override
-  String get puzzleThemeSuperGMDescription => 'Užduotys iš partijų, kurias žaidė geriausi pasaulio žaidėjai.';
+  String get puzzleThemeStrikingPawnDescription => 'A tactitc involving dropping a pawn in front of opponent\'s piece and attacking it.';
 
   @override
-  String get puzzleThemeTrappedPiece => 'Įkalinta figūra';
+  String get puzzleThemeJoiningPawn => 'Joining pawn';
 
   @override
-  String get puzzleThemeTrappedPieceDescription => 'Figūra negali pabėgti, nes turi ribotą skaičių ėjimų.';
+  String get puzzleThemeJoiningPawnDescription => 'A tactic in which a pawn is sacrificially dropped in front of opponent\'s piece.';
 
   @override
-  String get puzzleThemeUnderPromotion => 'Žemesnis paaukštinimas';
+  String get puzzleThemeEdgeAttack => 'Edge attack';
 
   @override
-  String get puzzleThemeUnderPromotionDescription => 'Paaukštinimas į žirgą, rikį ar bokštą.';
+  String get puzzleThemeEdgeAttackDescription => 'A tactic involving attacking opponent\'s first or ninth file.';
 
   @override
   String get puzzleThemeVeryLong => 'Labai ilgas galvosūkis';
@@ -3360,41 +2704,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzleThemeVeryLongDescription => 'Keturi ar daugiau ėjimai laimėti.';
 
   @override
-  String get puzzleThemeXRayAttack => 'Spindulio ataka';
+  String get puzzleThemeLishogiGames => 'From Lishogi games';
 
   @override
-  String get puzzleThemeXRayAttackDescription => 'Figūra puola ar gina laukelį kiaurai priešininko figūros.';
+  String get puzzleThemeLishogiGamesDescription => 'Puzzles generated from games played on Lishogi.';
 
   @override
-  String get puzzleThemeZugzwang => 'Priverstinis ėjimas';
+  String get puzzleThemeOtherSources => 'From other sources';
 
   @override
-  String get puzzleThemeZugzwangDescription => 'Priešininkas apribotas ėjimais, kuriuos gali padaryti, ir visi jo ėjimai tik pabloginą jo poziciją.';
-
-  @override
-  String get puzzleThemeMix => 'Visko po truputį';
-
-  @override
-  String get puzzleThemeMixDescription => 'Nežinote ko tikėtis, todėl būkite pasiruošę bet kam! Visai kaip tikruose žaidimuose.';
-
-  @override
-  String get puzzleThemePlayerGames => 'Žaidėjų žaidimai';
-
-  @override
-  String get puzzleThemePlayerGamesDescription => 'Galvosūkiai sugeneruoti iš jūsų partijų ar iš kitų žaidėjų partijų.';
-
-  @override
-  String puzzleThemePuzzleDownloadInformation(String param) {
-    return 'Šie galvosūkiai yra laisvai prieinami ir gali būti parsisiųsti iš $param.';
-  }
-
-  @override
-  String get recapAwaitQuestion => 'What have you been up to this year?';
-
-  @override
-  String recapRecapReady(String param) {
-    return 'Your $param recap is ready!';
-  }
+  String get puzzleThemeOtherSourcesDescription => 'Many thanks to everyone who submitted or allowed Lishogi to use these puzzles!';
 
   @override
   String get searchSearch => 'Ieškoti';
@@ -3406,57 +2725,31 @@ class AppLocalizationsLt extends AppLocalizations {
   String get settingsCloseAccount => 'Uždaryti paskyrą';
 
   @override
-  String get settingsManagedAccountCannotBeClosed => 'Jūsų paskyra yra valdoma ir negali būti uždaryta.';
+  String get settingsClosingIsDefinitive => 'Uždarymas yra galutinis. Kelio atgal nebus. Ar tikrai to norite?';
 
   @override
-  String get settingsCantOpenSimilarAccount => 'Naudotojo vardo NEBUS galima naudoti naujai registracijai.';
+  String get settingsCantOpenSimilarAccount => 'Negalėsite susikurti kitos paskyros su tokiu pačiu vardu, net jeigu skirsis didžiosios / mažosios raidės.';
 
   @override
-  String get settingsCancelKeepAccount => 'Atsisakyti ir palikti mano paskyrą';
+  String get settingsChangedMindDoNotCloseAccount => 'Persigalvojau, neuždarykite mano paskyros';
 
   @override
-  String get settingsCloseAccountAreYouSure => 'Ar tikrai norite uždaryti savo paskyrą?';
+  String get settingsCloseAccountExplanation => 'Ar tikrai norite uždaryti savo paskyrą? Uždarymas yra galutinis veiksmas. Daugiau NIEKADA nebegalėsite prisijungti.';
 
   @override
   String get settingsThisAccountIsClosed => 'Ši paskyra uždaryta.';
 
   @override
-  String get settingsWereSorryToSeeYouGo => 'We\'re sorry to see you go.';
+  String get shogi => 'Shogi';
 
   @override
-  String get settingsCloseAccountForeverLabel => 'Close forever: make it impossible to reopen';
+  String get playWithAFriend => 'Žaisti su draugu';
 
   @override
-  String get settingsCloseAccountForeverWarning => 'Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.';
+  String get playWithTheMachine => 'Žaisti su kompiuteriu';
 
   @override
-  String get settingsDeleteYourAccount => 'Delete your account';
-
-  @override
-  String get settingsDeleteAccountWarning => 'Once you delete your account, it\'s removed from Lichess and our administrators won\'t be able to bring it back for you.';
-
-  @override
-  String settingsWouldYouLikeToXInstead(String param) {
-    return 'Would you like to $param instead?';
-  }
-
-  @override
-  String get settingsCloseYourAccount => 'close your account';
-
-  @override
-  String get settingsDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
-
-  @override
-  String get challengeAFriend => 'Teikite iššūkį draugui';
-
-  @override
-  String get playAgainstComputer => 'Žaiskite prieš kompiuterį';
-
-  @override
-  String get gameMode => 'Žaidimo režimas';
-
-  @override
-  String get createLobbyGame => 'Sukurti žaidimą laukimo salėje';
+  String get playOtherPlayers => 'Play other players';
 
   @override
   String get toInviteSomeoneToPlayGiveThisUrl => 'Norėdami pakviesti varžovą, pasidalinkite šiuo adresu';
@@ -3468,36 +2761,32 @@ class AppLocalizationsLt extends AppLocalizations {
   String get waitingForOpponent => 'Laukiama varžovo';
 
   @override
-  String get orLetYourOpponentScanQrCode => 'Arba leiskite priešininkui nuskenuoti šį QR kodą';
-
-  @override
-  String get reusableChallengeUrl => 'Pakartotino iššūkio URL';
-
-  @override
-  String get permanentLinkForAnyoneToChallengeYou => 'Nuolatinė nuoroda bet kuriam jums iššūkį teikiančiam pagal šiuos tikslius nustatymus.';
-
-  @override
   String get waiting => 'Laukiama';
 
   @override
   String get yourTurn => 'Jūsų ėjimas';
 
   @override
-  String aiNameLevelAiLevel(String param1, String param2) {
-    return '$param1 lygis Nr. $param2';
+  String defeatedAiNameAiLevel(String param1, String param2) {
+    return 'Defeated $param1 level $param2';
   }
 
   @override
   String get level => 'Lygis';
 
   @override
-  String get strength => 'Pasipriešinimo stiprumas';
+  String levelX(String param) {
+    return 'Level $param';
+  }
 
   @override
   String get toggleTheChat => 'Įjungti / išjungti pokalbį';
 
   @override
   String get chat => 'Pokalbis';
+
+  @override
+  String get page => 'Page';
 
   @override
   String get resign => 'Pasiduoti';
@@ -3509,16 +2798,78 @@ class AppLocalizationsLt extends AppLocalizations {
   String get stalemate => 'Patas';
 
   @override
+  String get resignation => 'Resignation';
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get impasse => 'Impasse';
+
+  @override
+  String get repetition => 'Repetition';
+
+  @override
+  String get perpetualCheck => 'Perpetual check';
+
+  @override
+  String get royalsLost => 'All royal pieces lost';
+
+  @override
+  String get bareKing => 'Bare king';
+
+  @override
+  String get lionCaptured => 'The lion was captured';
+
+  @override
+  String get tryRule => 'Try rule';
+
+  @override
+  String get illegalMove => 'Illegal move';
+
+  @override
+  String xPlayedY(String param1, String param2) {
+    return '$param1 played $param2';
+  }
+
+  @override
+  String xIsPlayingY(String param1, String param2) {
+    return '$param1 is playing $param2';
+  }
+
+  @override
+  String xWon(String param) {
+    return '$param won!';
+  }
+
+  @override
+  String xLost(String param) {
+    return '$param lost!';
+  }
+
+  @override
+  String get gameWasDraw => 'Game was a draw!';
+
+  @override
+  String get winnerIsNotYetDecided => 'Winner is not yet decided.';
+
+  @override
+  String get gote => 'Gote';
+
+  @override
   String get white => 'Baltieji';
+
+  @override
+  String get sente => 'Sente';
 
   @override
   String get black => 'Juodieji';
 
   @override
-  String get asWhite => 'už baltuosius';
+  String get shitate => 'Shitate';
 
   @override
-  String get asBlack => 'už juoduosius';
+  String get uwate => 'Uwate';
 
   @override
   String get randomColor => 'Atsitiktinė spalva';
@@ -3527,37 +2878,20 @@ class AppLocalizationsLt extends AppLocalizations {
   String get createAGame => 'Kurti žaidimą';
 
   @override
-  String get createTheGame => 'Sukurti žaidimą';
+  String xIsVictorious(String param) {
+    return '$param is victorious';
+  }
 
   @override
-  String get whiteIsVictorious => 'Baltieji laimėjo';
-
-  @override
-  String get blackIsVictorious => 'Juodieji laimėjo';
-
-  @override
-  String get youPlayTheWhitePieces => 'Jūs žaidžiate baltosiomis figūromis';
-
-  @override
-  String get youPlayTheBlackPieces => 'Jūs žaidžiate juodosiomis figūromis';
+  String youPlayAsX(String param) {
+    return 'You play as $param';
+  }
 
   @override
   String get itsYourTurn => 'Jūsų ėjimas!';
 
   @override
   String get cheatDetected => 'Aptiktas sukčiavimas';
-
-  @override
-  String get kingInTheCenter => 'Karalius centre';
-
-  @override
-  String get threeChecks => 'Trys šachai';
-
-  @override
-  String get raceFinished => 'Lenktynės baigėsi';
-
-  @override
-  String get variantEnding => 'Variantinė pabaiga';
 
   @override
   String get newOpponent => 'Naujas varžovas';
@@ -3569,10 +2903,21 @@ class AppLocalizationsLt extends AppLocalizations {
   String get joinTheGame => 'Prisijungti prie žaidimo';
 
   @override
-  String get whitePlays => 'Baltųjų ėjimas';
+  String get registeredJoinTheGame => 'Only registered users can join games from other registered users';
 
   @override
-  String get blackPlays => 'Juodųjų ėjimas';
+  String get outsideYourRating => 'Your rating is outside the allowed range for this game';
+
+  @override
+  String get gameWasNotCreated => 'Game was not created';
+
+  @override
+  String get gamesOutsideYourRatingRange => 'Show games outside your rating range';
+
+  @override
+  String xPlays(String param) {
+    return '$param to play';
+  }
 
   @override
   String get opponentLeftChoices => 'Panašu, kad varžovas paliko žaidimą. Galite pasiimti pergalę, lygiąsias, arba palaukti.';
@@ -3587,31 +2932,61 @@ class AppLocalizationsLt extends AppLocalizations {
   String get talkInChat => 'Pokalbyje būkite malonūs!';
 
   @override
+  String get playersCannotSeeMessagesDuringGame => 'Players cannot see your messages during the game!';
+
+  @override
+  String get noTeamAdsInChat => 'Please don\'t advertise teams in the chat.';
+
+  @override
+  String get voiceChat => 'Voice chat';
+
+  @override
   String get theFirstPersonToComeOnThisUrlWillPlayWithYou => 'Pirmasis šiuo adresu atėjęs žmogus taps jūsų varžovu.';
 
   @override
-  String get whiteResigned => 'Baltieji pasidavė';
+  String xResigned(String param) {
+    return '$param resigned';
+  }
 
   @override
-  String get blackResigned => 'Juodieji pasidavė';
+  String xLeftTheGame(String param) {
+    return '$param left the game';
+  }
 
   @override
-  String get whiteLeftTheGame => 'Baltieji paliko žaidimą';
+  String xDidntMove(String param) {
+    return '$param didn\'t move';
+  }
 
   @override
-  String get blackLeftTheGame => 'Juodieji paliko žaidimą';
+  String xPlayedIllegalMove(String param) {
+    return '$param played an illegal move';
+  }
 
   @override
-  String get whiteDidntMove => 'Baltieji nepajudėjo';
+  String playbanWarningAbort(String param) {
+    return 'Warning, $param. Aborting too many games will result in a temporary ban.';
+  }
 
   @override
-  String get blackDidntMove => 'Juodieji nepajudėjo';
+  String playbanWarningNoStart(String param) {
+    return 'Warning, $param. Failing to start games will result in a temporary ban.';
+  }
 
   @override
-  String get whiteAborted => 'White aborted the game';
+  String playbanWarningRageQuit(String param) {
+    return 'Warning, $param. Leaving games without resigning will result in a temporary ban.';
+  }
 
   @override
-  String get blackAborted => 'Black aborted the game';
+  String playbanWarningSitting(String param) {
+    return 'Warning, $param. Letting time run out instead of resigning will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningSandbag(String param) {
+    return 'Warning, $param. Losing games on purpose will result in a ban.';
+  }
 
   @override
   String get requestAComputerAnalysis => 'Užsakyti kompiuterio analizę';
@@ -3623,15 +2998,18 @@ class AppLocalizationsLt extends AppLocalizations {
   String get computerAnalysisAvailable => 'Galima kompiuterio analizė';
 
   @override
-  String get computerAnalysisDisabled => 'Kompiuterinė analizė išjungta';
+  String get analysis => 'Analizės lenta';
 
   @override
-  String get analysis => 'Analizės lenta';
+  String get analysisDescription => 'Analyse shogi positions and variations on an interactive shogi board';
 
   @override
   String depthX(String param) {
     return 'Gylis: $param';
   }
+
+  @override
+  String get serverAnalysis => 'Server analysis';
 
   @override
   String get usingServerAnalysis => 'Naudojama serverio analizė';
@@ -3640,13 +3018,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get loadingEngine => 'Įkeliamas variklis...';
 
   @override
-  String get calculatingMoves => 'Apskaičiuojami ėjimai...';
-
-  @override
-  String get engineFailed => 'Klaida kraunant variklį';
+  String get engineFailedToLoad => 'Engine failed to load';
 
   @override
   String get cloudAnalysis => 'Analizė debesyje';
+
+  @override
+  String get localAnalysis => 'Local analysis';
 
   @override
   String get goDeeper => 'Eiti gilyn';
@@ -3670,34 +3048,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get deleteFromHere => 'Ištrinti nuo čia';
 
   @override
-  String get collapseVariations => 'Slėpti variantus';
-
-  @override
-  String get expandVariations => 'Plėtoti variantus';
-
-  @override
   String get forceVariation => 'Rodyti kaip variaciją';
 
   @override
-  String get copyVariationPgn => 'Kopijuoti variacijos PGN';
-
-  @override
-  String get copyMainLinePgn => 'Kopijuoti pagrindinės linijos PGN';
-
-  @override
   String get move => 'Ėjimas';
-
-  @override
-  String get variantLoss => 'Variantinis pralaimėjimas';
-
-  @override
-  String get variantWin => 'Variantinė pergalė';
-
-  @override
-  String get insufficientMaterial => 'Nepakanka figūrų vertės';
-
-  @override
-  String get pawnMove => 'Ėjimas pėstininku';
 
   @override
   String get capture => 'Kirtimas';
@@ -3706,22 +3060,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get close => 'Užverti';
 
   @override
-  String get winning => 'Laimintis';
-
-  @override
-  String get losing => 'Pralaimintis';
-
-  @override
-  String get drawn => 'Lygiosios';
-
-  @override
   String get unknown => 'Nežinomas';
-
-  @override
-  String get database => 'Duomenų bazė';
-
-  @override
-  String get whiteDrawBlack => 'Baltieji / Lygiosios / Juodieji';
 
   @override
   String averageRatingX(String param) {
@@ -3729,75 +3068,25 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String minRatingX(String param) {
-    return 'Minimum rating of $param';
-  }
-
-  @override
-  String maxRatingX(String param) {
-    return 'Maximum rating of $param';
-  }
-
-  @override
-  String get recentGames => 'Paskiausios partijos';
-
-  @override
-  String get topGames => 'Geriausios partijos';
-
-  @override
-  String masterDbExplanation(String param1, String param2, String param3) {
-    return 'Du milijonai OTB (prie lentos) partijų, sužaistų $param1+ FIDE vertinamų žaidėjų, nuo $param2 iki $param3 m.';
-  }
-
-  @override
-  String get dtzWithRounding => 'DTZ50\" su apvalinimu remiantis pusėjimių iki kito kirtimo ar pėstininko ėjimo skaičiumi';
-
-  @override
   String get noGameFound => 'Partijų nerasta';
 
   @override
-  String get maxDepthReached => 'Pasiektas didžiausias gylis!';
+  String get pageNotFound => 'Page not found';
 
   @override
-  String get maybeIncludeMoreGamesFromThePreferencesMenu => 'Galbūt įtraukti daugiau partijų iš parinkčių meniu?';
+  String get returnToHomepage => 'Return to homepage';
 
   @override
-  String get openings => 'Debiutai';
+  String get kif => 'KIF';
 
   @override
-  String get openingExplorer => 'Debiutų naršyklė';
+  String get csa => 'CSA';
 
   @override
-  String get openingEndgameExplorer => 'Debiutų/endšpilių naršyklė';
+  String get importKif => 'Import KIF';
 
   @override
-  String xOpeningExplorer(String param) {
-    return '$param debiutų naršyklė';
-  }
-
-  @override
-  String get playFirstOpeningEndgameExplorerMove => 'Žaisti pirmą debiuto/endšpilių naršyklės ėjimą';
-
-  @override
-  String get winPreventedBy50MoveRule => 'Pergalei sukliudė 50-ies ėjimų taisyklė';
-
-  @override
-  String get lossSavedBy50MoveRule => 'Pralaimėjimo išvengta dėl 50-ies ėjimų taisyklės';
-
-  @override
-  String get winOr50MovesByPriorMistake => 'Pergalė arba 50 ėjimų pagal ankstesnę klaidą';
-
-  @override
-  String get lossOr50MovesByPriorMistake => 'Pralaimėjimas arba 50 ėjimų pagal ankstesnę klaidą';
-
-  @override
-  String get unknownDueToRounding => 'Pergalė/pralaimėjimas dėl galimo apvalinimo garantuojami jei rekomenduojama linija iš duomenų bazės buvo sekama nuo paskutinio kirtimo ar pėstininko ėjimo.';
-
-  @override
-  String get allSet => 'Viskas paruošta!';
-
-  @override
-  String get importPgn => 'Įkelti PGN';
+  String get importCsa => 'Import CSA';
 
   @override
   String get delete => 'Šalinti';
@@ -3815,55 +3104,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get byCPL => 'Pagal įvertį';
 
   @override
-  String get enable => 'Įjungti';
-
-  @override
   String get bestMoveArrow => 'Geriausio ėjimo rodyklė';
 
   @override
-  String get showVariationArrows => 'Rodyti variacijų rodykles';
-
-  @override
-  String get visualMotifs => 'Vizualiniai motyvai';
-
-  @override
-  String get undefendedPieces => 'Neapsaugotos figūros';
-
-  @override
-  String get pinnedPieces => 'Surištos figūros';
-
-  @override
-  String get checkableKing => 'Šachuojamas karalius';
+  String get evaluationGauge => 'Vertinimo matuoklis';
 
   @override
   String get multipleLines => 'Keletas linijų';
-
-  @override
-  String get multipleLinesDescription => 'Set number of evaluation lines and move arrows on the board';
-
-  @override
-  String get searchTime => 'Search time';
-
-  @override
-  String get searchTimeDescription => 'Set time to evaluate fresh positions';
-
-  @override
-  String get threads => 'Threads';
-
-  @override
-  String get threadsDescription => 'Set this below your CPU\'s thread count, the ticks mark a good safe choice';
-
-  @override
-  String get threadsDescriptionMobile => 'More threads will use more battery for better analysis';
 
   @override
   String get cpus => 'Procesoriai';
 
   @override
   String get memory => 'Atmintinė';
-
-  @override
-  String get memoryDescription => 'Higher values may improve performance';
 
   @override
   String get infiniteAnalysis => 'Neribota analizė';
@@ -3875,10 +3128,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get blunder => 'Šiurkšti klaida';
 
   @override
+  String get blunders => 'Blunders';
+
+  @override
   String get mistake => 'Klaida';
 
   @override
+  String get mistakes => 'Mistakes';
+
+  @override
   String get inaccuracy => 'Netikslumas';
+
+  @override
+  String get inaccuracies => 'Inaccuracies';
 
   @override
   String get moveTimes => 'Ėjimų trukmė';
@@ -3887,48 +3149,28 @@ class AppLocalizationsLt extends AppLocalizations {
   String get flipBoard => 'Apsukti lentą';
 
   @override
-  String get toggleLocalEngine => 'Toggle local engine';
-
-  @override
-  String get engineSettings => 'Engine settings';
-
-  @override
-  String get engine => 'Engine';
-
-  @override
-  String get enginesFromStrongestToWeakest => 'Engines from strongest to weakest';
-
-  @override
-  String get illegalPosition => 'Illegal position';
-
-  @override
-  String get threefoldRepetition => 'Pozicijos pasikartojimas tris kartus';
-
-  @override
-  String get claimADraw => 'Įskaityti lygiąsias';
-
-  @override
-  String get drawClaimed => 'Priimtos lygiosios';
-
-  @override
   String get offerDraw => 'Siūlyti lygiąsias';
+
+  @override
+  String get offerAdjournment => 'Offer adjournment';
+
+  @override
+  String get offerResumption => 'Offer resumption';
+
+  @override
+  String get acceptResumption => 'Accept resumption';
 
   @override
   String get draw => 'Lygiosios';
 
   @override
-  String get drawByMutualAgreement => 'Lygiosios sutarimu';
+  String get gameAdjourned => 'Game was adjourned';
 
   @override
-  String get fiftyMovesWithoutProgress => 'Penkiasdešimt ėjimų be progreso';
+  String get gameResumed => 'Game was resumed';
 
   @override
   String get currentGames => 'Vykstančios partijos';
-
-  @override
-  String joinedX(String param) {
-    return 'Prisijungė $param';
-  }
 
   @override
   String get viewInFullSize => 'Žiūrėti visu dydžiu';
@@ -3938,9 +3180,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get signIn => 'Prisijungti';
-
-  @override
-  String get rememberMe => 'Likti prisijungus';
 
   @override
   String get youNeedAnAccountToDoThat => 'Norėdami tai atlikti, turite turėti paskyrą';
@@ -3958,6 +3197,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get forum => 'Diskusijos';
 
   @override
+  String get forumDescription => 'Shogi discussions and feedback about Lishogi development';
+
+  @override
   String xPostedInForumY(String param1, String param2) {
     return '$param1 parašė temoje „$param2“';
   }
@@ -3970,9 +3212,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get friends => 'Draugai';
-
-  @override
-  String get otherPlayers => 'kiti žaidėjai';
 
   @override
   String get discussions => 'Diskusijos';
@@ -3991,9 +3230,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get variants => 'Variantai';
-
-  @override
-  String get variantsDescription => 'Daugiau žaidimo variantų';
 
   @override
   String get timeControl => 'Laiko kontrolė';
@@ -4035,16 +3271,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get changeUsernameDescription => 'Pasikeiskite naudotojo vardą. Tai gali būti atlikta tik kartą, ir keisti galite tik raidžių dydį.';
 
   @override
-  String get signupUsernameHint => 'Įsitikinkite, kad jūsų vartotojo vardas yra tinkamas visų amžių auditorijai. Jo vėliau pasikeisti negalėsite. Bet kokie netinkami vartotojų vardai bus uždaryti!';
-
-  @override
-  String get signupEmailPromise => 'We will only send you emails about your account and never share your email.';
-
-  @override
   String get password => 'Slaptažodis';
-
-  @override
-  String get showPassword => 'Show password';
 
   @override
   String get changePassword => 'Keisti slaptažodį';
@@ -4059,95 +3286,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get passwordReset => 'Slaptažodžio atkūrimas';
 
   @override
-  String get forgotPassword => 'Pamiršote slaptažodį?';
-
-  @override
-  String get error_weakPassword => 'Šis slaptažodis itin dažnas ir jį pernelyg lengva atspėti.';
-
-  @override
-  String get error_namePassword => 'Prašome nenaudoti savo vartotojo vardo kaip slaptažodžio.';
-
-  @override
-  String get blankedPassword => 'Jūs jau panaudojote šį slaptažodį kitoje svetainėje, kurios saugumas buvo pažeistas. Norėdami užtikrinti jūsų Lichess paskyros saugumą turime paprašyti nustatyti naują slaptažodį. Dėkojame už supratingumą.';
-
-  @override
-  String get youAreLeavingLichess => 'Jūs paliekate Lichess';
-
-  @override
-  String get neverTypeYourPassword => 'Niekada netalpinkite savo Lichess slaptažodžio kitoje svetainėje!';
-
-  @override
-  String proceedToX(String param) {
-    return 'Eiti į $param';
-  }
-
-  @override
-  String get passwordSuggestion => 'Nenaudokite slaptažodžio, kurį jums pasiūlė kas nors kitas. Tuo galima pasinaudoti pavogiant jūsų paskyrą.';
-
-  @override
-  String get emailSuggestion => 'Nenaudokite el. pašto adreso, kurį jums pasiūlė kas nors kitas. Tuo galima pasinaudoti pavogiant jūsų paskyrą.';
-
-  @override
-  String get emailConfirmHelp => 'Pagalba dėl el. pašto adreso patvirtinimo';
-
-  @override
-  String get emailConfirmNotReceived => 'Prisijungę negavote savo patvirtinimo el. laiško?';
-
-  @override
-  String get whatSignupUsername => 'Kokiu vartotojo vardu registravotės?';
-
-  @override
-  String usernameNotFound(String param) {
-    return 'Nepavyko rasti vartotojo šiuo vardu: $param.';
-  }
-
-  @override
-  String get usernameCanBeUsedForNewAccount => 'Galite naudoti šį vartotojo vardą susikurdami naują paskyrą';
-
-  @override
-  String emailSent(String param) {
-    return 'Išsiuntėme el. laišką į $param.';
-  }
-
-  @override
-  String get emailCanTakeSomeTime => 'Atvykimas gali šiek tiek užtrukti.';
-
-  @override
-  String get refreshInboxAfterFiveMinutes => 'Palaukite penkias minutes ir atnaujinkite savo el. pašto dėžutę.';
-
-  @override
-  String get checkSpamOrJunkFolder => 'If you do not receive a confirmation email, check your Spam or Junk folder. Be sure to indicate messages from lichess.org as safe and \"not spam\", so you can stay informed of important communications.';
-
-  @override
-  String sendEmailForAccountVerification(String param) {
-    return 'If you can\'t find your confirmation email, send an email to $param and we\'ll confirm your account for you.';
-  }
-
-  @override
-  String accountConfirmed(String param) {
-    return 'Vartotojas $param sėkmingai patvirtintas.';
-  }
-
-  @override
-  String accountCanLogin(String param) {
-    return 'Šiuo metu negalite prisijungti kaip $param.';
-  }
-
-  @override
-  String get accountConfirmationEmailNotNeeded => 'Jums nereikia patvirtinimo laiško.';
-
-  @override
-  String accountClosed(String param) {
-    return 'Paskyra $param - uždaryta.';
-  }
-
-  @override
-  String accountRegisteredWithoutEmail(String param) {
-    return 'Paskyra $param buvo sukurta su el. pašto adresu.';
-  }
+  String get loginByEmail => 'Log in by email';
 
   @override
   String get rank => 'Rangas';
+
+  @override
+  String get rankGrade => 'Rank';
 
   @override
   String rankX(String param) {
@@ -4158,16 +3303,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get gamesPlayed => 'sužaistos partijos';
 
   @override
-  String get ok => 'OK';
+  String get confirm => 'Confirm';
 
   @override
   String get cancel => 'Atšaukti';
 
   @override
-  String get whiteRanOutOfTime => 'White ran out of time';
+  String get start => 'Start';
 
   @override
-  String get blackRanOutOfTime => 'Black ran out of time';
+  String get timeOut => 'Time out';
 
   @override
   String get drawOfferSent => 'Lygiųjų pasiūlymas išsiųstas';
@@ -4176,19 +3321,75 @@ class AppLocalizationsLt extends AppLocalizations {
   String get drawOfferAccepted => 'Lygiųjų pasiūlymas priimtas';
 
   @override
-  String get whiteOffersDraw => 'Baltieji siūlo lygiąsias';
+  String get drawOfferCanceled => 'Lygiųjų pasiūlymas atšauktas';
 
   @override
-  String get blackOffersDraw => 'Juodieji siūlo lygiąsias';
+  String get adjournmentOfferSent => 'Adjournment offer sent';
 
   @override
-  String get whiteDeclinesDraw => 'Baltieji atsisako lygiųjų';
+  String get adjournmentOfferCanceled => 'Adjournment offer cancelled';
 
   @override
-  String get blackDeclinesDraw => 'Juodieji atsisako lygiųjų';
+  String get adjournmentOfferAccepted => 'Adjournment offer accepted';
+
+  @override
+  String get resumptionOfferSent => 'Resumption offer sent';
+
+  @override
+  String get resumptionOfferCanceled => 'Resumption offer cancelled';
+
+  @override
+  String xOffersDraw(String param) {
+    return '$param offers draw';
+  }
+
+  @override
+  String xDeclinesDraw(String param) {
+    return '$param declines draw';
+  }
 
   @override
   String get yourOpponentOffersADraw => 'Jūsų varžovas siūlo lygiąsias';
+
+  @override
+  String xOffersAdjournment(String param) {
+    return '$param offers adjournment';
+  }
+
+  @override
+  String xDeclinesAdjournment(String param) {
+    return '$param declines adjournment';
+  }
+
+  @override
+  String get yourOpponentOffersAnAdjournment => 'Your opponent offers an adjournment';
+
+  @override
+  String xOffersResumption(String param) {
+    return '$param proposes resumption';
+  }
+
+  @override
+  String xDeclinesResumption(String param) {
+    return '$param declines resumption';
+  }
+
+  @override
+  String get yourOpponentProposesResumption => 'Your opponent proposes resumption';
+
+  @override
+  String xGetsMoreTime(String param) {
+    return '$param gets more time';
+  }
+
+  @override
+  String get lishogiHasBeenUpdated => 'Lishogi has been updated! Sorry for the inconvenience.';
+
+  @override
+  String get makeASealedMove => 'Make a move, that will be played after the game is resumed';
+
+  @override
+  String get waitingForASealedMove => 'Waiting for the opponent to make a sealed move';
 
   @override
   String get accept => 'Sutikti';
@@ -4206,22 +3407,63 @@ class AppLocalizationsLt extends AppLocalizations {
   String get finished => 'Baigėsi';
 
   @override
+  String finishesX(String param) {
+    return 'baigiasi $param';
+  }
+
+  @override
   String get abortGame => 'Nutraukti partiją';
 
   @override
   String get gameAborted => 'Partija nutraukta';
 
   @override
+  String get rules => 'Rules';
+
+  @override
   String get standard => 'Standartinis';
 
   @override
-  String get customPosition => 'Pasirinkta pozicija';
+  String get minishogi => 'Minishogi';
+
+  @override
+  String get chushogi => 'Chushogi';
+
+  @override
+  String get annanshogi => 'Annanshogi';
+
+  @override
+  String get kyotoshogi => 'Kyotoshogi';
+
+  @override
+  String get checkshogi => 'Checkshogi';
+
+  @override
+  String get dobutsu => 'Dobutsu';
+
+  @override
+  String get standardDescription => 'Standard rules of shogi';
+
+  @override
+  String get minishogiDescription => 'Same rules as standard shogi, but played on a smaller 5x5 board';
+
+  @override
+  String get chushogiDescription => 'The most popular historical variant of shogi played on a 12x12 board';
+
+  @override
+  String get kyotoshogiDescription => 'Modern variant of shogi with alternating unique promotions on a 5x5 board';
+
+  @override
+  String get annanshogiDescription => 'Variant similar to standard shogi, where pieces move like friendly pieces behind them';
+
+  @override
+  String get checkshogiDescription => 'Just like standard shogi, but first to check opponent\'s king wins';
+
+  @override
+  String get dobutsuDescription => 'A beginner-friendly shogi variant on a very small board';
 
   @override
   String get unlimited => 'Neribota';
-
-  @override
-  String get unlimitedDescription => 'Galvokite tiek laiko, kiek jums reikalinga';
 
   @override
   String get mode => 'Tipas';
@@ -4239,9 +3481,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get ratedTournament => 'Vertinamas';
 
   @override
-  String get thisGameIsRated => 'Ši partija yra vertinama';
-
-  @override
   String get rematch => 'Revanšas';
 
   @override
@@ -4257,9 +3496,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get rematchOfferDeclined => 'Revanšo pasiūlymas atmestas';
 
   @override
-  String get cancelRematchOffer => 'Atšaukti revanšo pasiūlymą';
-
-  @override
   String get viewRematch => 'Peržiūrėti revanšą';
 
   @override
@@ -4272,6 +3508,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get inbox => 'Žinutės';
 
   @override
+  String get streamerManager => 'Transliuotojų valdymas';
+
+  @override
+  String get coachManager => 'Coach manager';
+
+  @override
   String get chatRoom => 'Pokalbis';
 
   @override
@@ -4279,9 +3521,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get youHaveBeenTimedOut => 'Jums buvo suteikta pokalbio pertrauka.';
-
-  @override
-  String get spectatorRoom => 'Žiūrovų kambarys';
 
   @override
   String get composeMessage => 'Rašyti žinutę';
@@ -4296,52 +3535,40 @@ class AppLocalizationsLt extends AppLocalizations {
   String get incrementInSeconds => 'Sekundžių prieaugis';
 
   @override
-  String get freeOnlineChess => 'Nemokami šachmatai internete';
+  String get byoyomiInSeconds => 'Byoyomi in seconds';
+
+  @override
+  String get numberOfPeriods => 'Number of periods';
+
+  @override
+  String get freeOnlineShogi => 'Free Online Shogi';
 
   @override
   String get exportGames => 'Eksportuoti partijas';
 
   @override
-  String get ratingFilter => 'Reitingo filtras';
+  String get export => 'Export';
 
   @override
-  String get thisAccountViolatedTos => 'Ši paskyra pažeidė „Lichess“ naudojimo sąlygas';
+  String get ratingRange => 'Reitingo rėžis';
 
   @override
-  String get openingExplorerAndTablebase => 'Debiutų naršyklė ir pozicijų duomenų bazė';
-
-  @override
-  String get takeback => 'Atsiimti ėjimą';
+  String get thisAccountViolatedTos => 'Ši paskyra pažeidė „Lishogi“ naudojimo sąlygas';
 
   @override
   String get proposeATakeback => 'Prašyti leidimo atšaukti ėjimą';
 
   @override
-  String get whiteProposesTakeback => 'Baltieji siūlo atstatyti';
-
-  @override
-  String get blackProposesTakeback => 'Juodieji siūlo atstatyti ėjimą';
-
-  @override
   String get takebackPropositionSent => 'Ėjimo atšaukimo prašymas išsiųstas';
 
   @override
-  String get whiteDeclinesTakeback => 'Baltieji atmeta ėjimo atstatymą';
+  String get takebackPropositionDeclined => 'Ėjimo atšaukimo prašymas atmestas';
 
   @override
-  String get blackDeclinesTakeback => 'Juodieji atmeta ėjimo atstatymą';
+  String get takebackPropositionAccepted => 'Ėjimo atšaukimo prašymas priimtas';
 
   @override
-  String get whiteAcceptsTakeback => 'Baltieji priima ėjimo atstatymą';
-
-  @override
-  String get blackAcceptsTakeback => 'Juodieji priima ėjimo atstatymą';
-
-  @override
-  String get whiteCancelsTakeback => 'Baltieji atšaukia ėjimo atstatymą';
-
-  @override
-  String get blackCancelsTakeback => 'Juodieji atšaukia ėjimo atstatymą';
+  String get takebackPropositionCanceled => 'Ėjimo atšaukimo prašymas atšauktas';
 
   @override
   String get yourOpponentProposesATakeback => 'Varžovas prašo atšaukti ėjimą';
@@ -4353,7 +3580,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get tournament => 'Turnyras';
 
   @override
+  String get tournamentLeaderboard => 'Tournament leaderboard';
+
+  @override
   String get tournaments => 'Turnyrai';
+
+  @override
+  String get myTournaments => 'My tournaments';
 
   @override
   String get tournamentPoints => 'Turnyro taškai';
@@ -4365,18 +3598,12 @@ class AppLocalizationsLt extends AppLocalizations {
   String get backToTournament => 'Grįžti į turnyrą';
 
   @override
-  String get noDrawBeforeSwissLimit => 'Šveicariškame turnyre negalite skelbti lygiųjų neatlikę bent 30 ėjimų.';
-
-  @override
   String get thematic => 'Tematinis';
 
   @override
   String yourPerfRatingIsProvisional(String param) {
     return 'Jūsų $param reitingas yra laikinas';
   }
-
-  @override
-  String get cannotFilterByUnstableRating => 'It is not possible to filter by rating because your rating is not stable.\nPlaying rated games will increase stability.';
 
   @override
   String yourPerfRatingIsTooHigh(String param1, String param2) {
@@ -4420,6 +3647,14 @@ class AppLocalizationsLt extends AppLocalizations {
   String get siteDescription => 'Nemokamas šachmatų žaidimas internete. Žaiskite šachmatais patrauklioje sąsajoje. Nebūtina registracija, nėra reklamų, nereikia jokių priedų. Žaiskite šachmatais prieš kompiuterį, draugus arba atsitiktinius varžovus.';
 
   @override
+  String get shogiDescription => 'Shogi, also known as \"将棋\" in Japanese, is a two-player strategy board game that has been played in Japan for centuries. It is often referred to as \"Japanese chess\" due to its similarities to the Western game of chess, but has unique features that make it a distinct game in its own right.';
+
+  @override
+  String learnShogiHereX(String param) {
+    return 'If you are not familiar with the rules of shogi, check out - $param.';
+  }
+
+  @override
   String xJoinedTeamY(String param1, String param2) {
     return '$param1 prisijungė prie „$param2“ komandos';
   }
@@ -4428,9 +3663,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String xCreatedTeamY(String param1, String param2) {
     return '$param1 sukūrė „$param2“ komandą';
   }
-
-  @override
-  String get startedStreaming => 'pradėjo transliuoti';
 
   @override
   String xStartedStreaming(String param) {
@@ -4459,28 +3691,24 @@ class AppLocalizationsLt extends AppLocalizations {
   String get leaderboard => 'Lyderiai';
 
   @override
-  String get positionAsImage => 'Position as image';
+  String get leaderboards => 'Leaderboards';
 
   @override
-  String get gameAsGIF => 'Žaidimas kaip GIF animacija';
+  String get bestPlayersInVariousCategories => 'Best players in various categories';
 
   @override
-  String get playerNames => 'Žaidėjų vardai';
+  String topXPlayersInY(String param1, String param2) {
+    return 'Top $param1 best players in $param2, sorted by rating';
+  }
 
   @override
-  String get moveAnnotations => 'Ėjimų žymėjimas';
+  String get pasteTheKifCsaStringHere => 'Paste the KIF or CSA text here';
 
   @override
-  String get pasteTheFenStringHere => 'FEN tekstą įrašykite čia';
+  String get orUploadKifCsaFile => 'Or upload a KIF/CSA file';
 
   @override
-  String get pasteThePgnStringHere => 'PGN tekstą įrašykite čia';
-
-  @override
-  String get orUploadPgnFile => 'Arba įkelkite PGN failą';
-
-  @override
-  String get selectImage => 'Select image';
+  String get fromPosition => 'Nuo pozicijos';
 
   @override
   String get continueFromHere => 'Tęsti nuo čia';
@@ -4492,13 +3720,21 @@ class AppLocalizationsLt extends AppLocalizations {
   String get importGame => 'Importuoti partiją';
 
   @override
-  String get importGameExplanation => 'Įkeldami partijos PGN gausite naršomą peržiūrą,\nkompiuterinę analizę, partijos pokalbį bei URL dalinimuisi.';
+  String get importCategory => 'Import';
 
   @override
-  String get importGameDataPrivacyWarning => 'Šis PGN failas yra prieinamas visiems. Jei norite įkelti partiją privačiai, naudokite studijas.';
+  String get importedGame => 'Game was imported.';
 
   @override
-  String get thisIsAChessCaptcha => 'Tai yra šachmatinė „CAPTCHA“.';
+  String importedByX(String param) {
+    return 'Imported by $param';
+  }
+
+  @override
+  String get importGameKifCsaExplanation => 'Paste a game KIF or CSA to get a browsable replay, computer analysis, game chat and shareable URL.';
+
+  @override
+  String get thisIsAShogiCaptcha => 'This is a shogi CAPTCHA.';
 
   @override
   String get clickOnTheBoardToMakeYourMove => 'Spustelėkite ant lentos norėdami atlikti ėjimą ir įrodyti, kad esate žmogus.';
@@ -4510,10 +3746,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get notACheckmate => 'Tai ne šachas ir matas';
 
   @override
-  String get whiteCheckmatesInOneMove => 'Baltųjų šachas ir matas vienu ėjimu';
-
-  @override
-  String get blackCheckmatesInOneMove => 'Juodųjų šachas ir matas vienu ėjimu';
+  String xCheckmatesInOneMove(String param) {
+    return '$param to checkmate in one move';
+  }
 
   @override
   String get retry => 'Kartoti';
@@ -4522,12 +3757,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get reconnecting => 'Jungiamasi';
 
   @override
-  String get noNetwork => 'Neprisijungta';
-
-  @override
-  String friendsOnlineAndPlaying(String param1, String param2) {
-    return 'Friends online: $param1\nFriends playing: $param2';
-  }
+  String get noFriendsOnline => 'No friends online';
 
   @override
   String get favoriteOpponents => 'Dažniausi varžovai';
@@ -4539,17 +3769,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get following => 'Sekamas';
 
   @override
+  String get followingList => 'Following';
+
+  @override
+  String get followers => 'Followers';
+
+  @override
+  String get allYouFollow => 'All players you follow';
+
+  @override
   String get unfollow => 'Nebesekti';
-
-  @override
-  String followX(String param) {
-    return 'Sekti $param';
-  }
-
-  @override
-  String unfollowX(String param) {
-    return 'Nebesekti $param';
-  }
 
   @override
   String get block => 'Blokuoti';
@@ -4561,12 +3790,21 @@ class AppLocalizationsLt extends AppLocalizations {
   String get unblock => 'Atblokuoti';
 
   @override
+  String get thanksForReport => 'Thanks for the report';
+
+  @override
+  String get reportedSomeoneBanned => 'Someone you reported was banned';
+
+  @override
+  String get moderatorsReportReview => 'The moderators will review it very soon, and take appropriate action.';
+
+  @override
+  String get blockSuggestions => 'In the meantime, you can block this user:';
+
+  @override
   String xStartedFollowingY(String param1, String param2) {
     return '$param1 pradėjo sekti $param2';
   }
-
-  @override
-  String get less => 'Less';
 
   @override
   String get more => 'Daugiau';
@@ -4580,6 +3818,15 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
+  String get challengeToPlay => 'Challenge to a game';
+
+  @override
+  String get viewChallenge => 'View challenge';
+
+  @override
+  String get noChallenges => 'No challenges';
+
+  @override
   String get player => 'Žaidėjas';
 
   @override
@@ -4587,9 +3834,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get graph => 'Grafikas';
-
-  @override
-  String get required => 'Privaloma.';
 
   @override
   String get openTournaments => 'Atviri turnyrai';
@@ -4601,7 +3845,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get winner => 'Nugalėtojas';
 
   @override
-  String get standings => 'Rezultatai';
+  String get standing => 'Turmyrinė lentelė';
 
   @override
   String get createANewTournament => 'Sukurti naują turnyrą';
@@ -4622,13 +3866,25 @@ class AppLocalizationsLt extends AppLocalizations {
   String get inappropriateNameWarning => 'Kas nors bent kiek netinkamo gali lemti jūsų paskyros uždarymą.';
 
   @override
-  String get emptyTournamentName => 'Palikus tuščią, turnyras bus pavadintas pagal atsitiktinį didmeistrį.';
+  String get emptyTournamentAnimalName => 'Leave empty to name the tournament after a random animal.';
 
   @override
   String get makePrivateTournament => 'Padaryti turnyrą privačiu, ir apriboti patekimą su slaptažodžiu';
 
   @override
   String get join => 'Prisijungti';
+
+  @override
+  String get askToJoin => 'Ask to join';
+
+  @override
+  String get waitingForApproval => 'Waiting for approval';
+
+  @override
+  String get pause => 'Pristabdyti';
+
+  @override
+  String get denied => 'Denied';
 
   @override
   String get withdraw => 'Pasitraukti';
@@ -4643,7 +3899,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get losses => 'Pralaimėjimai';
 
   @override
-  String get startingIn => 'Prasidės po';
+  String get tournamentPairingsAreNowClosed => 'Suporavimai turnyrui jau baigėsi.';
 
   @override
   String standByX(String param) {
@@ -4651,19 +3907,16 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get pause => 'Pristabdyti';
-
-  @override
-  String get resume => 'Tęsti';
-
-  @override
-  String get stop => 'Stop';
+  String get waitingForPlayersToPair => 'Waiting for more players to start pairing...';
 
   @override
   String get youArePlaying => 'Jūs žaidžiate!';
 
   @override
   String get winRate => 'Pergalių proc.';
+
+  @override
+  String get berserkRate => 'Įsiūčio proc.';
 
   @override
   String get performance => 'Pasirodymo lygis';
@@ -4675,13 +3928,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get movesPlayed => 'Atlikta ėjimų';
 
   @override
-  String get whiteWins => 'Baltųjų pergalės';
-
-  @override
-  String get blackWins => 'Juodųjų pergalės';
-
-  @override
-  String get drawRate => 'Lygiųjų dažnumas';
+  String xWins(String param) {
+    return '$param wins';
+  }
 
   @override
   String get draws => 'Lygiosios';
@@ -4693,21 +3942,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get boardEditor => 'Lentos rengyklė';
 
   @override
-  String get setTheBoard => 'Paruošti lentą';
+  String get editorDescription => 'Load shogi positions or create your own shogi position on a shogi board editor';
 
   @override
-  String get popularOpenings => 'Populiarūs debiutai';
+  String get handicaps => 'Handicaps';
 
   @override
-  String get endgamePositions => 'Endšpilio pozicijos';
-
-  @override
-  String chess960StartPosition(String param) {
-    return 'Chess960 pradinė pozicija: $param';
-  }
-
-  @override
-  String get randomChess960Position => 'Random Chess960 position';
+  String get handicap => 'Handicap';
 
   @override
   String get startPosition => 'Pradinė pozicija';
@@ -4716,7 +3957,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get clearBoard => 'Išvalyti lentą';
 
   @override
-  String get loadPosition => 'Įkelti poziciją';
+  String fillXHand(String param) {
+    return 'Fill hand of $param';
+  }
 
   @override
   String get isPrivate => 'Privatus';
@@ -4727,17 +3970,9 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String profileCompletion(String param) {
-    return 'Profilio užbaigimas: $param';
+  String gameCompletionRate(String param) {
+    return 'Game completion rate: $param';
   }
-
-  @override
-  String xRating(String param) {
-    return '$param reitingas';
-  }
-
-  @override
-  String get ifNoneLeaveEmpty => 'Jei neturite, palikite tuščią';
 
   @override
   String get profile => 'Profilis';
@@ -4746,46 +3981,34 @@ class AppLocalizationsLt extends AppLocalizations {
   String get editProfile => 'Redaguoti profilį';
 
   @override
-  String get realName => 'Tikrasis vardas';
+  String get firstName => 'Vardas';
 
   @override
-  String get setFlair => 'Pasirinkite savo atskiriamąjį ženklą - avatarą';
-
-  @override
-  String get flair => 'Skiriamasis ženklas';
-
-  @override
-  String get youCanHideFlair => 'Tai nustatymas, leidžiantis atjungti visų žaidėjų skiriamuosius ženklus.';
+  String get lastName => 'Pavardė';
 
   @override
   String get biography => 'Aprašymas';
 
   @override
-  String get countryRegion => 'Šalis ar regionas';
-
-  @override
-  String get thankYou => 'Ačiū!';
+  String get country => 'Country';
 
   @override
   String get socialMediaLinks => 'Socialinių tinklų nuorodos';
 
   @override
-  String get oneUrlPerLine => 'Vienas adresas per eilutę.';
+  String get watchLishogiTV => 'Watch Lishogi TV';
 
   @override
-  String get inlineNotation => 'Įterptas žymėjimas';
+  String get watchLishogiTVDescription => 'Sit back, relax, and watch the best Lishogi players compete on Lishogi TV';
 
   @override
-  String get makeAStudy => 'Norėdami pasiekti vėliau ar pasidalinti sukurkite studiją.';
-
-  @override
-  String get clearLocalData => 'Clear local data';
-
-  @override
-  String get previouslyOnLichessTV => 'Anksčiau per „lichess TV“';
+  String get previouslyOnLishogiTV => 'Anksčiau per „lishogi TV“';
 
   @override
   String get onlinePlayers => 'Prisijungę žaidėjai';
+
+  @override
+  String get onlineBots => 'Online bots';
 
   @override
   String get activePlayers => 'Aktyvumas';
@@ -4794,7 +4017,24 @@ class AppLocalizationsLt extends AppLocalizations {
   String get bewareTheGameIsRatedButHasNoClock => 'Dėmesio, partija yra vertinama, tačiau neturi laikrodžio!';
 
   @override
+  String get goodMove => 'Good move';
+
+  @override
+  String get brilliantMove => 'Brilliant move';
+
+  @override
+  String get bestMove => 'Best move!';
+
+  @override
   String get success => 'Pavyko';
+
+  @override
+  String get thankYou => 'Ačiū!';
+
+  @override
+  String fromGameLink(String param) {
+    return 'From game $param';
+  }
 
   @override
   String get automaticallyProceedToNextGameAfterMoving => 'Po ėjimo automatiškai pereiti prie kitos partijos';
@@ -4806,22 +4046,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get puzzles => 'Užduotys';
 
   @override
-  String get onlineBots => 'Online robotai';
+  String get reportPuzzle => 'Report puzzle';
 
   @override
-  String get aboutBotsOnLichess => 'About bots on Lichess';
+  String get reportPuzzleReason => 'Why should the puzzle be removed?';
 
   @override
-  String get featuredBots => 'Featured bots';
-
-  @override
-  String get tryPlayingTheseInnovativeChessEngines => 'Try playing these innovative chess engines! They are our favourites.';
-
-  @override
-  String get communityBots => 'Community bots';
-
-  @override
-  String get moreChessEnginesCreatedByTheLichessCommunity => 'More chess engines created by the Lichess community. They are hosted by their creators, and might not always be online.';
+  String get tournamentWinners => 'Turnyrų nugalėtojai';
 
   @override
   String get name => 'Pavadinimas';
@@ -4830,28 +4061,19 @@ class AppLocalizationsLt extends AppLocalizations {
   String get description => 'Aprašymas';
 
   @override
-  String get descPrivate => 'Privatus aprašymas';
-
-  @override
-  String get descPrivateHelp => 'Tekstas, kurį gali matyti tik komandos nariai. Jei nustatytas, komandos nariams pakeičia viešą aprašymą.';
-
-  @override
   String get no => 'Ne';
 
   @override
   String get yes => 'Taip';
 
   @override
-  String get website => 'Tinklapis';
-
-  @override
-  String get mobile => 'Mobilus';
-
-  @override
   String get help => 'Pagalba:';
 
   @override
   String get createANewTopic => 'Sukurti naują temą';
+
+  @override
+  String get yourTeamBoards => 'Your team boards';
 
   @override
   String get topics => 'Temos';
@@ -4863,9 +4085,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get lastPost => 'Paskutinis pranešimas';
 
   @override
-  String get views => 'Peržiūrų';
-
-  @override
   String get replies => 'Atsakymų';
 
   @override
@@ -4875,16 +4094,32 @@ class AppLocalizationsLt extends AppLocalizations {
   String get reply => 'Atsakyti';
 
   @override
-  String get reopen => 'Reopen';
-
-  @override
-  String get quote => 'Quote';
-
-  @override
-  String get postEdited => 'edited';
-
-  @override
   String get message => 'Pranešimas';
+
+  @override
+  String xIsTyping(String param) {
+    return '$param is typing...';
+  }
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get thisConversationIsBlocked => 'This conversation is blocked.';
+
+  @override
+  String xDoesNotAcceptNewMessages(String param) {
+    return '$param doesn\'t accept new messages.';
+  }
+
+  @override
+  String get messageTooLong => 'The message is too long.';
+
+  @override
+  String get messageNotSent => 'Your message was not sent.';
+
+  @override
+  String get tooManyMessagesNotSent => 'You are sending too many messages. Your message was not sent.';
 
   @override
   String get createTheTopic => 'Sukurti temą';
@@ -4899,7 +4134,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get reason => 'Priežastis';
 
   @override
+  String get whatIsIheMatter => 'Kas nutiko?';
+
+  @override
   String get cheat => 'Sukčiaviavo';
+
+  @override
+  String get insult => 'Ižeidė';
 
   @override
   String get troll => '„Troll\'ino“';
@@ -4908,13 +4149,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get other => 'Kita';
 
   @override
-  String get reportCheatBoostHelp => 'Įdėkite nuorodą į partiją(-as) ir paaiškinkite, kas netinkamo yra šio vartotojo elgsenoje. Paminėkite, kaip priėjote prie tokios išvados. Jūsų pranešimas bus apdorotas greičiau, jei bus pateiktas anglų kalba.';
+  String get reportDescriptionHelp => 'Įdėkite nuorodą į partiją(-as) ir paaiškinkite, kas netinkamo yra šio vartotojo elgsenoje. Paminėkite, kaip priėjote prie tokios išvados. Jūsų pranešimas bus apdorotas greičiau, jei bus pateiktas anglų kalba.';
 
   @override
-  String get reportUsernameHelp => 'Paaiškinkite, kuo šis vartotojo vardas yra įžeidžiantis. Nesakykite tiesiog „tai įžeidžia/netinkama“, bet papasakokite, kaip priėjote prie šios išvados, ypač jei įžeidimas yra užmaskuotas, ne anglų kalba, yra slengas arba yra istorinė / kultūrinė nuoroda.';
-
-  @override
-  String get processReportFasterInEnglish => 'We can process your report faster if you write in English.';
+  String get error_provideOneCheatedGameLink => 'Pateikite bent vieną nuorodą į partiją, kurioje buvo sukčiauta.';
 
   @override
   String by(String param) {
@@ -4922,15 +4160,7 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String importedByX(String param) {
-    return 'Importavo $param';
-  }
-
-  @override
   String get thisTopicIsNowClosed => 'Ši tema yra uždaryta.';
-
-  @override
-  String get blog => 'Tinklaraštis';
 
   @override
   String get notes => 'Užrašai';
@@ -4939,10 +4169,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get typePrivateNotesHere => 'Čia galite rašytis asmeninius užrašus';
 
   @override
-  String get writeAPrivateNoteAboutThisUser => 'Parašykite privatų užrašą apie šį vartotoją';
+  String get writeAPrivateNoteAboutThisUser => 'Write a private note about this user';
 
   @override
-  String get noNoteYet => 'Kol kas nėra užrašų';
+  String get noNoteYet => 'No note yet';
 
   @override
   String get invalidUsernameOrPassword => 'Neteisingas prisijungimo vardas arba slaptažodis';
@@ -4952,18 +4182,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get invalidAuthenticationCode => 'Neteisingas patvirtinimo kodas';
-
-  @override
-  String get clearField => 'Clear field';
-
-  @override
-  String get orSeparator => 'Or';
-
-  @override
-  String get logInByEmail => 'Log in by email';
-
-  @override
-  String get emailLoginInstructions => 'We will send you an email containing a link to log you in.';
 
   @override
   String get emailMeALink => 'Atsiųsti nuorodą el. paštu';
@@ -4978,22 +4196,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get newPasswordAgain => 'Naujas slaptažodis (vėl)';
 
   @override
-  String get newPasswordsDontMatch => 'Nesutampa nauji slaptažodžiai';
-
-  @override
-  String get newPasswordStrength => 'Slaptažodžio stiprumas';
-
-  @override
   String get clockInitialTime => 'Laikrodžio pradinis laikas';
 
   @override
   String get clockIncrement => 'Laikrodžio prieaugis';
 
   @override
-  String get privacy => 'Privatumas';
+  String get clockByoyomi => 'Clock byoyomi';
 
   @override
-  String get privacyPolicy => 'privatumo politiką';
+  String get privacy => 'Privatumas';
 
   @override
   String get letOtherPlayersFollowYou => 'Leisti kitiems žaidėjams jus sekti';
@@ -5020,13 +4232,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get slow => 'Lėta';
 
   @override
+  String get compact => 'Compact';
+
+  @override
   String get insideTheBoard => 'Ant lentos';
 
   @override
   String get outsideTheBoard => 'Šalia lentos';
 
   @override
-  String get allSquaresOfTheBoard => 'Visi lentos laukeliai';
+  String get edgeOfTheBoard => 'Edge of the board';
 
   @override
   String get onSlowGames => 'Lėtose partijose';
@@ -5038,12 +4253,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get never => 'Niekada';
 
   @override
-  String get defeatOnly => 'Defeat only';
-
-  @override
-  String get drawAndDefeat => 'Draw and defeat';
-
-  @override
   String xCompetesInY(String param1, String param2) {
     return '$param1 varžosi „$param2“ turnyre';
   }
@@ -5052,7 +4261,18 @@ class AppLocalizationsLt extends AppLocalizations {
   String get victory => 'Pergalė';
 
   @override
+  String get youWon => 'You won';
+
+  @override
   String get defeat => 'Pralaimėjimas';
+
+  @override
+  String get youLost => 'You lost';
+
+  @override
+  String xVsY(String param1, String param2) {
+    return '$param1 vs $param2';
+  }
 
   @override
   String victoryVsYInZ(String param1, String param2, String param3) {
@@ -5076,6 +4296,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get starting => 'Prasideda:';
 
   @override
+  String get ending => 'Ending:';
+
+  @override
   String get allInformationIsPublicAndOptional => 'Visa informacija yra vieša ir neprivaloma.';
 
   @override
@@ -5086,6 +4309,9 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get human => 'Žmogus';
+
+  @override
+  String get bots => 'Bots';
 
   @override
   String get computer => 'Kompiuteris';
@@ -5106,9 +4332,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyMenu => 'Studijos';
 
   @override
-  String get practice => 'Praktika';
-
-  @override
   String get community => 'Bendruomenė';
 
   @override
@@ -5118,7 +4341,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get increment => 'Prieaugis';
 
   @override
-  String get error_unknown => 'Netinkama reikšmė';
+  String get byoyomi => 'Byoyomi';
+
+  @override
+  String get periods => 'Periods';
 
   @override
   String get error_required => 'Šį laukelį būtina užpildyti';
@@ -5136,50 +4362,15 @@ class AppLocalizationsLt extends AppLocalizations {
   String get error_email_different => 'Tai jau yra jūsų el. pašto adresas';
 
   @override
-  String error_minLength(String param) {
-    return 'Minimalus ilgis yra $param';
-  }
-
-  @override
-  String error_maxLength(String param) {
-    return 'Maksimalus ilgis yra $param';
-  }
-
-  @override
-  String error_min(String param) {
-    return 'Turi būti didesnis arba lygus $param';
-  }
-
-  @override
-  String error_max(String param) {
-    return 'Turi būti mažesnis arba lygus $param';
-  }
-
-  @override
   String ifRatingIsPlusMinusX(String param) {
     return 'Jei reitingas yra ± $param';
   }
-
-  @override
-  String get ifRegistered => 'Jei jau užsiregistravote';
-
-  @override
-  String get onlyExistingConversations => 'Tik esami pokalbiai';
 
   @override
   String get onlyFriends => 'Tik draugai';
 
   @override
   String get menu => 'Meniu';
-
-  @override
-  String get castling => 'Rokiruotė';
-
-  @override
-  String get whiteCastlingKingside => 'Baltieji O-O';
-
-  @override
-  String get blackCastlingKingside => 'Juodieji O-O';
 
   @override
   String tpTimeSpentPlaying(String param) {
@@ -5198,19 +4389,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get watch => 'Žiūrėk';
 
   @override
-  String get videoLibrary => 'Video biblioteka';
-
-  @override
   String get streamersMenu => 'Transliuotojai';
 
   @override
-  String get mobileApp => 'Mobilioji programėlė';
-
-  @override
   String get webmasters => 'Svetainių kūrėjams';
-
-  @override
-  String get about => 'Apie';
 
   @override
   String aboutX(String param) {
@@ -5218,36 +4400,35 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String xIsAFreeYLibreOpenSourceChessServer(String param1, String param2) {
-    return '$param1 yra nemokamas ($param2), laisvas, neturintis reklamų, atviro kodo šachmatų serveris.';
+  String xIsAFreeYLibreOpenSourceShogiServer(String param1, String param2) {
+    return '$param1 is a free ($param2), libre, no-ads, open source shogi server.';
   }
 
   @override
   String get really => 'tikrai';
 
   @override
-  String get lichessUpdates => 'Lichess feed';
-
-  @override
   String get contribute => 'Prisidėkite';
-
-  @override
-  String get changelog => 'Changelog';
 
   @override
   String get termsOfService => 'Naudojimosi sąlygos';
 
   @override
-  String get titleVerification => 'Titulo patvirtinimas';
-
-  @override
   String get sourceCode => 'Pirminis kodas';
 
   @override
-  String get blockAds => 'Block ads';
+  String get simultaneousExhibitions => 'Simulai';
 
   @override
-  String get simultaneousExhibitions => 'Simultanai';
+  String xSimul(String param) {
+    return '$param simul';
+  }
+
+  @override
+  String get simulComplete => 'Simul complete';
+
+  @override
+  String get backToSimul => 'Back to simul';
 
   @override
   String get host => 'Šeimininkas';
@@ -5258,46 +4439,40 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get yourPendingSimuls => 'Jūsų laukiantys simulai';
+  String get createdSimuls => 'Naujai sukurti simulai';
 
   @override
-  String get createdSimuls => 'Naujai sukurti simultanai';
+  String get hostANewSimul => 'Kurti nauji simulą';
 
   @override
-  String get hostANewSimul => 'Kurti nauji simultaną';
+  String get yourPendingSimuls => 'Your pending simuls';
 
   @override
-  String get signUpToHostOrJoinASimul => 'Prisijunkite norėdami sukurti ar prisijungti prie simulo';
+  String get noSimulFound => 'Simulas nerastas';
 
   @override
-  String get noSimulFound => 'Simultanas nerastas';
+  String get noSimulExplanation => 'Šis simulas neegzistuoja.';
 
   @override
-  String get noSimulExplanation => 'Šis simultanas neegzistuoja.';
+  String get returnToSimulHomepage => 'Grįžti į simulų pradžią';
 
   @override
-  String get returnToSimulHomepage => 'Grįžti į simultanų pradžią';
+  String get aboutSimul => 'Simulai yra vieno žaidėjo partijos prieš keletą kitų žaidėjų vienu metu.';
 
   @override
-  String get aboutSimul => 'Simultanai yra vieno žaidėjo partijos prieš keletą kitų žaidėjų vienu metu.';
+  String get aboutSimulImage => 'Iš 50 varžovų, Fišeris laimėjo 47 partijas, lygiosiom baigė 2 ir pralaimėjo 1.';
 
   @override
-  String get aboutSimulImage => 'Iš 50 varžovų, Fišeris laimėjo 47 partijas, lygiosiomis baigė 2 ir pralaimėjo 1.';
+  String get aboutSimulRealLife => 'Idėja yra paimta iš tikro pasaulio įvykių. Tikrame gyvenime, simulo šeiminkas vaikšto nuo stalo prie stalo atlikdamas po ėjimą.';
 
   @override
-  String get aboutSimulRealLife => 'Idėja yra paimta iš tikro pasaulio įvykių. Tikrame gyvenime, simultano šeiminkas vaikščioja nuo stalo prie stalo atlikdamas po vieną ėjimą.';
-
-  @override
-  String get aboutSimulRules => 'Prasidėjus simultanui, kiekvienas žaidėjas pradeda partiją su šeimininku, kuris gauna baltuosius. Simultanas baigiasi kai užbaigiamos visos partijos.';
+  String get aboutSimulRules => 'Prasidėjus simului, kiekvienas žaidėjas pradeda partiją su šeimininku, kuris gauna baltuosius. Simulas baigiasi kai užbaigiamos visos partijos.';
 
   @override
   String get aboutSimulSettings => 'Simulai visada yra nevertinami. Revanšai, ėjimų atšaukimai ir „daugiau laiko“ yra negalimi.';
 
   @override
-  String get create => 'Sukurti';
-
-  @override
-  String get creatingASimul => 'Creating a simul lets you play against multiple opponents at the same time.';
+  String get whenCreateSimul => 'Sukūrę simulą, turite galimybę žaisti su keletu žaidėjų vienu metu.';
 
   @override
   String get simulVariantsHint => 'Jei pasirinksite keletą variantų, kiekvienas žaidėjas galės nuspręsti kurį norės žaisti.';
@@ -5306,31 +4481,40 @@ class AppLocalizationsLt extends AppLocalizations {
   String get simulClockHint => 'Fišerio laikrodžio nustatymas. Prieš kuo daugiau žaidėjų rungsitės, tuo daugiau laiko jums gali prireikti.';
 
   @override
-  String get simulAddExtraTime => 'Galite pridėti papildomo laiko savo laikrodžiui, kad būtų lengviau žaisti simultane.';
+  String get simulAddExtraTime => 'Galite pridėti papildomo laiko savo laikrodžiui, kad būtų lengviau žaisti simule.';
 
   @override
-  String get extraClockTimeForHost => 'Extra clock time for the host:';
+  String get simulHostExtraTime => 'Papildomas laikas šeimininkui';
 
   @override
-  String get simulAddExtraTimePerPlayer => 'Pridėti pradinio laiko prie jūsų laikrodžio už kiekvieną prie simultano prisijungiantį žaidėją.';
+  String get numberOfByoyomiPeriods => 'Number of byoyomi periods';
 
   @override
-  String get simulHostExtraTimePerPlayer => 'Papildomas laikas šeimininkui už kiekvieną žaidėją';
+  String get hostColorForEachGame => 'Host colour for each game';
 
   @override
-  String get lichessTournaments => '„lichess“ turnyrai';
+  String get onlyMembersOfTeam => 'Tik komandos nariai';
 
   @override
-  String get tournamentFAQ => 'Arenos turnyrų DUK';
+  String get noRestriction => 'No Restriction';
 
   @override
-  String get timeBeforeTournamentStarts => 'Laikas iki turnyro pradžios';
+  String get estimatedStart => 'Estimated start time';
+
+  @override
+  String get simulDescription => 'Simulo aprašymas';
+
+  @override
+  String get anythingTellParticipants => 'Anything you want to tell the participants?';
+
+  @override
+  String get lishogiTournaments => '„lishogi“ turnyrai';
+
+  @override
+  String get tournamentShields => 'Tournament shields';
 
   @override
   String get averageCentipawnLoss => 'Vidutinis centi-pėstininkų nuostolis';
-
-  @override
-  String get accuracy => 'Tikslumas';
 
   @override
   String get keyboardShortcuts => 'Spartieji klavišai';
@@ -5342,46 +4526,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get keyGoToStartOrEnd => 'eiti į pradžią/pabaigą';
 
   @override
-  String get keyGoToPreviousOrNextLine => 'go to previous/next line';
-
-  @override
-  String get keyCycleSelectedVariation => 'Praeiti pasirinktą variantą';
-
-  @override
   String get keyShowOrHideComments => 'rodyti/slėpti komentarus';
 
   @override
-  String get keyShowOrHideCurrentVariation => 'show/hide current variation';
-
-  @override
   String get keyEnterOrExitVariation => 'įeiti/išeiti iš variacijos';
-
-  @override
-  String get keyPreviousBranch => 'Praeita atšaka';
-
-  @override
-  String get keyNextBranch => 'Sekanti atšaka';
-
-  @override
-  String get toggleVariationArrows => 'Rodyti variacijų rodykles';
-
-  @override
-  String get cyclePreviousOrNextVariation => 'Eiti į ankstesnį/sekantį variantą';
-
-  @override
-  String get toggleGlyphAnnotations => 'Įjungti ėjimų komentarus';
-
-  @override
-  String get togglePositionAnnotations => 'Įjungti pozicijos komentarus';
-
-  @override
-  String get toggleObservationAnnotations => 'Perjungti stebėjimo anotacijas';
-
-  @override
-  String get variationArrowsInfo => 'Variacijų rodyklės leidžia jums naviguoti nenaudojant ėjimų sarašo.';
-
-  @override
-  String get playSelectedMove => 'padaryti pasirinktą ėjimą';
 
   @override
   String get newTournament => 'Naujas turnyras';
@@ -5390,7 +4538,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get tournamentHomeTitle => 'Šachmatų turnyras su įvairiomis laiko kontrolėmis ir variantais';
 
   @override
-  String get tournamentHomeDescription => 'Žaiskite aukšto tempo šachmatų turnyruose! Prisijunkite prie oficialaus suplanuoto turnyro arba sukurkite savo. Kulka, žaibas, klasikiniai, Chess960, King of the Hill, Threecheck ir daugiau parinkčių, skirtų begalinėms šachmatų pramogoms.';
+  String get tournamentHomeDescription => 'Žaiskite aukšto tempo šachmatų turnyruose! Prisijunkite prie oficialaus suplanuoto turnyro arba sukurkite savo.';
 
   @override
   String get tournamentNotFound => 'Turnyras nerastas';
@@ -5405,8 +4553,8 @@ class AppLocalizationsLt extends AppLocalizations {
   String get returnToTournamentsHomepage => 'Grįžti į pradinį turnyrų puslapį';
 
   @override
-  String weeklyPerfTypeRatingDistribution(String param) {
-    return 'Savaitinis „$param“ reitingų pasiskirstymas';
+  String monthlyPerfTypeRatingDistribution(String param) {
+    return 'Monthly $param rating distribution';
   }
 
   @override
@@ -5422,11 +4570,6 @@ class AppLocalizationsLt extends AppLocalizations {
   @override
   String userIsBetterThanPercentOfPerfTypePlayers(String param1, String param2, String param3) {
     return '$param1 yra geresnis už $param2 iš $param3 žaidėjų.';
-  }
-
-  @override
-  String betterThanPercentPlayers(String param1, String param2) {
-    return 'Geriau nei $param1 $param2 žaidėjų';
   }
 
   @override
@@ -5450,23 +4593,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get weHaveSentYouAnEmailClickTheLink => 'Išsiuntėme jums laišką. Spustelėję jame esančią nuorodą aktyvuosite savo paskyrą.';
 
   @override
+  String get ifYourEmailMatchesWeHaveSentYouALink => 'If your email address matches an eligible account, we\'ve sent you an email with a link.';
+
+  @override
   String get ifYouDoNotSeeTheEmailCheckOtherPlaces => 'Jei nematote laiško, patikrinkite kitas galimas vietas: šlamšto, šiukšlių, socialinius ar kitus aplankus.';
-
-  @override
-  String get ifYouDoNotGetTheEmail => 'Jei negaunate laiško per 5 minutes:';
-
-  @override
-  String get checkAllEmailFolders => 'Patikrinktie visus šiukšlių, šlamšto, ir kitus aplankus';
-
-  @override
-  String verifyYourAddress(String param) {
-    return 'Įsitikinkite, kad $param yra jūsų el. pašo adresas';
-  }
-
-  @override
-  String weHaveSentYouAnEmailTo(String param) {
-    return 'Išsiuntėme laišką į $param. Spustelėję jame esančią nurodą galėsite atstatyti savo slaptažodį.';
-  }
 
   @override
   String byRegisteringYouAgreeToBeBoundByOur(String param) {
@@ -5474,83 +4604,36 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String readAboutOur(String param) {
-    return 'Skaitykite daugiau apie mūsų $param.';
-  }
+  String get networkLagBetweenYouAndLishogi => 'Tinklo delsa tarp jūsų ir „lishogi“';
 
   @override
-  String get networkLagBetweenYouAndLichess => 'Tinklo delsa tarp jūsų ir „lichess“';
-
-  @override
-  String get timeToProcessAMoveOnLichessServer => 'Laikas, per kurį „lichess“ serveris apdoroja ėjimą';
-
-  @override
-  String get downloadAnnotated => 'Siųstis anotuotą';
-
-  @override
-  String get downloadRaw => 'Siųstis neapdorotą';
+  String get timeToProcessAMoveOnLishogiServer => 'Laikas, per kurį „lishogi“ serveris apdoroja ėjimą';
 
   @override
   String get downloadImported => 'Siųstis importuotą';
 
   @override
-  String get downloadMyGames => 'Download my games';
-
-  @override
-  String get downloadAllGames => 'Atsisiųsti visas partijas';
-
-  @override
-  String get downloadResults => 'Download results';
-
-  @override
-  String get crosstable => 'Susitikimai';
-
-  @override
   String get youCanAlsoScrollOverTheBoardToMoveInTheGame => 'Judėti partijoje taip pat galite naudodamiesi pelės ratuku virš lentos.';
-
-  @override
-  String get scrollOverComputerVariationsToPreviewThem => 'Užveskite ant kompiuterio variacijų norėdami jas peržiūrėti.';
 
   @override
   String get analysisShapesHowTo => 'Spustelėkite Shift + kairįjį pelės klavišą arba dešinįjį pelės klavišą norėdami piešti ant lentos.';
 
   @override
-  String get primaryColorArrowsHowTo => 'Ctrl arba shift = raudona; command, alt arba meta = mėlyna; raktas iš kiekvieno = geltona.';
-
-  @override
   String get letOtherPlayersMessageYou => 'Leisti kitiems žaidėjams jums parašyti';
-
-  @override
-  String get receiveForumNotifications => 'Gaukite pranešimus, kai esate paminėti forume';
 
   @override
   String get shareYourInsightsData => 'Bendrinti jūsų statistiką';
 
   @override
-  String get withNobody => 'Su niekuo';
-
-  @override
-  String get withFriends => 'Su draugais';
-
-  @override
-  String get withEverybody => 'Su visais';
-
-  @override
   String get kidMode => 'Vaiko veiksena';
-
-  @override
-  String get kidModeIsEnabled => 'Vaiko funkcija įjungta.';
 
   @override
   String get kidModeExplanation => 'Tai yra dėl saugumo. Vaiko veiksenoje išjungiamas visas bendravimas svetainėje. Įjunkite tai savo vaikams bei moksleiviams, norėdami juos apsaugoti nuo kitų interneto naudotojų.';
 
   @override
-  String inKidModeTheLichessLogoGetsIconX(String param) {
-    return 'Vaiko veiksenoje „lichess“ logotipas gauna $param piktogramą tam, kad žinotumėte, jog jūsų vaikai yra saugūs.';
+  String inKidModeTheLishogiLogoGetsIconX(String param) {
+    return 'Vaiko veiksenoje „lishogi“ logotipas gauna $param piktogramą tam, kad žinotumėte, jog jūsų vaikai yra saugūs.';
   }
-
-  @override
-  String get askYourChessTeacherAboutLiftingKidMode => 'Jūsų paskyra yra valdoma. Norėdami pašalinti vaiko režimą kreipkitės į savo šachmatų mokytoją.';
 
   @override
   String get enableKidMode => 'Įjungti vaiko veikseną';
@@ -5562,30 +4645,27 @@ class AppLocalizationsLt extends AppLocalizations {
   String get security => 'Saugumas';
 
   @override
-  String activeSessionsDescription(String param1, String param2) {
-    return 'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to <a href=\'$param1\'>check your recovery email address</a> and <a href=\'$param2\'>change your password</a>.';
+  String alternativelyYouCanX(String param) {
+    return 'Alternatively you can $param.';
   }
-
-  @override
-  String get sessions => 'Sesijos';
 
   @override
   String get revokeAllSessions => 'atšaukti visus seansus';
 
   @override
-  String get playChessEverywhere => 'Žaiskite šachmatais visur';
+  String get features => 'Features';
+
+  @override
+  String get builtForTheLoveOfShogiNotMoney => 'Built for the love of shogi, not money';
 
   @override
   String get everybodyGetsAllFeaturesForFree => 'Kiekvienas gauna visas galimybes už dyką';
 
   @override
+  String get correspondenceShogi => 'Correspondence shogi';
+
+  @override
   String get viewTheSolution => 'Parodyti sprendimą';
-
-  @override
-  String get noChallenges => 'Jokių iššūkių.';
-
-  @override
-  String get browserNotificationsDenied => 'Notification popups disabled by browser setting';
 
   @override
   String xHostsY(String param1, String param2) {
@@ -5603,19 +4683,21 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get like => 'Like';
-
-  @override
-  String get liked => 'Liked';
-
-  @override
-  String get quickPairing => 'Greitas suporavimas';
+  String xCreatesStudyY(String param1, String param2) {
+    return '$param1 creates study $param2';
+  }
 
   @override
   String get lobby => 'Laukiamasis';
 
   @override
+  String get presets => 'Presets';
+
+  @override
   String get anonymous => 'Anonimas';
+
+  @override
+  String get anonymousUser => 'Anonymous';
 
   @override
   String yourScore(String param) {
@@ -5626,13 +4708,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get language => 'Kalba';
 
   @override
-  String get allLanguages => 'Visos kalbos';
-
-  @override
   String get background => 'Fonas';
-
-  @override
-  String get theme => 'Theme';
 
   @override
   String get light => 'Šviesus';
@@ -5641,52 +4717,49 @@ class AppLocalizationsLt extends AppLocalizations {
   String get dark => 'Tamsus';
 
   @override
-  String get picture => 'Picture';
+  String get systemBackground => 'System';
 
   @override
-  String get deviceTheme => 'Įrenginio tema';
+  String get transparent => 'Permatomas';
 
   @override
-  String get roundness => 'Roundness';
-
-  @override
-  String get backgroundImage => 'Background image';
+  String get customTheme => 'Custom theme';
 
   @override
   String get backgroundImageUrl => 'Fono paveikslo URL:';
 
   @override
-  String get imageOpacity => 'Image opacity';
+  String get backgroundColor => 'Background colour:';
 
   @override
-  String get board => 'Lenta';
+  String get gridColor => 'Grid colour:';
 
   @override
-  String get size => 'Dydis';
+  String get gridWidth => 'Grid width:';
 
   @override
-  String get opacity => 'Skaidrumas';
+  String get board => 'Board';
 
   @override
-  String get brightness => 'Ryškumas';
+  String get grid => 'Grid';
 
   @override
-  String get contrast => 'Kontrastas';
+  String get gridSlim => 'Slim';
 
   @override
-  String get hue => 'Atspalvis';
+  String get gridThick => 'Thick';
 
   @override
-  String get boardReset => 'Atstatyti spalvas į pradines';
+  String get gridVeryThick => 'Very thick';
+
+  @override
+  String get hands => 'Hands';
+
+  @override
+  String get boardTheme => 'Lentos stilius';
 
   @override
   String get pieceSet => 'Figūrų rinkinys';
-
-  @override
-  String get showLess => 'Show less';
-
-  @override
-  String get showMore => 'Show more';
 
   @override
   String get embedInYourWebsite => 'Įterpto jūsų svetainėje';
@@ -5707,19 +4780,42 @@ class AppLocalizationsLt extends AppLocalizations {
   String get usernameUnacceptable => 'Šis vartotojo vardas yra netinkamas.';
 
   @override
-  String get playChessInStyle => 'Žaiskite šachmatais stilingai';
+  String get directlySupportLishogi => 'Directly support Lishogi';
 
   @override
-  String get chessBasics => 'Šachmatų pagrindai';
+  String get shogiBasics => 'Shogi basics';
 
   @override
   String get coaches => 'Treneriai';
 
   @override
-  String get invalidPgn => 'Netinkamas PGN';
+  String get invalidNotation => 'Invalid notation';
 
   @override
-  String get invalidFen => 'Netinkamas FEN';
+  String get invalidSfen => 'Invalid SFEN';
+
+  @override
+  String error_minLength(String param) {
+    return 'Minimalus ilgis yra $param';
+  }
+
+  @override
+  String error_maxLength(String param) {
+    return 'Maksimalus ilgis yra $param';
+  }
+
+  @override
+  String error_min(String param) {
+    return 'Turi būti didesnis arba lygus $param';
+  }
+
+  @override
+  String error_max(String param) {
+    return 'Turi būti mažesnis arba lygus $param';
+  }
+
+  @override
+  String get error_unknown => 'Netinkama reikšmė';
 
   @override
   String get custom => 'Kitoks';
@@ -5728,18 +4824,11 @@ class AppLocalizationsLt extends AppLocalizations {
   String get notifications => 'Pranešimai';
 
   @override
-  String notificationsX(String param1) {
-    return 'Pranešimai: $param1';
-  }
+  String get challenges => 'Challenges';
 
   @override
-  String perfRatingLabel(String param) {
-    return 'Rating: $param.';
-  }
-
-  @override
-  String yourRatingIsX(String param) {
-    return 'Jūsų reitingas yra $param';
+  String perfRatingX(String param) {
+    return 'Reitingas: $param';
   }
 
   @override
@@ -5762,9 +4851,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get resumePractice => 'Pratęsti treniruotę';
 
   @override
-  String get drawByFiftyMoves => 'Žaidimas pasibaigė lygiosiomis dėl penkiasdešimties ėjimų taisyklės.';
-
-  @override
   String get theGameIsADraw => 'Partija baigėsi lygiosiomis.';
 
   @override
@@ -5783,10 +4869,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get evaluatingYourMove => 'Vertinamas jūsų ėjimas...';
 
   @override
-  String get whiteWinsGame => 'Laimėjo baltieji';
-
-  @override
-  String get blackWinsGame => 'Laimėjo juodieji';
+  String xWinsGame(String param) {
+    return '$param wins';
+  }
 
   @override
   String get learnFromYourMistakes => 'Mokykitės iš savo klaidų';
@@ -5801,15 +4886,17 @@ class AppLocalizationsLt extends AppLocalizations {
   String get next => 'Toliau';
 
   @override
+  String get prev => 'Previous';
+
+  @override
   String xWasPlayed(String param) {
     return 'Buvo sužaistas $param';
   }
 
   @override
-  String get findBetterMoveForWhite => 'Suraskite geresnį ėjimą baltiesiems';
-
-  @override
-  String get findBetterMoveForBlack => 'Suraskite geresnį ėjimą juodiesiems';
+  String findBetterMoveForX(String param) {
+    return 'Find a better move for $param';
+  }
 
   @override
   String get resumeLearning => 'Pratęsti mokymąsi';
@@ -5818,10 +4905,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get youCanDoBetter => 'Galite ir geriau';
 
   @override
-  String get tryAnotherMoveForWhite => 'Pabandykite kitą ėjimą baltiesiems';
-
-  @override
-  String get tryAnotherMoveForBlack => 'Pabandykite kitą ėjimą juodiesiems';
+  String tryAnotherMoveForX(String param) {
+    return 'Try another move for $param';
+  }
 
   @override
   String get solution => 'Sprendimas';
@@ -5830,37 +4916,53 @@ class AppLocalizationsLt extends AppLocalizations {
   String get waitingForAnalysis => 'Laukiama analizės';
 
   @override
-  String get noMistakesFoundForWhite => 'Nerasta klaidų baltiesiems';
+  String noMistakesFoundForX(String param) {
+    return 'No mistakes found for $param';
+  }
 
   @override
-  String get noMistakesFoundForBlack => 'Nerasta klaidų juodiesiems';
-
-  @override
-  String get doneReviewingWhiteMistakes => 'Baltųjų klaidos peržiūrėtos';
-
-  @override
-  String get doneReviewingBlackMistakes => 'Juodųjų klaidos peržiūrėtos';
+  String doneReviewingXMistakes(String param) {
+    return 'Done reviewing $param mistakes';
+  }
 
   @override
   String get doItAgain => 'Atlikti dar kartą';
 
   @override
-  String get reviewWhiteMistakes => 'Peržiūrėti baltųjų klaidas';
-
-  @override
-  String get reviewBlackMistakes => 'Peržiūrėti juodųjų klaidas';
+  String reviewXMistakes(String param) {
+    return 'Review $param mistakes';
+  }
 
   @override
   String get advantage => 'Pranašumas';
 
   @override
-  String get opening => 'Debiutas';
+  String get registerToSendChallenges => 'Please register to send challenges.';
 
   @override
-  String get middlegame => 'Mitelšpilis';
+  String youCannotChallengeX(String param) {
+    return 'You cannot challenge $param.';
+  }
 
   @override
-  String get endgame => 'Endšpilis';
+  String xDoesNotAcceptChallenges(String param) {
+    return '$param does not accept challenges.';
+  }
+
+  @override
+  String yourXRatingIsTooFarFromY(String param1, String param2) {
+    return 'Your $param1 rating is too far from $param2.';
+  }
+
+  @override
+  String cannotChallengeDueToProvisionalXRating(String param) {
+    return 'Cannot challenge due to provisional $param rating.';
+  }
+
+  @override
+  String xOnlyAcceptsChallengesFromFriends(String param) {
+    return '$param only accepts challenges from friends.';
+  }
 
   @override
   String get conditionalPremoves => 'Sąlyginiai išankstiniai ėjimai';
@@ -5880,27 +4982,21 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String challengeX(String param) {
-    return 'Teikti iššūkį $param';
-  }
-
-  @override
-  String get showUnreadLichessMessage => 'Jūs gavote privačią žinutę iš Lichess.';
-
-  @override
-  String get readTheMessage => 'Read the message';
-
-  @override
   String get sorry => 'Atsiprašome :(';
 
   @override
   String get weHadToTimeYouOutForAWhile => 'Turėjome jus laikinai apriboti.';
 
   @override
+  String timeoutExpires(String param) {
+    return 'Apribojimas baigiasi $param.';
+  }
+
+  @override
   String get why => 'Kodėl?';
 
   @override
-  String get pleasantChessExperience => 'Mes stengiamės suteikti galimybę visiems patirti šachmatų malonumą.';
+  String get pleasantShogiExperience => 'We aim to provide a pleasant shogi experience for everyone.';
 
   @override
   String get goodPractice => 'Dėl to turime užtikrinti, kad visi žaidėjai laikytųsi gerųjų praktikų.';
@@ -5924,7 +5020,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get temporaryInconvenience => 'Atsiprašome dėl laikinų nepatogumų,';
 
   @override
-  String get wishYouGreatGames => 'ir linkime jums puikių partijų per lichess.org.';
+  String get wishYouGreatGames => 'ir linkime jums puikių partijų per lishogi.org.';
 
   @override
   String get thankYouForReading => 'Ačiū, kad perskaitėte!';
@@ -5942,8 +5038,14 @@ class AppLocalizationsLt extends AppLocalizations {
   String get agreementNice => 'Pasižadu visada būti pagarbus kitiems žaidėjams.';
 
   @override
-  String agreementMultipleAccounts(String param) {
-    return 'Aš sutinku, kad nekursiu daugiau nei vienos paskyros (išskyrus priežastis nurodytas $param).';
+  String get agreementAccount => 'I agree that I will not create multiple accounts.';
+
+  @override
+  String get agreementPolicy => 'Pasižadu laikytis visų „Lishogi“ nuostatų.';
+
+  @override
+  String agreeWithX(String param) {
+    return 'I agree with: $param';
   }
 
   @override
@@ -5953,37 +5055,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get edit => 'Keisti';
 
   @override
-  String get ultraBullet => 'Ultra-kulka';
+  String get veryFastShogi => 'Very fast shogi';
 
   @override
-  String get bullet => 'Kulka';
-
-  @override
-  String get blitz => 'Žaibas';
-
-  @override
-  String get rapid => 'Greitieji';
-
-  @override
-  String get classical => 'Klasikiniai';
-
-  @override
-  String get ultraBulletDesc => 'Be proto greitos partijos: mažiau nei 30 sekundžių';
-
-  @override
-  String get bulletDesc => 'Labai greitos partijos: mažiau nei 3 minutės';
-
-  @override
-  String get blitzDesc => 'Žaibo partijos: nuo 3 iki 8 minučių';
-
-  @override
-  String get rapidDesc => 'Greitosios partijos: nuo 8 iki 25 minučių';
-
-  @override
-  String get classicalDesc => 'Klasikinės partijos: 25 minutės ir daugiau';
-
-  @override
-  String get correspondenceDesc => 'Korespondencinės partijos: viena ar kelios dienos ėjimui';
+  String get fastShogi => 'Fast shogi';
 
   @override
   String get puzzleDesc => 'Šachmatų taktikų treniruotė';
@@ -6016,17 +5091,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get tryTheContactPage => 'aplankykite kontaktų skiltį';
 
   @override
-  String makeSureToRead(String param1) {
-    return 'Įsitikinkite, kad perskaitėte $param1';
-  }
-
-  @override
-  String get theForumEtiquette => 'forumo etiketą';
-
-  @override
-  String get pleaseBeNiceInTheForum => 'Please be nice in the forum.';
-
-  @override
   String get thisTopicIsArchived => 'Ši tema yra suarchyvuota, tad nauji atsakymai negalimi.';
 
   @override
@@ -6049,304 +5113,1283 @@ class AppLocalizationsLt extends AppLocalizations {
   String get unsubscribe => 'Atsisakyti prenumeratos';
 
   @override
-  String mentionedYouInX(String param1) {
-    return 'paminėjo jus \"$param1\".';
+  String get notationSystem => 'Notation';
+
+  @override
+  String get invadingPieces => 'Invading pieces';
+
+  @override
+  String get enteringKing => 'Entering king';
+
+  @override
+  String get totalImpasseValue => 'Total value';
+
+  @override
+  String get postGameStudy => 'Post-game study';
+
+  @override
+  String get postGameStudies => 'Post-game studies';
+
+  @override
+  String get postGameStudyExplanation => 'Post-game studies are listed in their own category and allow directly offering rematch or seeking a new game.';
+
+  @override
+  String get postGameStudiesOfGame => 'Post-game studies of this game';
+
+  @override
+  String get studyWithOpponent => 'Study with opponent';
+
+  @override
+  String get studyOfPlayers => 'Study of players';
+
+  @override
+  String get studyWith => 'Study with:';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get standardStudy => 'Standard study';
+
+  @override
+  String welcomeToX(String param) {
+    return 'Welcome to $param!';
   }
 
   @override
-  String xMentionedYouInY(String param1, String param2) {
-    return '$param1 paminėjo jus \"$param2\".';
+  String get hangOn => 'Hang on!';
+
+  @override
+  String gameInProgressWithX(String param) {
+    return 'You have a game in progress with $param.';
   }
 
   @override
-  String invitedYouToX(String param1) {
-    return 'pakvietė jus į \"$param1\".';
+  String get or => 'or';
+
+  @override
+  String get gameInProgressDescription => 'You can\'t start a new game until this one is finished.';
+
+  @override
+  String get challengeDeclined => 'Challenge declined';
+
+  @override
+  String get challengeAccepted => 'Challenge accepted';
+
+  @override
+  String get challengeCanceled => 'Challenge canceled';
+
+  @override
+  String get challengeCorrespondenceDescription => 'Correspondence challenges stay active, even when you leave this page.';
+
+  @override
+  String get openChallenge => 'Open challenge';
+
+  @override
+  String get challengeDescription => 'Join the challenge or watch the game';
+
+  @override
+  String challengeFromX(String param) {
+    return 'Challenge from $param';
   }
 
   @override
-  String xInvitedYouToY(String param1, String param2) {
-    return '$param1 pakvietė jus į \"$param2\".';
+  String xChallengesY(String param1, String param2) {
+    return '$param1 challenges $param2';
   }
 
   @override
-  String get youAreNowPartOfTeam => 'Jūs jau esate komandos dalis.';
-
-  @override
-  String youHaveJoinedTeamX(String param1) {
-    return 'Jūs prisijungėte prie \"$param1\".';
+  String pressXtoFocus(String param) {
+    return 'Press $param to focus';
   }
 
   @override
-  String get congratsYouWon => 'Sveikiname, jūs laimėjote!';
-
-  @override
-  String gameVsX(String param1) {
-    return 'Žaidimas prieš $param1';
+  String pressXtoSubmit(String param) {
+    return 'Press $param to submit';
   }
 
   @override
-  String resVsX(String param1, String param2) {
-    return '$param1 prieš $param2';
-  }
+  String get clickGame => 'Click to replay, analyse, and discuss the game!';
 
   @override
-  String get lostAgainstTOSViolator => 'Jūs pralaimėjote prieš žmogų, kuris pažeidė Lichess taisykles';
+  String get analyse => 'Analyse';
 
   @override
-  String refundXpointsTimeControlY(String param1, String param2) {
-    return 'Grąžinimas: $param1 $param2 reitingo taškų.';
-  }
-
-  @override
-  String get timeAlmostUp => 'Laikas beveik baigėsi!';
-
-  @override
-  String get clickToRevealEmailAddress => '[spustelėkite norėdami pamatyti el. pašto adresą]';
-
-  @override
-  String get download => 'Atsisiųsti';
-
-  @override
-  String get coachManager => 'Trenerių valdymas';
-
-  @override
-  String get streamerManager => 'Transliuotojų valdymas';
-
-  @override
-  String get cancelTournament => 'Atšaukti turnyrą';
-
-  @override
-  String get tournDescription => 'Turnyro aprašymas';
-
-  @override
-  String get tournDescriptionHelp => 'Yra kažkas, ką turi žinoti dalyviai? Stenkitės perteikti trumpai. Galimos Markdown nuorodos: [pavadinimas](https://url)';
-
-  @override
-  String get ratedFormHelp => 'Partijos reitinguotos\nir daro įtaką žaidėjų reitingams';
-
-  @override
-  String get onlyMembersOfTeam => 'Tik komandos nariai';
-
-  @override
-  String get noRestriction => 'Jokių apribojimų';
-
-  @override
-  String get minimumRatedGames => 'Mažiausiai įvertintos partijos';
-
-  @override
-  String get minimumAccountAge => 'Minimum account age';
-
-  @override
-  String get titledPlayersBypassRestriction => 'Titled players bypass this restriction.';
-
-  @override
-  String get minimumRating => 'Minimalus reitingas';
-
-  @override
-  String get maximumWeeklyRating => 'Maksimalus savaitinis reitingas';
-
-  @override
-  String positionInputHelp(String param) {
-    return 'Norėdami pradėti žaidimą nuo specifinės pozicijos, įklijuokite teisingą FEN.\nVeikia tik standartiniams žaidimams, ne variantams.\nNorėdami sugeneruoti FEN poziciją galite naudotis $param, tada ją įklijuokite čia.\nPalikite tuščią norėdami pradėti žaidimą nuo įprastos pradinės pozicijos.';
-  }
-
-  @override
-  String get cancelSimul => 'Atšaukti simultaną';
-
-  @override
-  String get simulHostcolor => 'Šeimininko spalva kiekvienam žaidimui';
-
-  @override
-  String get estimatedStart => 'Numatytas pradžios laikas';
-
-  @override
-  String simulFeatured(String param) {
-    return 'Rodyti $param';
-  }
-
-  @override
-  String simulFeaturedHelp(String param) {
-    return 'Rodyti simultaną visiems $param. Neįjungta privatiems simultanams.';
-  }
-
-  @override
-  String get simulDescription => 'Simultano aprašymas';
-
-  @override
-  String get simulDescriptionHelp => 'Ar norite ką nors pranešti dalyviams?';
-
-  @override
-  String youCanFormatTextUsing(String param) {
-    return 'You can format text using $param.';
-  }
-
-  @override
-  String get embedsAvailable => 'Įklijuokite partijos adresą arba studijos skyriaus adresą norėdami juos įterpti.';
-
-  @override
-  String get inYourLocalTimezone => 'Jūsų laiko zonoje';
-
-  @override
-  String get tournChat => 'Turnyro pokalbis';
-
-  @override
-  String get noChat => 'Jokio pokalbio';
-
-  @override
-  String get onlyTeamLeaders => 'Tik komandų kapitonams';
-
-  @override
-  String get onlyTeamMembers => 'Tik komandos nariams';
-
-  @override
-  String get moveListNavigation => 'Move list navigation';
-
-  @override
-  String get mouseTricks => 'Triukai pele';
-
-  @override
-  String get toggleLocalAnalysis => 'Įjungti/išjungti vietinę kompiuterio analizę';
-
-  @override
-  String get toggleAllAnalysis => 'Įjungti/išjungti visą kompiuterio analizę';
-
-  @override
-  String get playComputerMove => 'Žaisti geriausią kompiuterio ėjimą';
-
-  @override
-  String get analysisOptions => 'Analizės nustatymai';
-
-  @override
-  String get focusChat => 'Perjungti į pokalbį';
-
-  @override
-  String get showHelpDialog => 'Rodyti šį pagalbos dialogą';
-
-  @override
-  String get reopenYourAccount => 'Atidaryti uždarytą paskyrą';
-
-  @override
-  String get reopenYourAccountDescription => 'Jei uždarėte savo paskyrą, tačiau vėliau persigalvojote, turite galimybę savo paskyrą atgauti.';
-
-  @override
-  String get emailAssociatedToaccount => 'Elektroninio pašto adresas susietas su paskyra';
-
-  @override
-  String get sentEmailWithLink => 'Меs jums išsiuntėme laišką su nuoroda.';
-
-  @override
-  String get tournamentEntryCode => 'Įėjimo į turnyrą kodas';
-
-  @override
-  String get hangOn => 'Ei!';
-
-  @override
-  String gameInProgress(String param) {
-    return 'Jūs jau turite vykstančią partiją su $param.';
-  }
-
-  @override
-  String get abortTheGame => 'Atšaukti partiją';
-
-  @override
-  String get resignTheGame => 'Pasiduoti';
-
-  @override
-  String get youCantStartNewGame => 'You can\'t start a new game while it\'s your turn.';
-
-  @override
-  String get since => 'Nuo';
-
-  @override
-  String get until => 'Iki';
-
-  @override
-  String get lichessDbExplanation => 'Reitinguoti žaidimai paimti iš visų Lichess žaidėjų';
-
-  @override
-  String get switchSides => 'Pakeisti puses';
-
-  @override
-  String get closingAccountWithdrawAppeal => 'paskyras';
-
-  @override
-  String get ourEventTips => 'Mūsų patarimai organizuojant renginius';
-
-  @override
-  String get instructions => 'Instrukcijos';
-
-  @override
-  String get showMeEverything => 'Rodyti viską';
-
-  @override
-  String get lichessPatronInfo => 'Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us!';
-
-  @override
-  String get nothingToSeeHere => 'Nieko naujo.';
-
-  @override
-  String get stats => 'Statistika';
-
-  @override
-  String get accessibility => 'Prieinamumas';
-
-  @override
-  String get enableBlindMode => 'Įjungti akląjį režimą';
-
-  @override
-  String get disableBlindMode => 'Įšungti akląjį režimą';
-
-  @override
-  String get copyToClipboard => 'Kopijuoti į iškarpinę';
-
-  @override
-  String get online => 'prisijungęs';
-
-  @override
-  String get offline => 'neprisijungta';
-
-  @override
-  String get search => 'Ieškoti';
-
-  @override
-  String get clearSearch => 'Išvalyti paiešką';
-
-  @override
-  String searchInX(String param) {
-    return 'Search in \"$param\"';
-  }
-
-  @override
-  String thereAreNoResultsForX(String param) {
-    return 'No results for \"$param\"';
-  }
-
-  @override
-  String get tags => 'Žymos';
-
-  @override
-  String get enPassant => 'Kirsti prasilenkiant';
-
-  @override
-  String get settings => 'Settings';
-
-  @override
-  String get verifyingYourDevice => 'Verifying your device...';
-
-  @override
-  String get chessOpenings => 'Chess openings';
-
-  @override
-  String get boards => 'Boards';
-
-  @override
-  String get write => 'Write';
+  String get back => 'Back';
 
   @override
   String get preview => 'Preview';
 
   @override
-  String get done => 'Done';
+  String get variantNotSupported => 'Variant not supported';
+
+  @override
+  String get readyToPlay => 'Ready to play';
+
+  @override
+  String get generalShogiDiscussionForum => 'General Shogi Discussion';
+
+  @override
+  String get gameAnalysisForum => 'Game Analysis';
+
+  @override
+  String get lishogiFeedbackForum => 'Lishogi Feedback';
+
+  @override
+  String get offTopicDiscussionForum => 'Off-Topic Discussion';
+
+  @override
+  String get kickPlayer => 'Kick player';
+
+  @override
+  String get managePlayers => 'Manage players';
+
+  @override
+  String get notReversible => 'Not reversible';
+
+  @override
+  String get shareMainlineUrl => 'Share mainline URL';
+
+  @override
+  String get tourCreated => 'Created';
+
+  @override
+  String get tourRecent => 'Recently played';
+
+  @override
+  String get tourFormat => 'Format';
+
+  @override
+  String get tourUpcoming => 'Upcoming';
+
+  @override
+  String get bestResults => 'Best results';
+
+  @override
+  String get stats => 'Stats';
+
+  @override
+  String get dateStartedNewest => 'Date started (newest)';
+
+  @override
+  String get timeAlmostUp => 'Time is almost up!';
+
+  @override
+  String gameAgainstX(String param) {
+    return 'Game vs $param';
+  }
+
+  @override
+  String get pageReload => 'Page needs to be reloaded';
+
+  @override
+  String get acceptPlayersStartSimul => 'Once you\'ve accepted two or more players, you can start the simul.';
+
+  @override
+  String get acceptRandomCandidate => 'Accept random candidate';
+
+  @override
+  String get simulIsFull => 'Full';
+
+  @override
+  String get exploreSiteAndHaveFun => 'Explore the site and have fun :)';
+
+  @override
+  String get hakoiriMusumeExplanation => 'Help the king escape through the bottom opening of the board by sliding the pieces.';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String xJoinedTheGame(String param) {
+    return '$param joined the game';
+  }
+
+  @override
+  String get connectingToTheGame => 'Connecting to the game';
+
+  @override
+  String bestMoveWasX(String param) {
+    return 'Best move was $param';
+  }
+
+  @override
+  String get mateCreatedDescription => 'Checkmate is now unavoidable';
+
+  @override
+  String get mateDelayedDescription => 'Not the best checkmate sequence';
+
+  @override
+  String get mateLostDescription => 'Lost forced checkmate sequence';
+
+  @override
+  String get dotSymbol => '.';
+
+  @override
+  String get colonSymbol => ':';
+
+  @override
+  String get tournamentCandidates => 'Tournament candidates';
+
+  @override
+  String get kickedAndDeniedPlayers => 'Kicked and denied players';
+
+  @override
+  String get noPlayersJoinedYet => 'No players joined yet';
+
+  @override
+  String get tourClosed => 'Closed';
+
+  @override
+  String get proMode => 'Professional mode';
+
+  @override
+  String get proModeDescription => 'Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed';
+
+  @override
+  String get icon => 'Icon';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get ranks => 'Ranks';
+
+  @override
+  String get youRankedUp => 'You ranked up!';
+
+  @override
+  String get ranksAfterStable => 'Ranks are awarded only after stable rating is reached.';
+
+  @override
+  String get oneUrlPerLine => 'One URL per line.';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translationUnavailable => 'Translation unavailable';
+
+  @override
+  String get newPlayerIntro => 'Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.';
+
+  @override
+  String get newPlayerRegisterCta => 'Create an account to unlock all features';
+
+  @override
+  String get newPlayerPreferences => 'Customize the look and feel of the site - piece sets, boards, notation, sounds and more.';
+
+  @override
+  String get newPlayerLearn => 'Learn how each piece moves, understand the basic rules, and practice with guided lessons.';
+
+  @override
+  String get newPlayerPlayPeople => 'Play rated or casual games against other players, or challenge your friends.';
+
+  @override
+  String get newPlayerPlayAi => 'Practice against the computer and choose a difficulty that matches your level.';
+
+  @override
+  String get newPlayerTournaments => 'Play in shogi tournaments against other players or organize your own tournaments.';
+
+  @override
+  String get newPlayerPuzzles => 'Improve your skills by solving shogi puzzles.';
+
+  @override
+  String get newPlayerStudies => 'Studies and lessons created by the community - or create and share your own.';
+
+  @override
+  String get allLanguages => 'All languages';
+
+  @override
+  String get begForDonations => 'Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.';
+
+  @override
+  String get chooseFileOrDrag => 'Choose a file or drag it here';
+
+  @override
+  String get profilePicture => 'Picture';
+
+  @override
+  String get documentation => 'Documentation';
+
+  @override
+  String get lishogiUsername => 'Lishogi username';
+
+  @override
+  String get nothingHere => 'Nothing here, yet.';
+
+  @override
+  String mentionedYouInX(String param) {
+    return 'mentioned you in « $param ».';
+  }
+
+  @override
+  String xMentionedYouInY(String param1, String param2) {
+    return '$param1 mentioned you in « $param2 ».';
+  }
+
+  @override
+  String invitedYouToX(String param) {
+    return 'invited you to « $param ».';
+  }
+
+  @override
+  String xInvitedYouToY(String param1, String param2) {
+    return '$param1 invited you to « $param2 ».';
+  }
+
+  @override
+  String get youAreNowPartOfTeam => 'You are now part of the team.';
+
+  @override
+  String youHaveJoinedTeamX(String param) {
+    return 'You have joined « $param ».';
+  }
+
+  @override
+  String get tournamentComingUp => 'Tournament you signed up for is coming up';
+
+  @override
+  String get doNotForget => 'Do not forget!';
+
+  @override
+  String adjournedGameWithX(String param) {
+    return 'Adjourned game with $param';
+  }
+
+  @override
+  String get lostAgainstCheater => 'You lost to a cheater';
+
+  @override
+  String refundXPointsPerfY(String param1, String param2) {
+    return 'Refund: $param1 $param2 rating points.';
+  }
+
+  @override
+  String get noNotifications => 'No notifications.';
+
+  @override
+  String get browserNoNotificationPopups => 'Browser does not support notification popups';
+
+  @override
+  String get notificationPopupsDisabled => 'Notification popups disabled by browser setting';
+
+  @override
+  String get failedToLoadNotifications => 'Failed to load notifications';
+
+  @override
+  String get failedToClearNotifications => 'Failed to clear notifications';
+
+  @override
+  String get failedToLoadChallenges => 'Failed to load challenges';
+
+  @override
+  String get failedToDeclineChallenge => 'Failed to decline the challenge';
+
+  @override
+  String get failedToCancelChallenge => 'Failed to cancel the challenge';
+
+  @override
+  String get failedToUpdateSubscription => 'Failed to update the subscription';
+
+  @override
+  String get failedToSaveCategories => 'Failed to save categories';
+
+  @override
+  String get imageStillUploading => 'The image is still uploading, please wait before saving.';
+
+  @override
+  String get copyUrl => 'Copy URL';
+
+  @override
+  String get orInviteLishogiUser => 'Or invite a Lishogi user';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get dragToResize => 'Drag to resize';
+
+  @override
+  String get noPlayerFound => 'No player found';
+
+  @override
+  String get failure => 'Failure';
+
+  @override
+  String get counters => 'Counters';
+
+  @override
+  String get highlights => 'Highlights';
+
+  @override
+  String get aboutHeading => 'About';
+
+  @override
+  String get navigation => 'Navigation';
+
+  @override
+  String get enableBlindMode => 'Accessibility: Enable blind mode';
+
+  @override
+  String get disableBlindMode => 'Accessibility: Disable blind mode';
+
+  @override
+  String get reportSpamOrOffensiveLanguage => 'Report spam or offensive language';
+
+  @override
+  String get userNotFound => 'User not found';
+
+  @override
+  String get poorConnection => 'Poor connection';
+
+  @override
+  String get decentConnection => 'Decent connection';
+
+  @override
+  String get goodConnection => 'Good connection';
+
+  @override
+  String get excellentConnection => 'Excellent connection';
+
+  @override
+  String xChampion(String param) {
+    return '$param Champion!';
+  }
+
+  @override
+  String xTopTwo(String param) {
+    return '$param Top 2!';
+  }
+
+  @override
+  String xTopThree(String param) {
+    return '$param Top 3 player!';
+  }
+
+  @override
+  String xTopTen(String param) {
+    return '$param Top 10 player!';
+  }
+
+  @override
+  String congratulationsRatingThreshold(String param) {
+    return 'Congratulations for breaking the $param rating threshold!';
+  }
+
+  @override
+  String get titleVerificationReason => 'To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.';
+
+  @override
+  String titleVerificationContact(String param) {
+    return 'Please contact us by email at $param. You can also contact a moderator on lishogi.org.';
+  }
+
+  @override
+  String get gotItThanks => 'Got it, thanks!';
+
+  @override
+  String get noOfficialTitle => 'I don\'t have an official title';
+
+  @override
+  String get closedAccount => 'CLOSED';
+
+  @override
+  String get emailUsage => 'We will only use it for your account, such as signup confirmation, login links and password reset.';
+
+  @override
+  String get magicLinkExplanation => 'We will send you an email containing a link to log you in.';
+
+  @override
+  String almostThereX(String param1, String param2) {
+    return 'Almost there, $param1! Now check your email ($param2) for signup confirmation.';
+  }
+
+  @override
+  String get clickHereForHelp => 'Click here for help';
+
+  @override
+  String get torExitNode => 'Tor exit node';
+
+  @override
+  String get oops => 'Oops';
+
+  @override
+  String get torCannotSignup => 'Sorry, you can\'t sign up to Lishogi through Tor!';
+
+  @override
+  String get torPlayAnonymously => 'You can play, train and use almost all Lishogi features as an anonymous user.';
+
+  @override
+  String get notReceivingIt => 'Not receiving it?';
+
+  @override
+  String get makeSureEmailIsCorrect => 'Make sure your email address is correct:';
+
+  @override
+  String get changeIt => 'Change it';
+
+  @override
+  String get waitUpToFiveMinutes => 'Wait up to 5 minutes.';
+
+  @override
+  String get emailMayTakeAWhile => 'Depending on your email provider, it can take a while to arrive.';
+
+  @override
+  String get stillNotGettingIt => 'Still not getting it?';
+
+  @override
+  String get didYouMakeSureEmailIsCorrect => 'Did you make sure your email address is correct?';
+
+  @override
+  String get didYouWaitFiveMinutes => 'Did you wait 5 minutes?';
+
+  @override
+  String ifSoX(String param) {
+    return 'If so, $param.';
+  }
+
+  @override
+  String get proceedToHelpPage => 'proceed to this page to solve the issue';
+
+  @override
+  String get mustAgreeToPolicies => 'You must agree to the Lishogi policies listed below:';
+
+  @override
+  String get newPasswordsDontMatch => 'The new passwords don\'t match';
+
+  @override
+  String get signupFailed => 'Sign up failed. Please try again.';
+
+  @override
+  String get waitFewSecondsAndTryAgain => 'Please wait a few seconds and try again.';
+
+  @override
+  String get formExpired => 'This form has expired. Please try again.';
+
+  @override
+  String get linkInvalidOrExpired => 'This link is invalid or has expired. Please request a new one.';
+
+  @override
+  String get linkInvalidOrOtherAccount => 'This link is no longer valid, or is for a different account.';
+
+  @override
+  String get usernameAlreadyChanged => 'You have already changed your username';
+
+  @override
+  String get pleaseWaitBeforeTryingAgain => 'Please wait some time before trying again.';
+
+  @override
+  String errorOccurredX(String param) {
+    return 'Error occurred - $param';
+  }
+
+  @override
+  String get reopenYourAccount => 'Reopen your account';
+
+  @override
+  String get reopenAccountIntro => 'If you closed your account, but have since changed your mind, you can reopen it here.';
+
+  @override
+  String get reopenAccountConditions => 'You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.';
+
+  @override
+  String get reopenAccountCaptcha => 'Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.';
+
+  @override
+  String get emailOfTheAccount => 'Email address associated with the account';
+
+  @override
+  String get noAccountWithUsername => 'No account found with this username.';
+
+  @override
+  String get accountAlreadyActive => 'This account is already active.';
+
+  @override
+  String loggedInDevicesX(String param1, String param2) {
+    return 'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to $param1 and $param2.';
+  }
+
+  @override
+  String get checkYourRecoveryEmail => 'check your recovery email address';
+
+  @override
+  String get changeYourPassword => 'change your password';
+
+  @override
+  String get currentSession => 'CURRENT';
+
+  @override
+  String thirdPartyAppPermissionsX(String param) {
+    return 'Third party application with permissions: $param';
+  }
+
+  @override
+  String get thirdPartyAppPublicData => 'Third party application using only public data.';
+
+  @override
+  String lastUsedX(String param) {
+    return 'Last used $param';
+  }
+
+  @override
+  String get revoke => 'Revoke';
+
+  @override
+  String get failedToRevokeAccess => 'Failed to revoke access';
+
+  @override
+  String get emailConfirmHelp => 'Help with email confirmation';
+
+  @override
+  String get didNotReceiveConfirmation => 'You signed up, but didn\'t receive your confirmation email?';
+
+  @override
+  String get whatUsernameDidYouCreate => 'What username did you create?';
+
+  @override
+  String noUserByNameX(String param) {
+    return 'We couldn\'t find any user by this name: $param.';
+  }
+
+  @override
+  String youCanUseItToX(String param) {
+    return 'You can use it to $param.';
+  }
+
+  @override
+  String get createNewAccount => 'create a new account';
+
+  @override
+  String emailSentToX(String param) {
+    return 'We have sent an email to $param.';
+  }
+
+  @override
+  String get emailTakesTime => 'It can take some time to arrive.';
+
+  @override
+  String get waitTenMinutes => 'Wait 10 minutes and refresh your email inbox.';
+
+  @override
+  String get checkSpamFolder => 'Also check your spam folder, it might end up there. If so, mark it as NOT spam.';
+
+  @override
+  String get sendUsThisEmail => 'If everything else fails, then send us this email:';
+
+  @override
+  String copyAndSendToX(String param) {
+    return 'Copy and paste the above text and send it to $param';
+  }
+
+  @override
+  String get weWillComeBackToYou => 'We will come back to you shortly to help you complete your signup.';
+
+  @override
+  String userXIsConfirmed(String param) {
+    return 'The user $param is successfully confirmed.';
+  }
+
+  @override
+  String youCanX(String param) {
+    return 'You can $param.';
+  }
+
+  @override
+  String loginRightNowAsX(String param) {
+    return 'login right now as $param';
+  }
+
+  @override
+  String get noConfirmationNeeded => 'You do not need a confirmation email.';
+
+  @override
+  String accountXIsClosed(String param) {
+    return 'The account $param is closed.';
+  }
+
+  @override
+  String accountXHasNoEmail(String param) {
+    return 'The account $param doesn\'t have an email.';
+  }
+
+  @override
+  String visitTheX(String param) {
+    return 'Visit the $param.';
+  }
+
+  @override
+  String get contactPage => 'contact page';
+
+  @override
+  String youOrXTooManyGames(String param) {
+    return 'You or $param have too many ongoing games.';
+  }
+
+  @override
+  String alreadyPlayingX(String param) {
+    return 'You are already playing $param';
+  }
+
+  @override
+  String get failedToCreateRematch => 'Sorry, couldn\'t create the rematch.';
+
+  @override
+  String get thereIsAGameInProgress => 'There is a game in progress!';
+
+  @override
+  String get accessDenied => '403 - Access denied!';
+
+  @override
+  String get notAuthorizedToAccessPage => 'You tried to visit a page you\'re not authorized to access.';
+
+  @override
+  String get simultaneousExhibition => 'Simultaneous exhibition';
+
+  @override
+  String get simulLabel => 'SIMUL';
+
+  @override
+  String nbWinsShort(String param) {
+    return '$param W';
+  }
+
+  @override
+  String nbDrawsShort(String param) {
+    return '$param D';
+  }
+
+  @override
+  String nbLossesShort(String param) {
+    return '$param L';
+  }
+
+  @override
+  String nbOngoingShort(String param) {
+    return '$param ongoing';
+  }
+
+  @override
+  String get aboutSimulImageAlt => 'Simul IRL with Bobby Fischer';
+
+  @override
+  String get postEdited => 'edited';
+
+  @override
+  String get deleteTopic => 'Delete topic';
+
+  @override
+  String get deleteTopicConfirm => 'Delete the whole topic with all its replies?';
+
+  @override
+  String get postErased => 'erased';
+
+  @override
+  String xReactedWithY(String param1, String param2) {
+    return '$param1 reacted with $param2';
+  }
+
+  @override
+  String get cannotPostToCategory => 'You cannot post to this category';
+
+  @override
+  String postLengthXToY(String param1, String param2) {
+    return 'A post must have between $param1 and $param2 characters.';
+  }
+
+  @override
+  String get postNoLongerExists => 'Post no longer exists.';
+
+  @override
+  String get notAuthorizedToEditPost => 'You are not authorized to modify this post.';
+
+  @override
+  String get postCannotBeEdited => 'Post can no longer be edited';
+
+  @override
+  String get editWasNotSaved => 'Your edit was not saved:';
+
+  @override
+  String get tooManyRequests => 'Too many requests. Try again later.';
+
+  @override
+  String get failedToDeletePost => 'Failed to delete the post';
+
+  @override
+  String get failedToReact => 'Failed to send forum post reaction';
+
+  @override
+  String get importFailed => 'The game could not be imported, please try again later.';
+
+  @override
+  String get tooManyImports => 'Too many games imported, please try again later.';
+
+  @override
+  String get invalidClock => 'Invalid clock';
+
+  @override
+  String get variantTimeControlUnavailable => 'Can\'t play that time control with this variant';
+
+  @override
+  String get noRatedUnlimited => 'Can\'t create rated unlimited in lobby';
+
+  @override
+  String get invalidHandicap => 'Invalid handicap';
+
+  @override
+  String get chooseColorForHandicap => 'Choose a colour for a handicap game';
+
+  @override
+  String get invalidCharacters => 'Invalid characters';
+
+  @override
+  String get mustNotContainLishogi => 'Must not contain \"lishogi\"';
+
+  @override
+  String get atLeastOneVariant => 'At least one variant';
+
+  @override
+  String get customPositionOneVariant => 'Custom position allowed only with one variant';
+
+  @override
+  String get customPositionInvalid => 'Custom position is not valid';
+
+  @override
+  String get tooManySimuls => 'Too many simuls created, please try again later.';
+
+  @override
+  String get dateMustBeInFuture => 'The date must be set in the future';
+
+  @override
+  String get tooManyTournaments => 'Too many tournaments created, please try again later.';
+
+  @override
+  String get newTeamBattle => 'New Team Battle';
+
+  @override
+  String get entryConditions => 'Entry conditions';
+
+  @override
+  String get askToJoinHelp => 'Players can only join after you approve their request';
+
+  @override
+  String get maxPlayers => 'Max players allowed to join';
+
+  @override
+  String get maxPlayersHelp => 'Cannot be higher than format default';
+
+  @override
+  String get minimumRatedGames => 'Minimum rated games';
+
+  @override
+  String get minimumRating => 'Minimum rating';
+
+  @override
+  String get maximumWeeklyRating => 'Maximum weekly rating';
+
+  @override
+  String get ratedTournamentHelp => 'Games are rated and impact players ratings';
+
+  @override
+  String get tournamentChatHelp => 'Let players discuss in a chat room';
+
+  @override
+  String get positionHelp => 'Paste a valid SFEN to start every game from a given position.';
+
+  @override
+  String positionHelpEditorX(String param) {
+    return 'You can use the $param to generate a SFEN position, then paste it here.';
+  }
+
+  @override
+  String get positionHelpEditorLink => 'board editor';
+
+  @override
+  String get positionHelpEmpty => 'Leave empty to start games from the normal initial position.';
+
+  @override
+  String get leaveEmptyToStartNow => 'Leave empty to start now';
+
+  @override
+  String get tournamentDescriptionHelp => 'Anything special you want to tell the participants? Try to keep it short.';
+
+  @override
+  String get cannotReceiveChallenges => 'You cannot receive challenges from all users';
+
+  @override
+  String get notOrganizedByLishogi => 'This tournament is NOT organized by Lishogi.';
+
+  @override
+  String get notResponsibleForPrizes => 'If it has prizes, Lishogi is NOT responsible for paying them.';
+
+  @override
+  String get tourFinishInFuture => 'Finish date needs to be in the future';
+
+  @override
+  String get tourVariantLocked => 'Can\'t change variant after players have joined';
+
+  @override
+  String get tourClockLocked => 'Can\'t change clock control after players have joined';
+
+  @override
+  String get tourRatedLocked => 'Can\'t change rated mode after players have joined';
+
+  @override
+  String get tourProModeLocked => 'Can\'t change to professional mode after players have joined';
+
+  @override
+  String get tourFormatLocked => 'Can\'t change format after tournament is created';
+
+  @override
+  String get tourCandidatesLocked => 'Can\'t change tournament from \'candidates only\' to open, if candidates list is not empty';
+
+  @override
+  String get tourDurationLocked => 'Can\'t change tournament duration after tournament ends';
+
+  @override
+  String get tourInvalidPosition => 'Invalid starting position';
+
+  @override
+  String get tourInvalidDuration => 'Provide valid duration';
+
+  @override
+  String get tourEndTooEarly => 'End date needs to come at least 20 minutes after start date';
+
+  @override
+  String get tourCannotBeRated => 'Games with this time control cannot be rated';
+
+  @override
+  String get tourNoArenaCorrespondence => 'Cannot have correspondence in arena format';
+
+  @override
+  String get tourDurationTooShort => 'Increase tournament duration, or decrease game clock';
+
+  @override
+  String get tourDurationTooLong => 'Reduce tournament duration';
+
+  @override
+  String get tourTeamBattleArenaOnly => 'Team battle supports only arena format';
+
+  @override
+  String get tourTeamBattleNoCandidates => 'Team battle doesn\'t support candidates only option';
+
+  @override
+  String get tourInvalidMaxPlayers => 'Invalid max players - limit must be less than format default (faq) and greater than 1';
+
+  @override
+  String get tourInvalidRatings => 'Invalid ratings';
+
+  @override
+  String xTournamentStats(String param) {
+    return '$param tournament stats';
+  }
+
+  @override
+  String get rankAvgExplanation => 'The rank avg is a percentage of your ranking. Lower is better.';
+
+  @override
+  String get rankAvgExample => 'For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.';
+
+  @override
+  String averagesAreX(String param) {
+    return 'All averages on this page are $param.';
+  }
+
+  @override
+  String get medians => 'medians';
+
+  @override
+  String get pointsAvg => 'Points avg';
+
+  @override
+  String get pointsSum => 'Points sum';
+
+  @override
+  String get rankAvg => 'Rank avg';
+
+  @override
+  String get totalRow => 'Total';
+
+  @override
+  String xHasNotCreatedTournaments(String param) {
+    return '$param hasn\'t created any tournament yet!';
+  }
+
+  @override
+  String xHasNotPlayedTournaments(String param) {
+    return '$param hasn\'t played in any tournament yet!';
+  }
+
+  @override
+  String xHasNotJoinedTournaments(String param) {
+    return '$param hasn\'t joined any tournament yet!';
+  }
+
+  @override
+  String xUpcomingTournaments(String param) {
+    return '$param upcoming tournaments';
+  }
+
+  @override
+  String gameWithXIsOver(String param) {
+    return 'Your game with $param is over.';
+  }
+
+  @override
+  String xPlayedAMove(String param) {
+    return '$param played a move';
+  }
+
+  @override
+  String get takebackOffer => 'Takeback offer';
+
+  @override
+  String xProposesTakeback(String param) {
+    return '$param proposes a takeback';
+  }
+
+  @override
+  String get drawOffer => 'Draw offer';
+
+  @override
+  String aboutToLoseOnTimeAgainstX(String param) {
+    return 'You are about to lose on time against $param';
+  }
+
+  @override
+  String xChallengesYou(String param) {
+    return '$param challenges you!';
+  }
+
+  @override
+  String xAcceptsYourChallenge(String param) {
+    return '$param accepts your challenge!';
+  }
+
+  @override
+  String get navigateMoveTree => 'Navigate the move tree';
+
+  @override
+  String get analysisOptions => 'Analysis options';
+
+  @override
+  String get toggleLocalAnalysis => 'Toggle local computer analysis';
+
+  @override
+  String get toggleAllAnalysis => 'Toggle all computer analysis';
+
+  @override
+  String get computerArrows => 'Computer arrows';
+
+  @override
+  String get playComputerBestMove => 'Play computer best move';
+
+  @override
+  String get focusChat => 'Focus chat';
+
+  @override
+  String get showHelpDialog => 'Show this help dialog';
+
+  @override
+  String get studyActions => 'Study actions';
+
+  @override
+  String get mouseTricks => 'Mouse tricks';
+
+  @override
+  String cannotImportNotationX(String param) {
+    return 'Cannot import notation - $param';
+  }
+
+  @override
+  String get failedToSavePremoves => 'Failed to save conditional premoves. Reload the page to check the saved ones.';
+
+  @override
+  String get moveAnnotation => 'Move annotation';
+
+  @override
+  String get noEngineSupported => 'No engine supported';
+
+  @override
+  String get cannotAnalysePosition => 'Cannot analyse this position';
+
+  @override
+  String get cloud => 'Cloud';
+
+  @override
+  String fileSizeLimitX(String param) {
+    return 'File size must not exceed ${param}MB.';
+  }
+
+  @override
+  String get onlyJpgAndPng => 'Only JPG and PNG images are allowed.';
+
+  @override
+  String get uploadFailed => 'Upload failed. Please try again.';
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String uploadHintX(String param) {
+    return 'JPG, PNG; Max ${param}MB';
+  }
+
+  @override
+  String get uploadCoverImage => 'Upload cover image';
+
+  @override
+  String get coverImagePreview => 'Cover image preview';
+
+  @override
+  String get removeImage => 'Remove image';
+
+  @override
+  String unknownCommandX(String param) {
+    return 'Unknown command: \"$param\". Type /help for the list of commands';
+  }
+
+  @override
+  String get cliCommands => 'Commands';
+
+  @override
+  String get globalHotkeys => 'Global hotkeys';
+
+  @override
+  String get watchSomeonePlay => 'Watch someone play';
+
+  @override
+  String get challengeSomeone => 'Challenge someone to play';
+
+  @override
+  String get changeBackgroundTheme => 'Change the background theme';
+
+  @override
+  String get watchSomeoneStream => 'Watch someone stream';
+
+  @override
+  String get searchForUser => 'Search for a user';
+
+  @override
+  String get typeACommand => 'Type a command';
+
+  @override
+  String get focusChatInput => 'Focus the chat input';
+
+  @override
+  String get closeModals => 'Close modals like this one';
+
+  @override
+  String get clickToExpand => 'Click to expand';
+
+  @override
+  String get blocking => 'Blocking...';
+
+  @override
+  String get failedToBlock => 'Failed to block';
+
+  @override
+  String get failedToSavePreference => 'Failed to save preference';
+
+  @override
+  String get failedToLoadPage => 'Failed to load the page. Please try again.';
+
+  @override
+  String get fontColor => 'Font:';
+
+  @override
+  String colorNumberX(String param) {
+    return 'Color #$param:';
+  }
+
+  @override
+  String get notSupportedByBrowser => 'Your browser does not support this';
+
+  @override
+  String get helpTranslateLishogi => 'Help translate Lishogi';
+
+  @override
+  String keyboardX(String param) {
+    return 'Keyboard: $param';
+  }
+
+  @override
+  String get imageUrlHint => 'Use https:// or // and fewer than 350 bytes.';
+
+  @override
+  String get currentTournamentRank => 'Current tournament rank';
+
+  @override
+  String get voiceChatRequiresMediaDevices => 'Voice chat requires navigator.mediaDevices';
+
+  @override
+  String get voiceChatOff => 'off';
+
+  @override
+  String get voiceChatConnecting => 'connecting';
+
+  @override
+  String get voiceChatOn => 'on';
+
+  @override
+  String get voiceChatFailed => 'failed';
+
+  @override
+  String get searchTournamentPlayers => 'Search tournament players';
+
+  @override
+  String get tournamentIsStarting => 'Turnyras prasideda';
+
+  @override
+  String cannotChallengeX(String param) {
+    return 'Cannot challenge player - $param';
+  }
+
+  @override
+  String get tourFull => 'Full';
+
+  @override
+  String get waitingToRejoin => 'Waiting to be able to re-join the tournament';
+
+  @override
+  String get openJoining => 'Open joining';
+
+  @override
+  String get closeJoining => 'Close joining';
+
+  @override
+  String get topGames => 'Geriausios partijos';
+
+  @override
+  String maxGamesReachedX(String param) {
+    return 'Maximum number of games reached: $param';
+  }
+
+  @override
+  String currentPerfRating(String param1, String param2) {
+    return 'Current $param1 rating: $param2.';
+  }
+
+  @override
+  String get initialPosition => 'Initial position';
+
+  @override
+  String get tourNotInProgress => 'The tournament is not in progress';
+
+  @override
+  String get arrangementHasGame => 'This pairing already has a game';
+
+  @override
+  String get arrangementPlayerLeft => 'One of the players has left the tournament';
+
+  @override
+  String get failedToCreateChallenge => 'Couldn\'t create the challenge';
 
   @override
   String opponentLeftCounter(int count) {
@@ -6356,59 +6399,20 @@ class AppLocalizationsLt extends AppLocalizations {
       other: 'Jūsų varžovas paliko partiją. Galėsite prisiimti pergalę už $count sekundžių.',
       many: 'Jūsų varžovas paliko partiją. Galėsite prisiimti pergalę už $count sekundžių.',
       few: 'Jūsų varžovas paliko partiją. Galėsite prisiimti pergalę už $count sekundžių.',
-      one: 'Jūsų varžovas paliko partiją. Galite reikalauti pergalės už $count sekundės.',
+      one: 'Jūsų varžovas paliko partiją. Galėsite prisiimti pergalę už $count sekundės.',
     );
     return '$_temp0';
   }
 
   @override
-  String mateInXHalfMoves(int count) {
+  String nbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Matas už $count pus-ėjimų',
-      many: 'Matas už $count pus-ėjimų',
-      few: 'Matas už $count pus-ėjimų',
-      one: 'Matas už $count pus-ėjimo',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberBlunders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Šiurkščių klaidų',
-      many: '$count Šiurkščių klaidų',
-      few: '$count Šiurkščios klaidos',
-      one: '$count Šiurkšti klaida',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberMistakes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Klaidų',
-      many: '$count Klaidų',
-      few: '$count Klaidos',
-      one: '$count Klaida',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberInaccuracies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Netikslumų',
-      many: '$count Netikslumo',
-      few: '$count Netikslumai',
-      one: '$count Netikslumas',
+      other: '$count moves',
+      many: '$count moves',
+      few: '$count moves',
+      one: '$count move',
     );
     return '$_temp0';
   }
@@ -6435,19 +6439,6 @@ class AppLocalizationsLt extends AppLocalizations {
       many: '$count partijų',
       few: '$count partijos',
       one: '$count partija',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String ratingXOverYGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count reitingas per $param2 partijų',
-      many: '$count reitingas per $param2 partijos',
-      few: '$count reitingas per $param2 partijas',
-      one: '$count reitingas per $param2 partiją',
     );
     return '$_temp0';
   }
@@ -6492,19 +6483,6 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String nbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count minučių',
-      many: '$count minutės',
-      few: '$count minutės',
-      one: '$count minutė',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String rankIsUpdatedEveryNbMinutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6539,6 +6517,17 @@ class AppLocalizationsLt extends AppLocalizations {
       many: '$count partijų su jumis',
       few: '$count partijos su jumis',
       one: '$count partija su jumis',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xGetsNbMoreSeconds(int count, String param1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$param1 gets $count more seconds',
+      one: '$param1 gets $count more second',
     );
     return '$_temp0';
   }
@@ -6609,6 +6598,19 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
+  String nbAdjourned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adjourned',
+      many: '$count adjourned',
+      few: '$count adjourned',
+      one: '$count adjourned',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String giveNbSeconds(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6643,19 +6645,6 @@ class AppLocalizationsLt extends AppLocalizations {
       many: '$count studijų',
       few: '$count studijos',
       one: '$count studija',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbSimuls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count simultanų',
-      many: '$count simultano',
-      few: '$count simultanai',
-      one: '$count simultanas',
     );
     return '$_temp0';
   }
@@ -6700,19 +6689,6 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String needNbMoreGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Jums reikia sužaisti dar $count vertinamų partijų',
-      many: 'Jums reikia sužaisti dar $count vertinamų partijų',
-      few: 'Jums reikia sužaisti dar $count vertinamas partijas',
-      one: 'Jums reikia sužaisti dar $count vertinamą partiją',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String nbImportedGames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6721,19 +6697,6 @@ class AppLocalizationsLt extends AppLocalizations {
       many: '$count importuotų žaidimų',
       few: '$count importuoti žaidimai',
       one: '$count importuotas žaidimas',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbFriendsOnline(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count prisijungusių draugų',
-      many: '$count prisijungusių draugų',
-      few: '$count prisijungę draugai',
-      one: '$count prisijungęs draugas',
     );
     return '$_temp0';
   }
@@ -6760,6 +6723,19 @@ class AppLocalizationsLt extends AppLocalizations {
       many: '$count sekamų',
       few: '$count sekami',
       one: '$count sekamas',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playedXTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Played $count times',
+      many: 'Played $count times',
+      few: 'Played $count times',
+      one: 'Played $count time',
     );
     return '$_temp0';
   }
@@ -6817,14 +6793,14 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String nbPerfTypePlayersThisWeek(int count, String param2) {
+  String nbPerfTypePlayersThisMonth(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count $param2 žaidėjų šią savaitę.',
-      many: '$count $param2 žaidėjų šią savaitę.',
-      few: '$count $param2 žaidėjai šią savaitę.',
-      one: '$count $param2 žaidėjas šią savaitę.',
+      other: '$count $param2 players this month.',
+      many: '$count $param2 players this month.',
+      few: '$count $param2 players this month.',
+      one: '$count $param2 player this month.',
     );
     return '$_temp0';
   }
@@ -6869,6 +6845,19 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
+  String nbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      many: '$count minutes',
+      few: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String andSaveNbPremoveLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6882,13 +6871,99 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
+  String nbCandidatePlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidate players',
+      many: '$count candidate players',
+      few: '$count candidate players',
+      one: '$count candidate player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbAcceptedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accepted players',
+      many: '$count accepted players',
+      few: '$count accepted players',
+      one: '$count accepted player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbOngoingGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ongoing games',
+      one: '$count ongoing game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ratingOverNbGames(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rating over $param2 games',
+      one: '$count rating over $param2 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannedForXMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Banned from playing for $count minutes. Reason: Too many aborts, unplayed games, or rage quits.',
+      one: 'Banned from playing for $count minute. Reason: Too many aborts, unplayed games, or rage quits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xAndNbOthers(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count and $param2 others',
+      one: '$count and $param2 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String userDescription(int count, String param2, String param3) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count played $param2 games since $param3.',
+      one: '$count played $param2 game since $param3.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '$count comment',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String get stormMoveToStart => 'Norėdami pradėti padarykite ėjimą';
-
-  @override
-  String get stormYouPlayTheWhitePiecesInAllPuzzles => 'Visose užduotyse žaidžiate baltaisiais';
-
-  @override
-  String get stormYouPlayTheBlackPiecesInAllPuzzles => 'Visose užduotyse žaidžiate juodaisiais';
 
   @override
   String get stormPuzzlesSolved => 'išspręsta užduočių';
@@ -6961,84 +7036,37 @@ class AppLocalizationsLt extends AppLocalizations {
   String get stormRuns => 'Eilės';
 
   @override
-  String get stormGetReady => 'Pasiruoškite!';
+  String get stormNoPuzzlesAvailable => 'No puzzles are available right now.';
 
   @override
-  String get stormWaitingForMorePlayers => 'Laukiama daugiau žaidėjų...';
+  String get stormAllTime => 'All-time';
 
   @override
-  String get stormRaceComplete => 'Lenktynės baigtos!';
+  String get stormFailedPuzzles => 'Failed puzzles';
 
   @override
-  String get stormSpectating => 'Stebima';
+  String get stormSlowPuzzles => 'Slow puzzles';
 
   @override
-  String get stormJoinTheRace => 'Prisijungti prie lenktynių!';
+  String get stormThisRunHasExpired => 'This run has expired!';
 
   @override
-  String get stormStartTheRace => 'Pradėti lenktynes';
+  String get stormThisRunWasOpenedInAnotherTab => 'This run was opened in another tab!';
 
   @override
-  String stormYourRankX(String param) {
-    return 'Jūsų reitingas: $param';
-  }
+  String get stormRunFromAnotherTabSaved => 'A run from another tab was saved, so this run would not count.';
 
   @override
-  String get stormWaitForRematch => 'Laukti revanšo';
+  String get stormClickToReload => 'Click to reload';
 
   @override
-  String get stormNextRace => 'Kitos lenktynės';
+  String get stormRunNotSaved => 'This run was not saved.';
 
   @override
-  String get stormJoinRematch => 'Prisijungti revanšui';
+  String get stormRunNotSavedNotVerified => 'This run was not saved: it ended before it could be verified.';
 
   @override
-  String get stormWaitingToStart => 'Laukiama pradžios';
-
-  @override
-  String get stormCreateNewGame => 'Kurti naują žaidimą';
-
-  @override
-  String get stormJoinPublicRace => 'Prisijungti prie viešų lenktynių';
-
-  @override
-  String get stormRaceYourFriends => 'Lenktyniauti su draugais';
-
-  @override
-  String get stormSkip => 'praleisti';
-
-  @override
-  String get stormSkipHelp => 'NAUJA! Per lenktynes galite praleisti vieną ėjimą:';
-
-  @override
-  String get stormSkipExplanation => 'Praleiskite ėjimą norėdami išlaikyti seką! Veikia tik kartą per lenktynes.';
-
-  @override
-  String get stormFailedPuzzles => 'Nepavykę galvosūkiai';
-
-  @override
-  String get stormSlowPuzzles => 'Lėti galvosūkiai';
-
-  @override
-  String get stormSkippedPuzzle => 'Praleista užduotis';
-
-  @override
-  String get stormThisWeek => 'Šią savaitę';
-
-  @override
-  String get stormThisMonth => 'Šį mėnesį';
-
-  @override
-  String get stormAllTime => 'Visų laikų';
-
-  @override
-  String get stormClickToReload => 'Spauskite norėdami perkrauti';
-
-  @override
-  String get stormThisRunHasExpired => 'Ši eilė pasibaigė!';
-
-  @override
-  String get stormThisRunWasOpenedInAnotherTab => 'Ši eilė atidaryta kitoje kortelėje!';
+  String get stormRunMayNotBeSaved => 'This run may not be saved: the request to the server failed. Check your connection.';
 
   @override
   String stormXRuns(int count) {
@@ -7067,7 +7095,7 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String get streamerLichessStreamers => 'Lichess transliuotojai';
+  String get streamerLishogiStreamers => 'Lishogi transliuotojai';
 
   @override
   String get studyPrivate => 'Privati';
@@ -7088,14 +7116,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyMyFavoriteStudies => 'Mano mėgstamiausios studijos';
 
   @override
-  String get studyWhatAreStudies => 'Kas yra studijos?';
-
-  @override
   String get studyAllStudies => 'Visos studijos';
 
   @override
   String studyStudiesCreatedByX(String param) {
     return 'Studijos, sukurtos $param';
+  }
+
+  @override
+  String studyStudyByX(String param) {
+    return 'A shogi study by $param';
   }
 
   @override
@@ -7115,12 +7145,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get studyMostPopular => 'Populiariausios';
-
-  @override
-  String get studyAlphabetical => 'Abėcėlės tvarka';
-
-  @override
-  String get studyRelevant => 'Relevant';
 
   @override
   String get studyAddNewChapter => 'Pridėti naują skyrių';
@@ -7144,7 +7168,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyContributor => 'Talkininkas';
 
   @override
-  String get studyRemove => 'Remove';
+  String get studyKick => 'Išmesti';
 
   @override
   String get studyLeaveTheStudy => 'Palikti studiją';
@@ -7156,7 +7180,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyYouAreNowASpectator => 'Dabar esate žiūrovas';
 
   @override
-  String get studyPgnTags => 'PGN žymos';
+  String get studyTags => 'Tags';
 
   @override
   String get studyLike => 'Mėgti';
@@ -7180,7 +7204,13 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyOnlyContributorsCanRequestAnalysis => 'Tik studijos talkininkai gali prašyti kompiuterio analizės.';
 
   @override
+  String get studyGetAFullComputerAnalysis => 'Gaukite pilną pagrindinės linijos kompiuterio analizę.';
+
+  @override
   String get studyMakeSureTheChapterIsComplete => 'Įsitikinkite, kad skyrius užbaigtas. Analizės galite prašyti tik kartą.';
+
+  @override
+  String get studyAnalysisRequestDeclined => 'The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.';
 
   @override
   String get studyAllSyncMembersRemainOnTheSamePosition => 'Visi SYNC nariai lieka toje pačioje pozicijoje';
@@ -7189,16 +7219,16 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyShareChanges => 'Dalinkitės pakeitimais su žiūrovais ir saugokite juos serveryje';
 
   @override
-  String get studyPlaying => 'Žaidžiama';
+  String get studyFirst => 'Pirmas';
 
   @override
-  String get studyShowResults => 'Results';
-
-  @override
-  String get studyShowEvalBar => 'Vertinimo skalė';
+  String get studyPrevious => 'Ankstesnis';
 
   @override
   String get studyNext => 'Kitas';
+
+  @override
+  String get studyLast => 'Paskutinis';
 
   @override
   String get studyShareAndExport => 'Dalintis ir eksportuoti';
@@ -7207,19 +7237,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyCloneStudy => 'Klonuoti';
 
   @override
-  String get studyStudyPgn => 'Studijos PGN';
+  String get studyChapterKif => 'Chapter KIF';
 
   @override
-  String get studyChapterPgn => 'Skyriaus PGN';
-
-  @override
-  String get studyCopyChapterPgn => 'Kopijuoti PGN';
-
-  @override
-  String get studyCopyRawChapterPgn => 'Copy Raw PGN';
-
-  @override
-  String get studyDownloadGame => 'Atsisiųsti žaidimą';
+  String get studyChapterCsa => 'Chapter CSA';
 
   @override
   String get studyStudyUrl => 'Studijos URL';
@@ -7228,7 +7249,10 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyCurrentChapterUrl => 'Dabartinio skyriaus URL';
 
   @override
-  String get studyPasteToEmbedChapterInForumOrBlog => 'You can paste this in the forum or your Lichess blog to embed the chapter.';
+  String get studyCurrentGameUrl => 'Current game URL';
+
+  @override
+  String get studyYouCanPasteThisInTheForumToEmbed => 'Galite įklijuoti šį forume norėdami įterpti';
 
   @override
   String get studyStartAtInitialPosition => 'Pradėti pradinėje pozicijoje';
@@ -7251,11 +7275,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyOpen => 'Atverti';
 
   @override
-  String studyXBroughtToYouByY(String param1, String param2) {
-    return '$param1 iš $param2';
-  }
-
-  @override
   String get studyStudyNotFound => 'Studija nerasta';
 
   @override
@@ -7263,11 +7282,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get studyNewChapter => 'Naujas skyrius';
-
-  @override
-  String studyImportFromChapterX(String param) {
-    return 'Importuoti iš $param';
-  }
 
   @override
   String get studyOrientation => 'Kryptis';
@@ -7283,9 +7297,6 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get studyClearAnnotations => 'Pašalinti anotacijas';
-
-  @override
-  String get studyClearVariations => 'Išvalyti variacijas';
 
   @override
   String get studyDeleteChapter => 'Ištrinti skyrių';
@@ -7332,16 +7343,18 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyLoadAGameByUrl => 'Pakrauti partijas iš adresų';
 
   @override
-  String get studyLoadAPositionFromFen => 'Pakrauti poziciją iš FEN';
-
-  @override
-  String get studyLoadAGameFromPgn => 'Pakrauti partijas iš PGN';
+  String get studyLoadAPositionFromSfen => 'Load a position from SFEN';
 
   @override
   String get studyAutomatic => 'Automatinis';
 
   @override
   String get studyUrlOfTheGame => 'Partijų adresai, vienas per eilutę';
+
+  @override
+  String studyLoadAGameFromX(String param1) {
+    return 'Load games from $param1';
+  }
 
   @override
   String get studyCreateChapter => 'Sukurti skyrių';
@@ -7392,9 +7405,6 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyNoLetPeopleBrowseFreely => 'Ne: leisti žmonėms naršyti laisvai';
 
   @override
-  String get studyPinnedStudyComment => 'Prisegtas studijos komentaras';
-
-  @override
   String get studyStart => 'Pradėti';
 
   @override
@@ -7407,245 +7417,259 @@ class AppLocalizationsLt extends AppLocalizations {
   String get studyDeleteStudy => 'Ištrinti studiją';
 
   @override
-  String studyConfirmDeleteStudy(String param) {
-    return 'Ištrinti visą studiją? Ištrynimas negrįžtamas. Norėdami tęsti įrašykite studijos pavadinimą: $param';
-  }
+  String get studyDeleteTheEntireStudy => 'Delete the entire study? There is no going back!';
 
   @override
   String get studyWhereDoYouWantToStudyThat => 'Kur norite tai studijuoti?';
 
   @override
-  String get studyGoodMove => 'Geras ėjimas';
+  String get studyStudyTopics => 'Study topics';
 
   @override
-  String get studyBrilliantMove => 'Puikus ėjimas';
+  String get studyTopicsDescription => 'Topics to organize your studies with';
 
   @override
-  String get studyInterestingMove => 'Įdomus ėjimas';
+  String get studyMyTopics => 'My topics';
 
   @override
-  String get studyDubiousMove => 'Abejotinas ėjimas';
+  String get studyPopularTopics => 'Popular topics';
 
   @override
-  String get studyOnlyMove => 'Vienintelis ėjimas';
+  String get studyManageTopics => 'Manage topics';
 
   @override
-  String get studyZugzwang => 'Cugcvangas';
+  String get studyStartTag => 'Start';
 
   @override
-  String get studyEqualPosition => 'Lygi pozicija';
+  String get studyEndTag => 'End';
 
   @override
-  String get studyUnclearPosition => 'Neaiški pozicija';
+  String get studySiteTag => 'Site';
 
   @override
-  String get studyWhiteIsSlightlyBetter => 'Šiek tiek geriau baltiesiems';
+  String get studyEventTag => 'Event';
 
   @override
-  String get studyBlackIsSlightlyBetter => 'Šiek tiek geriau juodiesiems';
+  String get studyTimeControlTag => 'Time control';
 
   @override
-  String get studyWhiteIsBetter => 'Geriau baltiesiems';
-
-  @override
-  String get studyBlackIsBetter => 'Geriau juodiesiems';
-
-  @override
-  String get studyWhiteIsWinning => 'Laimi baltieji';
-
-  @override
-  String get studyBlackIsWinning => 'Laimi juodieji';
-
-  @override
-  String get studyNovelty => 'Naujovė';
-
-  @override
-  String get studyDevelopment => 'Plėtojimas';
-
-  @override
-  String get studyInitiative => 'Iniciatyva';
-
-  @override
-  String get studyAttack => 'Ataka';
-
-  @override
-  String get studyCounterplay => 'Kontraėjimas';
-
-  @override
-  String get studyTimeTrouble => 'Laiko problemos';
-
-  @override
-  String get studyWithCompensation => 'Su kompensacija';
-
-  @override
-  String get studyWithTheIdea => 'Su mintimi';
-
-  @override
-  String get studyNextChapter => 'Kitas skyrius';
-
-  @override
-  String get studyPrevChapter => 'Ankstenis skyrius';
-
-  @override
-  String get studyStudyActions => 'Studijos veiksmai';
-
-  @override
-  String get studyTopics => 'Temos';
-
-  @override
-  String get studyMyTopics => 'Mano temos';
-
-  @override
-  String get studyPopularTopics => 'Populiarios temos';
-
-  @override
-  String get studyManageTopics => 'Valdyti temas';
-
-  @override
-  String get studyBack => 'Atgal';
-
-  @override
-  String get studyPlayAgain => 'Žaisti dar kartą';
-
-  @override
-  String get studyWhatWouldYouPlay => 'Ar norėtumėte žaisti nuo šios pozicijos?';
-
-  @override
-  String get studyYouCompletedThisLesson => 'Sveikiname! Jūs pabaigėte šią pamoką.';
-
-  @override
-  String studyPerPage(String param) {
-    return '$param puslapyje';
+  String studyXTeamTag(String param) {
+    return '$param team';
   }
 
   @override
-  String get studyGetTheTour => 'Need help? Get the tour!';
+  String get studyOpeningTag => 'Opening';
 
   @override
-  String get studyWelcomeToLichessStudyTitle => 'Welcome to Lichess Study!';
+  String get studyProblemNameTag => 'Problem name';
 
   @override
-  String get studyWelcomeToLichessStudyText => 'This is a shared analysis board.<br><br>Use it to analyse and annotate games,<br>to discuss positions with friends,<br>and of course for chess lessons!<br><br>It\'s a powerful tool. Let\'s take some time to see how it works.';
+  String get studyProblemIdTag => 'Problem Id';
 
   @override
-  String get studySharedAndSaveTitle => 'Shared and saved';
+  String get studyDateOfPublicationTag => 'Date of publication';
 
   @override
-  String get studySharedAndSavedText => 'Other members can see your moves in real time!<br>Plus, everything is saved forever.';
+  String get studyComposerTag => 'Composer';
 
   @override
-  String get studyStudyMembersTitle => 'Study members';
+  String get studyPublicationTag => 'Publication';
 
   @override
-  String studyStudyMembersText(String param1, String param2) {
-    return '$param1 Spectators can view the study and talk in the chat.<br><br>$param2 Contributors can make moves and update the study.';
+  String get studyCollectionTag => 'Collection';
+
+  @override
+  String get studyLengthTag => 'Length';
+
+  @override
+  String get studyPrizeTag => 'Prize';
+
+  @override
+  String get studyInitHelp => 'Help the player find the initial move, with a comment.';
+
+  @override
+  String get studyIntroGamebook => 'Introduce the gamebook with a comment';
+
+  @override
+  String get studyPutFirstMove => 'Put the opponent\'s first move on the board.';
+
+  @override
+  String get studyExplainMove => 'Explain the opponent move, and help the player find the next move, with a comment.';
+
+  @override
+  String get studyReflectOnMove => 'You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.';
+
+  @override
+  String get studyVariationMoves => 'Add variation moves to explain why specific other moves are wrong.';
+
+  @override
+  String get studyExplainWrongMove => 'Explain why this move is wrong in a comment';
+
+  @override
+  String get studyOrPromote => 'Or promote it as the mainline if it is the right move.';
+
+  @override
+  String get studyOtherMove => 'When any other wrong move is played:';
+
+  @override
+  String get studyExplainAllWrong => 'Explain why all other moves are wrong';
+
+  @override
+  String get studyHintOnDemand => 'Optional, on-demand hint for the player:';
+
+  @override
+  String get studyPlayerTip => 'Give the player a tip so they can find the right move';
+
+  @override
+  String get studyPlayQuestion => 'What would you play in this position?';
+
+  @override
+  String get studyInterestingMove => 'Interesting move';
+
+  @override
+  String get studyDubiousMove => 'Dubious move';
+
+  @override
+  String get studyOnlyMove => 'Only move';
+
+  @override
+  String get studyZugzwang => 'Zugzwang';
+
+  @override
+  String get studyEqualPosition => 'Equal position';
+
+  @override
+  String get studyUnclearPosition => 'Unclear position';
+
+  @override
+  String studyXIsSlightlyBetter(String param) {
+    return '$param is slightly better';
   }
 
   @override
-  String studyAddMembersText(String param) {
-    return 'Select $param.<br>Then decide who will be allowed to contribute.';
+  String studyXIsBetter(String param) {
+    return '$param is better';
   }
 
   @override
-  String get studyStudyChaptersTitle => 'Study chapters';
-
-  @override
-  String get studyStudyChaptersText => 'A study can contain several chapters.<br>Each chapter has a distinct initial position and move tree.';
-
-  @override
-  String get studyCommentPositionTitle => 'Comment on a position';
-
-  @override
-  String studyCommentPositionText(String param) {
-    return 'Click the $param button, or right-click on the move list.<br>Comments are shared and saved.';
+  String studyXIsWinning(String param) {
+    return '$param is winning';
   }
 
   @override
-  String get studyAnnotatePositionTitle => 'Annotate a position';
+  String get studyNovelty => 'Novelty';
 
   @override
-  String get studyAnnotatePositionText => 'Click the !? button, or right-click on the move list.<br>Annotation glyphs are shared and saved.';
+  String get studyDevelopment => 'Development';
 
   @override
-  String get studyConclusionTitle => 'Thanks for your time';
+  String get studyInitiative => 'Initiative';
 
   @override
-  String get studyConclusionText => 'You can find your <a href=\'/study/mine/hot\'>previous studies</a> on your profile page.<br>There is also a <a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'>blog post about studies</a>.<br>Power users might want to press \"?\" to see keyboard shortcuts.<br>Have fun!';
+  String get studyAttack => 'Attack';
 
   @override
-  String get studyCreateChapterTitle => 'Let\'s create a study chapter';
+  String get studyCounterplay => 'Counterplay';
 
   @override
-  String get studyCreateChapterText => 'A study can have several chapters.<br>Each chapter has a distinct move tree <br>and can be created in various ways.';
+  String get studyTimeTrouble => 'Time trouble';
 
   @override
-  String get studyFromInitialPositionTitle => 'From initial position';
+  String get studyWithCompensation => 'With compensation';
 
   @override
-  String get studyFromInitialPositionText => 'A board set up for a new game.<br>Useful for exploring openings.';
+  String get studyWithTheIdea => 'With the idea';
 
   @override
-  String get studyCustomPositionTitle => 'Custom position';
+  String studyXStudy(String param) {
+    return '$param\'s study';
+  }
 
   @override
-  String get studyCustomPositionText => 'Set up the board your way.<br>Suited to explore endgames.';
+  String get studyPrivateStudyNoAccess => 'Sorry! This study is private, you cannot access it.';
 
   @override
-  String get studyLoadGameFromTheWebTitle => 'Load a game from the web';
+  String get studyCloneCreatesPrivate => 'This will create a new private study with the same chapters.';
 
   @override
-  String get studyLoadGameFromTheWebText => 'Paste a game URL<br>(like lichess.org/game/7fHIU0XI)<br>to load game moves in the chapter.';
+  String get studyCloneOwner => 'You will be the owner of that new study.';
 
   @override
-  String get studyFromFenStringTitle => 'From a FEN string';
+  String get studyCloneSeparate => 'The two studies can be updated separately.';
 
   @override
-  String get studyFromFenStringText => 'Paste a position in FEN format<br><i>4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w</i><br>to start the chapter from a position.';
+  String get studyCloneDeleting => 'Deleting one study will not delete the other study.';
 
   @override
-  String get studyFromPgnGameTitle => 'From a PGN game';
+  String get studyCloneTheStudy => 'Clone the study';
 
   @override
-  String get studyFromPgnGameText => 'Paste a game in PGN format<br>to load moves, comments and variations in the chapter.';
+  String get studySelectMoveToComment => 'Select a move to comment';
 
   @override
-  String get studyVariantsAreSupportedTitle => 'Studies support variants';
+  String get studyPressRecToComment => 'Press REC to comment moves';
 
   @override
-  String get studyVariantsAreSupportedText => 'Yes, you can study crazyhouse<br>and all lichess variants!';
+  String get studyOnlyMembersCanComment => 'Only the study members can comment on moves';
 
   @override
-  String get studyChapterConclusionText => 'Chapters are saved forever.<br>Have fun organizing your chess content!';
+  String get studyPressRecToAnnotate => 'Press REC to annotate moves';
 
   @override
-  String get studyDoubleDefeat => 'Double defeat';
+  String get studySelectMoveToAnnotate => 'Select a move to annotate';
 
   @override
-  String get studyBlackDefeatWhiteCanNotWin => 'Black defeat, but White can\'t win';
+  String get studyDeletePinnedComment => 'Delete permanent description?';
 
   @override
-  String get studyWhiteDefeatBlackCanNotWin => 'White defeat, but Black can\'t win';
+  String get studyAnalysisDisabled => 'You disabled computer analysis.';
 
   @override
-  String get studyAnalysisEditor => 'Analysis editor';
+  String studyChapterLimitX(String param) {
+    return 'You have reached the limit of $param chapters per study. Please create a new study.';
+  }
 
   @override
-  String get studyClearLocal => 'Clear local analysis?';
+  String studyDeleteCommentOfX(String param) {
+    return 'Delete $param\'s comment?';
+  }
 
   @override
-  String get studyClearPublished => 'Clear published analysis?';
+  String studyXOnY(String param1, String param2) {
+    return '$param1 on $param2';
+  }
 
   @override
-  String get studyRequestAServerAnalysis => 'Request a server analysis';
+  String get studyOnlyOwnerCanInvite => 'Only the study owner or study creators can invite';
 
   @override
-  String get studyAnalyzeOnYourDevice => 'Analyse on your device';
+  String studyMaxMembersX(String param) {
+    return 'Max study members reached: $param';
+  }
 
   @override
-  String get studySearchChapters => 'Search chapters';
+  String get studyNoSuchUser => 'No such user';
 
   @override
-  String get studySearchGames => 'Search games';
+  String get studyAlreadyMember => 'Already a member';
+
+  @override
+  String get studyUserDoesNotWantToJoin => 'This user does not want to join';
+
+  @override
+  String get studyNoStudyInvitations => 'This user doesn\'t accept study invitations';
+
+  @override
+  String get studyOnlyFriendsInvitations => 'This user only accepts study invitations from friends';
+
+  @override
+  String get studyCannotInviteYourself => 'You can\'t invite yourself';
+
+  @override
+  String get studyGameNotFinished => 'The game doesn\'t exist or isn\'t finished yet';
+
+  @override
+  String get studyGameNotFinishedOrNotPlayer => 'The game doesn\'t exist, isn\'t finished yet or you are not a player in it';
 
   @override
   String studyNbChapters(int count) {
@@ -7661,355 +7685,35 @@ class AppLocalizationsLt extends AppLocalizations {
   }
 
   @override
-  String studyNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count partijų',
-      many: '$count partijų',
-      few: '$count partijos',
-      one: '$count partija',
-    );
-    return '$_temp0';
+  String teamBattleOfXTeamsYLeaders(String param1, String param2) {
+    return 'Battle of $param1 teams and $param2 leaders';
   }
 
   @override
-  String studyNbMembers(int count) {
+  String get teamPickYourTeam => 'Pick your team';
+
+  @override
+  String get teamWhichTeam => 'Which team will you represent in this battle?';
+
+  @override
+  String teamNbMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count narių',
       many: '$count narių',
-      few: '$count nariai',
+      few: '$count narių',
       one: '$count narys',
     );
     return '$_temp0';
   }
 
   @override
-  String studyPasteYourPgnTextHereUpToNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Paste games as PGN text here. For each game, a new chapter is created. The study can have up to $count chapters.',
-      one: 'Paste your PGN text here, up to $count game.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get teamTeam => 'Komanda';
-
-  @override
-  String get teamTeamUpdates => 'Team updates';
-
-  @override
-  String get teamIncorrectEntryCode => 'Netinkamas kodas.';
-
-  @override
-  String teamBattleOfNbTeams(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count komandų mūšis',
-      many: '$count komandų mūšis',
-      few: '$count komandų mūšis',
-      one: '$count komandų mūšis',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String teamNbLeadersPerTeam(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count lyderių komandoje',
-      many: '$count lyderių komandoje',
-      few: '$count lyderiai komandoje',
-      one: 'Vienas lyderis komandoje',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get tfaTwoFactorAuth => 'Dviejų lygių tapatumo nustatymas';
+  String get tfaTwoFactorAuth => 'Dviejų lygių tapatybės nustatymas';
 
   @override
   String get tfaAuthenticationCode => 'Tapatumo nustatymo kodas';
 
   @override
-  String get tfaOpenTwoFactorApp => 'Norėdami pamatyti autentikacijos kodą ir patvirtinti savo tapatybę, savo įrenginyje atverkite dviejų-faktorių autentikacijos programėlę.';
-
-  @override
-  String get timeagoJustNow => 'ką tik';
-
-  @override
-  String get timeagoRightNow => 'dabar';
-
-  @override
-  String get timeagoCompleted => 'užbaigta';
-
-  @override
-  String timeagoInNbSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'po $count sekundžių',
-      many: 'po $count sekundės',
-      few: 'po $count sekundžių',
-      one: 'po $count sekundės',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'po $count minučių',
-      many: 'po $count minutės',
-      few: 'po $count minučių',
-      one: 'po $count minutės',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'po $count valandų',
-      many: 'po $count valandos',
-      few: 'po $count valandų',
-      one: 'po $count valandos',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'po $count dienų',
-      many: 'po $count dienos',
-      few: 'po $count dienų',
-      one: 'po $count dienos',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'po $count savaičių',
-      many: 'po $count savaitės',
-      few: 'po $count savaičių',
-      one: 'po $count savaitės',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'po $count mėnesių',
-      many: 'po $count mėnesio',
-      few: 'po $count mėnesių',
-      one: 'po $count mėnesio',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'po $count metų',
-      many: 'po $count metų',
-      few: 'po $count metų',
-      one: 'po $count metų',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Prieš $count minučių',
-      many: 'Prieš $count minutės',
-      few: 'Prieš $count minutes',
-      one: 'Prieš $count minutę',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Prieš $count valandų',
-      many: 'Prieš $count valandos',
-      few: 'Prieš $count valandas',
-      one: 'Prieš $count valandą',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Prieš $count dienų',
-      many: 'Prieš $count dienos',
-      few: 'Prieš $count dienas',
-      one: 'Prieš $count dieną',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbWeeksAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Prieš $count savaičių',
-      many: 'Prieš $count savaitės',
-      few: 'Prieš $count savaites',
-      one: 'Prieš $count savaitę',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMonthsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Prieš $count mėnesių',
-      many: 'Prieš $count mėnesio',
-      few: 'Prieš $count mėnesius',
-      one: 'Prieš $count mėnesį',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbYearsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Prieš $count metų',
-      many: 'Prieš $count metų',
-      few: 'Prieš $count metus',
-      one: 'Prieš $count metus',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Liko $count minučių',
-      many: 'Liko $count minučių',
-      few: 'Liko $count minutės',
-      one: 'Liko $count minutė',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Liko $count valandų',
-      many: 'Liko $count valandų',
-      few: 'Liko $count valandos',
-      one: 'Liko $count valanda',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ublogCommunity => 'Community';
-
-  @override
-  String ublogXBlog(String param) {
-    return '$param Tinklaraštis';
-  }
-
-  @override
-  String get variantStandard => 'Standard';
-
-  @override
-  String get variantStandardTitle => 'Standard rules of chess (FIDE)';
-
-  @override
-  String get variantChess960 => 'Chess960';
-
-  @override
-  String get variantChess960Title => 'The starting position of the home rank pieces is randomised.';
-
-  @override
-  String get variantKingOfTheHill => 'King of the Hill';
-
-  @override
-  String get variantKingOfTheHillTitle => 'Bring your King to the centre to win the game.';
-
-  @override
-  String get variantThreeCheck => 'Three-Check';
-
-  @override
-  String get variantThreeCheckTitle => 'Check your opponent 3 times to win the game.';
-
-  @override
-  String get variantAntichess => 'Antichess';
-
-  @override
-  String get variantAntichessTitle => 'Lose all your pieces (or get stalemated) to win the game.';
-
-  @override
-  String get variantAtomic => 'Atomic';
-
-  @override
-  String get variantAtomicTitle => 'Nuke your opponent\'s king to win.';
-
-  @override
-  String get variantHorde => 'Horde';
-
-  @override
-  String get variantHordeTitle => 'One side has a large number of pawns, the other has a normal army.';
-
-  @override
-  String get variantRacingKings => 'Racing Kings';
-
-  @override
-  String get variantRacingKingsTitle => 'Get your king to the other side of the board to win.';
-
-  @override
-  String get variantCrazyhouse => 'Crazyhouse';
-
-  @override
-  String get variantCrazyhouseTitle => 'Captured pieces can be dropped back on the board instead of moving a piece.';
-
-  @override
-  String get variantFromPosition => 'From Position';
-
-  @override
-  String get variantFromPositionTitle => 'Standard chess from a custom position';
+  String get tfaOpenAppToViewCode => 'Open the two-factor authentication app on your device to view your authentication code and verify your identity.';
 }

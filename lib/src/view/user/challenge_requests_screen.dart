@@ -21,7 +21,7 @@ class const ChallengeRequestsScreen({super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.preferencesNotifyChallenge)),
+      appBar: PlatformAppBar(title: Text(context.l10n.challenges)),
       body: const _Body(),
     );
   }

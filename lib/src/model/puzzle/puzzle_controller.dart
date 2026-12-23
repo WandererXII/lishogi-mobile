@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart' show IterableExtension;
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
+import 'package:lichess_mobile/src/model/common/usi_line.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
@@ -17,10 +17,8 @@ import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_queue_filler.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_session.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:lichess_mobile/src/service/puzzle_service.dart';
-import 'package:lichess_mobile/src/service/sound_service.dart';
 import 'package:logging/logging.dart';
 
 part 'puzzle_controller.freezed.dart';
@@ -36,7 +34,7 @@ final puzzleControllerProvider = NotifierProvider.autoDispose
 class PuzzleController(final PuzzleContext initialContext) extends Notifier<PuzzleState> {
   static final Uri socketUri = Uri(path: '/analysis/socket/v5');
 
-  late Branch _gameTree;
+  late Root _gameTree;
   Timer? _firstMoveTimer;
   Timer? _viewSolutionTimer;
   IList<PuzzleId>? _replayRemaining;
@@ -71,9 +69,9 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
   Future<void> _updateUserRating() async {
     try {
       final data = await _repository.selectBatch(nb: 0);
-      final glicko = data.glicko;
-      if (glicko != null) {
-        state = state.copyWith(glicko: glicko);
+      final userRating = data.userRating;
+      if (userRating != null) {
+        state = state.copyWith(userRating: userRating);
       }
     } catch (e, st) {
       _logger.warning('Failed to update user rating:', e, st);
@@ -81,29 +79,33 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
   }
 
   PuzzleState _loadNewContext(PuzzleContext context) {
-    final root = Root.fromPgnMoves(context.puzzle.game.pgn);
-    _gameTree = root.nodeAt(root.mainlinePath.penultimate) as Branch;
+    final PuzzleData(:initialSfen, :initialMove) = context.puzzle.puzzle;
+    _gameTree = Root.fromMoves(positionFromSfen(initialSfen), [?initialMove]);
 
     // update puzzles that are remaining in replay
     _replayRemaining = context.replayRemaining;
 
-    // play first move after 1 second
-    _firstMoveTimer = Timer(const Duration(seconds: 1), () {
-      _setPath(state.initialPath, firstMove: true);
-    });
+    final initialPath = _gameTree.mainlinePath;
+    final hasInitialMove = !initialPath.isEmpty;
 
-    final initialPath = UciPath.fromId(_gameTree.children.first.id);
+    _firstMoveTimer?.cancel();
+    if (hasInitialMove) {
+      // play first move after 1 second
+      _firstMoveTimer = Timer(const Duration(seconds: 1), () {
+        _setPath(state.initialPath, firstMove: true);
+      });
+    }
 
     return PuzzleState(
       puzzle: context.puzzle,
-      glicko: context.glicko,
-      mode: PuzzleMode.load,
+      userRating: context.userRating,
+      mode: hasInitialMove ? PuzzleMode.load : PuzzleMode.play,
       root: _gameTree.view,
       initialPosition: _gameTree.position,
       initialPath: initialPath,
-      currentPath: UciPath.empty,
+      currentPath: UsiPath.empty,
       node: _gameTree.view,
-      pov: _gameTree.nodeAt(initialPath).position.ply.isEven ? Side.white : Side.black,
+      pov: _gameTree.nodeAt(initialPath).position.turn,
       hintShown: false,
       resultSent: false,
       isChangingDifficulty: false,
@@ -111,11 +113,11 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
     );
   }
 
-  Future<void> onUserMove(Move move) async {
+  Future<void> onUserMove(MoveOrDrop move) async {
     _addMove(move);
 
     if (state.mode == PuzzleMode.play) {
-      state = state.copyWith(hintSquare: null);
+      state = state.copyWith(hint: null);
       final nodeList = _gameTree.branchesOn(state.currentPath).toList();
       final movesToTest = nodeList.sublist(state.initialPath.size);
 
@@ -125,16 +127,17 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       if (isGoodMove) {
         state = state.copyWith(feedback: .good, solutionPath: state.currentPath);
 
-        final nextUci = state.puzzle.puzzle.solution.getOrNull(movesToTest.length);
+        final nextUsi = state.puzzle.puzzle.solution.getOrNull(movesToTest.length);
         // checkmate is always a win
-        if (movesToTest.last.sanMove.isCheckmate) {
+        if (isPuzzleWin(movesToTest.last.position)) {
           _completePuzzle();
         }
         // another puzzle move: let's continue
-        else if (nextUci != null) {
+        else if (nextUsi != null) {
           final correctPath = state.currentPath;
           await Future<void>.delayed(const Duration(milliseconds: 500));
-          final (nextPath, _) = _gameTree.addMoveAt(correctPath, Move.parse(nextUci)!);
+          if (!ref.mounted) return;
+          final (nextPath, _) = _gameTree.addMoveAt(correctPath, MoveOrDrop.parse(nextUsi)!);
           if (nextPath != null) {
             _setPath(nextPath, isNavigating: true);
           }
@@ -146,13 +149,12 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       } else {
         state = state.copyWith(feedback: .bad, failedPath: state.currentPath);
         _onFailOrWin(PuzzleResult.lose);
-        if (initialContext.isPuzzleStreak != true) {
-          final wrongPath = state.currentPath;
-          await Future<void>.delayed(const Duration(milliseconds: 500));
-          _gameTree.deleteAt(wrongPath);
-          state = state.copyWith(failedPath: null);
-          _setPath(wrongPath.penultimate);
-        }
+        final wrongPath = state.currentPath;
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        if (!ref.mounted) return;
+        _gameTree.deleteAt(wrongPath);
+        state = state.copyWith(failedPath: null);
+        _setPath(wrongPath.penultimate);
       }
     }
   }
@@ -172,7 +174,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
 
     _mergeSolution();
 
-    state = state.copyWith(root: _gameTree.view, node: _gameTree.branchAt(state.currentPath).view);
+    state = state.copyWith(root: _gameTree.view, node: _gameTree.nodeAt(state.currentPath).view);
 
     _onFailOrWin(PuzzleResult.lose);
 
@@ -188,16 +190,24 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
   }
 
   void toggleHint() {
-    if (state.hintSquare == null && state._nextSolutionMove != null) {
-      state = state.copyWith(hintShown: true, hintSquare: state._nextSolutionMove!.from);
+    if (state.hint == null && state._nextSolutionMove != null) {
+      state = state.copyWith(hintShown: true, hint: state._nextSolutionMove);
     } else {
-      state = state.copyWith(hintSquare: null);
+      state = state.copyWith(hint: null);
     }
   }
 
-  void skipMove() {
-    if (initialContext.isPuzzleStreak == true && state._nextSolutionMove != null) {
-      onUserMove(state._nextSolutionMove!);
+  /// Says whether the user liked the puzzle. Throws if the server does not take the vote.
+  Future<void> vote({required bool isUp}) async {
+    final previous = state.vote;
+    if (!state.canVote || previous == isUp) return;
+    final id = state.puzzle.puzzle.id;
+    state = state.copyWith(vote: isUp);
+    try {
+      await _repository.vote(id, isUp: isUp);
+    } catch (_) {
+      if (ref.mounted && state.puzzle.puzzle.id == id) state = state.copyWith(vote: previous);
+      rethrow;
     }
   }
 
@@ -220,8 +230,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
     // the configured count.
     final nextPuzzle = await nextPuzzleFuture;
 
-    // Difficulty invalidates the queue, so resetBatch only refetched one batch
-    // (capped at 50 by the server). Top the queue back up to the configured
+    // Difficulty invalidates the queue, so resetBatch only refetched one batch. Top the queue back up to the configured
     // count in the background, matching the settings-change behaviour.
     if (ref.mounted) {
       unawaited(
@@ -273,124 +282,94 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
 
     state = state.copyWith(result: result, resultSent: true);
 
-    if (initialContext.isPuzzleStreak == true) {
-      // one fail and streak is over
-      if (result == PuzzleResult.lose) {
-        ref.read(soundServiceProvider).play(.error);
-        await Future<void>.delayed(const Duration(milliseconds: 500));
-        _setPath(state.currentPath.penultimate);
-        _mergeSolution();
-        state = state.copyWith(
-          mode: PuzzleMode.view,
-          root: _gameTree.view,
-          node: _gameTree.branchAt(state.currentPath).view,
-        );
-      }
+    ref
+        .read(
+          puzzleSessionProvider((userId: initialContext.userId, angle: initialContext.angle))
+              .notifier,
+        )
+        .addAttempt(state.puzzle.puzzle.id, win: result == PuzzleResult.win);
+
+    // The server has no result of such a puzzle, so it takes no vote either.
+    final isCasual =
+        initialContext.casual == true && state.puzzle.puzzle.id == initialContext.puzzle.puzzle.id;
+    final PuzzleContext? next;
+    if (initialContext.replayRemaining != null) {
+      final service = await _service;
+      await service.solve(
+        userId: initialContext.userId,
+        angle: initialContext.angle,
+        puzzle: state.puzzle,
+        solution: PuzzleSolution(
+          id: state.puzzle.puzzle.id,
+          win: state.result == PuzzleResult.win,
+          rated:
+              initialContext.userId != null &&
+              !state.hintShown &&
+              ref.read(puzzlePreferencesProvider).rated,
+        ),
+      );
+      next = await _nextReplayPuzzle();
     } else {
+      final service = await _service;
+      next = isCasual
+          ? await service.nextPuzzle(userId: initialContext.userId, angle: initialContext.angle)
+          : await service.solve(
+              userId: initialContext.userId,
+              angle: initialContext.angle,
+              puzzle: state.puzzle,
+              solution: PuzzleSolution(
+                id: state.puzzle.puzzle.id,
+                win: state.result == PuzzleResult.win,
+                rated:
+                    initialContext.userId != null &&
+                    !state.hintShown &&
+                    ref.read(puzzlePreferencesProvider).rated,
+              ),
+            );
+    }
+
+    ref.invalidate(puzzleRecentActivityProvider);
+
+    if (!ref.mounted) return;
+
+    state = state.copyWith(nextContext: next, canVote: initialContext.userId != null && !isCasual);
+
+    final rounds = next?.rounds;
+    if (rounds != null) {
       ref
           .read(
             puzzleSessionProvider((userId: initialContext.userId, angle: initialContext.angle))
                 .notifier,
           )
-          .addAttempt(state.puzzle.puzzle.id, win: result == PuzzleResult.win);
+          .setRatingDiffs(rounds);
+    }
 
-      final currentPuzzle = state.puzzle.puzzle;
-      final PuzzleContext? next;
-      if (initialContext.replayRemaining != null) {
-        final service = await _service;
-        await service.solve(
-          userId: initialContext.userId,
-          angle: initialContext.angle,
-          puzzle: state.puzzle,
-          solution: PuzzleSolution(
-            id: state.puzzle.puzzle.id,
-            win: state.result == PuzzleResult.win,
-            rated:
-                initialContext.userId != null &&
-                !state.hintShown &&
-                ref.read(puzzlePreferencesProvider).rated,
-          ),
-        );
-        next = await _nextReplayPuzzle();
-      } else {
-        final service = await _service;
-        next = currentPuzzle.id == initialContext.puzzle.puzzle.id && initialContext.casual == true
-            ? await service.nextPuzzle(userId: initialContext.userId, angle: initialContext.angle)
-            : await service.solve(
-                userId: initialContext.userId,
-                angle: initialContext.angle,
-                puzzle: state.puzzle,
-                solution: PuzzleSolution(
-                  id: state.puzzle.puzzle.id,
-                  win: state.result == PuzzleResult.win,
-                  rated:
-                      initialContext.userId != null &&
-                      !state.hintShown &&
-                      ref.read(puzzlePreferencesProvider).rated,
-                ),
-              );
-      }
-
-      ref.invalidate(puzzleRecentActivityProvider);
-
-      if (!ref.mounted) return;
-
-      state = state.copyWith(nextContext: next);
-
-      final rounds = next?.rounds;
-      if (rounds != null) {
-        ref
-            .read(
-              puzzleSessionProvider((userId: initialContext.userId, angle: initialContext.angle))
-                  .notifier,
-            )
-            .setRatingDiffs(rounds);
-      }
-
-      if (next != null &&
-          result == PuzzleResult.win &&
-          ref.read(puzzlePreferencesProvider).autoNext) {
-        onLoadPuzzle(next);
-      }
+    if (next != null &&
+        result == PuzzleResult.win &&
+        ref.read(puzzlePreferencesProvider).autoNext) {
+      onLoadPuzzle(next);
     }
   }
 
-  void _setPath(UciPath path, {bool isNavigating = false, bool firstMove = false}) {
-    final newNode = _gameTree.branchAt(path).view;
-    final sanMove = newNode.sanMove;
+  void _setPath(UsiPath path, {bool isNavigating = false, bool firstMove = false}) {
+    final newNode = _gameTree.nodeAt(path).view;
+    final playedMove = newNode.playedMove;
     if (isNavigating) {
-      ref.read(moveFeedbackServiceProvider).replayedMove(sanMove);
-    } else if (path.size > state.currentPath.size) {
-      ref.read(moveFeedbackServiceProvider).playedMove(sanMove);
+      ref.read(moveFeedbackServiceProvider).replayedMove(playedMove);
+    } else if (playedMove != null && path.size > state.currentPath.size) {
+      ref.read(moveFeedbackServiceProvider).playedMove(playedMove);
     }
     state = state.copyWith(
       mode: firstMove ? PuzzleMode.play : state.mode,
       currentPath: path,
       root: _gameTree.view,
       node: newNode,
-      lastMove: sanMove.move,
+      lastMove: playedMove?.move,
       shouldBlinkNextArrow: false,
     );
   }
 
-  String makePgn() {
-    final initPosition = _gameTree.nodeAt(state.initialPath).position;
-    var currentPosition = initPosition;
-    final pgnMoves = state.puzzle.puzzle.solution.fold<List<String>>([], (List<String> acc, move) {
-      final moveObj = Move.parse(move);
-      if (moveObj != null) {
-        final String san;
-        (currentPosition, san) = currentPosition.makeSan(moveObj);
-        return acc..add(san);
-      }
-      return acc;
-    });
-    final pgn =
-        '[FEN "${initPosition.fen}"][Site "${lichessUri('/training/${state.puzzle.puzzle.id}')}"]${pgnMoves.join(' ')}';
-    return pgn;
-  }
-
-  void _addMove(Move move) {
+  void _addMove(MoveOrDrop move) {
     final (newPath, _) = _gameTree.addMoveAt(
       state.currentPath,
       move,
@@ -402,21 +381,11 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
   }
 
   void _mergeSolution() {
-    final initialNode = _gameTree.nodeAt(state.initialPath);
-    final (_, newNodes) = state.puzzle.puzzle.solution.foldIndexed(
-      (initialNode.position, IList<Branch>(const [])),
-      (index, previous, uci) {
-        final moveObj = Move.parse(uci)!;
-        final (pos, nodes) = previous;
-        final normalizedMove = pos.normalizeMove(moveObj);
-        final (newPos, newSan) = pos.makeSan(normalizedMove);
-        return (
-          newPos,
-          nodes.add(Branch(position: newPos, sanMove: SanMove(newSan, normalizedMove))),
-        );
-      },
+    final solutionPath = _gameTree.addMovesAt(
+      state.initialPath,
+      state.puzzle.puzzle.solution.map((usi) => MoveOrDrop.parse(usi)!),
+      prepend: true,
     );
-    final solutionPath = _gameTree.addNodesAt(state.initialPath, newNodes, prepend: true);
     if (solutionPath != null) state = state.copyWith(solutionPath: solutionPath);
   }
 }
@@ -442,25 +411,33 @@ enum PuzzleFeedback() {
 sealed class const PuzzleState._() with _$PuzzleState {
   const factory({
     required Puzzle puzzle,
-    required PuzzleGlicko? glicko,
+    required PuzzleUserRating? userRating,
     required PuzzleMode mode,
     required Position initialPosition,
-    required UciPath initialPath,
-    required UciPath currentPath,
+    required UsiPath initialPath,
+    required UsiPath currentPath,
     required Side pov,
-    required ViewBranch node,
+    required ViewNode node,
     required ViewNode root,
-    Move? lastMove,
+    MoveOrDrop? lastMove,
     PuzzleResult? result,
     PuzzleFeedback? feedback,
-    @Default(UciPath.empty) UciPath solutionPath,
-    UciPath? failedPath,
+    @Default(UsiPath.empty) UsiPath solutionPath,
+    UsiPath? failedPath,
     required bool hintShown,
-    Square? hintSquare,
+
+    /// The move to play, to show which piece it moves or drops.
+    MoveOrDrop? hint,
     required bool resultSent,
     required bool isChangingDifficulty,
     required bool shouldBlinkNextArrow,
     PuzzleContext? nextContext,
+
+    /// Whether the user can say if they liked the puzzle.
+    @Default(false) bool canVote,
+
+    /// Whether the user liked the puzzle, null if they did not say.
+    bool? vote,
   }) = _PuzzleState;
 
   Position get currentPosition => node.position;
@@ -475,25 +452,31 @@ sealed class const PuzzleState._() with _$PuzzleState {
     return null;
   }
 
-  String get fen => node.position.fen;
+  String get sfen => node.position.sfen;
 
   bool get canGoNext => node.children.isNotEmpty;
 
   bool get canGoBack => currentPath.size > initialPath.penultimate.size;
 
-  NormalMove? get _nextSolutionMove {
-    final uci = puzzle.puzzle.solution.getOrNull(currentPath.size - initialPath.size);
-    return uci == null ? null : NormalMove.fromUci(uci);
+  MoveOrDrop? get _nextSolutionMove {
+    final usi = puzzle.puzzle.solution.getOrNull(currentPath.size - initialPath.size);
+    return usi == null ? null : MoveOrDrop.parse(usi);
   }
 
-  AnalysisOptions makeAnalysisOptions(String Function() makePgn) {
-    return AnalysisOptions.pgn(
-      id: puzzle.puzzle.id,
-      orientation: pov,
-      pgn: makePgn(),
-      isComputerAnalysisAllowed: true,
-      variant: Variant.standard,
-      initialMoveCursor: 0,
-    );
-  }
+  /// The position to solve and the moves of the solution, to share or analyse them.
+  UsiLine get solutionLine => UsiLine(
+    position: puzzle.puzzle.initialMove != null
+        ? initialPosition.playUnchecked(puzzle.puzzle.initialMove!)
+        : initialPosition,
+    moves: [for (final usi in puzzle.puzzle.solution) MoveOrDrop.parse(usi)!],
+  );
+
+  AnalysisOptions get analysisOptions => AnalysisOptions.line(
+    id: puzzle.puzzle.id,
+    orientation: pov,
+    usiLine: solutionLine.toString(),
+    isComputerAnalysisAllowed: true,
+    variant: Variant.standard,
+    initialMoveCursor: 0,
+  );
 }

@@ -1,7 +1,8 @@
 import 'package:collection/collection.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:intl/intl.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_providers.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
@@ -13,6 +14,7 @@ import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_faq.dart';
+import 'package:lichess_mobile/src/view/tournament/tournament_l10n.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:lichess_mobile/src/widgets/haptic_refresh_indicator.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -40,9 +42,9 @@ enum _ViewMode() {
       case _ViewMode.completed:
         return context.l10n.mobileTournamentCompleted;
       case _ViewMode.ongoing:
-        return context.l10n.broadcastOngoing;
+        return context.l10n.mobileOngoing;
       case _ViewMode.upcoming:
-        return context.l10n.broadcastUpcoming;
+        return context.l10n.tourUpcoming;
     }
   }
 }
@@ -83,11 +85,11 @@ class _TournamentListScreenState()
       child: PlatformScaffold(
         plainList: true,
         appBar: PlatformAppBar(
-          title: Text(context.l10n.arenaArenaTournaments),
+          title: Text(context.l10n.tournaments),
           actions: [
             IconButton(
               icon: const Icon(Icons.help_outline),
-              tooltip: context.l10n.tournamentFAQ,
+              tooltip: context.l10n.mobileTournamentFAQ,
               onPressed: () => showTournamentFaqSheet(context),
             ),
           ],
@@ -184,7 +186,6 @@ class _TournamentListBodyState() extends ConsumerState<_TournamentListBody> {
 
     final sortByFrequency = makeComparator((t) => t.meta.freq ?? TournamentFreq.values.first);
     final sortByStartTime = makeComparator((t) => t.startsAt);
-    final sortByPosition = makeComparator((t) => t.position);
 
     // Moves standard variant tournaments to the top.
     final sortStandardBeforeOtherVariants = makeComparator(
@@ -192,7 +193,7 @@ class _TournamentListBodyState() extends ConsumerState<_TournamentListBody> {
     );
 
     // Moves tournaments without a max rating requirement to the top
-    final sortByMaxRating = makeComparator((t) => t.meta.maxRating ?? 0);
+    final sortByMaxRating = makeComparator((t) => t.meta.hasMaxRating ? 1 : 0);
 
     final sortedSystemTours = widget.viewMode == _ViewMode.upcoming
         ?
@@ -200,17 +201,11 @@ class _TournamentListBodyState() extends ConsumerState<_TournamentListBody> {
           systemTours.sorted(
             sortByStartTime
                 .then(sortByFrequency)
-                .then(sortByPosition)
                 .then(sortStandardBeforeOtherVariants)
                 .then(sortByMaxRating),
           )
         : systemTours
-              .sorted(
-                sortStandardBeforeOtherVariants
-                    .then(sortByMaxRating)
-                    .then(sortByPosition)
-                    .then(sortByStartTime),
-              )
+              .sorted(sortStandardBeforeOtherVariants.then(sortByMaxRating).then(sortByStartTime))
               .sortedBy((t) => t.meta.freq ?? TournamentFreq.values.first);
 
     final tournamentListItems = [
@@ -234,7 +229,7 @@ class _TournamentListBodyState() extends ConsumerState<_TournamentListBody> {
 }
 
 Color? _iconColor(LightTournament tournament) {
-  return tournament.meta.maxRating != null
+  return tournament.meta.hasMaxRating
       ? LichessColors.purple
       : switch (tournament.meta.freq) {
           TournamentFreq.hourly => LichessColors.green,
@@ -252,14 +247,16 @@ class const _TournamentListItem({required final LightTournament tournament})
       leading: Icon(tournament.meta.perf.icon, color: _iconColor(tournament)),
       title: Text(tournament.meta.fullName, overflow: TextOverflow.ellipsis, maxLines: 2),
       subtitle: Text(
-        '${tournament.meta.timeIncrement.display} ${tournament.meta.rated ? context.l10n.rated : context.l10n.broadcastUnrated} • ${context.l10n.nbMinutes(tournament.meta.duration.inMinutes)}',
+        '${tournament.meta.timeControlLabel(context.l10n)} ${tournament.meta.rated ? context.l10n.rated : context.l10n.casual} • ${tournament.meta.durationLabel(context.l10n)}',
       ),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.end,
         children: [
           Text(
-            formatTimeOfDay(context, tournament.startsAt),
+            DateUtils.isSameDay(tournament.startsAt, DateTime.now())
+                ? formatTimeOfDay(context, tournament.startsAt)
+                : DateFormat.MMMd().format(tournament.startsAt),
             style: const TextStyle(fontSize: 14, fontFeatures: [FontFeature.tabularFigures()]),
           ),
           Text.rich(

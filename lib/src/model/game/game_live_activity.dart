@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
@@ -21,10 +21,10 @@ part 'game_live_activity.freezed.dart';
 sealed class const GameLiveActivityPlayer._() with _$GameLiveActivityPlayer {
   const factory({required String name, String? title, int? rating}) = _GameLiveActivityPlayer;
 
-  factory fromPlayer(Player player, {required bool showRatings}) => GameLiveActivityPlayer(
+  factory fromPlayer(Player player) => GameLiveActivityPlayer(
     name: player.user?.name ?? player.name ?? 'Anonymous',
     title: player.user?.title,
-    rating: showRatings ? player.rating : null,
+    rating: player.rating,
   );
 
   Map<String, Object?> toJson() => {'name': name, 'title': title, 'rating': rating};
@@ -38,42 +38,37 @@ sealed class const GameLiveActivityAttributes._() with _$GameLiveActivityAttribu
   const factory({
     required GameFullId gameFullId,
     required Side myColor,
-    required GameLiveActivityPlayer white,
-    required GameLiveActivityPlayer black,
+    required GameLiveActivityPlayer sente,
+    required GameLiveActivityPlayer gote,
   }) = _GameLiveActivityAttributes;
 
   /// Whether [game] gets a Live Activity: a real-time game, with a clock, that the user plays
   /// against a human.
   static bool isEligible(PlayableGame game) =>
-      game.youAre != null &&
-      game.playable &&
-      game.clock != null &&
-      game.meta.speed != Speed.correspondence &&
-      !game.hasAI;
+      game.youAre != null && game.playable && game.clock != null && !game.hasAI;
 
   /// The attributes of [game], which must be [isEligible].
   factory fromGame(GameFullId gameFullId, PlayableGame game) {
-    final showRatings = game.prefs?.showRatings ?? true;
     return GameLiveActivityAttributes(
       gameFullId: gameFullId,
       myColor: game.youAre!,
-      white: .fromPlayer(game.white, showRatings: showRatings),
-      black: .fromPlayer(game.black, showRatings: showRatings),
+      sente: .fromPlayer(game.sente),
+      gote: .fromPlayer(game.gote),
     );
   }
 
   Map<String, Object?> toJson() => {
     'gameFullId': gameFullId.value,
     'myColor': myColor.name,
-    'white': white.toJson(),
-    'black': black.toJson(),
+    'sente': sente.toJson(),
+    'gote': gote.toJson(),
   };
 }
 
 /// The result of a finished game, shown on the Live Activity.
 enum GameLiveActivityResult() {
-  whiteWins,
-  blackWins,
+  senteWins,
+  goteWins,
   draw,
   aborted,
 }
@@ -84,24 +79,26 @@ enum GameLiveActivityResult() {
 @freezed
 sealed class const GameLiveActivityState._() with _$GameLiveActivityState {
   const factory({
-    /// The board part of the FEN, see [boardFen].
-    required String fen,
+    /// The SFEN of the board only.
+    required String sfen,
     String? lastMove,
-    String? lastSan,
+
+    /// The last move, in the notation the user prefers.
+    String? lastMoveText,
     required Side turn,
 
-    /// Remaining time as of [clockAt].
-    required Duration whiteClock,
-    required Duration blackClock,
+    /// Remaining time as of [clockAt], that of the current period in byoyomi.
+    required Duration senteClock,
+    required Duration goteClock,
     required DateTime clockAt,
 
     /// Whether the clock of [turn] is running.
     required bool clockRunning,
 
-    /// Whether lila's claim-victory rule can apply if the player leaves the game.
+    /// Whether the server's claim-victory rule can apply if the player leaves the game.
     required bool claimable,
 
-    /// How long after lila counts the player as gone to warn them that they left the game, see
+    /// How long after the server counts the player as gone to warn them that they left the game, see
     /// [leftWarningDelayOf].
     Duration? leftWarningDelay,
 
@@ -112,18 +109,22 @@ sealed class const GameLiveActivityState._() with _$GameLiveActivityState {
   /// The state of [game], with the clock times read from the game's live clock at [now].
   factory fromGame(
     PlayableGame game, {
-    required Duration whiteClock,
-    required Duration blackClock,
+    required Duration senteClock,
+    required Duration goteClock,
     required DateTime now,
+    required MoveNotation notation,
   }) {
     final lastPosition = game.lastPosition;
     return GameLiveActivityState(
-      fen: boardFen(lastPosition),
-      lastMove: game.lastMove?.uci,
-      lastSan: game.steps.last.sanMove?.san,
+      sfen: makeBoardSfen(lastPosition.rule, lastPosition.board),
+      lastMove: game.lastMove?.usi,
+      lastMoveText: switch (game.lastMove) {
+        final move? => moveText(notation, game.steps[game.steps.length - 2].position, move),
+        null => null,
+      },
       turn: lastPosition.turn,
-      whiteClock: whiteClock,
-      blackClock: blackClock,
+      senteClock: senteClock,
+      goteClock: goteClock,
       clockAt: now,
       // Same rule as the game clock, see [PlayableGame.activeClockSide].
       clockRunning: game.playable && game.clock != null && game.activeClockSide != null,
@@ -138,95 +139,54 @@ sealed class const GameLiveActivityState._() with _$GameLiveActivityState {
     if (game.playable) return null;
     if (game.aborted) return .aborted;
     return switch (game.winner) {
-      .white => .whiteWins,
-      .black => .blackWins,
+      .sente => .senteWins,
+      .gote => .goteWins,
       null => .draw,
     };
   }
 
-  /// Whether lila would let the opponent claim victory if the user left [game] now.
-  ///
-  /// Mirrors lila's `Game.forceResignableNow`: a clock game against a human, both players have
-  /// moved, not in a Swiss tournament, and no `noClaimWin` rule.
+  /// Whether the server would let the opponent claim victory if the user left [game] now, see
+  /// `Game.forceResignable` in lishogi.
   static bool isClaimable(PlayableGame game) =>
-      game.playable &&
+      game.resignable &&
       game.clock != null &&
       !game.hasAI &&
-      game.steps.length > 2 &&
-      game.source != GameSource.swiss &&
-      !(game.meta.rules?.contains(GameRule.noClaimWin) ?? false);
+      game.source != GameSource.friend &&
+      _estimatedDuration(game) < _verySlowGame;
 
-  /// How long after lila counts the user as gone from [game] to warn them that they left it: half
-  /// the [claimGrace], so that the warning still comes before the claim if the grace is halved
-  /// meanwhile (e.g. the opponent captures a piece).
+  /// How long after the server counts the user as gone from [game] to warn them that they left it:
+  /// half the [claimGrace], so that the warning comes before the claim.
   ///
-  /// Null to warn as soon as the app stops running: when no claim is possible, and in bullet and
-  /// blitz, where the grace is too short to wait for.
-  static Duration? leftWarningDelayOf(PlayableGame game) {
-    if (!isClaimable(game)) return null;
-    return switch (game.meta.speed) {
-      .rapid || .classical => claimGrace(game) ~/ 2,
-      _ => null,
-    };
-  }
+  /// Null to warn as soon as the app stops running: when no claim is possible, and in the fast
+  /// games, where the grace is too short to wait for.
+  static Duration? leftWarningDelayOf(PlayableGame game) =>
+      isClaimable(game) && _estimatedDuration(game) >= _slowGame ? claimGrace(game) ~/ 2 : null;
 
-  /// How long lila waits, once it counts the user as gone from [game], before letting the opponent
-  /// claim victory.
-  ///
-  /// Mirrors lila's `RoundSocket.povDisconnectTimeout`: 30 s times a speed factor, halved if the
-  /// user is down 4 points of material or more, halved again if they are anonymous, and at least
-  /// 10 s. lila also weighs it by a `goneWeight` that is lower for rage-sitters and isn't exposed.
+  /// How long the server waits, once it counts the user as gone from [game], before letting the
+  /// opponent claim victory, see `RoundSocket.povDisconnectTimeout` in lishogi.
   static Duration claimGrace(PlayableGame game) {
-    final speedFactor = switch (game.meta.speed) {
-      .classical => 10,
-      .rapid => 4,
-      .blitz => 2,
-      _ => 1,
-    };
-    final imbalance = materialImbalance(game.lastPosition.board);
-    final isDownMaterial = switch (game.meta.variant) {
-      .antichess || .crazyhouse || .horde => false,
-      _ => game.youAre == Side.white ? imbalance <= -4 : imbalance >= 4,
-    };
-    final isAnonymous = game.me?.user == null;
-    final divisor = (isDownMaterial ? 2 : 1) * (isAnonymous ? 2 : 1);
-    final grace = const Duration(seconds: 30) * speedFactor ~/ divisor;
-    return grace < const Duration(seconds: 10) ? const Duration(seconds: 10) : grace;
+    final estimate = _estimatedDuration(game);
+    final factor = estimate >= _verySlowGame
+        ? 3
+        : estimate >= _slowGame
+        ? 2
+        : 1;
+    return const Duration(seconds: 40) * factor ~/ (game.me?.user != null ? 1 : 2);
   }
 
-  /// White's material minus black's, in pawns, as lila counts it: pawn 1, knight and bishop 3, rook
-  /// 5, queen 9.
-  static int materialImbalance(Board board) {
-    int material(Side side) => board
-        .materialCount(side)
-        .entries
-        .fold(
-          0,
-          (sum, entry) =>
-              sum +
-              entry.value *
-                  switch (entry.key) {
-                    .pawn => 1,
-                    .knight || .bishop => 3,
-                    .rook => 5,
-                    .queen => 9,
-                    .king => 0,
-                  },
-        );
-    return material(.white) - material(.black);
-  }
+  static const _slowGame = Duration(minutes: 10);
+  static const _verySlowGame = Duration(minutes: 25);
 
-  /// The board part of [position]'s FEN, without crazyhouse pockets or promoted-piece markers,
-  /// which the widget's board view doesn't parse.
-  static String boardFen(Position position) => position.board.fen.replaceAll('~', '');
+  static Duration _estimatedDuration(PlayableGame game) =>
+      game.meta.estimatedDuration ?? Duration.zero;
 
   Map<String, Object?> toJson() => {
-    'fen': fen,
+    'sfen': sfen,
     'lastMove': lastMove,
-    'lastSan': lastSan,
+    'lastMoveText': lastMoveText,
     'turn': turn.name,
-    'whiteClock': whiteClock.inMilliseconds,
-    'blackClock': blackClock.inMilliseconds,
+    'senteClock': senteClock.inMilliseconds,
+    'goteClock': goteClock.inMilliseconds,
     'clockAt': clockAt.millisecondsSinceEpoch.toDouble(),
     'clockRunning': clockRunning,
     'claimable': claimable,

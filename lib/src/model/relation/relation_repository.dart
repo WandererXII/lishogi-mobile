@@ -1,5 +1,6 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/relation/following_user.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
@@ -13,14 +14,16 @@ final relationRepositoryProvider = Provider<RelationRepository>((ref) {
 
 /// The list of users that the current user is following.
 final followingProvider = FutureProvider.autoDispose<IList<User>>((ref) {
-  return ref.read(relationRepositoryProvider).getAllFollowing();
+  final userId = ref.watch(authControllerProvider.select((authUser) => authUser?.user.id));
+  if (userId == null) return const IListConst([]);
+  return ref.read(relationRepositoryProvider).getAllFollowing(userId);
 });
 
 class const RelationRepository(final LichessClient client, final Aggregator aggregator) {
-  /// Fetches the list of users that the current user is following.
-  Future<IList<User>> getAllFollowing() {
+  /// Fetches the list of users that [userId] is following.
+  Future<IList<User>> getAllFollowing(UserId userId) {
     return client.readNdJsonList(
-      Uri(path: '/api/rel/following'),
+      Uri(path: '/api/user/$userId/following'),
       headers: {'Accept': 'application/x-ndjson'},
       mapper: User.fromServerJson,
     );
@@ -38,27 +41,27 @@ class const RelationRepository(final LichessClient client, final Aggregator aggr
   }
 
   Future<void> follow(UserId userId) async {
-    final uri = Uri(path: '/api/rel/follow/$userId');
+    final uri = Uri(path: '/rel/follow/$userId');
     await client.postRead(uri);
   }
 
   Future<void> unfollow(UserId userId) async {
-    final uri = Uri(path: '/api/rel/unfollow/$userId');
+    final uri = Uri(path: '/rel/unfollow/$userId');
     await client.postRead(uri);
   }
 
   Future<void> block(UserId userId) async {
-    final uri = Uri(path: '/api/rel/block/$userId');
+    final uri = Uri(path: '/rel/block/$userId');
     await client.postRead(uri);
   }
 
   Future<void> unblock(UserId userId) async {
-    final uri = Uri(path: '/api/rel/unblock/$userId');
+    final uri = Uri(path: '/rel/unblock/$userId');
     await client.postRead(uri);
   }
 
   Future<void> deleteThread(UserId userId) async {
-    final uri = Uri(path: '/inbox/$userId/delete');
-    await client.postRead(uri);
+    final uri = Uri(path: '/inbox/$userId');
+    await client.deleteRead(uri);
   }
 }

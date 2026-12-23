@@ -1,13 +1,14 @@
+import 'dart:math' as math;
+
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
-import 'package:lichess_mobile/src/model/puzzle/streak_storage.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/service/puzzle_service.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
@@ -23,7 +24,6 @@ import 'package:lichess_mobile/src/view/puzzle/puzzle_history_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_themes_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/storm_screen.dart';
-import 'package:lichess_mobile/src/view/puzzle/streak_screen.dart';
 import 'package:lichess_mobile/src/widgets/board_preview.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -82,19 +82,20 @@ class const _PuzzleTabScaffold({required final Widget body}) extends ConsumerWid
   }
 }
 
-class const _MaterialTabBody(final IList<PuzzleAngle> savedAngles) extends ConsumerStatefulWidget {
+class const _MaterialTabBody(final IList<PuzzleThemeKey> savedAngles)
+    extends ConsumerStatefulWidget {
   @override
   ConsumerState<_MaterialTabBody> createState() => _MaterialTabBodyState();
 }
 
 class _MaterialTabBodyState() extends ConsumerState<_MaterialTabBody> {
   final GlobalKey<AnimatedListState> _listKey = GlobalKey<AnimatedListState>();
-  late AnimatedListModel<PuzzleAngle> _angles;
+  late AnimatedListModel<PuzzleThemeKey> _angles;
 
   @override
   void initState() {
     super.initState();
-    _angles = AnimatedListModel<PuzzleAngle>(
+    _angles = AnimatedListModel<PuzzleThemeKey>(
       listKey: _listKey,
       removedItemBuilder: _buildMainListRemovedItem,
       initialItems: widget.savedAngles,
@@ -167,7 +168,7 @@ Widget _buildMainListItem(
   BuildContext context,
   int index,
   Animation<double> animation,
-  PuzzleAngle Function(int index) getAngle,
+  PuzzleThemeKey Function(int index) getAngle,
 ) {
   switch (index) {
     case 0:
@@ -181,11 +182,10 @@ Widget _buildMainListItem(
       return const DailyPuzzle();
     case 3:
       return PuzzleAnglePreview(
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         onTap: () {
-          Navigator.of(
-            context,
-          ).pushHidingTabBar(PuzzleScreen.buildRoute(angle: const PuzzleTheme(PuzzleThemeKey.mix)));
+          Navigator.of(context)
+              .pushHidingTabBar(PuzzleScreen.buildRoute(angle: PuzzleThemeKey.mix));
         },
       );
     default:
@@ -200,7 +200,7 @@ Widget _buildMainListItem(
 }
 
 Widget _buildMainListRemovedItem(
-  PuzzleAngle angle,
+  PuzzleThemeKey angle,
   BuildContext context,
   Animation<double> animation,
 ) {
@@ -214,7 +214,6 @@ class const _PuzzleMenuListTile({
   required final IconData icon,
   required final String title,
   required final String subtitle,
-  final String? badgeLabel,
   final VoidCallback? onTap,
   final bool enabled = true,
 }) extends StatelessWidget {
@@ -222,17 +221,7 @@ class const _PuzzleMenuListTile({
   Widget build(BuildContext context) {
     return ListTile(
       enabled: enabled,
-      leading: Badge(
-        backgroundColor: ColorScheme.of(context).secondary,
-        textStyle: TextStyle(
-          color: ColorScheme.of(context).onSecondary,
-          fontSize: 11,
-          fontWeight: FontWeight.bold,
-        ),
-        isLabelVisible: badgeLabel != null,
-        label: (badgeLabel != null) ? Text(badgeLabel!) : null,
-        child: Icon(icon, color: ColorScheme.of(context).primary),
-      ),
+      leading: Icon(icon, color: ColorScheme.of(context).primary),
       title: Text(title, style: Styles.mainListTileTitle),
       subtitle: Text(subtitle, maxLines: 3),
       trailing: Theme.of(context).platform == TargetPlatform.iOS
@@ -262,27 +251,8 @@ class const _PuzzleMenu() extends ConsumerWidget {
         ),
         _PuzzleMenuListTile(
           enabled: isOnline,
-          icon: LichessIcons.streak,
-          title: 'Puzzle Streak',
-          badgeLabel: switch (ref.watch(savedStreakScoreProvider)) {
-            AsyncData(:final value?) => value.toString(),
-            _ => null,
-          },
-          subtitle:
-              context.l10n.puzzleStreakDescription.characters
-                  .takeWhile((c) => c != '.')
-                  .toString() +
-              (context.l10n.puzzleStreakDescription.contains('.') ? '.' : ''),
-          onTap: isOnline
-              ? () {
-                  Navigator.of(context).pushHidingTabBar(StreakScreen.buildRoute());
-                }
-              : null,
-        ),
-        _PuzzleMenuListTile(
-          enabled: isOnline,
           icon: LichessIcons.storm,
-          title: 'Puzzle Storm',
+          title: 'Tsume Storm',
           subtitle: context.l10n.mobilePuzzleStormSubtitle,
           onTap: isOnline
               ? () {
@@ -294,7 +264,7 @@ class const _PuzzleMenu() extends ConsumerWidget {
           _PuzzleMenuListTile(
             icon: Icons.assessment_outlined,
             title: context.l10n.puzzlePuzzleDashboard,
-            subtitle: context.l10n.puzzlePuzzleDashboardDescription,
+            subtitle: context.l10n.puzzlePuzzleDashboardSubtitle,
             enabled: isOnline,
             onTap: isOnline
                 ? () => Navigator.of(context).push(PuzzleDashboardScreen.buildRoute())
@@ -332,7 +302,7 @@ class const PuzzleHistoryWidget({final bool showHeader = true}) extends Consumer
               Center(
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 16.0, horizontal: 8.0),
-                  child: Text(context.l10n.puzzleNoPuzzlesToShow),
+                  child: Text(context.l10n.mobilePuzzleNoPuzzlesToShow),
                 ),
               ),
             ],
@@ -389,7 +359,7 @@ class const DailyPuzzle({super.key}) extends ConsumerWidget {
         final preview = PuzzlePreview.fromPuzzle(data);
         return SmallBoardPreview(
           orientation: preview.orientation,
-          fen: preview.initialFen,
+          sfen: preview.initialSfen,
           lastMove: preview.initialMove,
           description: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -415,9 +385,9 @@ class const DailyPuzzle({super.key}) extends ConsumerWidget {
                   const SizedBox(width: 8),
                   Expanded(
                     child: Text(
-                      data.puzzle.sideToMove == Side.white
-                          ? context.l10n.whitePlays
-                          : context.l10n.blackPlays,
+                      context.l10n.xPlays(
+                        context.l10n.sideName(PuzzlePreview.fromPuzzle(data).orientation),
+                      ),
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: textShade(context, 0.8)),
                     ),
@@ -428,9 +398,8 @@ class const DailyPuzzle({super.key}) extends ConsumerWidget {
           ),
           onTap: () {
             if (!context.mounted) return;
-            Navigator.of(context).pushHidingTabBar(
-              PuzzleScreen.buildRoute(angle: const PuzzleTheme(PuzzleThemeKey.mix), puzzle: data),
-            );
+            Navigator.of(context)
+                .pushHidingTabBar(PuzzleScreen.buildRoute(angle: PuzzleThemeKey.mix, puzzle: data));
           },
         );
       },
@@ -453,14 +422,13 @@ class const DailyPuzzle({super.key}) extends ConsumerWidget {
 
 /// A widget that displays a preview of a puzzle angle batch.
 class const PuzzleAnglePreview({
-  required final PuzzleAngle angle,
+  required final PuzzleThemeKey angle,
   final VoidCallback? onTap,
   super.key,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final puzzle = ref.watch(nextPuzzlePreviewProvider(angle));
-    final flatOpenings = ref.watch(flatOpeningsListProvider);
     final isOnline = ref.watch(isDeviceOnlineProvider);
     // Only useful offline: online the queue is refilled as puzzles are solved, so the number of
     // puzzles left says nothing about what the user can still do.
@@ -476,7 +444,7 @@ class const PuzzleAnglePreview({
           : SwipeActions(
               allowsFullSwipe: false,
               endActions: [
-                if (angle != const PuzzleTheme(PuzzleThemeKey.mix))
+                if (angle != PuzzleThemeKey.mix)
                   SwipeAction(
                     icon: Icons.delete,
                     onPressed: () async {
@@ -495,63 +463,55 @@ class const PuzzleAnglePreview({
                   ),
               ],
               child: SmallBoardPreview(
-                orientation: preview?.orientation ?? Side.white,
-                fen: preview?.initialFen ?? kEmptyFEN,
+                orientation: preview?.orientation ?? Side.sente,
+                sfen: preview?.initialSfen ?? kEmptySfen,
                 lastMove: preview?.initialMove,
                 description: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: switch (angle) {
-                        PuzzleTheme(:final themeKey) => [
+                    Flexible(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
                           Text(
-                            themeKey.l10n(context.l10n).name,
+                            angle.l10n(context.l10n).name,
                             style: Styles.boardPreviewTitle,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          Text(
-                            themeKey.l10n(context.l10n).description,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
-                              height: 1.2,
-                              fontSize: 12.0,
-                              color: DefaultTextStyle.of(context).style.color
-                                  ?.withValues(alpha: 0.6),
+                          // As many lines as fit between the title and the row below.
+                          Flexible(
+                            child: LayoutBuilder(
+                              builder: (context, constraints) {
+                                const fontSize = 12.0;
+                                const height = 1.2;
+                                final lineHeight =
+                                    MediaQuery.textScalerOf(context).scale(fontSize) * height;
+                                final maxLines = constraints.maxHeight ~/ lineHeight;
+                                if (maxLines == 0) return const SizedBox.shrink();
+                                return Text(
+                                  angle.l10n(context.l10n).description,
+                                  maxLines: math.min(maxLines, 3),
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(
+                                    height: height,
+                                    fontSize: fontSize,
+                                    color: DefaultTextStyle.of(context).style.color
+                                        ?.withValues(alpha: 0.6),
+                                  ),
+                                );
+                              },
                             ),
                           ),
                         ],
-                        PuzzleOpening(key: final openingKey) => [
-                          Text(
-                            flatOpenings.value
-                                    ?.firstWhere(
-                                      (o) => o.key == openingKey,
-                                      orElse: () => (
-                                        key: openingKey,
-                                        name: openingKey.replaceAll('_', ''),
-                                        count: 0,
-                                      ),
-                                    )
-                                    .name ??
-                                openingKey.replaceAll('_', ' '),
-                            style: Styles.boardPreviewTitle,
-                            maxLines: 3,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
-                      },
+                      ),
                     ),
                     Row(
                       children: [
                         Icon(
-                          switch (angle) {
-                            PuzzleTheme(:final themeKey) => themeKey.icon,
-                            PuzzleOpening() => PuzzleIcons.opening,
-                          },
+                          angle.icon,
                           size: 34,
                           color: DefaultTextStyle.of(context).style.color?.withValues(alpha: 0.6),
                         ),
@@ -563,9 +523,11 @@ class const PuzzleAnglePreview({
                               crossAxisAlignment: .start,
                               children: [
                                 Text(
-                                  puzzle.puzzle.sideToMove == Side.white
-                                      ? context.l10n.whitePlays
-                                      : context.l10n.blackPlays,
+                                  context.l10n.xPlays(
+                                    context.l10n.sideName(
+                                      PuzzlePreview.fromPuzzle(puzzle).orientation,
+                                    ),
+                                  ),
                                   style: TextStyle(color: textShade(context, 0.9)),
                                   overflow: TextOverflow.ellipsis,
                                 ),
@@ -587,8 +549,8 @@ class const PuzzleAnglePreview({
                               isOnline
                                   // The queue is only refilled when a puzzle is opened, so an empty
                                   // one online is not a dead end.
-                                  ? 'Tap to fetch new puzzles.'
-                                  : 'No puzzles available, please go online to fetch them.',
+                                  ? context.l10n.mobileFetchPuzzles
+                                  : context.l10n.mobileGoOnlineForPuzzles,
                             ),
                           ),
                       ],

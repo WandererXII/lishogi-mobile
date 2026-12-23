@@ -146,31 +146,7 @@ class _AccountPreferencesScreenState()
               ),
             ),
             ListSection(
-              header: SettingsSectionTitle(context.l10n.preferencesDisplay),
-              hasLeading: false,
-              children: [
-                SettingsListTile(
-                  settingsLabel: Text(context.l10n.preferencesShowPlayerRatings),
-                  settingsValue: data.showRatings.label(context.l10n),
-                  onTap: () => showChoicePicker(
-                    context,
-                    choices: ShowRatings.values,
-                    selectedItem: data.showRatings,
-                    labelBuilder: (t) => Text(t.label(context.l10n)),
-                    onSelectedItemChanged: (ShowRatings? value) {
-                      _setPref(
-                        () => ref
-                            .read(accountPreferencesProvider.notifier)
-                            .setShowRatings(value ?? data.showRatings),
-                      );
-                    },
-                  ),
-                  explanation: context.l10n.preferencesExplainShowPlayerRatings,
-                ),
-              ],
-            ),
-            ListSection(
-              header: SettingsSectionTitle(context.l10n.preferencesPrivacy),
+              header: SettingsSectionTitle(context.l10n.privacy),
               hasLeading: false,
               children: [
                 SwitchSettingTile(
@@ -335,7 +311,7 @@ class _AccountPreferencesScreenState()
           mainAxisSize: .min,
           children: [
             if (ref.watch(accountProvider) case AsyncData(value: final User account)) ...[
-              AccountAvatar(initials: account.initials, flair: account.flair, radius: 14.0),
+              AccountAvatar(initials: account.initials, radius: 14.0),
               const SizedBox(width: 8.0),
             ],
             Flexible(child: Text(context.l10n.mobileAccountPreferences, overflow: .ellipsis)),

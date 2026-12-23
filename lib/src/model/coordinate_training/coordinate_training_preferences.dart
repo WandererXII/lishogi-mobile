@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -86,9 +86,9 @@ enum TrainingMode() {
   String label(AppLocalizations l10n) {
     switch (this) {
       case TrainingMode.findSquare:
-        return l10n.coordinatesFindSquare;
+        return l10n.mobileCoordinatesFindSquare;
       case TrainingMode.nameSquare:
-        return l10n.coordinatesNameSquare;
+        return l10n.mobileCoordinatesNameSquare;
     }
   }
 }
@@ -98,8 +98,8 @@ const int kMaxCoordinateScoresCount = 20;
 @Freezed(fromJson: true, toJson: true)
 sealed class const CoordinateScores._() with _$CoordinateScores {
   const factory({
-    @Default(IListConst<int>([])) @_IntIListConverter() IList<int> white,
-    @Default(IListConst<int>([])) @_IntIListConverter() IList<int> black,
+    @Default(IListConst<int>([])) @_IntIListConverter() IList<int> sente,
+    @Default(IListConst<int>([])) @_IntIListConverter() IList<int> gote,
   }) = _CoordinateScores;
 
   static const defaults = CoordinateScores();
@@ -108,19 +108,19 @@ sealed class const CoordinateScores._() with _$CoordinateScores {
     return _$CoordinateScoresFromJson(json);
   }
 
-  double? get averageWhite => white.isEmpty ? null : white.reduce((a, b) => a + b) / white.length;
+  double? get averageSente => sente.isEmpty ? null : sente.reduce((a, b) => a + b) / sente.length;
 
-  double? get averageBlack => black.isEmpty ? null : black.reduce((a, b) => a + b) / black.length;
+  double? get averageGote => gote.isEmpty ? null : gote.reduce((a, b) => a + b) / gote.length;
 
   CoordinateScores addScore({required Side side, required int score}) {
-    final list = side == Side.white ? white : black;
+    final list = side == Side.sente ? sente : gote;
     final updatedList =
         (list.length >= kMaxCoordinateScoresCount
                 ? list.sublist(list.length - kMaxCoordinateScoresCount + 1)
                 : list)
             .add(score);
 
-    return side == Side.white ? copyWith(white: updatedList) : copyWith(black: updatedList);
+    return side == Side.sente ? copyWith(sente: updatedList) : copyWith(gote: updatedList);
   }
 }
 

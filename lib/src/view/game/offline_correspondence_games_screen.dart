@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/correspondence/correspondence_game_storage.dart';
 import 'package:lichess_mobile/src/model/correspondence/offline_correspondence_game.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
@@ -61,7 +62,7 @@ class const OfflineCorrespondenceGamePreview({
     return SmallBoardPreview(
       orientation: game.orientation,
       lastMove: game.lastMove,
-      fen: game.lastPosition.fen,
+      sfen: game.lastPosition.sfen,
       description: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceAround,

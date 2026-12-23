@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,16 +9,15 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
 import 'package:lichess_mobile/src/model/analysis/server_analysis_mixin.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/node_annotations.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_mixin.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
-import 'package:lichess_mobile/src/model/explorer/opening_explorer_preferences.dart';
-import 'package:lichess_mobile/src/model/explorer/opening_explorer_repository.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
@@ -35,26 +34,20 @@ final Logger _logger = Logger('RetroController');
 
 @freezed
 sealed class const Mistake._() with _$Mistake {
-  const factory({
-    required ViewBranch branch,
-    @Default(IList<UCIMove>.empty()) IList<UCIMove> openingExplorerSolutions,
-  }) = _Mistake;
+  const factory({required ViewBranch branch}) = _Mistake;
 
   ViewBranch get userBranch => branch.children[0];
-  Move get userMove => userBranch.sanMove.move;
+  MoveOrDrop get userMove => userBranch.playedMove.move;
 
   ViewBranch get serverBranch => branch.children[1];
-  Move get serverMove => serverBranch.sanMove.move;
+  MoveOrDrop get serverMove => serverBranch.playedMove.move;
 
   bool isSolution(RetroCurrentNode node) =>
-      node.position == serverBranch.position ||
-      node.position.isCheckmate ||
-      // Any move that was found in the master's database is also considered a solution.
-      openingExplorerSolutions.contains(node.sanMove!.move.uci);
+      node.position == serverBranch.position || node.position.isCheckmate;
 }
 
 /// Depth needed to evaluate alternative solution moves.
-const double _kEvalDepthThreshold = kDebugMode ? 12 : 18;
+const double _kEvalDepthThreshold = 16;
 
 const Duration _kLowerDepthThresholdTime = Duration(seconds: 6);
 
@@ -126,7 +119,7 @@ class RetroController(final RetroOptions options)
         pov: options.initialSide,
         currentNode: RetroCurrentNode.fromNode(_root),
         variant: _game.meta.variant,
-        currentPath: UciPath.empty,
+        currentPath: UsiPath.empty,
         root: _root.view,
         evaluationContext: EvaluationContext(
           id: options.id,
@@ -151,7 +144,7 @@ class RetroController(final RetroOptions options)
       return state.requireValue;
     }
 
-    state = AsyncData(await _computeMistakes(options.initialSide));
+    state = AsyncData(_computeMistakes(options.initialSide));
 
     socketClient.firstConnection.then((_) {
       if (!ref.mounted) return;
@@ -161,67 +154,34 @@ class RetroController(final RetroOptions options)
     return state.requireValue;
   }
 
-  Future<RetroState> _computeMistakes(Side side) async {
-    final mistakes = (await Future.wait(
-      _root.mainline.map((branch) async {
-        if (branch.position.turn != side || branch.children.isEmpty) {
-          return null;
-        }
-
-        final eval = branch.externalEval;
-        final newEval = branch.children.first.externalEval;
-
-        if (eval == null || newEval == null) {
-          return null;
-        }
-
-        final bigEvalSwing =
-            Eval.winningChancesPovDiff(side, eval, newEval).abs() > _kEvalSwingThreshold;
-
-        final lostEasyMate = eval.mate != null && newEval.mate == null && eval.mate!.abs() <= 3;
-
-        final hasSolution = branch.children.length > 1;
-
-        final isMistake = (bigEvalSwing || lostEasyMate) && hasSolution;
-        if (!isMistake) return null;
-
-        var openingExplorerSolutions = const IList<UCIMove>.empty();
-        final middlegame = _game.meta.division?.middlegame;
-        if (middlegame == null || branch.position.ply + 1 < middlegame) {
-          try {
-            final entry = await ref
-                .read(openingExplorerRepositoryProvider)
-                .getMasterDatabase(
-                  branch.position.fen,
-                  since: MasterDb.earliestDate,
-                  withGames: false,
-                );
-
-            final masterMovesPlayedMoreThanOnce = entry.moves.where(
-              (move) => move.white + move.draws + move.black > 1,
-            );
-            // If we find this move in a master's game, be generous and not consider it a mistake.
-            if (masterMovesPlayedMoreThanOnce.any(
-              (move) => move.uci == branch.children.first.sanMove.move.uci,
-            )) {
-              return null;
-            }
-
-            openingExplorerSolutions = masterMovesPlayedMoreThanOnce
-                .map((move) => move.uci)
-                .toIList();
-          } catch (e, st) {
-            _logger.warning(
-              'Failed to fetch opening explorer data for ply ${branch.position.ply}',
-              e,
-              st,
-            );
+  RetroState _computeMistakes(Side side) {
+    final mistakes = _root.mainline
+        .map((branch) {
+          if (branch.position.turn != side || branch.children.isEmpty) {
+            return null;
           }
-        }
 
-        return Mistake(branch: branch.view, openingExplorerSolutions: openingExplorerSolutions);
-      }),
-    )).nonNulls.toIList();
+          final eval = branch.serverEval;
+          final newEval = branch.children.first.serverEval;
+
+          if (eval == null || newEval == null) {
+            return null;
+          }
+
+          final bigEvalSwing =
+              Eval.winningChancesPovDiff(side, eval, newEval).abs() > _kEvalSwingThreshold;
+
+          final lostEasyMate = eval.mate != null && newEval.mate == null && eval.mate!.abs() <= 3;
+
+          final hasSolution = branch.children.length > 1;
+
+          final isMistake = (bigEvalSwing || lostEasyMate) && hasSolution;
+          if (!isMistake) return null;
+
+          return Mistake(branch: branch.view);
+        })
+        .nonNulls
+        .toIList();
 
     return RetroState(
       gameId: options.id,
@@ -232,7 +192,7 @@ class RetroController(final RetroOptions options)
       mainlinePath: _root.mainlinePath,
       pov: side,
       currentNode: RetroCurrentNode.fromNode(mistakes.firstOrNull?.branch.branch ?? _root),
-      lastMove: mistakes.firstOrNull?.branch.sanMove.move,
+      lastMove: mistakes.firstOrNull?.branch.playedMove.move,
       variant: _game.meta.variant,
       root: _root.view,
       evaluationContext: EvaluationContext(
@@ -240,13 +200,15 @@ class RetroController(final RetroOptions options)
         variant: _game.meta.variant,
         initialPosition: _root.position,
       ),
-      currentPath: mistakes.isNotEmpty
-          ? _root.mainlinePath.truncate(mistakes[0].branch.position.ply)
-          : UciPath.empty,
+      currentPath: mistakes.isNotEmpty ? _pathTo(mistakes[0]) : UsiPath.empty,
     );
   }
 
-  void onUserMove(Move move) {
+  /// The path of the position in which [mistake] was made.
+  UsiPath _pathTo(Mistake mistake) =>
+      _root.mainlinePath.truncate(mistake.branch.position.ply - _root.position.ply);
+
+  void onUserMove(MoveOrDrop move) {
     if (!state.hasValue) return;
 
     if (!state.requireValue.currentPosition.isLegal(move)) return;
@@ -286,7 +248,7 @@ class RetroController(final RetroOptions options)
   Future<void> flipSide() async {
     if (!state.hasValue) return;
 
-    state = AsyncValue.data(await _computeMistakes(state.requireValue.pov.opposite));
+    state = AsyncValue.data(_computeMistakes(state.requireValue.pov.opposite));
   }
 
   void restart() {
@@ -305,11 +267,10 @@ class RetroController(final RetroOptions options)
     final mistake = state.requireValue.mistakes.getOrNull(index);
     final lastMistake = state.requireValue.mistakes.lastOrNull;
 
-    _setPath(
-      _root.mainlinePath.truncate(
-        mistake?.branch.position.ply ?? lastMistake?.branch.position.ply ?? _root.mainlinePath.size,
-      ),
-    );
+    _setPath(switch (mistake ?? lastMistake) {
+      final shown? => _pathTo(shown),
+      null => _root.mainlinePath,
+    });
 
     state = AsyncValue.data(
       state.requireValue.copyWith(
@@ -323,7 +284,7 @@ class RetroController(final RetroOptions options)
   }
 
   void _setPath(
-    UciPath path, {
+    UsiPath path, {
 
     /// Whether the user is navigating through the moves (as opposed to playing a move).
     bool isNavigating = false,
@@ -339,9 +300,9 @@ class RetroController(final RetroOptions options)
       if (pathChange) {
         final moveFeedbackService = ref.read(moveFeedbackServiceProvider);
         if (!isNavigating && isForward) {
-          moveFeedbackService.playedMove(currentNode.sanMove, variant: state.variant);
+          moveFeedbackService.playedMove(currentNode.playedMove);
         } else {
-          moveFeedbackService.replayedMove(currentNode.sanMove, variant: state.variant);
+          moveFeedbackService.replayedMove(currentNode.playedMove);
         }
       }
 
@@ -349,7 +310,7 @@ class RetroController(final RetroOptions options)
         state.copyWith(
           currentPath: path,
           currentNode: RetroCurrentNode.fromNode(currentNode),
-          lastMove: currentNode.sanMove.move,
+          lastMove: currentNode.playedMove.move,
           root: isNavigating ? state.root : _root.view,
         ),
       );
@@ -460,7 +421,7 @@ class RetroController(final RetroOptions options)
       if (_serverAnalysisCompleter.isCompleted == false) {
         _serverAnalysisCompleter.complete();
       }
-      state = AsyncData(await _computeMistakes(options.initialSide));
+      state = AsyncData(_computeMistakes(options.initialSide));
       requestEval();
     }
   }
@@ -486,11 +447,7 @@ enum RetroFeedback() {
 
 @freezed
 sealed class const RetroState._()
-    with
-        _$RetroState,
-        AnalysisExplosionMixin,
-        EvaluationMixinState<RetroState>,
-        ServerAnalysisMixinState
+    with _$RetroState, EvaluationMixinState<RetroState>, ServerAnalysisMixinState
     implements CommonAnalysisState {
   @override
   RetroState withThreatMode(bool engineInThreatMode) =>
@@ -505,23 +462,20 @@ sealed class const RetroState._()
     required IList<Mistake> mistakes,
     required int currentMistakeIndex,
     required RetroFeedback feedback,
-    required UciPath mainlinePath,
+    required UsiPath mainlinePath,
     required Side pov,
     required RetroCurrentNode currentNode,
     required Variant variant,
-    required UciPath currentPath,
+    required UsiPath currentPath,
     required EvaluationContext evaluationContext,
     required ViewRoot root,
     DateTime? evalRequestedAt,
-    Move? lastMove,
+    MoveOrDrop? lastMove,
     @Default(false) bool engineInThreatMode,
   }) = _RetroState;
 
   @override
   ServerAnalysisSource get serverAnalysisSource => ServerAnalysisSource.game(gameId: gameId);
-
-  @override
-  bool get alwaysRequestCloudEval => false;
 
   bool get isSolving =>
       feedback == RetroFeedback.findMove ||
@@ -537,9 +491,6 @@ sealed class const RetroState._()
 
   @override
   Position get currentPosition => currentNode.position;
-
-  @override
-  ViewRoot get analysisRoot => root;
 
   @override
   bool isEngineAvailable(EngineEvaluationPrefState prefs) => true;
@@ -569,7 +520,7 @@ sealed class const RetroState._()
   );
 
   bool get canGoNext => !isSolving && currentNode.hasChild;
-  bool get canGoBack => !isSolving && currentPath.size > UciPath.empty.size;
+  bool get canGoBack => !isSolving && currentPath.size > UsiPath.empty.size;
 }
 
 @freezed
@@ -580,30 +531,21 @@ sealed class const RetroCurrentNode._()
     required Position position,
     required bool isRoot,
     required bool hasChild,
-    SanMove? sanMove,
+    PlayedMove? playedMove,
     ClientEval? eval,
     ExternalEval? serverEval,
-    IList<int>? nags,
+    @Default(IListConst([])) IList<Glyph> glyphs,
   }) = _RetroCurrentNode;
 
   factory fromNode(Node node) {
-    if (node is Branch) {
-      return RetroCurrentNode(
-        sanMove: node.sanMove,
-        position: node.position,
-        isRoot: false,
-        eval: node.eval,
-        serverEval: node.externalEval,
-        nags: IList(node.nags),
-        hasChild: node.children.isNotEmpty,
-      );
-    } else {
-      return RetroCurrentNode(
-        position: node.position,
-        isRoot: node is Root,
-        eval: node.eval,
-        hasChild: node.children.isNotEmpty,
-      );
-    }
+    return RetroCurrentNode(
+      playedMove: node is Branch ? node.playedMove : null,
+      position: node.position,
+      isRoot: node is Root,
+      eval: node.eval,
+      serverEval: node.serverEval,
+      glyphs: node.annotations.glyphs,
+      hasChild: node.children.isNotEmpty,
+    );
   }
 }

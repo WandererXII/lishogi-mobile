@@ -25,7 +25,7 @@ final connectivityPluginProvider = Provider<Connectivity>((Ref _) => Connectivit
 ///
 /// Use this to gate anything that merely needs a connection. Watch [connectivityChangesProvider]
 /// directly in the rare places that must not be optimistic, and [lichessConnectionStatusProvider]
-/// where a lichess outage has to be shown.
+/// where a lishogi outage has to be shown.
 final isDeviceOnlineProvider = Provider.autoDispose<bool>((ref) {
   return ref.watch(connectivityChangesProvider.select(isDeviceOnlineIn));
 }, name: 'IsDeviceOnlineProvider');
@@ -43,21 +43,21 @@ bool isDeviceOnlineIn(AsyncValue<ConnectivityStatus> status) => switch (status) 
   _ => true,
 };
 
-/// Represents the connection state of the app with respect to the lichess server.
+/// Represents the connection state of the app with respect to the lishogi server.
 enum LichessConnectionStatus() {
-  /// The device is online and the lichess server is reachable.
+  /// The device is online and the lishogi server is reachable.
   online,
 
   /// The device has no network connection.
   networkDown,
 
-  /// The device is online but the lichess server is undergoing planned maintenance.
+  /// The device is online but the lishogi server is undergoing planned maintenance.
   serverMaintenance,
 
-  /// The device is online but the lichess server is unreachable.
+  /// The device is online but the lishogi server is unreachable.
   serverDown;
 
-  /// Whether the lichess server is unavailable, be it for maintenance or an outage.
+  /// Whether the lishogi server is unavailable, be it for maintenance or an outage.
   ///
   /// The device itself is online in both cases, so offline features keep working.
   bool get isServerUnavailable => this == .serverMaintenance || this == .serverDown;
@@ -66,12 +66,12 @@ enum LichessConnectionStatus() {
 /// A provider that exposes the current [LichessConnectionStatus].
 ///
 /// Reserve this for the tabs that show a [ServerOutageDisplay]: it is the only place where a
-/// lichess outage should change the UI. Elsewhere, gate on [isDeviceOnlineProvider] instead — a
+/// lishogi outage should change the UI. Elsewhere, gate on [isDeviceOnlineProvider] instead — a
 /// disabled link does not explain itself, so it is better to let the user follow it and see the
 /// error than to grey it out because the server happens to be down.
 ///
-/// Beware too that other lichess services, such as the opening explorer or the tablebase, run on
-/// their own servers and may well be reachable while the main server is down.
+/// Beware too that other lishogi services, such as the CDN, run on their own servers and may
+/// well be reachable while the main server is down.
 final lichessConnectionStatusProvider = Provider.autoDispose<LichessConnectionStatus>((ref) {
   if (!ref.watch(isDeviceOnlineProvider)) return LichessConnectionStatus.networkDown;
   return switch (ref.watch(serverStatusProvider)) {
@@ -165,7 +165,7 @@ class ConnectivityChangesNotifier() extends AsyncNotifier<ConnectivityStatus> {
 
   Future<void> _onAppLifecycleChange(AppLifecycleState appState) async {
     if (appState == AppLifecycleState.resumed) {
-      // Give the lichess server the benefit of the doubt again whenever the user comes back to
+      // Give the lishogi server the benefit of the doubt again whenever the user comes back to
       // the app: see [ServerStatusNotifier.onAppResumed].
       ref.read(serverStatusProvider.notifier).onAppResumed();
     }
@@ -263,10 +263,15 @@ typedef ConnectivityStatus = ({bool isOnline, AppLifecycleState? appState});
 
 /// The URIs [isOnline] probes.
 @visibleForTesting
-final internetCheckUris = List<Uri>.unmodifiable([
-  Uri.parse('https://www.gstatic.com/generate_204'),
-  Uri.parse('$kLichessCDNHost/assets/logo/lichess-favicon-32.png'),
-]);
+final internetCheckUris = List<Uri>.unmodifiable(
+  // A server on the local network can be up without the internet, and is all that the app needs.
+  guessIsUnsecureSchemeFromHost(kLichessHost)
+      ? [lichessUri('/')]
+      : [
+          Uri.parse('https://www.gstatic.com/generate_204'),
+          Uri.parse('$kLichessCDNHost/assets/logo/lishogi-favicon-32.png'),
+        ],
+);
 
 /// Checks if the device is online by making a HEAD request to a list of URIs.
 ///

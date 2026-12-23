@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -71,11 +71,11 @@ class LiveTvChannels() extends AsyncNotifier<LiveTvChannelsState> {
         TvGameSnapshot(
           channel: channel,
           id: game.id,
-          orientation: game.side ?? Side.white,
+          orientation: game.side ?? Side.sente,
           player: FeaturedPlayer(
             name: game.user.name,
             title: game.user.title,
-            side: game.side ?? Side.white,
+            side: game.side ?? Side.sente,
             rating: game.rating,
           ),
         ),
@@ -98,16 +98,16 @@ class LiveTvChannels() extends AsyncNotifier<LiveTvChannelsState> {
     }
 
     switch (event.topic) {
-      case 'fen':
+      case 'sfen':
         final json = event.data as Map<String, dynamic>;
-        final fenEvent = FenSocketEvent.fromJson(json);
-        final snapshots = state.requireValue.values.where((s) => s.id == fenEvent.id);
+        final sfenEvent = SfenSocketEvent.fromJson(json);
+        final snapshots = state.requireValue.values.where((s) => s.id == sfenEvent.id);
 
         if (snapshots.isNotEmpty) {
           state = AsyncValue.data(
             state.requireValue.updateAll(
-              (key, value) => value.id == fenEvent.id
-                  ? value.copyWith(fen: fenEvent.fen, lastMove: fenEvent.lastMove)
+              (key, value) => value.id == sfenEvent.id
+                  ? value.copyWith(sfen: sfenEvent.sfen, lastMove: sfenEvent.lastMove)
                   : value,
             ),
           );
@@ -123,7 +123,6 @@ class LiveTvChannels() extends AsyncNotifier<LiveTvChannelsState> {
             id: selectEvent.id,
             orientation: selectEvent.orientation,
             player: FeaturedPlayer(
-              // don't know why server returns null sometimes
               name: selectEvent.player.name,
               title: selectEvent.player.title,
               side: selectEvent.orientation,

@@ -10,7 +10,6 @@ import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/duration.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
 import 'package:lichess_mobile/src/view/user/game_history_screen.dart';
 import 'package:lichess_mobile/src/view/user/rating_history_chart.dart';
 import 'package:lichess_mobile/src/view/user/user_stat_cards.dart';
@@ -42,7 +41,7 @@ class const UserStatsSection({required final User user, required final bool isMe
         child: Column(
           crossAxisAlignment: .stretch,
           children: [
-            RatingPrefAware(child: _RatingHistoryCard(user: user)),
+            _RatingHistoryCard(user: user),
             if (hasGames)
               GameResultsCard(
                 total: count.all,
@@ -110,9 +109,7 @@ class const _RatingHistoryCard({required final User user}) extends ConsumerWidge
     final history = asyncHistory.value;
     if (history == null) {
       // A skeleton of the chart while it loads, if the user has a perf it may draw.
-      final mayHaveChart = Perf.values.any(
-        (perf) => perf != .storm && perf != .streak && isRated(perf),
-      );
+      final mayHaveChart = Perf.values.any((perf) => perf != .storm && isRated(perf));
       return asyncHistory.isLoading && mayHaveChart
           ? const Padding(
               padding: EdgeInsets.only(bottom: 12.0),
@@ -155,7 +152,7 @@ class const _RatingHistoryCard({required final User user}) extends ConsumerWidge
     // The most played game perfs, then puzzles if there is room left.
     final chartPerfs = [
       ...Perf.values
-          .where((perf) => perf != .puzzle && perf != .storm && perf != .streak)
+          .where((perf) => perf != .puzzle && perf != .storm)
           .where(hasChartableHistory)
           .sortedByCompare(
             (perf) => user.perfs[perf]!.numberOfGamesOrRuns,

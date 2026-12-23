@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -90,6 +90,9 @@ mixin ChatMixin<T extends ChatMixinState> on AnyNotifier<AsyncValue<T>, T> {
       return null;
     }
 
+    // Keeps the value there for [handleSocketEvent], which reads it.
+    ref.listen(kidModeProvider, (_, _) {});
+
     final filteredMessages = _selectMessages(initialData.lines);
     final readMessagesCount = await _getReadMessagesCount();
     return ChatState(
@@ -168,16 +171,10 @@ mixin ChatMixin<T extends ChatMixinState> on AnyNotifier<AsyncValue<T>, T> {
     final me = _me;
     if (me != null && username.toLowerCase() == me.id.value) return true;
 
-    // Lichess system messages about draw offers/declines by the current user's side.
-    if (username == 'lichess') {
-      final side = chatPlayerSide;
-      if (side != null) {
-        final text = message.message;
-        if (side == .white && text == 'White offers draw') return true;
-        if (side == .black && text == 'Black offers draw') return true;
-        if (side == .white && text == 'White declines draw') return true;
-        if (side == .black && text == 'Black declines draw') return true;
-      }
+    // Messages of the server name the side they are about. Those without a side, like that of a
+    // takeback, are news of either player that the game shows too.
+    if (message.serverMessage case ServerMessage(:final side)) {
+      return side == null || side == chatPlayerSide;
     }
 
     return false;
@@ -222,7 +219,8 @@ mixin ChatMixin<T extends ChatMixinState> on AnyNotifier<AsyncValue<T>, T> {
     final currentState = state.value;
     final chatState = currentState?.chatState;
     if (currentState?.chatEnabled != true || chatState == null) return;
-    if (ref.read(kidModeProvider).value != false) return;
+    // The server gives no chat to kids: as long as it is not known, the messages are welcome.
+    if (ref.read(kidModeProvider).value == true) return;
 
     if (event.topic == 'message') {
       final data = event.data as Map<String, dynamic>;

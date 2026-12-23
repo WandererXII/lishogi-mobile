@@ -34,9 +34,9 @@ class const SearchScreen({
   ConsumerState<SearchScreen> createState() => _SearchScreenState();
 }
 
-// Mirrors the server-side autocomplete term validation (UserSearch.read in lila):
-// trim, cut at the first space, then require the username pattern.
-final _kSearchTermRegex = RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9_-]{3,28}$');
+// Mirrors the server-side autocomplete term validation (User.startOfUsername in lishogi):
+// trim, cut at the first space, then require the start of a username, at least 2 characters.
+final _kSearchTermRegex = RegExp(r'^[a-zA-Z0-9][a-zA-Z0-9_-]{1,29}$');
 
 String? _cleanSearchTerm(String term) {
   final trimmed = term.trim();

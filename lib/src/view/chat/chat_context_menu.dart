@@ -22,11 +22,11 @@ class const ChatBubbleContextMenu({
       actions: [
         ContextMenuAction(
           icon: Icons.copy_all_outlined,
-          label: context.l10n.copyToClipboard,
+          label: context.l10n.mobileCopyToClipboard,
           onPressed: () async {
             await Clipboard.setData(ClipboardData(text: message));
             if (!context.mounted) return;
-            showSnackBar(context, 'Message copied.');
+            showSnackBar(context, context.l10n.mobileCopied);
           },
         ),
         ...actions,

@@ -7,7 +7,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -20,7 +19,7 @@ final puzzleSessionProvider =
       name: 'PuzzleSessionProvider',
     );
 
-typedef PuzzleSessionParams = ({UserId? userId, PuzzleAngle angle});
+typedef PuzzleSessionParams = ({UserId? userId, PuzzleThemeKey angle});
 
 class PuzzleSession(final PuzzleSessionParams params) extends Notifier<PuzzleSessionData> {
   static const maxAge = Duration(hours: 1);
@@ -86,12 +85,12 @@ class PuzzleSession(final PuzzleSessionParams params) extends Notifier<PuzzleSes
 @Freezed(fromJson: true, toJson: true)
 sealed class PuzzleSessionData with _$PuzzleSessionData {
   const factory({
-    required PuzzleAngle angle,
+    required PuzzleThemeKey angle,
     required IList<PuzzleAttempt> attempts,
     required DateTime lastUpdatedAt,
   }) = _PuzzleSession;
 
-  factory initial({required PuzzleAngle angle}) {
+  factory initial({required PuzzleThemeKey angle}) {
     return PuzzleSessionData(
       angle: angle,
       attempts: IList(const []),
@@ -103,7 +102,7 @@ sealed class PuzzleSessionData with _$PuzzleSessionData {
     try {
       return _$PuzzleSessionDataFromJson(json);
     } catch (e) {
-      return PuzzleSessionData.initial(angle: const PuzzleTheme(PuzzleThemeKey.mix));
+      return PuzzleSessionData.initial(angle: PuzzleThemeKey.mix);
     }
   }
 }

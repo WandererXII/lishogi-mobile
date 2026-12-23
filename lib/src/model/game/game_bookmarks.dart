@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
@@ -8,6 +7,7 @@ import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
+import 'package:lichess_mobile/src/service/account_service.dart';
 
 part 'game_bookmarks.freezed.dart';
 
@@ -27,7 +27,12 @@ class GameBookmarksPaginator() extends AsyncNotifier<GameBookmarksPaginatorState
 
   @override
   Future<GameBookmarksPaginatorState> build() async {
+    final subscription = ref.read(accountServiceProvider).bookmarkChanges.listen((change) {
+      final (id, isBookmarked) = change;
+      isBookmarked ? ref.invalidateSelf() : _remove(id);
+    });
     ref.onDispose(() {
+      subscription.cancel();
       _list.clear();
     });
 
@@ -89,16 +94,12 @@ class GameBookmarksPaginator() extends AsyncNotifier<GameBookmarksPaginatorState
     }
   }
 
-  void removeBookmark(GameId id) {
+  /// Removes a game that is no longer bookmarked, without losing the pages already loaded.
+  void _remove(GameId id) {
     if (!state.hasValue) return;
 
-    final gameList = state.requireValue.gameList;
-    final entry = gameList.firstWhereOrNull((e) => e.game.id == id);
-    if (entry == null) return;
-
-    final index = gameList.indexOf(entry);
-
-    state = AsyncData(state.requireValue.copyWith(gameList: gameList.removeAt(index)));
+    _list.removeWhere((e) => e.game.id == id);
+    state = AsyncData(state.requireValue.copyWith(gameList: _list.toIList()));
   }
 }
 

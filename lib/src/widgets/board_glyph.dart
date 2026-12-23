@@ -1,13 +1,12 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/widgets.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:shogiground/shogiground.dart';
 
 enum BoardGlyph() {
   good,
   fail,
-  mate,
-  stalemate;
+  mate;
 
   CustomShape shape(BuildContext context, Square square) => CustomShape(
     orig: square,
@@ -20,7 +19,6 @@ enum BoardGlyph() {
           .good => context.l10n.puzzleBestMove,
           .fail => context.l10n.puzzleNotTheMove,
           .mate => context.l10n.checkmate,
-          .stalemate => context.l10n.stalemate,
         },
       ),
     ),

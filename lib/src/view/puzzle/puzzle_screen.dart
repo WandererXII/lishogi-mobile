@@ -1,16 +1,14 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_controller.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
@@ -22,15 +20,14 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/service/app_links_service.dart';
 import 'package:lichess_mobile/src/service/puzzle_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_board.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_error_board_widget.dart';
@@ -41,18 +38,22 @@ import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
-import 'package:lichess_mobile/src/widgets/pgn.dart';
+import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
+import 'package:lichess_mobile/src/widgets/rich_link_text.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const PuzzleScreen({
-  required final PuzzleAngle angle,
+  required final PuzzleThemeKey angle,
   final Puzzle? puzzle,
   final PuzzleId? puzzleId,
 
@@ -69,7 +70,7 @@ class const PuzzleScreen({
   this;
 
   static Route<dynamic> buildRoute({
-    required PuzzleAngle angle,
+    required PuzzleThemeKey angle,
     PuzzleId? puzzleId,
     Puzzle? puzzle,
     bool openCasual = false,
@@ -136,7 +137,7 @@ class _PuzzleScreenState() extends ConsumerState<PuzzleScreen> with RouteAware {
   }
 }
 
-class const _Title({required final PuzzleAngle angle, final PuzzleContext? initialPuzzleContext})
+class const _Title({required final PuzzleThemeKey angle, final PuzzleContext? initialPuzzleContext})
     extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -147,28 +148,19 @@ class const _Title({required final PuzzleAngle angle, final PuzzleContext? initi
     }
 
     if (isDailyPuzzle) {
-      return Text(context.l10n.puzzleDailyPuzzle);
+      return Text(context.l10n.puzzlePuzzleOfTheDay);
     }
 
-    return switch (angle) {
-      PuzzleTheme(themeKey: final key) =>
-        key == PuzzleThemeKey.mix
-            ? Text(context.l10n.puzzleDesc)
-            : Text(key.l10n(context.l10n).name),
-      PuzzleOpening(:final key) =>
-        ref
-            .watch(puzzleOpeningNameProvider(key))
-            .when(
-              data: (data) => Text(data),
-              loading: () => const SizedBox.shrink(),
-              error: (_, _) => Text(key.replaceAll('_', ' ')),
-            ),
-    };
+    return Text(
+      angle == PuzzleThemeKey.mix ? context.l10n.puzzleDesc : angle.l10n(context.l10n).name,
+    );
   }
 }
 
-class const _LoadNextPuzzle({required final GlobalKey boardKey, required final PuzzleAngle angle})
-    extends ConsumerWidget {
+class const _LoadNextPuzzle({
+  required final GlobalKey boardKey,
+  required final PuzzleThemeKey angle,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final nextPuzzle = ref.watch(nextPuzzleProvider(angle));
@@ -179,9 +171,7 @@ class const _LoadNextPuzzle({required final GlobalKey boardKey, required final P
           return _PuzzleScaffold(
             angle: angle,
             initialPuzzleContext: null,
-            body: const PuzzleErrorBoardWidget(
-              errorMessage: 'No more puzzles. Go online to get more.',
-            ),
+            body: PuzzleErrorBoardWidget(errorMessage: context.l10n.mobileGoOnlineForPuzzles),
           );
         } else {
           return _PuzzleScaffold(
@@ -209,19 +199,19 @@ class const _LoadNextPuzzle({required final GlobalKey boardKey, required final P
 
 class const _LoadReplayPuzzle({required final GlobalKey boardKey, required final int days})
     extends ConsumerWidget {
-  static const _angle = PuzzleTheme(PuzzleThemeKey.mix);
+  static const _angle = PuzzleThemeKey.mix;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final replayPuzzle = ref.watch(puzzleReplayProvider((days: days, theme: _angle.key)));
+    final replayPuzzle = ref.watch(puzzleReplayProvider((days: days, theme: _angle.name)));
 
     switch (replayPuzzle) {
       case AsyncData(:final value):
         if (value == null) {
-          return const _PuzzleScaffold(
+          return _PuzzleScaffold(
             angle: _angle,
             initialPuzzleContext: null,
-            body: PuzzleErrorBoardWidget(errorMessage: 'No more puzzles to replay.'),
+            body: PuzzleErrorBoardWidget(errorMessage: context.l10n.mobileNoPuzzlesToReplay),
           );
         } else {
           return _PuzzleScaffold(
@@ -233,7 +223,7 @@ class const _LoadReplayPuzzle({required final GlobalKey boardKey, required final
       case AsyncError(:final error, :final stackTrace):
         debugPrint('SEVERE: [PuzzleScreen] could not load replay puzzles; $error\n$stackTrace');
         final errorMsg = error.toString().contains('404')
-            ? 'No puzzles to replay.'
+            ? context.l10n.mobileNoPuzzlesToReplay
             : error.toString();
         return _PuzzleScaffold(
           angle: _angle,
@@ -252,14 +242,14 @@ class const _LoadReplayPuzzle({required final GlobalKey boardKey, required final
 
 class const _LoadPuzzleFromPuzzle({
   required final GlobalKey boardKey,
-  required final PuzzleAngle angle,
+  required final PuzzleThemeKey angle,
   required final Puzzle puzzle,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final authUser = ref.watch(authControllerProvider);
     final initialPuzzleContext = PuzzleContext(
-      angle: const PuzzleTheme(PuzzleThemeKey.mix),
+      angle: PuzzleThemeKey.mix,
       puzzle: puzzle,
       userId: authUser?.user.id,
     );
@@ -273,7 +263,7 @@ class const _LoadPuzzleFromPuzzle({
 
 class const _LoadPuzzleFromId({
   required final GlobalKey boardKey,
-  required final PuzzleAngle angle,
+  required final PuzzleThemeKey angle,
   required final PuzzleId id,
   final bool openCasual = false,
 }) extends ConsumerWidget {
@@ -284,7 +274,7 @@ class const _LoadPuzzleFromId({
     switch (puzzle) {
       case AsyncData(value: final data):
         final initialPuzzleContext = PuzzleContext(
-          angle: const PuzzleTheme(PuzzleThemeKey.mix),
+          angle: PuzzleThemeKey.mix,
           puzzle: data,
           userId: authUser?.user.id,
           casual: openCasual ? true : null,
@@ -312,7 +302,7 @@ class const _LoadPuzzleFromId({
 }
 
 class const _PuzzleScaffold({
-  required final PuzzleAngle angle,
+  required final PuzzleThemeKey angle,
   required final PuzzleContext? initialPuzzleContext,
   required final Widget body,
 }) extends StatelessWidget {
@@ -352,6 +342,16 @@ class const _Body({
 class _BodyState() extends ConsumerState<_Body> {
   bool _isBoardTurned = false;
 
+  Future<void> _vote({required bool isUp}) async {
+    try {
+      await ref
+          .read(puzzleControllerProvider(widget.initialPuzzleContext).notifier)
+          .vote(isUp: isUp);
+    } catch (_) {
+      if (mounted) showSnackBar(context, 'Could not send the vote', type: SnackBarType.error);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final boardPreferences = ref.watch(boardPreferencesProvider);
@@ -370,163 +370,77 @@ class _BodyState() extends ConsumerState<_Body> {
       }
     });
 
-    final shapes = puzzleState.hintSquare != null
-        ? <Shape>{Circle(color: ShapeColor.green.color, orig: puzzleState.hintSquare!)}
-        : const <Shape>{};
+    final boardSettings = ref
+        .watchBoardSettings(context)
+        .forPlay(context)
+        .copyWith(
+          enablePremoves: boardPreferences.premoves,
+          drawShape: DrawShapeOptions(
+            enable: boardPreferences.enableShapeDrawings,
+            newShapeColor: boardPreferences.shapeColor.color,
+          ),
+        );
+    final hintColor = ShapeColor.green.color;
+    final feedback = PuzzleFeedbackWidget(
+      puzzle: puzzleState.puzzle,
+      state: puzzleState,
+      onVote: puzzleState.canVote ? (isUp) => _vote(isUp: isUp) : null,
+    );
+    final status = _PuzzleStatus(initialPuzzleContext: widget.initialPuzzleContext);
 
     final content = SafeArea(
       // view padding can change on Android when immersive mode is enabled, so to prevent any
       // board vertical shift, we set `maintainBottomViewPadding` to true.
       maintainBottomViewPadding: true,
-      child: LayoutBuilder(
-        builder: (context, constraints) {
-          final orientation = constraints.maxWidth > constraints.maxHeight
-              ? Orientation.landscape
-              : Orientation.portrait;
-          final isTablet = isTabletOrLarger(context);
-
-          final defaultSettings = boardPreferences
-              .toBoardSettings(Variant.standard, appBrightness: Theme.of(context).brightness)
-              .copyWith(
-                borderRadius: isTablet ? Styles.boardBorderRadius : BorderRadius.zero,
-                boxShadow: isTablet ? boardShadows : const <BoxShadow>[],
-                enablePremoves: boardPreferences.premoves,
-                drawShape: DrawShapeOptions(
-                  enable: boardPreferences.enableShapeDrawings,
-                  newShapeColor: boardPreferences.shapeColor.color,
-                ),
-              );
-
-          if (orientation == Orientation.landscape) {
-            final defaultBoardSize =
-                constraints.biggest.shortestSide - (kTabletBoardTableSidePadding * 2);
-            final sideWidth = constraints.biggest.longestSide - defaultBoardSize;
-            final boardSize = sideWidth >= 250
-                ? defaultBoardSize
-                : constraints.biggest.longestSide / kGoldenRatio -
-                      (kTabletBoardTableSidePadding * 2);
-            return Padding(
-              padding: const EdgeInsets.all(kTabletBoardTableSidePadding),
-              child: Row(
-                textDirection: boardPreferences.landscapeBoardPosition.textDirection,
-                mainAxisSize: MainAxisSize.max,
-                children: [
-                  PuzzleBoard(
-                    key: widget.boardKey,
-                    initialPuzzleContext: widget.initialPuzzleContext,
-                    size: boardSize,
-                    orientation: _isBoardTurned ? puzzleState.pov.opposite : puzzleState.pov,
-                    shapes: shapes,
-                    settings: defaultSettings,
-                  ),
-                  const SizedBox(width: 16.0),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        Center(
-                          child: PuzzleFeedbackWidget(
-                            puzzle: puzzleState.puzzle,
-                            state: puzzleState,
-                            onStreak: false,
-                          ),
-                        ),
-                        _PuzzleStatus(initialPuzzleContext: widget.initialPuzzleContext),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 16.0),
-                            child: Card(
-                              clipBehavior: Clip.hardEdge,
-                              margin: EdgeInsets.zero,
-                              child: SingleChildScrollView(
-                                padding: EdgeInsets.zero,
-                                child: Column(
-                                  children: [
-                                    DebouncedPgnTreeView(
-                                      root: puzzleState.root,
-                                      currentPath: puzzleState.currentPath,
-                                      pgnRootComments: null,
-                                      shouldShowComputerAnalysis: false,
-                                      shouldShowComments: false,
-                                      shouldShowAnnotations: false,
-                                      displayMode: PgnTreeDisplayMode.twoColumn,
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 16.0),
-                          child: _BottomBar(
-                            initialPuzzleContext: widget.initialPuzzleContext,
-                            puzzleId: puzzleState.puzzle.puzzle.id,
-                            onFlipBoard: () => setState(() => _isBoardTurned = !_isBoardTurned),
-                          ),
-                        ),
-                      ],
+      child: BoardTableLayout(
+        minTopHeight: 64.0,
+        minBottomHeight: 52.0,
+        boardBuilder: (layout) => PuzzleBoard(
+          key: widget.boardKey,
+          initialPuzzleContext: widget.initialPuzzleContext,
+          layout: layout,
+          orientation: _isBoardTurned ? puzzleState.pov.opposite : puzzleState.pov,
+          shapes: {
+            if (puzzleState.hint case NormalMove(:final from)) Circle(color: hintColor, orig: from),
+          },
+          handHighlights: {
+            if (puzzleState.hint case DropMove(:final role))
+              Piece(side: puzzleState.pov, role: role): hintColor,
+          },
+          settings: boardSettings,
+        ),
+        top: Center(child: feedback),
+        bottom: SingleChildScrollView(child: status),
+        side: Column(
+          crossAxisAlignment: .stretch,
+          children: [
+            Center(child: feedback),
+            status,
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 16.0),
+                child: Card(
+                  clipBehavior: .hardEdge,
+                  margin: EdgeInsets.zero,
+                  child: SingleChildScrollView(
+                    child: DebouncedGameTreeView(
+                      root: puzzleState.root,
+                      currentPath: puzzleState.currentPath,
+                      shouldShowComputerAnalysis: false,
+                      shouldShowComments: false,
+                      shouldShowAnnotations: false,
                     ),
                   ),
-                ],
+                ),
               ),
-            );
-          } else {
-            final defaultBoardSize = constraints.biggest.shortestSide;
-            final double boardSize = isTablet
-                ? defaultBoardSize - kTabletBoardTableSidePadding * 2
-                : defaultBoardSize;
-
-            return Column(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
-                    ),
-                    child: Center(
-                      child: PuzzleFeedbackWidget(
-                        puzzle: puzzleState.puzzle,
-                        state: puzzleState,
-                        onStreak: false,
-                      ),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: isTablet
-                      ? const EdgeInsets.symmetric(horizontal: kTabletBoardTableSidePadding)
-                      : EdgeInsets.zero,
-                  child: PuzzleBoard(
-                    key: widget.boardKey,
-                    initialPuzzleContext: widget.initialPuzzleContext,
-                    size: boardSize,
-                    orientation: _isBoardTurned ? puzzleState.pov.opposite : puzzleState.pov,
-                    shapes: shapes,
-                    settings: defaultSettings,
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,
-                    ),
-                    child: _PuzzleStatus(initialPuzzleContext: widget.initialPuzzleContext),
-                  ),
-                ),
-                _BottomBar(
-                  initialPuzzleContext: widget.initialPuzzleContext,
-                  puzzleId: puzzleState.puzzle.puzzle.id,
-                  onFlipBoard: () => setState(() => _isBoardTurned = !_isBoardTurned),
-                ),
-              ],
-            );
-          }
-        },
+            ),
+          ],
+        ),
+        bottomBar: _BottomBar(
+          initialPuzzleContext: widget.initialPuzzleContext,
+          puzzleId: puzzleState.puzzle.puzzle.id,
+          onFlipBoard: () => setState(() => _isBoardTurned = !_isBoardTurned),
+        ),
       ),
     );
 
@@ -547,36 +461,55 @@ class const _PuzzleStatus({required final PuzzleContext initialPuzzleContext})
   Widget build(BuildContext context, WidgetRef ref) {
     final ctrlProvider = puzzleControllerProvider(initialPuzzleContext);
     final puzzleState = ref.watch(ctrlProvider);
+    final initialRating = initialPuzzleContext.userRating?.rating;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (puzzleState.glicko != null)
-          RatingPrefAware(
-            child: Padding(
-              padding: const EdgeInsets.only(top: 10.0),
-              child: Row(
-                children: [
-                  Text(context.l10n.rating),
-                  const SizedBox(width: 5.0),
-                  TweenAnimationBuilder<double>(
-                    tween: Tween<double>(
-                      begin: puzzleState.glicko!.rating,
-                      end: puzzleState.nextContext?.glicko?.rating ?? puzzleState.glicko!.rating,
-                    ),
-                    duration: const Duration(milliseconds: 500),
-                    builder: (context, double rating, _) {
-                      return Text(
-                        rating.truncate().toString(),
-                        style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
-                      );
-                    },
+        if (initialRating != null)
+          Padding(
+            padding: const EdgeInsets.only(top: 10.0),
+            child: Row(
+              children: [
+                Text(context.l10n.rating),
+                const SizedBox(width: 5.0),
+                TweenAnimationBuilder<double>(
+                  tween: Tween<double>(
+                    begin: initialRating.toDouble(),
+                    end: (puzzleState.nextContext?.userRating?.rating ?? initialRating).toDouble(),
                   ),
-                ],
-              ),
+                  duration: const Duration(milliseconds: 500),
+                  builder: (context, double rating, _) {
+                    return Text(
+                      rating.truncate().toString(),
+                      style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
+                    );
+                  },
+                ),
+              ],
             ),
           ),
         PuzzleSessionWidget(initialPuzzleContext: initialPuzzleContext),
+        // It can tell the solution, so not before the end.
+        if (puzzleState case PuzzleState(
+          mode: .view,
+          puzzle: Puzzle(puzzle: PuzzleData(gameId: null, :final author, :final description)),
+        ))
+          Padding(
+            padding: const EdgeInsets.only(top: 10.0),
+            child: Column(
+              crossAxisAlignment: .start,
+              children: [
+                RichLinkText(
+                  text: context.l10n.puzzlePuzzleSource(author ?? context.l10n.puzzleUnknownAuthor),
+                  linkStyle: Styles.linkStyle(context),
+                  onOpen: (link) => ref.read(appLinksServiceProvider).onLinkifyOpen(context, link),
+                ),
+                if (description != null)
+                  Text(description, style: TextStyle(color: textShade(context, 0.7))),
+              ],
+            ),
+          ),
       ],
     );
   }
@@ -648,7 +581,7 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
               return BottomBarButton(
                 icon: Icons.lightbulb_outline,
                 label: context.l10n.getAHint,
-                highlighted: puzzleState.hintSquare != null,
+                highlighted: puzzleState.hint != null,
                 onTap: snapshot.connectionState == ConnectionState.done && !puzzleState.canGoNext
                     ? () => ref.read(ctrlProvider.notifier).toggleHint()
                     : null,
@@ -681,15 +614,8 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
             children: [
               BottomBarButton(
                 onTap: () {
-                  Navigator.of(context).push(
-                    AnalysisScreen.buildRoute(
-                      puzzleState.makeAnalysisOptions(
-                        ref
-                            .read(puzzleControllerProvider(widget.initialPuzzleContext).notifier)
-                            .makePgn,
-                      ),
-                    ),
-                  );
+                  Navigator.of(context)
+                      .push(AnalysisScreen.buildRoute(puzzleState.analysisOptions));
                 },
 
                 label: context.l10n.analysis,
@@ -713,7 +639,7 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
               onLongPress: puzzleState.canGoBack ? () => _moveBackward(ref) : null,
               child: BottomBarButton(
                 onTap: puzzleState.canGoBack ? () => _moveBackward(ref) : null,
-                label: 'Previous',
+                label: context.l10n.prev,
                 icon: CupertinoIcons.chevron_back,
                 showTooltip: false,
               ),
@@ -753,31 +679,30 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
             );
           },
         ),
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.mobileViewGame),
-          onPressed: () async {
-            try {
-              final game = await ref
-                  .read(gameRepositoryProvider)
-                  .getGame(puzzleState.puzzle.game.id);
-              if (context.mounted) {
-                Navigator.of(context).push(
-                  AnalysisScreen.buildRoute(
-                    AnalysisOptions.archivedGame(
-                      orientation: puzzleState.pov,
-                      gameId: game.id,
-                      initialMoveCursor: puzzleState.puzzle.puzzle.initialPly + 1,
+        if (puzzleState.puzzle.puzzle.gameId case final gameId?)
+          BottomSheetAction(
+            makeLabel: (context) => Text(context.l10n.mobileViewGame),
+            onPressed: () async {
+              try {
+                final game = await ref.read(gameRepositoryProvider).getGame(gameId);
+                if (context.mounted) {
+                  Navigator.of(context).push(
+                    AnalysisScreen.buildRoute(
+                      AnalysisOptions.archivedGame(
+                        orientation: puzzleState.pov,
+                        gameId: game.id,
+                        initialMoveCursor: puzzleState.initialPosition.ply + 1,
+                      ),
                     ),
-                  ),
-                );
+                  );
+                }
+              } catch (_) {
+                if (context.mounted) {
+                  showSnackBar(context, 'Could not load the game', type: SnackBarType.error);
+                }
               }
-            } catch (_) {
-              if (context.mounted) {
-                showSnackBar(context, 'Could not load the game', type: SnackBarType.error);
-              }
-            }
-          },
-        ),
+            },
+          ),
       ],
     );
   }

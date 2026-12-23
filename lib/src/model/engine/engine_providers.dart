@@ -17,10 +17,8 @@ final _logger = Logger('EngineProvider');
 /// when the last watcher goes away, however long the engine has been in use.
 ///
 /// A watcher that comes back inside the window resumes the same element and so the same engine,
-/// which is what makes the window free in the case it exists for. What it costs is an engine on
-/// another slot starting while this one is still holding its table: one table more than the
-/// [kMaxResidentEngines] the budget is divided for, for as long as the window. Short for that
-/// reason.
+/// which is what makes the window free in the case it exists for. What it costs is the memory of an
+/// engine nobody uses, for as long as the window. Short for that reason.
 const kEngineDisposeDelay = Duration(seconds: 2);
 
 /// Thrown by [EngineHolder.build] when the last watcher leaves while the engine is starting.

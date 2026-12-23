@@ -4,7 +4,6 @@ import 'package:flutter_layout_grid/flutter_layout_grid.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_activity.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -34,20 +33,20 @@ class const PuzzleHistoryPreview(
         final cappedHistory = maxRows != null ? history.take(crossAxisCount * maxRows!) : history;
 
         return cappedHistory.map((e) {
-          final (fen, side, lastMove) = e.preview;
+          final (sfen, side, lastMove) = e.preview;
           return BoardThumbnail(
-            size: boardWidth,
+            width: boardWidth,
             onTap: () {
               Navigator.of(context).pushHidingTabBar(
                 PuzzleScreen.buildRoute(
-                  angle: const PuzzleTheme(PuzzleThemeKey.mix),
+                  angle: PuzzleThemeKey.mix,
                   puzzleId: e.id,
                   openCasual: shouldOpenCasualPuzzleRun ?? false,
                 ),
               );
             },
             orientation: side,
-            fen: fen,
+            sfen: sfen,
             lastMove: lastMove,
             footer: Padding(
               padding: const EdgeInsets.only(top: 2.0),
@@ -184,7 +183,7 @@ class const PuzzleHistoryBoard(final PuzzleHistoryEntry puzzle, final double boa
     extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (fen, turn, lastMove) = puzzle.preview;
+    final (sfen, turn, lastMove) = puzzle.preview;
     return Padding(
       padding: const EdgeInsets.only(
         left: _kPuzzlePadding,
@@ -192,17 +191,14 @@ class const PuzzleHistoryBoard(final PuzzleHistoryEntry puzzle, final double boa
         bottom: _kPuzzlePadding,
       ),
       child: BoardThumbnail(
-        size: boardWidth,
+        width: boardWidth,
         onTap: () {
           Navigator.of(context).pushHidingTabBar(
-            PuzzleScreen.buildRoute(
-              angle: const PuzzleTheme(PuzzleThemeKey.mix),
-              puzzleId: puzzle.id,
-            ),
+            PuzzleScreen.buildRoute(angle: PuzzleThemeKey.mix, puzzleId: puzzle.id),
           );
         },
         orientation: turn,
-        fen: fen,
+        sfen: sfen,
         lastMove: lastMove,
         footer: Padding(padding: const EdgeInsets.only(top: 2), child: _PuzzleResult(puzzle)),
       ),

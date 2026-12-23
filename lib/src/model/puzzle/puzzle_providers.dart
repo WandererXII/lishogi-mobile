@@ -3,9 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_opening.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_storage.dart';
@@ -25,9 +23,9 @@ import 'package:lichess_mobile/src/utils/riverpod.dart';
 /// The one exception is the mix angle: it is the tab's main entry, and the only preview shown
 /// before anything has ever been downloaded, so an empty queue there falls back to
 /// [nextPuzzleProvider].
-final nextPuzzlePreviewProvider = FutureProvider.autoDispose.family<Puzzle?, PuzzleAngle>((
+final nextPuzzlePreviewProvider = FutureProvider.autoDispose.family<Puzzle?, PuzzleThemeKey>((
   Ref ref,
-  PuzzleAngle angle,
+  PuzzleThemeKey angle,
 ) async {
   final authUser = ref.watch(authControllerProvider);
   // Watched, so that saving a batch (which invalidates the storage provider) refreshes the preview:
@@ -46,14 +44,14 @@ final nextPuzzlePreviewProvider = FutureProvider.autoDispose.family<Puzzle?, Puz
       : null;
 }, name: 'NextPuzzlePreviewProvider');
 
-/// Fetches the next puzzle for the given [PuzzleAngle], syncing the offline queue with the server
+/// Fetches the next puzzle for the given [PuzzleThemeKey], syncing the offline queue with the server
 /// if it is short.
 ///
 /// Because reading it downloads puzzles, it belongs to the screens that play them. Use
 /// [nextPuzzlePreviewProvider] to only display a puzzle.
-final nextPuzzleProvider = FutureProvider.autoDispose.family<PuzzleContext?, PuzzleAngle>((
+final nextPuzzleProvider = FutureProvider.autoDispose.family<PuzzleContext?, PuzzleThemeKey>((
   Ref ref,
-  PuzzleAngle angle,
+  PuzzleThemeKey angle,
 ) async {
   final authUser = ref.watch(authControllerProvider);
   // Read, don't watch: rebuilding this provider runs a queue sync, which saves
@@ -87,7 +85,7 @@ final puzzleReplayProvider = FutureProvider.autoDispose
       final puzzle = await repo.fetch(remaining.first);
       return PuzzleContext(
         puzzle: puzzle,
-        angle: const PuzzleTheme(PuzzleThemeKey.mix),
+        angle: PuzzleThemeKey.mix,
         userId: authUser.user.id,
         replayRemaining: remaining.removeAt(0),
       );
@@ -118,7 +116,7 @@ final dailyPuzzleProvider = FutureProvider.autoDispose<Puzzle>((Ref ref) {
 }, name: 'DailyPuzzleProvider');
 
 /// Fetches the angles of all saved puzzle batches for the current user.
-final savedBatchesProvider = FutureProvider.autoDispose<IList<PuzzleAngle>>((Ref ref) async {
+final savedBatchesProvider = FutureProvider.autoDispose<IList<PuzzleThemeKey>>((Ref ref) async {
   final authUser = ref.watch(authControllerProvider);
   final storage = await ref.watch(puzzleBatchStorageProvider.future);
   return await storage.fetchAllAngles(userId: authUser?.user.id);
@@ -133,21 +131,14 @@ final savedThemeBatchesProvider = FutureProvider.autoDispose<IMap<PuzzleThemeKey
   return await storage.fetchSavedThemes(userId: authUser?.user.id);
 }, name: 'SavedThemeBatchesProvider');
 
-/// Fetches the keys of the saved puzzle opening batches for the current user.
-final savedOpeningBatchesProvider = FutureProvider.autoDispose<ISet<String>>((Ref ref) async {
-  final authUser = ref.watch(authControllerProvider);
-  final storage = await ref.watch(puzzleBatchStorageProvider.future);
-  return await storage.fetchSavedOpenings(userId: authUser?.user.id);
-}, name: 'SavedOpeningBatchesProvider');
-
-/// Fetches the number of unsolved puzzles saved for the given [PuzzleAngle].
-final savedBatchNbUnsolvedProvider = FutureProvider.autoDispose.family<int, PuzzleAngle>((
+/// Fetches the number of unsolved puzzles saved for the given [PuzzleThemeKey].
+final savedBatchNbUnsolvedProvider = FutureProvider.autoDispose.family<int, PuzzleThemeKey>((
   Ref ref,
-  PuzzleAngle angle,
+  PuzzleThemeKey angle,
 ) async {
   final authUser = ref.watch(authControllerProvider);
   final storage = await ref.watch(puzzleBatchStorageProvider.future);
-  // useful for the openings list and the puzzle tab, where providers can be disposed and recreated
+  // useful for the puzzle tab, where providers can be disposed and recreated
   // many times as the user scrolls
   ref.cacheFor(const Duration(minutes: 1));
 
@@ -190,39 +181,3 @@ final puzzleThemesProvider = FutureProvider.autoDispose<IMap<PuzzleThemeKey, Puz
     const Duration(days: 1),
   );
 }, name: 'PuzzleThemesProvider');
-
-/// Fetches available puzzle openings.
-final puzzleOpeningsProvider = FutureProvider.autoDispose
-    .family<IList<PuzzleOpeningFamily>, PuzzleOpeningSort>((Ref ref, PuzzleOpeningSort sort) {
-      return ref.withClientCacheFor(
-        (client) =>
-            PuzzleRepository(client)
-                .puzzleOpenings(alphabetical: sort == PuzzleOpeningSort.alphabetical),
-        const Duration(days: 1),
-      );
-    }, name: 'PuzzleOpeningsProvider');
-
-/// Returns a flattened list of openings with their respective counts.
-final flatOpeningsListProvider = FutureProvider.autoDispose<IList<PuzzleOpeningData>>((
-  Ref ref,
-) async {
-  final families = await ref.watch(puzzleOpeningsProvider(PuzzleOpeningSort.popular).future);
-  return families
-      .map(
-        (f) => [
-          (key: f.key, name: f.name, count: f.count),
-          ...f.openings.map((o) => (key: o.key, name: '${f.name}: ${o.name}', count: o.count)),
-        ],
-      )
-      .expand((e) => e)
-      .toIList();
-}, name: 'FlatOpeningsListProvider');
-
-/// Provides the name of a puzzle opening given its key.
-final puzzleOpeningNameProvider = FutureProvider.autoDispose.family<String, String>((
-  Ref ref,
-  String key,
-) async {
-  final openings = await ref.watch(flatOpeningsListProvider.future);
-  return openings.firstWhere((element) => element.key == key).name;
-}, name: 'PuzzleOpeningNameProvider');

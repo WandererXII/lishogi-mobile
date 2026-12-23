@@ -6,8 +6,6 @@ import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_slot.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_transport.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine_transport.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:logging/logging.dart';
 
 final _logger = Logger('EngineFactory');
@@ -175,14 +173,12 @@ class EngineFactory({required EngineConnector connect}) {
       throw EngineCreationAbandoned(spec);
     }
 
-    if (spec.slot.isNative) {
-      _live[spec.slot] = engine;
-      unawaited(
-        engine.death.then((_) {
-          if (identical(_live[spec.slot], engine)) _live.remove(spec.slot);
-        }),
-      );
-    }
+    _live[spec.slot] = engine;
+    unawaited(
+      engine.death.then((_) {
+        if (identical(_live[spec.slot], engine)) _live.remove(spec.slot);
+      }),
+    );
 
     return engine;
   }
@@ -199,19 +195,14 @@ class _Attempt() {
   Future<void>? claim;
 }
 
-Future<EngineTransport> _connectTransport(EngineSpec spec, Ref ref) => switch (spec) {
+Future<EngineTransport> _connectTransport(EngineSpec spec) => switch (spec) {
   final StockfishSpec stockfish => StockfishTransport.connect(stockfish),
-  final Lc0Spec lc0 => Lc0Transport.connect(lc0),
-  final ExternalEngineSpec external => ExternalEngineTransport.connect(
-    external,
-    ref.read(sessionlessClientProvider),
-  ),
 };
 
 /// The app's [EngineFactory].
 ///
 /// Overriding this is how tests get fake engines; nothing else in the app creates one.
 final engineFactoryProvider = Provider<EngineFactory>(
-  (ref) => EngineFactory(connect: (spec) => _connectTransport(spec, ref)),
+  (ref) => EngineFactory(connect: _connectTransport),
   name: 'EngineFactoryProvider',
 );

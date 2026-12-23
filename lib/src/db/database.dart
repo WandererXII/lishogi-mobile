@@ -7,7 +7,7 @@ import 'package:path/path.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
-const kLichessDatabaseName = 'lichess_mobile.db';
+const kLichessDatabaseName = 'lishogi_mobile.db';
 
 const puzzleTTL = Duration(days: 60);
 const corresGameTTL = Duration(days: 60);
@@ -63,7 +63,7 @@ Future<Database> openAppDatabase(DatabaseFactory dbFactory, String path) {
   return dbFactory.openDatabase(
     path,
     options: OpenDatabaseOptions(
-      version: 9,
+      version: 1,
       onConfigure: (db) async {
         final version = await _getDatabaseVersion(db);
         _logger.info('SQLite version: $version');
@@ -86,43 +86,15 @@ Future<Database> openAppDatabase(DatabaseFactory dbFactory, String path) {
       },
       onCreate: (db, version) async {
         final batch = db.batch();
-        _createPuzzleBatchTableV3(batch);
-        _createPuzzleTableV1(batch);
-        _createCorrespondenceGameTableV1(batch);
-        _createChatReadMessagesTableV1(batch);
-        _createGameTableV2(batch);
-        _createGameTableIndexesV6(batch);
-        _createHttpLogTableV9(batch);
-        _createAppLogTableV5(batch);
-        _createLearnProgressTableV7(batch);
-        _createPracticeProgressTableV8(batch);
-        await batch.commit();
-      },
-      onUpgrade: (db, oldVersion, newVersion) async {
-        final batch = db.batch();
-        if (oldVersion == 1) {
-          _createGameTableV2(batch);
-        }
-        if (oldVersion < 3) {
-          _updatePuzzleBatchTableToV3(batch);
-        }
-        if (oldVersion < 4) {
-          _createHttpLogTableV9(batch);
-        } else if (oldVersion < 9) {
-          _updateHttpLogTableToV9(batch);
-        }
-        if (oldVersion < 5) {
-          _createAppLogTableV5(batch);
-        }
-        if (oldVersion < 6) {
-          _createGameTableIndexesV6(batch);
-        }
-        if (oldVersion < 7) {
-          _createLearnProgressTableV7(batch);
-        }
-        if (oldVersion < 8) {
-          _createPracticeProgressTableV8(batch);
-        }
+        _createPuzzleBatchTable(batch);
+        _createPuzzleTable(batch);
+        _createCorrespondenceGameTable(batch);
+        _createChatReadMessagesTable(batch);
+        _createGameTable(batch);
+        _createGameTableIndexes(batch);
+        _createHttpLogTable(batch);
+        _createAppLogTable(batch);
+        _createLearnProgressTable(batch);
         await batch.commit();
       },
       onDowngrade: onDatabaseDowngradeDelete,
@@ -130,7 +102,7 @@ Future<Database> openAppDatabase(DatabaseFactory dbFactory, String path) {
   );
 }
 
-void _createPuzzleBatchTableV3(Batch batch) {
+void _createPuzzleBatchTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS puzzle_batchs');
   batch.execute('''
     CREATE TABLE puzzle_batchs(
@@ -143,25 +115,7 @@ void _createPuzzleBatchTableV3(Batch batch) {
     ''');
 }
 
-void _updatePuzzleBatchTableToV3(Batch batch) {
-  batch.execute('''
-    CREATE TABLE puzzle_batchs_new(
-      userId TEXT NOT NULL,
-      angle TEXT NOT NULL,
-      lastModified TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
-      data TEXT NOT NULL,
-      PRIMARY KEY (userId, angle)
-    )
-    ''');
-  batch.execute('''
-    INSERT INTO puzzle_batchs_new(userId, angle, data)
-    SELECT userId, angle, data FROM puzzle_batchs
-    ''');
-  batch.execute('DROP TABLE puzzle_batchs');
-  batch.execute('ALTER TABLE puzzle_batchs_new RENAME TO puzzle_batchs');
-}
-
-void _createPuzzleTableV1(Batch batch) {
+void _createPuzzleTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS puzzle');
   batch.execute('''
     CREATE TABLE puzzle(
@@ -173,7 +127,7 @@ void _createPuzzleTableV1(Batch batch) {
     ''');
 }
 
-void _createCorrespondenceGameTableV1(Batch batch) {
+void _createCorrespondenceGameTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS correspondence_game');
   batch.execute('''
     CREATE TABLE correspondence_game(
@@ -186,7 +140,7 @@ void _createCorrespondenceGameTableV1(Batch batch) {
     ''');
 }
 
-void _createGameTableV2(Batch batch) {
+void _createGameTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS game');
   batch.execute('''
     CREATE TABLE game(
@@ -199,14 +153,14 @@ void _createGameTableV2(Batch batch) {
     ''');
 }
 
-void _createGameTableIndexesV6(Batch batch) {
+void _createGameTableIndexes(Batch batch) {
   batch.execute('''
     CREATE INDEX IF NOT EXISTS idx_game_user_lastModified
     ON game(userId, lastModified DESC)
     ''');
 }
 
-void _createChatReadMessagesTableV1(Batch batch) {
+void _createChatReadMessagesTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS chat_read_messages');
   batch.execute('''
     CREATE TABLE chat_read_messages(
@@ -218,7 +172,7 @@ void _createChatReadMessagesTableV1(Batch batch) {
     ''');
 }
 
-void _createHttpLogTableV9(Batch batch) {
+void _createHttpLogTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS http_log');
   batch.execute('''
     CREATE TABLE http_log(
@@ -237,12 +191,7 @@ void _createHttpLogTableV9(Batch batch) {
     ''');
 }
 
-void _updateHttpLogTableToV9(Batch batch) {
-  batch.execute('ALTER TABLE http_log ADD COLUMN cache TEXT');
-  batch.execute('ALTER TABLE http_log ADD COLUMN responseSize INTEGER');
-}
-
-void _createAppLogTableV5(Batch batch) {
+void _createAppLogTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS app_log');
   batch.execute('''
     CREATE TABLE app_log(
@@ -259,7 +208,7 @@ void _createAppLogTableV5(Batch batch) {
     ''');
 }
 
-void _createLearnProgressTableV7(Batch batch) {
+void _createLearnProgressTable(Batch batch) {
   batch.execute('DROP TABLE IF EXISTS learn_progress');
   batch.execute('''
     CREATE TABLE learn_progress(
@@ -269,18 +218,6 @@ void _createLearnProgressTableV7(Batch batch) {
     lastModified TEXT NOT NULL,
     syncedAt TEXT,
     PRIMARY KEY (stageKey, levelId)
-  )
-    ''');
-}
-
-void _createPracticeProgressTableV8(Batch batch) {
-  batch.execute('DROP TABLE IF EXISTS practice_progress');
-  batch.execute('''
-    CREATE TABLE practice_progress(
-    chapterId TEXT NOT NULL PRIMARY KEY,
-    nbMoves INTEGER NOT NULL,
-    lastModified TEXT NOT NULL,
-    syncedAt TEXT
   )
     ''');
 }

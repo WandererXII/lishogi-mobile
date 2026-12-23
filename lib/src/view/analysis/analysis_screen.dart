@@ -1,14 +1,13 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
-import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -18,7 +17,6 @@ import 'package:lichess_mobile/src/view/analysis/analysis_actions.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_player_widget.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_settings_screen.dart';
-import 'package:lichess_mobile/src/view/analysis/analysis_share_screen.dart';
 import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
 import 'package:lichess_mobile/src/view/analysis/conditional_premoves.dart';
 import 'package:lichess_mobile/src/view/analysis/game_analysis_board.dart';
@@ -28,23 +26,21 @@ import 'package:lichess_mobile/src/view/analysis/tree_view.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
-import 'package:lichess_mobile/src/view/explorer/explorer_view.dart';
 import 'package:lichess_mobile/src/view/game/exported_game_title.dart';
 import 'package:lichess_mobile/src/view/game/game_common_widgets.dart';
-import 'package:lichess_mobile/src/view/study/add_pgn_to_study_screen.dart';
+import 'package:lichess_mobile/src/view/study/add_to_study_screen.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
+import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/move_times_chart.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
-import 'package:lichess_mobile/src/widgets/variant_app_bar_title.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
@@ -57,7 +53,7 @@ typedef _AnalysisScreenData = ({
   Variant variant,
   Side pov,
   bool isComputerAnalysisAllowed,
-  bool hasChartClocks,
+  bool hasMoveTimes,
 });
 
 class const AnalysisScreen({required final AnalysisOptions options, super.key})
@@ -92,7 +88,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
             variant: state.variant,
             pov: state.pov,
             isComputerAnalysisAllowed: state.isComputerAnalysisAllowed,
-            hasChartClocks: state.chartClocks.isNotEmpty,
+            hasMoveTimes: state.chartMoveTimes.isNotEmpty,
           )),
           AsyncError(:final error, :final stackTrace) => AsyncError<_AnalysisScreenData>(
             error,
@@ -128,13 +124,9 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
               meta: archivedGame.meta,
               lastMoveAt: archivedGame.data.lastMoveAt,
               isImport: archivedGame.source.isImport,
-              importDate: archivedGame.data.importDate,
-              isTournament: archivedGame.data.arenaTournamentId != null,
+              isTournament: archivedGame.data.tournamentId != null,
             ),
-            null when value != null => VariantAppBarTitle(
-              variant: value.variant,
-              title: context.l10n.analysis,
-            ),
+            null when value != null => AppBarTitleText(context.l10n.analysis),
             null => const ExportedGameTitleLoading(),
           },
           actions: [
@@ -170,7 +162,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
           AsyncData(:final value) => _TabbedBody(
             options: widget.options,
             // Move times can only be shown for games played with a clock.
-            showMoveTimes: value.hasChartClocks,
+            showMoveTimes: value.hasMoveTimes,
           ),
           AsyncError() => FullScreenRetryRequest(onRetry: () => ref.invalidate(ctrlProvider)),
           _ => const Center(child: CircularProgressIndicator.adaptive()),
@@ -185,7 +177,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
     required bool isComputerAnalysisAllowed,
   }) {
     return [
-      // Share the original game from the server: URL, GIF and PGN downloads.
+      // Share the original game from the server: URL, GIF and KIF downloads.
       if (archivedGame != null)
         ...makeFinishedGameShareMenuActions(
           context,
@@ -194,22 +186,22 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
           orientation: pov,
           finished: archivedGame.finished,
         ),
-      // share position as FEN can be used to quickly analyze a position, so engine must be allowed to access
+      // share position as SFEN can be used to quickly analyze a position, so engine must be allowed to access
       if (isComputerAnalysisAllowed)
         ContextMenuAction(
-          label: context.l10n.mobileSharePositionAsFEN,
+          label: context.l10n.mobileSharePositionAsSfen,
           onPressed: () {
             final currentState = ref.read(analysisControllerProvider(widget.options)).requireValue;
-            launchShareDialog(context, ShareParams(text: currentState.currentPosition.fen));
+            launchShareDialog(context, ShareParams(text: currentState.currentPosition.sfen));
           },
         ),
-      // Shares the current PGN, including local analysis and edited tags. Can be
-      // used to quickly analyze a position, so the engine must be allowed to access.
+      // Shares the main line. Can be used to quickly analyze a position too.
       if (isComputerAnalysisAllowed)
         ContextMenuAction(
-          label: context.l10n.mobileShareLocalAnalysisPgn,
+          label: context.l10n.mobileShareMoves,
           onPressed: () {
-            Navigator.of(context).push(AnalysisShareScreen.buildRoute(options: widget.options));
+            final notifier = ref.read(analysisControllerProvider(widget.options).notifier);
+            launchShareDialog(context, ShareParams(text: notifier.makeExportUsi()));
           },
         ),
     ];
@@ -238,7 +230,6 @@ class _TabbedBodyState() extends State<_TabbedBody> with SingleTickerProviderSta
     super.initState();
 
     tabs = [
-      AnalysisTab.explorer,
       AnalysisTab.moves,
       if (widget.options case ArchivedGame()) AnalysisTab.summary,
       if (widget.showMoveTimes) AnalysisTab.moveTimes,
@@ -289,7 +280,6 @@ class const _Body({
     final analysisState = ref.watch(ctrlProvider).requireValue;
 
     final isEngineAvailable = analysisState.isEngineAvailable(enginePrefs);
-    final currentNode = analysisState.currentNode;
     final pov = analysisState.pov;
 
     Widget? boardFooter;
@@ -309,10 +299,7 @@ class const _Body({
               analysisState.currentPosition.ply,
             )
           : null;
-      final resultString = analysisState.pgnHeaders.get('Result');
-      final result = resultString != null
-          ? AnalysisGameResult.resultFromPgnResult(resultString)
-          : null;
+      final result = analysisState.gameResult;
       boardFooter = AnalysisPlayerWidget(
         playerNameWidget: _PlayerName(player: footerPlayer),
         clock: footerClock,
@@ -327,21 +314,31 @@ class const _Body({
         result: result,
         side: pov.opposite,
       );
-    } else if (options case Pgn()) {
-      final playerWidgets = playerWidgetsFromPgnHeaders(
-        pgnHeaders: analysisState.pgnHeaders,
-        sideToMove: analysisState.currentPosition.turn,
-        whiteClock: analysisState.currentPosition.turn == Side.white
-            ? analysisState.clocks?.parentClock
-            : analysisState.clocks?.clock,
-        blackClock: analysisState.currentPosition.turn == Side.black
-            ? analysisState.clocks?.parentClock
-            : analysisState.clocks?.clock,
-      );
+    } else if (options
+        case AnalysisLine(:final sente, :final gote, :final clockConfig, :final result)
+        when sente != null || gote != null || clockConfig != null) {
+      // A game that is not on the server.
+      AnalysisPlayerWidget makePlayer(Side side) {
+        final isSideToMove = analysisState.currentPosition.turn == side;
+        final clocks = analysisState.clocks;
+        final clock = isSideToMove ? clocks?.parentClock : clocks?.clock;
+        final player = side == .sente ? sente : gote;
+        return AnalysisPlayerWidget(
+          playerNameWidget: player != null
+              ? AnalysisPlayerName(player: player)
+              : Text(
+                  context.l10n.sideName(side),
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+          clock: clock,
+          isSideToMove: isSideToMove,
+          result: result,
+          side: side,
+        );
+      }
 
-      (boardFooter, boardHeader) = pov == Side.white
-          ? (playerWidgets.white, playerWidgets.black)
-          : (playerWidgets.black, playerWidgets.white);
+      boardFooter = makePlayer(pov);
+      boardHeader = makePlayer(pov.opposite);
     }
 
     return FocusDetector(
@@ -354,9 +351,8 @@ class const _Body({
         tabs: tabs,
         tabController: controller,
         pov: pov,
-        sideToMove: analysisState.currentPosition.turn,
-        boardBuilder: (context, boardSize, borderRadius) =>
-            GameAnalysisBoard(options: options, boardSize: boardSize, boardRadius: borderRadius),
+        boardBuilder: (context, layout, borderRadius) =>
+            GameAnalysisBoard(options: options, layout: layout, boardRadius: borderRadius),
         smallBoard: smallBoard,
         boardHeader: boardHeader,
         boardFooter: boardFooter,
@@ -382,35 +378,20 @@ class const _Body({
           onToggleSmallBoard: onToggleSmallBoard,
         ),
         bottomBarOverContent: true,
-        pockets: analysisState.currentPosition.pockets,
         children: [
-          ExplorerView(
-            pov: pov,
-            isComputerAnalysisAllowed: analysisState.isComputerAnalysisAllowed,
-            position: currentNode.position,
-            opening: explorerOpening(
-              context,
-              variant: analysisState.variant,
-              isRootNode: analysisState.currentNode.isRoot,
-              nodeOpening: analysisState.currentNode.opening,
-              branchOpening: analysisState.currentBranchOpening,
-            ),
-            onMoveSelected: (move) {
-              ref.read(ctrlProvider.notifier).onUserMove(move);
-            },
-          ),
           AnalysisTreeView(options),
           if (options case ArchivedGame())
             ServerAnalysisSummary(
               serverAnalysisSource: analysisState.serverAnalysisSource,
               playersAnalysis: analysisState.playersAnalysis,
-              pgnHeaders: analysisState.pgnHeaders,
-              whiteUser: analysisState.archivedGame?.white.user,
-              blackUser: analysisState.archivedGame?.black.user,
+              result: analysisState.gameResult,
+              senteName: analysisState.archivedGame?.sente.fullName(context.l10n),
+              goteName: analysisState.archivedGame?.gote.fullName(context.l10n),
+              senteUser: analysisState.archivedGame?.sente.user,
+              goteUser: analysisState.archivedGame?.gote.user,
               acplChartParams: analysisState.acplChartData != null
                   ? (
                       acplChartData: analysisState.acplChartData!,
-                      division: analysisState.division,
                       rootPly: analysisState.root.position.ply,
                       currentNodePly: analysisState.currentPosition.ply,
                       isOnMainline: analysisState.isOnMainline,
@@ -432,7 +413,6 @@ class const _Body({
                   params: (
                     moveTimes: analysisState.chartMoveTimes,
                     clocks: analysisState.chartClocks,
-                    division: analysisState.division,
                     rootPly: analysisState.root.position.ply,
                     currentNodePly: analysisState.currentPosition.ply,
                     isOnMainline: analysisState.isOnMainline,
@@ -451,20 +431,29 @@ class const _Body({
 }
 
 class const _PlayerName({required final Player player}) extends StatelessWidget {
+  static const _kMinWidthWithRating = 180.0;
+
   @override
   Widget build(BuildContext context) {
-    return player.user != null
-        ? UserFullNameWidget.player(
-            user: player.user,
-            name: player.name,
-            rating: player.rating,
-            ratingDiff: player.ratingDiff,
-            provisional: player.provisional,
-            aiLevel: player.aiLevel,
-            style: const TextStyle(fontWeight: FontWeight.bold),
-            onTap: () => Navigator.of(context).push(UserOrProfileScreen.buildRoute(player.user!)),
-          )
-        : Text(player.fullName(context.l10n));
+    if (player.user == null) return Text(player.fullName(context.l10n));
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Next to a hand, there is only room for the name.
+        final isNarrow = constraints.maxWidth < _kMinWidthWithRating;
+        return UserFullNameWidget.player(
+          user: player.user,
+          name: player.displayName(context.l10n),
+          rating: isNarrow ? null : player.rating,
+          ratingDiff: isNarrow ? null : player.ratingDiff,
+          provisional: player.provisional,
+          aiLevel: player.aiLevel,
+          showPatron: !isNarrow,
+          style: const TextStyle(fontWeight: FontWeight.bold),
+          onTap: () => Navigator.of(context).push(UserOrProfileScreen.buildRoute(player.user!)),
+        );
+      },
+    );
   }
 }
 
@@ -513,7 +502,7 @@ class const _BottomBar({
               child: BottomBarButton(
                 key: const ValueKey('goto-previous'),
                 onTap: analysisState.canGoBack ? () => _moveBackward(ref) : null,
-                label: 'Previous',
+                label: context.l10n.prev,
                 icon: CupertinoIcons.chevron_back,
                 showTooltip: false,
               ),
@@ -567,35 +556,6 @@ class const _BottomBar({
                 .read(analysisControllerProvider(options).notifier)
                 .clearSavedStandaloneAnalysis(),
           ),
-          // Only allow changing the variant if this is standalone analysis entered from the home screen,
-          // but not for any other case like puzzle analysis or an active correspondence game.
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.variant),
-            onPressed: () => showChoicePicker<Variant>(
-              context,
-              choices: readSupportedVariants
-                  .where(
-                    (variant) => variant != Variant.fromPosition && variant != Variant.chess960,
-                  )
-                  .toList(),
-              selectedItem: analysisState.variant,
-              labelBuilder: (variant) => VariantLabel(variant),
-              onSelectedItemChanged: (Variant variant) =>
-                  WidgetsBinding.instance.addPostFrameCallback((_) {
-                    ref
-                        .read(analysisControllerProvider(options).notifier)
-                        .clearSavedStandaloneAnalysis();
-                    Navigator.of(context).pushReplacementHidingTabBar(
-                      buildScreenRoute<dynamic>(
-                        screen: AnalysisScreen(
-                          options: (options as Standalone).copyWith(variant: variant),
-                        ),
-                        transitionDuration: Duration.zero,
-                      ),
-                    );
-                  }),
-            ),
-          ),
         ],
         if (analysisState.isEngineAvailable(evalPrefs) && analysisState.canShowThreat)
           BottomSheetAction(
@@ -607,13 +567,13 @@ class const _BottomBar({
             onPressed: () =>
                 ref.read(analysisControllerProvider(options).notifier).toggleEngineThreatMode(),
           ),
-        if (analysisState.archivedGame?.data.arenaTournamentId != null)
+        if (analysisState.archivedGame?.data.tournamentId != null)
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.viewTournament),
             onPressed: () {
-              Navigator.of(context).push(
-                TournamentScreen.buildRoute(analysisState.archivedGame!.data.arenaTournamentId!),
-              );
+              Navigator.of(
+                context,
+              ).push(TournamentScreen.buildRoute(analysisState.archivedGame!.data.tournamentId!));
             },
           ),
         if (options case ArchivedGame())
@@ -647,14 +607,14 @@ class const _BottomBar({
               )
             else ...[
               BottomSheetAction(
-                makeLabel: (context) => Text(context.l10n.reviewWhiteMistakes),
+                makeLabel: (context) => Text(context.l10n.reviewXMistakes(context.l10n.sente)),
                 onPressed: () => Navigator.of(context)
-                    .push(RetroScreen.buildRoute((id: options.gameId!, initialSide: Side.white))),
+                    .push(RetroScreen.buildRoute((id: options.gameId!, initialSide: Side.sente))),
               ),
               BottomSheetAction(
-                makeLabel: (context) => Text(context.l10n.reviewBlackMistakes),
+                makeLabel: (context) => Text(context.l10n.reviewXMistakes(context.l10n.gote)),
                 onPressed: () => Navigator.of(context)
-                    .push(RetroScreen.buildRoute((id: options.gameId!, initialSide: Side.black))),
+                    .push(RetroScreen.buildRoute((id: options.gameId!, initialSide: Side.gote))),
               ),
             ],
         // board editor can be used to quickly analyze a position, so engine must be allowed to access
@@ -664,24 +624,20 @@ class const _BottomBar({
             onPressed: () => openBoardEditor(
               context,
               analysisState.variant,
-              analysisState.currentPosition.fen,
+              analysisState.currentPosition.sfen,
               analysisState.pov,
             ),
           ),
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.continueFromHere),
-            onPressed: () => showContinueFromHereMenu(
-              context,
-              analysisState.variant,
-              analysisState.currentPosition.fen,
-            ),
+            onPressed: () => showContinueFromHereMenu(context, analysisState.currentPosition.sfen),
           ),
           if (authUser != null)
             BottomSheetAction(
               makeLabel: (context) => Text(context.l10n.mobileAddToStudy),
               onPressed: () => Navigator.of(context).push(
-                AddPgnToStudyScreen.buildRoute(
-                  pgn: ref.read(analysisControllerProvider(options).notifier).makeExportPgn(),
+                AddToStudyScreen.buildRoute(
+                  usiLine: ref.read(analysisControllerProvider(options).notifier).makeExportUsi(),
                   orientation: analysisState.pov,
                 ),
               ),

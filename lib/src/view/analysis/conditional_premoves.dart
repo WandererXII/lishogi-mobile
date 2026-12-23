@@ -1,12 +1,12 @@
 import 'package:auto_size_text/auto_size_text.dart';
 import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -19,38 +19,38 @@ class const ConditionalPremoves(final AnalysisOptions options) extends ConsumerW
     final analysisState = ref.watch(ctrlProvider).requireValue;
 
     final lines = analysisState.forecast!.lines;
+    // Else it only explains how to create the lines.
+    final canAdd = analysisState.currentPremoveCandidate != null;
 
-    return Padding(
+    // All of it scrolls, as there is little height left under the board of a phone.
+    return ListView(
       // Above a bar floating over the view.
       padding: EdgeInsets.only(left: 4.0, right: 4.0, bottom: MediaQuery.paddingOf(context).bottom),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Expanded(
-            child: ListView.separated(
-              itemCount: lines.length,
-              itemBuilder: (_, i) => _SavedVariation(
-                options,
-                startingNode: analysisState.liveMoveNode!,
-                path: lines[i],
-                onTap: () {
-                  ref
-                      .read(analysisControllerProvider(options).notifier)
-                      .userJump(UciPath.join(analysisState.pathToLiveMove!, lines[i]));
-                },
-              ),
-              separatorBuilder: (_, _) => const Divider(),
-            ),
-          ),
+      children: [
+        if (analysisState.pendingMove != null &&
+            analysisState.linesForPendingMove?.isNotEmpty == true) ...[
+          _PlayAndSaveButton(options),
           const PlatformDivider(indent: 0),
-          _AddVariationButton(options),
-          if (analysisState.pendingMove != null &&
-              analysisState.linesForPendingMove?.isNotEmpty == true) ...[
-            const PlatformDivider(indent: 0),
-            _PlayAndSaveButton(options),
-          ],
         ],
-      ),
+        if (canAdd) ...[_AddVariationButton(options), const PlatformDivider(indent: 0)],
+        for (final (i, line) in lines.indexed) ...[
+          if (i > 0) const Divider(),
+          _SavedVariation(
+            options,
+            startingNode: analysisState.liveMoveNode!,
+            path: line,
+            onTap: () {
+              ref
+                  .read(analysisControllerProvider(options).notifier)
+                  .userJump(UsiPath.join(analysisState.pathToLiveMove!, line));
+            },
+          ),
+        ],
+        if (!canAdd) ...[
+          if (lines.isNotEmpty) const PlatformDivider(indent: 0),
+          _AddVariationButton(options),
+        ],
+      ],
     );
   }
 }
@@ -119,7 +119,13 @@ class const _PlayAndSaveButton(final AnalysisOptions options) extends ConsumerWi
         children: [
           Text(
             style: const TextStyle(fontWeight: FontWeight.bold),
-            context.l10n.playX(analysisState.pendingMove!.san),
+            context.l10n.playX(
+              moveText(
+                ref.watch(moveNotationProvider),
+                analysisState.liveMoveNode!.position,
+                analysisState.pendingMove!.move,
+              ),
+            ),
           ),
           if (followUpLines > 0)
             Text(context.l10n.andSaveNbPremoveLines(followUpLines))
@@ -143,7 +149,7 @@ class const _PlayAndSaveButton(final AnalysisOptions options) extends ConsumerWi
 class const _SavedVariation(
   final AnalysisOptions options, {
   required final ViewNode startingNode,
-  required final UciPath path,
+  required final UsiPath path,
   final VoidCallback? onTap,
 }) extends ConsumerWidget {
   @override
@@ -174,31 +180,23 @@ class const _SavedVariation(
 
 class const _Variation({
   required final ViewNode startingNode,
-  required final UciPath path,
+  required final UsiPath path,
   required final int maxLines,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final pieceNotation = ref
-        .watch(pieceNotationProvider)
-        .maybeWhen(data: (value) => value, orElse: () => defaultAccountPreferences.pieceNotation);
+    final notation = ref.watch(moveNotationProvider);
+    final branches = startingNode.branchesOn(path).toList(growable: false);
+    final parents = [startingNode, ...branches];
 
     return Text(
       maxLines: maxLines,
-      style: TextStyle(
-        fontSize: 14,
-        fontFamily: pieceNotation == PieceNotation.symbol ? 'ChessFont' : null,
-      ),
+      style: const TextStyle(fontSize: 14),
       overflow: TextOverflow.ellipsis,
-      startingNode
-          .branchesOn(path)
+      branches
           .mapIndexed((i, branch) {
-            final indexText = i == 0 && branch.position.turn == Side.white
-                ? '${branch.position.fullmoves - 1}.. '
-                : branch.position.turn == Side.black
-                ? '${branch.position.fullmoves}. '
-                : '';
-            return '$indexText${branch.sanMove.san}';
+            final position = parents[i].position;
+            return '${position.moveNumber}. ${moveText(notation, position, branch.playedMove.move)}';
           })
           .join(' '),
     );

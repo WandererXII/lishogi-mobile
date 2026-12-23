@@ -1,24 +1,23 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/analysis/analysis_summary.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
-import 'package:lichess_mobile/src/model/analysis/opening_explorer_mixin.dart';
 import 'package:lichess_mobile/src/model/analysis/server_analysis_mixin.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/chat/chat_mixin.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/node_annotations.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
+import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_mixin.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
@@ -30,6 +29,7 @@ import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/utils/rate_limit.dart';
+import 'package:shogiground/shogiground.dart';
 
 part 'study_controller.freezed.dart';
 
@@ -50,12 +50,8 @@ enum ChapterServerAnalysisStatus() {
 
 class StudyController(final StudyOptions options)
     extends AsyncNotifier<StudyState>
-    with
-        EngineEvaluationMixin,
-        ServerAnalysisMixin,
-        ChatMixin<StudyState>,
-        OpeningExplorerMixin<StudyState>
-    implements PgnTreeNotifier {
+    with EngineEvaluationMixin, ServerAnalysisMixin, ChatMixin<StudyState>
+    implements GameTreeNotifier {
   late Root _root;
 
   Timer? _opponentFirstMoveTimer;
@@ -71,11 +67,6 @@ class StudyController(final StudyOptions options)
   @override
   @protected
   Root get positionTree => _root;
-
-  // Studies with an illegal starting position do not build a position tree, so
-  // there is nothing to fetch openings for in that case.
-  @override
-  bool get canFetchMainlineOpenings => state.value?.root != null;
 
   @override
   @protected
@@ -97,25 +88,22 @@ class StudyController(final StudyOptions options)
       _likeDebouncer.cancel();
     });
     final socketPool = ref.watch(socketPoolProvider);
-    final (study, analysisSummary, pgn) = await ref
+    final data = await ref
         .read(studyRepositoryProvider)
         .getStudy(id: options.id, chapterId: options.initialChapter);
 
     _socketClient = socketPool.open(
       Uri(path: '/study/${options.id}/socket/v6'),
-      version: study.socketVersion,
+      version: data.study.socketVersion,
     );
     _socketSubscription?.cancel();
     _socketSubscription = _socketClient?.stream.listen(handleSocketEvent);
 
-    final chapter = await _loadChapter(
-      study,
-      pgn,
-      analysisSummary: analysisSummary,
-      chapterId: options.initialChapter,
-    );
+    _loadChapter(data);
+    final chatState = await initChat(data.study.chat);
 
-    return chapter.copyWith(chatState: await initChat(chapter.study.chat));
+    // The engine may have changed the state in the meantime.
+    return state.requireValue.copyWith(chatState: chatState);
   }
 
   @override
@@ -132,17 +120,6 @@ class StudyController(final StudyOptions options)
     );
   }
 
-  @override
-  void refreshCurrentBranchOpening() {
-    final curState = state.requireValue;
-    state = AsyncData(
-      curState.copyWith(
-        currentNode: StudyCurrentNode.fromNode(_root.nodeAt(curState.currentPath)),
-        currentBranchOpening: currentBranchOpeningAt(curState.currentPath),
-      ),
-    );
-  }
-
   Future<void> nextChapter() async {
     if (state.hasValue) {
       final chapters = state.requireValue.study.chapters;
@@ -154,82 +131,61 @@ class StudyController(final StudyOptions options)
   }
 
   Future<void> goToChapter(StudyChapterId chapterId) async {
-    final (study, analysisSummary, pgn) = await ref
+    final data = await ref
         .read(studyRepositoryProvider)
         .getStudy(id: options.id, chapterId: chapterId);
+    if (!ref.mounted) return;
 
-    await _loadChapter(study, pgn, chapterId: chapterId, analysisSummary: analysisSummary);
-    // Switching chapters does not re-run [runBuild], so fetch the new mainline's
-    // openings explicitly here.
-    if (state.hasValue) initMainlineOpenings();
+    _loadChapter(data);
     _ensureItsOurTurnIfGamebook();
   }
 
-  Future<StudyState> _loadChapter(
-    Study study,
-    String pgn, {
-    AnalysisSummary? analysisSummary,
-    StudyChapterId? chapterId,
-  }) async {
-    final game = PgnGame.parsePgn(pgn);
-
-    final pgnHeaders = IMap(game.headers);
-    final rootComments = IList(game.comments.map((c) => PgnComment.fromPgn(c)));
+  void _loadChapter(StudyData data) {
+    final StudyData(:study, :tree, :serverAnalysis) = data;
 
     final variant = study.chapter.setup.variant;
     final orientation = study.chapter.setup.orientation;
 
     final UserId? me = ref.read(authControllerProvider)?.user.id;
 
-    // Some studies have illegal starting positions. This is usually the case for introductory chapters.
-    // We do not treat this as an error, but display a static board instead.
-    try {
-      _root = Root.fromPgnGame(game);
-    } on PositionSetupException {
+    // The chat is that of the whole study.
+    final chatState = state.value?.chatState;
+
+    // Some studies have illegal starting positions. This is usually the case for introductory
+    // chapters. We do not treat this as an error, but display a static board instead.
+    if (tree == null) {
       final illegalPositionState = StudyState(
+        chatState: chatState,
         myId: me,
         variant: variant,
         study: study,
-        currentPath: UciPath.empty,
+        currentPath: UsiPath.empty,
         clocks: null,
         isOnMainline: true,
         root: null,
         currentNode: StudyCurrentNode.illegalPosition(),
-        // EvaluationContext needs an initial posiiton, but it doesn't matter what we pass here,
+        // EvaluationContext needs an initial position, but it doesn't matter what we pass here,
         // since the position is illegal and `isComputerAnalysisAllowed` is false anyway.
         evaluationContext: EvaluationContext(
           id: study.chapter.id,
           variant: variant,
           initialPosition: Variant.standard.initialPosition,
         ),
-        pgnRootComments: rootComments,
-        pgnHeaders: pgnHeaders,
         pov: orientation,
         isComputerAnalysisAllowed: false,
         gamebookActive: false,
-        pgn: pgn,
       );
       state = AsyncData(illegalPositionState);
-      return illegalPositionState;
+      return;
     }
 
-    // If server analysis has already been requested for this chapter,
-    // assume that any comment that has an eval is actually a lichess analysis comment.
-    // (Note that regular comments by the study author might also exist.)
-    if (analysisSummary != null) {
-      for (final node in _root.mainline) {
-        final lichessCommentIndex = (node.comments ?? []).indexWhere((c) => c.eval != null);
-        if (lichessCommentIndex != -1) {
-          node.lichessAnalysisComments = [node.comments![lichessCommentIndex]];
-          node.comments!.removeAt(lichessCommentIndex);
-        }
-      }
-    }
+    _root = tree;
 
-    const currentPath = UciPath.empty;
-    Move? lastMove;
+    const currentPath = UsiPath.empty;
+    MoveOrDrop? lastMove;
 
     final studyState = StudyState(
+      chatState: chatState,
       myId: me,
       variant: variant,
       study: study,
@@ -238,21 +194,18 @@ class StudyController(final StudyOptions options)
       isOnMainline: true,
       root: _root.view,
       currentNode: StudyCurrentNode.fromNode(_root),
-      currentBranchOpening: currentBranchOpeningAt(currentPath),
       evaluationContext: EvaluationContext(
         id: study.chapter.id,
         variant: variant,
         initialPosition: _root.position,
       ),
-      pgnRootComments: rootComments,
-      pgnHeaders: pgnHeaders,
       lastMove: lastMove,
       pov: orientation,
-      isComputerAnalysisAllowed: study.chapter.features.computer && !study.chapter.gamebook,
+      isComputerAnalysisAllowed:
+          study.chapter.features.computer && !study.chapter.gamebook && _root.position.isSearchable,
       gamebookActive: study.chapter.gamebook,
-      pgn: pgn,
-      analysisSummary: analysisSummary,
-      acplChartData: analysisSummary != null ? makeAcplChartData() : null,
+      serverAnalysis: serverAnalysis,
+      acplChartData: serverAnalysis != null ? makeAcplChartData() : null,
     );
 
     // We need to define the state value in the build method because `requestEval` require the state
@@ -265,8 +218,6 @@ class StudyController(final StudyOptions options)
         requestEval();
       });
     }
-
-    return studyState;
   }
 
   void toggleLike() {
@@ -308,7 +259,7 @@ class StudyController(final StudyOptions options)
     }
   }
 
-  // The PGNs of some gamebook studies start with the opponent's turn, so trigger their move after a delay
+  // Some gamebook studies start with the opponent's turn, so trigger their move after a delay
   void _ensureItsOurTurnIfGamebook() {
     _opponentFirstMoveTimer?.cancel();
     if (state.requireValue.isAtStartOfChapter &&
@@ -322,7 +273,7 @@ class StudyController(final StudyOptions options)
     }
   }
 
-  void onUserMove(Move move) {
+  void onUserMove(MoveOrDrop move) {
     if (!state.hasValue || state.requireValue.currentPosition == null) return;
 
     if (!state.requireValue.currentPosition!.isLegal(move)) return;
@@ -339,6 +290,7 @@ class StudyController(final StudyOptions options)
       // If there's no explicit comment why the move was good/bad, trigger next/previous move automatically
       if (comment == null) {
         Timer(const Duration(milliseconds: 750), () {
+          if (!ref.mounted) return;
           if (state.requireValue.isOnMainline) {
             userNext();
           } else {
@@ -374,7 +326,7 @@ class StudyController(final StudyOptions options)
   }
 
   void jumpToNthNodeOnMainline(int n) {
-    UciPath path = _root.mainlinePath;
+    UsiPath path = _root.mainlinePath;
     while (!path.penultimate.isEmpty) {
       path = path.penultimate;
     }
@@ -405,18 +357,18 @@ class StudyController(final StudyOptions options)
 
   void reset() {
     if (state.hasValue) {
-      _setPath(UciPath.empty);
+      _setPath(UsiPath.empty);
       _ensureItsOurTurnIfGamebook();
     }
   }
 
   @override
-  void userJump(UciPath path) {
+  void userJump(UsiPath path) {
     _setPath(path);
   }
 
   @override
-  void expandVariations(UciPath path) {
+  void expandVariations(UsiPath path) {
     if (!state.hasValue) return;
 
     final node = _root.nodeAt(path);
@@ -433,7 +385,7 @@ class StudyController(final StudyOptions options)
   }
 
   @override
-  void collapseVariations(UciPath path) {
+  void collapseVariations(UsiPath path) {
     if (!state.hasValue) return;
 
     final node = _root.nodeAt(path);
@@ -446,7 +398,7 @@ class StudyController(final StudyOptions options)
   }
 
   @override
-  void promoteVariation(UciPath path, bool toMainline) {
+  void promoteVariation(UsiPath path, bool toMainline) {
     final state = this.state.value;
     if (state == null) return;
     _root.promoteAt(path, toMainline: toMainline);
@@ -462,7 +414,7 @@ class StudyController(final StudyOptions options)
   }
 
   @override
-  void deleteFromHere(UciPath path) {
+  void deleteFromHere(UsiPath path) {
     if (!state.hasValue) return;
 
     _root.deleteAt(path);
@@ -471,29 +423,18 @@ class StudyController(final StudyOptions options)
   }
 
   @override
-  String makeLinePgn(UciPath path, {required bool includeVariations}) => _root.makeLinePgn(
-    path,
-    variant: state.requireValue.variant,
-    includeVariations: includeVariations,
-  );
+  String makeUsiLine(UsiPath path) => _root.makeUsiLine(path);
 
-  void _sendMoveToSocket(Move move) {
-    if (state.requireValue.isWriteable == false) return;
+  void _sendMoveToSocket(MoveOrDrop move) {
+    final state = this.state.requireValue;
+    if (state.isWriteable == false) return;
 
-    switch (move) {
-      case NormalMove():
-        _recordChange('anaMove', {
-          'orig': move.from.name,
-          'dest': move.to.name,
-          'path': state.requireValue.currentPath.value,
-        });
-      case DropMove():
-        _recordChange('anaDrop', {
-          'role': move.role.name,
-          'pos': move.to.name,
-          'path': state.requireValue.currentPath.value,
-        });
-    }
+    _recordChange('anaUsi', {
+      'usi': move.usi,
+      'sfen': state.currentPosition!.sfen,
+      'path': state.currentPath.value,
+      'variant': state.variant.name,
+    });
   }
 
   void _recordChange(String socketEvent, Map<String, dynamic> data) {
@@ -504,7 +445,7 @@ class StudyController(final StudyOptions options)
   }
 
   void _setPath(
-    UciPath path, {
+    UsiPath path, {
     bool shouldForceShowVariation = false,
     bool shouldRecomputeRootView = false,
 
@@ -516,7 +457,7 @@ class StudyController(final StudyOptions options)
     if (state == null) return;
 
     final pathChange = state.currentPath != path;
-    final (currentNode, branchOpening) = nodeOpeningAt(_root, path);
+    final currentNode = _root.nodeAt(path);
 
     bool pathWasExpanded = false;
     if (pathChange && !keepCollapsed) {
@@ -547,13 +488,11 @@ class StudyController(final StudyOptions options)
       if (pathChange) {
         final moveFeedbackService = ref.read(moveFeedbackServiceProvider);
         if (!isNavigating && isForward) {
-          moveFeedbackService.playedMove(currentNode.sanMove, variant: state.variant);
+          moveFeedbackService.playedMove(currentNode.playedMove);
         } else {
-          moveFeedbackService.replayedMove(currentNode.sanMove, variant: state.variant);
+          moveFeedbackService.replayedMove(currentNode.playedMove);
         }
       }
-
-      maybeFetchOpeningAt(currentNode, path);
 
       this.state = AsyncValue.data(
         state.copyWith(
@@ -561,8 +500,7 @@ class StudyController(final StudyOptions options)
           clocks: _getClocks(path),
           isOnMainline: _root.isOnMainline(path),
           currentNode: StudyCurrentNode.fromNode(currentNode),
-          currentBranchOpening: branchOpening,
-          lastMove: currentNode.sanMove.move,
+          lastMove: currentNode.playedMove.move,
           root: rootView,
         ),
       );
@@ -573,7 +511,6 @@ class StudyController(final StudyOptions options)
           clocks: _getClocks(path),
           isOnMainline: _root.isOnMainline(path),
           currentNode: StudyCurrentNode.fromNode(currentNode),
-          currentBranchOpening: branchOpening,
           lastMove: null,
           root: rootView,
         ),
@@ -588,31 +525,21 @@ class StudyController(final StudyOptions options)
 
   @override
   Future<void> onServerAnalysisEvent(ServerEvalEvent event) async {
+    final curState = state.requireValue;
     state = AsyncData(
-      state.requireValue.copyWith(
+      curState.copyWith(
         acplChartData: makeAcplChartData(),
-        analysisSummary: event.analysis != null
-            ? (
-                division: event.division != null
-                    ? Division(middlegame: event.division!.middle, endgame: event.division!.end)
-                    : state.requireValue.analysisSummary?.division,
-                white: event.analysis!.white,
-                black: event.analysis!.black,
-              )
-            : null,
+        serverAnalysis: event.analysis ?? curState.serverAnalysis,
         root: _root.view,
       ),
     );
   }
 
-  ({Duration? parentClock, Duration? clock}) _getClocks(UciPath path) {
+  ({Duration? parentClock, Duration? clock}) _getClocks(UsiPath path) {
     final node = _root.nodeAt(path);
     final parent = _root.parentAt(path);
 
-    return (
-      parentClock: (parent is Branch) ? parent.clock : null,
-      clock: (node is Branch) ? node.clock : null,
-    );
+    return (parentClock: node is Branch ? parent.clock : node.clock, clock: node.clock);
   }
 }
 
@@ -626,17 +553,8 @@ enum GamebookState() {
 
 @freezed
 sealed class const StudyState._()
-    with
-        _$StudyState,
-        AnalysisExplosionMixin,
-        EvaluationMixinState<StudyState>,
-        ChatMixinState,
-        ServerAnalysisMixinState,
-        OpeningExplorerMixinState
+    with _$StudyState, EvaluationMixinState<StudyState>, ChatMixinState, ServerAnalysisMixinState
     implements CommonAnalysisState {
-  @override
-  ViewRoot? get analysisRoot => root;
-
   @override
   StudyState withThreatMode(bool engineInThreatMode) =>
       copyWith(engineInThreatMode: engineInThreatMode);
@@ -645,7 +563,6 @@ sealed class const StudyState._()
     UserId? myId,
     bool? isAdmin,
     required Study study,
-    required String pgn,
 
     /// The variant of the current chapter
     required Variant variant,
@@ -661,7 +578,7 @@ sealed class const StudyState._()
     required StudyCurrentNode currentNode,
 
     /// The path to the current node in the analysis view.
-    required UciPath currentPath,
+    required UsiPath currentPath,
 
     /// Whether the current path is on the mainline.
     required bool isOnMainline,
@@ -681,24 +598,15 @@ sealed class const StudyState._()
     /// Whether we're currently in gamebook mode, where the user has to find the right moves.
     required bool gamebookActive,
 
-    /// The PGN headers of the study chapter.
-    required IMap<String, String> pgnHeaders,
-
     /// The last move played.
-    Move? lastMove,
-
-    /// The opening of the current branch, if any.
-    Opening? currentBranchOpening,
-
-    /// The PGN root comments of the study
-    IList<PgnComment>? pgnRootComments,
+    MoveOrDrop? lastMove,
 
     @Default(false) bool engineInThreatMode,
 
-    /// Server analysis summary if a server analysis has been triggered on this chapter.
-    AnalysisSummary? analysisSummary,
+    /// The server analysis, if one has been triggered on this chapter.
+    ServerAnalysis? serverAnalysis,
 
-    /// Optional ACPL chart data of the game, coming from lichess server analysis.
+    /// Optional ACPL chart data of the game, coming from server analysis.
     IList<ExternalEval>? acplChartData,
 
     ChatState? chatState,
@@ -716,20 +624,15 @@ sealed class const StudyState._()
   /// Whether the study is writeable by the current user
   bool get isWriteable => canIContribute && !gamebookActive;
 
-  @override
-  bool get alwaysRequestCloudEval => false;
-
   /// Whether the engine is available for evaluation
   @override
   bool isEngineAvailable(EngineEvaluationPrefState prefs) =>
       isComputerAnalysisAllowed && prefs.isEnabled;
 
-  bool get isOpeningExplorerAvailable => !gamebookActive && study.chapter.features.explorer;
-
   bool get isServerAnalysisAllowed => !gamebookActive && study.chapter.features.computer;
 
   ChapterServerAnalysisStatus get chapterServerAnalysisStatus {
-    if (analysisSummary != null) {
+    if (serverAnalysis != null) {
       return ChapterServerAnalysisStatus.available;
     }
 
@@ -752,7 +655,7 @@ sealed class const StudyState._()
           orientation: pov,
           position: currentPosition!,
           savedEval: currentNode.eval,
-          serverEval: null,
+          serverEval: currentNode.serverEval,
           filters: (context: evaluationContext, path: currentPath),
         )
       : null;
@@ -762,7 +665,7 @@ sealed class const StudyState._()
 
   StudyChapter get currentChapter => study.chapter;
   bool get canGoNext => currentNode.children.isNotEmpty;
-  bool get canGoBack => currentPath.size > UciPath.empty.size;
+  bool get canGoBack => currentPath.size > UsiPath.empty.size;
 
   String get currentChapterTitle {
     final index = study.getChapterIndex(currentChapter.id);
@@ -776,20 +679,24 @@ sealed class const StudyState._()
   bool get isAtStartOfChapter => currentPath.isEmpty;
 
   String? get gamebookComment {
-    final comment = (currentNode.isRoot ? pgnRootComments : currentNode.comments)
-        ?.map((comment) => comment.text)
-        .nonNulls
-        .join('\n');
-    return comment?.isNotEmpty == true
+    final comment = currentNode.comments.map((comment) => comment.text).join('\n');
+    return comment.isNotEmpty
         ? comment
         : gamebookState == GamebookState.incorrectMove
         ? gamebookDeviationComment
         : null;
   }
 
-  String? get gamebookHint => study.hints.getOrNull(currentPath.size);
+  /// Shown when the user asks for help to find the move to play in the current position.
+  String? get gamebookHint => _mainlineGamebook?.hint;
 
-  String? get gamebookDeviationComment => study.deviationComments.getOrNull(currentPath.size);
+  /// Shown when the current position follows a move that is not the expected one.
+  String? get gamebookDeviationComment => _mainlineGamebook?.deviation;
+
+  /// What the lesson says of the position of the mainline as deep as the current one.
+  Gamebook? get _mainlineGamebook => currentPath.isEmpty
+      ? root?.annotations.gamebook
+      : root?.mainline.elementAtOrNull(currentPath.size - 1)?.annotations.gamebook;
 
   GamebookState get gamebookState {
     if (isAtEndOfChapter) return GamebookState.lessonComplete;
@@ -806,18 +713,13 @@ sealed class const StudyState._()
 
   bool get isIntroductoryChapter => currentNode.isRoot && currentNode.children.isEmpty;
 
-  IList<PgnCommentShape> get pgnShapes => IList(
-    (currentNode.isRoot ? pgnRootComments : currentNode.comments)
-        ?.map((comment) => comment.shapes)
-        .flattened,
-  );
-
   PlayerSide get playerSide =>
-      gamebookActive ? (pov == Side.white ? PlayerSide.white : PlayerSide.black) : PlayerSide.both;
+      gamebookActive ? (pov == Side.sente ? PlayerSide.sente : PlayerSide.gote) : PlayerSide.both;
 
-  PlayersAnalysis? get playersAnalysis => analysisSummary != null
-      ? (white: analysisSummary!.white, black: analysisSummary!.black)
-      : null;
+  PlayersAnalysis? get playersAnalysis => switch (serverAnalysis) {
+    ServerAnalysis(:final sente, :final gote) => (sente: sente, gote: gote),
+    null => null,
+  };
 
   @override
   bool get chatEnabled => study.chat != null;
@@ -830,42 +732,33 @@ sealed class const StudyCurrentNode._()
   const factory({
     // Null if the chapter's starting position is illegal.
     required Position? position,
-    required List<Move> children,
+    required List<MoveOrDrop> children,
     required bool isRoot,
-    SanMove? sanMove,
-    Opening? opening,
-    IList<PgnComment>? startingComments,
-    IList<PgnComment>? comments,
-    IList<int>? nags,
+    PlayedMove? playedMove,
     ClientEval? eval,
+    ExternalEval? serverEval,
+    @Default(NodeAnnotations.empty) NodeAnnotations annotations,
   }) = _StudyCurrentNode;
 
   factory illegalPosition() {
     return const StudyCurrentNode(position: null, children: [], isRoot: true);
   }
 
-  factory fromNode(Node node) {
-    final children = node.children.map((n) => n.sanMove.move).toList();
-    if (node is Branch) {
-      return StudyCurrentNode(
-        sanMove: node.sanMove,
-        position: node.position,
-        isRoot: false,
-        children: children,
-        eval: node.eval,
-        opening: node.opening,
-        startingComments: IList(node.startingComments),
-        comments: IList(node.comments),
-        nags: IList(node.nags),
-      );
-    } else {
-      return StudyCurrentNode(
-        position: node.position,
-        children: children,
-        eval: node.eval,
-        opening: node.opening,
-        isRoot: true,
-      );
-    }
-  }
+  factory fromNode(Node node) => StudyCurrentNode(
+    playedMove: node is Branch ? node.playedMove : null,
+    position: node.position,
+    isRoot: node is Root,
+    children: node.children.map((n) => n.playedMove.move).toList(),
+    eval: node.eval,
+    serverEval: node.serverEval,
+    annotations: node.annotations,
+  );
+
+  @override
+  IList<Glyph> get glyphs => annotations.glyphs;
+
+  IList<NodeComment> get comments => annotations.comments;
+
+  /// The circles and arrows drawn on the position.
+  IList<NodeShape> get shapes => annotations.shapes;
 }

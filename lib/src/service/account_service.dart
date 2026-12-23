@@ -11,6 +11,7 @@ import 'package:lichess_mobile/src/model/notifications/notifications.dart'
 import 'package:lichess_mobile/src/model/user/user.dart' show TemporaryBan, User;
 import 'package:lichess_mobile/src/service/notification_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart' show currentNavigatorKeyProvider;
+import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/play/playban.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
 import 'package:material_ui/material_ui.dart' show Navigator, Text, showAdaptiveDialog;
@@ -112,7 +113,7 @@ class AccountService(final Ref _ref) {
           content: PlaybanMessage(playban: playban, centerText: true),
           actions: [
             PlatformDialogAction(
-              child: const Text('OK'),
+              child: Text(context.l10n.mobileOkButton),
               onPressed: () {
                 Navigator.of(context).pop();
               },

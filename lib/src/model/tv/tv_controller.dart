@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/tv/tv_channel.dart';
@@ -61,11 +61,11 @@ class TvController(final TvControllerParams params) extends AsyncNotifier<TvGame
       final channels = await ref.read(tvRepositoryProvider).channels();
       final channelGame = channels[params.channel!]!;
       id = channelGame.id;
-      orientation = channelGame.side ?? Side.white;
+      orientation = channelGame.side ?? Side.sente;
     } else if (params.userId != null) {
       final userGame = await ref.read(userRepositoryProvider).getCurrentGame(params.userId!);
       id = userGame.id;
-      orientation = userGame.playerSideOf(params.userId!) ?? Side.white;
+      orientation = userGame.playerSideOf(params.userId!) ?? Side.sente;
     } else {
       id = state.value?.gameId ?? params.initialGame!.$1;
       orientation = state.value?.orientation ?? params.initialGame!.$2;

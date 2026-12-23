@@ -15,30 +15,15 @@ final messageRepositoryProvider = Provider<MessageRepository>((ref) {
   return MessageRepository(ref.watch(lichessClientProvider), ref.watch(aggregatorProvider));
 }, name: 'MessageRepositoryProvider');
 
-/// A provider that gets the unread messages count for the current user.
-final unreadMessagesProvider = FutureProvider.autoDispose<UnreadMessages>((ref) {
+/// A provider that gets the number of unread conversations of the current user.
+final unreadMessagesProvider = FutureProvider.autoDispose<int>((ref) {
   final authUser = ref.watch(authControllerProvider);
-  if (authUser == null) {
-    return Future.value((unread: 0, lichess: false));
-  }
-  final aggregator = ref.watch(aggregatorProvider);
-  return aggregator.readJson(
-    Uri(path: '/inbox/unread-count'),
-    atomicMapper: (Map<String, dynamic> json) {
-      return (unread: json['unread'] as int, lichess: json['lichess'] as bool? ?? false);
-    },
-  );
+  if (authUser == null) return Future.value(0);
+  return ref.watch(messageRepositoryProvider).unreadMessages();
 }, name: 'UnreadMessagesProvider');
 
 class const MessageRepository(final LichessClient client, final Aggregator aggregator) {
-  Future<UnreadMessages> unreadMessages() {
-    return aggregator.readJson(
-      Uri(path: '/inbox/unread-count'),
-      headers: {'Accept': 'application/json'},
-      atomicMapper: (Map<String, dynamic> json) =>
-          (unread: json['unread'] as int, lichess: json['lichess'] as bool? ?? false),
-    );
-  }
+  Future<int> unreadMessages() => aggregator.readInt(Uri(path: '/inbox/unread-count'));
 
   Future<Contacts> loadContacts() {
     return client.readJson(

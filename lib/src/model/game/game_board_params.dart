@@ -1,37 +1,35 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:shogiground/shogiground.dart';
 
 part 'game_board_params.freezed.dart';
 
 @freezed
 sealed class const GameBoardParams._() with _$GameBoardParams {
-  const factory readonly({required Variant variant, required Position position, Move? lastMove}) =
-      ReadonlyBoardParams;
+  const factory readonly({required Position position, MoveOrDrop? lastMove}) = ReadonlyBoardParams;
 
   const factory interactive({
-    required Variant variant,
     required Position position,
     required PlayerSide playerSide,
-    required void Function(Move, {bool? viaDragAndDrop}) onMove,
-    Move? lastMove,
+    required void Function(MoveOrDrop, {bool? viaDragAndDrop}) onMove,
+    MoveOrDrop? lastMove,
   }) = InteractiveBoardParams;
 
-  const factory empty({@Default(Variant.standard) Variant variant}) = EmptyBoardParams;
+  const factory empty() = EmptyBoardParams;
 
   static const emptyBoard = EmptyBoardParams();
 
-  String get fen => switch (this) {
-    ReadonlyBoardParams(:final position) => position.fen,
-    InteractiveBoardParams(:final position) => position.fen,
-    EmptyBoardParams() => kEmptyFEN,
+  String get sfen => switch (this) {
+    ReadonlyBoardParams(:final position) => position.sfen,
+    InteractiveBoardParams(:final position) => position.sfen,
+    EmptyBoardParams() => kEmptySfen,
   };
 
-  Pockets? get pockets => switch (this) {
-    ReadonlyBoardParams(:final position) => position.pockets,
-    InteractiveBoardParams(:final position) => position.pockets,
-    EmptyBoardParams() => null,
+  Rule get rule => switch (this) {
+    ReadonlyBoardParams(:final position) => position.rule,
+    InteractiveBoardParams(:final position) => position.rule,
+    EmptyBoardParams() => Rule.shogi,
   };
 
   PlayerSide get playerSide => switch (this) {
@@ -42,22 +40,16 @@ sealed class const GameBoardParams._() with _$GameBoardParams {
 }
 
 /// Board parameters for the high-performance path, where the caller owns a
-/// [ChessboardController] and drives it directly.
+/// [ShogiboardController] and drives it directly.
 ///
 /// Mutually exclusive with [GameBoardParams]: the [controller] carries the live
 /// position and game state (including `playerSide` and `sideToMove`), so this
-/// only needs to provide what isn't part of the controller — the [variant] (for
-/// board settings), the [onMove] callback, and the crazyhouse [pockets] (which
-/// the owner must refresh on each move).
+/// only needs to provide what isn't part of the controller: the [onMove] callback.
 class const ControllerBoardParams({
   /// The externally owned controller. [GameLayout] renders the board with it but
   /// never creates, disposes, or drives it.
-  required final ChessboardController controller,
-  required final Variant variant,
+  required final ShogiboardController controller,
 
   /// Called when the user completes a move on the board.
-  final void Function(Move, {bool? viaDragAndDrop})? onMove,
-
-  /// Crazyhouse pockets, or null for variants without pockets.
-  final Pockets? pockets,
+  final void Function(MoveOrDrop, {bool? viaDragAndDrop})? onMove,
 });

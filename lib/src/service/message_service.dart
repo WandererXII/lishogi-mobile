@@ -3,9 +3,11 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/model/message/message_repository.dart';
 import 'package:lichess_mobile/src/model/notifications/notifications.dart';
 import 'package:lichess_mobile/src/model/user/user_repository.dart';
+import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/notification_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/view/message/conversation_screen.dart';
@@ -20,14 +22,18 @@ final messageServiceProvider = Provider<MessageService>((Ref ref) {
 class MessageService(final Ref ref) {
   StreamSubscription<ParsedLocalNotification>? _notificationResponseSubscription;
   StreamSubscription<ReceivedFcmMessage>? _fcmSubscription;
+  StreamSubscription<SocketEvent>? _socketSubscription;
 
   void start() {
+    _socketSubscription = socketGlobalStream.listen((event) {
+      if (event.topic == 'msgNew') _refresh();
+    });
+
     _fcmSubscription = NotificationService.fcmMessageStream.listen((data) {
       final (message: fcmMessage, :fromBackground) = data;
       switch (fcmMessage) {
         case NewMessageFcmMessage():
-          ref.invalidate(contactsProvider);
-          ref.invalidate(unreadMessagesProvider);
+          _refresh();
         case _:
           break;
       }
@@ -42,6 +48,11 @@ class MessageService(final Ref ref) {
           break;
       }
     });
+  }
+
+  void _refresh() {
+    ref.invalidate(contactsProvider);
+    ref.invalidate(unreadMessagesProvider);
   }
 
   /// Handles a notification response that caused the app to open.
@@ -68,6 +79,7 @@ class MessageService(final Ref ref) {
   }
 
   void dispose() {
+    _socketSubscription?.cancel();
     _fcmSubscription?.cancel();
     _notificationResponseSubscription?.cancel();
   }

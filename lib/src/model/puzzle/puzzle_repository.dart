@@ -1,25 +1,25 @@
 import 'dart:convert';
 
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_opening.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/model/puzzle/storm.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
+import 'package:logging/logging.dart';
 
 part 'puzzle_repository.freezed.dart';
+
+final _logger = Logger('PuzzleRepository');
 
 /// A provider for the [PuzzleRepository].
 final puzzleRepositoryProvider = Provider<PuzzleRepository>((ref) {
@@ -28,59 +28,68 @@ final puzzleRepositoryProvider = Provider<PuzzleRepository>((ref) {
 }, name: 'PuzzleRepositoryProvider');
 
 class PuzzleRepository(final LichessClient client) {
+  /// Fetches puzzles of a theme, and the puzzle rating of the user.
   Future<PuzzleBatchResponse> selectBatch({
     required int nb,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
+    PuzzleThemeKey angle = PuzzleThemeKey.mix,
     PuzzleDifficulty difficulty = PuzzleDifficulty.normal,
   }) {
     return client.readJson(
       Uri(
-        path: '/api/puzzle/batch/${angle.key}',
+        path: '/training/mobile/${angle.name}',
         queryParameters: {'nb': nb.toString(), 'difficulty': difficulty.name},
       ),
-      mapper: _decodeBatchResponse,
+      headers: {'Accept': 'application/json'},
+      mapper: (json) => _decodeBatchResponse(json, nb: nb),
     );
   }
 
+  /// Sends the results of puzzles, then fetches new ones.
+  ///
+  /// The response has no puzzle if only the results could be sent.
   Future<PuzzleBatchResponse> solveBatch({
     required int nb,
     required IList<PuzzleSolution> solved,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
+    PuzzleThemeKey angle = PuzzleThemeKey.mix,
     PuzzleDifficulty difficulty = PuzzleDifficulty.normal,
-  }) {
-    return client.postReadJson(
-      Uri(
-        path: '/api/puzzle/batch/${angle.key}',
-        queryParameters: {'nb': nb.toString(), 'difficulty': difficulty.name},
-      ),
-      headers: {'Content-type': 'application/json'},
+  }) async {
+    final rounds = await client.postReadJsonList(
+      Uri(path: '/training/mobile-solve'),
+      headers: {'Accept': 'application/json', 'Content-type': 'application/json'},
       body: jsonEncode({
-        'solutions': solved.map((e) => {'id': e.id, 'win': e.win, 'rated': e.rated}).toList(),
+        'solutions': [
+          for (final solution in solved)
+            {
+              'id': solution.id.value,
+              'theme': angle.name,
+              'win': solution.win,
+              'rated': solution.rated,
+            },
+        ],
       }),
-      mapper: _decodeBatchResponse,
+      mapper: (json) => _puzzleRoundFromPick(pick(json).required()),
     );
+    try {
+      final batch = await selectBatch(nb: nb, angle: angle, difficulty: difficulty);
+      return batch.copyWith(rounds: rounds);
+    } catch (e, st) {
+      // The results must not be sent again.
+      _logger.warning('Could not fetch puzzles after sending results', e, st);
+      return PuzzleBatchResponse(puzzles: const IListConst([]), rounds: rounds);
+    }
   }
 
   Future<Puzzle> fetch(PuzzleId id) {
-    return client.readJson(Uri(path: '/api/puzzle/$id'), mapper: _puzzleFromJson);
-  }
-
-  Future<PuzzleStreakResponse> streak() {
     return client.readJson(
-      Uri(path: '/api/streak'),
-      mapper: (Map<String, dynamic> json) {
-        return PuzzleStreakResponse(
-          puzzle: _puzzleFromPick(pick(json).required()),
-          streak: IList(pick(json['streak']).asStringOrThrow().split(' ').map((e) => PuzzleId(e))),
-          timestamp: DateTime.now(),
-        );
-      },
+      Uri(path: '/training/mobile/$id'),
+      headers: {'Accept': 'application/json'},
+      mapper: (json) => pick(json, 'puzzles', 0).letOrThrow(_puzzleFromMobilePick),
     );
   }
 
-  Future<void> postStreakRun(int run) async {
-    final uri = Uri(path: '/api/streak/$run');
-    await client.postRead(uri);
+  /// Says whether the user liked a puzzle. The server only takes it once it has the result.
+  Future<void> vote(PuzzleId id, {required bool isUp}) {
+    return client.postRead(Uri(path: '/training/$id/vote'), body: {'vote': isUp.toString()});
   }
 
   Future<PuzzleStormResponse> storm() {
@@ -97,7 +106,11 @@ class PuzzleRepository(final LichessClient client) {
     );
   }
 
-  Future<StormNewHigh?> postStormRun(StormRunStats stats) {
+  /// Saves a run. The server only does it for one with the [signature] of its key.
+  Future<({bool isSaved, StormNewHigh? newHigh})> postStormRun(
+    StormRunStats stats, {
+    String? signature,
+  }) {
     final Map<String, String> body = {
       'puzzles': stats.history.length.toString(),
       'score': stats.score.toString(),
@@ -107,16 +120,20 @@ class PuzzleRepository(final LichessClient client) {
       'time': stats.time.inSeconds.toString(),
       'highest': stats.highest.toString(),
       'notAnExploit': "Yes, we know that you can send whatever score you like. That's why there's no leaderboards and no competition.",
+      'signed': ?signature,
     };
 
     return client.postReadJson(
       Uri(path: '/storm'),
       body: body,
       mapper: (Map<String, dynamic> json) {
-        return pick(json['newHigh']).letOrNull(
-          (p) => StormNewHigh(
-            key: p('key').asStormNewHighTypeOrThrow(),
-            prev: p('prev').asIntOrThrow(),
+        return (
+          isSaved: pick(json['saved']).asBoolOrFalse(),
+          newHigh: pick(json['newHigh']).letOrNull(
+            (p) => StormNewHigh(
+              key: p('key').asStormNewHighTypeOrThrow(),
+              prev: p('prev').asIntOrThrow(),
+            ),
           ),
         );
       },
@@ -164,16 +181,6 @@ class PuzzleRepository(final LichessClient client) {
     );
   }
 
-  Future<IList<PuzzleOpeningFamily>> puzzleOpenings({bool alphabetical = false}) async {
-    final result = await client.readJson(
-      Uri(path: '/training/openings'),
-      headers: {'Accept': 'application/json'},
-      mapper: _puzzleOpeningFromJson,
-    );
-    if (!alphabetical) return result;
-    return result.sort((a, b) => a.name.compareTo(b.name));
-  }
-
   Future<IList<PuzzleId>> puzzleReplay(int days, String theme) {
     return client.readJson(
       Uri(path: '/api/puzzle/replay/$days/$theme'),
@@ -181,49 +188,26 @@ class PuzzleRepository(final LichessClient client) {
     );
   }
 
-  PuzzleBatchResponse _decodeBatchResponse(Map<String, dynamic> json) {
-    final puzzles = json['puzzles'];
-    if (puzzles is! List<dynamic>) {
-      throw const FormatException('puzzles: expected a list');
-    }
-    return PuzzleBatchResponse(
-      puzzles: IList(
-        puzzles.map((e) {
-          if (e is! Map<String, dynamic>) {
-            throw const FormatException('Expected an object');
-          }
-          return _puzzleFromJson(e);
-        }),
-      ),
-      glicko: pick(json['glicko']).letOrNull(_puzzleGlickoFromPick),
-      rounds: pick(json['rounds'])
-          .letOrNull((p0) => IList(p0.asListOrNull((p1) => _puzzleRoundFromPick(p1)))),
-    );
-  }
+  /// The server can send more puzzles than the [nb] asked for: the others are dropped.
+  PuzzleBatchResponse _decodeBatchResponse(Map<String, dynamic> json, {required int nb}) =>
+      PuzzleBatchResponse(
+        puzzles: pick(json, 'puzzles').asListOrThrow(_puzzleFromMobilePick).take(nb).toIList(),
+        userRating: pick(json, 'user').letOrNull(
+          (user) => PuzzleUserRating(
+            rating: user('rating').asIntOrThrow(),
+            provisional: user('provisional').asBoolOrFalse(),
+          ),
+        ),
+      );
 }
 
 @freezed
 sealed class PuzzleBatchResponse with _$PuzzleBatchResponse {
   const factory({
     required IList<Puzzle> puzzles,
-    PuzzleGlicko? glicko,
+    PuzzleUserRating? userRating,
     IList<PuzzleRound>? rounds,
   }) = _PuzzleBatchResponse;
-}
-
-@freezed
-sealed class PuzzleStreakResponse with _$PuzzleStreakResponse {
-  const factory({
-    required Puzzle puzzle,
-    required IList<PuzzleId> streak,
-
-    /// Timestamp of the response, used as streak unique identifier.
-    ///
-    /// This field is not returned by the API but it is used to force the
-    /// [puzzleControllerProvider] to recompute when the streak provider is invalidated
-    /// and the server sends again the exact same streak data.
-    required DateTime timestamp,
-  }) = _PuzzleStreakResponse;
 }
 
 @freezed
@@ -263,15 +247,23 @@ PuzzleDashboard _puzzleDashboardFromJson(Map<String, dynamic> json) =>
 IMap<PuzzleThemeKey, PuzzleThemeData> _puzzleThemeFromJson(Map<String, dynamic> json) =>
     _puzzleThemeFromPick(pick(json).required());
 
-IList<PuzzleOpeningFamily> _puzzleOpeningFromJson(Map<String, dynamic> json) =>
-    _puzzleOpeningFromPick(pick(json).required());
-
+/// Reads a puzzle with the details of its game, or of its source.
 Puzzle _puzzleFromPick(RequiredPick pick) {
+  final source = pick('game');
+  final game = source('id').value != null ? source.letOrNull(_puzzleGameFromPick) : null;
+  final puzzle = pick('puzzle').letOrThrow(_puzzleDatafromPick);
   return Puzzle(
-    puzzle: pick('puzzle').letOrThrow(_puzzleDatafromPick),
-    game: pick('game').letOrThrow(_puzzleGameFromPick),
+    puzzle: puzzle.copyWith(
+      gameId: game?.id,
+      author: source('author').asStringOrNull(),
+      description: source('description').asStringOrNull(),
+    ),
+    game: game,
   );
 }
+
+/// Reads a puzzle that comes without its game.
+Puzzle _puzzleFromMobilePick(RequiredPick pick) => Puzzle(puzzle: _puzzleDatafromPick(pick));
 
 StormDashboard _stormDashboardFromJson(Map<String, dynamic> json) =>
     _stormDashboardFromPick(pick(json).required());
@@ -300,9 +292,10 @@ StormDayScore _stormDayFromPick(RequiredPick pick, DateFormat format) => StormDa
 LitePuzzle _litePuzzleFromPick(RequiredPick pick) {
   return LitePuzzle(
     id: pick('id').asPuzzleIdOrThrow(),
-    fen: pick('fen').asStringOrThrow(),
+    sfen: pick('sfen').asStringOrThrow(),
     solution: pick('line').asStringOrThrow().split(' ').toIList(),
     rating: pick('rating').asIntOrThrow(),
+    lastMove: pick('lastUsi').asUsiMoveOrNull(),
   );
 }
 
@@ -320,17 +313,12 @@ PuzzleData _puzzleDatafromPick(RequiredPick pick) {
     id: pick('id').asPuzzleIdOrThrow(),
     rating: pick('rating').asIntOrThrow(),
     plays: pick('plays').asIntOrThrow(),
-    initialPly: pick('initialPly').asIntOrThrow(),
+    initialSfen: pick('initialSfen').asStringOrThrow(),
+    initialMove: pick('initialUsi').asUsiMoveOrNull(),
     solution: pick('solution').asListOrThrow((p0) => p0.asStringOrThrow()).lock,
     themes: pick('themes').asListOrThrow((p0) => p0.asStringOrThrow()).toSet().lock,
-  );
-}
-
-PuzzleGlicko _puzzleGlickoFromPick(RequiredPick pick) {
-  return PuzzleGlicko(
-    rating: pick('rating').asDoubleOrThrow(),
-    deviation: pick('deviation').asDoubleOrThrow(),
-    provisional: pick('provisional').asBoolOrNull(),
+    gameId: pick('gameId').asGameIdOrNull(),
+    author: pick('author').asStringOrNull(),
   );
 }
 
@@ -345,23 +333,24 @@ PuzzleRound _puzzleRoundFromPick(RequiredPick pick) {
 PuzzleGame _puzzleGameFromPick(RequiredPick pick) {
   return PuzzleGame(
     id: pick('id').asGameIdOrThrow(),
-    perf: pick('perf', 'key').asPerfOrThrow(),
     rated: pick('rated').asBoolOrThrow(),
-    white: pick('players').letOrThrow(
-      (it) => it.asListOrThrow(_puzzlePlayerFromPick).firstWhere((p) => p.side == Side.white),
+    sente: pick('players').letOrThrow(
+      (it) => it.asListOrThrow(_puzzlePlayerFromPick).firstWhere((p) => p.side == Side.sente),
     ),
-    black: pick('players').letOrThrow(
-      (it) => it.asListOrThrow(_puzzlePlayerFromPick).firstWhere((p) => p.side == Side.black),
+    gote: pick('players').letOrThrow(
+      (it) => it.asListOrThrow(_puzzlePlayerFromPick).firstWhere((p) => p.side == Side.gote),
     ),
-    pgn: pick('pgn').asStringOrThrow(),
+    moves: pick('moves').asStringOrThrow(),
   );
 }
 
 PuzzleGamePlayer _puzzlePlayerFromPick(RequiredPick pick) {
   return PuzzleGamePlayer(
-    name: pick('name').asStringOrThrow(),
+    name: pick('name').asStringOrNull(),
     side: pick('color').asSideOrThrow(),
     title: pick('title').asStringOrNull(),
+    rating: pick('rating').asIntOrNull(),
+    aiLevel: pick('ai').asIntOrNull(),
   );
 }
 
@@ -369,10 +358,10 @@ PuzzleHistoryEntry _historyPuzzleFromPick(RequiredPick pick) {
   return PuzzleHistoryEntry(
     win: pick('win').asBoolOrThrow(),
     date: pick('date').asDateTimeFromMillisecondsOrThrow(),
-    rating: pick('puzzle', 'rating').asIntOrThrow(),
-    id: pick('puzzle', 'id').asPuzzleIdOrThrow(),
-    fen: pick('puzzle', 'fen').asStringOrThrow(),
-    lastMove: pick('puzzle', 'lastMove').asUciMoveOrThrow(),
+    rating: pick('puzzleRating').asIntOrThrow(),
+    id: pick('id').asPuzzleIdOrThrow(),
+    sfen: pick('sfen').asStringOrThrow(),
+    lastMove: pick('lastUsi').asUsiMoveOrNull(),
   );
 }
 
@@ -420,24 +409,4 @@ IMap<PuzzleThemeKey, PuzzleThemeData> _puzzleThemeFromPick(RequiredPick pick) {
   });
 
   return result.lock;
-}
-
-IList<PuzzleOpeningFamily> _puzzleOpeningFromPick(RequiredPick pick) {
-  return pick('openings').asListOrThrow((openingPick) {
-    final familyPick = openingPick('family');
-    final openings = openingPick('openings').asListOrNull(
-      (openPick) => (
-        key: openPick('key').asStringOrThrow(),
-        name: openPick('name').asStringOrThrow(),
-        count: openPick('count').asIntOrThrow(),
-      ),
-    );
-
-    return (
-      key: familyPick('key').asStringOrThrow(),
-      name: familyPick('name').asStringOrThrow(),
-      count: familyPick('count').asIntOrThrow(),
-      openings: openings != null ? openings.toIList() : IList<PuzzleOpeningData>(const []),
-    );
-  }).toIList();
 }

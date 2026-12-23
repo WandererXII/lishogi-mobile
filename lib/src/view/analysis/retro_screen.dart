@@ -1,15 +1,17 @@
 import 'dart:math' as math;
 
 import 'package:auto_size_text/auto_size_text.dart';
-import 'package:chessground/chessground.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/retro_controller.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
@@ -28,10 +30,11 @@ import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
-import 'package:lichess_mobile/src/widgets/pgn.dart';
+import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const RetroScreen({required final RetroOptions options, super.key}) extends ConsumerWidget {
   static Route<dynamic> buildRoute(RetroOptions options) {
@@ -109,7 +112,7 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
             mainAxisAlignment: MainAxisAlignment.center,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(context.l10n.calculatingMoves),
+              Text(context.l10n.mobileCalculatingMoves),
               Padding(
                 padding: Styles.bodySectionPadding,
                 child: LinearProgressIndicator(value: asyncState.value?.serverAnalysisProgress),
@@ -129,9 +132,8 @@ class const _RetroScreen(final RetroOptions options) extends ConsumerWidget {
 
     return AnalysisLayout(
       pov: state.pov,
-      sideToMove: state.currentPosition.turn,
-      boardBuilder: (context, boardSize, borderRadius) =>
-          RetroAnalysisBoard(options, boardSize: boardSize, boardRadius: borderRadius),
+      boardBuilder: (context, layout, borderRadius) =>
+          RetroAnalysisBoard(options, layout: layout, boardRadius: borderRadius),
       engineGaugeBuilder: (context) {
         return EngineGauge(params: state.engineGaugeParams);
       },
@@ -151,9 +153,7 @@ class const _RetroScreen(final RetroOptions options) extends ConsumerWidget {
                     FilledButton(
                       onPressed: ref.read(retroControllerProvider(options).notifier).flipSide,
                       child: Text(
-                        state.pov == Side.white
-                            ? context.l10n.reviewBlackMistakes
-                            : context.l10n.reviewWhiteMistakes,
+                        context.l10n.reviewXMistakes(context.l10n.sideName(state.pov.opposite)),
                       ),
                     ),
                 ],
@@ -168,7 +168,7 @@ class const _RetroScreen(final RetroOptions options) extends ConsumerWidget {
 
 class const RetroAnalysisBoard(
   final RetroOptions options, {
-  required super.boardSize,
+  required super.layout,
   super.boardRadius,
 }) extends AnalysisBoard {
   @override
@@ -203,7 +203,7 @@ class _RetroAnalysisBoardState()
   bool computeInteractive(RetroState state) => state.feedback != RetroFeedback.evalMove;
 
   @override
-  void onUserMove(Move move) {
+  void onUserMove(MoveOrDrop move) {
     ref.read(retroControllerProvider(widget.options).notifier).onUserMove(move);
   }
 
@@ -212,7 +212,7 @@ class _RetroAnalysisBoardState()
       (context: analysisState.evaluationContext, path: analysisState.currentPath);
 
   @override
-  String computeFen(RetroState state) => state.currentPosition.board.fen;
+  String computeSfen(RetroState state) => state.currentPosition.sfen;
 
   @override
   ISet<Shape> get extraShapes {
@@ -291,7 +291,7 @@ class const _BottomBar(final RetroOptions options) extends ConsumerWidget {
                 child: BottomBarButton(
                   key: const ValueKey('goto-previous'),
                   onTap: onGoBack,
-                  label: context.l10n.studyBack,
+                  label: context.l10n.back,
                   showLabel: true,
                   icon: CupertinoIcons.chevron_back,
                   showTooltip: false,
@@ -319,6 +319,7 @@ class const _BottomBar(final RetroOptions options) extends ConsumerWidget {
 class const _FeedbackWidget(final RetroOptions options) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final notation = ref.watch(moveNotationProvider);
     final state = ref.watch(retroControllerProvider(options)).requireValue;
 
     final feedbackTile = state.hasMistakes
@@ -326,33 +327,41 @@ class const _FeedbackWidget(final RetroOptions options) extends ConsumerWidget {
             RetroFeedback.findMove => FeedbackTile(
               leading: SideToPlayPiece(side: state.pov),
               title: Text(
-                context.l10n.xWasPlayed(_branchMoveToString(state.currentMistake!.userBranch)),
+                context.l10n.xWasPlayed(
+                  _branchMoveToString(
+                    notation,
+                    state.currentMistake!.branch.position,
+                    state.currentMistake!.userBranch,
+                  ),
+                ),
                 overflow: TextOverflow.ellipsis,
               ),
               subtitle: Text(
-                state.pov == Side.white
-                    ? context.l10n.findBetterMoveForWhite
-                    : context.l10n.findBetterMoveForBlack,
+                context.l10n.findBetterMoveForX(context.l10n.sideName(state.pov)),
                 overflow: TextOverflow.ellipsis,
                 maxLines: 2,
               ),
             ),
             RetroFeedback.correct => FeedbackTile(
               leading: Icon(Icons.check, size: 36, color: context.lichessColors.green),
-              title: Text(context.l10n.puzzleGoodMove),
+              title: Text(context.l10n.goodMove),
             ),
             RetroFeedback.incorrect => FeedbackTile(
               leading: Icon(Icons.close, size: 36, color: context.lichessColors.red),
               title: Text(context.l10n.youCanDoBetter),
-              subtitle: state.pov == Side.white
-                  ? Text(context.l10n.tryAnotherMoveForWhite)
-                  : Text(context.l10n.tryAnotherMoveForBlack),
+              subtitle: Text(context.l10n.tryAnotherMoveForX(context.l10n.sideName(state.pov))),
             ),
             RetroFeedback.viewingSolution => FeedbackTile(
               leading: const Icon(Icons.check, size: 36),
               title: Text(context.l10n.solution),
               subtitle: Text(
-                context.l10n.bestWasX(_branchMoveToString(state.currentMistake!.serverBranch)),
+                context.l10n.bestWasX(
+                  _branchMoveToString(
+                    notation,
+                    state.currentMistake!.branch.position,
+                    state.currentMistake!.serverBranch,
+                  ),
+                ),
               ),
             ),
             RetroFeedback.evalMove => FeedbackTile(
@@ -366,27 +375,20 @@ class const _FeedbackWidget(final RetroOptions options) extends ConsumerWidget {
             RetroFeedback.done => FeedbackTile(
               leading: SideToPlayPiece(side: state.pov),
               title: Text(
-                state.pov == Side.white
-                    ? context.l10n.doneReviewingWhiteMistakes
-                    : context.l10n.doneReviewingBlackMistakes,
+                context.l10n.doneReviewingXMistakes(context.l10n.sideName(state.pov)),
                 overflow: TextOverflow.ellipsis,
               ),
             ),
           }
         : FeedbackTile(
             leading: SideToPlayPiece(side: state.pov),
-            title: AutoSizeText(
-              state.pov == Side.white
-                  ? context.l10n.noMistakesFoundForWhite
-                  : context.l10n.noMistakesFoundForBlack,
-            ),
+            title: AutoSizeText(context.l10n.noMistakesFoundForX(context.l10n.sideName(state.pov))),
           );
 
     return Padding(padding: const EdgeInsets.all(8.0), child: feedbackTile);
   }
 }
 
-String _branchMoveToString(ViewBranch branch) {
-  final nag = moveAnnotationChar(branch.nags ?? []);
-  return '${(branch.position.ply / 2).ceil()}${branch.position.turn == Side.black ? '.' : '...'} ${branch.sanMove.san}$nag';
-}
+String _branchMoveToString(MoveNotation notation, Position parent, ViewBranch branch) =>
+    '${parent.moveNumber}. ${moveText(notation, parent, branch.playedMove.move)}'
+    '${glyphsText(branch.glyphs)}';

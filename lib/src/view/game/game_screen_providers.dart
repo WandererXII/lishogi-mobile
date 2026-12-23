@@ -185,15 +185,14 @@ class IsBoardTurnedNotifier() extends Notifier<bool> {
 
 /// User game preferences, defined server-side.
 final userGamePrefsProvider = FutureProvider.autoDispose
-    .family<
-      ({ServerGamePrefs? prefs, bool shouldConfirmMove, bool isZenModeEnabled, bool canAutoQueen}),
-      GameFullId
-    >((Ref ref, GameFullId gameId) async {
+    .family<({ServerGamePrefs? prefs, bool shouldConfirmMove, bool isZenModeEnabled}), GameFullId>((
+      Ref ref,
+      GameFullId gameId,
+    ) async {
       final state = await ref.watch(gameControllerProvider(gameId).future);
       return (
         prefs: state.game.prefs,
         shouldConfirmMove: state.shouldConfirmMove,
-        isZenModeEnabled: state.isZenModeEnabled,
-        canAutoQueen: state.canAutoQueen,
+        isZenModeEnabled: state.isZenModeActive,
       );
     }, name: 'UserGamePrefsProvider');

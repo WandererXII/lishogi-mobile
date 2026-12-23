@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/study/study.dart';
@@ -13,7 +13,7 @@ import 'package:material_ui/material_ui.dart';
 class const CreateStudyBottomSheet({
   required final LightUser user,
   final void Function(BuildContext, StudyId)? onStudyCreated,
-  final String? pgn,
+  final String? usiLine,
   final Side? orientation,
 }) extends ConsumerStatefulWidget {
   @override
@@ -26,8 +26,6 @@ class _CreateStudyBottomSheetState() extends ConsumerState<CreateStudyBottomShee
     chat: StudyFeatureAccess.member,
     cloneable: StudyFeatureAccess.everyone,
     computer: StudyFeatureAccess.everyone,
-    explorer: StudyFeatureAccess.everyone,
-    shareable: StudyFeatureAccess.everyone,
     visibility: StudyVisibility.unlisted,
     sticky: true,
   );
@@ -123,23 +121,6 @@ class _CreateStudyBottomSheetState() extends ConsumerState<CreateStudyBottomShee
                 ),
 
                 ListTile(
-                  title: Text(context.l10n.openingExplorerAndTablebase),
-                  trailing: TextButton(
-                    onPressed: () {
-                      showChoicePicker(
-                        context,
-                        choices: StudyFeatureAccess.values,
-                        selectedItem: payload.explorer,
-                        labelBuilder: (StudyFeatureAccess access) => Text(access.l10(context)),
-                        onSelectedItemChanged: (StudyFeatureAccess value) =>
-                            setState(() => payload = payload.copyWith(explorer: value)),
-                      );
-                    },
-                    child: Text(payload.explorer.l10(context)),
-                  ),
-                ),
-
-                ListTile(
                   title: Text(context.l10n.studyAllowCloning),
                   trailing: TextButton(
                     onPressed: () {
@@ -188,7 +169,7 @@ class _CreateStudyBottomSheetState() extends ConsumerState<CreateStudyBottomShee
                 builder: (context) => CreateStudyChapterBottomSheet(
                   params: CreateFirstChapterOfNewStudy(
                     payload,
-                    pgn: widget.pgn,
+                    usiLine: widget.usiLine,
                     orientation: widget.orientation,
                   ),
                   initialChapterName: context.l10n.studyChapterX('1'),

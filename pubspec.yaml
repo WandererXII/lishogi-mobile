@@ -14,7 +14,6 @@ dependencies:
   app_settings: ^9.0.1
   async: ^2.13.1
   auto_size_text: ^3.0.0
-  chessground: ^11.1.2
   clock: ^1.1.3
   collection: ^1.19.1
   connectivity_plus: ^7.3.2
@@ -23,14 +22,14 @@ dependencies:
   cupertino_http: ^3.1.1
   cupertino_icons: ^2.0.0
   cupertino_ui: ^1.1.6
-  dartchess: ^0.15.1
+  dartshogi:
+    path: ../dartshogi
   deep_pick: ^1.3.0
   device_info_plus: ^13.3.0
   device_preview: ^3.0.0
   dynamic_system_colors: ^1.9.0
   fast_immutable_collections: ^12.0.0
   ffi: ^2.2.0
-  file_picker: ^13.3.2
   firebase_core: ^5.1.0
   firebase_crashlytics: ^6.0.1
   firebase_messaging: ^17.0.1
@@ -47,7 +46,6 @@ dependencies:
       url: https://github.com/HaonRekcef/flutter_markdown_plus.git
       ref: 74dd63f3dc91bcf919a612a1816ca82df248472e
   flutter_native_splash: ^2.4.8
-  flutter_onnxruntime: ^1.9.0
   flutter_riverpod: ^3.5.0
   flutter_secure_storage: ^11.2.0
   flutter_slidable: ^5.2.0
@@ -59,8 +57,6 @@ dependencies:
   intl: ^0.20.3
   jni: ^1.2.1
   json_annotation: ^4.12.0
-  l10n_esperanto: ^3.0.0
-  lc0: ^0.1.0
   liquid_glass_widgets: ^1.29.0
   logging: ^1.3.0
   material_color_utilities: ^0.13.0
@@ -79,6 +75,8 @@ dependencies:
   result_extensions: ^0.2.0
   share_plus: ^13.3.1
   shared_preferences: ^2.5.6
+  shogiground:
+    path: ../flutter-shogiground
   signal_strength_indicator: ^0.5.0
   sound_effect: ^0.3.0
   sqflite: ^2.4.5
@@ -103,6 +101,11 @@ dev_dependencies:
   stream_channel: ^2.1.4
   wakelock_plus_platform_interface: ^1.7.0
 
+# shogiground names dartshogi by git ref
+dependency_overrides:
+  dartshogi:
+    path: ../dartshogi
+
 flutter:
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -110,26 +113,19 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/chess_openings.db
     - assets/images/
-    - assets/images/stockfish/
-    - assets/images/maia/
-    - assets/images/fide-fed/
-    - assets/images/learn/
-    - assets/images/learn/pieces/
-    - assets/images/practice/
     - assets/images/board-glyphs/
-    - assets/sounds/futuristic/
-    - assets/sounds/lisp/
-    - assets/sounds/nes/
-    - assets/sounds/piano/
-    - assets/sounds/standard/
-    - assets/sounds/sfx/
-    - assets/board-thumbnails/
-    - assets/maia/
-    - assets/positions.json
-    - assets/endgames.json
-    - assets/practice.json
+    - assets/sounds/misc/
+    - assets/sounds/system/shogi/
+    - assets/sounds/system/shogialt/
+    - assets/sounds/system/nes/
+    - assets/sounds/system/sfx/
+    - assets/sounds/clock/system/
+    - assets/sounds/clock/shougi_sennin/
+    - assets/sounds/clock/ippan_dansei/
+    - assets/sounds/clock/robot_ja/
+    - assets/sounds/clock/eigo/
+    - assets/sounds/clock/robot_en/
 
   fonts:
     - family: LichessIcons
@@ -138,10 +134,7 @@ flutter:
     - family: SocialIcons
       fonts:
         - asset: assets/fonts/SocialIcons.ttf
-    - family: ChessFont
-      fonts:
-        - asset: assets/fonts/ChessSansPiratf.ttf
-    - family: LichessPuzzleIcons
+    - family: PuzzleIcons
       fonts:
         - asset: assets/fonts/PuzzleIcons.ttf
 

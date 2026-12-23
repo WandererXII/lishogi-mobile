@@ -28,7 +28,7 @@ class const SettingsListTile({
     return Semantics(
       container: true,
       button: true,
-      label: '$settingsLabel: $settingsValue',
+      label: '${settingsLabel.data}: $settingsValue',
       excludeSemantics: true,
       child: ListTile(
         leading: icon,
@@ -183,6 +183,7 @@ class const _SettingsTitle({required final Text title}) extends StatelessWidget 
 /// small number of options.
 class const ChoicePicker<T>({
   super.key,
+  final Widget? header,
   required final List<T> choices,
   required final T selectedItem,
   required final Widget Function(T choice) titleBuilder,
@@ -202,6 +203,7 @@ class const ChoicePicker<T>({
   @override
   Widget build(BuildContext context) {
     return ListSection(
+      header: header,
       children: [
         for (final value in choices)
           ListTile(

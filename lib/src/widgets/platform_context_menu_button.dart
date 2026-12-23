@@ -36,7 +36,7 @@ List<Widget> glassMenuItems(BuildContext context, List<ContextMenuEntry> entries
   final isCheckMenu = _actionsOf(entries).any((action) => action._hasCheckMark);
   // The package's title style (the theme text color at 90%), with the line height the menu sizes
   // the items with (1.2, the app's is taller): the titles are measured with it. In dark mode, the
-  // iOS label color (opaque white), like an iOS menu: the theme's off-white at 90% reads dim on the
+  // iOS label color (opaque sente), like an iOS menu: the theme's off-sente at 90% reads dim on the
   // thick menu glass.
   final textColor = Theme.of(context).brightness == Brightness.dark
       ? CupertinoColors.label.darkColor

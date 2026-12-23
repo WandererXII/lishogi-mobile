@@ -2,42 +2,36 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/common/chess960.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/local_game_clock.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
 import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
 import 'package:lichess_mobile/src/model/engine/engine_opponent.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
-import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/engine/practice_analyser.dart';
 import 'package:lichess_mobile/src/model/engine/practice_comment.dart';
 import 'package:lichess_mobile/src/model/engine/work.dart';
-import 'package:lichess_mobile/src/model/explorer/opening_explorer.dart';
-import 'package:lichess_mobile/src/model/explorer/opening_explorer_preferences.dart';
-import 'package:lichess_mobile/src/model/explorer/opening_explorer_repository.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
-import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/game/offline_computer_game.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/offline_computer/computer_analysis.dart';
 import 'package:lichess_mobile/src/model/offline_computer/offline_computer_clock.dart';
 import 'package:lichess_mobile/src/model/offline_computer/offline_computer_game_storage.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
+import 'package:lichess_mobile/src/model/ui_events.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:logging/logging.dart';
@@ -47,10 +41,6 @@ part 'offline_computer_game_controller.freezed.dart';
 final _random = Random();
 
 final _logger = Logger('OfflineComputerGameController');
-
-/// Ply threshold for opening phase. Below this, we check the master database
-/// to consider book moves as good regardless of engine evaluation.
-const _kOpeningPlyThreshold = 30;
 
 /// How long the player's move waits for the analysis of the position it was played in.
 ///
@@ -78,10 +68,14 @@ final _kMoveEvalWait = _kMoveEvalMaxSearchTime + const Duration(seconds: 1);
 /// Extra breathing room after the configured piece animation before starting local engine work.
 const _kEngineMoveAnimationBuffer = Duration(milliseconds: 50);
 
+/// The message shown when the engine could not play, which leaves the game waiting for its move.
+const _kNoEngineMoveMessage =
+    'The computer could not play. Take a move back, or leave the game and open it again.';
+
 /// Depth threshold for using an engine evaluation for move evaluation in practice mode.
 ///
 /// The search is done with multipv=1 here, so we can reach higher depths.
-const _kMoveEvalMinDepth = kDebugMode ? 14 : 18;
+const _kMoveEvalMinDepth = 14;
 
 final offlineComputerGameControllerProvider =
     NotifierProvider.autoDispose<OfflineComputerGameController, OfflineComputerGameState>(
@@ -90,9 +84,6 @@ final offlineComputerGameControllerProvider =
     );
 
 class OfflineComputerGameController() extends Notifier<OfflineComputerGameState> {
-  /// The engine the hints and the move feedback run on, whatever the user's preference.
-  static const _analysisEnginePref = ChessEnginePref.sfLight;
-
   /// The analysis socket, held open for as long as the game is.
   ///
   /// Nothing here reads from it: the cloud evals go over the same pooled connection from
@@ -107,44 +98,24 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   ProviderSubscription<EngineEvaluationState>? _evaluatorSubscription;
   EvaluationContext? _evaluatorContext;
   ProviderSubscription<EngineOpponent>? _opponentSubscription;
-  OpponentSpec? _opponentSpec;
+  StockfishLevel? _opponentLevel;
 
   /// Stops whatever the engines are doing for this game: the opponent's search, and any hint or
   /// move evaluation in flight.
   void _stopThinking() {
-    _opponent.stop();
+    _stopOpponent();
     _analyser.yieldEngine();
     _evaluator.stop();
   }
 
-  /// How this device's engines share it.
+  /// Stops the opponent's search, whose move would otherwise be played in whatever game comes next.
+  void _stopOpponent() => _opponentSubscription?.read().stop();
+
+  /// How the engine shares the device with the app.
   EngineBudget get _budget => ref.read(engineBudgetProvider);
 
   /// The clock of the game, which only runs when the game is played with a time control.
   LocalGameClock get _clock => ref.read(offlineComputerClockProvider.notifier);
-
-  /// Whether the evaluator and the opponent are the same engine, and so must be asked for the
-  /// same options.
-  ///
-  /// True on every variant Stockfish cannot play: Fairy-Stockfish is then both the only engine
-  /// that can evaluate the position and the one the opponent plays on, and the same [EngineSpec]
-  /// is the same [Engine]. False when this game never evaluates at all — the opponent then has
-  /// the engine to itself, and a table sized for hints nobody asks for would be held for nothing.
-  bool get _sharesOneEngine {
-    if (!state.game.casual && !state.game.practiceMode) return false;
-    final variant = state.game.meta.variant;
-    return state.game.opponentSpec.engineSpec.slot ==
-        evaluatorEngineSlotFor(
-          ref,
-          variant,
-          state.game.initialPosition,
-          enginePref: _analysisEnginePref,
-        );
-  }
-
-  /// The cores the evaluator asks for. The table it gets is the engine's own, settled when the
-  /// engine was created.
-  int get _evaluatorThreads => _budget.offlineEvalThreads;
 
   /// The analysis that runs on the position the game is at, for hints and move feedback.
   late final PracticeAnalyser _analyser = PracticeAnalyser(
@@ -152,7 +123,6 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     evaluator: () => _evaluator,
     // A game leaves the book behind, and past that point nobody has ever reached the position for
     // the server to have an evaluation of it.
-    alwaysRequestCloudEvals: false,
     onEval: _onAnalysisEval,
   );
 
@@ -174,7 +144,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   void resumeClock() {
     if (!ref.mounted) return;
     final clock = ref.read(offlineComputerClockProvider);
-    if (clock.timeIncrement.isInfinite || clock.flagSide != null) return;
+    if (clock.config.isInfinite || clock.flagSide != null) return;
     if (!state.game.playable || state.game.steps.length <= 1) return;
     _clock.resume(state.turn);
   }
@@ -191,7 +161,6 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     id: state.game.id,
     variant: state.game.meta.variant,
     initialPosition: state.game.initialPosition,
-    enginePref: _analysisEnginePref,
   );
 
   PositionEvaluator get _evaluator {
@@ -210,13 +179,13 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   }
 
   EngineOpponent get _opponent {
-    final spec = state.game.opponentSpec;
-    if (_opponentSpec != spec) {
+    final level = state.game.stockfishLevel;
+    if (_opponentLevel != level) {
       _opponentSubscription?.close();
-      _opponentSpec = spec;
-      _opponentSubscription = ref.listen(engineOpponentProvider(spec), (_, _) {});
+      _opponentLevel = level;
+      _opponentSubscription = ref.listen(engineOpponentProvider(level), (_, _) {});
     }
-    return ref.read(engineOpponentProvider(spec));
+    return ref.read(engineOpponentProvider(level));
   }
 
   @override
@@ -239,36 +208,35 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
       _opponentSubscription?.close();
     });
     return OfflineComputerGameState.initial(
-      opponentSpec: const StockfishOpponentSpec(StockfishLevel.defaultLevel),
-      playerSide: Side.white,
+      stockfishLevel: StockfishLevel.defaultLevel,
+      playerSide: Side.sente,
       humanPlayer: Player(onGame: true, user: ref.read(authControllerProvider)?.user),
     );
   }
 
   void startNewGame({
-    required OpponentSpec opponentSpec,
+    required StockfishLevel stockfishLevel,
     required Side playerSide,
     required bool casual,
     required bool practiceMode,
-    Variant variant = Variant.standard,
-    String? initialFen,
-    TimeIncrement timeIncrement = const TimeIncrement.infinite(),
+    String? initialSfen,
+    ClockConfig clockConfig = const ClockConfig.infinite(),
   }) {
+    _stopOpponent();
     _analyser.clear();
     // Practice mode has no clock: thinking about the feedback it gives is the point of it, and a
     // move there waits on an evaluation the player did not ask for.
-    final effectiveTimeIncrement = practiceMode ? const TimeIncrement.infinite() : timeIncrement;
+    final effectiveClockConfig = practiceMode ? const ClockConfig.infinite() : clockConfig;
     state = OfflineComputerGameState.initial(
-      opponentSpec: opponentSpec,
+      stockfishLevel: stockfishLevel,
       playerSide: playerSide,
       casual: casual,
       practiceMode: practiceMode,
-      variant: variant,
-      initialFen: initialFen,
-      timeIncrement: effectiveTimeIncrement,
+      initialSfen: initialSfen,
+      clockConfig: effectiveClockConfig,
       humanPlayer: Player(onGame: true, user: ref.read(authControllerProvider)?.user),
     );
-    _clock.setupClock(effectiveTimeIncrement);
+    _clock.setupClock(effectiveClockConfig);
 
     if (state.turn != playerSide) {
       _playEngineMove();
@@ -279,13 +247,14 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
 
   /// Load a game from storage.
   void loadGame(SavedOfflineComputerGame savedGame) {
+    _stopOpponent();
     _analyser.clear();
     final game = savedGame.game;
     state = OfflineComputerGameState(game: game, stepCursor: game.steps.length - 1);
     _clock.setupClock(
-      savedGame.timeIncrement,
-      whiteTimeLeft: savedGame.whiteTimeLeft,
-      blackTimeLeft: savedGame.blackTimeLeft,
+      savedGame.clockConfig,
+      sente: savedGame.senteClock,
+      gote: savedGame.goteClock,
     );
 
     if (game.playable && state.turn == game.playerSide && (game.casual || game.practiceMode)) {
@@ -295,7 +264,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     }
   }
 
-  void makeMove(Move move) {
+  void makeMove(MoveOrDrop move) {
     if (state.isEngineThinking || state.isEvaluatingMove || !state.game.playable) return;
 
     if (state.game.practiceMode) {
@@ -308,19 +277,17 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     }
   }
 
-  SanMove _applyMove(Move move) {
-    final (newPos, newSan) = state.currentPosition.makeSan(Move.parse(move.uci)!);
-    final sanMove = SanMove(newSan, move);
+  PlayedMove _applyMove(MoveOrDrop move) {
+    final (newPos, playedMove) = state.currentPosition.playMove(move);
     final movedSide = state.currentPosition.turn;
 
     // The clock changes hands before the step is built, so that the step records the time the
-    // mover is left with once their increment has been added — the same reading lichess stores.
+    // mover is left with once their increment has been added — the same reading the server stores.
     _clock.onMove(newSideToMove: newPos.turn);
 
     final newStep = GameStep(
       position: newPos,
-      sanMove: sanMove,
-      diff: MaterialDiff.fromPosition(newPos),
+      playedMove: playedMove,
       clock: ref.read(offlineComputerClockProvider).timeLeft(movedSide),
     );
 
@@ -333,50 +300,22 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
       showingSuggestedMove: null,
     );
 
-    if (state.game.steps.count(
-          (p) =>
-              p.position.board == newStep.position.board &&
-              p.position.castles == newStep.position.castles &&
-              p.position.epSquareOf(.legal) == newStep.position.epSquareOf(.legal) &&
-              p.position.turn == newStep.position.turn &&
-              p.position.pockets == newStep.position.pockets,
-        ) ==
-        3) {
-      state = state.copyWith(game: state.game.copyWith(isThreefoldRepetition: true));
-    } else {
-      state = state.copyWith(game: state.game.copyWith(isThreefoldRepetition: false));
-    }
-
-    if (state.currentPosition.isCheckmate) {
+    if (newPos.outcome() case final outcome?) {
       state = state.copyWith(
-        game: state.game.copyWith(status: GameStatus.mate, winner: state.turn.opposite),
+        game: state.game.copyWith(
+          status: GameStatus.fromResult(outcome.result),
+          winner: outcome.winner,
+        ),
       );
-    } else if (state.currentPosition.variantOutcome != null) {
-      switch (state.currentPosition.variantOutcome!.winner) {
-        case Side.white:
-          state = state.copyWith(
-            game: state.game.copyWith(status: GameStatus.variantEnd, winner: Side.white),
-          );
-        case Side.black:
-          state = state.copyWith(
-            game: state.game.copyWith(status: GameStatus.variantEnd, winner: Side.black),
-          );
-        case null:
-          state = state.copyWith(game: state.game.copyWith(status: GameStatus.variantEnd));
-      }
-    } else if (state.currentPosition.isStalemate) {
-      state = state.copyWith(game: state.game.copyWith(status: GameStatus.stalemate));
-    } else if (state.currentPosition.isInsufficientMaterial) {
-      state = state.copyWith(game: state.game.copyWith(status: GameStatus.draw));
     }
 
     if (!state.game.playable) {
       _clock.pause();
     }
 
-    ref.read(moveFeedbackServiceProvider).playedMove(sanMove, variant: state.game.meta.variant);
+    ref.read(moveFeedbackServiceProvider).playedMove(playedMove);
 
-    return sanMove;
+    return playedMove;
   }
 
   /// Make a player move with practice mode evaluation.
@@ -384,18 +323,14 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   /// The "before" state is the analysis that has been running on the position the player was
   /// thinking in; the move is judged against it, either from the lines it already holds or, when
   /// the move was not one of them, from an evaluation of the position it leads to.
-  ///
-  /// In the opening phase (before [_kOpeningPlyThreshold]), also fetches the master
-  /// database to consider book moves as good regardless of engine evaluation.
-  Future<void> _makeMoveWithEvaluation(Move move) async {
+  Future<void> _makeMoveWithEvaluation(MoveOrDrop move) async {
     if (!state.game.practiceMode || !state.game.playable) return;
 
     final positionBefore = state.currentPosition;
-    final plyBeforeMove = positionBefore.ply;
 
     state = state.copyWith(isEvaluatingMove: true);
 
-    final sanMove = _applyMove(move);
+    final playedMove = _applyMove(move);
 
     final stepCursorAfterMove = state.stepCursor;
 
@@ -421,30 +356,15 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     }
 
     final playerSide = state.game.playerSide;
-    final playedMove = positionBefore.normalizeMove(sanMove.move);
     final matchingPv = preMoveEval.pvs.firstWhereOrNull((pv) {
       if (pv.moves.isEmpty) return false;
-      final candidate = Move.parse(pv.moves.first);
-      return candidate != null && positionBefore.normalizeMove(candidate) == playedMove;
+      return MoveOrDrop.parse(pv.moves.first) == playedMove.move;
     });
-
-    // Makes or updates the comment verdict to goodMove if the move is a known book move.
-    // The server will reject us unless we are logged in. Only ask then.
-    if (ref.read(isLoggedInProvider) &&
-        state.game.meta.variant == Variant.standard &&
-        plyBeforeMove < _kOpeningPlyThreshold) {
-      _makeCommentFromOpeningDb(
-        sanMove,
-        stepCursor: stepCursorAfterMove,
-        positionBefore: positionBefore,
-        fromPosition: state.currentPosition,
-      );
-    }
 
     // Fast path: move was in the pre-move PVs.
     if (matchingPv != null) {
       final comment = _createPracticeComment(
-        sanMove: sanMove,
+        playedMove: playedMove,
         preMoveEval: preMoveEval,
         winningChancesAfter: matchingPv.winningChances(playerSide),
         evalAfterString: matchingPv.evalString,
@@ -462,20 +382,20 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
 
     // Slow path: the move was not one of the analysed lines, so the position it leads to has to be
     // evaluated on its own.
-    _logger.info('Move not in computed hints PVs, evaluating: ${move.uci}');
+    _logger.info('Move not in computed hints PVs, evaluating: ${move.usi}');
 
     try {
       final stepsAfter = state.game.steps
           .skip(1)
-          .map((s) => Step(position: s.position, sanMove: s.sanMove!))
+          .map((s) => Step(position: s.position, playedMove: s.playedMove!))
           .toIList();
 
       final workAfter = _makeMoveEvalWork(stepsAfter);
 
       final positionAfterMove = state.currentPosition;
 
-      // The same three sources the analysis always runs against — the engine, a cloud eval, a
-      // tablebase lookup — asked for the position the move led to. [PracticeAnalyser.analyse]
+      // The same two sources the analysis always runs against — the engine and a cloud eval — asked
+      // for the position the move led to. [PracticeAnalyser.analyse]
       // takes the engine over from whatever it was searching, so no hand-off is needed here.
       _analyser.analyse(workAfter);
 
@@ -493,7 +413,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
         );
 
         final comment = _createPracticeComment(
-          sanMove: sanMove,
+          playedMove: playedMove,
           preMoveEval: preMoveEval,
           winningChancesAfter: -evalAfter.winningChances(playerSide.opposite),
           evalAfterString: evalAfter.evalString,
@@ -523,7 +443,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     return EvalWork(
       id: state.game.id,
       variant: state.game.meta.variant,
-      threads: _evaluatorThreads,
+      threads: _budget.offlineThreads,
       searchTime: _kMoveEvalMaxSearchTime,
       // We want the fastest search here and we only need the eval
       multiPv: 1,
@@ -540,7 +460,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
 
   /// Creates a practice comment based on pre-move PV data and the post-move eval.
   PracticeComment _createPracticeComment({
-    required SanMove sanMove,
+    required PlayedMove playedMove,
     required ClientEval preMoveEval,
     required double winningChancesAfter,
     required String? evalAfterString,
@@ -551,21 +471,19 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
 
     final bestMove = preMoveEval.bestMove;
     final positionBeforeMove = preMoveEval.position;
-    final playedMove = positionBeforeMove.normalizeMove(sanMove.move);
-    final playedMoveIsBest =
-        bestMove != null && positionBeforeMove.normalizeMove(bestMove) == playedMove;
+    final playedMoveIsBest = bestMove == playedMove.move;
 
     final isGoodMove = shift < kGoodMoveThreshold;
 
     // Find alternative good move if the played move was good
-    Move? alternativeGoodMove;
+    MoveOrDrop? alternativeGoodMove;
     if (isGoodMove && preMoveEval.pvs.length > 1) {
       for (final pv in preMoveEval.pvs.skip(1)) {
         if (pv.moves.isEmpty) continue;
-        final candidate = Move.parse(pv.moves.first);
+        final candidate = MoveOrDrop.parse(pv.moves.first);
         if (candidate == null) continue;
         if (winningChancesBefore - pv.winningChances(playerSide) < kGoodMoveThreshold &&
-            positionBeforeMove.normalizeMove(candidate) != playedMove) {
+            candidate != playedMove.move) {
           alternativeGoodMove = candidate;
           break;
         }
@@ -579,123 +497,58 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
       winningChancesAfter: winningChancesAfter,
     );
 
-    SanMove? bestMoveSan;
-    if (!playedMoveIsBest && bestMove != null) {
-      if (positionBeforeMove.isLegal(bestMove)) {
-        final (_, san) = positionBeforeMove.makeSan(bestMove);
-        bestMoveSan = SanMove(san, bestMove);
-      }
-    }
-
-    SanMove? alternativeGoodMoveSan;
-    if (alternativeGoodMove != null) {
-      if (positionBeforeMove.isLegal(alternativeGoodMove)) {
-        final (_, san) = positionBeforeMove.makeSan(alternativeGoodMove);
-        alternativeGoodMoveSan = SanMove(san, alternativeGoodMove);
-      }
-    }
+    final suggestions = [if (!playedMoveIsBest) bestMove, alternativeGoodMove].nonNulls;
 
     return PracticeComment(
       verdict: verdict,
-      moveSuggestion: bestMoveSan ?? alternativeGoodMoveSan,
+      moveSuggestion: suggestions.firstWhereOrNull(positionBeforeMove.isLegal),
       evalAfter: evalAfterString,
-      isBookMove: false,
     );
-  }
-
-  Future<void> _makeCommentFromOpeningDb(
-    SanMove sanMove, {
-    required int stepCursor,
-    required Position positionBefore,
-    required Position fromPosition,
-  }) async {
-    final masterEntry = await _fetchMasterDatabase(positionBefore.fen);
-    if (!ref.mounted || masterEntry == null) return;
-    if (state.currentPosition != fromPosition) return;
-    final currentComment = state.game.steps[stepCursor].computerAnalysis?.practiceComment;
-    if (currentComment?.isBookMove == true) return;
-    final playedMove = positionBefore.normalizeMove(sanMove.move);
-    final isBookMove = masterEntry.moves.any((m) {
-      if (m.games <= 1) return false;
-      final candidate = Move.parse(m.uci);
-      return candidate != null && positionBefore.normalizeMove(candidate) == playedMove;
-    });
-    if (!isBookMove) return;
-    if (currentComment != null) {
-      final updatedComment = currentComment.copyWith(
-        verdict: MoveVerdict.goodMove,
-        isBookMove: true,
-      );
-      _setComment(stepCursor, updatedComment);
-    } else {
-      _setComment(
-        stepCursor,
-        const PracticeComment(verdict: MoveVerdict.goodMove, isBookMove: true),
-      );
-    }
-  }
-
-  /// Fetch the master database for the given FEN.
-  ///
-  /// Returns null if the request fails (e.g., no connectivity) or times out.
-  Future<OpeningExplorerEntry?> _fetchMasterDatabase(String fen) async {
-    try {
-      final repository = ref.read(openingExplorerRepositoryProvider);
-      return await repository
-          .getMasterDatabase(fen, since: MasterDb.earliestDate, withGames: false)
-          .timeout(const Duration(seconds: 2));
-    } catch (e, st) {
-      _logger.fine('Failed to fetch master database:', e, st);
-      return null;
-    }
   }
 
   Future<void> _playEngineMove() async {
     if (!state.game.playable) return;
 
-    // The opponent has the floor: on a variant it plays on the very engine the analysis runs on,
-    // and even when it does not, only one engine searches at a time (see [EngineBudget]).
+    // The opponent has the floor: it plays on the very engine the analysis runs on.
     _analyser.yieldEngine();
 
     state = state.copyWith(isEngineThinking: true);
 
+    final game = state.game;
+    final MoveOrDrop move;
     try {
-      final variant = state.game.meta.variant;
-      final steps = state.game.steps;
-      final uciMove = await _opponent.findMove(
-        initialPosition: state.game.initialPosition,
-        moves: IList([
-          for (int i = 1; i < steps.length; i++)
-            steps[i - 1].position.normalizeMove(steps[i].sanMove!.move).uci,
-        ]),
-        variant: variant,
-        sharesEngineWithEvaluator: _sharesOneEngine,
+      move = await _opponent.findMove(
+        initialPosition: game.initialPosition,
+        moves: IList([for (final step in game.steps.skip(1)) step.playedMove!.usi]),
+        position: game.lastPosition,
+        variant: game.meta.variant,
         // The same game the hints beside it are computed for, so the two roles share the table
         // they build up rather than clearing it from each other; a new game is a new id, and the
         // engine both of them run on hears about it on the first move either one asks for.
         game: _evaluationContext,
       );
-      final move = Move.parse(uciMove);
-
-      if (state.game.playable) {
-        _applyMove(move!);
-        // After engine move, precompute hints for player's turn (in casual or practice mode)
-        // Wait for the engine move animation to complete before computing hints to avoid stuttering.
-        if (state.game.playable && (state.game.casual || state.game.practiceMode)) {
-          await _waitForPlayerMoveAnimation();
-          if (ref.mounted && state.game.playable) _analyseCurrentPosition();
-        }
-      }
     } on MoveSearchCancelled {
-      // Expected when the search is superseded or stopped; ignore.
+      // Expected when the search is superseded or stopped. The state belongs to who did it: the engine
+      // may already be thinking about another move.
       return;
     } catch (e, st) {
-      // Unexpected engine error occurred.
       _logger.warning('Failed to play engine move!', e, st);
-    } finally {
-      if (state.game.playable || state.game.finished) {
-        state = state.copyWith(isEngineThinking: false);
-      }
+      if (!ref.mounted) return;
+      state = state.copyWith(isEngineThinking: false);
+      ref.read(uiEventBusProvider).emit(const ShowErrorEvent(_kNoEngineMoveMessage));
+      return;
+    }
+
+    if (!ref.mounted) return;
+    state = state.copyWith(isEngineThinking: false);
+    if (!state.game.playable) return;
+
+    _applyMove(move);
+    // After engine move, precompute hints for player's turn (in casual or practice mode)
+    // Wait for the engine move animation to complete before computing hints to avoid stuttering.
+    if (state.game.playable && (state.game.casual || state.game.practiceMode)) {
+      await _waitForPlayerMoveAnimation();
+      if (ref.mounted && state.game.playable) _analyseCurrentPosition();
     }
   }
 
@@ -716,6 +569,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
 
   void resign() {
     if (!state.game.resignable) return;
+    _stopThinking();
     _clock.pause();
     state = state.copyWith(
       game: state.game.copyWith(status: GameStatus.resign, winner: state.game.playerSide.opposite),
@@ -730,17 +584,6 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     _clock.pause();
     state = state.copyWith(
       game: state.game.copyWith(status: GameStatus.outoftime, winner: side.opposite),
-      isEngineThinking: false,
-    );
-  }
-
-  /// Claim a draw due to threefold repetition.
-  void claimThreefoldDraw() {
-    if (!state.game.playable || state.game.isThreefoldRepetition != true) return;
-    _stopThinking();
-    _clock.pause();
-    state = state.copyWith(
-      game: state.game.copyWith(status: GameStatus.draw, isThreefoldRepetition: false),
       isEngineThinking: false,
     );
   }
@@ -761,7 +604,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     final finalSteps = stepsToRemove == 2 && newSteps.length > 1 ? newSteps.removeLast() : newSteps;
 
     state = state.copyWith(
-      game: state.game.copyWith(steps: finalSteps, isThreefoldRepetition: false),
+      game: state.game.copyWith(steps: finalSteps),
       stepCursor: finalSteps.length - 1,
       isEngineThinking: false,
       isEvaluatingMove: false,
@@ -770,7 +613,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     );
 
     if (ref.read(offlineComputerClockProvider).active) {
-      _clock.switchSide(newSideToMove: state.turn, addIncrement: false);
+      _clock.switchSide(newSideToMove: state.turn, creditMove: false);
     }
 
     if (state.turn != state.game.playerSide && state.game.playable) {
@@ -838,13 +681,13 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   void _analysePosition() {
     final steps = state.game.steps
         .skip(1)
-        .map((s) => Step(position: s.position, sanMove: s.sanMove!))
+        .map((s) => Step(position: s.position, playedMove: s.playedMove!))
         .toIList();
 
     final work = EvalWork(
       id: state.game.id,
       variant: state.game.meta.variant,
-      threads: _evaluatorThreads,
+      threads: _budget.offlineThreads,
       searchTime: kPracticeMaxSearchTime,
       multiPv: _budget.offlineEvalMultiPv, // extra lines, for the alternatives a hint offers
       threatMode: false,
@@ -856,7 +699,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   }
 
   /// Toggle showing a suggested move on the board.
-  void toggleSuggestedMove(NormalMove? move) {
+  void toggleSuggestedMove(MoveOrDrop? move) {
     if (state.showingSuggestedMove == move) {
       state = state.copyWith(showingSuggestedMove: null);
     } else {
@@ -894,67 +737,47 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
     @Default(false) bool isLoadingHint,
 
     /// The hint move currently shown on the board. Null means no hint is shown yet.
-    @Default(null) Move? hintMove,
+    @Default(null) MoveOrDrop? hintMove,
 
     /// Whether the engine is evaluating the player's move in practice mode.
     @Default(false) bool isEvaluatingMove,
 
     /// The suggested move to show on the board (when user taps on "Best was X" in practice mode).
-    @Default(null) NormalMove? showingSuggestedMove,
+    @Default(null) MoveOrDrop? showingSuggestedMove,
   }) = _OfflineComputerGameState;
 
   factory initial({
-    required OpponentSpec opponentSpec,
+    required StockfishLevel stockfishLevel,
     required Side playerSide,
-    Variant variant = Variant.standard,
     bool casual = true,
     bool practiceMode = false,
-    String? initialFen,
-    TimeIncrement timeIncrement = const TimeIncrement.infinite(),
+    String? initialSfen,
+    ClockConfig clockConfig = const ClockConfig.infinite(),
     Player humanPlayer = const Player(onGame: true),
   }) {
-    final Position position;
-    final Variant effectiveVariant;
-    final String? effectiveInitialFen;
-
-    if (initialFen != null) {
-      effectiveVariant = variant == Variant.standard ? Variant.fromPosition : variant;
-      position = Position.setupPosition(effectiveVariant.rule, Setup.parseFen(initialFen));
-      effectiveInitialFen = initialFen;
-    } else if (variant == Variant.chess960) {
-      position = randomChess960Position();
-      effectiveVariant = Variant.chess960;
-      effectiveInitialFen = position.fen;
-    } else {
-      position = variant.initialPosition;
-      effectiveVariant = variant;
-      effectiveInitialFen = null;
-    }
+    const variant = Variant.standard;
+    final position = initialSfen != null ? positionFromSfen(initialSfen) : variant.initialPosition;
 
     final sessionId = StringId('ocg_${_random.nextInt(1 << 32).toRadixString(16).padLeft(8, '0')}');
-    final speed = timeIncrement.isInfinite
-        ? Speed.classical
-        : Speed.fromTimeIncrement(timeIncrement);
     return OfflineComputerGameState(
       game: OfflineComputerGame(
         id: sessionId,
         steps: [GameStep(position: position)].lock,
         status: GameStatus.started,
-        initialFen: effectiveInitialFen,
+        initialSfen: initialSfen,
         meta: GameMeta(
           createdAt: DateTime.now(),
           rated: false,
-          variant: effectiveVariant,
-          speed: speed,
-          perf: Perf.fromVariantAndSpeed(effectiveVariant, speed),
-          clock: clockMetaOf(timeIncrement),
+          variant: variant,
+          perf: Perf.realTime,
+          clock: clockMetaOf(clockConfig),
         ),
         playerSide: playerSide,
-        opponentSpec: opponentSpec,
+        stockfishLevel: stockfishLevel,
         casual: casual,
         practiceMode: practiceMode,
         humanPlayer: humanPlayer,
-        enginePlayer: enginePlayerFor(opponentSpec),
+        enginePlayer: enginePlayerFor(stockfishLevel),
       ),
     );
   }
@@ -970,20 +793,13 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
           : null);
 
   /// The hint moves for the current position.
-  IList<Move>? get hintMoves => currentAnalysis?.hintMoves;
+  IList<MoveOrDrop>? get hintMoves => currentAnalysis?.hintMoves;
 
   Position get currentPosition => game.stepAt(stepCursor).position;
   Side get turn => currentPosition.turn;
   bool get finished => game.finished;
 
-  Move? get lastMove =>
-      stepCursor > 0 ? Move.parse(game.steps[stepCursor].sanMove!.move.uci) : null;
-
-  MaterialDiffSide? currentMaterialDiff(Side side) {
-    return game.steps[stepCursor].diff?.bySide(side);
-  }
-
-  List<String> get moves => game.steps.skip(1).map((e) => e.sanMove!.san).toList(growable: false);
+  MoveOrDrop? get lastMove => stepCursor > 0 ? game.steps[stepCursor].playedMove!.move : null;
 
   bool get canGoForward => stepCursor < game.steps.length - 1;
   bool get canGoBack => stepCursor > 0;
@@ -991,14 +807,4 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
   /// Player can take back if it's their turn and there are moves to take back.
   bool get canTakeback =>
       game.playable && game.steps.length > 1 && !isEngineThinking && !isEvaluatingMove;
-
-  /// The square to highlight for the current hint.
-  Square? get hintSquare {
-    final move = hintMove;
-    if (move == null) return null;
-    return switch (move) {
-      NormalMove(:final from) => from,
-      DropMove() => null,
-    };
-  }
 }

@@ -52,12 +52,12 @@ class GeneralPreferencesNotifier()
     return save(state.copyWith(soundTheme: soundTheme));
   }
 
-  Future<void> setMasterVolume(double volume) {
-    return save(state.copyWith(masterVolume: volume));
+  Future<void> setClockSoundTheme(ClockSoundTheme clockSoundTheme) {
+    return save(state.copyWith(clockSoundTheme: clockSoundTheme));
   }
 
-  Future<void> setSocketRouting(SocketRouting socketRouting) {
-    return save(state.copyWith(socketRouting: socketRouting));
+  Future<void> setMasterVolume(double volume) {
+    return save(state.copyWith(masterVolume: volume));
   }
 
   Future<void> toggleSystemColors() {
@@ -91,7 +91,9 @@ sealed class const GeneralPrefs._() with _$GeneralPrefs implements Serializable 
     @JsonKey(unknownEnumValue: BackgroundThemeMode.system, defaultValue: BackgroundThemeMode.system)
     required BackgroundThemeMode themeMode,
     required bool isSoundEnabled,
-    @JsonKey(unknownEnumValue: SoundTheme.standard) required SoundTheme soundTheme,
+    @JsonKey(unknownEnumValue: SoundTheme.shogi) required SoundTheme soundTheme,
+    @JsonKey(unknownEnumValue: ClockSoundTheme.system, defaultValue: ClockSoundTheme.system)
+    required ClockSoundTheme clockSoundTheme,
     @JsonKey(defaultValue: 0.8) required double masterVolume,
 
     /// Whether to use system colors on android 10+.
@@ -103,19 +105,15 @@ sealed class const GeneralPrefs._() with _$GeneralPrefs implements Serializable 
     /// Background color theme (boolean value is not used)
     (BackgroundColor, bool)? backgroundColor,
     @BackgroundImageConverter() BackgroundImage? backgroundImage,
-
-    /// How the app reaches the lichess websocket servers.
-    @JsonKey(unknownEnumValue: SocketRouting.direct, defaultValue: SocketRouting.direct)
-    required SocketRouting socketRouting,
   }) = _GeneralPrefs;
 
   static const defaults = GeneralPrefs(
     themeMode: BackgroundThemeMode.system,
     isSoundEnabled: true,
-    soundTheme: SoundTheme.standard,
+    soundTheme: SoundTheme.shogi,
+    clockSoundTheme: ClockSoundTheme.system,
     masterVolume: 0.8,
     systemColors: true,
-    socketRouting: .direct,
   );
 
   factory fromJson(Map<String, dynamic> json) {
@@ -123,16 +121,6 @@ sealed class const GeneralPrefs._() with _$GeneralPrefs implements Serializable 
   }
 
   bool get isForcedDarkMode => backgroundColor != null || backgroundImage != null;
-}
-
-/// How the app reaches the lichess websocket servers: the website's "Network" preference.
-enum SocketRouting() {
-  /// Straight to the lichess servers.
-  direct,
-
-  /// Through the Content Delivery Network, for networks where the direct route is blocked or
-  /// unreliable.
-  cdn,
 }
 
 /// Describes the background theme of the app.
@@ -147,13 +135,13 @@ enum BackgroundThemeMode() {
   /// Always use the dark mode (if available) regardless of system preference.
   dark,
 
-  /// Pure black for amoled screens.
+  /// Pure gote for amoled screens.
   amoled;
 
   String title(AppLocalizations l10n) {
     switch (this) {
       case BackgroundThemeMode.system:
-        return l10n.deviceTheme;
+        return l10n.systemBackground;
       case BackgroundThemeMode.dark:
         return l10n.dark;
       case BackgroundThemeMode.light:
@@ -164,13 +152,42 @@ enum BackgroundThemeMode() {
   }
 }
 
-enum SoundTheme(final String label) {
-  standard('Standard'),
-  piano('Piano'),
-  nes('NES'),
-  sfx('SFX'),
-  futuristic('Futuristic'),
-  lisp('Lisp'),
+/// A set of the sounds of moves, notifications and results.
+enum SoundTheme(final String _label, final String _jaLabel) {
+  shogi('Shogi', '将棋'),
+  shogialt('Shogi Alternative', '将棋（代替）'),
+  nes('NES', 'ファミコン'),
+  sfx('SFX', '効果音');
+
+  String label(AppLocalizations l10n) => l10n.localeName == 'ja' ? _jaLabel : _label;
+
+  /// The directory of the sounds in the assets.
+  String get path => 'system/$name';
+}
+
+/// A set of the sounds of the clock: a warning, the start of a byoyomi period, and the countdown
+/// in a period, which most sets speak.
+enum ClockSoundTheme(
+  final String _label,
+  final String _jaLabel,
+  final String _directory, {
+
+  /// Whether the time spent in a period is counted, as is the custom in Japan, rather than the
+  /// time left.
+  final bool countsUp = false,
+}) {
+  silent('Silent', '無音', 'silent'),
+  system('System', 'システム', 'system'),
+  ordinaryMale('Ordinary Male', '一般男性', 'ippan_dansei', countsUp: true),
+  shogiSage('Shogi Sage', '将棋仙人', 'shougi_sennin', countsUp: true),
+  robotJapanese('Robot (JP)', 'ロボット（日本語）', 'robot_ja', countsUp: true),
+  english('English', '英語女性', 'eigo'),
+  robotEnglish('Robot (EN)', 'ロボット（英語）', 'robot_en');
+
+  String label(AppLocalizations l10n) => l10n.localeName == 'ja' ? _jaLabel : _label;
+
+  /// The directory of the sounds in the assets.
+  String get path => 'clock/$_directory';
 }
 
 enum BackgroundColor(final Color color, final String _label) {

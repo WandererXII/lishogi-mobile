@@ -9,40 +9,22 @@ part 'leaderboard.freezed.dart';
 
 typedef Top1Leaderboard = IMap<Perf, LeaderboardUser>;
 
-@freezed
-sealed class Leaderboard with _$Leaderboard {
-  const factory({
-    required List<LeaderboardUser> bullet,
-    required List<LeaderboardUser> blitz,
-    required List<LeaderboardUser> rapid,
-    required List<LeaderboardUser> classical,
-    required List<LeaderboardUser> ultrabullet,
-    required List<LeaderboardUser> crazyhouse,
-    required List<LeaderboardUser> chess960,
-    required List<LeaderboardUser> kingOfThehill,
-    required List<LeaderboardUser> threeCheck,
-    required List<LeaderboardUser> antichess,
-    required List<LeaderboardUser> atomic,
-    required List<LeaderboardUser> horde,
-    required List<LeaderboardUser> racingKings,
-  }) = _Leaderboard;
-}
+/// The best players of each perf.
+typedef Leaderboard = IMap<Perf, IList<LeaderboardUser>>;
 
 @freezed
 sealed class const LeaderboardUser._() with _$LeaderboardUser {
   const factory({
     required UserId id,
     required String username,
-    int? patronColor,
+    @Default(false) bool isPatron,
     String? title,
-    String? flair,
+    String? countryCode,
     bool? online,
     required int rating,
     required int progress,
   }) = _LeaderboardUser;
 
-  bool get isPatron => patronColor != null;
-
   LightUser get lightUser =>
-      LightUser(id: id, name: username, title: title, flair: flair, patronColor: patronColor);
+      LightUser(id: id, name: username, title: title, countryCode: countryCode, isPatron: isPatron);
 }

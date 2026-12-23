@@ -13,7 +13,6 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/coordinate_training/coordinate_training_screen.dart';
 import 'package:lichess_mobile/src/view/learn/learn_screen.dart';
-import 'package:lichess_mobile/src/view/practice/practice_screen.dart';
 import 'package:lichess_mobile/src/view/study/study_list.dart';
 import 'package:lichess_mobile/src/view/study/study_list_screen.dart';
 import 'package:lichess_mobile/src/view/study/study_screen.dart';
@@ -22,6 +21,7 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/server_outage_display.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
+import 'package:lichess_mobile/src/widgets/shogi_piece_icon.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -117,20 +117,12 @@ class const _Body() extends ConsumerWidget {
               hasLeading: true,
               children: [
                 ListTile(
-                  leading: const Icon(Symbols.chess_pawn),
+                  leading: const ShogiPieceIcon(),
                   trailing: Theme.of(context).platform == TargetPlatform.iOS
                       ? const CupertinoListTileChevron()
                       : null,
-                  title: Text(context.l10n.chessBasics, style: Styles.callout),
+                  title: Text(context.l10n.shogiBasics, style: Styles.callout),
                   onTap: () => Navigator.of(context).push(LearnScreen.buildRoute()),
-                ),
-                ListTile(
-                  leading: const Icon(Symbols.exercise),
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
-                      : null,
-                  title: Text(context.l10n.practice, style: Styles.callout),
-                  onTap: () => Navigator.of(context).push(PracticeScreen.buildRoute()),
                 ),
                 ListTile(
                   leading: const Icon(Symbols.where_to_vote),
@@ -143,7 +135,7 @@ class const _Body() extends ConsumerWidget {
                 ),
               ],
             ),
-            // Learn, practice and coordinate training work offline, so only the studies are
+            // Learn and coordinate training work offline, so only the studies are
             // replaced by the outage message.
             if (connectionStatus.isServerUnavailable) const ServerOutageDisplay(),
             if (connectionStatus == LichessConnectionStatus.networkDown)
@@ -157,7 +149,7 @@ class const _Body() extends ConsumerWidget {
                       Icons.cloud_off_outlined,
                       color: textShade(context, Styles.subtitleOpacity),
                     ),
-                    title: const Text('Studies are not available offline.'),
+                    title: Text(context.l10n.mobileStudiesOffline),
                   ),
                 ],
               ),

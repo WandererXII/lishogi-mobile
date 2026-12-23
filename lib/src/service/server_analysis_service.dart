@@ -1,20 +1,16 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
-import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/node.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
+import 'package:lichess_mobile/src/model/ui_events.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/network/socket_host.dart';
@@ -49,33 +45,23 @@ class ServerAnalysisRequestException(
 /// Why the server refused to start an analysis for a game.
 enum ServerAnalysisRequestError() {
   alreadyAnalysed,
-  concurrentAnalysis,
-  weeklyLimitReached,
-  dailyLimitReached,
-  dailyIpLimitReached,
-  notAnalysable,
-  unknown,
-}
 
-/// The exact error strings `lila.fishnet.Analyser.Result` sends, keyed by the resulting error.
-const _kServerAnalysisRequestErrors = {
-  'This game is already analysed': ServerAnalysisRequestError.alreadyAnalysed,
-  'You already have an ongoing requested analysis': ServerAnalysisRequestError.concurrentAnalysis,
-  'You have reached the weekly analysis limit': ServerAnalysisRequestError.weeklyLimitReached,
-  'You have reached the daily analysis limit': ServerAnalysisRequestError.dailyLimitReached,
-  'You have reached the daily analysis limit on this IP':
-      ServerAnalysisRequestError.dailyIpLimitReached,
-  'This game is not analysable': ServerAnalysisRequestError.notAnalysable,
-};
+  /// The user reached the daily limit, or another of their games is being analysed.
+  limitReached,
+  notAnalysable,
+  unknown;
+
+  factory fromStatusCode(int statusCode) => switch (statusCode) {
+    400 => .notAnalysable,
+    409 => .alreadyAnalysed,
+    429 => .limitReached,
+    _ => .unknown,
+  };
+}
 
 /// A provider for [ServerAnalysisService].
 final serverAnalysisServiceProvider = Provider<ServerAnalysisService>((Ref ref) {
-  final service = ServerAnalysisService(ref);
-  ref.listen(
-    generalPreferencesProvider.select((prefs) => prefs.socketRouting),
-    (_, _) => service._onRoutingChanged(),
-  );
-  return service;
+  return ServerAnalysisService(ref);
 }, name: 'ServerAnalysisServiceProvider');
 
 class ServerAnalysisService(final Ref ref) {
@@ -96,12 +82,6 @@ class ServerAnalysisService(final Ref ref) {
 
   SocketClient? _socketClient;
 
-  /// Reopens the analysis socket on a host of the new route.
-  void _onRoutingChanged() {
-    final client = _socketClient;
-    if (client != null && !client.isDisposed && client.isActive) client.connect();
-  }
-
   /// Request server analysis for a game.
   ///
   /// This will return a future that completes when the server analysis is launched (but not when
@@ -119,7 +99,8 @@ class ServerAnalysisService(final Ref ref) {
 
     final uri = Uri(
       path: switch (source) {
-        _GameServerAnalysisSource(:final gameId) => '/watch/$gameId/${side?.name ?? Side.white}/v6',
+        _GameServerAnalysisSource(:final gameId) =>
+          '/watch/$gameId/${(side ?? Side.sente).name}/v6',
         _StudyChapterServerAnalysisSource(:final studyId) => '/study/$studyId/socket/v6',
       },
     );
@@ -135,19 +116,31 @@ class ServerAnalysisService(final Ref ref) {
       onHostFailure: ref.read(socketHostResolverProvider).reportFailure,
     );
     _socketClient!.connect();
-    _analysisCompleter = Completer<void>();
+    final completer = _analysisCompleter = Completer<void>();
     _socketSubscription = _socketClient!.stream.listen(
       (event) {
-        if (event.topic == 'analysisProgress') {
-          final data = ServerEvalEvent.fromJson(event.data as Map<String, dynamic>);
+        final data = event.data;
+        if (data is! Map<String, dynamic>) return;
 
-          _analysisProgress.value = (source, data);
+        // The socket of a study is that of all of its chapters.
+        final chapterId = switch (source) {
+          _GameServerAnalysisSource() => null,
+          _StudyChapterServerAnalysisSource(:final chapterId) => chapterId.value,
+        };
 
-          if (data.isAnalysisComplete) {
-            if (_analysisCompleter != null && !_analysisCompleter!.isCompleted) {
-              _analysisCompleter?.complete();
-            }
-          }
+        switch (event.topic) {
+          case 'analysisProgress' when data['ch'] == chapterId:
+            final progress = ServerEvalEvent.fromJson(data);
+            _analysisProgress.value = (source, progress);
+            if (progress.isAnalysisComplete && !completer.isCompleted) completer.complete();
+
+          // The user reached the daily limit, for example.
+          case 'serverEvalDeclined' when data['chapterId'] == chapterId:
+            _logger.warning('Server refused to analyse chapter $chapterId');
+            ref
+                .read(uiEventBusProvider)
+                .emit(const ShowErrorEvent('The server refused to analyse this chapter'));
+            _cancelAnalysis();
         }
       },
       onDone: () {
@@ -162,15 +155,12 @@ class ServerAnalysisService(final Ref ref) {
           await ref.read(gameRepositoryProvider).requestServerAnalysis(gameId);
           _currentAnalysis.value = source;
         } on ServerException catch (e, st) {
-          final error = _classifyRequestAnalysisError(e);
+          final error = ServerAnalysisRequestError.fromStatusCode(e.statusCode);
           switch (error) {
             case ServerAnalysisRequestError.alreadyAnalysed:
-              _logger.fine('Game $gameId is already analysed, reading it from the socket');
+              _logger.fine('Game $gameId is already analysed');
               _currentAnalysis.value = source;
-            case ServerAnalysisRequestError.concurrentAnalysis:
-            case ServerAnalysisRequestError.weeklyLimitReached:
-            case ServerAnalysisRequestError.dailyLimitReached:
-            case ServerAnalysisRequestError.dailyIpLimitReached:
+            case ServerAnalysisRequestError.limitReached:
             case ServerAnalysisRequestError.notAnalysable:
               _logger.warning('Server refused to analyse game $gameId: $error', e, st);
               _cancelAnalysis();
@@ -188,18 +178,19 @@ class ServerAnalysisService(final Ref ref) {
 
       case _StudyChapterServerAnalysisSource(:final chapterId):
         _currentAnalysis.value = source;
-        _socketClient!.firstConnection
+        final socketClient = _socketClient!;
+        socketClient.firstConnection
             .timeout(const Duration(seconds: 3))
-            .onError((e, st) {
-              _logger.severe('Error connecting to analysis socket', e, st);
-              _cancelAnalysis();
-            })
-            .whenComplete(() {
-              _socketClient!.send('requestAnalysis', chapterId);
-            });
+            .then(
+              (_) => socketClient.send('requestAnalysis', chapterId),
+              onError: (Object e, StackTrace st) {
+                _logger.severe('Error connecting to analysis socket', e, st);
+                if (_analysisCompleter == completer) _cancelAnalysis();
+              },
+            );
     }
 
-    _analysisCompleter?.future
+    completer.future
         .timeout(_kMaxWaitForServerAnalysis)
         .onError((Object error, StackTrace stackTrace) {
           if (error is! TimeoutException) {
@@ -211,21 +202,10 @@ class ServerAnalysisService(final Ref ref) {
             stackTrace,
           );
         })
-        .whenComplete(_cancelAnalysis);
-  }
-
-  /// Work out why the server refused to start an analysis, from the plain-text body it sends
-  /// alongside the 400.
-  static ServerAnalysisRequestError _classifyRequestAnalysisError(ServerException e) {
-    if (e.statusCode != 400) {
-      return ServerAnalysisRequestError.unknown;
-    }
-    for (final MapEntry(key: body, value: error) in _kServerAnalysisRequestErrors.entries) {
-      if (e.message.endsWith(body)) {
-        return error;
-      }
-    }
-    return ServerAnalysisRequestError.unknown;
+        .whenComplete(() {
+          // Another analysis may have been requested since.
+          if (_analysisCompleter == completer) _cancelAnalysis();
+        });
   }
 
   /// Cancel the ongoing server analysis, if any.
@@ -237,55 +217,6 @@ class ServerAnalysisService(final Ref ref) {
     if (_socketClient?.isDisposed != true) {
       _socketClient?.dispose();
       _socketClient = null;
-    }
-  }
-
-  /// Merge the ongoing analysis from the server into the given node tree.
-  static void mergeOngoingAnalysis(Node n1, Map<String, dynamic> n2) {
-    final eval = n2['eval'] as Map<String, dynamic>?;
-    final cp = eval?['cp'] as int?;
-    final mate = eval?['mate'] as int?;
-    final pgnEval = cp != null
-        ? PgnEvaluation.pawns(pawns: cpToPawns(cp))
-        : mate != null
-        ? PgnEvaluation.mate(mate: mate)
-        : null;
-    final glyphs = n2['glyphs'] as List<dynamic>?;
-    final glyph = glyphs?.first as Map<String, dynamic>?;
-    final comments = n2['comments'] as List<dynamic>?;
-    final comment = (comments?.first as Map<String, dynamic>?)?['text'] as String?;
-    final children = n2['children'] as List<dynamic>? ?? [];
-    final pgnComment = pgnEval != null ? PgnComment(eval: pgnEval, text: comment) : null;
-    if (n1 is Branch) {
-      if (pgnComment != null) {
-        if (n1.lichessAnalysisComments == null) {
-          n1.lichessAnalysisComments = [pgnComment];
-        } else {
-          n1.lichessAnalysisComments!.removeWhere((c) => c.eval != null);
-          n1.lichessAnalysisComments!.add(pgnComment);
-        }
-      }
-      if (glyph != null) {
-        n1.nags ??= [glyph['id'] as int];
-      }
-    }
-    for (final c in children) {
-      final n2child = c as Map<String, dynamic>;
-      final uci = n2child['uci'] as String;
-      final n1child = n1.childById(UciCharPair.fromUci(uci));
-      if (n1child != null) {
-        mergeOngoingAnalysis(n1child, n2child);
-      } else {
-        final san = n2child['san'] as String;
-        final move = Move.parse(uci)!;
-        n1.addChild(
-          Branch(
-            position: n1.position.playUnchecked(move),
-            sanMove: SanMove(san, move),
-            isCollapsed: children.length > 1,
-          ),
-        );
-      }
     }
   }
 }

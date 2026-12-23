@@ -1,9 +1,21 @@
 import 'package:flutter_riverpod/experimental/mutation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_storage.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// Starts the OAuth browser flow.
+///
+/// Its failures are reported through [signInMutation], which callers must listen to with
+/// [showSignInErrorSnackBar].
+void startSignIn(WidgetRef ref) {
+  signInMutation.run(ref, (tsx) async {
+    await tsx.get(authControllerProvider.notifier).signIn();
+  }).ignore();
+}
 
 /// Shows an error snackbar when the sign-in [signInMutation] fails.
 ///

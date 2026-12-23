@@ -8,7 +8,6 @@ import 'package:lichess_mobile/src/model/puzzle/puzzle_session.dart';
 import 'package:lichess_mobile/src/service/puzzle_service.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const PuzzleSessionWidget({required final PuzzleContext initialPuzzleContext})
@@ -173,28 +172,17 @@ class const _SessionItem({
                 ),
               )
             : attempt?.ratingDiff != null && attempt!.ratingDiff != 0
-            ? RatingPrefAware(
-                orElse: Icon(
-                  attempt != null
-                      ? attempt!.win
-                            ? Icons.check
-                            : Icons.close
-                      : null,
-                  color: Colors.white,
-                  size: 18,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(2.0),
-                  child: FittedBox(
-                    fit: BoxFit.fitHeight,
-                    child: Text(
-                      attempt!.ratingDiffString!,
-                      maxLines: 1,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        height: 1,
-                        fontFeatures: [FontFeature.tabularFigures()],
-                      ),
+            ? Padding(
+                padding: const EdgeInsets.all(2.0),
+                child: FittedBox(
+                  fit: BoxFit.fitHeight,
+                  child: Text(
+                    attempt!.ratingDiffString!,
+                    maxLines: 1,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      height: 1,
+                      fontFeatures: [FontFeature.tabularFigures()],
                     ),
                   ),
                 ),

@@ -50,10 +50,10 @@ class _CommentState() extends ConsumerState<_Comment> {
     final comment =
         state.gamebookComment ??
         switch (state.gamebookState) {
-          GamebookState.findTheMove => context.l10n.studyWhatWouldYouPlay,
-          GamebookState.correctMove => context.l10n.studyGoodMove,
+          GamebookState.findTheMove => context.l10n.studyPlayQuestion,
+          GamebookState.correctMove => context.l10n.goodMove,
           GamebookState.incorrectMove => context.l10n.puzzleNotTheMove,
-          GamebookState.lessonComplete => context.l10n.studyYouCompletedThisLesson,
+          GamebookState.lessonComplete => context.l10n.mobileStudyYouCompletedThisLesson,
           _ => '',
         };
 

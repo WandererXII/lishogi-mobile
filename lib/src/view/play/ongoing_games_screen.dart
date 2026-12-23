@@ -61,7 +61,7 @@ class const OngoingGamePreview({
       padding: padding,
       orientation: game.orientation,
       lastMove: game.lastMove,
-      fen: game.fen,
+      sfen: game.sfen,
       description: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -93,7 +93,7 @@ class const OngoingGamePreview({
             source: ExistingGameSource(game.fullId),
             loadingPosition: (
               variant: game.variant,
-              fen: game.fen,
+              sfen: game.sfen,
               orientation: game.orientation,
               lastMove: game.lastMove,
             ),

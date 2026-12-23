@@ -4,7 +4,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/game/offline_computer_game.dart';
 import 'package:logging/logging.dart';
 import 'package:path_provider/path_provider.dart';
@@ -18,9 +19,9 @@ final _logger = Logger('OfflineComputerGameStorage');
 sealed class const SavedOfflineComputerGame._() with _$SavedOfflineComputerGame {
   factory({
     required OfflineComputerGame game,
-    @Default(TimeIncrement.infinite()) TimeIncrement timeIncrement,
-    Duration? whiteTimeLeft,
-    Duration? blackTimeLeft,
+    @Default(ClockConfig.infinite()) ClockConfig clockConfig,
+    SideClock? senteClock,
+    SideClock? goteClock,
   }) = _SavedOfflineComputerGame;
 
   factory fromJson(Map<String, dynamic> json) => _$SavedOfflineComputerGameFromJson(json);

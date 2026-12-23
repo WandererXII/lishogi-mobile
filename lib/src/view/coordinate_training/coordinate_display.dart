@@ -1,6 +1,8 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_controller.dart';
+import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:material_ui/material_ui.dart';
 
 const Offset _kNextCoordFractionalTranslation = Offset(0.8, 0.3);
@@ -51,6 +53,8 @@ class CoordinateDisplayState()
   @override
   Widget build(BuildContext context) {
     final trainingState = ref.watch(coordinateTrainingControllerProvider);
+    final notation = ref.watch(moveNotationProvider);
+    String label(Square? square) => square != null ? notation.squareLabel(square) : '';
 
     final textStyle = DefaultTextStyle.of(context).style.copyWith(
       fontSize: 110.0,
@@ -70,7 +74,7 @@ class CoordinateDisplayState()
               position: _currCoordSlideInAnimation,
               child: ScaleTransition(
                 scale: _scaleAnimation,
-                child: Text(trainingState.currentCoord?.name ?? '', style: textStyle),
+                child: Text(label(trainingState.currentCoord), style: textStyle),
               ),
             ),
           ),
@@ -82,7 +86,7 @@ class CoordinateDisplayState()
                 translation: _kNextCoordFractionalTranslation,
                 child: Transform.scale(
                   scale: _kNextCoordScale,
-                  child: Text(trainingState.nextCoord?.name ?? '', style: textStyle),
+                  child: Text(label(trainingState.nextCoord), style: textStyle),
                 ),
               ),
             ),

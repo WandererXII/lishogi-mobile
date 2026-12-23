@@ -25,6 +25,9 @@ sealed class const StormRunStats._() with _$StormRunStats {
     required IList<PuzzleHistoryEntry> history,
     required IList<PuzzleId> slowPuzzleIds,
     StormNewHigh? newHigh,
+
+    /// Why the server did not save the run, if it should have.
+    StormSaveError? saveError,
   }) = _StormRunStats;
 
   IList<PuzzleHistoryEntry> historyFilter(StormFilter filter) {
@@ -36,6 +39,16 @@ sealed class const StormRunStats._() with _$StormRunStats {
         )
         .toIList();
   }
+}
+
+/// Why a run is not saved.
+enum StormSaveError() {
+  /// It ended before the server could verify it.
+  notVerified,
+  refused,
+
+  /// The server did not answer: the run may be saved or not.
+  unknown,
 }
 
 @immutable

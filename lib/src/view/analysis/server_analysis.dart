@@ -1,5 +1,5 @@
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
@@ -14,11 +14,15 @@ import 'package:material_ui/material_ui.dart';
 class const ServerAnalysisSummary({
   required final ServerAnalysisSource? serverAnalysisSource,
   required final PlayersAnalysis? playersAnalysis,
-  required final IMap<String, String> pgnHeaders,
+  final AnalysisGameResult? result,
+
+  /// The names of the players, or null to show the names of the sides.
+  final String? senteName,
+  final String? goteName,
   required final AcplChartParams? acplChartParams,
   required final Future<void> Function() onRequestServerAnalysis,
-  final LightUser? whiteUser,
-  final LightUser? blackUser,
+  final LightUser? senteUser,
+  final LightUser? goteUser,
   super.key,
 }) extends ConsumerWidget {
   @override
@@ -36,13 +40,13 @@ class const ServerAnalysisSummary({
             mainAxisSize: MainAxisSize.max,
             children: [
               const Spacer(),
-              Text(context.l10n.computerAnalysisDisabled),
+              Text(context.l10n.mobileComputerAnalysisDisabled),
               if (serverAnalysisAllowed)
                 FilledButton.tonal(
                   onPressed: () {
                     ref.read(analysisPreferencesProvider.notifier).toggleServerAnalysis();
                   },
-                  child: Text(context.l10n.enable),
+                  child: Text(context.l10n.mobileEnable),
                 ),
               const Spacer(),
             ],
@@ -62,10 +66,12 @@ class const ServerAnalysisSummary({
 
               if (acplChartParams != null) AcplChart(params: acplChartParams!),
               GameSummaryTable(
-                pgnHeaders: pgnHeaders,
+                result: result,
+                senteName: senteName,
+                goteName: goteName,
                 playersAnalysis: playersAnalysis!,
-                whiteUser: whiteUser,
-                blackUser: blackUser,
+                senteUser: senteUser,
+                goteUser: goteUser,
               ),
             ],
           )
@@ -141,7 +147,7 @@ class const WaitingForServerAnalysis({super.key}) extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       mainAxisSize: MainAxisSize.max,
       children: [
-        Image.asset('assets/images/stockfish/icon.webp', width: 30, height: 30),
+        const Icon(Icons.memory, size: 30),
         const SizedBox(width: 8.0),
         Text(context.l10n.waitingForAnalysis),
         const SizedBox(width: 8.0),

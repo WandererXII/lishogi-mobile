@@ -4,7 +4,8 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/game/over_the_board_game.dart';
 import 'package:logging/logging.dart';
 import 'package:path_provider/path_provider.dart';
@@ -18,9 +19,9 @@ final _logger = Logger('OverTheBoardGameStorage');
 sealed class const SavedOtbGame._() with _$SavedOtbGame {
   factory({
     required OverTheBoardGame game,
-    required TimeIncrement timeIncrement,
-    Duration? whiteTimeLeft,
-    Duration? blackTimeLeft,
+    required ClockConfig clockConfig,
+    SideClock? senteClock,
+    SideClock? goteClock,
   }) = _SavedOtbGame;
 
   factory fromJson(Map<String, dynamic> json) => _$SavedOtbGameFromJson(json);
@@ -64,9 +65,9 @@ class const OverTheBoardGameStorage(final Ref ref) {
   /// Persist the ongoing OTB game to storage. Use [fetchOngoingGame] to retrieve it later.
   Future<void> save(
     OverTheBoardGame game, {
-    required TimeIncrement timeIncrement,
-    required Duration? whiteTimeLeft,
-    required Duration? blackTimeLeft,
+    required ClockConfig clockConfig,
+    required SideClock? senteClock,
+    required SideClock? goteClock,
   }) async {
     try {
       final file = await _getFile();
@@ -74,9 +75,9 @@ class const OverTheBoardGameStorage(final Ref ref) {
         jsonEncode(
           SavedOtbGame(
             game: game,
-            timeIncrement: timeIncrement,
-            whiteTimeLeft: whiteTimeLeft,
-            blackTimeLeft: blackTimeLeft,
+            clockConfig: clockConfig,
+            senteClock: senteClock,
+            goteClock: goteClock,
           ).toJson(),
         ),
       );

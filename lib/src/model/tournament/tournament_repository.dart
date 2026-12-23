@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io' show File;
 
 import 'package:deep_pick/deep_pick.dart';
@@ -28,10 +29,11 @@ class TournamentRepository(final http.Client client, final Aggregator aggregator
       Uri(path: '/api/tournament'),
       headers: {'Accept': 'application/json'},
       mapper: (Map<String, dynamic> json) {
+        final tournaments = pick(json, 'featured').asTournamentListOrThrow();
         return (
-          started: pick(json, 'started').asTournamentListOrThrow(),
-          created: pick(json, 'created').asTournamentListOrThrow(),
-          finished: pick(json, 'finished').asTournamentListOrThrow(),
+          started: tournaments.where((t) => t.status == .started).toIList(),
+          created: tournaments.where((t) => t.status == .created).toIList(),
+          finished: tournaments.where((t) => t.status == .finished).toIList(),
         );
       },
     );
@@ -39,7 +41,7 @@ class TournamentRepository(final http.Client client, final Aggregator aggregator
 
   Future<Tournament> getTournament(TournamentId id) {
     return client.readJson(
-      Uri(path: '/api/tournament/$id', queryParameters: {'chat': '1', 'socketVersion': '1'}),
+      Uri(path: '/tournament/$id', queryParameters: {'chat': '1', 'socketVersion': '1'}),
       headers: {'Accept': 'application/json'},
       mapper: (Map<String, dynamic> json) => Tournament.fromServerJson(json),
     );
@@ -56,7 +58,7 @@ class TournamentRepository(final http.Client client, final Aggregator aggregator
   Future<TournamentTeam> getTournamentTeam(TournamentId tournamentId, TeamId teamId) {
     return client.readJson(
       Uri(path: '/tournament/$tournamentId/team/$teamId'),
-      headers: {'Accept': 'application/json'},
+      headers: {'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'},
       mapper: (Map<String, dynamic> json) => TournamentTeam.fromServerJson(json),
     );
   }
@@ -81,9 +83,10 @@ class TournamentRepository(final http.Client client, final Aggregator aggregator
   Future<Map<String, dynamic>> reload(Tournament tournament) {
     return client.readJson(
       Uri(
-        path: tournament.reloadEndpoint ?? '/api/tournament/${tournament.id}',
+        path: '/tournament/${tournament.id}',
         queryParameters: {
-          if (tournament.standing != null) 'page': tournament.standing!.page.toString(),
+          if (tournament.isArena && tournament.standing != null)
+            'page': tournament.standing!.page.toString(),
           'partial': 'true',
         },
       ),
@@ -102,13 +105,16 @@ class TournamentRepository(final http.Client client, final Aggregator aggregator
 
   Future<void> join(TournamentId id, {TeamId? teamId, String? entryCode}) async {
     await client.postRead(
-      Uri(path: '/api/tournament/$id/join'),
-      body: {if (teamId != null) 'team': teamId.value, 'password': ?entryCode},
+      Uri(path: '/tournament/$id/join'),
+      headers: {'Accept': 'application/json', 'Content-type': 'application/json'},
+      body: jsonEncode({'team': ?teamId?.value, 'p': ?entryCode}),
     );
   }
 
   Future<void> withdraw(TournamentId id) async {
-    final uri = Uri(path: '/api/tournament/$id/withdraw');
-    await client.postRead(uri);
+    await client.postRead(
+      Uri(path: '/tournament/$id/withdraw'),
+      headers: {'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'},
+    );
   }
 }

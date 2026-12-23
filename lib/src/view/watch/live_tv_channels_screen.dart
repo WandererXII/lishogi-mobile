@@ -1,5 +1,5 @@
-import 'package:dartchess/dartchess.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/tv/live_tv_channels.dart';
 import 'package:lichess_mobile/src/model/tv/tv_channel.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -30,7 +30,7 @@ class const LiveTvChannelsScreen({super.key}) extends ConsumerWidget {
         }
       },
       child: const PlatformScaffold(
-        appBar: PlatformAppBar(title: Text('Lichess TV'), largeTitle: true),
+        appBar: PlatformAppBar(title: Text('Lishogi TV'), largeTitle: true),
         body: _Body(),
       ),
     );
@@ -62,7 +62,7 @@ class const _Body() extends ConsumerWidget {
                 );
               },
               orientation: game.orientation,
-              fen: game.fen ?? kEmptyFEN,
+              sfen: game.sfen ?? kEmptySfen,
               lastMove: game.lastMove,
               description: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

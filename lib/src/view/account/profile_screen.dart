@@ -2,7 +2,6 @@ import 'dart:math';
 
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_bookmarks.dart';
@@ -81,7 +80,7 @@ class _ProfileScreenState() extends ConsumerState<ProfileScreen> {
                     user: user.lightUser,
                     isOnline: online,
                     seenAt: user.seenAt,
-                    avatar: AccountAvatar(initials: user.initials, flair: user.flair),
+                    avatar: AccountAvatar(initials: user.initials),
                   ),
             loading: () => const SizedBox.shrink(),
             error: (error, _) => const SizedBox.shrink(),
@@ -186,19 +185,9 @@ class const AccountPerfCards({final EdgeInsetsGeometry? padding}) extends Consum
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final account = ref.watch(accountProvider);
-    // [PerfCards] shows nothing until the ratings preference is known, so the skeleton is kept until
-    // then rather than collapsing the section in between. Watching it here also starts that request
-    // alongside the account one, instead of once the account has loaded.
-    final showRatings = ref.watch(showRatingsPrefProvider);
-    return switch ((account, showRatings)) {
-      (AsyncData(value: final user?), AsyncData()) => PerfCards(
-        user: user,
-        isMe: true,
-        padding: padding,
-      ),
-      (AsyncData(value: null), _) ||
-      (AsyncError(), _) ||
-      (_, AsyncError()) => const SizedBox.shrink(),
+    return switch (account) {
+      AsyncData(value: final user?) => PerfCards(user: user, isMe: true, padding: padding),
+      AsyncData(value: null) || AsyncError() => const SizedBox.shrink(),
       _ => Shimmer(
         child: Padding(
           padding: padding ?? Styles.bodySectionPadding,

@@ -1,7 +1,6 @@
 import 'dart:async';
-import 'dart:math';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level.dart';
@@ -29,9 +28,8 @@ final learnStageControllerProvider = NotifierProvider.autoDispose
       name: 'LearnStageControllerProvider',
     );
 
-/// Plays the levels of a stage in order, as `ui/learn/src/run/runCtrl.ts` does on lichess.org.
+/// Plays the levels of a stage in order.
 class LearnStageController(final LearnStage _stage) extends Notifier<LearnStageState> {
-  final _random = Random();
   final List<Timer> _timers = [];
 
   @override
@@ -66,35 +64,36 @@ class LearnStageController(final LearnStage _stage) extends Notifier<LearnStageS
     _startLevel();
   }
 
-  /// Plays the player's [move].
-  void onUserMove(NormalMove move) {
-    if (state.starting || !state.level.isPlayerTurn) return;
+  /// Plays a [move] of the player.
+  void onUserMove(MoveOrDrop move) {
+    final level = state.level;
+    if (state.starting || !level.isPlayerTurn) return;
 
-    final result = state.level.playerMove(move);
-    state = state.copyWith(level: result.state);
-    for (final sound in result.sounds) {
-      _play(sound);
-    }
+    _play(level.isStarAt(move) || level.isCapture(move) ? Sound.capture : Sound.move);
+    _onLevelChanged(level.playerMove(move));
+  }
 
-    if (result.state.completed) {
-      _onLevelCompleted();
-      return;
-    }
+  /// Completes a level that has a help text to tap on.
+  void onTextTapped() {
+    final level = state.level;
+    if (state.starting || level.level.text == null || !level.isPlaying) return;
+    _onLevelChanged(level.complete());
+  }
 
-    switch (result.followUp) {
-      case LearnFollowUp.none:
-        break;
-      case LearnFollowUp.opponentScenarioMove:
-        _schedule(kLearnOpponentMoveDelay, _opponentScenarioMove);
-      case LearnFollowUp.randomOpponentMove:
+  void _onLevelChanged(LearnLevelState level) {
+    state = state.copyWith(level: level);
+    switch (level.status) {
+      case .playing:
+        if (level.isScriptedReplyDue) _schedule(kLearnOpponentMoveDelay, _scriptedReply);
+      case .completed:
+        _onLevelCompleted(level.score!);
+      case .failed:
+        _play(Sound.learnFailure);
         _schedule(kLearnFailureFollowUpDelay, () {
-          state = state.copyWith(level: state.level.randomOpponentMove(_random));
-          _play(Sound.move);
-        });
-      case LearnFollowUp.opponentCapture:
-        _schedule(kLearnFailureFollowUpDelay, () {
-          state = state.copyWith(level: state.level.opponentCapture());
-          _play(Sound.capture);
+          final replied = level.failureReply();
+          if (replied == level) return;
+          state = state.copyWith(level: replied);
+          _play(level.isCapture(replied.lastMove!) ? Sound.capture : Sound.move);
         });
     }
   }
@@ -124,26 +123,23 @@ class LearnStageController(final LearnStage _stage) extends Notifier<LearnStageS
   void next() => goToLevel(state.levelIndex + 1);
 
   void _startLevel() {
-    _play(Sound.learnLevelStart);
-    if (state.level.isOpponentScenarioTurn) {
-      _schedule(kLearnOpponentMoveDelay, _opponentScenarioMove);
+    if (state.level.isScriptedReplyDue) {
+      _schedule(kLearnOpponentMoveDelay, _scriptedReply);
     }
   }
 
-  void _opponentScenarioMove() {
+  void _scriptedReply() {
     final level = state.level;
-    if (!level.isOpponentScenarioTurn) return;
-    state = state.copyWith(level: level.opponentScenarioMove());
-    _play(Sound.move);
+    if (!level.isScriptedReplyDue) return;
+    final replied = level.scriptedReply();
+    _play(level.isCapture(replied.lastMove!) ? Sound.capture : Sound.move);
+    _onLevelChanged(replied);
   }
 
-  void _onLevelCompleted() {
-    final levelIndex = state.levelIndex;
-    ref.read(learnProgressProvider.notifier).saveScore(_stage, levelIndex, state.level.score);
+  void _onLevelCompleted(int score) {
+    ref.read(learnProgressProvider.notifier).saveScore(_stage, state.levelIndex, score);
     _schedule(const Duration(milliseconds: 250), () => _play(Sound.learnLevelEnd));
-    if (!state.level.level.nextButton) {
-      _schedule(kLearnNextLevelDelay, next);
-    }
+    _schedule(kLearnNextLevelDelay, next);
   }
 
   void _schedule(Duration delay, void Function() callback) {
@@ -162,7 +158,8 @@ class LearnStageController(final LearnStage _stage) extends Notifier<LearnStageS
   }
 
   void _play(Sound sound) {
-    ref.read(soundServiceProvider).play(sound, volume: sound == Sound.learnTake ? 0.4 : 1.0);
+    final isMusic = sound == Sound.learnStageStart || sound == Sound.learnStageEnd;
+    ref.read(soundServiceProvider).play(sound, volume: isMusic ? 0.4 : 1.0);
   }
 }
 

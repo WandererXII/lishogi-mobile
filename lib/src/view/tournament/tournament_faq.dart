@@ -1,4 +1,3 @@
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -11,7 +10,7 @@ Future<void> showTournamentFaqSheet(BuildContext context) {
     context: context,
     useRootNavigator: true,
     builder: (context) => PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.tournamentFAQ)),
+      appBar: PlatformAppBar(title: Text(context.l10n.mobileTournamentFAQ)),
       body: const _TournamentFaq(),
     ),
   );
@@ -72,7 +71,7 @@ class const _TournamentFaq() extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(context.l10n.arenaHowArePlayersPaired, style: Styles.sectionTitle),
+              Text(context.l10n.arenaHowDoesPairingWork, style: Styles.sectionTitle),
               const SizedBox(height: 10),
               Text(context.l10n.arenaHowDoesPairingWorkAnswer),
             ],
@@ -100,69 +99,7 @@ class const _TournamentFaq() extends StatelessWidget {
               const SizedBox(height: 6),
               Text(context.l10n.arenaDrawingWithinNbMoves(10)),
               const SizedBox(height: 6),
-              Text(context.l10n.arenaDrawStreakStandard('30')),
-              const SizedBox(height: 6),
-              Text(context.l10n.arenaDrawStreakVariants),
-              DataTable(
-                dataRowMinHeight: 40,
-                dataRowMaxHeight: 70,
-                columns: [
-                  DataColumn(label: Text(context.l10n.arenaVariant)),
-                  DataColumn(
-                    label: Expanded(
-                      child: Text(
-                        context.l10n.arenaMinimumGameLength,
-                        maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ),
-                ],
-                rows: [
-                  DataRow(
-                    cells: [
-                      DataCell(
-                        Text(
-                          _variantLabels(context, [
-                            Variant.standard,
-                            Variant.chess960,
-                            Variant.horde,
-                          ]),
-                        ),
-                      ),
-                      const DataCell(Text('30')),
-                    ],
-                  ),
-                  DataRow(
-                    cells: [
-                      DataCell(
-                        Text(
-                          _variantLabels(context, [
-                            Variant.antichess,
-                            Variant.crazyhouse,
-                            Variant.kingOfTheHill,
-                          ]),
-                        ),
-                      ),
-                      const DataCell(Text('20')),
-                    ],
-                  ),
-                  DataRow(
-                    cells: [
-                      DataCell(
-                        Text(
-                          _variantLabels(context, [
-                            Variant.threeCheck,
-                            Variant.atomic,
-                            Variant.racingKings,
-                          ]),
-                        ),
-                      ),
-                      const DataCell(Text('10')),
-                    ],
-                  ),
-                ],
-              ),
+              Text(context.l10n.arenaDrawStreak('30')),
             ],
           ),
         ),
@@ -170,6 +107,3 @@ class const _TournamentFaq() extends StatelessWidget {
     );
   }
 }
-
-String _variantLabels(BuildContext context, Iterable<Variant> variants) =>
-    variants.map((variant) => variant.label(context.l10n)).join(', ');

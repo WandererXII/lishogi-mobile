@@ -96,7 +96,7 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
           title: Text(
             _isDelete
                 ? 'Are you sure you want to delete your account?'
-                : context.l10n.settingsCloseAccountAreYouSure,
+                : context.l10n.settingsClosingIsDefinitive,
             style: TextTheme.of(context).bodyLarge,
           ),
           actions: [
@@ -152,7 +152,7 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
       if (error.statusCode == 404) {
         showSnackBar(
           context,
-          context.l10n.settingsManagedAccountCannotBeClosed,
+          context.l10n.mobileManagedAccountCannotBeClosed,
           type: SnackBarType.error,
         );
         return;
@@ -203,7 +203,7 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
             case .close:
               snackBar.show(closedMessage, type: .success);
             case .delete:
-              // The wording of the page lichess.org shows after a deletion
+              // The wording of the page lishogi.org shows after a deletion
               // (/account/delete/done): the user must know that they can still cancel it.
               showDialog<void>(
                 context: navigator.context,
@@ -237,10 +237,10 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
     final subtitleStyle = ListTileTheme.of(context).subtitleTextStyle
         ?.copyWith(fontSize: TextTheme.of(context).bodySmall?.fontSize);
     final title = _isDelete
-        ? context.l10n.settingsDeleteYourAccount
+        ? context.l10n.mobileDeleteYourAccount
         : context.l10n.settingsCloseAccount;
-    final closeInsteadLink = context.l10n.settingsCloseYourAccount;
-    final closeInsteadText = context.l10n.settingsWouldYouLikeToXInstead(closeInsteadLink);
+    final closeInsteadLink = context.l10n.mobileCloseYourAccount;
+    final closeInsteadText = context.l10n.mobileWouldYouLikeToXInstead(closeInsteadLink);
     final closeInsteadLinkStart = closeInsteadText.indexOf(closeInsteadLink);
 
     Widget body;
@@ -255,12 +255,12 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
           builder: (context) => ListView(
             padding: Styles.bodySectionPadding.add(MediaQuery.paddingOf(context)),
             children: [
-              Text(context.l10n.settingsWereSorryToSeeYouGo, style: subtitleStyle),
+              Text(context.l10n.mobileWereSorryToSeeYouGo, style: subtitleStyle),
               const SizedBox(height: 8.0),
               Text(
                 _isDelete
-                    ? context.l10n.settingsDeleteAccountWarning
-                    : context.l10n.settingsCloseAccountAreYouSure,
+                    ? context.l10n.mobileDeleteAccountWarning
+                    : context.l10n.settingsClosingIsDefinitive,
                 style: TextTheme.of(context).bodyLarge,
               ),
               const SizedBox(height: 8.0),
@@ -314,7 +314,7 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
                   errorText: _passwordError,
                   suffixIcon: IconButton(
                     icon: Icon(_obscurePassword ? Symbols.visibility : Symbols.visibility_off),
-                    tooltip: context.l10n.showPassword,
+                    tooltip: context.l10n.mobileShowPassword,
                     onPressed: () {
                       setState(() {
                         _obscurePassword = !_obscurePassword;
@@ -334,7 +334,7 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
                   textInputAction: .done,
                   decoration: InputDecoration(
                     labelText: context.l10n.tfaAuthenticationCode,
-                    helperText: context.l10n.tfaOpenTwoFactorApp,
+                    helperText: context.l10n.tfaOpenAppToViewCode,
                     errorText: _tokenError,
                   ),
                   onFieldSubmitted: (_) => _submit(),
@@ -348,7 +348,7 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
                     ? CheckboxListTile(
                         value: _understand,
                         title: Text(
-                          context.l10n.settingsDeleteAccountConfirmText,
+                          context.l10n.mobileDeleteAccountConfirmText,
                           style: TextTheme.of(context).bodyMedium,
                         ),
                         onChanged: pending
@@ -362,11 +362,11 @@ class _AccountTerminationScreenState() extends ConsumerState<AccountTerminationS
                     : CheckboxListTile(
                         value: _forever,
                         title: Text(
-                          context.l10n.settingsCloseAccountForeverLabel,
+                          context.l10n.mobileCloseAccountForeverLabel,
                           style: TextTheme.of(context).bodyMedium,
                         ),
                         subtitle: Text(
-                          context.l10n.settingsCloseAccountForeverWarning,
+                          context.l10n.mobileCloseAccountForeverWarning,
                           style: subtitleStyle,
                         ),
                         onChanged: pending

@@ -4,8 +4,6 @@ import 'package:lichess_mobile/src/model/study/study_preferences.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/engine_settings_widget.dart';
-import 'package:lichess_mobile/src/view/explorer/opening_explorer_settings.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
@@ -33,7 +31,7 @@ class const StudySettingsScreen(final StudyOptions options) extends ConsumerWidg
           ListSection(
             children: [
               SwitchSettingTile(
-                title: Text(context.l10n.inlineNotation),
+                title: Text(context.l10n.mobileInlineNotation),
                 value: studyPrefs.inlineNotation,
                 onChanged: (value) =>
                     ref.read(studyPreferencesProvider.notifier).toggleInlineNotation(),
@@ -43,15 +41,6 @@ class const StudySettingsScreen(final StudyOptions options) extends ConsumerWidg
                 value: studyPrefs.showEngineLines,
                 onChanged: (value) =>
                     ref.read(studyPreferencesProvider.notifier).toggleShowEngineLines(),
-              ),
-              ListTile(
-                title: Text(context.l10n.openingExplorer),
-                onTap: () => showAdaptiveBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  showDragHandle: true,
-                  builder: (_) => const OpeningExplorerSettings(),
-                ),
               ),
             ],
           ),
@@ -64,13 +53,13 @@ class const StudySettingsScreen(final StudyOptions options) extends ConsumerWidg
                     ref.read(studyPreferencesProvider.notifier).toggleShowBestMoveArrow(),
               ),
               SwitchSettingTile(
-                title: Text(context.l10n.showVariationArrows),
+                title: Text(context.l10n.mobileShowVariationArrows),
                 value: studyPrefs.showVariationArrows,
                 onChanged: (value) =>
                     ref.read(studyPreferencesProvider.notifier).toggleShowVariationArrows(),
               ),
               SwitchSettingTile(
-                title: Text(context.l10n.toggleGlyphAnnotations),
+                title: Text(context.l10n.mobileToggleGlyphAnnotations),
                 value: studyPrefs.showAnnotations,
                 onChanged: (_) => ref.read(studyPreferencesProvider.notifier).toggleAnnotations(),
               ),

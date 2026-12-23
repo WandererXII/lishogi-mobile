@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_bookmarks.dart';
 import 'package:lichess_mobile/src/service/account_service.dart';
@@ -22,9 +23,13 @@ class const GameBookmarksScreen({required final int nbBookmarks, super.key})
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    // Up to date when a bookmark is removed here.
+    final count =
+        ref.watch(accountProvider.select((account) => account.value?.count?.bookmark)) ??
+        nbBookmarks;
     return PlatformScaffold(
       plainList: true,
-      appBar: PlatformAppBar(title: Text(context.l10n.nbBookmarks(nbBookmarks))),
+      appBar: PlatformAppBar(title: Text(context.l10n.nbBookmarks(count))),
       body: const _Body(),
     );
   }
@@ -77,9 +82,9 @@ class _BodyState() extends ConsumerState<_Body> {
         final list = state.gameList;
 
         return list.isEmpty
-            ? const Padding(
-                padding: EdgeInsets.symmetric(vertical: 32.0),
-                child: Center(child: Text('No games found')),
+            ? Padding(
+                padding: const EdgeInsets.symmetric(vertical: 32.0),
+                child: Center(child: Text(context.l10n.noGameFound)),
               )
             : SwipeActionsScope(
                 child: ListView.separated(
@@ -111,7 +116,6 @@ class _BodyState() extends ConsumerState<_Body> {
                         await ref
                             .read(accountServiceProvider)
                             .setGameBookmark(game.id, bookmark: false);
-                        ref.read(gameBookmarksPaginatorProvider.notifier).removeBookmark(game.id);
                       } on Exception catch (_) {
                         if (context.mounted) {
                           showSnackBar(context, 'Bookmark action failed', type: SnackBarType.error);
@@ -145,7 +149,7 @@ class _BodyState() extends ConsumerState<_Body> {
                               : () {
                                   showSnackBar(
                                     context,
-                                    'This variant is not supported yet.',
+                                    context.l10n.mobileVariantNotSupported,
                                     type: SnackBarType.info,
                                   );
                                 },

@@ -7,7 +7,6 @@ import 'package:http/http.dart' show ClientException;
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -96,7 +95,7 @@ class const PuzzleDashboardWidget({final bool showDaysSelector = false}) extends
             children: [
               Text(context.l10n.puzzlePuzzleDashboard, style: Styles.sectionTitle),
               if (e is ClientException && e.message.contains('404'))
-                Text(context.l10n.puzzleNoPuzzlesToShow)
+                Text(context.l10n.mobilePuzzleNoPuzzlesToShow)
               else
                 const Text('Could not load dashboard.'),
             ],
@@ -167,7 +166,7 @@ class const _ChartSection({
                   children: [
                     Text(context.l10n.puzzlePuzzleDashboard),
                     Text(
-                      context.l10n.puzzlePuzzleDashboardDescription,
+                      context.l10n.puzzlePuzzleDashboardSubtitle,
                       style: Styles.subtitle.copyWith(
                         color: textShade(context, Styles.subtitleOpacity),
                       ),
@@ -194,7 +193,7 @@ class const _ChartSection({
           StatCard(context.l10n.performance, value: dashboard.global.performance.toString()),
           StatCard(
             context.l10n
-                .puzzleNbPlayed(dashboard.global.nb)
+                .mobilePuzzleNbPlayed(dashboard.global.nb)
                 .replaceAll(RegExp(r'\d+'), '')
                 .trim()
                 .capitalize(),
@@ -211,14 +210,11 @@ class const _ChartSection({
             child: TextButton.icon(
               onPressed: () {
                 Navigator.of(context).pushHidingTabBar(
-                  PuzzleScreen.buildRoute(
-                    angle: const PuzzleTheme(PuzzleThemeKey.mix),
-                    replayDays: days.days,
-                  ),
+                  PuzzleScreen.buildRoute(angle: PuzzleThemeKey.mix, replayDays: days.days),
                 );
               },
               icon: const Icon(Icons.play_arrow),
-              label: Text(context.l10n.puzzleNbToReplay(puzzlesToReplay)),
+              label: Text(context.l10n.mobilePuzzleNbToReplay(puzzlesToReplay)),
             ),
           ),
       ],
@@ -366,8 +362,8 @@ enum Metric() {
   };
 
   String subtitle(AppLocalizations l10n) => switch (this) {
-    strength => l10n.puzzleStrengthDescription,
-    improvementArea => l10n.puzzleImprovementAreasDescription,
+    strength => l10n.puzzleStrengthsSubtitle,
+    improvementArea => l10n.puzzleImprovementAreasSubtitle,
   };
 }
 
@@ -409,8 +405,7 @@ class const PuzzleThemeRow({super.key, required final PuzzleDashboardData data})
 
     return InkWell(
       onTap: () {
-        Navigator.of(context)
-            .pushHidingTabBar(PuzzleScreen.buildRoute(angle: PuzzleTheme(data.theme)));
+        Navigator.of(context).pushHidingTabBar(PuzzleScreen.buildRoute(angle: data.theme));
         ref.invalidate(puzzleDashboardProvider);
       },
       child: Container(
@@ -430,7 +425,7 @@ class const PuzzleThemeRow({super.key, required final PuzzleDashboardData data})
               StatCard(context.l10n.performance, value: data.performance.toString()),
               StatCard(
                 context.l10n
-                    .puzzleNbPlayed(data.nb)
+                    .mobilePuzzleNbPlayed(data.nb)
                     .replaceAll(RegExp(r'\d+'), '')
                     .trim()
                     .capitalize(),

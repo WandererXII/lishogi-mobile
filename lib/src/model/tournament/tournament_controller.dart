@@ -1,11 +1,13 @@
 import 'dart:async';
 
+import 'package:deep_pick/deep_pick.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/chat/chat.dart';
 import 'package:lichess_mobile/src/model/chat/chat_mixin.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
+import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_repository.dart';
 import 'package:lichess_mobile/src/model/tv/tv_socket_events.dart';
@@ -40,7 +42,7 @@ class TournamentController(final TournamentId id)
   // one is allowed to update the state, so a slower earlier response can't revert it.
   int _reloadGeneration = 0;
 
-  static Uri socketUri(TournamentId id) => Uri(path: '/tournament/$id/socket/v6');
+  static Uri socketUri(TournamentId id) => Uri(path: '/tournament/$id/socket/v1');
 
   SocketPool get _socketPool => ref.read(socketPoolProvider);
 
@@ -87,7 +89,24 @@ class TournamentController(final TournamentId id)
 
     _watchFeaturedGameIfChanged(previous: null, current: tournament.featuredGame?.id);
 
-    return TournamentState(tournament: tournament, chatState: await initChat(tournament.chat));
+    return TournamentState(
+      tournament: tournament,
+      chatState: await initChat(tournament.chat),
+      currentGame: await _findCurrentGame(tournament.me, known: state.value?.currentGame),
+    );
+  }
+
+  /// The game that the user has to play, [known] if there is not another one.
+  Future<GameFullId?> _findCurrentGame(TournamentMe? me, {required GameFullId? known}) async {
+    final gameId = me?.gameId;
+    if (gameId == null || gameId == known?.gameId) return known;
+    if (me?.fullId case final fullId?) return fullId;
+    try {
+      return await ref.read(gameRepositoryProvider).getFullId(gameId);
+    } catch (e, st) {
+      _logger.warning('Could not find the player of the game $gameId', e, st);
+      return known;
+    }
   }
 
   void reopenSocketIfNeeded() {
@@ -167,16 +186,23 @@ class TournamentController(final TournamentId id)
       return;
     }
 
-    final partialJson = await ref
-        .read(tournamentRepositoryProvider)
-        .reload(state.requireValue.tournament);
+    final Map<String, dynamic> partialJson;
+    try {
+      partialJson = await ref
+          .read(tournamentRepositoryProvider)
+          .reload(state.requireValue.tournament);
+    } catch (e, st) {
+      // The next event asks for it again.
+      _logger.warning('Could not refresh the tournament', e, st);
+      return;
+    }
 
     if (!ref.mounted || !state.hasValue || generation != _reloadGeneration) {
       return;
     }
 
     // Merge into the current state, not the snapshot captured before the request:
-    // the socket may have delivered a newer FEN in the meantime.
+    // the socket may have delivered a newer SFEN in the meantime.
     final tournament = state.requireValue.tournament.updateFromPartialServerJson(partialJson);
 
     if (tournament.me?.pauseDelay != null) {
@@ -192,6 +218,13 @@ class TournamentController(final TournamentId id)
     );
 
     state = AsyncValue.data(state.requireValue.copyWith(tournament: tournament));
+
+    final currentGame = await _findCurrentGame(
+      tournament.me,
+      known: state.requireValue.currentGame,
+    );
+    if (!ref.mounted || !state.hasValue || generation != _reloadGeneration) return;
+    state = AsyncValue.data(state.requireValue.copyWith(currentGame: currentGame));
   }
 
   @protected
@@ -215,53 +248,50 @@ class TournamentController(final TournamentId id)
       case 'reload':
         _reload();
 
-      case 'fen':
+      // A game of the user begins.
+      case 'redirect':
+        final fullId = pick(event.data).asGameFullIdOrThrow();
+        state = AsyncValue.data(state.requireValue.copyWith(currentGame: fullId));
+
+      // The tournament was edited
+      case 'reloadFull':
+        ref.invalidateSelf();
+
+      case 'sfen':
         final json = event.data as Map<String, dynamic>;
-        final fenEvent = FenSocketEvent.fromJson(json);
+        final sfenEvent = SfenSocketEvent.fromJson(json);
 
         final oldState = state.requireValue;
 
-        if (fenEvent.id == oldState.featuredGame?.id) {
+        if (sfenEvent.id == oldState.featuredGame?.id) {
           state = AsyncValue.data(
             oldState.copyWith(
               tournament: oldState.tournament.copyWith(
                 featuredGame: oldState.featuredGame!.copyWith(
-                  fen: fenEvent.fen,
-                  lastMove: fenEvent.lastMove,
-                  clocks: (white: fenEvent.whiteClock, black: fenEvent.blackClock),
+                  sfen: sfenEvent.sfen,
+                  lastMove: sfenEvent.lastMove,
                 ),
               ),
             ),
           );
         }
 
-      case 'finish':
-        final json = event.data as Map<String, dynamic>;
-        final finishEvent = FinishSocketEvent.fromJson(json);
-
+      case 'arrangement':
+        final arrangement = Arrangement.fromServerJson(event.data as Map<String, dynamic>);
         final oldState = state.requireValue;
-        if (finishEvent.id == oldState.featuredGame?.id) {
-          state = AsyncValue.data(
-            oldState.copyWith(
-              tournament: oldState.tournament.copyWith(
-                featuredGame: oldState.featuredGame!.copyWith(
-                  clocks: null,
-                  winner: finishEvent.winner,
-                ),
-              ),
-            ),
-          );
-        }
+        state = AsyncValue.data(
+          oldState.copyWith(tournament: oldState.tournament.updateArrangement(arrangement)),
+        );
     }
   }
 
-  Future<void> joinOrPause({TeamId? teamId, String? entryCode}) async {
+  Future<void> joinOrLeave({TeamId? teamId, String? entryCode}) async {
     final state = this.state.value;
     if (state == null) {
       return;
     }
 
-    if (state.joined) {
+    if (state.canLeave) {
       await ref.read(tournamentRepositoryProvider).withdraw(state.id);
     } else {
       await ref
@@ -273,25 +303,46 @@ class TournamentController(final TournamentId id)
 
 @freezed
 sealed class const TournamentState._() with _$TournamentState, ChatMixinState {
-  const factory({required Tournament tournament, ChatState? chatState}) = _TournamentState;
+  const factory({
+    required Tournament tournament,
+    ChatState? chatState,
+
+    /// The last game that the user had to play.
+    GameFullId? currentGame,
+  }) = _TournamentState;
 
   String get name => tournament.meta.fullName;
   TournamentId get id => tournament.id;
 
-  GameFullId? get currentGame => tournament.me?.gameId;
-
   FeaturedGame? get featuredGame => tournament.featuredGame;
 
+  /// Whether the user can join, or come back after a pause.
   bool get canJoin =>
       tournament.me?.pauseDelay == null &&
       tournament.verdicts.accepted &&
-      tournament.isFinished != true;
+      tournament.isFinished != true &&
+      !tournament.isDenied &&
+      (hasJoined ||
+          !tournament.isFull &&
+              !tournament.isClosed &&
+              !(tournament.candidatesOnly && tournament.candidatesFull));
+
+  /// Whether the user can leave: nobody leaves a round-robin or an organized tournament once it is
+  /// started.
+  bool get canLeave =>
+      tournament.isFinished != true &&
+      (tournament.isCandidate || joined && (tournament.isArena || tournament.isStarted != true));
+
+  /// Whether the server will give a game to the user when there is an opponent.
+  bool get isWaitingForPairing =>
+      tournament.isArena && joined && tournament.isStarted == true && tournament.isFinished != true;
 
   int get standingsPage => tournament.standing?.page ?? 1;
 
   int get firstRankOfPage => (standingsPage - 1) * kStandingsPageSize + 1;
   bool get hasPreviousPage => standingsPage > 1;
-  bool get hasNextPage => tournament.nbPlayers > standingsPage * kStandingsPageSize;
+  bool get hasNextPage =>
+      tournament.isArena && tournament.nbPlayers > standingsPage * kStandingsPageSize;
 
   /// True if the user has joined the tournament.
   bool get hasJoined => tournament.me != null;

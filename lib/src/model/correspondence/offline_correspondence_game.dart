@@ -1,11 +1,10 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
@@ -28,19 +27,22 @@ sealed class const OfflineCorrespondenceGame._()
     required GameMeta meta,
     @JsonKey(fromJson: stepsFromJson, toJson: stepsToJson) required IList<GameStep> steps,
     CorrespondenceClockData? clock,
-    String? initialFen,
+    String? initialSfen,
     required bool rated,
     required GameStatus status,
     required Variant variant,
-    required Speed speed,
     required Perf perf,
-    required Player white,
-    required Player black,
+    required Player sente,
+    required Player gote,
     required Side? youAre,
     int? daysPerTurn,
     Side? winner,
-    bool? isThreefoldRepetition,
-    @MoveConverter() (String, Move)? registeredMoveAtPgn,
+
+    /// The move the player made while offline, to send once online.
+    @MoveConverter() MoveOrDrop? registeredMove,
+
+    /// The ply of the position in which [registeredMove] was made.
+    int? registeredMoveAtPly,
   }) = _CorrespondenceGame;
 
   factory fromJson(Map<String, dynamic> json) => _$OfflineCorrespondenceGameFromJson(json);
@@ -60,7 +62,7 @@ sealed class const OfflineCorrespondenceGame._()
   Duration? myTimeLeft(DateTime lastModifiedTime) => estimatedTimeLeft(youAre!, lastModifiedTime);
 
   Duration? estimatedTimeLeft(Side side, DateTime lastModifiedTime) {
-    final timeLeft = side == Side.white ? clock?.white : clock?.black;
+    final timeLeft = side == Side.sente ? clock?.sente : clock?.gote;
     if (timeLeft != null) {
       return timeLeft - DateTime.now().difference(lastModifiedTime);
     }

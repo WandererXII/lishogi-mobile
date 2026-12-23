@@ -5,10 +5,13 @@ We're using the official Flutter way of internationalising our app, as described
 
 What is specific to this project is the way the ARB files are generated.
 
-Lichess translations are managed in [Crowdin lichess project](https://crowdin.com/project/lichess).
+The strings of the site are translated in the [Crowdin project of lishogi](https://crowdin.com/project/lishogi).
+Their sources and translations are copied to the `translation/` directory from a checkout of
+[lishogi](https://github.com/WandererXII/lishogi), with:
 
-Crowdin translations (and sources) are located in the `translation/` directory. New
-translations (and lila sources) are regularly fetched from crowdin by a github action.
+```bash
+./scripts/update-site-translations.sh path/to/lishogi
+```
 
 ARB files are generated with a script that processes these translations: `scripts/gen-arb.mjs`.
 
@@ -20,27 +23,26 @@ A third script, `scripts/gen-widget-strings.mjs`, generates `ios/LichessWidgets/
 
 All three steps are combined in a single script:
 
+The scripts need Node.js, and `npm install` run once in `scripts/`.
+
 ```bash
 ./scripts/gen-translations.sh
 ```
 
 ## How to add new translations
 
-[Translations in Crowdin](../translation/source) are organised by module.
+[Translations](../translation/source) are organised by module.
 
-There is one module for the mobile app: [mobile.xml](../translation/source/mobile.xml).
+There is one module for the mobile app: [mobile.xml](../translation/source/mobile.xml). Edit this file to add strings
+that are specific to the app, after checking that the site does not have them.
 
-We can edit this file to add new translations that are specific to the mobile
-app. It will be automatically synced with Crowdin when changes are pushed to the
-file.
+All the other modules come from lishogi and should **NOT** be edited. We are not using all its modules, and the list of
+modules is defined in the `scripts/gen-arb.mjs` script.
 
-All the other modules comes from [lila](https://github.com/lichess-org/lila/tree/master/translation/source) repository. They are pulled from crowdin and should **NOT** be edited.
-We are not using all the lila modules, and the list of modules is defined in the
-`scripts/gen-arb.mjs` script.
+If you need to add a new module, you need to add it to the list of modules in the script, and copy its files to
+`translation/`.
 
-If you need to add a new module, you need to add it to the list of modules in the script.
-
-Note that a module can contain a lot of translations that we don't need in the app. In this case, you can filter the translations by adding the module to the `whitelist` defined in the script.
+Note that a module can contain a lot of translations that we don't need in the app. In this case, you can filter the translations by adding the module to the `whiteLists` defined in the script.
 
 Once you've added the module to the script, you can run the script to update the translations.
 
@@ -57,7 +59,7 @@ You should see the new strings in the `lib/l10n/app_*.arb` and `lib/l10n/app_*.d
 > When working on a new feature, you should start with hardcoding English texts first. Once the feature is done,
 > released and even used for a while, we can add translations, in order to avoid useless translating work.
 
-There are some strings that appear only in this app, but not on lichess.org.
+There are some strings that appear only in this app, but not on lishogi.org.
 
 If you have a new string to be translated, add it to `translation/source/mobile.xml`. Make sure to include a `comment`
 attribute, describing the usage of the string and its contents (e.g. placeholders). Some strings also must not exceed a
@@ -75,6 +77,6 @@ described above, they can be used like the other translations, however a `mobile
 > went wrong and could not load without understanding the actual meaning of the error message.
 
 > **Note**
-> Do not translate names such as "Puzzle Storm" and "Puzzle Streak". If such names appear in a translation string,
+> Do not translate names such as "Tsume Storm". If such names appear in a translation string,
 > add a comment that they should not be translated.
 

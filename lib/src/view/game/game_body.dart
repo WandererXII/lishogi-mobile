@@ -1,26 +1,24 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
-import 'package:collection/collection.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_games_notifier.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_live_activity_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_preferences.dart';
+import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/user/user_repository_providers.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
-import 'package:lichess_mobile/src/utils/chessboard.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -45,12 +43,16 @@ import 'package:lichess_mobile/src/widgets/move_list.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-typedef LoadingParam = ({Variant variant, String? fen, Move? lastMove, Side? orientation});
+typedef LoadingParam = ({Variant variant, String? sfen, MoveOrDrop? lastMove, Side? orientation});
 
 /// Delay before the game end dialog is shown after a (non-bullet) game finishes.
 const kGameEndDialogDelay = Duration(milliseconds: 400);
+
+/// The games expected to last less than this show their result without delay.
+const _kShortGameDuration = Duration(minutes: 3);
 
 /// Game body for the [GameScreen].
 ///
@@ -65,21 +67,21 @@ class const GameBody({
   required final GameFullId gameId,
   final LoadingParam? loadingPosition,
 
-  /// [GlobalKey] for the white clock.
+  /// [GlobalKey] for the sente clock.
   ///
   /// This parameter is mandatory because the clock state needs to be preserved
   /// when the orientation changes on tablet.
-  required final GlobalKey whiteClockKey,
+  required final GlobalKey senteClockKey,
 
-  /// [GlobalKey] for the black clock.
+  /// [GlobalKey] for the gote clock.
   ///
   /// This parameter is mandatory because the clock state needs to be preserved
   /// when the orientation changes on tablet.
-  required final GlobalKey blackClockKey,
+  required final GlobalKey goteClockKey,
 
   /// Callback to load a new game. Used when the game is finished and the user
   /// wants to play a rematch, or when switching through games in correspondence
-  /// chess.
+  /// games.
   required final void Function(GameFullId id) onLoadGameCallback,
 
   /// Callback to load a new opponent.
@@ -116,8 +118,8 @@ class const GameBody({
       case _GamePhase.data:
         return _PlayableGameBoard(
           gameId: gameId,
-          whiteClockKey: whiteClockKey,
-          blackClockKey: blackClockKey,
+          senteClockKey: senteClockKey,
+          goteClockKey: goteClockKey,
           boardKey: boardKey,
           onLoadGameCallback: onLoadGameCallback,
           onNewOpponentCallback: onNewOpponentCallback,
@@ -127,7 +129,7 @@ class const GameBody({
         return StandaloneGameLoadingContent(
           loadingParam: (
             variant: value.game.meta.variant,
-            fen: value.game.lastPosition.fen,
+            sfen: value.game.lastPosition.sfen,
             lastMove: value.game.moveAt(value.stepCursor),
             orientation: value.game.youAre,
           ),
@@ -170,15 +172,16 @@ class const GameBody({
 
       final game = state.requireValue.game;
 
-      // If the game is no longer playable, show the game end dialog.
+      // If the game is over, show the game end dialog. A paused game is not: it goes on once it is
+      // resumed.
       // We want to show it only once, whether the game is already finished on
       // first load or not.
-      if ((prev?.hasValue != true || prev!.requireValue.game.playable == true) &&
-          game.playable == false) {
+      final prevGame = prev?.value?.game;
+      if (_isOver(game) && (prevGame == null || !_isOver(prevGame))) {
         Timer(
-          // already finished or bullet: show the dialog immediately
-          (prev?.hasValue != true && game.playable == false) ||
-                  (game.meta.speed == Speed.bullet || game.meta.speed == Speed.ultraBullet)
+          // already finished or a very short game: show the dialog immediately
+          prevGame == null ||
+                  (game.meta.estimatedDuration ?? _kShortGameDuration) < _kShortGameDuration
               ? Duration.zero
               : kGameEndDialogDelay,
           () {
@@ -212,6 +215,8 @@ class const GameBody({
   }
 }
 
+bool _isOver(PlayableGame game) => !game.playable && game.status != GameStatus.paused;
+
 /// Coarse rendering phase for the [GameBody], derived from the controller's
 /// [AsyncValue]. Used so that per-move state changes (which stay in the [data]
 /// phase) do not rebuild the whole body.
@@ -231,7 +236,7 @@ _GamePhase _gamePhaseOf(AsyncValue<GameState> state) => switch (state) {
 
 /// The playable game shell for the high-performance path.
 ///
-/// Owns the [ChessboardController] and drives it directly via [ref.listen] on a
+/// Owns the [ShogiboardController] and drives it directly via [ref.listen] on a
 /// narrow position selector, so a move repaints the board's [CustomPainter]
 /// without rebuilding this widget. The shell itself (orientation, board settings,
 /// player table slots) only rebuilds on rare changes (board flip, zen toggle,
@@ -239,8 +244,8 @@ _GamePhase _gamePhaseOf(AsyncValue<GameState> state) => switch (state) {
 /// children that rebuild independently.
 class const _PlayableGameBoard({
   required final GameFullId gameId,
-  required final GlobalKey whiteClockKey,
-  required final GlobalKey blackClockKey,
+  required final GlobalKey senteClockKey,
+  required final GlobalKey goteClockKey,
   required final GlobalKey boardKey,
   required final void Function(GameFullId id) onLoadGameCallback,
   required final void Function(PlayableGame game) onNewOpponentCallback,
@@ -250,7 +255,7 @@ class const _PlayableGameBoard({
 }
 
 class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
-  late final ChessboardController _controller;
+  late final ShogiboardController _controller;
 
   /// Ply of the position currently shown on the board. Used to tell a forward
   /// move (opponent move) from a position revert (takeback), so a queued premove
@@ -265,14 +270,11 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
     final state = ref.read(_ctrlProvider).requireValue;
     final boardPrefs = ref.read(boardPreferencesProvider);
     _lastPly = state.currentPosition.ply;
-    _controller = ChessboardController(
+    _controller = ShogiboardController(
       game: buildGameData(
-        fen: state.currentPosition.fen,
-        variant: state.game.meta.variant,
         position: state.currentPosition,
         playerSide: _playerSide(state),
         lastMove: state.game.moveAt(state.stepCursor),
-        castlingMethod: boardPrefs.castlingMethod,
         boardHighlights: boardPrefs.boardHighlights,
       ),
     );
@@ -286,7 +288,7 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
 
   PlayerSide _playerSide(GameState state) {
     if (!state.game.playable || state.isReplaying) return PlayerSide.none;
-    return (state.game.youAre ?? Side.white) == Side.white ? PlayerSide.white : PlayerSide.black;
+    return (state.game.youAre ?? Side.sente) == Side.sente ? PlayerSide.sente : PlayerSide.gote;
   }
 
   /// Pushes the current controller position from the latest [GameState], without
@@ -296,20 +298,17 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
     final state = ref.read(_ctrlProvider).value;
     if (state == null) return;
     final boardPrefs = ref.read(boardPreferencesProvider);
-    final fen = state.currentPosition.fen;
+    final sfen = state.currentPosition.sfen;
     final newPly = state.currentPosition.ply;
     final lastMove = state.game.moveAt(state.stepCursor);
     final gameData = buildGameData(
-      fen: fen,
-      variant: state.game.meta.variant,
       position: state.currentPosition,
       playerSide: _playerSide(state),
       lastMove: lastMove,
-      castlingMethod: boardPrefs.castlingMethod,
       boardHighlights: boardPrefs.boardHighlights,
     );
 
-    final fenChanged = fen != _controller.fen;
+    final sfenChanged = sfen != _controller.sfen;
     // A revert (e.g. takeback, or a reconnection that rolled the line back)
     // shortens the game line. A premove must never be played in that case.
     final isRevert = newPly < _lastPly;
@@ -317,11 +316,11 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
 
     if (state.isReplaying) {
       // History navigation — animate and clear premove on position change.
-      _controller.updatePosition(gameData, resetPremove: fenChanged);
+      _controller.updatePosition(gameData, resetPremove: sfenChanged);
       return;
     }
 
-    if (!fenChanged) {
+    if (!sfenChanged) {
       // Only game metadata changed (e.g. playable went false).
       _controller.updatePosition(gameData);
       return;
@@ -336,16 +335,8 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
     // A move was added to the game (a live opponent move, or one that arrived
     // during a reconnection): advance the board and play any queued premove.
     _controller.updatePosition(gameData);
-    final explosion = state.stepCursor > 0
-        ? atomicExplosionSquares(
-            state.game.positionAt(state.stepCursor - 1),
-            state.game.moveAt(state.stepCursor),
-          )
-        : null;
-    if (explosion != null) _controller.triggerExplosion(explosion);
-
     // Only play a queued premove when the opponent just moved, i.e. it is now
-    // our turn. This mirrors lila's `playedColor !== d.player.color` gate: a
+    // our turn. This mirrors lishogi's `playedColor !== d.player.color` gate: a
     // forward line change can also come from our own (optimistically applied)
     // move, and attempting the premove then would validate it against a
     // position where it isn't our turn and wrongly discard it.
@@ -366,8 +357,8 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
         final state = s.value;
         if (state == null) return null;
         return (
-          fen: state.currentPosition.fen,
-          lastMoveUci: state.game.moveAt(state.stepCursor)?.uci,
+          sfen: state.currentPosition.sfen,
+          lastMoveUsi: state.game.moveAt(state.stepCursor)?.usi,
           isReplaying: state.isReplaying,
           playable: state.game.playable,
         );
@@ -387,16 +378,12 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
     final shell = ref.watch(_ctrlProvider.select(_shellOf));
     if (shell == null) return const SizedBox.shrink();
 
-    final orientation = variantBoardOrientation(
-      variant: shell.variant,
-      youAre: shell.youAre,
-      isBoardTurned: isBoardTurned,
-    );
+    final orientation = isBoardTurned ? shell.youAre.opposite : shell.youAre;
 
-    final topPlayerIsBlack =
-        shell.youAre == Side.white && !isBoardTurned || shell.youAre == Side.black && isBoardTurned;
-    final topSide = topPlayerIsBlack ? Side.black : Side.white;
-    final bottomSide = topPlayerIsBlack ? Side.white : Side.black;
+    final topPlayerIsGote =
+        shell.youAre == Side.sente && !isBoardTurned || shell.youAre == Side.gote && isBoardTurned;
+    final topSide = topPlayerIsGote ? Side.gote : Side.sente;
+    final bottomSide = topPlayerIsGote ? Side.sente : Side.gote;
 
     final animationDuration = shell.hasPieceAnimation
         ? boardPrefs.pieceAnimationDuration
@@ -419,16 +406,12 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
           boardKey: widget.boardKey,
           controllerParams: ControllerBoardParams(
             controller: _controller,
-            variant: shell.variant,
-            pockets: shell.pockets,
             onMove: (move, {viaDragAndDrop}) {
               ref.read(_ctrlProvider.notifier).userMove(move, viaDragAndDrop: viaDragAndDrop);
             },
           ),
           boardSettingsOverrides: BoardSettingsOverrides(
             animationDuration: animationDuration,
-            autoQueenPromotion: shell.canAutoQueen,
-            autoQueenPromotionOnPremove: shell.canAutoQueenOnPremove,
             blindfoldMode: blindfoldMode,
             enablePremoves: shell.canPremove && boardPrefs.premoves,
           ),
@@ -436,12 +419,12 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
           topTable: _GamePlayerTable(
             gameId: widget.gameId,
             side: topSide,
-            clockKey: topSide == Side.white ? widget.whiteClockKey : widget.blackClockKey,
+            clockKey: topSide == Side.sente ? widget.senteClockKey : widget.goteClockKey,
           ),
           bottomTable: _GamePlayerTable(
             gameId: widget.gameId,
             side: bottomSide,
-            clockKey: bottomSide == Side.white ? widget.whiteClockKey : widget.blackClockKey,
+            clockKey: bottomSide == Side.sente ? widget.senteClockKey : widget.goteClockKey,
             // The claim-win countdown / choices are the user's action, so they
             // are shown in the bottom table only.
             showOpponentLeftCountdown: true,
@@ -461,37 +444,26 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
 
 /// Rare-changing fields that affect the [_PlayableGameBoard] shell layout.
 typedef _ShellData = ({
-  Variant variant,
   Side youAre,
   bool hasPieceAnimation,
   bool zen,
   bool playable,
   bool canPremove,
-  bool canAutoQueen,
-  bool canAutoQueenOnPremove,
-  // Crazyhouse pockets (null for other variants). [Pockets] has value equality,
-  // so this both supplies the pocket counts and drives the shell to rebuild on
-  // each move in Crazyhouse, while other variants keep the build-once shell.
-  Pockets? pockets,
 });
 
 _ShellData? _shellOf(AsyncValue<GameState> state) {
   final s = state.value;
   if (s == null) return null;
   return (
-    variant: s.game.meta.variant,
-    youAre: s.game.youAre ?? Side.white,
+    youAre: s.game.youAre ?? Side.sente,
     hasPieceAnimation: s.hasPieceAnimation,
     zen: s.isZenModeActive,
     playable: s.game.playable,
     canPremove: s.canPremove,
-    canAutoQueen: s.canAutoQueen,
-    canAutoQueenOnPremove: s.canAutoQueenOnPremove,
-    pockets: s.currentPosition.pockets,
   );
 }
 
-/// A self-watching player table (clock, name, material diff) for one [side].
+/// A self-watching player table (clock, name) for one [side].
 ///
 /// Lives inside the [_PlayableGameBoard] shell and rebuilds independently on the
 /// state it actually needs, so it does not force the shell or board to rebuild.
@@ -541,15 +513,15 @@ class const _GamePlayerTable({
         ref.watch(clockTenthsProvider).value ?? defaultAccountPreferences.clockTenths;
 
     final game = data.game;
-    final youAre = game.youAre ?? Side.white;
+    final youAre = game.youAre ?? Side.sente;
     final mePlaying = youAre == side;
 
-    final matchupData = game.white.user != null && game.black.user != null
+    final matchupData = game.sente.user != null && game.gote.user != null
         ? ref
               .watch(
                 crosstableProvider((
-                  userId1: game.white.user!.id,
-                  userId2: game.black.user!.id,
+                  userId1: game.sente.user!.id,
+                  userId2: game.gote.user!.id,
                   matchup: true,
                 )),
               )
@@ -557,7 +529,7 @@ class const _GamePlayerTable({
               ?.matchup
         : null;
 
-    final sideUser = side == Side.white ? game.white.user : game.black.user;
+    final sideUser = side == Side.sente ? game.sente.user : game.gote.user;
 
     final showOpponentLeft = data.canShowClaimWinCountdown && data.opponentLeftCountdown != null;
 
@@ -566,10 +538,6 @@ class const _GamePlayerTable({
       side: side,
       socketUri: GameController.socketUri(data.gameFullId),
       matchupScore: matchupData?.users[sideUser!.id],
-      materialDiff: boardPrefs.materialDifferenceFormat.visible
-          ? game.materialDiffAt(data.stepCursor, side)
-          : null,
-      materialDifferenceFormat: boardPrefs.materialDifferenceFormat,
       timeToMove: game.sideToMove == side ? data.timeToMove : null,
       mePlaying: mePlaying,
       canGoForward: data.canGoForward,
@@ -601,11 +569,16 @@ class const _GamePlayerTable({
           ? RepaintBoundary(
               child: ValueListenableBuilder(
                 key: clockKey,
-                valueListenable: side == Side.white ? data.liveClock!.white : data.liveClock!.black,
+                valueListenable: side == Side.sente ? data.liveClock!.sente : data.liveClock!.gote,
                 builder: (context, value, _) {
-                  return Clock(
+                  return Clock.side(
+                    value,
                     key: ValueKey('${side.name}-clock'),
-                    timeLeft: value,
+                    byoyomi: Duration(seconds: game.meta.clock?.config.byoyomi ?? 0),
+                    // A player who went berserk gave up the byoyomi.
+                    totalPeriods: game.playerOf(side).berserk == true
+                        ? 0
+                        : game.meta.clock?.config.totalPeriods ?? 0,
                     active: data.activeClockSide == side,
                     emergencyThreshold: game.meta.clock?.emergency,
                     clockTenths: clockTenths,
@@ -613,11 +586,11 @@ class const _GamePlayerTable({
                 },
               ),
             )
-          : game.correspondenceClock != null && game.lastPosition.fullmoves > 1
+          : game.correspondenceClock != null && game.steps.length > 2
           ? CorrespondenceClock(
-              duration: side == Side.white
-                  ? game.correspondenceClock!.white
-                  : game.correspondenceClock!.black,
+              duration: side == Side.sente
+                  ? game.correspondenceClock!.sente
+                  : game.correspondenceClock!.gote,
               active: data.activeClockSide == side,
               resetId: game.correspondenceClock!.resetId,
               onFlag: () => ref.read(ctrlProvider.notifier).onFlag(),
@@ -644,11 +617,12 @@ class const _GameMoveList({required final GameFullId gameId, required final Move
 
     return MoveList(
       type: type,
-      slicedMoves: data.steps
-          .skip(1)
-          .indexed
-          .map((e) => MapEntry(e.$1, e.$2.sanMove!.san))
-          .slices(2),
+      moves: lineText(
+        ref.watch(moveNotationProvider),
+        data.steps.first.position,
+        data.steps.skip(1).map((step) => step.playedMove!.move),
+      ),
+      firstMoveNumber: data.steps.first.position.moveNumber,
       currentMoveIndex: data.cursor,
       onSelectMove: (moveIndex) {
         ref.read(ctrlProvider.notifier).cursorAt(moveIndex);
@@ -686,9 +660,8 @@ class const _GameBottomBar({
           resignable: game.resignable,
           offeringDraw: game.opponent?.offeringDraw == true,
           offeringRematch: gameState.canOfferRematch && game.opponent?.offeringRematch == true,
-          isThreefoldRepetition: game.isThreefoldRepetition == true,
           proposingTakeback: game.opponent?.proposingTakeback == true,
-          isCorrespondence: game.meta.speed == Speed.correspondence,
+          isCorrespondence: !game.isRealTime,
           numPremoveLines: game.correspondenceForecast?.length,
           chatOptions: gameState.chatOptions,
           chatAvailable: gameState.chatState != null,
@@ -705,11 +678,7 @@ class const _GameBottomBar({
         kidModeAsync.value == false;
     final numPremoveLines = data.numPremoveLines;
     final showNextGame =
-        data.playable &&
-        data.isCorrespondence &&
-        !data.offeringDraw &&
-        !data.isThreefoldRepetition &&
-        !data.proposingTakeback;
+        data.playable && data.isCorrespondence && !data.offeringDraw && !data.proposingTakeback;
 
     return BottomBar(
       cupertinoGlass: true,
@@ -729,7 +698,7 @@ class const _GameBottomBar({
                 onTap: data.canBerserk && !data.hasBerserked
                     ? ref.read(gameControllerProvider(id).notifier).berserk
                     : null,
-                icon: LichessIcons.body_cut,
+                icon: LichessIcons.berserk,
               ),
             if (data.playable && data.offeringDraw)
               BottomBarButton(
@@ -747,19 +716,6 @@ class const _GameBottomBar({
                         ref.read(gameControllerProvider(id).notifier).cancelOrDeclineDraw();
                       },
                     ),
-                    barrierDismissible: true,
-                  );
-                },
-                icon: Icons.handshake_outlined,
-              )
-            else if (data.playable && data.isThreefoldRepetition)
-              BottomBarButton(
-                label: context.l10n.threefoldRepetition,
-                highlighted: true,
-                onTap: () {
-                  showAdaptiveDialog<void>(
-                    context: context,
-                    builder: (context) => _ThreefoldDialog(id: id),
                     barrierDismissible: true,
                   );
                 },
@@ -823,10 +779,10 @@ class const _GameBottomBar({
               BottomBarButton(
                 label: context.l10n.resign,
                 onTap: data.resignable
-                    ? boardPreferences.confirmResignAndDraw
+                    ? boardPreferences.confirmResign
                           ? () => _showConfirmDialog(
                               context,
-                              description: Text(context.l10n.resignTheGame),
+                              description: Text(context.l10n.mobileResignTheGame),
                               onConfirm: () {
                                 ref.read(gameControllerProvider(id).notifier).resignGame();
                               },
@@ -840,7 +796,7 @@ class const _GameBottomBar({
             if (canShowChat) ChatBottomBarButton(options: data.chatOptions!),
             if (showNextGame)
               BottomBarButton(
-                label: 'Go to the next game',
+                label: context.l10n.mobileNextGame,
                 icon: Icons.skip_next,
                 onTap: ongoingGames.maybeWhen(
                   data: (games) {
@@ -906,7 +862,7 @@ class const _GameBottomBar({
           ),
         if (gameState.game.canTakeback)
           BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.takeback),
+            makeLabel: (context) => Text(context.l10n.mobileTakeback),
             onPressed: () {
               ref.read(gameControllerProvider(id).notifier).offerTakeback();
             },
@@ -922,7 +878,7 @@ class const _GameBottomBar({
         if (gameState.canOfferDraw)
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.offerDraw),
-            onPressed: boardPreferences.confirmResignAndDraw
+            onPressed: boardPreferences.confirmResign
                 ? () => _showConfirmDialog(
                     context,
                     description: Text(context.l10n.offerDraw),
@@ -937,10 +893,10 @@ class const _GameBottomBar({
         if (gameState.game.resignable)
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.resign),
-            onPressed: boardPreferences.confirmResignAndDraw
+            onPressed: boardPreferences.confirmResign
                 ? () => _showConfirmDialog(
                     context,
-                    description: Text(context.l10n.resignTheGame),
+                    description: Text(context.l10n.mobileResignTheGame),
                     onConfirm: () {
                       ref.read(gameControllerProvider(id).notifier).resignGame();
                     },
@@ -967,7 +923,7 @@ class const _GameBottomBar({
         ],
         if (gameState.game.me?.offeringRematch == true)
           BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.cancelRematchOffer),
+            makeLabel: (context) => Text(context.l10n.mobileCancelRematchOffer),
             dismissOnPress: true,
             isDestructiveAction: true,
             onPressed: () {
@@ -976,7 +932,7 @@ class const _GameBottomBar({
           )
         else if (gameState.correspondenceRematchId != null)
           BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.cancelRematchOffer),
+            makeLabel: (context) => Text(context.l10n.mobileCancelRematchOffer),
             dismissOnPress: true,
             isDestructiveAction: true,
             onPressed: () async {
@@ -992,14 +948,14 @@ class const _GameBottomBar({
           )
         else if (gameState.canOfferRematch && gameState.game.opponent?.offeringRematch == true) ...[
           BottomSheetAction(
-            makeLabel: (context) => const Text('Accept rematch'),
+            makeLabel: (context) => Text(context.l10n.mobileAcceptRematch),
             dismissOnPress: true,
             onPressed: () {
               ref.read(gameControllerProvider(id).notifier).proposeOrAcceptRematch();
             },
           ),
           BottomSheetAction(
-            makeLabel: (context) => const Text('Decline rematch'),
+            makeLabel: (context) => Text(context.l10n.mobileDeclineRematch),
             dismissOnPress: true,
             isDestructiveAction: true,
             onPressed: () {
@@ -1047,8 +1003,7 @@ class const _GameBottomBar({
                 ? Navigator.of(context).push(TournamentScreen.buildRoute(gameState.tournament!.id))
                 : _backToTournament(context, gameState.tournament!.id),
           ),
-        if (gameState.game.playable && gameState.game.meta.speed == Speed.correspondence ||
-            gameState.game.finished)
+        if (gameState.game.playable && !gameState.game.isRealTime || gameState.game.finished)
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.analysis),
             onPressed: () {
@@ -1108,7 +1063,7 @@ class const _MoveNavButton({required final GameFullId id, required final bool fo
         onLongPress: canGoBackward ? () => _move(ref) : null,
         child: BottomBarButton(
           onTap: canGoBackward ? () => _move(ref) : null,
-          label: 'Previous',
+          label: context.l10n.prev,
           icon: CupertinoIcons.chevron_back,
           showTooltip: false,
         ),
@@ -1162,30 +1117,6 @@ class const _GameNegotiationDialog({
       actions: [
         PlatformDialogAction(onPressed: accept, child: Text(context.l10n.accept)),
         PlatformDialogAction(onPressed: decline, child: Text(context.l10n.decline)),
-      ],
-    );
-  }
-}
-
-class const _ThreefoldDialog({required final GameFullId id}) extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final content = Text(context.l10n.threefoldRepetition);
-
-    void decline() {
-      Navigator.of(context).pop();
-    }
-
-    void accept() {
-      Navigator.of(context).pop();
-      ref.read(gameControllerProvider(id).notifier).claimDraw();
-    }
-
-    return PlatformAlertDialog(
-      content: content,
-      actions: [
-        PlatformDialogAction(onPressed: accept, child: Text(context.l10n.claimADraw)),
-        PlatformDialogAction(onPressed: decline, child: Text(context.l10n.cancel)),
       ],
     );
   }

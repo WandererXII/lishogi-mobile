@@ -1,14 +1,13 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/service/game_share_service.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
@@ -19,8 +18,7 @@ import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_common_widgets.dart';
-import 'package:lichess_mobile/src/view/game/gif_export.dart';
-import 'package:lichess_mobile/src/view/game/gif_export_dialog.dart';
+import 'package:lichess_mobile/src/view/game/game_export.dart';
 import 'package:lichess_mobile/src/view/game/status_l10n.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -46,43 +44,33 @@ class const GameListTile({
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final (:game, pov: youAre) = item;
-    final me = youAre == Side.white ? game.white : game.black;
-    final opponent = youAre == Side.white ? game.black : game.white;
+    final me = youAre == Side.sente ? game.sente : game.gote;
+    final opponent = youAre == Side.sente ? game.gote : game.sente;
 
-    // An imported game is not tied to a lichess account: the point of view is arbitrary, so show
+    // An imported game is not tied to a lishogi account: the point of view is arbitrary, so show
     // both players and no result.
     final title = game.isImported
         ? Text(
-            context.l10n.resVsX(
-              game.white.fullName(context.l10n),
-              game.black.fullName(context.l10n),
-            ),
+            context.l10n.xVsY(game.sente.fullName(context.l10n), game.gote.fullName(context.l10n)),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
           )
         : UserFullNameWidget.player(
             user: opponent.user,
-            name: opponent.name,
+            name: opponent.displayName(context.l10n),
             aiLevel: opponent.aiLevel,
             rating: opponent.rating,
             provisional: opponent.provisional,
           );
 
-    // Like the website, show when the game started. For an imported game that's the import date, so
-    // prefer the PGN date if we have it.
-    final date = game.importDate != null
-        ? formatPgnDate(game.importDate!, shortDate: false)
-        : timeOnly
+    // Like the website, show when the game started.
+    final date = timeOnly
         ? formatTimeOfDay(context, game.createdAt)
         : relativeDate(context.l10n, game.createdAt, shortDate: false);
 
-    final showRatings = switch (ref.watch(showRatingsPrefProvider)) {
-      AsyncData(:final value) => value != ShowRatings.no,
-      _ => false,
-    };
-    final ratingDiff = showRatings ? me.ratingDiff : null;
+    final ratingDiff = me.ratingDiff;
 
-    final isTournament = game.arenaTournamentId != null;
+    final isTournament = game.tournamentId != null;
 
     final isAborted = game.status == GameStatus.aborted || game.status == GameStatus.noStart;
     final resultColor = isAborted
@@ -113,7 +101,7 @@ class const GameListTile({
         context,
         game: item.game,
         orientation: item.pov,
-        loadingFen: game.lastFen,
+        loadingSfen: game.lastSfen,
         loadingLastMove: game.lastMove,
         lastMoveAt: game.lastMoveAt,
       ),
@@ -130,7 +118,7 @@ class const GameListTile({
         game.isImported
             ? Icons.cloud_upload_outlined
             : isTournament
-            ? LichessIcons.tournament_cup
+            ? LichessIcons.trophy
             : game.perf.icon,
         color: perfIconColor(context),
       ),
@@ -190,10 +178,7 @@ class const GameContextMenu({
           padding: const EdgeInsets.symmetric(horizontal: 16.0)
               .add(const EdgeInsets.only(bottom: 4.0)),
           child: Text(
-            context.l10n.resVsX(
-              game.white.fullName(context.l10n),
-              game.black.fullName(context.l10n),
-            ),
+            context.l10n.xVsY(game.sente.fullName(context.l10n), game.gote.fullName(context.l10n)),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w600, letterSpacing: -0.5),
           ),
         ),
@@ -205,10 +190,10 @@ class const GameContextMenu({
                 child: Row(
                   mainAxisSize: MainAxisSize.max,
                   children: [
-                    if (game.lastFen != null)
+                    if (game.lastSfen != null)
                       BoardThumbnail(
-                        size: constraints.maxWidth - (constraints.maxWidth / 1.618),
-                        fen: game.lastFen!,
+                        width: constraints.maxWidth - (constraints.maxWidth / 1.618),
+                        sfen: game.lastSfen!,
                         orientation: mySide,
                         lastMove: game.lastMove,
                       ),
@@ -236,18 +221,18 @@ class const GameContextMenu({
                                 ),
                               ],
                             ),
-                            if (game.arenaTournamentId != null)
+                            if (game.tournamentId != null)
                               Row(
                                 children: [
                                   Icon(
-                                    LichessIcons.tournament_cup,
+                                    LichessIcons.trophy,
                                     size: 13,
                                     color: textShade(context, Styles.subtitleOpacity),
                                   ),
                                   const SizedBox(width: 4),
                                   Expanded(
                                     child: Text(
-                                      game.arenaTournamentName ?? context.l10n.tournament,
+                                      context.l10n.tournament,
                                       maxLines: 2,
                                       overflow: .ellipsis,
                                       style: TextStyle(
@@ -258,15 +243,14 @@ class const GameContextMenu({
                                   ),
                                 ],
                               ),
-                            if (game.lastFen != null)
+                            if (game.lastSfen != null)
                               Text(
                                 gameStatusL10n(
                                   context,
-                                  variant: game.variant,
                                   status: game.status,
-                                  lastPosition: Position.setupPosition(
-                                    game.variant.rule,
-                                    Setup.parseFen(game.lastFen!),
+                                  lastPosition: positionFromSfen(
+                                    game.lastSfen!,
+                                    rule: game.variant.rule,
                                   ),
                                   winner: game.winner,
                                 ),
@@ -277,16 +261,6 @@ class const GameContextMenu({
                                       ? context.lichessColors.green
                                       : context.lichessColors.red,
                                 ),
-                              ),
-                            if (game.opening != null)
-                              Text(
-                                game.opening!.name,
-                                maxLines: 2,
-                                style: TextStyle(
-                                  color: textShade(context, Styles.subtitleOpacity),
-                                  fontSize: 12,
-                                ),
-                                overflow: TextOverflow.ellipsis,
                               ),
                           ],
                         ),
@@ -313,17 +287,17 @@ class const GameContextMenu({
                   : () {
                       showSnackBar(
                         context,
-                        'This variant is not supported yet.',
+                        context.l10n.mobileVariantNotSupported,
                         type: SnackBarType.info,
                       );
                     },
               child: Text(context.l10n.analysis),
             ),
-            if (game.arenaTournamentId != null)
+            if (game.tournamentId != null)
               BottomSheetContextMenuAction(
-                icon: LichessIcons.tournament_cup,
+                icon: LichessIcons.trophy,
                 onPressed: () {
-                  Navigator.of(context).push(TournamentScreen.buildRoute(game.arenaTournamentId!));
+                  Navigator.of(context).push(TournamentScreen.buildRoute(game.tournamentId!));
                 },
                 child: Text(context.l10n.viewTournament),
               ),
@@ -355,46 +329,19 @@ class const GameContextMenu({
               ),
               BottomSheetContextMenuAction(
                 icon: Icons.gif,
-                child: Text(context.l10n.gameAsGIF),
-                onPressed: () {
-                  showAdaptiveBottomSheet<GifExportOptions>(
-                    context: context,
-                    builder: (_) => GifExport(gameId: game.id, orientation: orientation),
-                  );
-                },
+                child: Text(context.l10n.mobileGameAsGIF),
+                onPressed: () =>
+                    shareGameGif(context, ref, gameId: game.id, orientation: orientation),
               ),
               BottomSheetContextMenuAction(
                 icon: Icons.text_snippet,
-                child: Text('PGN: ${context.l10n.downloadAnnotated}'),
-                onPressed: () async {
-                  try {
-                    final pgn = await ref.read(gameShareServiceProvider).annotatedPgn(game.id);
-                    if (context.mounted) {
-                      launchShareDialog(context, ShareParams(text: pgn));
-                    }
-                  } catch (e) {
-                    if (context.mounted) {
-                      showSnackBar(context, 'Failed to get PGN', type: SnackBarType.error);
-                    }
-                  }
-                },
+                child: Text('KIF: ${context.l10n.mobileDownloadAnnotated}'),
+                onPressed: () => shareGameKif(context, ref, gameId: game.id, annotated: true),
               ),
               BottomSheetContextMenuAction(
                 icon: Icons.text_snippet,
-                // TODO improve translation
-                child: Text('PGN: ${context.l10n.downloadRaw}'),
-                onPressed: () async {
-                  try {
-                    final pgn = await ref.read(gameShareServiceProvider).rawPgn(game.id);
-                    if (context.mounted) {
-                      launchShareDialog(context, ShareParams(text: pgn));
-                    }
-                  } catch (e) {
-                    if (context.mounted) {
-                      showSnackBar(context, 'Failed to get PGN', type: SnackBarType.error);
-                    }
-                  }
-                },
+                child: Text('KIF: ${context.l10n.mobileDownloadRaw}'),
+                onPressed: () => shareGameKif(context, ref, gameId: game.id),
               ),
             ],
           ],

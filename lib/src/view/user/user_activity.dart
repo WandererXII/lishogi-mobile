@@ -7,7 +7,6 @@ import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_history_screen.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/rating.dart';
@@ -62,9 +61,6 @@ class const UserActivityEntry({
     final theme = Theme.of(context);
     final emptySubtitle = theme.platform == TargetPlatform.iOS ? const SizedBox.shrink() : null;
 
-    final redColor = context.lichessColors.red;
-    final greenColor = context.lichessColors.green;
-
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -83,36 +79,10 @@ class const UserActivityEntry({
                 gameEntry.value.win + gameEntry.value.draw + gameEntry.value.loss,
                 gameEntry.key.label(context.l10n),
               ),
-              subtitle: RatingPrefAware(
-                child: Row(
-                  children: [
-                    RatingWidget(deviation: 0, rating: gameEntry.value.ratingAfter),
-                    const SizedBox(width: 3),
-                    if (gameEntry.value.ratingAfter - gameEntry.value.ratingBefore != 0) ...[
-                      Icon(
-                        gameEntry.value.ratingAfter - gameEntry.value.ratingBefore > 0
-                            ? LichessIcons.arrow_full_upperright
-                            : LichessIcons.arrow_full_lowerright,
-                        color: gameEntry.value.ratingAfter - gameEntry.value.ratingBefore > 0
-                            ? greenColor
-                            : redColor,
-                        size: 12,
-                      ),
-                      Text(
-                        (gameEntry.value.ratingAfter - gameEntry.value.ratingBefore)
-                            .abs()
-                            .toString(),
-                        style: TextStyle(
-                          color: gameEntry.value.ratingAfter - gameEntry.value.ratingBefore > 0
-                              ? greenColor
-                              : redColor,
-                          fontSize: 11,
-                        ),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
+              subtitle: switch (gameEntry.value.rating) {
+                (:final before, :final after) => _RatingProgress(before: before, after: after),
+                null => emptySubtitle,
+              },
               trailing: BriefGameResultBox(
                 win: gameEntry.value.win,
                 draw: gameEntry.value.draw,
@@ -123,34 +93,10 @@ class const UserActivityEntry({
           _UserActivityListTile(
             icon: Perf.puzzle.icon,
             title: context.l10n.activitySolvedNbPuzzles(entry.puzzles!.win + entry.puzzles!.loss),
-            subtitle: RatingPrefAware(
-              child: Row(
-                children: [
-                  RatingWidget(deviation: 0, rating: entry.puzzles!.ratingAfter),
-                  const SizedBox(width: 3),
-                  if (entry.puzzles!.ratingAfter - entry.puzzles!.ratingBefore != 0) ...[
-                    Icon(
-                      entry.puzzles!.ratingAfter - entry.puzzles!.ratingBefore > 0
-                          ? LichessIcons.arrow_full_upperright
-                          : LichessIcons.arrow_full_lowerright,
-                      color: entry.puzzles!.ratingAfter - entry.puzzles!.ratingBefore > 0
-                          ? greenColor
-                          : redColor,
-                      size: 12,
-                    ),
-                    Text(
-                      (entry.puzzles!.ratingAfter - entry.puzzles!.ratingBefore).abs().toString(),
-                      style: TextStyle(
-                        color: entry.puzzles!.ratingAfter - entry.puzzles!.ratingBefore > 0
-                            ? greenColor
-                            : redColor,
-                        fontSize: 11,
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
+            subtitle: switch (entry.puzzles!.rating) {
+              (:final before, :final after) => _RatingProgress(before: before, after: after),
+              null => emptySubtitle,
+            },
             trailing: BriefGameResultBox(
               win: entry.puzzles!.win,
               draw: 0,
@@ -158,17 +104,10 @@ class const UserActivityEntry({
             ),
             onTap: () => Navigator.of(context).push(PuzzleHistoryScreen.buildRoute()),
           ),
-        if (entry.streak != null)
-          _UserActivityListTile(
-            icon: Perf.streak.icon,
-            title: context.l10n.stormPlayedNbRunsOfPuzzleStorm(entry.streak!.runs, 'Puzzle Streak'),
-            subtitle: emptySubtitle,
-            trailing: BriefGameResultBox(win: entry.streak!.score, draw: 0, loss: 0),
-          ),
         if (entry.storm != null)
           _UserActivityListTile(
             icon: Perf.storm.icon,
-            title: context.l10n.stormPlayedNbRunsOfPuzzleStorm(entry.storm!.runs, 'Puzzle Storm'),
+            title: context.l10n.stormPlayedNbRunsOfPuzzleStorm(entry.storm!.runs, 'Tsume Storm'),
             subtitle: emptySubtitle,
             trailing: BriefGameResultBox(win: entry.storm!.score, draw: 0, loss: 0),
           ),
@@ -176,19 +115,12 @@ class const UserActivityEntry({
           for (final corresEndEntry in entry.correspondenceEnds!.entries)
             _UserActivityListTile(
               icon: corresEndEntry.key.icon,
-              title: corresEndEntry.key == Perf.correspondence
-                  ? context.l10n.activityCompletedNbGames(
-                      corresEndEntry.value.win +
-                          corresEndEntry.value.draw +
-                          corresEndEntry.value.loss,
-                    )
-                  : context.l10n.activityCompletedNbVariantGames(
-                      corresEndEntry.value.win +
-                          corresEndEntry.value.draw +
-                          corresEndEntry.value.loss,
-                      corresEndEntry.key.label(context.l10n),
-                    ),
-              subtitle: emptySubtitle,
+              title: context.l10n.activityCompletedNbGames(
+                corresEndEntry.value.win + corresEndEntry.value.draw + corresEndEntry.value.loss,
+              ),
+              subtitle: corresEndEntry.key == Perf.correspondence
+                  ? emptySubtitle
+                  : Text(corresEndEntry.key.label(context.l10n)),
               trailing: BriefGameResultBox(
                 win: corresEndEntry.value.win,
                 draw: corresEndEntry.value.draw,
@@ -210,9 +142,9 @@ class const UserActivityEntry({
             subtitle: entry.bestTournament != null
                 ? Text(
                     context.l10n.activityRankedInTournament(
-                      entry.bestTournament!.rank,
+                      entry.bestTournament!.nbGames,
+                      entry.bestTournament!.rank.toString(),
                       entry.bestTournament!.rankPercent.toString(),
-                      entry.bestTournament!.nbGames.toString(),
                       entry.bestTournament!.name,
                     ),
                     maxLines: 2,
@@ -352,6 +284,29 @@ class const BriefGameResultBox({
           ],
         ),
       ),
+    );
+  }
+}
+
+/// A rating with how much it changed.
+class const _RatingProgress({required final int before, required final int after})
+    extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final color = after > before ? context.lichessColors.green : context.lichessColors.red;
+    return Row(
+      children: [
+        RatingWidget(deviation: 0, rating: after),
+        const SizedBox(width: 3),
+        if (after != before) ...[
+          Icon(
+            after > before ? LichessIcons.upRight : LichessIcons.downRight,
+            color: color,
+            size: 12,
+          ),
+          Text((after - before).abs().toString(), style: TextStyle(color: color, fontSize: 11)),
+        ],
+      ],
     );
   }
 }

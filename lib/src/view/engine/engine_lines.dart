@@ -1,16 +1,16 @@
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/common_analysis_state.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
-import 'package:lichess_mobile/src/model/engine/external_engine_repository.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,7 +19,7 @@ const kEngineLineFontSize = 11.0;
 
 class const EngineLines({
   required final EngineEvaluationFilters filters,
-  required final void Function(Move move) onTapMove,
+  required final void Function(MoveOrDrop move) onTapMove,
   required final CommonAnalysisState analysisState,
 }) extends ConsumerStatefulWidget {
   @override
@@ -42,15 +42,12 @@ class _EngineLinesState() extends ConsumerState<EngineLines> {
     // save the last eval to display when the current eval is not yet available to avoid flickering
     if (eval != null) lastEval = eval;
 
-    final isExternal = ref.watch(chosenExternalEngineProvider(widget.filters.context)) != null;
+    final emptyLines = List.filled(numEvalLines, Engineline.empty());
 
-    final emptyLines = List.filled(numEvalLines, const Engineline.empty());
-
-    // an external engine is too slow for the last eval to stand in for the next one
-    final evalOrLastEval = eval ?? (isExternal ? null : lastEval);
+    final evalOrLastEval = eval ?? lastEval;
 
     final content =
-        widget.analysisState.currentPosition?.isGameOver != false &&
+        widget.analysisState.currentPosition?.isEnd() != false &&
             !widget.analysisState.engineInThreatMode
         ? emptyLines
         : (evalOrLastEval != null
@@ -64,28 +61,10 @@ class _EngineLinesState() extends ConsumerState<EngineLines> {
                       ),
                     )
                     .toList()
-              : isExternal
-              ? <Widget>[
-                  SizedBox(
-                    height: kEngineLineHeight,
-                    child: Padding(
-                      padding: const EdgeInsets.all(2.0),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          evaluation.engine is AsyncError
-                              ? context.l10n.engineFailed
-                              : context.l10n.loadingEngine,
-                          style: TextStyle(color: textShade(context, 0.8)),
-                        ),
-                      ),
-                    ),
-                  ),
-                ]
               : emptyLines);
 
     if (content.length < numEvalLines) {
-      final padding = List.filled(numEvalLines - content.length, const Engineline.empty());
+      final padding = List.filled(numEvalLines - content.length, Engineline.empty());
       content.addAll(padding);
     }
 
@@ -101,12 +80,12 @@ class _EngineLinesState() extends ConsumerState<EngineLines> {
 class Engineline extends ConsumerWidget {
   const new(this.onTapMove, this.fromPosition, this.pvData);
 
-  const new empty()
+  new empty()
     : onTapMove = null,
       pvData = const PvData(moves: IListConst([])),
-      fromPosition = Chess.initial;
+      fromPosition = Variant.standard.initialPosition;
 
-  final void Function(Move move)? onTapMove;
+  final void Function(MoveOrDrop move)? onTapMove;
   final Position fromPosition;
   final PvData pvData;
 
@@ -116,28 +95,17 @@ class Engineline extends ConsumerWidget {
       return const SizedBox(height: kEngineLineHeight, child: SizedBox.shrink());
     }
 
-    final pieceNotation = ref
-        .watch(pieceNotationProvider)
-        .maybeWhen(data: (value) => value, orElse: () => defaultAccountPreferences.pieceNotation);
-
-    final lineBuffer = StringBuffer();
-    int ply = fromPosition.ply + 1;
-    pvData.sanMoves(fromPosition).forEachIndexed((i, s) {
-      lineBuffer.write(
-        ply.isOdd
-            ? '${(ply / 2).ceil()}. $s '
-            : i == 0
-            ? '${(ply / 2).ceil()}... $s '
-            : '$s ',
-      );
-      ply += 1;
-    });
-    final line = lineBuffer.toString();
+    final notation = ref.watch(moveNotationProvider);
+    final line = lineText(
+      notation,
+      fromPosition,
+      pvData.moves.map(MoveOrDrop.parse).nonNulls,
+    ).mapIndexed((i, move) => '${fromPosition.moveNumber + i}. $move').join(' ');
     final evalString = pvData.evalString;
 
     return InkWell(
       onTap: () {
-        final move = Move.parse(pvData.moves[0]);
+        final move = MoveOrDrop.parse(pvData.moves[0]);
         if (move != null) onTapMove?.call(move);
       },
       child: ConstrainedBox(
@@ -151,16 +119,16 @@ class Engineline extends ConsumerWidget {
             children: [
               Container(
                 decoration: BoxDecoration(
-                  color: pvData.winningSide == Side.black
-                      ? EngineGauge.backgroundColor(context)
-                      : EngineGauge.valueColor(context),
+                  color: pvData.winningSide == Side.gote
+                      ? EngineGauge.goteColor(context)
+                      : EngineGauge.senteColor(context),
                   borderRadius: BorderRadius.circular(4.0),
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
                 child: Text(
                   evalString,
                   style: TextStyle(
-                    color: pvData.winningSide == Side.black ? Colors.white : Colors.black,
+                    color: pvData.winningSide == Side.gote ? Colors.black : Colors.white,
                     fontSize: kEngineLineFontSize,
                     fontWeight: FontWeight.w600,
                   ),
@@ -172,10 +140,7 @@ class Engineline extends ConsumerWidget {
                   line,
                   maxLines: 1,
                   softWrap: false,
-                  style: TextStyle(
-                    fontFamily: pieceNotation == PieceNotation.symbol ? 'ChessFont' : null,
-                    color: textShade(context, onTapMove == null ? 0.8 : 1.0),
-                  ),
+                  style: TextStyle(color: textShade(context, onTapMove == null ? 0.8 : 1.0)),
                   overflow: TextOverflow.ellipsis,
                 ),
               ),

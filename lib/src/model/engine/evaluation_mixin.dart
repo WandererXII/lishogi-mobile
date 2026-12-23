@@ -1,15 +1,15 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
@@ -29,13 +29,6 @@ export 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 /// forward of moves.
 const kRequestEvalDebounceDelay = Duration(milliseconds: 250);
 
-/// The debounce delay for starting the local engine evaluation in case we assume the cloud eval
-/// will be available (broadcasts).
-///
-/// This is superior to the `kRequestEvalDebounceDelay` to avoid running the local engine too soon
-/// to get a chance to get the cloud eval first.
-const kLocalEngineAfterCloudEvalDelay = Duration(milliseconds: 600);
-
 /// Interface for Notifiers's State that uses [EngineEvaluationMixin].
 mixin EvaluationMixinState<State extends EvaluationMixinState<State>> {
   /// Returns `true` if the engine evaluation is available (for both local and cloud).
@@ -47,14 +40,11 @@ mixin EvaluationMixinState<State extends EvaluationMixinState<State>> {
   EvaluationContext get evaluationContext;
 
   /// Current path in the position tree.
-  UciPath get currentPath;
+  UsiPath get currentPath;
 
   /// Current position in the position tree. Can be `null` to support illegal position that are
   /// found in studies.
   Position? get currentPosition;
-
-  /// Whether to always request a cloud evaluation, regardless of the current ply.
-  bool get alwaysRequestCloudEval;
 
   /// Whether the engine is in threat mode, i.e. pretending it's the opposite side's turn.
   bool get engineInThreatMode;
@@ -64,10 +54,10 @@ mixin EvaluationMixinState<State extends EvaluationMixinState<State>> {
   /// Threat mode makes the engine analyze from the opponent's perspective, which
   /// is invalid when the king is in check (including checkmate)
   /// or if the opponent would be in stalemate if it was their turn.
-  bool get canShowThreat =>
-      currentPosition != null &&
-      currentPosition!.isCheck == false &&
-      threatModePosition(currentPosition!).isStalemate == false;
+  bool get canShowThreat => switch (currentPosition) {
+    null => false,
+    final position => !position.isCheck() && threatModePosition(position).hasDests(),
+  };
 
   State withThreatMode(bool engineInThreatMode);
 }
@@ -104,16 +94,12 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
 
   EngineEvaluationPrefState get evaluationPrefs => ref.read(engineEvaluationPreferencesProvider);
 
-  /// No cloud evals while an external engine is in use: the user chose that engine's analysis.
-  bool get _usesExternalEngine => _evaluator.usesExternalEngine;
-
   EngineBudget get budget => ref.read(engineBudgetProvider);
 
   EngineEvaluationPreferences get _evaluationPreferencesNotifier =>
       ref.read(engineEvaluationPreferencesProvider.notifier);
 
   final _evalRequestDebounce = Debouncer(kRequestEvalDebounceDelay);
-  final _localEngineAfterDelayDebounce = Debouncer(kLocalEngineAfterCloudEvalDelay);
 
   StreamSubscription<SocketEvent>? _socketSubscription;
 
@@ -136,7 +122,6 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
   WhenComplete runBuild() {
     ref.onDispose(() {
       _evalRequestDebounce.cancel();
-      _localEngineAfterDelayDebounce.cancel();
       _engineEvalSubscription?.cancel();
       _socketSubscription?.cancel();
       // Letting go of the evaluator disposes it, which releases the engine; the grace window is
@@ -223,9 +208,6 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
   /// This sends an `evalGet` event to the server to get the cloud evaluation and starts the local
   /// engine evaluation.
   ///
-  /// If [EvaluationMixinState.alwaysRequestCloudEval] is `true`, the local engine evaluation will be
-  /// delayed to give time to get the cloud eval.
-  ///
   /// The evaluation will not be requested if the engine is not available by the context or the
   /// user preferences.
   ///
@@ -235,24 +217,10 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
   void requestEval({bool goDeeper = false}) {
     if (!state.requireValue.isEngineAvailable(evaluationPrefs)) return;
 
-    final delayLocalEngine =
-        state.requireValue.alwaysRequestCloudEval &&
-        evaluationPrefs.engineSearchTime != kMaxEngineSearchTime &&
-        !_usesExternalEngine;
-
     _evalRequestDebounce(() {
       _sendEvalGetEvent();
-
-      if (!delayLocalEngine) {
-        _startEngineEval(goDeeper: goDeeper);
-      }
+      _startEngineEval(goDeeper: goDeeper);
     });
-
-    if (delayLocalEngine) {
-      _localEngineAfterDelayDebounce(() {
-        _startEngineEval(goDeeper: goDeeper);
-      });
-    }
   }
 
   void _handleSocketEvent(SocketEvent event) {
@@ -264,8 +232,7 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
   }
 
   void _handleEvalHitEvent(SocketEvent event) {
-    if (_usesExternalEngine) return;
-    final path = pick(event.data, 'path').asUciPathOrThrow();
+    final path = pick(event.data, 'path').asUsiPathOrThrow();
     final nodes = pick(event.data, 'knodes').asIntOrThrow() * 1000;
     final depth = pick(event.data, 'depth').asIntOrThrow();
 
@@ -299,31 +266,19 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
   }
 
   bool _canCloudEval() {
-    if (state.requireValue.currentPosition!.ply >= 15 &&
-        !state.requireValue.alwaysRequestCloudEval) {
-      return false;
-    }
+    if (state.requireValue.currentPosition!.ply >= 15) return false;
     if (positionTree.nodeAt(state.requireValue.currentPath).eval is CloudEval) return false;
 
-    // cloud eval does not support threefold repetition
-    final Set<String> fens = <String>{};
-    final nodeList = positionTree.branchesOn(state.requireValue.currentPath).toList();
-    for (var i = nodeList.length - 1; i >= 0; i--) {
-      final node = nodeList[i];
-      final epd = fenToEpd(node.position.fen);
-      if (fens.contains(epd)) return false;
-      if (node.sanMove.isIrreversible(state.requireValue.evaluationContext.variant)) {
-        return true;
-      }
-      fens.add(epd);
-    }
-
-    return true;
+    // The cloud does not know which positions of the line are repeated.
+    final sfens = positionTree
+        .branchesOn(state.requireValue.currentPath)
+        .map((node) => sfenWithoutMoveNumber(node.position.sfen))
+        .toList();
+    return sfens.toSet().length == sfens.length;
   }
 
   void _sendEvalGetEvent() {
     if (!state.requireValue.isEngineAvailable(evaluationPrefs)) return;
-    if (_usesExternalEngine) return;
     if (evaluationPrefs.engineSearchTime == kMaxEngineSearchTime) return;
     if (!_canCloudEval()) return;
     final curPosition = state.requireValue.currentPosition;
@@ -331,10 +286,9 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
     final numEvalLines = evaluationPrefs.numEvalLines;
 
     socketClient?.send('evalGet', {
-      'fen': curPosition.fen,
+      'sfen': curPosition.sfen,
       'path': state.requireValue.currentPath.value,
       'mpv': numEvalLines,
-      if (curPosition.rule != Rule.chess) 'variant': Variant.fromRule(curPosition.rule).name,
       'up': true,
     });
   }
@@ -342,6 +296,12 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
   void _startEngineEval({bool goDeeper = false}) {
     final curState = state.requireValue;
     if (!curState.isEngineAvailable(evaluationPrefs)) return;
+
+    // There is nothing to evaluate once a side is mated.
+    if (!curState.engineInThreatMode && curState.currentPosition?.hasDests() == false) {
+      _evaluator.stop();
+      return;
+    }
 
     final searchTime = goDeeper ? kMaxEngineSearchTime : evaluationPrefs.engineSearchTime;
 
@@ -362,7 +322,7 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
       // If we have an already good enough eval in cache, skip the evaluation
       switch (work.evalCache) {
         case final LocalEval localEval when localEval.searchTime >= work.searchTime:
-        case CloudEval _ when goDeeper == false && !_usesExternalEngine:
+        case CloudEval _ when goDeeper == false:
           return;
         case _:
           break;
@@ -381,7 +341,7 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
       bool isSameEvalString = true;
       positionTree.updateAt(path, (node) {
         final nodeEval = node.eval;
-        if (nodeEval is CloudEval && !_usesExternalEngine) {
+        if (nodeEval is CloudEval) {
           if (nodeEval.depth >= eval.depth &&
               evalWork.isDeeper != true &&
               evalWork.searchTime != kMaxEngineSearchTime) {

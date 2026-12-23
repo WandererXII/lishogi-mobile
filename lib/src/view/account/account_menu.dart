@@ -8,7 +8,6 @@ import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/message/message_repository.dart';
-import 'package:lichess_mobile/src/model/team/team_providers.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -19,10 +18,8 @@ import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/account/parental_pin_dialog.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
 import 'package:lichess_mobile/src/view/auth/sign_in_error.dart';
-import 'package:lichess_mobile/src/view/auth/sign_in_options.dart';
 import 'package:lichess_mobile/src/view/message/contacts_screen.dart';
 import 'package:lichess_mobile/src/view/settings/settings_screen.dart';
-import 'package:lichess_mobile/src/view/team/team_updates_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
@@ -115,7 +112,7 @@ class _AccountMenuScreenState()
         showSnackBar(
           context,
           error is AccountSessionExpiredException
-              ? 'Your session has expired, please sign in again.'
+              ? context.l10n.mobileSessionExpired
               : context.l10n.mobileSomethingWentWrong,
           type: SnackBarType.error,
         );
@@ -126,8 +123,7 @@ class _AccountMenuScreenState()
     final otherAccounts = ref.watch(otherAccountsProvider).value ?? const IListConst([]);
     final kidMode = account.value?.kid ?? false;
     final LightUser? user = account.value?.lightUser ?? authUser?.user;
-    final unreadMessages = ref.watch(unreadMessagesProvider).value?.unread ?? 0;
-    final unreadTeamUpdates = ref.watch(unreadTeamUpdatesCountProvider).value ?? 0;
+    final unreadMessages = ref.watch(unreadMessagesProvider).value ?? 0;
 
     return PlatformScaffold(
       appBar: PlatformAppBar(
@@ -160,14 +156,11 @@ class _AccountMenuScreenState()
                       AsyncData(:final value) =>
                         value == null
                             ? const Icon(Icons.account_circle_outlined, size: 30)
-                            : AccountAvatar(initials: value.initials, flair: value.flair),
+                            : AccountAvatar(initials: value.initials),
                       _ =>
                         authUser == null
                             ? const Icon(Icons.account_circle_outlined, size: 30)
-                            : AccountAvatar(
-                                initials: authUser.initials,
-                                flair: authUser.user.flair,
-                              ),
+                            : AccountAvatar(initials: authUser.initials),
                     },
                     trailing: AnimatedRotation(
                       turns: _isAccountExpanded ? 0.5 : 0.0,
@@ -187,9 +180,9 @@ class _AccountMenuScreenState()
                   if (_isAccountExpanded) ...[
                     ListTile(
                       leading: const Icon(Icons.person_add_outlined),
-                      title: const Text('Add account'),
+                      title: Text(context.l10n.mobileAddAccount),
                       enabled: isOnline && signInState is! MutationPending,
-                      onTap: () => showSignInOptions(context, ref),
+                      onTap: () => startSignIn(ref),
                     ),
                     switch (signOutState) {
                       MutationPending() => const ListTile(
@@ -210,7 +203,7 @@ class _AccountMenuScreenState()
                       ),
                     },
                     if (otherAccounts.isNotEmpty) ...[
-                      const ListSectionSeparator(title: Text('Switch account')),
+                      ListSectionSeparator(title: Text(context.l10n.mobileSwitchAccount)),
                       for (final other in otherAccounts)
                         _SwitchAccountTile(
                           account: other,
@@ -225,7 +218,7 @@ class _AccountMenuScreenState()
                       iconColor: Theme.of(context).colorScheme.primary,
                       leading: const Icon(Symbols.sentiment_satisfied, weight: 600),
                       title: Text(
-                        context.l10n.kidModeIsEnabled,
+                        context.l10n.mobileKidModeIsEnabled,
                         style: const TextStyle(fontWeight: FontWeight.w600),
                       ),
                       onTap: () {
@@ -242,7 +235,7 @@ class _AccountMenuScreenState()
                 onPressed: isOnline
                     ? switch (signInState) {
                         MutationPending() => null,
-                        _ => () => showSignInOptions(context, ref),
+                        _ => () => startSignIn(ref),
                       }
                     : null,
                 child: Text(context.l10n.signIn),
@@ -253,7 +246,7 @@ class _AccountMenuScreenState()
             if (otherAccounts.isNotEmpty)
               ListSection(
                 hasLeading: true,
-                header: const Text('Switch account'),
+                header: Text(context.l10n.mobileSwitchAccount),
                 children: [
                   for (final other in otherAccounts)
                     _SwitchAccountTile(
@@ -295,21 +288,6 @@ class _AccountMenuScreenState()
                     _navigate(context, ContactsScreen.buildRoute());
                   },
                 ),
-                ListTile(
-                  leading: Badge.count(
-                    isLabelVisible: unreadTeamUpdates > 0,
-                    count: unreadTeamUpdates,
-                    child: const Icon(Icons.groups_outlined),
-                  ),
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
-                      : null,
-                  title: Text(context.l10n.teamTeamUpdates),
-                  enabled: isOnline,
-                  onTap: () {
-                    _navigate(context, TeamUpdatesScreen.buildRoute());
-                  },
-                ),
               ],
               ListTile(
                 leading: const Icon(Icons.settings_outlined),
@@ -330,18 +308,18 @@ class _AccountMenuScreenState()
                 ListTile(
                   leading: Icon(
                     LichessIcons.patron,
-                    semanticLabel: context.l10n.patronLichessPatron,
+                    semanticLabel: context.l10n.patronLishogiPatron,
                   ),
                   title: Text(context.l10n.patronDonate),
                   enabled: isOnline,
-                  onTap: () => launchUrl(Uri.parse('https://lichess.org/patron')),
+                  onTap: () => launchUrl(Uri.parse('https://lishogi.org/patron')),
                 ),
               ListTile(
                 leading: const Icon(Icons.info_outline),
                 trailing: Theme.of(context).platform == TargetPlatform.iOS
                     ? const CupertinoListTileChevron()
                     : null,
-                title: Text(context.l10n.about),
+                title: Text(context.l10n.mobileAbout),
                 onTap: () {
                   _navigate(context, AboutScreen.buildRoute());
                 },
@@ -428,7 +406,7 @@ class const AccountMenuButton({super.key}) extends ConsumerWidget {
     final account = ref.watch(accountProvider);
     final authUser = ref.watch(authControllerProvider);
     final kidMode = account.value?.kid ?? false;
-    final unreadMessages = ref.watch(unreadMessagesProvider).value?.unread ?? 0;
+    final unreadMessages = ref.watch(unreadMessagesProvider).value ?? 0;
     final isIOS = Theme.of(context).platform == TargetPlatform.iOS;
 
     void openMenu() => showAccountMenu(context);
@@ -459,7 +437,6 @@ class const AccountMenuButton({super.key}) extends ConsumerWidget {
                   label: value.username,
                   child: AccountAvatar(
                     initials: value.initials,
-                    flair: value.flair,
                     radius: isIOS ? _cupertinoAvatarRadius : _materialAnonIconSize / 2 + 1,
                   ),
                 ),
@@ -490,7 +467,6 @@ class const AccountMenuButton({super.key}) extends ConsumerWidget {
                 label: authUser.user.name,
                 child: AccountAvatar(
                   initials: authUser.initials,
-                  flair: authUser.user.flair,
                   radius: isIOS ? _cupertinoAvatarRadius : _materialAnonIconSize / 2 + 1,
                 ),
               ),
@@ -507,7 +483,7 @@ class const AccountMenuButton({super.key}) extends ConsumerWidget {
   }
 }
 
-/// About screen with links to various lichess resources and legal information.
+/// About screen with links to the pages of lishogi and legal information.
 class const AboutScreen({super.key}) extends ConsumerWidget {
   static Route<void> buildRoute() {
     return buildScreenRoute(screen: const AboutScreen());
@@ -519,7 +495,7 @@ class const AboutScreen({super.key}) extends ConsumerWidget {
     final packageInfo = ref.read(preloadedDataProvider).requireValue.packageInfo;
 
     return PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.about), largeTitle: true),
+      appBar: PlatformAppBar(title: Text(context.l10n.mobileAbout), largeTitle: true),
       body: ListView(
         children: [
           ListSection(
@@ -528,12 +504,12 @@ class const AboutScreen({super.key}) extends ConsumerWidget {
               ListTile(
                 enabled: isOnline,
                 leading: const Icon(Icons.info_outlined),
-                title: Text(context.l10n.aboutX('Lichess')),
+                title: Text(context.l10n.aboutX('Lishogi')),
                 trailing: Theme.of(context).platform == TargetPlatform.iOS
                     ? const CupertinoListTileChevron()
                     : null,
                 onTap: () {
-                  launchUrl(Uri.parse('https://lichess.org/about'));
+                  launchUrl(Uri.parse('https://lishogi.org/about'));
                 },
               ),
               ListTile(
@@ -544,7 +520,7 @@ class const AboutScreen({super.key}) extends ConsumerWidget {
                     ? const CupertinoListTileChevron()
                     : null,
                 onTap: () {
-                  launchUrl(Uri.parse('https://lichess.org/contact'));
+                  launchUrl(Uri.parse('https://lishogi.org/contact'));
                 },
               ),
               ListTile(
@@ -555,18 +531,18 @@ class const AboutScreen({super.key}) extends ConsumerWidget {
                     ? const CupertinoListTileChevron()
                     : null,
                 onTap: () {
-                  launchUrl(Uri.parse('https://lichess.org/terms-of-service'));
+                  launchUrl(Uri.parse('https://lishogi.org/terms-of-service'));
                 },
               ),
               ListTile(
                 enabled: isOnline,
                 leading: const Icon(Icons.privacy_tip_outlined),
-                title: Text(context.l10n.privacyPolicy),
+                title: Text(context.l10n.privacy),
                 trailing: Theme.of(context).platform == TargetPlatform.iOS
                     ? const CupertinoListTileChevron()
                     : null,
                 onTap: () {
-                  launchUrl(Uri.parse('https://lichess.org/privacy'));
+                  launchUrl(Uri.parse('https://lishogi.org/privacy'));
                 },
               ),
             ],
@@ -576,35 +552,13 @@ class const AboutScreen({super.key}) extends ConsumerWidget {
             children: [
               ListTile(
                 enabled: isOnline,
-                leading: const Icon(Symbols.database),
-                title: Text(context.l10n.database),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                onTap: () {
-                  launchUrl(Uri.parse('https://database.lichess.org'));
-                },
-              ),
-              ListTile(
-                enabled: isOnline,
                 leading: const Icon(Icons.code_outlined),
                 title: Text(context.l10n.sourceCode),
                 trailing: Theme.of(context).platform == TargetPlatform.iOS
                     ? const CupertinoListTileChevron()
                     : null,
                 onTap: () {
-                  launchUrl(Uri.parse('https://lichess.org/source'));
-                },
-              ),
-              ListTile(
-                enabled: isOnline,
-                leading: const Icon(Icons.bug_report_outlined),
-                title: Text(context.l10n.contribute),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                onTap: () {
-                  launchUrl(Uri.parse('https://lichess.org/help/contribute'));
+                  launchUrl(Uri.parse('https://github.com/WandererXII/lishogi'));
                 },
               ),
               ListTile(
@@ -615,7 +569,7 @@ class const AboutScreen({super.key}) extends ConsumerWidget {
                     ? const CupertinoListTileChevron()
                     : null,
                 onTap: () {
-                  launchUrl(Uri.parse('https://lichess.org/thanks'));
+                  launchUrl(Uri.parse('https://lishogi.org/thanks'));
                 },
               ),
             ],
@@ -632,9 +586,9 @@ class const AboutScreen({super.key}) extends ConsumerWidget {
                 onTap: () {
                   showLicensePage(
                     context: context,
-                    applicationName: 'Lichess',
+                    applicationName: 'Lishogi',
                     applicationVersion: packageInfo.version,
-                    applicationIcon: const Icon(LichessIcons.logo_lichess),
+                    applicationIcon: const Icon(LichessIcons.logo),
                   );
                 },
               ),
@@ -660,8 +614,8 @@ class const _SwitchAccountTile({
   Widget build(BuildContext context) {
     return ListTile(
       // Icon sized, to line up with the icons of the other menu entries.
-      leading: AccountAvatar(initials: account.initials, flair: account.user.flair, radius: 12),
-      title: UserFullNameWidget(user: account.user, showFlair: false),
+      leading: AccountAvatar(initials: account.initials, radius: 12),
+      title: UserFullNameWidget(user: account.user),
       enabled: enabled,
       onTap: onTap,
     );

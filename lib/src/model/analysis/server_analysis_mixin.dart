@@ -1,12 +1,12 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
@@ -60,43 +60,27 @@ mixin ServerAnalysisMixin<T extends ServerAnalysisMixinState> on AnyNotifier<Asy
   Future<void> _onServerAnalysisEvent() async {
     if (ref.read(serverAnalysisServiceProvider).lastAnalysisEvent.value
         case (final source, final event) when source == state.value?.serverAnalysisSource) {
-      ServerAnalysisService.mergeOngoingAnalysis(positionTree, event.tree);
+      positionTree.merge(event.tree);
       await onServerAnalysisEvent(event);
     }
   }
 
   @protected
   IList<ExternalEval>? makeAcplChartData() {
-    if (!positionTree.mainline.any((node) => node.lichessAnalysisComments != null)) {
-      return null;
-    }
-    final list = positionTree.mainline
-        .map(
-          (node) => (
-            node.position.isCheckmate,
-            node.position.turn,
-            node.lichessAnalysisComments?.firstWhereOrNull((c) => c.eval != null)?.eval,
-          ),
-        )
-        .map((el) {
-          final (isCheckmate, side, eval) = el;
-          return eval != null
-              ? ExternalEval(
-                  cp: eval.pawns != null ? cpFromPawns(eval.pawns!) : null,
-                  mate: eval.mate,
-                  depth: eval.depth,
-                )
-              : ExternalEval(
-                  cp: null,
-                  // hack to display checkmate as the max eval
-                  mate: isCheckmate
-                      ? side == Side.white
-                            ? -1
-                            : 1
-                      : null,
-                );
-        })
-        .toList(growable: false);
-    return list.isEmpty ? null : IList(list);
+    final mainline = positionTree.mainline;
+    if (!mainline.any((node) => node.serverEval != null)) return null;
+    return IList([
+      for (final node in mainline)
+        node.serverEval ??
+            ExternalEval(
+              cp: null,
+              // Shows a checkmate as the max eval.
+              mate: node.position.isCheckmate
+                  ? node.position.turn == Side.sente
+                        ? -1
+                        : 1
+                  : null,
+            ),
+    ]);
   }
 }

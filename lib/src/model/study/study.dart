@@ -1,11 +1,12 @@
-import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/chat/chat_message.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/node.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:material_ui/material_ui.dart';
@@ -28,15 +29,6 @@ sealed class const Study._() with _$Study {
     required IMap<UserId, StudyMember> members,
     ChatData? chat,
     int? socketVersion,
-
-    /// Hints to display in "gamebook"/"interactive" mode
-    /// Index corresponds to the current ply.
-    required IList<String?> hints,
-
-    /// Comment to display when deviating from the mainline in "gamebook" mode
-    /// (i.e. when making a wrong move).
-    /// Index corresponds to the current ply.
-    required IList<String?> deviationComments,
   }) = _Study;
 
   /// The owner of the study.
@@ -62,17 +54,33 @@ sealed class const Study._() with _$Study {
   }
 }
 
-Study _studyFromPick(RequiredPick pick) {
-  final treeParts = pick('analysis', 'treeParts').asListOrThrow((part) => part);
+/// A study with the content of one of its chapters.
+@freezed
+sealed class const StudyData._() with _$StudyData {
+  const factory({
+    required Study study,
 
-  final hints = <String?>[];
-  final deviationComments = <String?>[];
+    /// The tree of the chapter. Null if its initial position is illegal.
+    required Root? tree,
 
-  for (final part in treeParts) {
-    hints.add(part('gamebook', 'hint').asStringOrNull());
-    deviationComments.add(part('gamebook', 'deviation').asStringOrNull());
+    /// The computer analysis of the chapter, if there is one.
+    ServerAnalysis? serverAnalysis,
+  }) = _StudyData;
+
+  factory fromServerJson(Map<String, Object?> json) {
+    final study = Study.fromServerJson(json);
+    final treeParts = pick(json, 'analysis', 'treeParts');
+    final rule = study.chapter.setup.variant.rule;
+    final position = tryPositionFromSfen(treeParts(0, 'sfen').asStringOrThrow(), rule: rule);
+    return StudyData(
+      study: study,
+      tree: position != null ? Root.fromServerPick(treeParts, rule: rule) : null,
+      serverAnalysis: pick(json, 'analysis', 'analysis').letOrNull(ServerAnalysis.fromPick),
+    );
   }
+}
 
+Study _studyFromPick(RequiredPick pick) {
   final study = pick('study');
   return Study(
     id: study('id').asStudyIdOrThrow(),
@@ -96,8 +104,6 @@ Study _studyFromPick(RequiredPick pick) {
         .asMapOrThrow<String, Map<String, Object?>>()
         .map((key, value) => MapEntry(UserId(key), StudyMember.fromJson(value)))
         .toIMap(),
-    hints: hints.lock,
-    deviationComments: deviationComments.lock,
   );
 }
 
@@ -108,44 +114,53 @@ sealed class const StudyChapter._() with _$StudyChapter {
   const factory({
     required StudyChapterId id,
     required StudyChapterSetup setup,
-    @JsonKey(defaultValue: false) required bool practise,
+    @JsonKey(name: 'practice', defaultValue: false) required bool practise,
     required int? conceal,
     @JsonKey(defaultValue: false) required bool gamebook,
     @JsonKey(fromJson: studyChapterFeaturesFromJson) required StudyChapterFeatures features,
+
+    /// What is known of the game: the players, the event...
+    @JsonKey(fromJson: _tagsFromJson) @Default(IMapConst({})) IMap<String, String> tags,
   }) = _StudyChapter;
 
   factory fromJson(Map<String, Object?> json) => _$StudyChapterFromJson(json);
 }
 
-typedef StudyChapterFeatures = ({bool computer, bool explorer});
+typedef StudyChapterFeatures = ({bool computer});
 
 StudyChapterFeatures studyChapterFeaturesFromJson(Map<String, Object?> json) {
-  return (
-    computer: json['computer'] as bool? ?? false,
-    explorer: json['explorer'] as bool? ?? false,
-  );
+  return (computer: json['computer'] as bool? ?? false);
 }
 
 @Freezed(fromJson: true)
 sealed class const StudyChapterSetup._() with _$StudyChapterSetup {
   const factory({
-    required GameId? id,
+    required GameId? gameId,
     required Side orientation,
     @JsonKey(fromJson: _variantFromJson) required Variant variant,
-    required bool? fromFen,
   }) = _StudyChapterSetup;
 
   factory fromJson(Map<String, Object?> json) => _$StudyChapterSetupFromJson(json);
 }
 
-Variant _variantFromJson(Map<String, Object?> json) {
-  return Variant.values.firstWhereOrNull((v) => v.name == json['key'])!;
-}
+Variant _variantFromJson(Object? json) => pick(json).asVariantOrThrow();
+
+Variant? _variantOrNullFromJson(Object? json) => pick(json).asVariantOrNull();
+
+IMap<String, String> _tagsFromJson(List<Object?>? json) => IMap({
+  for (final tag in json ?? const <Object?>[])
+    if (tag case [final String name, final String value]) name: value,
+});
 
 @Freezed(fromJson: true)
 sealed class const StudyChapterMeta._() with _$StudyChapterMeta {
-  const factory({required StudyChapterId id, required String name, required String? fen}) =
-      _StudyChapterMeta;
+  const factory({
+    required StudyChapterId id,
+    required String name,
+
+    /// Null if the app does not know the variant.
+    @JsonKey(fromJson: _variantOrNullFromJson) Variant? variant,
+  }) = _StudyChapterMeta;
 
   factory fromJson(Map<String, Object?> json) => _$StudyChapterMetaFromJson(json);
 }
@@ -159,11 +174,8 @@ sealed class const StudyPageItem._() with _$StudyPageItem {
     required int likes,
     @JsonKey(fromJson: DateTime.fromMillisecondsSinceEpoch) required DateTime updatedAt,
     required LightUser? owner,
-    required IList<String> topics,
     required IList<StudyMember> members,
     required IList<String> chapters,
-    required String? flair,
-    required StudyVisibility visibility,
   }) = _StudyPageItem;
 
   factory fromJson(Map<String, Object?> json) => _$StudyPageItemFromJson(json);
@@ -179,7 +191,8 @@ sealed class const StudyMember._() with _$StudyMember {
 @freezed
 sealed class CreateStudyChapterPayload with _$CreateStudyChapterPayload {
   const factory({
-    required String pgn,
+    /// The position and the moves of the chapter, as `UsiLine` writes them.
+    required String usiLine,
     required String name,
     required Side orientation,
     @Default(null) Variant? variant,
@@ -193,8 +206,6 @@ sealed class CreateStudyPayload with _$CreateStudyPayload {
     required StudyFeatureAccess chat,
     required StudyFeatureAccess cloneable,
     required StudyFeatureAccess computer,
-    required StudyFeatureAccess explorer,
-    required StudyFeatureAccess shareable,
     required StudyVisibility visibility,
     required bool sticky,
   }) = _CreateStudyPayload;

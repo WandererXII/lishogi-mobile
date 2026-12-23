@@ -9,7 +9,13 @@ class AppLocalizationsNb extends AppLocalizations {
   AppLocalizationsNb([String locale = 'nb']) : super(locale);
 
   @override
-  String get mobileAcceptDraw => 'Godta remis?';
+  String get mobileAbortTraining => 'Abort training';
+
+  @override
+  String get mobileAbout => 'Om';
+
+  @override
+  String get mobileAcceptRematch => 'Accept rematch';
 
   @override
   String get mobileAccount => 'Konto';
@@ -18,7 +24,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileAccountPreferences => 'Kontoinnstillinger';
 
   @override
-  String get mobileAccountPreferencesHelp => 'Disse innstillingene gjelder for din Lichess-konto og vil bli brukt på alle enhetene dine.';
+  String get mobileAccountPreferencesHelp => 'Disse innstillingene gjelder for din Lishogi-konto og vil bli brukt på alle enhetene dine.';
+
+  @override
+  String get mobileAddAccount => 'Add account';
 
   @override
   String get mobileAddToStudy => 'Legg til i studie';
@@ -30,42 +39,102 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileAllowTakebacksAndHints => 'Tillat å angre trekk og hint';
 
   @override
-  String get mobileAppLogs => 'Applogger';
+  String get mobileAmoledBlack => 'Amoled-svart';
 
   @override
-  String get mobileAmoledBlack => 'Amoled-svart';
+  String get mobileAnalyseImport => 'Open on the analysis board';
+
+  @override
+  String get mobileAppLogs => 'Applogger';
 
   @override
   String get mobileAreYouSure => 'Er du sikker?';
 
   @override
-  String mobileAreYouSureDownloadNnue(String param) {
-    return 'Er du sikker på at du vil laste ned NNUE-filen ($param)?';
-  }
+  String get mobileBackgroundImage => 'Bakgrunnsbilde';
+
+  @override
+  String get mobileBlindfold => 'Blindfold';
+
+  @override
+  String get mobileBoardHighlights => 'Feltmarkering (siste trekk og sjakk)';
 
   @override
   String get mobileBoardPositionLandscape => 'Brettplassering i liggende modus';
 
   @override
+  String get mobileBoardReset => 'Tilbake til standardfarger';
+
+  @override
   String get mobileBoardSettings => 'Brettinnstillinger';
 
   @override
-  String get mobileBronsteinDelay => 'Bronstein-forsinkelse';
+  String get mobileBotCannotChat => 'Bot accounts cannot send nor receive messages.';
+
+  @override
+  String get mobileCalculatingMoves => 'Beregner trekk...';
+
+  @override
+  String get mobileCanBeDisabledDuringGame => 'Kan skrus av under partiene med menyen på brettet';
+
+  @override
+  String get mobileCancelRematchOffer => 'Avbryt tilbud om omkamp';
 
   @override
   String get mobileCancelTakebackOffer => 'Avbryt tilbud om å angre';
 
   @override
+  String get mobileCannotFilterByUnstableRating => 'Det er ikke mulig å filtrere etter rating fordi ratingen din ikke er stabil.\nSpill ratede partier for å øke stabiliteten.';
+
+  @override
   String get mobileChallengeCreated => 'Utfordring opprettet: Du blir varslet når partiet starter.\nDu kan åpne det fra Hjem-fanen.';
+
+  @override
+  String get mobileChallengeDeclineCasual => 'Send meg en utfordring til et uformelt parti i stedet.';
+
+  @override
+  String get mobileChallengeDeclineGeneric => 'Jeg godtar ikke utfordringer for øyeblikket.';
+
+  @override
+  String get mobileChallengeDeclineLater => 'Det passer ikke akkurat nå, spør senere.';
+
+  @override
+  String get mobileChallengeDeclineNoBot => 'Jeg godtar ikke utfordringer fra boter.';
+
+  @override
+  String get mobileChallengeDeclineOnlyBot => 'Jeg godtar bare utfordringer fra boter.';
+
+  @override
+  String get mobileChallengeDeclineRated => 'Send meg en utfordring til et ratet parti i stedet.';
+
+  @override
+  String get mobileChallengeDeclineStandard => 'Jeg godtar ikke utfordringer til varianter for øyeblikket.';
+
+  @override
+  String get mobileChallengeDeclineTimeControl => 'Jeg godtar ikke utfordringer med denne tidskontrollen.';
+
+  @override
+  String get mobileChallengeDeclineTooFast => 'Denne tidskontrollen er for rask for meg, send en ny utfordring til et tregere parti.';
+
+  @override
+  String get mobileChallengeDeclineTooSlow => 'Denne tidskontrollen er for treg for meg, send en ny utfordring til et raskere parti.';
+
+  @override
+  String get mobileChallengeDeclineVariant => 'Jeg ønsker ikke å spille denne varianten for øyeblikket.';
 
   @override
   String get mobileChallengeFromPosition => 'Utfordre fra stillingen';
 
   @override
-  String get mobileChapterName => 'Kapittelnavn';
+  String mobileChallengeX(String param) {
+    return 'Utfordre $param';
+  }
 
   @override
-  String get mobileChessEngine => 'Sjakkmotor';
+  String get mobileChapterMoves => 'Chapter moves (USI)';
+
+  @override
+  String get mobileChapterName => 'Kapittelnavn';
 
   @override
   String get mobileChooseCustomBackground => 'Velg egendefinert bakgrunn';
@@ -77,21 +146,61 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileClearMoves => 'Fjern alle trekk';
 
   @override
-  String get mobileCodeExpiresMessage => 'Koden utløper etter 5 minutter og kan bare brukes én gang.';
+  String get mobileCloseAccountForeverLabel => 'Steng for alltid: gjør det umulig å gjenåpne kontoen';
 
   @override
-  String get mobileCodeFieldLabel => 'Kode';
+  String get mobileCloseAccountForeverWarning => 'Forhindre at kontoen kan gjenåpnes senere. Hvis du merker av denne boksen, vil ikke engang administratorer kunne gjenåpne kontoen på forespørsel fra deg.';
 
   @override
-  String mobileCodeLengthMessage(String param) {
-    return 'Koden består av $param tegn.';
-  }
+  String get mobileCloseYourAccount => 'stenge kontoen din';
+
+  @override
+  String get mobileCollapseVariations => 'Skjul varianter';
+
+  @override
+  String get mobileColorBlue => 'Blue';
+
+  @override
+  String get mobileColorGreen => 'Green';
+
+  @override
+  String get mobileColorRed => 'Red';
+
+  @override
+  String get mobileColorYellow => 'Yellow';
+
+  @override
+  String get mobileComputerAnalysisDisabled => 'Datamaskinanalyse deaktivert';
+
+  @override
+  String get mobileConversationBlocked => 'This conversation is blocked.';
+
+  @override
+  String get mobileCoordinatesFindSquare => 'Finn felt';
+
+  @override
+  String get mobileCoordinatesNameSquare => 'Angi feltnavn';
+
+  @override
+  String get mobileCoordinatesYouHaveThirtySeconds => 'Du har 30 sekunder på deg til å kartlegge så mange felt som mulig!';
 
   @override
   String get mobileCopied => 'Kopiert.';
 
   @override
+  String get mobileCopyMainLine => 'Copy main line (USI)';
+
+  @override
+  String get mobileCopyToClipboard => 'Kopier til utklippstavlen';
+
+  @override
+  String get mobileCopyVariation => 'Copy variation (USI)';
+
+  @override
   String get mobileCorrespondenceClearSavedMove => 'Fjern lagret trekk';
+
+  @override
+  String get mobileCorrespondenceGameUpdates => 'Correspondence game updates';
 
   @override
   String get mobileCustomizeButton => 'Tilpass';
@@ -103,13 +212,36 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileCustomizeHomeTipDismiss => 'Avvis';
 
   @override
-  String get mobileDeleteAllLogsConfirmation => 'Vil du slette alle loggene?';
-
-  @override
   String get mobileDangerZone => 'Fareområde';
 
   @override
+  String get mobileDeclineRematch => 'Decline rematch';
+
+  @override
+  String get mobileDeleteAccountConfirmText => 'Jeg forstår at slettede kontoer ikke kan gjenopprettes';
+
+  @override
+  String get mobileDeleteAccountWarning => 'Når du sletter kontoen din, fjernes den fra Lishogi, og administratorene våre vil ikke kunne gjenopprette den for deg.';
+
+  @override
+  String get mobileDeleteAllLogsConfirmation => 'Vil du slette alle loggene?';
+
+  @override
+  String get mobileDeleteConversation => 'Delete conversation';
+
+  @override
+  String get mobileDeleteConversationConfirm => 'Are you sure you want to delete this conversation?';
+
+  @override
   String get mobileDeleteYourAccount => 'Slett kontoen din';
+
+  @override
+  String get mobileDimBoard => 'Dim board in dark mode';
+
+  @override
+  String mobileDimBoardHint(String param) {
+    return 'Not available while “$param” is on';
+  }
 
   @override
   String get mobileDisplayModeCompact => 'Kompakt';
@@ -118,13 +250,37 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileDisplayModeDetailed => 'Detaljert';
 
   @override
-  String get mobileDoYouAcceptChallenge => 'Godtar du utfordringen?';
+  String get mobileDownloadAnnotated => 'Last ned kommentert';
 
   @override
   String get mobileDownloadMyGames => 'Last ned partiene mine';
 
   @override
+  String get mobileDownloadRaw => 'Last ned rådata';
+
+  @override
+  String get mobileDoYouAcceptChallenge => 'Godtar du utfordringen?';
+
+  @override
+  String get mobileDrawRate => 'Remisrate';
+
+  @override
+  String get mobileEnable => 'Aktiver';
+
+  @override
+  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
+
+  @override
+  String get mobileEngineSettings => 'Engine settings';
+
+  @override
+  String get mobileEvenGame => 'Even game';
+
+  @override
   String get mobileFeedbackButton => 'Tilbakemeldinger';
+
+  @override
+  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
 
   @override
   String get mobileFilters => 'Filtre';
@@ -134,6 +290,15 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileFlipPiecesAfterMove => 'Snu brikker og motstanderinformasjon etter hvert trekk';
+
+  @override
+  String get mobileFollowUs => 'To get updates, follow us on social media.';
+
+  @override
+  String get mobileGameAsGIF => 'Parti som gif';
+
+  @override
+  String get mobileGameInformation => 'Game information';
 
   @override
   String get mobileGetFeedbackOnMoves => 'Få tilbakemelding på trekkene dine';
@@ -158,7 +323,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileGoodMoveButThereIsBetter => 'Bra trekk, men det finnes et bedre';
 
   @override
+  String get mobileGoOnlineForPuzzles => 'No more puzzles. Go online to get more.';
+
+  @override
   String get mobileHello => 'Hei';
+
+  @override
+  String get mobileHideEvaluation => 'Hide evaluation';
 
   @override
   String get mobileHomeTab => 'Hjem';
@@ -167,15 +338,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileHttpLogs => 'Nettverkslogger';
 
   @override
-  String mobileIfAccountMatchesCodeSent(String param1, String param2) {
-    return 'Hvis en konto samsvarer med $param1, ble en kode på $param2 tegn sendt dit. Sjekk innboksen og skriv inn koden nedenfor.';
-  }
+  String get mobileInlineNotation => 'Innebygd notasjon';
 
   @override
-  String get mobileInvalidOrExpiredLoginCode => 'Denne koden er ugyldig eller har utløpt.';
+  String get mobileInvalidGame => 'This is not a valid position or game.';
+
+  @override
+  String get mobileKidModeIsEnabled => 'Barnemodus er aktivert.';
+
+  @override
+  String get mobileLess => 'Mindre';
+
+  @override
+  String get mobileLoadPosition => 'Last stilling';
 
   @override
   String get mobileLocalDatabaseSize => 'Størrelse på lokal database';
+
+  @override
+  String get mobileManagedAccountCannotBeClosed => 'Kontoen din er forvaltet og kan ikke avsluttes.';
 
   @override
   String get mobileMoveOnRelease => 'Flytt når fingeren løftes';
@@ -184,16 +365,42 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileMoveOnReleaseSubtitle => 'Når du flytter en brikke ved å trykke, utføres trekket når du løfter fingeren. Du kan dermed dra fingeren for å endre målfeltet.';
 
   @override
+  String get mobileMovesCopied => 'Moves copied.';
+
+  @override
   String get mobileMustBeLoggedIn => 'Du må være logget inn for å vise denne siden.';
 
   @override
   String get mobileNbOfflinePuzzles => 'Nøtter uten nett';
 
   @override
+  String get mobileNewDirectMessage => 'Ny direktemelding';
+
+  @override
   String get mobileNewGame => 'Nytt parti';
 
   @override
+  String get mobileNextChapter => 'Neste kapittel';
+
+  @override
+  String get mobileNextGame => 'Go to the next game';
+
+  @override
   String get mobileNextMistake => 'Neste feil';
+
+  @override
+  String get mobileNoInternet => 'No internet connection.';
+
+  @override
+  String mobileNoMessagesFromX(String param) {
+    return '$param doesn’t accept new messages.';
+  }
+
+  @override
+  String get mobileNoPracticeClock => 'Practice mode is played without a clock.';
+
+  @override
+  String get mobileNoPuzzlesToReplay => 'No more puzzles to replay.';
 
   @override
   String get mobileNoSearchResults => 'Ingen treff';
@@ -202,13 +409,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileNotFollowingAnyUser => 'Du følger ingen brukere.';
 
   @override
+  String get mobileNothingToSeeHere => 'Ingenting her for nå.';
+
+  @override
   String get mobileOkButton => 'OK';
 
   @override
-  String get mobileOpeningExplorerNotAvailableOffline => 'Åpningsutforskeren krever nett.';
+  String get mobileOngoing => 'Pågående';
 
   @override
-  String get mobileOrImportPgnFile => 'Eller importer en PGN-fil';
+  String get mobileOnlyExistingConversations => 'Bare eksisterende samtaler';
+
+  @override
+  String get mobileOrLetYourOpponentScanQrCode => 'Eller få motstanderen din til å skanne denne QR-koden';
 
   @override
   String get mobileOverTheBoard => 'Over brettet';
@@ -217,55 +430,22 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobilePasteFromClipboard => 'Lim inn fra utklippstavlen';
 
   @override
-  String get mobilePerfShortAntichess => 'Anti';
+  String get mobilePasteGameHere => 'Paste a position (SFEN) or moves (USI), for example:';
 
   @override
-  String get mobilePerfShortAtomic => 'Atom';
-
-  @override
-  String get mobilePerfShortBlitz => 'Lyn';
-
-  @override
-  String get mobilePerfShortBullet => 'Bullet';
-
-  @override
-  String get mobilePerfShortChess960 => '960';
-
-  @override
-  String get mobilePerfShortClassical => 'Klassisk';
+  String get mobilePasteSfenHere => 'Paste the SFEN text here';
 
   @override
   String get mobilePerfShortCorrespondence => 'Fjern';
 
   @override
-  String get mobilePerfShortCrazyhouse => 'Gali.';
-
-  @override
-  String get mobilePerfShortFromPosition => 'Fra still.';
-
-  @override
-  String get mobilePerfShortHorde => 'Horde';
-
-  @override
-  String get mobilePerfShortKingOfTheHill => 'Kph';
-
-  @override
   String get mobilePerfShortPuzzle => 'Nøtt';
 
   @override
-  String get mobilePerfShortRacingKings => 'Løp';
+  String get mobilePlayerJoined => 'Joined the game';
 
   @override
-  String get mobilePerfShortRapid => 'Hurtig';
-
-  @override
-  String get mobilePerfShortThreeCheck => '3sjakk';
-
-  @override
-  String get mobilePerfShortUltraBullet => 'Ultra';
-
-  @override
-  String get mobilePgnCopied => 'PGN kopiert.';
+  String get mobilePlayerLeft => 'Left the game';
 
   @override
   String mobilePlayersMatchingSearchTerm(String param) {
@@ -282,13 +462,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobilePracticeMode => 'Øvingsmodus';
 
   @override
+  String get mobilePracticeSettings => 'Practice settings';
+
+  @override
   String get mobilePrefMagnifyDraggedPiece => 'Forstørr brikker når de dras';
 
   @override
   String get mobilePreviousPage => 'Forrige';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Se gjennom tidligere forsøk på sjakknøtter.';
+  String get mobilePuzzleDownVote => 'Bad puzzle!';
+
+  @override
+  String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
+
+  @override
+  String get mobilePuzzleNoPuzzlesToShow => 'Nothing to show, go play some puzzles first!';
+
+  @override
+  String get mobilePuzzlesTab => 'Nøtter';
 
   @override
   String get mobilePuzzleStormConfirmEndRun => 'Vil du avslutte denne runden?';
@@ -297,19 +489,22 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobilePuzzleStormFilterNothingToShow => 'Ingenting her, endre filteret';
 
   @override
-  String get mobilePuzzleStormNothingToShow => 'Ingenting her. Spill noen runder med Puzzle Storm.';
+  String get mobilePuzzleStormNothingToShow => 'Ingenting her. Spill noen runder med Tsume Storm.';
 
   @override
-  String get mobilePuzzleStormSubtitle => 'Løs så mange sjakknøtter du klarer i løpet av 3 minutter.';
+  String get mobilePuzzleStormSubtitle => 'Solve as many puzzles as possible in 3 minutes.';
 
   @override
-  String get mobilePuzzleThemesSubtitle => 'Spill sjakknøtter fra favorittåpningene dine, eller velg et tema.';
+  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
-  String get mobilePuzzlesTab => 'Nøtter';
+  String get mobilePuzzleUpVote => 'Great puzzle!';
 
   @override
-  String get mobileRateThisApp => 'Vurder denne appen';
+  String get mobileQuickPairing => 'Raskt parti';
+
+  @override
+  String get mobileRecentGames => 'Nylige partier';
 
   @override
   String get mobileRecentSearches => 'Nylige søk';
@@ -318,13 +513,42 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileRemoveBookmark => 'Fjern bokmerke';
 
   @override
+  String get mobileReport => 'Report';
+
+  @override
+  String mobileResignAsX(String param) {
+    return 'Are you sure you want to resign as $param?';
+  }
+
+  @override
+  String get mobileResignTheGame => 'Gi opp partiet';
+
+  @override
+  String get mobileResult => 'Result';
+
+  @override
+  String get mobileResume => 'Fortsett';
+
+  @override
+  String get mobileSearchTime => 'Søketid';
+
+  @override
+  String get mobileSearchTimeDescription => 'Angi tid for å evaluere nye stillinger';
+
+  @override
   String get mobileSelectAStudy => 'Velg en studie';
 
   @override
-  String get mobileSendMeACode => 'Send meg en kode';
+  String get mobileServerAnalysis => 'Serveranalyse';
 
   @override
-  String get mobileServerAnalysis => 'Serveranalyse';
+  String get mobileServerDown => 'Lishogi is down. We expect to be back very soon. Thanks for your patience.';
+
+  @override
+  String get mobileServerMaintenance => 'Lishogi is undergoing scheduled maintenance. We expect to be back very soon.';
+
+  @override
+  String get mobileSessionExpired => 'Your session has expired, please sign in again.';
 
   @override
   String get mobileSettingsClockPosition => 'Klokkeposisjon';
@@ -357,9 +581,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileSettingsImmersiveModeSubtitle => 'Skjul systemgrensesnittet mens du spiller. Bruk dette hvis du blir forstyrret av systemets navigasjonsgester på skjermkanten. Gjelder for partier og nøtter.';
 
   @override
-  String get mobileSettingsMaterialDifferenceCapturedPieces => 'Slåtte brikker';
-
-  @override
   String get mobileSettingsPickAnImage => 'Velg et bilde';
 
   @override
@@ -384,7 +605,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileSettingsPieceShiftMethodTapTwoSquares => 'Trykk på to felt';
 
   @override
-  String get mobileSettingsPreferencesSaved => 'Innstillingene dine er lagret på Lichess-kontoen. De synkroniseres på tvers av alle enhetene dine.';
+  String get mobileSettingsPreferencesSaved => 'Innstillingene dine er lagret på Lishogi-kontoen. De synkroniseres på tvers av alle enhetene dine.';
 
   @override
   String get mobileSettingsShapeDrawing => 'Formtegning';
@@ -408,19 +629,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileShareChallengeUrl => 'Del lenken til utfordringen';
 
   @override
-  String get mobileShareGamePGN => 'Del PGN';
-
-  @override
   String get mobileShareGameURL => 'Del URL til partiet';
 
   @override
-  String get mobileShareLocalAnalysisPgn => 'Del PGN for lokal analyse';
+  String get mobileShareMoves => 'Share moves (USI)';
 
   @override
-  String get mobileSharePositionAsFEN => 'Del stillingen som FEN';
+  String get mobileSharePositionAsSfen => 'Share position as SFEN';
 
   @override
-  String get mobileSharePuzzle => 'Del denne sjakknøtten';
+  String get mobileSharePuzzle => 'Share this puzzle';
+
+  @override
+  String get mobileShogiEngine => 'Shogi engine';
 
   @override
   String get mobileShowComments => 'Vis kommentarer';
@@ -432,16 +653,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileShowEvaluationGauge => 'Vis evalueringsmåler';
 
   @override
+  String get mobileShowPassword => 'Vis passord';
+
+  @override
+  String get mobileShowPieces => 'Show pieces';
+
+  @override
   String get mobileShowResult => 'Vis resultat';
 
   @override
-  String get mobileSignInWithBrowser => 'Logg inn med nettleseren';
-
-  @override
-  String get mobileSignInWithEmail => 'Logg inn med e-post';
-
-  @override
-  String get mobileSimpleDelay => 'Enkel forsinkelse';
+  String get mobileShowVariationArrows => 'Vis variantpiler';
 
   @override
   String get mobileSmallBoard => 'Lite brett';
@@ -453,19 +674,77 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileSortFriends => 'Sorter venner';
 
   @override
+  String mobileSpectatorsX(String param) {
+    return 'Spectators ($param)';
+  }
+
+  @override
+  String get mobileStartingIn => 'Starter om';
+
+  @override
   String get mobileStopShowingThreat => 'Slutt å vise trusler';
+
+  @override
+  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
+
+  @override
+  String mobileStormBonusItem(String param1, String param2) {
+    return '$param1 moves: +${param2}s';
+  }
+
+  @override
+  String get mobileStormBonusTitle => 'Bonus values:';
+
+  @override
+  String get mobileStormComboBar => 'Combo bar';
+
+  @override
+  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
+
+  @override
+  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
+
+  @override
+  String get mobileStormThisMonth => 'Denne måneden';
+
+  @override
+  String get mobileStormThisWeek => 'Denne uken';
+
+  @override
+  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
+
+  @override
+  String get mobileStudiesOffline => 'Studies are not available offline.';
+
+  @override
+  String get mobileStudyYouCompletedThisLesson => 'Gratulerer! Du har fullført denne leksjonen.';
+
+  @override
+  String get mobileSwitchAccount => 'Switch account';
 
   @override
   String get mobileSystemColors => 'Systemfarger';
 
   @override
-  String get mobileTablebaseOffline => 'Sluttspilldatabasen er ikke tilgjengelig uten nett.';
+  String get mobileTakeback => 'Angre';
+
+  @override
+  String get mobileTeamStandings => 'Team standings';
 
   @override
   String get mobileTheme => 'Tema';
 
   @override
-  String get mobileToBeAnnounced => 'Kunngjøres senere';
+  String get mobileThreads => 'Tråder';
+
+  @override
+  String get mobileThreadsDescription => 'Flere tråder vil bruke mer batteri for bedre analyse';
+
+  @override
+  String get mobileTimeagoRightNow => 'for litt siden';
+
+  @override
+  String get mobileToggleGlyphAnnotations => 'Skru symboler i kommentarer av eller på';
 
   @override
   String get mobileTooManyLoginAttempts => 'For mange forsøk. Prøv igjen senere.';
@@ -474,7 +753,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileTournamentCompleted => 'Fullførte';
 
   @override
+  String get mobileTournamentFAQ => 'Arenaturneringsspørsmål';
+
+  @override
   String get mobileTournamentJumpToMyPage => 'Gå til min side';
+
+  @override
+  String get mobileUnlike => 'Stop liking';
+
+  @override
+  String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
   String mobileUnsupportedVariant(String param) {
@@ -482,7 +770,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get mobileUseSymmetricPieces => 'Bruk symmetriske brikker';
+  String get mobileVariantNotSupported => 'This variant is not supported yet.';
 
   @override
   String get mobileViewGame => 'Vis parti';
@@ -497,10 +785,180 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileWatchTab => 'Se';
 
   @override
-  String get mobileWeWillEmailYouCode => 'Vi sender deg en kode på e-post som du kan logge inn med.';
+  String get mobileWereSorryToSeeYouGo => 'Det er trist at du forlater oss.';
+
+  @override
+  String mobileWouldYouLikeToXInstead(String param) {
+    return 'Vil du heller $param?';
+  }
 
   @override
   String get mobileYouCannotChallengeYourself => 'Du kan ikke utfordre deg selv';
+
+  @override
+  String mobileNbFriendsOnline(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count venner online',
+      one: '$count venn online',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbPlayed(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count spilt',
+      one: '$count spilt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobilePuzzleNbToReplay(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count å gjenta',
+      one: '$count å gjenta',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbDays(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'om $count dager',
+      one: 'om $count dag',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbHours(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'om $count timer',
+      one: 'om $count time',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'om $count minutter',
+      one: 'om $count minutt',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbMonths(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'om $count måneder',
+      one: 'om $count måned',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbSeconds(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'om $count sekunder',
+      one: 'om $count sekund',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoInNbWeeks(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'om $count uker',
+      one: 'om $count uke',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'for $count døgn siden',
+      one: 'for $count døgn siden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbHoursAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'for $count timer siden',
+      one: 'for $count time siden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'for $count minutter siden',
+      one: 'for $count minutt siden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMinutesRemaining(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutter igjen',
+      one: '$count minutt igjen',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbMonthsAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'for $count måneder siden',
+      one: 'for $count måned siden',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String mobileTimeagoNbWeeksAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'for $count uker siden',
+      one: 'for $count uke siden',
+    );
+    return '$_temp0';
+  }
 
   @override
   String get activityActivity => 'Aktivitet';
@@ -509,31 +967,15 @@ class AppLocalizationsNb extends AppLocalizations {
   String get activityHostedALiveStream => 'Startet en direktestrøm';
 
   @override
-  String activityRankedInSwissTournament(String param1, String param2) {
-    return 'Ble nummer $param1 i $param2';
-  }
-
-  @override
-  String get activitySignedUp => 'Er registrert hos Lichess';
+  String get activitySignedUp => 'Er registrert hos Lishogi';
 
   @override
   String activitySupportedNbMonths(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Har støttet lichess.org i $count måneder som $param2',
-      one: 'Har støttet lichess.org i $count måned som $param2',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityPracticedNbPositions(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Har trent $count stillinger på $param2',
-      one: 'Praktiserte $count stilling på $param2',
+      other: 'Har støttet lishogi.org i $count måneder som $param2',
+      one: 'Har støttet lishogi.org i $count måned som $param2',
     );
     return '$_temp0';
   }
@@ -605,17 +1047,6 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String activityCompletedNbVariantGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Har spilt ferdig $count fjernsjakkpartier i $param2',
-      one: 'Har spilt ferdig $count fjernsjakkparti i $param2',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String activityFollowedNbPlayers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -682,23 +1113,12 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String activityRankedInTournament(int count, String param2, String param3, String param4) {
+  String activityRankedInTournament(int count, String param1, String param2, String param4) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Ble nummer $count (øverste $param2%) med $param3 partier i $param4',
-      one: 'Ble nummer $count (øverste $param2%) med $param3 parti i $param4',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String activityCompetedInNbSwissTournaments(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Har deltatt i $count sveitserturneringer',
-      one: 'Har deltatt i $count sveitserturnering',
+      other: 'Ble nummer $param1 (øverste $param2%) med $count partier i $param4',
+      one: 'Ble nummer $param1 (øverste $param2%) med $count parti i $param4',
     );
     return '$_temp0';
   }
@@ -718,13 +1138,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get arenaArena => 'Arena';
 
   @override
-  String get arenaArenaTournaments => 'Arenaturneringer';
-
-  @override
   String get arenaIsItRated => 'Er den ratet?';
-
-  @override
-  String get arenaWillBeNotified => 'Du vil bli varslet når turneringen starter, så det er trygt å spille i en annen fane mens du venter.';
 
   @override
   String get arenaIsRated => 'Turneringen er ratet og vil påvirke ratingen din.';
@@ -754,7 +1168,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get arenaHowIsTheWinnerDecidedAnswer => 'Spilleren eller spillerene med flest poeng ved slutten av turneringens frist vil bli annonsert som vinner(e).';
 
   @override
-  String get arenaHowArePlayersPaired => 'Hvordan pares spillerne?';
+  String get arenaHowDoesPairingWork => 'Hvordan fungerer paringen?';
 
   @override
   String get arenaHowDoesPairingWorkAnswer => 'I begynnelsen av turneringen, er spillere sammensatt basert på sin rating. Så snart du er ferdig med et spill, gå tilbake til turneringslobbyen: du vil da bli sammensatt med en spiller nær din rangering på turneringsstigen. Dette sikrer minimal ventetid, men du møter ikke nødvendigvis alle andre spillere i turneringen. Spill raskt og gå tilbake til lobbyen for å spille flere parti og vinne flere poeng.';
@@ -780,148 +1194,70 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String arenaDrawStreakStandard(String param) {
-    return 'Remisrekke: En spiller med en ubrutt rekke partier som ender med remis i en arena, får bare poeng for den første remisen, eller ved remiser etter mer enn $param trekk for standardpartier. En remisrekke blir bare brutt av en seier, ikke av et nederlag eller en remis.';
+  String arenaDrawStreak(String param) {
+    return 'Draw streaks: When a player has consecutive draws in an arena, only the first draw will result in a point, or draws lasting more than $param moves. The draw streak can only be broken by a win, not a loss or a draw.';
   }
 
   @override
-  String get arenaDrawStreakVariants => 'Den minste partilengden som gir poeng for remispartier, varierer mellom variantene. Tabellen nedenfor viser de forskjellige grensene.';
+  String get arenaNoBerserkAllowed => 'No Berserk allowed';
 
   @override
-  String get arenaVariant => 'Variant';
+  String get arenaNoArenaStreaks => 'No Arena streaks';
 
   @override
-  String get arenaMinimumGameLength => 'Minste partilengde';
+  String get arenaAveragePerformance => 'Average performance';
 
   @override
-  String get arenaHistory => 'Arena-historikk';
+  String get arenaAverageScore => 'Average score';
 
   @override
-  String get arenaNewTeamBattle => 'Ny lagkamp';
+  String get arenaHowManyPlayersCanJoin => 'How many players can join?';
 
   @override
-  String get arenaStartDate => 'Startdato';
-
-  @override
-  String get arenaEntryConditions => 'Vilkår for deltakelse';
-
-  @override
-  String get arenaCustomStartDate => 'Egendefinert startdato';
-
-  @override
-  String get arenaCustomStartDateHelp => 'I tidssonen din. Dette overstyrer innstillingen «Tid før turnering starter»';
-
-  @override
-  String get arenaAllowBerserk => 'Tillat berserk';
-
-  @override
-  String get arenaAllowBerserkHelp => 'La spillerne halvere tiden sin på klokken for et ekstra poeng';
-
-  @override
-  String get arenaAllowChatHelp => 'La spillerne diskutere i samtalerom';
-
-  @override
-  String get arenaArenaStreaks => 'Arenarekker';
-
-  @override
-  String get arenaArenaStreaksHelp => 'Etter 2 seiere gir påfølgende seiere 4 poeng i stedet for 2.';
-
-  @override
-  String get arenaNoBerserkAllowed => 'Berserk er ikke tillatt';
-
-  @override
-  String get arenaNoArenaStreaks => 'Ingen arenarekker';
-
-  @override
-  String get arenaAveragePerformance => 'Gjennomsnittlig prestasjon';
-
-  @override
-  String get arenaAverageScore => 'Gjennomsnittlig poengsum';
-
-  @override
-  String get arenaMyTournaments => 'Mine turneringer';
-
-  @override
-  String get arenaEditTournament => 'Rediger turnering';
-
-  @override
-  String get arenaEditTeamBattle => 'Rediger lagkamp';
-
-  @override
-  String get arenaDefenderLabel => 'Tittelforsvarer:';
-
-  @override
-  String get arenaPickYourTeam => 'Velg lag';
-
-  @override
-  String get arenaWhichTeamWillYouRepresentInThisBattle => 'Hvilket lag vil du spille for i denne kampen?';
-
-  @override
-  String get arenaYouMustJoinOneOfTheseTeamsToParticipate => 'Du må bli med i et av disse lagene for å kunne delta!';
-
-  @override
-  String get arenaCreated => 'Opprettet';
-
-  @override
-  String get arenaRecentlyPlayed => 'Nylig spilt';
-
-  @override
-  String get arenaBestResults => 'Beste resultater';
-
-  @override
-  String get arenaTournamentStats => 'Turneringsstatistikk';
-
-  @override
-  String get arenaRankAverageHelp => 'Prosentrangeringen din viser den typiske sluttplasseringen din i forhold til det totale antallet spillere i hver turnering.\nDette er et mål på turneringsplasseringene dine, ikke den generelle ratingen din.\n\nEn prosentrangering på 3 % betyr for eksempel at du vanligvis ender blant de beste 3 % (for eksempel på 30. plass av 1 000 spillere).';
-
-  @override
-  String get arenaMedians => 'medianer';
-
-  @override
-  String arenaAllAveragesAreX(String param) {
-    return 'Alle snittverdiene på denne siden er $param.';
+  String arenaHowManyPlayersCanJoinAnswerDefault(String param) {
+    return 'By default, a tournament of this format can be joined by $param players.';
   }
 
   @override
-  String get arenaTotal => 'Totalt';
-
-  @override
-  String get arenaPointsAvg => 'Poengsnitt';
-
-  @override
-  String get arenaPointsSum => 'Poengsum';
-
-  @override
-  String get arenaRankAvg => 'Prosentrangering';
-
-  @override
-  String get arenaTournamentWinners => 'Turneringsvinnere';
-
-  @override
-  String get arenaTournamentShields => 'Turneringsskjold';
-
-  @override
-  String get arenaOnlyTitled => 'Kun spillere med sjakktittel';
-
-  @override
-  String get arenaOnlyTitledHelp => 'Krev en offisiell sjakktittel for å kunne bli med i turneringen';
-
-  @override
-  String get arenaTournamentPairingsAreNowClosed => 'Turneringsparingene er nå lukket.';
-
-  @override
-  String get arenaBerserkRate => 'Berserkrate';
-
-  @override
-  String get arenaLeaguesAndStreamerBattles => 'Ligaer og strømmerkamper';
-
-  @override
-  String get arenaAllowBotAccounts => 'Tillat botkontoer';
-
-  @override
-  String arenaAllowBotAccountsDescription(String param) {
-    return 'La <a href=\'$param\' target=\'_blank\'>boter</a> delta i turneringen og spille med sjakkmotorene sine. Dette får ofte menneskelige spillere til å la være å delta.';
+  String arenaHowManyPlayersCanJoinAnswer(String param) {
+    return 'This tournament can be joined by $param players.';
   }
+
+  @override
+  String get arenaHowManyPlayersCanJoinDenied => 'After the tournament starts, players who are kicked out still count toward the total player limit.';
+
+  @override
+  String get arenaDefender => 'Defender';
+
+  @override
+  String get arenaBerserkHelp => 'Let players halve their clock time to gain an extra point';
+
+  @override
+  String get arenaStreaks => 'Streaks';
+
+  @override
+  String get arenaStreaksHelp => 'After 2 wins, consecutive wins grant 4 points instead of 2.';
+
+  @override
+  String get arenaBerserked => 'Berserk';
+
+  @override
+  String get arenaGoBerserk => 'GO BERSERK!';
+
+  @override
+  String get arenaHalfTheTime => 'Half the time';
+
+  @override
+  String get arenaFullMainTime => 'Full main time';
+
+  @override
+  String get arenaNoIncrement => 'no increment';
+
+  @override
+  String get arenaNoByoyomi => 'no byoyomi';
+
+  @override
+  String get arenaBonusPoint => 'bonus point';
 
   @override
   String arenaDrawingWithinNbMoves(int count) {
@@ -939,466 +1275,20 @@ class AppLocalizationsNb extends AppLocalizations {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Vis alle $count lagene',
-      one: 'Vis laget',
+      other: 'View all $count teams',
+      one: 'View the team',
     );
     return '$_temp0';
   }
 
   @override
-  String get broadcastBroadcasts => 'Overføringer';
-
-  @override
-  String get broadcastMyBroadcasts => 'Mine overføringer';
-
-  @override
-  String get broadcastLiveBroadcasts => 'Direkteoverføringer av turneringer';
-
-  @override
-  String get broadcastBroadcastCalendar => 'Kalender for overføringer';
-
-  @override
-  String get broadcastNewBroadcast => 'Ny direkteoverføring';
-
-  @override
-  String get broadcastSubscribedBroadcasts => 'Overføringer som du abonnerer på';
-
-  @override
-  String get broadcastAboutBroadcasts => 'Om overføringer';
-
-  @override
-  String get broadcastHowToUseLichessBroadcasts => 'Hvordan bruke overføringer hos Lichess.';
-
-  @override
-  String get broadcastTheNewRoundHelp => 'Den nye runden vil ha de samme medlemmene og bidragsyterne som den forrige.';
-
-  @override
-  String get broadcastAddRound => 'Legg til runde';
-
-  @override
-  String get broadcastOngoing => 'Pågående';
-
-  @override
-  String get broadcastUpcoming => 'Kommende';
-
-  @override
-  String get broadcastRoundName => 'Rundenavn';
-
-  @override
-  String get broadcastTournamentName => 'Turneringsnavn';
-
-  @override
-  String get broadcastTournamentDescription => 'Kort beskrivelse av turneringen';
-
-  @override
-  String get broadcastFullDescription => 'Full beskrivelse av turneringen';
-
-  @override
-  String broadcastFullDescriptionHelp(String param1, String param2) {
-    return 'Valgfri lang beskrivelse av turneringen. $param1 er tilgjengelig. Beskrivelsen må være kortere enn $param2 tegn.';
-  }
-
-  @override
-  String get broadcastSourceSingleUrl => 'URL til PGN-kilden';
-
-  @override
-  String get broadcastSourceUrlHelp => 'Lenke som Lichess vil hente PGN-oppdateringer fra. Den må være offentlig tilgjengelig på internett.';
-
-  @override
-  String get broadcastSourceGameIds => 'Opptil 64 ID-er for partier hos Lichess. De må være adskilt med mellomrom.';
-
-  @override
-  String broadcastStartDateTimeZone(String param) {
-    return 'Startdato i turneringens lokale tidssone: $param';
-  }
-
-  @override
-  String get broadcastStartDateHelp => 'Valgfritt, hvis du vet når arrangementet starter';
-
-  @override
-  String get broadcastCurrentGameUrl => 'URL for dette partiet';
-
-  @override
-  String get broadcastDownloadAllRounds => 'Last ned alle rundene';
-
-  @override
-  String get broadcastShareThisBroadcastByUrl => 'Del lenken til sendingen';
-
-  @override
-  String get broadcastDownloadPgn => 'Last ned PGN';
-
-  @override
-  String get broadcastResetRound => 'Nullstill denne runden';
-
-  @override
-  String get broadcastDeleteRound => 'Slett denne runden';
-
-  @override
-  String get broadcastPermanentlyDeleteRound => 'Vil du slette denne runden og alle partiene i den permanent?';
-
-  @override
-  String get broadcastDeleteAllGamesOfThisRound => 'Slett alle partiene i denne runden. Kilden må være aktiv for å gjenopprette dem.';
-
-  @override
-  String get broadcastEditRoundStudy => 'Rediger rundestudie';
-
-  @override
-  String get broadcastDeleteTournament => 'Slett denne turneringen';
-
-  @override
-  String get broadcastPermanentlyDeleteTournament => 'Vil du slette denne turneringen permanent, inkludert alle runder og partier?';
-
-  @override
-  String get broadcastShowScores => 'Vis poeng for spillerne basert på resultater av partiene';
-
-  @override
-  String get broadcastReplacePlayerTags => 'Valgfritt: erstatt spillernavn, ratinger og titler';
-
-  @override
-  String get broadcastFideFederations => 'FIDE-forbund';
-
-  @override
-  String get broadcastTop10Rating => 'Topp 10 rating';
-
-  @override
-  String get broadcastFidePlayers => 'FIDE-spillere';
-
-  @override
-  String get broadcastFidePlayerNotFound => 'Fant ikke FIDE-spiller';
-
-  @override
-  String get broadcastFideProfile => 'FIDE-profil';
-
-  @override
-  String get broadcastFederation => 'Forbund';
-
-  @override
-  String get broadcastAge => 'Alder';
-
-  @override
-  String get broadcastUnrated => 'Uratet';
-
-  @override
-  String get broadcastRecentTournaments => 'Nylige turneringer';
-
-  @override
-  String get broadcastOpenLichess => 'Åpne i Lichess';
-
-  @override
-  String get broadcastTeams => 'Lag';
-
-  @override
-  String get broadcastBoards => 'Brett';
-
-  @override
-  String get broadcastOverview => 'Oversikt';
-
-  @override
-  String get broadcastSubscribeTitle => 'Abonner for å bli varslet når hver runde starter. Du kan velge varselform i kontoinnstillingene dine.';
-
-  @override
-  String get broadcastUploadImage => 'Last opp bilde for turneringen';
-
-  @override
-  String get broadcastNoBoardsYet => 'Ingen brett. De vises når partiene er lastet opp.';
-
-  @override
-  String get broadcastNoPlayersYet => 'Ingen spillere ennå. De vises når partiene er lastet opp.';
-
-  @override
-  String broadcastBoardsCanBeLoaded(String param) {
-    return 'Brett kan lastes med en kilde eller via $param';
-  }
-
-  @override
-  String broadcastStartsAfter(String param) {
-    return 'Starter etter $param';
-  }
-
-  @override
-  String get broadcastStartVerySoon => 'Overføringen starter straks.';
-
-  @override
-  String get broadcastNotYetStarted => 'Overføringen har ikke startet.';
-
-  @override
-  String get broadcastOfficialWebsite => 'Offisiell nettside';
-
-  @override
-  String get broadcastOfficialStandings => 'Offisiell tabell';
-
-  @override
-  String get broadcastRegulations => 'Reglement';
-
-  @override
-  String broadcastIframeHelp(String param) {
-    return 'Flere alternativer på $param';
-  }
-
-  @override
-  String get broadcastWebmastersPage => 'administratorens side';
-
-  @override
-  String get broadcastEmbedThisBroadcast => 'Bygg inn denne overføringen på nettstedet ditt';
-
-  @override
-  String get broadcastRatingDiff => 'Ratingdifferanse';
-
-  @override
-  String get broadcastGamesThisTournament => 'Partier i denne turneringen';
-
-  @override
-  String get broadcastScore => 'Poengsum';
-
-  @override
-  String get broadcastStandingsDisclaimer => 'Stillingen beregnes basert på overførte partier og kan avvike fra de offisielle resultatene.';
-
-  @override
-  String get broadcastAllTeams => 'Alle lag';
-
-  @override
-  String get broadcastTournamentFormat => 'Turneringsformat';
-
-  @override
-  String get broadcastTournamentLocation => 'Turneringssted';
-
-  @override
-  String get broadcastTopPlayers => 'Toppspillere';
-
-  @override
-  String get broadcastTimezone => 'Tidssone';
-
-  @override
-  String get broadcastFideRatingCategory => 'FIDE-ratingkategori';
-
-  @override
-  String get broadcastOptionalDetails => 'Valgfrie detaljer';
-
-  @override
-  String get broadcastPastBroadcasts => 'Tidligere overføringer';
-
-  @override
-  String get broadcastAllBroadcastsByMonth => 'Vis alle overføringer etter måned';
-
-  @override
-  String get broadcastBackToLiveMove => 'Tilbake til trekk på direkten';
-
-  @override
-  String get broadcastSinceHideResults => 'Du valgte å skjule resultatene, så alle forhåndsvisningene av brettene er tomme for å unngå å røpe noe.';
-
-  @override
-  String get broadcastLiveboard => 'Brett i sanntid';
-
-  @override
-  String get broadcastCommunityBroadcast => 'Fellesskapsoverføring';
-
-  @override
-  String broadcastCreatedAndManagedBy(String param) {
-    return 'Opprettet og forvaltet av $param.';
-  }
-
-  @override
-  String get broadcastMatchPoints => 'Kamppoeng';
-
-  @override
-  String get broadcastGamePoints => 'Partipoeng';
-
-  @override
-  String get broadcastMatches => 'Kamper';
-
-  @override
-  String get broadcastMatchHistory => 'Kamphistorikk';
-
-  @override
-  String get broadcastTeamResults => 'Lagresultater';
-
-  @override
-  String broadcastTermsAutomaticallyTranslated(String param) {
-    return 'Følgende begrep(er) vil bli oversatt automatisk: $param.';
-  }
-
-  @override
-  String broadcastRoundX(String param) {
-    return 'Runde $param';
-  }
-
-  @override
-  String get broadcastDefaultRoundNameHelp => 'Å beholde standardnavnet vil automatisk oversette det til alle andre språk.';
-
-  @override
-  String get broadcastOpenTournament => 'Åpen';
-
-  @override
-  String get broadcastWomenTournament => 'Kvinner';
-
-  @override
-  String get broadcastMenTournament => 'Menn';
-
-  @override
-  String get broadcastGirlsTournament => 'Jenter';
-
-  @override
-  String get broadcastBoysTournament => 'Gutter';
-
-  @override
-  String broadcastOpenUnderXAgeTournament(String param) {
-    return 'Åpen U$param';
-  }
-
-  @override
-  String broadcastGirlsUnderXAgeTournament(String param) {
-    return 'Jenter U$param';
-  }
-
-  @override
-  String broadcastBoysUnderXAgeTournament(String param) {
-    return 'Gutter U$param';
-  }
-
-  @override
-  String get broadcastQuarterfinals => 'Kvartfinaler';
-
-  @override
-  String get broadcastSemifinals => 'Semifinaler';
-
-  @override
-  String get broadcastFinals => 'Finaler';
-
-  @override
-  String get broadcastTiebreaks => 'Kvalitet';
-
-  @override
-  String broadcastGameX(String param) {
-    return 'Parti $param';
-  }
-
-  @override
-  String get broadcastKnockouts => 'Utslagsrunder';
-
-  @override
-  String get broadcastPinPlayer => 'Fest spiller';
-
-  @override
-  String broadcastUnderXAgeTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String broadcastUnderXEloTournament(String param) {
-    return 'U$param';
-  }
-
-  @override
-  String get broadcastMentionPositionInChat => 'Vis til denne stillingen i chatten';
-
-  @override
-  String broadcastNbBroadcasts(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count overføringer',
-      one: '$count overføring',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String broadcastNbViewers(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count tilskuere',
-      one: '$count tilskuer',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String challengeChallengesX(String param1) {
-    return 'Utfordringer: $param1';
-  }
-
-  @override
-  String get challengeChallengeToPlay => 'Utfordre til et parti';
-
-  @override
-  String get challengeChallengeDeclined => 'Utfordring avslått';
-
-  @override
-  String get challengeChallengeAccepted => 'Utfordring godtatt!';
-
-  @override
-  String get challengeChallengeCanceled => 'Utfordring avbrutt.';
-
-  @override
-  String get challengeRegisterToSendChallenges => 'Du må registrere deg for å kunne utfordre denne brukeren.';
-
-  @override
-  String challengeYouCannotChallengeX(String param) {
-    return 'Du kan ikke utfordre $param.';
-  }
-
-  @override
-  String challengeXDoesNotAcceptChallenges(String param) {
-    return '$param godtar ikke utfordringer.';
-  }
-
-  @override
-  String challengeYourXRatingIsTooFarFromY(String param1, String param2) {
-    return 'Ratingen din i $param1 er for langt unna $param2.';
-  }
-
-  @override
-  String challengeCannotChallengeDueToProvisionalXRating(String param) {
-    return 'Kan ikke utfordre på grunn av provisorisk rating i $param.';
-  }
-
-  @override
-  String challengeXOnlyAcceptsChallengesFromFriends(String param) {
-    return '$param godtar bare utfordringer fra venner.';
-  }
-
-  @override
-  String get challengeDeclineGeneric => 'Jeg godtar ikke utfordringer for øyeblikket.';
-
-  @override
-  String get challengeDeclineLater => 'Det passer ikke akkurat nå, spør senere.';
-
-  @override
-  String get challengeDeclineTooFast => 'Denne tidskontrollen er for rask for meg, send en ny utfordring til et tregere parti.';
-
-  @override
-  String get challengeDeclineTooSlow => 'Denne tidskontrollen er for treg for meg, send en ny utfordring til et raskere parti.';
-
-  @override
-  String get challengeDeclineTimeControl => 'Jeg godtar ikke utfordringer med denne tidskontrollen.';
-
-  @override
-  String get challengeDeclineRated => 'Send meg en utfordring til et ratet parti i stedet.';
-
-  @override
-  String get challengeDeclineCasual => 'Send meg en utfordring til et uformelt parti i stedet.';
-
-  @override
-  String get challengeDeclineStandard => 'Jeg godtar ikke utfordringer til varianter for øyeblikket.';
-
-  @override
-  String get challengeDeclineVariant => 'Jeg ønsker ikke å spille denne varianten for øyeblikket.';
-
-  @override
-  String get challengeDeclineNoBot => 'Jeg godtar ikke utfordringer fra boter.';
-
-  @override
-  String get challengeDeclineOnlyBot => 'Jeg godtar bare utfordringer fra boter.';
-
-  @override
-  String get challengeInviteLichessUser => 'Eller inviter en Lichess-bruker:';
+  String get coachAlphabetical => 'Alphabetical';
 
   @override
   String get contactContact => 'Kontakt';
 
   @override
-  String get contactContactLichess => 'Ta kontakt med Lichess';
+  String get contactContactLishogi => 'Ta kontakt med Lishogi';
 
   @override
   String get coordinatesCoordinates => 'Koordinater';
@@ -1407,70 +1297,30 @@ class AppLocalizationsNb extends AppLocalizations {
   String get coordinatesCoordinateTraining => 'Tren koordinater';
 
   @override
-  String coordinatesAverageScoreAsWhiteX(String param) {
-    return 'Gjennomsnittlig poengsum som hvit: $param';
+  String coordinatesAverageScoreAsXY(String param1, String param2) {
+    return 'Average score as $param1: $param2';
   }
 
   @override
-  String coordinatesAverageScoreAsBlackX(String param) {
-    return 'Gjennomsnittlig poengsum som sort: $param';
-  }
+  String get coordinatesKnowingTheShogiBoard => 'Knowing the shogiboard coordinates is a very important shogi skill:';
 
   @override
-  String get coordinatesKnowingTheChessBoard => 'Å kjenne sjakkbrettet er en meget viktig sjakkegenskap:';
+  String get coordinatesMostShogiCourses => 'All shogi courses and exercises use some kind of a shogi notation. You can pick between the Japanese one and the western one.';
 
   @override
-  String get coordinatesMostChessCourses => 'De fleste sjakk-kurs og -øvelser bruker algebraisk notasjon mye.';
-
-  @override
-  String get coordinatesTalkToYourChessFriends => 'Det gjør det lettere å snakke med sjakk-vennene dine, siden dere begge forstår \"sjakkens språk\".';
+  String get coordinatesTalkToYourShogiFriends => 'It makes it easier to talk to your shogi friends, since you both understand the \'language of shogi\'.';
 
   @override
   String get coordinatesYouCanAnalyseAGameMoreEffectively => 'Det er lettere å analysere partier dersom du ikke må lete for å finne navn på feltene.';
 
   @override
-  String get coordinatesACoordinateAppears => 'Et feltnavn dukker opp på brettet og du må klikke på det tilsvarende feltet.';
-
-  @override
-  String get coordinatesASquareIsHighlightedExplanation => 'Et felt blir markert på brettet og du må taste inn feltnavnet (f.eks. «e4»).';
-
-  @override
-  String get coordinatesYouHaveThirtySeconds => 'Du har 30 sekunder på deg til å kartlegge så mange felt som mulig!';
-
-  @override
-  String get coordinatesGoAsLongAsYouWant => 'Du kan holde på så lenge du vil, det er ingen tidsfrist!';
-
-  @override
-  String get coordinatesShowCoordinates => 'Vis koordinater';
-
-  @override
-  String get coordinatesShowCoordsOnAllSquares => 'Koordinater på hvert felt';
-
-  @override
-  String get coordinatesShowPieces => 'Vis brikker';
+  String get coordinatesASquareNameAppears => 'A coordinate appears on the board and you must click on the corresponding square. You have 30 seconds to correctly map as many squares as possible!';
 
   @override
   String get coordinatesStartTraining => 'Begynn trening';
 
   @override
-  String get coordinatesFindSquare => 'Finn felt';
-
-  @override
-  String get coordinatesNameSquare => 'Angi feltnavn';
-
-  @override
-  String get coordinatesPracticeOnlySomeFilesAndRanks => 'Øv på visse linjer og rader';
-
-  @override
-  String get coordinatesEnterTheCoordinate => 'Skriv inn koordinaten';
-
-  @override
-  String coordinatesPressEnterToStart(String param) {
-    return 'Trykk på $param for å starte';
-  }
-
-  @override
-  String get learnLearnChess => 'Lær deg sjakk';
+  String get learnLearnShogi => 'Lær shogi';
 
   @override
   String get learnByPlaying => 'ved å spille!';
@@ -1490,7 +1340,31 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnPlay => 'spill!';
 
   @override
-  String get learnChessPieces => 'Sjakkbrikkene';
+  String get learnShogiPieces => 'Shogi-brikker';
+
+  @override
+  String get learnTheIntroduction => 'Introduksjon';
+
+  @override
+  String get learnIntroBasics => 'La oss lære litt grunleggende.';
+
+  @override
+  String get learnIntroIntro => 'Your journey begins here.';
+
+  @override
+  String get learnClickHereAfterYouveChosen => 'Trykk her etter å ha valgt brikken du liker best.';
+
+  @override
+  String get learnChoosePieceDesign => 'Det er viktig å skille mellom brikkene dine, så hver sikker på at du valgte det riktige brikkesettet. For å velge et, trykk på tannhjulet eller på brukernavnet (øverste høyre hjørnet) og velg \"brikkeset\".';
+
+  @override
+  String get learnPromotionZone => 'Noen av brikkene kan man velge å forvandle for å bli sterkere når de kommer inn i eller går ut av fiendes tre første linjer.';
+
+  @override
+  String get learnSenteGoesFirst => 'I shogi, så er spilleren som går først kallt Sente og den andre - Gote. Sente kan bli representert av fargen sort, og Gote av hvit. Gjør et trekk for å gå videre.';
+
+  @override
+  String get learnIntroCompleteTwo => 'Nå vet du litt grunnlegende! Nå kan du lære hva hver brikke gjør.';
 
   @override
   String get learnTheRook => 'Tårnet';
@@ -1505,13 +1379,22 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnRookGoal => 'Klikk på tårnet for å flytte det til stjernen!';
 
   @override
-  String get learnGrabAllTheStars => 'Fang alle stjernene!';
+  String get learnGrabAllTheStarsRemember => 'Ta alle stjernene! Husk å se utenfor brettet.';
+
+  @override
+  String get learnRookPromotion => 'Tårnet kan bli forvandlet til den mektige drage. Ikke glem at du kan også forvandle når du går ut av forvandlingssona.';
+
+  @override
+  String get learnRookSummary => 'Tårnet kan gå opp, ned, venstre og høyre så mye den vil.';
+
+  @override
+  String get learnDragonSummaryTwo => 'Dragen kan flytte akkurat som et vanlig tårn, men også et steg i hver diagonell retning, som gjør den mye sterkere.';
+
+  @override
+  String get learnGrabAllTheStars => 'Ta alle stjernene!';
 
   @override
   String get learnTheFewerMoves => 'Jo færre trekk du gjør, desto fler poeng vinner du!';
-
-  @override
-  String get learnUseTwoRooks => 'Bruk to tårn for å sette litt fart på sakene!';
 
   @override
   String get learnRookComplete => 'Gratulerer! Du har nå mestret tårnet.';
@@ -1526,22 +1409,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnBishopIntro => 'Nå skal vi lære hvordan man manøvrerer en løper!';
 
   @override
-  String get learnYouNeedBothBishops => 'Én hvitfeltsløper,\nén sortfeltsløper.\nDu trenger begge!';
+  String get learnEhThereIsNoPiece => 'Øh... det er ingen brikker på brettet, men se utenfor, en løper! Dette er hvor utslåtte brikker går. Du kan putte dem tilbake på brettet, men nå er den din egen. Som vanlig, ta alle stjernene.';
+
+  @override
+  String get learnBishopPromotion => 'Løperen forvandles til noe som kalles \"hesten\". Dette gjør den sterkere.';
+
+  @override
+  String get learnBishopSummary => 'Løperen går i hver diagonell retning så langt den vil.';
+
+  @override
+  String get learnHorseSummary => 'En forvandlet løper går som en vanlig en, men i tilegg kan den gå et steg i hver annen retning: opp, ned, venstre og høyre.';
 
   @override
   String get learnBishopComplete => 'Gratulerer! Du kan ta kommando over løperen.';
-
-  @override
-  String get learnTheQueen => 'Dronningen';
-
-  @override
-  String get learnQueenCombinesRookAndBishop => 'Dronning = tårn + løper';
-
-  @override
-  String get learnQueenIntro => 'Den sterkeste sjakkbrikken gjør sin entré. Hennes Majestet Dronningen!';
-
-  @override
-  String get learnQueenComplete => 'Gratulerer! Dronninger holder ingen hemmeligheter for deg.';
 
   @override
   String get learnTheKing => 'Kongen';
@@ -1553,10 +1433,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnKingIntro => 'Du er kongen. Faller du i strid, er spillet tapt.';
 
   @override
-  String get learnTheKingIsSlow => 'Kongen er treg.';
+  String get learnTheKingIsSlow => 'Kongen er ganske treg.';
 
   @override
-  String get learnLastOne => 'Siste!';
+  String get learnKingSummary => 'Kongen kan gå i hver retning, men bare ett steg.';
 
   @override
   String get learnKingComplete => 'Du kan nå befale befalet!';
@@ -1565,7 +1445,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnTheKnight => 'Springeren';
 
   @override
-  String get learnItMovesInAnLShape => 'Den flyttes i en L-form';
+  String get learnItMovesInAnLShape => 'Den flyttes i en L-form, men bare FRAM!';
 
   @override
   String get learnKnightIntro => 'Dette blir en utfordring. Springeren er en... vanskelig brikke.';
@@ -1574,7 +1454,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnKnightsHaveAFancyWay => 'Springere har en fancy måte å hoppe rundt på!';
 
   @override
-  String get learnKnightsCanJumpOverObstacles => 'Springere kan hoppe over hindringer! \nFlykt og beseire stjernene!';
+  String get learnKnightSummary => 'Springeren hopper fram to felter og en sidelengs. Den hopper over brikker i veien.';
+
+  @override
+  String get learnPknightSummary => 'En forvandlet springer flytter man helt annerledes fra en valig en, men du kan merke at den flyttes akkurat som gull-generalen, så ikke glem hvordan den går.';
+
+  @override
+  String get learnKnightPromotion => 'Springeren kan også forvandles. Legg merke til at han går helt annerledes etter forvandling.';
 
   @override
   String get learnKnightComplete => 'Gratulerer! Du har mestret springeren.';
@@ -1586,43 +1472,85 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnItMovesForwardOnly => 'Den går bare fremover';
 
   @override
-  String get learnPawnIntro => 'Bonder er svake, men de innehar en masse potensial.';
+  String get learnPawnIntro => 'Bønder er svake, men de innehar en masse potensial.';
 
   @override
-  String get learnPawnsMoveOneSquareOnly => 'Bønder flytter bare ett felt om gangen.\nMen når de når den andre siden av brettet, blir de til en sterkere brikke!';
+  String get learnPawnsMoveOneSquareOnly => 'Bønder beveger seg kun én rute av gangen,\nmen når de når den andre siden av brettet,\nblir de en sterkere brikke!';
 
   @override
-  String get learnMostOfTheTimePromotingToAQueenIsBest => 'Vanligvis er det best å gjøre den om til en dronning,\nmen noen ganger kan en springer være fin å ha!';
-
-  @override
-  String get learnPawnsMoveForward => 'Bønder går fremover, men fanger andre brikker diagonalt!';
-
-  @override
-  String get learnCaptureThenPromote => 'Slå ut, så forvandle!';
-
-  @override
-  String get learnUseAllThePawns => 'Bruk alle bøndene!\nIngen grunn til å forvandle.';
-
-  @override
-  String get learnAPawnOnTheSecondRank => 'En bonde på andreraden kan flytte 2 felt samtidig!';
-
-  @override
-  String get learnGrabAllTheStarsNoNeedToPromote => 'Ta alle stjernene!\nIngen grunn til å forvandle.';
+  String get learnPawnPromotion => 'Bondeforvandling gjør bonden om til gull-generalen.';
 
   @override
   String get learnPawnComplete => 'Gratulerer! Bøndene holder ingen hemmeligheter for deg.';
 
   @override
-  String get learnPawnPromotion => 'Bondeforvandling';
+  String get learnPawnSummary => 'Bonden kan man forstå ganske enkelt og rett-frem.';
 
   @override
-  String get learnYourPawnReachedTheEndOfTheBoard => 'Din bonde nådde enden av brettet!';
+  String get learnTokinSummary => 'Du ser sikkert allerede mønsteret.';
 
   @override
-  String get learnItNowPromotesToAStrongerPiece => 'Nå kan den forvandles til en sterkere brikke.';
+  String get learnTheLance => 'Lansen';
 
   @override
-  String get learnSelectThePieceYouWant => 'Velg hvilken brikke du vil ha!';
+  String get learnItMovesStraightForward => 'Den kan bare gå så langt frem den vil.';
+
+  @override
+  String get learnLanceIntro => 'Bruk den omtenksomt.';
+
+  @override
+  String get learnLancesAreStraighforward => 'Bare fram, dette burde være lett.';
+
+  @override
+  String get learnLancePromotion => 'Etter at lansen blir forvandlet, flytter man den annerledes, men du har allerede sett det før - samme som gull-generalen.';
+
+  @override
+  String get learnLanceSummary => 'Flyttes fram, dette er veldig enkelt.';
+
+  @override
+  String get learnPlanceSummaryTwo => 'En forvandlet lanse flytter som gull-generalen';
+
+  @override
+  String get learnLanceComplete => 'Bra jobba!';
+
+  @override
+  String get learnTheGold => 'Gull-generalen';
+
+  @override
+  String get learnItMovesInAnyDirectionExceptDiagonallyBack => 'Gull-generalen går i hver retning UNTATT diagonelt bakover.';
+
+  @override
+  String get learnGoldIntro => 'Det kan være vanskelig å huske hvordan man flytter gull-generalen, men du greier der sikkert.';
+
+  @override
+  String get learnGoldDoesntPromote => 'Gull-generalen, sammen med kongen er de eneste brikkene som IKKE forvandles.';
+
+  @override
+  String get learnGoldSummary => 'Prøv å huske hvordan den går, mange brikker flytter likt når de er forvandlet.';
+
+  @override
+  String get learnGoldComplete => 'Gratulerer! Du greier dette.';
+
+  @override
+  String get learnTheSilver => 'Sølv-generalen';
+
+  @override
+  String get learnItMovesEitherForwardOrDiagonallyBack => 'Sølv generalen flyttes et steg diagonelt eller fram.';
+
+  @override
+  String get learnSilverIntro => 'En til brikke med som flyttes litt rart, men denne er den siste. Lover!';
+
+  @override
+  String get learnSilverPromotion => 'En forvandlet sølv-general flyttes som en gull-general.';
+
+  @override
+  String get learnSilverSummary => 'Du vil sikkert huske dette med litt øving.';
+
+  @override
+  String get learnPsilverSummary => 'Samme som gull-generalen. Du vil se dette ofte.';
+
+  @override
+  String get learnSilverComplete => 'Gratulerer! Du går i riktig retning.';
 
   @override
   String get learnFundamentals => 'Grunnleggende';
@@ -1637,13 +1565,28 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnCaptureIntro => 'Oppdag motstanderens udekkede brikker, og slå dem!';
 
   @override
-  String get learnTakeTheBlackPieces => 'Slå ut de svarte brikkene!';
+  String get learnTakeTheEnemyPiecesAndDontLoseYours => 'Slå ut fiendes brikker!\nIkke mist dine.';
 
   @override
-  String get learnTakeTheBlackPiecesAndDontLoseYours => 'Slå ut de svarte brikkene! Og ikke miste dine egne.';
+  String get learnCaptureComplete => 'Gratulerer! Du vet hvordan man kjemper med shogi-brikker!';
 
   @override
-  String get learnCaptureComplete => 'Gratulerer! Du vet hvordan man kjemper med sjakkbrikker!';
+  String get learnPieceDrops => 'Droppe brikker';
+
+  @override
+  String get learnReuseCapturedPieces => 'Gjenbruk tatte brikker!';
+
+  @override
+  String get learnDropIntro => 'Som vanlig, ta fiendes brikker uten å miste dine egne!';
+
+  @override
+  String get learnCapturedPiecesCanBeDropped => 'Tatte brikker kan be settet tilbake på din tur!';
+
+  @override
+  String get learnDropLimitations => 'Brikker kan ikke settet oppå andre brikker eller hvor de ikke har noen gyldige trekk.\nHvis en brikke er plassert i forvandlessonen, så kan den ikke bli promotert før den har gjort et trekk.\nTa fiendes brikker!';
+
+  @override
+  String get learnYouCannotHaveTwoUnpromotedPawns => 'Du kan ikke ha to vanlige bønder på samme fil (vertikal linje).';
 
   @override
   String get learnProtection => 'Beskyttelse';
@@ -1664,19 +1607,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnNoEscape => 'Det er ingen flukt,\nmen du kan forsvare!';
 
   @override
+  String get learnMakeSureAllSafe => 'Hver sikker på at alle brikker er trygge!';
+
+  @override
+  String get learnDontForgetYouCanDropToDefend => 'Ikke glem at du kan sette ut brikker for å forsvare!';
+
+  @override
   String get learnDontLetThemTakeAnyUndefendedPiece => 'La ikke motstanderen ta en udekket brikke!';
-
-  @override
-  String get learnCombat => 'Kamp';
-
-  @override
-  String get learnCaptureAndDefendPieces => 'Slå ut og forsvar brikker';
-
-  @override
-  String get learnCombatIntro => 'En god kriger mestrer både angrep og forsvar!';
-
-  @override
-  String get learnCombatComplete => 'Gratulerer! Du kjenner til hvordan en kjemper med sjakkbrikker!';
 
   @override
   String get learnCheckInOne => 'Sjakk i ett trekk';
@@ -1703,6 +1640,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnOutOfCheckIntro => 'Du står i sjakk! Du må flykte fra trusselen eller blokkere angrepet.';
 
   @override
+  String get learnIfYourKingIsAttacked => 'Hvis kongen er angripet må du forsvare ham.';
+
+  @override
   String get learnEscapeWithTheKing => 'Få kongen vekk!';
 
   @override
@@ -1712,10 +1652,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnYouCanGetOutOfCheckByTaking => 'Du kan komme unna sjakken ved å slå ut den angripende brikken.';
 
   @override
-  String get learnThisKnightIsCheckingThroughYourDefenses => 'Denne springeren sjakker rett gjennom forsvarsverket ditt!';
+  String get learnGetOutOfCheck => 'Gå ut av sjakk!';
 
   @override
-  String get learnEscapeOrBlock => 'Få kongen vekk eller blokker angrepet!';
+  String get learnWatchOutForYourOpponentsReply => 'Se på motstanderens svar!';
 
   @override
   String get learnOutOfCheckComplete => 'Gratulerer! Kongen din kan ikke tas, pass på at du kan forsvare deg mot å bli satt sjakk!';
@@ -1730,10 +1670,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnMateInOneIntro => 'Du vinner når motspilleren ikke kan forsvare seg mot sjakk.';
 
   @override
+  String get learnToWinInShogi => 'For å vinne i shogi må man sette fiendes konge i sjakk slik at de ikke kan forsvare. Dette kalles tsume, som er sjakkmatt.';
+
+  @override
+  String get learnDropsCommonDeliverMate => 'Tsume - altså sjakkmatt - er ofte levert av å sette ut tatte brikker.';
+
+  @override
   String get learnAttackYourOpponentsKing => 'Angrip motspillerens konge på en måte som det ikke er mulig å forsvare seg mot!';
 
   @override
-  String get learnMateInOneComplete => 'Gratulerer! Slik vinner du et sjakkparti!';
+  String get learnChooseYourPieceCarefully => 'Velg din brikke omtenksomt!';
+
+  @override
+  String get learnMateWithADroppedPawnIs => 'Å sette tsume (sjakkmatt) med en tatt bonde er ulovlig - i et spill ville du ha tapt!';
+
+  @override
+  String get learnMateWithAPushedPawnIs => 'Tsume (sjakkmatt) med en vanlig bonde er greit.';
+
+  @override
+  String get learnMateInOneComplete => 'Gratulerer! Slik vinner du i shogi!';
 
   @override
   String get learnIntermediate => 'Middels vanskelig';
@@ -1751,103 +1706,52 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnThisIsTheInitialPosition => 'Dette er utgangsstillingen i alle sjakkpartier! Gjør et trekk for å fortsette.';
 
   @override
-  String get learnFirstPlaceTheRooks => 'Plasser først tårnene! De står i hjørnene.';
+  String get learnFirstPlaceTheKing => 'Det fins to tradisjonelle rekkefølger for å sette opp brikkene før starten av spillet. Vi vil lære deg Oohashi- (大橋-) måten, som er det profesjonelle ofte bruker. Kongen er først. Flytt kongen til bakerste midtfeltet.';
 
   @override
-  String get learnThenPlaceTheKnights => 'Plasser så springerne! De står ved siden av tårnene.';
+  String get learnDropAGold => 'Sett ut en gull på venstre side av kongen, så på høyre siden.';
 
   @override
-  String get learnPlaceTheBishops => 'Sett løperne på plass. De står ved siden av springerne.';
+  String get learnThenPlaceASilver => 'Så plasserer du sølv først ved siden av den venstre gull, så ved siden av den til høyre.';
 
   @override
-  String get learnPlaceTheQueen => 'Plasser dronningen! Hun står på egen farge.';
+  String get learnDropTheKnights => 'Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.';
 
   @override
-  String get learnPlaceTheKing => 'Sett kongen på plass! Helt inntil dronningen.';
+  String get learnDropTheLances => 'Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.';
 
   @override
-  String get learnPawnsFormTheFrontLine => 'Bøndene danner frontlinja. Gjør et valgfritt trekk når du vil fortsette.';
+  String get learnPlaceTheBishopThenRook => 'Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.';
+
+  @override
+  String get learnPlaceThePawns => 'Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.';
+
+  @override
+  String get learnPushingThe3rdPawn => 'Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.';
 
   @override
   String get learnBoardSetupComplete => 'Gratulerer! Du kjenner nå til hvordan brikkene stilles opp på brettet.';
 
   @override
-  String get learnCastling => 'Rokade';
+  String get learnRepetition => 'Repetition';
 
   @override
-  String get learnEnPassant => 'En passant';
+  String get learnFourfoldRepetitionIsADrawExcept => 'Fourfold repetition is a draw, EXCEPT...';
 
   @override
-  String get learnTheSpecialKingMove => 'Det spesielle kongetrekket';
+  String get learnRepetitionIntro => 'Fourfold repetition is a draw Perpetual check is a loss.';
 
   @override
-  String get learnCastlingIntro => 'Få kongen din i sikkerhet, og gjør tårnet klart for angrep!';
+  String get learnIfTheSamePositionOccurs => 'If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.';
 
   @override
-  String get learnCastleKingSide => 'Flytt kongen to felt mot kongefløyen for å rokere kort!';
+  String get learnPerpetualCheckIsALoss => 'But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.';
 
   @override
-  String get learnCastleQueenSide => 'Flytt kongen to felt mot dronningfløyen for å rokere langt!';
+  String get learnBoardFlippedFindBestMove => 'The board was just flipped. What is the best move here?';
 
   @override
-  String get learnTheKnightIsInTheWay => 'Springeren står i veien! Flytt den og ta en kort rokade.';
-
-  @override
-  String get learnCastleKingSideMovePiecesFirst => 'Roker kort! Du må få ut brikkene dine først.';
-
-  @override
-  String get learnCastleQueenSideMovePiecesFirst => 'Roker langt! Du må få ut brikkene dine først.';
-
-  @override
-  String get learnYouCannotCastleIfMoved => 'Du kan ikke rokere dersom kongen er flyttet tidligere, eller med et tårn som er flyttet tidligere.';
-
-  @override
-  String get learnYouCannotCastleIfAttacked => 'Du kan ikke rokere om kongen er under angrep. Blokker sjakken først og roker etterpå!';
-
-  @override
-  String get learnFindAWayToCastleKingSide => 'Finn en måte å rokere kort på!';
-
-  @override
-  String get learnFindAWayToCastleQueenSide => 'Finn en måte å rokere langt på!';
-
-  @override
-  String get learnCastlingComplete => 'Gratulerer! Du bør nesten alltid rokere.';
-
-  @override
-  String get learnTheSpecialPawnMove => 'Det spesielle bondetrekket';
-
-  @override
-  String get learnEnPassantIntro => 'Når motstanderens bonde flytter to felt, kan du ta den som om den bare hadde flyttet ett felt.';
-
-  @override
-  String get learnBlackJustMovedThePawnByTwoSquares => 'Svart flytta bonden to felt fram! Ta den en passant (i forbifarta).';
-
-  @override
-  String get learnEnPassantOnlyWorksImmediately => 'En passant kan bare brukes i det første trekket etter at motspilleren flyttet bonden to felt.';
-
-  @override
-  String get learnEnPassantOnlyWorksOnFifthRank => 'En passant er bare tillatt om bonden din står på den femte raden.';
-
-  @override
-  String get learnTakeAllThePawnsEnPassant => 'Slå alle bøndene en passant!';
-
-  @override
-  String get learnEnPassantComplete => 'Gratulerer! Du kan nå slå en passant.';
-
-  @override
-  String get learnStalemate => 'Patt';
-
-  @override
-  String get learnTheGameIsADraw => 'Partiet er remis';
-
-  @override
-  String get learnStalemateIntro => 'Når en spiller ikke står i sjakk og ikke har noe lovlig trekk, er det patt. Partiet er remis: ingen vinner, ingen taper.';
-
-  @override
-  String get learnStalemateGoal => 'Svart blir patt om:\n- svart ikke kan flytte noen av brikkene\n- svart ikke står i sjakk.';
-
-  @override
-  String get learnStalemateComplete => 'Gratulerer! Det er bedre å bli satt patt enn sjakk matt!';
+  String get learnRepetitionComplete => 'The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.';
 
   @override
   String get learnAdvanced => 'For viderekomne';
@@ -1859,67 +1763,58 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnEvaluatePieceStrength => 'Vurdering av brikkestyrken';
 
   @override
-  String get learnPieceValueIntro => 'Brikker med flest trekkmuligheter har høyest verdi!\nDronning = 9\nTårn = 5\nLøper = 3\nSpringer = 3\nBonde = 1\nKongen er uvurderlig! Mister du den er spillet tapt.';
+  String get learnPieceValueIntroNew => 'Pieces with high mobility have a higher value.\nThe king is priceless! Losing it means losing the game.';
 
   @override
-  String get learnQueenOverBishop => 'Slå ut brikken \nmed høyest verdi!\nDronning > løper';
+  String get learnPawnsAreTheLeastValuable => 'Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.\nTake the most valuable piece.';
 
   @override
-  String get learnPieceValueExchange => 'Slå brikken med høyest verdi!\n Ikke bytt\n brikke med høyere verdi mot brikke med lavere verdi.';
+  String get learnKnightSilverGold => 'Knight < Silver < Gold\nTake the most valuable piece without losing your own.';
 
   @override
-  String get learnPieceValueLegal => 'Slå brikken\nmed høyest verdi!\nPass på at trekket er lovlig!';
+  String get learnGoldBishopRook => 'Gold < Bishop < Rook\nTake the most valuable piece.';
 
   @override
-  String get learnTakeThePieceWithTheHighestValue => 'Slå ut brikken\nmed høyest verdi!';
+  String get learnTakeAllThePiecesStartingFromTheMost => 'Take all the pieces in order, starting from the most valuable until the least valuable!';
 
   @override
-  String get learnPieceValueComplete => 'Gratulerer! Du kjenner brikkenes verdi! \nDronning = 9 \nTårn = 5 \nLøper = 3 \nSpringer = 3 \nBonde = 1';
+  String get learnAnExchangeIs => 'An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?';
 
   @override
-  String get learnCheckInTwo => 'Sjakk i to trekk';
+  String get learnTheOpponentJustGaveAway => 'The opponent just gave away his valuable rook for free! Do you take it?';
 
   @override
-  String get learnTwoMovesToGiveCheck => 'To trekk for å sette sjakk';
+  String get learnYourKingsValueIsInfinite => 'The king\'s value is infinite, compared to a rook. What is the best move here?';
 
   @override
-  String get learnCheckInTwoIntro => 'Finn den rette to-trekks-kombinasjonen som sjakker motspillerens konge!';
+  String get learnTwoGeneralsAreBetter => 'Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.';
 
   @override
-  String get learnCheckInTwoGoal => 'Du kan nå true motspillerens konge i to trekk!';
+  String get learnRememberWhichPieceIsTheMostValuable => 'Do you remember which piece is the most valuable?';
 
   @override
-  String get learnCheckInTwoComplete => 'Gratulerer! Du satte motspilleren i sjakk og tvang fram et kongeforsvar!';
+  String get learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined => 'The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!';
 
   @override
   String get learnWhatNext => 'Hva kommer nå?';
 
   @override
-  String get learnYouKnowHowToPlayChess => 'Nå vet du hvordan man spiller sjakk, gratulerer! Vil du bli en sterkere spiller?';
+  String get learnYouKnowHowToPlayShogi => 'You know how to play shogi, congratulations! Do you want to become a stronger player?';
 
   @override
   String get learnRegister => 'Registrer deg';
 
   @override
-  String get learnGetAFreeLichessAccount => 'Få en gratis brukerkonto hos Lichess';
-
-  @override
-  String get learnPractice => 'Øv';
-
-  @override
-  String get learnLearnCommonChessPositions => 'Lær deg de oftest forekommende sjakkstillingene';
-
-  @override
-  String get learnPuzzles => 'Sjakknøtter';
+  String get learnGetAFreeLishogiAccount => 'Få en gratis Lishogi-konto';
 
   @override
   String get learnExerciseYourTacticalSkills => 'Øv opp dine taktiske ferdigheter';
 
   @override
-  String get learnVideos => 'Videoer';
+  String get learnShogiResources => 'Shogi resources';
 
   @override
-  String get learnWatchInstructiveChessVideos => 'Se instruktive sjakkvideoer';
+  String get learnCuratedShogiResources => 'See our curated list of shogi resources';
 
   @override
   String get learnPlayPeople => 'Spill mot andre';
@@ -1980,11 +1875,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnNext => 'Neste';
 
   @override
-  String learnNextX(String param) {
-    return 'Neste: $param';
-  }
-
-  @override
   String get learnBackToMenu => 'Tilbake til menyen';
 
   @override
@@ -1994,13 +1884,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get learnRetry => 'Forsøk på nytt';
 
   @override
+  String get learnFailedToSaveScore => 'Failed to save your score';
+
+  @override
+  String get learnFailedToResetProgress => 'Failed to reset your progress';
+
+  @override
   String get patronDonate => 'Bidra';
 
   @override
-  String get patronLichessPatron => 'Lichess-patron';
+  String get patronLishogiPatron => 'Lishogi-patron';
 
   @override
-  String get patronBecomePatron => 'Bli Lichess-patron';
+  String get patronBecomePatron => 'Bli Lishogi-patron';
 
   @override
   String perfStatPerfStats(String param) {
@@ -2027,8 +1923,8 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String perfStatRatingDeviationTooltip(String param1, String param2, String param3) {
-    return 'Lavere verdi betyr at ratingen er mer stabil. Over $param1 er ratingen provisorisk. For å komme på rangeringslistene må verdien være under $param2 (standard sjakk) eller $param3 (varianter).';
+  String perfStatRatingDeviationHelp(String param) {
+    return 'Lower value means the rating is more stable. Above $param, the rating is considered provisional.';
   }
 
   @override
@@ -2096,6 +1992,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get perfStatBestRated => 'Beste seire';
 
   @override
+  String get perfStatWorstRated => 'Verste tap';
+
+  @override
   String get perfStatGamesInARow => 'Partier spilt på rad';
 
   @override
@@ -2108,229 +2007,79 @@ class AppLocalizationsNb extends AppLocalizations {
   String get perfStatNow => 'nå';
 
   @override
-  String get practiceMakesPerfect => 'gjør deg til en bedre sjakkspiller';
+  String get piecesPawn => 'Pawn';
 
   @override
-  String get practiceSignUpToSaveYourProgress => 'Registrer deg for å lagre fremgangen din';
+  String get piecesLance => 'Lance';
 
   @override
-  String get practiceSecHeadCheckmates => 'Sjakkmatter';
+  String get piecesKnight => 'Knight';
 
   @override
-  String get practiceSecHeadFundamentalTactics => 'Grunnleggende taktikk';
+  String get piecesSilver => 'Silver';
 
   @override
-  String get practiceSecHeadAdvancedTactics => 'Avansert taktikk';
+  String get piecesGold => 'Gold';
 
   @override
-  String get practiceSecHeadPawnEndgames => 'Bondesluttspill';
+  String get piecesBishop => 'Bishop';
 
   @override
-  String get practiceSecHeadRookEndgames => 'Tårnsluttspill';
+  String get piecesRook => 'Rook';
 
   @override
-  String get practiceStNamPieceCheckmatesI => 'Brikkematter I';
+  String get piecesKing => 'King';
 
   @override
-  String get practiceStNamCheckmatePatternsI => 'Mattmønstre I';
+  String get piecesTokin => 'Tokin';
 
   @override
-  String get practiceStNamCheckmatePatternsII => 'Mattmønstre II';
+  String get piecesPromotedlance => 'Promoted lance';
 
   @override
-  String get practiceStNamCheckmatePatternsIII => 'Mattmønstre III';
+  String get piecesPromotedknight => 'Promoted knight';
 
   @override
-  String get practiceStNamCheckmatePatternsIV => 'Mattmønstre IV';
+  String get piecesPromotedsilver => 'Promoted silver';
 
   @override
-  String get practiceStNamPieceCheckmatesII => 'Brikkematter II';
+  String get piecesHorse => 'Horse';
 
   @override
-  String get practiceStNamKnightAndBishopMate => 'Matt med springer og løper';
-
-  @override
-  String get practiceStNamThePin => 'Bindingen';
-
-  @override
-  String get practiceStNamTheSkewer => 'Spiddingen';
-
-  @override
-  String get practiceStNamTheFork => 'Gaffelen';
-
-  @override
-  String get practiceStNamDiscoveredAttacks => 'Avdekkerangrep';
-
-  @override
-  String get practiceStNamDoubleCheck => 'Dobbeltsjakk';
-
-  @override
-  String get practiceStNamOverloadedPieces => 'Overbelastede brikker';
-
-  @override
-  String get practiceStNamZwischenzug => 'Mellomtrekk';
-
-  @override
-  String get practiceStNamXRay => 'Røntgenangrep';
-
-  @override
-  String get practiceStNamZugzwang => 'Trekktvang';
-
-  @override
-  String get practiceStNamInterference => 'Blokkering';
-
-  @override
-  String get practiceStNamGreekGift => 'Det greske gaveofferet';
-
-  @override
-  String get practiceStNamDeflection => 'Avledning';
-
-  @override
-  String get practiceStNamAttraction => 'Magnetoffer';
-
-  @override
-  String get practiceStNamUnderpromotion => 'Underforvandling';
-
-  @override
-  String get practiceStNamDesperado => 'Desperado';
-
-  @override
-  String get practiceStNamCounterCheck => 'Motsjakk';
-
-  @override
-  String get practiceStNamUndermining => 'Undergraving';
-
-  @override
-  String get practiceStNamClearance => 'Rydding';
-
-  @override
-  String get practiceStNamKeySquares => 'Nøkkelfelt';
-
-  @override
-  String get practiceStNamOpposition => 'Opposisjon';
-
-  @override
-  String get practiceStNam7thRankRookPawn => 'Tårnbonde på sjuende rad';
-
-  @override
-  String get practiceStNamBasicRookEndgames => 'Grunnleggende tårnsluttspill';
-
-  @override
-  String get practiceStNamIntermediateRookEndings => 'Tårnsluttspill for viderekomne';
-
-  @override
-  String get practiceStNamPracticalRookEndings => 'Praktiske tårnsluttspill';
-
-  @override
-  String get practiceStDesBasicCheckmates => 'Grunnleggende sjakkmatter';
-
-  @override
-  String get practiceStDesRecognizeThePatterns => 'Gjenkjenn mønstrene';
-
-  @override
-  String get practiceStDesChallengingCheckmates => 'Utfordrende sjakkmatter';
-
-  @override
-  String get practiceStDesInteractiveLesson => 'Interaktiv leksjon';
-
-  @override
-  String get practiceStDesPinItToWinIt => 'Binding for vinning';
-
-  @override
-  String get practiceStDesYumSkewers => 'Godsaker på spidd!';
-
-  @override
-  String get practiceStDesUseTheForkLuke => 'Gafle i deg';
-
-  @override
-  String get practiceStDesIncludingDiscoveredChecks => 'Inkludert avdekkersjakker';
-
-  @override
-  String get practiceStDesAVeryPowerfulTactic => 'Et svært kraftig taktisk motiv';
-
-  @override
-  String get practiceStDesTheyHaveTooMuchWork => 'De har for mye å gjøre';
-
-  @override
-  String get practiceStDesInBetweenMoves => 'Mellomtrekk';
-
-  @override
-  String get practiceStDesAttackingThroughAnEnemyPiece => 'Angrip gjennom en motstanderbrikke';
-
-  @override
-  String get practiceStDesBeingForcedToMove => 'Å være tvunget til å flytte';
-
-  @override
-  String get practiceStDesInterposeAPieceToGreatEffect => 'Sett inn en brikke med stor virkning';
-
-  @override
-  String get practiceStDesStudyTheGreekGiftSacrifice => 'Studer det greske gaveofferet';
-
-  @override
-  String get practiceStDesDistractingADefender => 'Avled en forsvarer';
-
-  @override
-  String get practiceStDesLureAPieceToABadSquare => 'Lokk en brikke til et dårlig felt';
-
-  @override
-  String get practiceStDesPromoteButNotToAQueen => 'Forvandle – men ikke til dronning!';
-
-  @override
-  String get practiceStDesAPieceIsLostButItCanStillHelp => 'En brikke er fortapt, men den kan fortsatt hjelpe';
-
-  @override
-  String get practiceStDesRespondToACheckWithACheck => 'Svar på en sjakk med en sjakk';
-
-  @override
-  String get practiceStDesRemoveTheDefendingPiece => 'Fjern den forsvarende brikken';
-
-  @override
-  String get practiceStDesGetOutOfTheWay => 'Ut av veien!';
-
-  @override
-  String get practiceStDesReachAKeySquare => 'Nå et nøkkelfelt';
-
-  @override
-  String get practiceStDesTakeTheOpposition => 'Ta opposisjon';
-
-  @override
-  String get practiceStDesVersusAQueen => 'Mot en dronning';
-
-  @override
-  String get practiceStDesAndPassiveRookVsRook => 'Og passivt tårn mot tårn';
-
-  @override
-  String get practiceStDesLucenaAndPhilidor => 'Lucena og Philidor';
-
-  @override
-  String get practiceStDesBroadenYourKnowledge => 'Utvid kunnskapen din';
-
-  @override
-  String get practiceStDesRookEndingsWithSeveralPawns => 'Tårnsluttspill med flere bønder';
+  String get piecesDragon => 'Dragon';
 
   @override
   String get preferencesPreferences => 'Innstillinger';
 
   @override
-  String get preferencesDisplay => 'Visning';
+  String get preferencesGameDisplay => 'Game display';
 
   @override
-  String get preferencesPrivacy => 'Personvern';
+  String get preferencesBoardLayout => 'Game board layout';
 
   @override
-  String get preferencesNotifications => 'Varsler';
+  String get preferencesDefaultBoardLayout => 'Default';
+
+  @override
+  String get preferencesClearHands => 'Hide ghosts of pieces in hand';
+
+  @override
+  String get preferencesHandsBackground => 'Show background behind pieces in hand';
 
   @override
   String get preferencesPieceAnimation => 'Brikke animasjon';
 
   @override
-  String get preferencesMaterialDifference => 'Materiell forskjell';
+  String get preferencesBoardHighlightsLastDests => 'Board highlights - last move/drop';
 
   @override
-  String get preferencesBoardHighlights => 'Feltmarkering (siste trekk og sjakk)';
+  String get preferencesBoardHighlightsCheck => 'Board highlights - check';
 
   @override
   String get preferencesPieceDestinations => 'Brikkedestinasjoner (gyldige trekk og forhåndstrekk)';
+
+  @override
+  String get preferencesDropDestinations => 'Drop destinations (valid drops and predrops)';
 
   @override
   String get preferencesBoardCoordinates => 'Brettkoordinater (A-H, 1-8)';
@@ -2339,25 +2088,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get preferencesMoveListWhilePlaying => 'Notasjonsliste mens du spiller';
 
   @override
-  String get preferencesPgnPieceNotation => 'Notasjon';
+  String get preferencesColorName => 'Name used for individual players';
 
   @override
-  String get preferencesChessPieceSymbol => 'Brikkesymbol';
-
-  @override
-  String get preferencesPgnLetter => 'Bokstav (K, Q, R, B, N)';
+  String get preferencesDisplayTouchSquareOverlay => 'Square highlight overlay on touch devices';
 
   @override
   String get preferencesZenMode => 'Zen-modus';
-
-  @override
-  String get preferencesShowPlayerRatings => 'Vis spillerratinger';
-
-  @override
-  String get preferencesShowFlairs => 'Vis spillerflairer';
-
-  @override
-  String get preferencesExplainShowPlayerRatings => 'Denne innstillingen skjuler alle ratingene på nettstedet, slik at du kan fokusere på sjakken. Du kan fortsatt spille ratede partier.';
 
   @override
   String get preferencesDisplayBoardResizeHandle => 'Vis håndtak for brettstørrelse';
@@ -2366,22 +2103,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get preferencesOnlyOnInitialPosition => 'Kun for utgangsstillingen';
 
   @override
-  String get preferencesInGameOnly => 'Bare under partier';
-
-  @override
-  String get preferencesExceptInGame => 'Ikke under partier';
-
-  @override
-  String get preferencesChessClock => 'Sjakkur';
+  String get preferencesShogiClock => 'Shogi clock';
 
   @override
   String get preferencesTenthsOfSeconds => 'Tidels sekunder';
 
   @override
   String get preferencesWhenTimeRemainingLessThanTenSeconds => 'Når gjenværende tid < 10 sekunder';
-
-  @override
-  String get preferencesHorizontalGreenProgressBars => 'Horisontal grønn progresjonslinje';
 
   @override
   String get preferencesSoundWhenTimeGetsCritical => 'Lyd når tiden blir kritisk';
@@ -2414,25 +2142,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get preferencesInCasualGamesOnly => 'Bare for uformelle partier';
 
   @override
-  String get preferencesPromoteToQueenAutomatically => 'Forvandle til dronning automatisk';
-
-  @override
-  String get preferencesExplainPromoteToQueenAutomatically => 'Hold Ctrl-tasten nede når du forvandler en bonde, for å slå av automatisk forvandling midlertidig';
-
-  @override
-  String get preferencesWhenPremoving => 'Ved bruk av førtrekk';
-
-  @override
-  String get preferencesClaimDrawOnThreefoldRepetitionAutomatically => 'Krev remis ved trekkgjentakelse automatisk';
-
-  @override
-  String get preferencesWhenTimeRemainingLessThanThirtySeconds => 'Når gjenværende tid < 30 sekunder';
-
-  @override
   String get preferencesMoveConfirmation => 'Trekkbekreftelse';
-
-  @override
-  String get preferencesExplainCanThenBeTemporarilyDisabled => 'Kan skrus av under partiene med menyen på brettet';
 
   @override
   String get preferencesInCorrespondenceGames => 'I fjernsjakk';
@@ -2444,160 +2154,55 @@ class AppLocalizationsNb extends AppLocalizations {
   String get preferencesConfirmResignationAndDrawOffers => 'Bekreft når du gir opp eller tilbyr remis';
 
   @override
-  String get preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook => 'Metode for å rokere';
-
-  @override
-  String get preferencesCastleByMovingTwoSquares => 'Flytt kongen to felter';
-
-  @override
-  String get preferencesCastleByMovingOntoTheRook => 'Sett kongen på tårnet';
-
-  @override
   String get preferencesInputMovesWithTheKeyboard => 'Skriv trekk med tastaturet';
-
-  @override
-  String get preferencesInputMovesWithVoice => 'Gi trekk med stemmen';
-
-  @override
-  String get preferencesSnapArrowsToValidMoves => 'Piler viser gyldige trekk';
-
-  @override
-  String get preferencesSayGgWpAfterLosingOrDrawing => 'Si «Good game, well played» («Godt parti, bra spilt») etter tap eller remis';
-
-  @override
-  String get preferencesYourPreferencesHaveBeenSaved => 'Innstillingene dine er lagret.';
 
   @override
   String get preferencesScrollOnTheBoardToReplayMoves => 'Bruk musehjulet for å spille av trekk';
 
   @override
-  String get preferencesCorrespondenceEmailNotification => 'Daglig oversikt over fjernsjakkpartiene dine tilsendt på e-post';
+  String get preferencesWesternNotation => 'Western notation';
 
   @override
-  String get preferencesNotifyStreamStart => 'Strømmer begynner å strømme';
+  String get preferencesJapaneseNotation => 'Japanese notatation';
 
   @override
-  String get preferencesNotifyDirectMessage => 'Ny direktemelding';
+  String get preferencesKitaoKawasakiNotation => 'Kitao-Kawasaki notation';
 
   @override
-  String get preferencesNotifyForumMentions => 'Omtaler i forumet';
+  String get preferencesKifNotation => 'Kif notation';
 
   @override
-  String get preferencesNotifyStudyInvites => 'Invitasjoner til studier';
+  String get preferencesYorozuyaNotation => 'Yorozuya notation';
 
   @override
-  String get preferencesNotifyGameEvent => 'Oppdateringer for fjernsjakkpartier';
+  String get preferencesYourPreferencesHaveBeenSaved => 'Innstillingene dine er lagret.';
 
   @override
-  String get preferencesNotifyChallenge => 'Utfordringer';
+  String get preferencesSmallMoves => 'Small moves';
 
   @override
-  String get preferencesNotifyTournamentStartReminders => 'Påminnelser om turneringsstart';
+  String get preferencesTraditional => 'Traditional';
 
   @override
-  String get preferencesNotifyBroadcasts => 'Direkteoverføringer';
+  String get preferencesAudibleClocks => 'Clocks allowed to make sounds';
 
   @override
-  String get preferencesNotifyTimeAlarm => 'Fjernsjakkur i ferd med å løpe ut';
+  String get preferencesSystemSound => 'System';
 
   @override
-  String get preferencesNotifyBell => 'Bjellevarsel innenfor Lichess';
+  String get preferencesMyClock => 'My clock';
 
   @override
-  String get preferencesNotifyPush => 'Enhetsvarsel utenfor Lichess';
+  String get preferencesMyAndOpponentClock => 'My and my opponent\'s clock';
 
   @override
-  String get preferencesNotifyWeb => 'Nettleser';
+  String get preferencesAllClocks => 'All clocks';
 
   @override
-  String get preferencesNotifyDevice => 'Enhet';
+  String get preferencesNoFlags => 'Hide all flags';
 
   @override
-  String get preferencesBellNotificationSound => 'Bjellevarsel med lyd';
-
-  @override
-  String get preferencesBlindfold => 'Blindsjakk';
-
-  @override
-  String get preferencesShowClockOnTheLeft => 'Vis til venstre på mobile enheter';
-
-  @override
-  String get preferencesInlineNotation => 'Innebygd notasjon';
-
-  @override
-  String get preferencesShowMainlineAnalysis => 'Vis analyse av hovedvarianten';
-
-  @override
-  String get preferencesShowBestMoveArrows => 'Vis piler for beste trekk';
-
-  @override
-  String get preferencesShowManeuverArrows => 'Vis manøverpiler';
-
-  @override
-  String get preferencesShowGauge => 'Vis evalueringsmåler';
-
-  @override
-  String get preferencesShowMoveAnnotationsOnBoard => 'Vis trekkvurderinger på brettet';
-
-  @override
-  String get preferencesShowVariationArrows => 'Vis variantpiler';
-
-  @override
-  String get preferencesShowLiveGlyphs => 'Trekkvurderinger fra sjakkmotoren i sanntid';
-
-  @override
-  String get preferencesShowUndefendedPieces => 'Vis udekkede brikker';
-
-  @override
-  String get preferencesShowPinnedPieces => 'Vis bundne brikker';
-
-  @override
-  String get preferencesShowCheckableKing => 'Vis sjakkbar konge';
-
-  @override
-  String get preferencesShowTrappedPieces => 'Vis innestengte brikker';
-
-  @override
-  String get preferencesDisclosureMode => 'Skjul varianter';
-
-  @override
-  String get preferencesGeneralSettings => 'Generelt';
-
-  @override
-  String get preferencesMoveListSettings => 'Trekkliste';
-
-  @override
-  String get preferencesBoardSettings => 'Brett';
-
-  @override
-  String get preferencesAnalysisSettings => 'Analyseinnstillinger';
-
-  @override
-  String get preferencesManeuverArrowsHelp => 'Trekkrekkefølge fra sjakkmotoren for én brikke';
-
-  @override
-  String get preferencesHoverOverSettingLabelsForHelp => 'Hold pekeren over innstillingsnavnene for hjelp';
-
-  @override
-  String get preferencesNetwork => 'Nettverk';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingDirectRouting => 'Du bruker for øyeblikket direkte ruting.';
-
-  @override
-  String get preferencesYouAreCurrentlyUsingCdnRouting => 'Du bruker for øyeblikket ruting via et innholdsleveringsnettverk (CDN).';
-
-  @override
-  String get preferencesFrequentDisconnectsAdvice => 'Hvis du ofte mister forbindelsen, kan du prøve å endre rutingen.';
-
-  @override
-  String get preferencesUseDirectRouting => 'Bruk direkte ruting';
-
-  @override
-  String get preferencesUseCdnRouting => 'Bruk CDN-ruting';
-
-  @override
-  String get puzzlePuzzles => 'Sjakknøtter';
+  String get preferencesNoRanks => 'Hide all ranks';
 
   @override
   String get puzzlePuzzleThemes => 'Temaer for sjakknøtter';
@@ -2612,16 +2217,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleMotifs => 'Motiver';
 
   @override
-  String get puzzleAdvanced => 'For viderekomne';
-
-  @override
   String get puzzleLengths => 'Varighet';
 
   @override
   String get puzzleMates => 'Mattstillinger';
-
-  @override
-  String get puzzleMateThemes => 'Matt-temaer';
 
   @override
   String get puzzleGoals => 'Mål';
@@ -2630,25 +2229,20 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleOrigin => 'Opphav';
 
   @override
-  String get puzzleSpecialMoves => 'Spesialtrekk';
-
-  @override
   String get puzzleDidYouLikeThisPuzzle => 'Likte du denne sjakknøtten?';
 
   @override
-  String get puzzleUpVote => 'Bra sjakknøtt';
+  String get puzzleVoteToLoadNextOne => 'Stem for å laste den neste!';
 
   @override
-  String get puzzleDownVote => 'Mindre bra sjakknøtt';
+  String puzzleYourPuzzleRatingX(String param) {
+    return 'Your puzzle rating: $param';
+  }
 
   @override
-  String get puzzleYourPuzzleRatingWillNotChange => 'Ratingen din for sjakknøtter vil ikke endre seg. Husk at sjakknøtter ikke er en konkurranse. Ratingen din hjelper til med å finne de sjakknøttene som passer ferdighetene dine.';
-
-  @override
-  String get puzzleFindTheBestMoveForWhite => 'Finn det beste trekket for hvit.';
-
-  @override
-  String get puzzleFindTheBestMoveForBlack => 'Finn det beste trekket for svart.';
+  String puzzleFindTheBestMoveForX(String param) {
+    return 'Find the best move for $param.';
+  }
 
   @override
   String get puzzleToGetPersonalizedPuzzles => 'For tilpassede sjakknøtter:';
@@ -2662,13 +2256,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzlePuzzleOfTheDay => 'Dagens nøtt';
 
   @override
-  String get puzzleDailyPuzzle => 'Dagens nøtt';
-
-  @override
   String get puzzleClickToSolve => 'Klikk for å løse';
-
-  @override
-  String get puzzleGoodMove => 'Bra trekk';
 
   @override
   String get puzzleBestMove => 'Beste trekk!';
@@ -2681,21 +2269,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get puzzlePuzzleComplete => 'Ferdigknekt nøtt!';
-
-  @override
-  String get puzzleByOpenings => 'Etter åpninger';
-
-  @override
-  String get puzzlePuzzlesByOpenings => 'Sjakknøtter etter åpninger';
-
-  @override
-  String get puzzleOpeningsYouPlayedTheMost => 'Åpningene du spiller mest av i ratede partier';
-
-  @override
-  String get puzzleUseFindInPage => 'Bruk søkefunksjonen i nettleseren for å finne favorittåpningen din!';
-
-  @override
-  String get puzzleUseCtrlF => 'Bruk Ctrl+f for å finne favorittåpningen din!';
 
   @override
   String get puzzleNotTheMove => 'Det der er ikke trekket!';
@@ -2712,8 +2285,8 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleHidden => 'skjult';
 
   @override
-  String puzzleFromGameLink(String param) {
-    return 'Fra parti $param';
+  String puzzlePuzzleSource(String param) {
+    return 'Source: $param';
   }
 
   @override
@@ -2738,13 +2311,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleHardest => 'Vanskeligst';
 
   @override
-  String get puzzleExample => 'Eksempel';
-
-  @override
   String get puzzleAddAnotherTheme => 'Legg til tema';
-
-  @override
-  String get puzzleNextPuzzle => 'Neste sjakknøtt';
 
   @override
   String get puzzleJumpToNextPuzzleImmediately => 'Gå til neste sjakknøtt med én gang';
@@ -2753,10 +2320,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzlePuzzleDashboard => 'Panel for sjakknøtter';
 
   @override
+  String get puzzlePuzzleDashboardSubtitle => 'Train, analyse, improve';
+
+  @override
   String get puzzleImprovementAreas => 'Forbedringsområder';
 
   @override
+  String get puzzleImprovementAreasSubtitle => 'Train these to optimize your progress!';
+
+  @override
   String get puzzleStrengths => 'Styrker';
+
+  @override
+  String get puzzleStrengthsSubtitle => 'You perform the best in these themes';
 
   @override
   String get puzzleHistory => 'Historikk for sjakknøtter';
@@ -2768,50 +2344,110 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleFailed => 'feil';
 
   @override
-  String get puzzleStreakDescription => 'Løs verre og verre sjakknøtter og bygg en seiersrekke. Det er ingen klokke, så ta den tiden du trenger. Ett galt trekk og det er slutt! Du kan imidlertid hoppe over ett trekk for hver runde.';
+  String get puzzleFromMyGames => 'From my games';
 
   @override
-  String puzzleYourStreakX(String param) {
-    return 'Din rekke: $param';
+  String get puzzleLookupOfPlayer => 'Lookup puzzles from a player\'s games';
+
+  @override
+  String puzzleFromXGames(String param) {
+    return 'Puzzles from $param\' games';
   }
 
   @override
-  String get puzzleStreakSkipExplanation => 'Hopp over dette trekket for å bevare rekken din! Funker bare én gang for hver runde.';
+  String get puzzleSubmissions => 'Puzzle submissions';
 
   @override
-  String get puzzleContinueTheStreak => 'Fortsett rekken';
+  String get puzzleSearchPuzzles => 'Search puzzles';
 
   @override
-  String get puzzleNewStreak => 'Ny rekke';
-
-  @override
-  String get puzzleFromMyGames => 'Fra mine partier';
-
-  @override
-  String get puzzleLookupOfPlayer => 'Søk etter sjakknøtter fra en spillers partier';
-
-  @override
-  String get puzzleSearchPuzzles => 'Søk etter sjakknøtter';
-
-  @override
-  String get puzzleFromMyGamesNone => 'Du har ingen sjakknøtter i databasen, men Lichess setter like fullt umåtelig stor pris på deg.\nSpill partier i hurtigsjakk og klassisk sjakk for å øke sjansen for å få med en sjakknøtt!';
-
-  @override
-  String get puzzlePuzzleDashboardDescription => 'Øv, analyser, bli bedre';
-
-  @override
-  String puzzlePercentSolved(String param) {
-    return '$param løst';
+  String puzzleFromXGamesFound(String param1, String param2) {
+    return '$param1 puzzles found in $param2 games';
   }
 
   @override
-  String get puzzleNoPuzzlesToShow => 'Ingenting å vise, løs noen sjakknøtter først!';
+  String get puzzleMarkedForDeletion => 'This puzzle is marked for deletion';
 
   @override
-  String get puzzleImprovementAreasDescription => 'Øv på disse for å optimalisere framgangen din!';
+  String get puzzleNothingToShow => 'Nothing to show.';
 
   @override
-  String get puzzleStrengthDescription => 'Du gjør det best i disse temaene';
+  String get puzzlePlayMorePuzzles => 'Nothing to show, go play some more puzzles!';
+
+  @override
+  String get puzzlePlayPuzzlesFirst => 'Nothing to show, go play some puzzles first!';
+
+  @override
+  String get puzzleMetricPlayed => 'played';
+
+  @override
+  String get puzzleMetricPerformance => 'performance';
+
+  @override
+  String get puzzleMetricSolved => 'solved';
+
+  @override
+  String get puzzleMetricToReplay => 'to replay';
+
+  @override
+  String get puzzleSubmitNewPuzzles => 'Submit new puzzles';
+
+  @override
+  String get puzzleSubmitIntro => 'If you found an interesting position and want to share the problem with others, you can submit it here.';
+
+  @override
+  String get puzzleSubmitOneSolution => 'A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.';
+
+  @override
+  String get puzzleSubmitQueue => 'Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.';
+
+  @override
+  String get puzzleSubmitRejection => 'Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.';
+
+  @override
+  String get puzzleSubmitAuthorship => 'Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.';
+
+  @override
+  String get puzzlePuzzlesInSfen => 'Puzzles in SFEN format';
+
+  @override
+  String puzzleOneSfenPerLineX(String param) {
+    return 'One SFEN per line (max $param)';
+  }
+
+  @override
+  String get puzzleSource => 'Source';
+
+  @override
+  String get puzzleSourceHelp => 'Optional - will be shown next to the puzzle';
+
+  @override
+  String puzzleTooManySubmittedX(String param) {
+    return 'You can submit at most $param positions per day. Try again later.';
+  }
+
+  @override
+  String get puzzleNoPuzzlesFromGames => 'You have no puzzles in the database, but Lishogi still loves you very much.';
+
+  @override
+  String get puzzleNoSubmissions => 'You have not submitted any puzzles, but you can always change that.';
+
+  @override
+  String get puzzlePlayerGames => 'Player games';
+
+  @override
+  String get puzzlePlayerGamesDescription => 'Lookup puzzles generated from your games, or from another player\'s games.';
+
+  @override
+  String get puzzleNoMorePuzzles => 'No more puzzles available! Try another theme.';
+
+  @override
+  String get puzzleUnknownAuthor => 'Unknown author';
+
+  @override
+  String puzzleReplayingXPuzzles(String param) {
+    return 'Replaying $param puzzles';
+  }
 
   @override
   String puzzlePlayedXTimes(int count) {
@@ -2825,65 +2461,37 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String puzzleNbPointsBelowYourPuzzleRating(int count) {
+  String puzzleSubmissionsBeingVerified(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count poeng under sjakknøttratingen din',
-      one: 'Ett poeng under sjakknøttratingen din',
+      other: 'Puzzles you have submitted are being verified ($count puzzles in queue). Thank you!',
+      one: 'Puzzles you have submitted are being verified ($count puzzle in queue). Thank you!',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzleNbPointsAboveYourPuzzleRating(int count) {
+  String puzzleNbSubmittedByX(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count poeng over sjakknøttratingen din',
-      one: 'Ett poeng over sjakknøttratingen din',
+      other: '$count puzzles submitted by $param2',
+      one: '$count puzzle submitted by $param2',
     );
     return '$_temp0';
   }
 
   @override
-  String puzzlePuzzlesFoundInUserGames(int count, String param2) {
+  String puzzleNbInQueue(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count nøtter funnet i partier med $param2',
-      one: 'Én nøtt funnet i partier med $param2',
+      other: '$count puzzles in queue',
+      one: '$count puzzle in queue',
     );
     return '$_temp0';
   }
-
-  @override
-  String puzzleNbPlayed(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count spilt',
-      one: '$count spilt',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String puzzleNbToReplay(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count å gjenta',
-      one: '$count å gjenta',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get puzzleThemeAdvancedPawn => 'Framskutt bonde';
-
-  @override
-  String get puzzleThemeAdvancedPawnDescription => 'En bonde står dypt inne i motstanderens stilling, muligens med trussel om bondeforvandling.';
 
   @override
   String get puzzleThemeAdvantage => 'Fordel';
@@ -2892,106 +2500,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleThemeAdvantageDescription => 'Grip sjansen til en avgjørende fordel. (200cp ≤ eval ≤ 600cp)';
 
   @override
-  String get puzzleThemeAnastasiaMate => 'Anastasias matt';
-
-  @override
-  String get puzzleThemeAnastasiaMateDescription => 'Tårn eller dronning slår seg sammen med springer for å fange motstanderens konge mellom kanten av brettet og egen brikke.';
-
-  @override
-  String get puzzleThemeArabianMate => 'Arabisk matt';
-
-  @override
-  String get puzzleThemeArabianMateDescription => 'Springer og tårn slår seg sammen for å fange motstanderens konge i hjørnet av brettet.';
-
-  @override
-  String get puzzleThemeAttackingF2F7 => 'Angrep mot f2 eller f7';
-
-  @override
-  String get puzzleThemeAttackingF2F7Description => 'Et angrep med fokus på bonden på f2 eller f7, slik som i fegatello-angrepet.';
-
-  @override
-  String get puzzleThemeAttraction => 'Magnetoffer';
-
-  @override
-  String get puzzleThemeAttractionDescription => 'Et bytte eller offer som lokker eller tvinger motstanderens brikke til et felt som gjør en oppfølgingstaktikk mulig.';
-
-  @override
-  String get puzzleThemeBackRankMate => 'Sekkematt';
-
-  @override
-  String get puzzleThemeBackRankMateDescription => 'Sett kongen sjakk matt på sisteraden, når den er fanget der av egne brikker.';
-
-  @override
-  String get puzzleThemeBalestraMate => 'Armbrøstmatt';
-
-  @override
-  String get puzzleThemeBalestraMateDescription => 'Løper setter matt, mens dronning blokkerer fluktfeltene';
-
-  @override
-  String get puzzleThemeBlindSwineMate => 'Grisematt';
-
-  @override
-  String get puzzleThemeBlindSwineMateDescription => 'To tårn samarbeider om å matte kongen i et kvadratisk område på 4 felt.';
-
-  @override
-  String get puzzleThemeBishopEndgame => 'Løpersluttspill';
-
-  @override
-  String get puzzleThemeBishopEndgameDescription => 'Et sluttspill med kun løpere og bønder.';
-
-  @override
-  String get puzzleThemeBodenMate => 'Bodens matt';
-
-  @override
-  String get puzzleThemeBodenMateDescription => 'To angripende løpere på kryssende diagonaler setter matt, da kongen er blokkert av egne brikker.';
-
-  @override
-  String get puzzleThemeCastling => 'Rokade';
-
-  @override
-  String get puzzleThemeCastlingDescription => 'Få kongen i sikkerhet og gjør tårnet klart for angrep.';
-
-  @override
-  String get puzzleThemeCapturingDefender => 'Slå forsvareren';
-
-  @override
-  String get puzzleThemeCapturingDefenderDescription => 'Ta en brikke som gir avgjørende dekning for en annen brikke, slik at den nå udekkede brikken kan slås senere.';
-
-  @override
-  String get puzzleThemeCollinearMove => 'Kollineært trekk';
-
-  @override
-  String get puzzleThemeCollinearMoveDescription => 'To brikker truer hverandre, og én av dem flytter langs angrepslinjen uten å slå.';
-
-  @override
-  String get puzzleThemeCornerMate => 'Hjørnematt';
-
-  @override
-  String get puzzleThemeCornerMateKnightDeliversDescription => 'Press kongen inn i hjørnet ved hjelp av tårn eller dronning, og la springer sette matt.';
-
-  @override
   String get puzzleThemeCrushing => 'Knusende';
 
   @override
   String get puzzleThemeCrushingDescription => 'Oppdag motstanderens bukk og oppnå en knusende fordel. (eval ≥ 600cp)';
-
-  @override
-  String get puzzleThemeDiscoveredCheck => 'Avdekkersjakk';
-
-  @override
-  String get puzzleThemeDiscoveredCheckDescription => 'Flytt en brikke for å avsløre sjakk fra en skjult angriper, noe som ofte gir en avgjørende fordel.';
-
-  @override
-  String get puzzleThemeDoubleBishopMate => 'Dobbeltløpermatt';
-
-  @override
-  String get puzzleThemeDoubleBishopMateDescription => 'To angripende løpere på tilstøtende diagonaler setter matt, da kongen er blokkert av egne brikker.';
-
-  @override
-  String get puzzleThemeDovetailMate => 'Halematt';
-
-  @override
-  String get puzzleThemeDovetailMateDescription => 'Dronning setter tilstøtende konge matt, da de to eneste fluktfeltene er blokkert av egne brikker.';
 
   @override
   String get puzzleThemeEquality => 'Utligning';
@@ -3000,154 +2512,22 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleThemeEqualityDescription => 'Vend en tapt stilling til remis eller lik stilling. (eval ≤ 200cp)';
 
   @override
-  String get puzzleThemeKingsideAttack => 'Angrep på kongefløyen';
-
-  @override
-  String get puzzleThemeKingsideAttackDescription => 'Et angrep mot motstanderens konge etter kort rokade.';
-
-  @override
-  String get puzzleThemeClearance => 'Feltrømming';
-
-  @override
-  String get puzzleThemeClearanceDescription => 'Et trekk, gjerne med tempo, som åpner et felt, en linje eller en diagonal for en påfølgende taktisk idé.';
-
-  @override
-  String get puzzleThemeDefensiveMove => 'Forsvarstrekk';
-
-  @override
-  String get puzzleThemeDefensiveMoveDescription => 'Et trekk eller en trekkrekke som er nøyaktig det som trengs for å unngå å tape materiell eller en annen fordel.';
-
-  @override
-  String get puzzleThemeDeflection => 'Avledning';
-
-  @override
-  String get puzzleThemeDeflectionDescription => 'Et trekk som leder en motstanderbrikke vekk fra en rolle den har, for eksempel å dekke et nøkkelfelt. Noen ganger også kalt «overbelastning».';
-
-  @override
-  String get puzzleThemeDiscoveredAttack => 'Avdekker';
-
-  @override
-  String get puzzleThemeDiscoveredAttackDescription => 'Å flytte en brikke som blokkerer angrep fra en annen langtrekkende brikke, for eksempel å flytte en springer ut av veien for et tårn.';
-
-  @override
-  String get puzzleThemeDoubleCheck => 'Dobbeltsjakk';
-
-  @override
-  String get puzzleThemeDoubleCheckDescription => 'Å gi sjakk med to brikker samtidig, gjennom en avdekker der både brikken som flyttes, og brikken som avdekkes, angriper motstanderens konge.';
-
-  @override
   String get puzzleThemeEndgame => 'Sluttspill';
 
   @override
   String get puzzleThemeEndgameDescription => 'En taktikk i den siste fasen av partiet.';
 
   @override
-  String get puzzleThemeEnPassant => 'En passant';
-
-  @override
-  String get puzzleThemeEnPassantAdjacentCaptureDescription => 'En taktikk som bruker en passant-regelen, der en bonde kan slå en motstanderbonde som nettopp har flyttet to felt frem fra utgangsstillingen og havnet ved siden av den.';
-
-  @override
-  String get puzzleThemeEpauletteMate => 'Epålettmatt';
-
-  @override
-  String get puzzleThemeEpauletteMateDescription => 'Kongens to fluktfelter er opptatt av andre brikker.';
-
-  @override
-  String get puzzleThemeExposedKing => 'Utsatt konge';
-
-  @override
-  String get puzzleThemeExposedKingDescription => 'En taktikk som utnytter en konge med få forsvarsbrikker rundt seg, noe som ofte leder til sjakk matt.';
-
-  @override
   String get puzzleThemeFork => 'Gaffel';
 
   @override
-  String get puzzleThemeForkOpposingPiecesDescription => 'Et trekk der én brikke angriper to eller flere av motstanderens brikker samtidig.';
-
-  @override
-  String get puzzleThemeHangingPiece => 'Hengende brikke';
-
-  @override
-  String get puzzleThemeHangingPieceDescription => 'En taktikk som utnytter at en motstanderbrikke er udekket eller ikke tilstrekkelig dekket og kan slås.';
-
-  @override
-  String get puzzleThemeHookMate => 'Krokmatt';
-
-  @override
-  String get puzzleThemeHookMateOpposingPawnDescription => 'Sjakk matt med tårn, springer og bonde, der en av motstanderens bønder sperrer kongens fluktvei.';
-
-  @override
-  String get puzzleThemeInterference => 'Interferens';
-
-  @override
-  String get puzzleThemeInterferenceDescription => 'Å flytte en brikke mellom to motstanderbrikker slik at en av eller begge motstanderbrikkene er udekket, for eksempel en springer på et dekket felt mellom to tårn.';
-
-  @override
-  String get puzzleThemeIntermezzo => 'Mellomtrekk';
-
-  @override
-  String get puzzleThemeIntermezzoDescription => 'I stedet for å foreta det forventede trekket utføres først et annet trekk som utgjør en umiddelbar trussel, som motstanderen må svare på.';
-
-  @override
-  String get puzzleThemeKillBoxMate => 'Kassematt';
-
-  @override
-  String get puzzleThemeKillBoxMateDescription => 'Et tårn står ved siden av motstanderens konge og er støttet av en dronning som også blokkerer kongens fluktfelter. Tårnet og dronningen fanger motstanderens konge i en 3x3 «kasse».';
-
-  @override
-  String get puzzleThemePillsburysMate => 'Pillsburys matt';
-
-  @override
-  String get puzzleThemePillsburyMateRookAndBishopDescription => 'Et tårn setter kongen sjakk matt, mens en løper bidrar til å stenge den inne.';
-
-  @override
-  String get puzzleThemeMorphysMate => 'Morphys matt';
-
-  @override
-  String get puzzleThemeMorphyMateBishopAndRookDescription => 'En løper setter kongen sjakk matt, mens et tårn bidrar til å stenge den inne.';
-
-  @override
-  String get puzzleThemeSwallowstailMate => 'Svalehalematt';
-
-  @override
-  String get puzzleThemeSwallowstailMateDescription => 'Et mattmønster som visuelt ligner halen til en svale, med en form som minner om en V.';
-
-  @override
-  String get puzzleThemeTriangleMate => 'Trekantmatt';
-
-  @override
-  String get puzzleThemeTriangleMateDescription => 'Dronning og tårn, på tilstøtende felt til motstanderens konge, står på samme rad eller linje med ett felt mellom seg, slik at de tre brikkene danner en trekant.';
-
-  @override
-  String get puzzleThemeVukovicMate => 'Vuković-matt';
-
-  @override
-  String get puzzleThemeVukovicMateDescription => 'Tårn og springer samarbeider for å sette kongen matt. Tårnet gir matt med støtte fra en tredje brikke, mens springeren brukes til å blokkere kongens fluktfelter.';
-
-  @override
-  String get puzzleThemeKnightEndgame => 'Springersluttspill';
-
-  @override
-  String get puzzleThemeKnightEndgameDescription => 'Et sluttspill med kun springere og bønder.';
+  String get puzzleThemeForkDescription => 'Et trekk der brikken som ble flyttet, angriper to av motstanderens brikker samtidig.';
 
   @override
   String get puzzleThemeLong => 'Lang sjakknøtt';
 
   @override
   String get puzzleThemeLongDescription => 'Tre trekk til vinst.';
-
-  @override
-  String get puzzleThemeMaster => 'Mesterpartier';
-
-  @override
-  String get puzzleThemeMasterDescription => 'Sjakknøtter fra partier med spillere som har sjakktittel.';
-
-  @override
-  String get puzzleThemeMasterVsMaster => 'Mestermøter';
-
-  @override
-  String get puzzleThemeMasterVsMasterDescription => 'Sjakknøtter fra partier mellom to spillere som har sjakktittel.';
 
   @override
   String get puzzleThemeMate => 'Matt';
@@ -3162,28 +2542,28 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleThemeMateIn1Description => 'Sett sjakk matt i ett trekk.';
 
   @override
-  String get puzzleThemeMateIn2 => 'Matt i 2';
-
-  @override
-  String get puzzleThemeMateIn2Description => 'Sett sjakk matt i to trekk.';
-
-  @override
   String get puzzleThemeMateIn3 => 'Matt i 3';
 
   @override
   String get puzzleThemeMateIn3Description => 'Sett sjakk matt i tre trekk.';
 
   @override
-  String get puzzleThemeMateIn4 => 'Matt i 4';
-
-  @override
-  String get puzzleThemeMateIn4Description => 'Sett sjakk matt i fire trekk.';
-
-  @override
   String get puzzleThemeMateIn5 => 'Matt i 5 eller flere';
 
   @override
   String get puzzleThemeMateIn5Description => 'Finn en lang trekkrekke som gir matt.';
+
+  @override
+  String get puzzleThemeMateIn7 => 'Mate in 7';
+
+  @override
+  String get puzzleThemeMateIn7Description => 'Deliver checkmate in seven moves.';
+
+  @override
+  String get puzzleThemeMateIn9 => 'Mate in 9 or more';
+
+  @override
+  String get puzzleThemeMateIn9Description => 'Figure out a long mating sequence.';
 
   @override
   String get puzzleThemeMiddlegame => 'Midtspill';
@@ -3204,58 +2584,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleThemeOpeningDescription => 'En taktikk i den første fasen av partiet.';
 
   @override
-  String get puzzleThemeOperaMate => 'Operamatt';
-
-  @override
-  String get puzzleThemeOperaMateDescription => 'Tårn matter, dekket av løper.';
-
-  @override
-  String get puzzleThemePawnEndgame => 'Bondesluttspill';
-
-  @override
-  String get puzzleThemePawnEndgameDescription => 'Et sluttspill med kun bønder.';
-
-  @override
   String get puzzleThemePin => 'Binding';
 
   @override
   String get puzzleThemePinDescription => 'En taktikk som utnytter bindinger, der en brikke ikke kan flyttes uten at en brikke med høyere verdi trues.';
-
-  @override
-  String get puzzleThemePromotion => 'Bondeforvandling';
-
-  @override
-  String get puzzleThemePromotePawnToQueenRookOrMinor => 'Forvandle en av bøndene dine til en dronning, et tårn eller en lett offiser.';
-
-  @override
-  String get puzzleThemeQueenEndgame => 'Dronningsluttspill';
-
-  @override
-  String get puzzleThemeQueenEndgameDescription => 'Et sluttspill med kun dronninger og bønder.';
-
-  @override
-  String get puzzleThemeQueenRookEndgame => 'Dronning- og tårnsluttspill';
-
-  @override
-  String get puzzleThemeQueenRookEndgameDescription => 'Et sluttspill med kun dronninger, tårn og bønder.';
-
-  @override
-  String get puzzleThemeQueensideAttack => 'Angrep på dronningfløyen';
-
-  @override
-  String get puzzleThemeQueensideAttackDescription => 'Et angrep mot motstanderens konge etter lang rokade.';
-
-  @override
-  String get puzzleThemeQuietMove => 'Rolig trekk';
-
-  @override
-  String get puzzleThemeQuietMoveDescription => 'Et trekk som ikke gir sjakk eller slår en brikke, men som forbereder en uunngåelig trussel i et senere trekk.';
-
-  @override
-  String get puzzleThemeRookEndgame => 'Tårnsluttspill';
-
-  @override
-  String get puzzleThemeRookEndgameDescription => 'Et sluttspill med kun tårn og bønder.';
 
   @override
   String get puzzleThemeSacrifice => 'Offer';
@@ -3270,34 +2602,34 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleThemeShortDescription => 'To trekk til vinst.';
 
   @override
-  String get puzzleThemeSkewer => 'Spidding';
+  String get puzzleThemeHealthyMix => 'Frisk blanding';
 
   @override
-  String get puzzleThemeSkewerDescription => 'Et motiv der en brikke med høy verdi er under angrep og må flyttes, noe som tillater at en brikke med lavere verdi som står bak den, blir slått eller angrepet, det motsatte av en binding.';
+  String get puzzleThemeHealthyMixDescription => 'Litt av alt. Du vet ikke hva du får, så du er klar for alt! Akkurat som i virkelige partier.';
 
   @override
-  String get puzzleThemeSmotheredMate => 'Kvelermatt';
+  String get puzzleThemeTsume => 'Tsume';
 
   @override
-  String get puzzleThemeSmotheredMateDescription => 'En stilling der en springer setter sjakk matt, og kongen ikke kan flyttes fordi den er omgitt (eller kvalt) av egne brikker.';
+  String get puzzleThemeTsumeDescription => 'Your goal is to checkmate your opponent. Every move you make has to be a check.';
 
   @override
-  String get puzzleThemeSuperGM => 'Super-GM-partier';
+  String get puzzleThemeStrikingPawn => 'Striking pawn';
 
   @override
-  String get puzzleThemeSuperGMDescription => 'Sjakknøtter fra partier med verdens beste spillere.';
+  String get puzzleThemeStrikingPawnDescription => 'A tactitc involving dropping a pawn in front of opponent\'s piece and attacking it.';
 
   @override
-  String get puzzleThemeTrappedPiece => 'Fanget brikke';
+  String get puzzleThemeJoiningPawn => 'Joining pawn';
 
   @override
-  String get puzzleThemeTrappedPieceDescription => 'En brikke kan ikke unnslippe, siden den har få mulige trekk.';
+  String get puzzleThemeJoiningPawnDescription => 'A tactic in which a pawn is sacrificially dropped in front of opponent\'s piece.';
 
   @override
-  String get puzzleThemeUnderPromotion => 'Underforvandling';
+  String get puzzleThemeEdgeAttack => 'Edge attack';
 
   @override
-  String get puzzleThemeUnderPromotionDescription => 'Bondeforvandling til springer, løper eller tårn.';
+  String get puzzleThemeEdgeAttackDescription => 'A tactic involving attacking opponent\'s first or ninth file.';
 
   @override
   String get puzzleThemeVeryLong => 'Veldig lang sjakknøtt';
@@ -3306,41 +2638,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzleThemeVeryLongDescription => 'Fire trekk eller flere til vinst.';
 
   @override
-  String get puzzleThemeXRayAttack => 'Røntgenangrep';
+  String get puzzleThemeLishogiGames => 'From Lishogi games';
 
   @override
-  String get puzzleThemeXRayAttackDescription => 'En brikke angriper eller dekker et felt indirekte, gjennom en av motstanderens brikker.';
+  String get puzzleThemeLishogiGamesDescription => 'Puzzles generated from games played on Lishogi.';
 
   @override
-  String get puzzleThemeZugzwang => 'Trekktvang';
+  String get puzzleThemeOtherSources => 'From other sources';
 
   @override
-  String get puzzleThemeZugzwangDescription => 'Motstanderen kan bare utføre trekk som forverrer egen stilling.';
-
-  @override
-  String get puzzleThemeMix => 'Frisk blanding';
-
-  @override
-  String get puzzleThemeMixDescription => 'Litt av alt. Du vet ikke hva du får, så du er klar for alt! Akkurat som i virkelige partier.';
-
-  @override
-  String get puzzleThemePlayerGames => 'Spillerpartier';
-
-  @override
-  String get puzzleThemePlayerGamesDescription => 'Finn sjakknøtter generert fra dine eller andres partier.';
-
-  @override
-  String puzzleThemePuzzleDownloadInformation(String param) {
-    return 'Disse sjakknøttene er offentlig eiendom og kan lastes ned fra $param.';
-  }
-
-  @override
-  String get recapAwaitQuestion => 'Hva har du holdt på med i år?';
-
-  @override
-  String recapRecapReady(String param) {
-    return 'Oppsummeringen din for $param er klar!';
-  }
+  String get puzzleThemeOtherSourcesDescription => 'Many thanks to everyone who submitted or allowed Lishogi to use these puzzles!';
 
   @override
   String get searchSearch => 'Søk';
@@ -3352,57 +2659,31 @@ class AppLocalizationsNb extends AppLocalizations {
   String get settingsCloseAccount => 'Avslutt konto';
 
   @override
-  String get settingsManagedAccountCannotBeClosed => 'Kontoen din er forvaltet og kan ikke avsluttes.';
+  String get settingsClosingIsDefinitive => 'Å lukke kontoen er en beslutning som ikke kan reverseres. Er du helt sikker?';
 
   @override
   String get settingsCantOpenSimilarAccount => 'Du har ikke mulighet til å opprette en ny konto med samme brukernavn, selv om du endrer små bokstaver til STORE, eller STORE bokstaver til små.';
 
   @override
-  String get settingsCancelKeepAccount => 'Avbryt og behold kontoen min';
+  String get settingsChangedMindDoNotCloseAccount => 'Jeg angrer, ikke avslutt kontoen min';
 
   @override
-  String get settingsCloseAccountAreYouSure => 'Er du sikker på at du vil avslutte kontoen din?';
+  String get settingsCloseAccountExplanation => 'Er du helt sikker på at du vil lukke denne kontoen? Det er en permanent beslutning. Du vil ikke ha mulighet til å logge inn igjen noen gang.';
 
   @override
   String get settingsThisAccountIsClosed => 'Denne kontoen er avsluttet.';
 
   @override
-  String get settingsWereSorryToSeeYouGo => 'Det er trist at du forlater oss.';
+  String get shogi => 'Shogi';
 
   @override
-  String get settingsCloseAccountForeverLabel => 'Steng for alltid: gjør det umulig å gjenåpne kontoen';
+  String get playWithAFriend => 'Spill mot en venn';
 
   @override
-  String get settingsCloseAccountForeverWarning => 'Forhindre at kontoen kan gjenåpnes senere. Hvis du merker av denne boksen, vil ikke engang administratorer kunne gjenåpne kontoen på forespørsel fra deg.';
+  String get playWithTheMachine => 'Spill mot maskinen';
 
   @override
-  String get settingsDeleteYourAccount => 'Slett kontoen din';
-
-  @override
-  String get settingsDeleteAccountWarning => 'Når du sletter kontoen din, fjernes den fra Lichess, og administratorene våre vil ikke kunne gjenopprette den for deg.';
-
-  @override
-  String settingsWouldYouLikeToXInstead(String param) {
-    return 'Vil du heller $param?';
-  }
-
-  @override
-  String get settingsCloseYourAccount => 'stenge kontoen din';
-
-  @override
-  String get settingsDeleteAccountConfirmText => 'Jeg forstår at slettede kontoer ikke kan gjenopprettes';
-
-  @override
-  String get challengeAFriend => 'Utfordre en venn';
-
-  @override
-  String get playAgainstComputer => 'Spill mot maskinen';
-
-  @override
-  String get gameMode => 'Modus';
-
-  @override
-  String get createLobbyGame => 'Opprett lobbyparti';
+  String get playOtherPlayers => 'Play other players';
 
   @override
   String get toInviteSomeoneToPlayGiveThisUrl => 'For å invitere noen til å spille, gi dem denne lenken';
@@ -3414,36 +2695,32 @@ class AppLocalizationsNb extends AppLocalizations {
   String get waitingForOpponent => 'Venter på motstander';
 
   @override
-  String get orLetYourOpponentScanQrCode => 'Eller få motstanderen din til å skanne denne QR-koden';
-
-  @override
-  String get reusableChallengeUrl => 'Gjenbrukbar utfordringslenke';
-
-  @override
-  String get permanentLinkForAnyoneToChallengeYou => 'En permanent lenke som hvem som helst kan bruke til å utfordre deg med disse nøyaktige innstillingene.';
-
-  @override
   String get waiting => 'Venter';
 
   @override
   String get yourTurn => 'Ditt trekk';
 
   @override
-  String aiNameLevelAiLevel(String param1, String param2) {
-    return '$param1 på nivå $param2';
+  String defeatedAiNameAiLevel(String param1, String param2) {
+    return 'Defeated $param1 level $param2';
   }
 
   @override
   String get level => 'Nivå';
 
   @override
-  String get strength => 'Styrke';
+  String levelX(String param) {
+    return 'Level $param';
+  }
 
   @override
   String get toggleTheChat => 'Chat av/på';
 
   @override
   String get chat => 'Chat';
+
+  @override
+  String get page => 'Page';
 
   @override
   String get resign => 'Gi opp';
@@ -3455,16 +2732,78 @@ class AppLocalizationsNb extends AppLocalizations {
   String get stalemate => 'Patt';
 
   @override
+  String get resignation => 'Resignation';
+
+  @override
+  String get check => 'Check';
+
+  @override
+  String get impasse => 'Impasse';
+
+  @override
+  String get repetition => 'Repetition';
+
+  @override
+  String get perpetualCheck => 'Perpetual check';
+
+  @override
+  String get royalsLost => 'All royal pieces lost';
+
+  @override
+  String get bareKing => 'Bare king';
+
+  @override
+  String get lionCaptured => 'The lion was captured';
+
+  @override
+  String get tryRule => 'Try rule';
+
+  @override
+  String get illegalMove => 'Illegal move';
+
+  @override
+  String xPlayedY(String param1, String param2) {
+    return '$param1 played $param2';
+  }
+
+  @override
+  String xIsPlayingY(String param1, String param2) {
+    return '$param1 is playing $param2';
+  }
+
+  @override
+  String xWon(String param) {
+    return '$param won!';
+  }
+
+  @override
+  String xLost(String param) {
+    return '$param lost!';
+  }
+
+  @override
+  String get gameWasDraw => 'Game was a draw!';
+
+  @override
+  String get winnerIsNotYetDecided => 'Winner is not yet decided.';
+
+  @override
+  String get gote => 'Gote';
+
+  @override
   String get white => 'Hvit';
+
+  @override
+  String get sente => 'Sente';
 
   @override
   String get black => 'Sort';
 
   @override
-  String get asWhite => 'som hvit';
+  String get shitate => 'Shitate';
 
   @override
-  String get asBlack => 'som svart';
+  String get uwate => 'Uwate';
 
   @override
   String get randomColor => 'Tilfeldig side';
@@ -3473,37 +2812,20 @@ class AppLocalizationsNb extends AppLocalizations {
   String get createAGame => 'Start et parti';
 
   @override
-  String get createTheGame => 'Opprett partiet';
+  String xIsVictorious(String param) {
+    return '$param is victorious';
+  }
 
   @override
-  String get whiteIsVictorious => 'Hvit har vunnet';
-
-  @override
-  String get blackIsVictorious => 'Sort har vunnet';
-
-  @override
-  String get youPlayTheWhitePieces => 'Du spiller med de hvite brikkene';
-
-  @override
-  String get youPlayTheBlackPieces => 'Du spiller med de svarte brikkene';
+  String youPlayAsX(String param) {
+    return 'You play as $param';
+  }
 
   @override
   String get itsYourTurn => 'Det er ditt trekk!';
 
   @override
   String get cheatDetected => 'Juks oppdaget';
-
-  @override
-  String get kingInTheCenter => 'Kongen i sentrum';
-
-  @override
-  String get threeChecks => 'Tre sjakker';
-
-  @override
-  String get raceFinished => 'Målgang';
-
-  @override
-  String get variantEnding => 'Variantavslutning';
 
   @override
   String get newOpponent => 'Ny motstander';
@@ -3515,10 +2837,21 @@ class AppLocalizationsNb extends AppLocalizations {
   String get joinTheGame => 'Bli med';
 
   @override
-  String get whitePlays => 'Hvit i trekket';
+  String get registeredJoinTheGame => 'Only registered users can join games from other registered users';
 
   @override
-  String get blackPlays => 'Sort i trekket';
+  String get outsideYourRating => 'Your rating is outside the allowed range for this game';
+
+  @override
+  String get gameWasNotCreated => 'Game was not created';
+
+  @override
+  String get gamesOutsideYourRatingRange => 'Show games outside your rating range';
+
+  @override
+  String xPlays(String param) {
+    return '$param to play';
+  }
 
   @override
   String get opponentLeftChoices => 'Den andre spilleren kan ha forlatt partiet. Du kan kreve seier, erklære remis, eller vente.';
@@ -3533,31 +2866,61 @@ class AppLocalizationsNb extends AppLocalizations {
   String get talkInChat => 'Vær respektfull i chatten!';
 
   @override
+  String get playersCannotSeeMessagesDuringGame => 'Players cannot see your messages during the game!';
+
+  @override
+  String get noTeamAdsInChat => 'Please don\'t advertise teams in the chat.';
+
+  @override
+  String get voiceChat => 'Voice chat';
+
+  @override
   String get theFirstPersonToComeOnThisUrlWillPlayWithYou => 'Den første personen som kommer til denne lenken vil spille mot deg.';
 
   @override
-  String get whiteResigned => 'Hvit ga opp';
+  String xResigned(String param) {
+    return '$param resigned';
+  }
 
   @override
-  String get blackResigned => 'Sort ga opp';
+  String xLeftTheGame(String param) {
+    return '$param left the game';
+  }
 
   @override
-  String get whiteLeftTheGame => 'Hvit forlot partiet';
+  String xDidntMove(String param) {
+    return '$param didn\'t move';
+  }
 
   @override
-  String get blackLeftTheGame => 'Sort forlot partiet';
+  String xPlayedIllegalMove(String param) {
+    return '$param played an illegal move';
+  }
 
   @override
-  String get whiteDidntMove => 'Hvit flyttet ikke';
+  String playbanWarningAbort(String param) {
+    return 'Warning, $param. Aborting too many games will result in a temporary ban.';
+  }
 
   @override
-  String get blackDidntMove => 'Svart flyttet ikke';
+  String playbanWarningNoStart(String param) {
+    return 'Warning, $param. Failing to start games will result in a temporary ban.';
+  }
 
   @override
-  String get whiteAborted => 'Hvit avbrøt partiet';
+  String playbanWarningRageQuit(String param) {
+    return 'Warning, $param. Leaving games without resigning will result in a temporary ban.';
+  }
 
   @override
-  String get blackAborted => 'Svart avbrøt partiet';
+  String playbanWarningSitting(String param) {
+    return 'Warning, $param. Letting time run out instead of resigning will result in a temporary ban.';
+  }
+
+  @override
+  String playbanWarningSandbag(String param) {
+    return 'Warning, $param. Losing games on purpose will result in a ban.';
+  }
 
   @override
   String get requestAComputerAnalysis => 'Be om computeranalyse';
@@ -3569,15 +2932,18 @@ class AppLocalizationsNb extends AppLocalizations {
   String get computerAnalysisAvailable => 'Datamaskinanalyse tilgjengelig';
 
   @override
-  String get computerAnalysisDisabled => 'Datamaskinanalyse deaktivert';
+  String get analysis => 'Analysebrett';
 
   @override
-  String get analysis => 'Analysebrett';
+  String get analysisDescription => 'Analyse shogi positions and variations on an interactive shogi board';
 
   @override
   String depthX(String param) {
     return 'Dybde $param';
   }
+
+  @override
+  String get serverAnalysis => 'Server analysis';
 
   @override
   String get usingServerAnalysis => 'Bruker serveranalyse';
@@ -3586,13 +2952,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get loadingEngine => 'Laster sjakkmotor ...';
 
   @override
-  String get calculatingMoves => 'Beregner trekk...';
-
-  @override
-  String get engineFailed => 'Kunne ikke laste sjakkmotor';
+  String get engineFailedToLoad => 'Engine failed to load';
 
   @override
   String get cloudAnalysis => 'Skyanalyse';
+
+  @override
+  String get localAnalysis => 'Local analysis';
 
   @override
   String get goDeeper => 'Gå dypere';
@@ -3616,34 +2982,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get deleteFromHere => 'Slett herfra';
 
   @override
-  String get collapseVariations => 'Skjul varianter';
-
-  @override
-  String get expandVariations => 'Vis varianter';
-
-  @override
   String get forceVariation => 'Vis som variant';
 
   @override
-  String get copyVariationPgn => 'Kopier variant-PGN';
-
-  @override
-  String get copyMainLinePgn => 'Kopier PGN for hovedvariant';
-
-  @override
   String get move => 'Trekk';
-
-  @override
-  String get variantLoss => 'Variant tap';
-
-  @override
-  String get variantWin => 'Variant seier';
-
-  @override
-  String get insufficientMaterial => 'Utilstrekkelig materiell';
-
-  @override
-  String get pawnMove => 'Bondetrekk';
 
   @override
   String get capture => 'Slag';
@@ -3652,22 +2994,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get close => 'Lukk';
 
   @override
-  String get winning => 'Vinner';
-
-  @override
-  String get losing => 'Taper';
-
-  @override
-  String get drawn => 'Remis';
-
-  @override
   String get unknown => 'Ukjent';
-
-  @override
-  String get database => 'Database';
-
-  @override
-  String get whiteDrawBlack => 'Hvit / Remis / Svart';
 
   @override
   String averageRatingX(String param) {
@@ -3675,75 +3002,25 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String minRatingX(String param) {
-    return 'Minimumrating på $param';
-  }
-
-  @override
-  String maxRatingX(String param) {
-    return 'Maksimumrating på $param';
-  }
-
-  @override
-  String get recentGames => 'Nylige partier';
-
-  @override
-  String get topGames => 'Topp-partier';
-
-  @override
-  String masterDbExplanation(String param1, String param2, String param3) {
-    return 'Brettsjakkpartier med spillere som har FIDE-rating $param1+ fra $param2 til $param3';
-  }
-
-  @override
-  String get dtzWithRounding => 'DTZ50\'\' med avrunding, basert på antall halvtrekk til neste slag eller bondetrekk';
-
-  @override
   String get noGameFound => 'Intet parti funnet';
 
   @override
-  String get maxDepthReached => 'Maks dybde nådd!';
+  String get pageNotFound => 'Page not found';
 
   @override
-  String get maybeIncludeMoreGamesFromThePreferencesMenu => 'Kanskje inkludere flere parti fra preferansemenyen?';
+  String get returnToHomepage => 'Return to homepage';
 
   @override
-  String get openings => 'Åpninger';
+  String get kif => 'KIF';
 
   @override
-  String get openingExplorer => 'Åpningsutforsker';
+  String get csa => 'CSA';
 
   @override
-  String get openingEndgameExplorer => 'Åpnings-/sluttspillsutforsker';
+  String get importKif => 'Import KIF';
 
   @override
-  String xOpeningExplorer(String param) {
-    return 'Åpningsutforsker for $param';
-  }
-
-  @override
-  String get playFirstOpeningEndgameExplorerMove => 'Utfør det første trekket fra åpnings-/sluttspillsutforskeren';
-
-  @override
-  String get winPreventedBy50MoveRule => 'Seier hindret av 50-trekksregelen';
-
-  @override
-  String get lossSavedBy50MoveRule => 'Tap forhindret av 50-trekkregelen';
-
-  @override
-  String get winOr50MovesByPriorMistake => 'Seier eller 50 trekk etter tidligere feil';
-
-  @override
-  String get lossOr50MovesByPriorMistake => 'Tap eller 50 trekk etter tidligere feil';
-
-  @override
-  String get unknownDueToRounding => 'Seier/tap bare garantert dersom anbefalte trekk fra tabellbasen er fulgt siden siste slag eller bondetrekk, grunnet mulig avrunding av DTZ-verdier i Syzygy-tabellbaser.';
-
-  @override
-  String get allSet => 'Alt klart!';
-
-  @override
-  String get importPgn => 'Importér PGN-fil';
+  String get importCsa => 'Import CSA';
 
   @override
   String get delete => 'Slett';
@@ -3761,55 +3038,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get byCPL => 'Etter CBT';
 
   @override
-  String get enable => 'Aktiver';
-
-  @override
   String get bestMoveArrow => 'Pil for beste trekk';
 
   @override
-  String get showVariationArrows => 'Vis variantpiler';
+  String get evaluationGauge => 'Evalueringsmåler';
 
   @override
-  String get visualMotifs => 'Visuelle motiver';
-
-  @override
-  String get undefendedPieces => 'Ubeskyttede brikker';
-
-  @override
-  String get pinnedPieces => 'Bundne brikker';
-
-  @override
-  String get checkableKing => 'Sjakkbar konge';
-
-  @override
-  String get multipleLines => 'Flere varianter';
-
-  @override
-  String get multipleLinesDescription => 'Angi antall evalueringslinjer og trekkpiler på brettet';
-
-  @override
-  String get searchTime => 'Søketid';
-
-  @override
-  String get searchTimeDescription => 'Angi tid for å evaluere nye stillinger';
-
-  @override
-  String get threads => 'Tråder';
-
-  @override
-  String get threadsDescription => 'Sett denne lavere enn antall tråder på CPU-en din; merkene viser et trygt og godt valg';
-
-  @override
-  String get threadsDescriptionMobile => 'Flere tråder vil bruke mer batteri for bedre analyse';
+  String get multipleLines => 'Flere linjer';
 
   @override
   String get cpus => 'Prosessorer';
 
   @override
   String get memory => 'Minne';
-
-  @override
-  String get memoryDescription => 'Høyere verdier kan forbedre ytelsen';
 
   @override
   String get infiniteAnalysis => 'Uendelig analyse';
@@ -3821,10 +3062,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get blunder => 'Bukk';
 
   @override
+  String get blunders => 'Blunders';
+
+  @override
   String get mistake => 'Feil';
 
   @override
+  String get mistakes => 'Mistakes';
+
+  @override
   String get inaccuracy => 'Unøyaktighet';
+
+  @override
+  String get inaccuracies => 'Inaccuracies';
 
   @override
   String get moveTimes => 'Tidsbruk';
@@ -3833,48 +3083,28 @@ class AppLocalizationsNb extends AppLocalizations {
   String get flipBoard => 'Snu brettet';
 
   @override
-  String get toggleLocalEngine => 'Slå lokal sjakkmotor av/på';
-
-  @override
-  String get engineSettings => 'Innstillinger for sjakkmotor';
-
-  @override
-  String get engine => 'Sjakkmotor';
-
-  @override
-  String get enginesFromStrongestToWeakest => 'Sjakkmotorer fra sterkest til svakest';
-
-  @override
-  String get illegalPosition => 'Ulovlig stilling';
-
-  @override
-  String get threefoldRepetition => 'Trekkgjentakelse';
-
-  @override
-  String get claimADraw => 'Krev remis';
-
-  @override
-  String get drawClaimed => 'Remiskrav';
-
-  @override
   String get offerDraw => 'Tilby remis';
+
+  @override
+  String get offerAdjournment => 'Offer adjournment';
+
+  @override
+  String get offerResumption => 'Offer resumption';
+
+  @override
+  String get acceptResumption => 'Accept resumption';
 
   @override
   String get draw => 'Remis';
 
   @override
-  String get drawByMutualAgreement => 'Remis ved overenskomst';
+  String get gameAdjourned => 'Game was adjourned';
 
   @override
-  String get fiftyMovesWithoutProgress => 'Femti trekk uten framgang';
+  String get gameResumed => 'Game was resumed';
 
   @override
   String get currentGames => 'Partier som spilles nå';
-
-  @override
-  String joinedX(String param) {
-    return 'Ble med $param';
-  }
 
   @override
   String get viewInFullSize => 'Se i full størrelse';
@@ -3884,9 +3114,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get signIn => 'Logg inn';
-
-  @override
-  String get rememberMe => 'Hold meg innlogget';
 
   @override
   String get youNeedAnAccountToDoThat => 'Du trenger en konto for å gjøre det';
@@ -3904,6 +3131,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get forum => 'Forum';
 
   @override
+  String get forumDescription => 'Shogi discussions and feedback about Lishogi development';
+
+  @override
   String xPostedInForumY(String param1, String param2) {
     return '$param1 postet i innlegg $param2';
   }
@@ -3916,9 +3146,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get friends => 'Venner';
-
-  @override
-  String get otherPlayers => 'andre spillere';
 
   @override
   String get discussions => 'Samtaler';
@@ -3937,9 +3164,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get variants => 'Varianter';
-
-  @override
-  String get variantsDescription => 'Flere måter å spille på';
 
   @override
   String get timeControl => 'Tidskontroll';
@@ -3981,16 +3205,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get changeUsernameDescription => 'Endre brukernavnet ditt. Dette kan bare gjøres én gang, og du bare kan endre små bokstaver til store eller store til små.';
 
   @override
-  String get signupUsernameHint => 'Velg et sømmelig brukernavn. Det kan ikke endres, og alle kontoer med usømmelige brukernavn vil bli avsluttet.';
-
-  @override
-  String get signupEmailPromise => 'Vi sender deg bare e-poster om kontoen din og vil aldri dele e-postadressen din.';
-
-  @override
   String get password => 'Passord';
-
-  @override
-  String get showPassword => 'Vis passord';
 
   @override
   String get changePassword => 'Bytt passord';
@@ -4005,95 +3220,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get passwordReset => 'Tilbakestill passord';
 
   @override
-  String get forgotPassword => 'Glemt passord?';
-
-  @override
-  String get error_weakPassword => 'Passordet er svært vanlig og for lett å gjette.';
-
-  @override
-  String get error_namePassword => 'Ikke bruk navnet ditt som passord.';
-
-  @override
-  String get blankedPassword => 'Du har brukt likt passord på en kompromittert nettside. Du må lage nytt passord.';
-
-  @override
-  String get youAreLeavingLichess => 'Du forlater Lichess';
-
-  @override
-  String get neverTypeYourPassword => 'Ikke bruk Lichess-passordet ditt andre steder!';
-
-  @override
-  String proceedToX(String param) {
-    return 'Fortsett til $param';
-  }
-
-  @override
-  String get passwordSuggestion => 'Ikke bruk passord foreslått av andre. Kontoen din vil bli stjålet.';
-
-  @override
-  String get emailSuggestion => 'Ikke bruk e-postadresse foreslått av andre. Kontoen din vil bli stjålet.';
-
-  @override
-  String get emailConfirmHelp => 'Hjelp med å bekrefte e-posten';
-
-  @override
-  String get emailConfirmNotReceived => 'Mottok du ikke bekreftelsesmelding etter at du registrerte deg?';
-
-  @override
-  String get whatSignupUsername => 'Hvilket brukernavn registrerte du deg med?';
-
-  @override
-  String usernameNotFound(String param) {
-    return 'Vi finner ikke dette brukernavnet: $param.';
-  }
-
-  @override
-  String get usernameCanBeUsedForNewAccount => 'Du kan opprette en ny konto med dette brukernavnet';
-
-  @override
-  String emailSent(String param) {
-    return 'Vi har sendt en melding til $param.';
-  }
-
-  @override
-  String get emailCanTakeSomeTime => 'Det kan ta litt tid.';
-
-  @override
-  String get refreshInboxAfterFiveMinutes => 'Vent fem minutter før du oppdaterer innboksen.';
-
-  @override
-  String get checkSpamOrJunkFolder => 'Hvis du ikke mottar en bekreftelses-e-post, bør du sjekke søppelpostmappen. Merk meldinger fra lichess.org som trygge og «ikke søppelpost», slik at du får med deg viktig informasjon.';
-
-  @override
-  String sendEmailForAccountVerification(String param) {
-    return 'Finner du ikke bekreftelsen som ble sendt som e-post? Send e-post til $param, så bekrefter vi kontoen din.';
-  }
-
-  @override
-  String accountConfirmed(String param) {
-    return 'Brukeren $param er bekreftet.';
-  }
-
-  @override
-  String accountCanLogin(String param) {
-    return 'Du kan nå logge inn som $param.';
-  }
-
-  @override
-  String get accountConfirmationEmailNotNeeded => 'Du trenger ikke bekreftelsesmelding.';
-
-  @override
-  String accountClosed(String param) {
-    return 'Kontoen $param er avsluttet.';
-  }
-
-  @override
-  String accountRegisteredWithoutEmail(String param) {
-    return 'Kontoen $param ble registrert uten e-post.';
-  }
+  String get loginByEmail => 'Log in by email';
 
   @override
   String get rank => 'Rangering';
+
+  @override
+  String get rankGrade => 'Rank';
 
   @override
   String rankX(String param) {
@@ -4104,16 +3237,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get gamesPlayed => 'partier spilt';
 
   @override
-  String get ok => 'OK';
+  String get confirm => 'Confirm';
 
   @override
   String get cancel => 'Avbryt';
 
   @override
-  String get whiteRanOutOfTime => 'Hvit gikk tom for tid';
+  String get start => 'Start';
 
   @override
-  String get blackRanOutOfTime => 'Svart gikk tom for tid';
+  String get timeOut => 'Time out';
 
   @override
   String get drawOfferSent => 'Remistilbud sendt';
@@ -4122,19 +3255,75 @@ class AppLocalizationsNb extends AppLocalizations {
   String get drawOfferAccepted => 'Remistilbud godtatt';
 
   @override
-  String get whiteOffersDraw => 'Hvit tilbyr remis';
+  String get drawOfferCanceled => 'Remistilbud trukket tilbake';
 
   @override
-  String get blackOffersDraw => 'Sort tilbyr remis';
+  String get adjournmentOfferSent => 'Adjournment offer sent';
 
   @override
-  String get whiteDeclinesDraw => 'Hvit avslår remis';
+  String get adjournmentOfferCanceled => 'Adjournment offer cancelled';
 
   @override
-  String get blackDeclinesDraw => 'Sort avslår remis';
+  String get adjournmentOfferAccepted => 'Adjournment offer accepted';
+
+  @override
+  String get resumptionOfferSent => 'Resumption offer sent';
+
+  @override
+  String get resumptionOfferCanceled => 'Resumption offer cancelled';
+
+  @override
+  String xOffersDraw(String param) {
+    return '$param offers draw';
+  }
+
+  @override
+  String xDeclinesDraw(String param) {
+    return '$param declines draw';
+  }
 
   @override
   String get yourOpponentOffersADraw => 'Din motstander tilbyr remis';
+
+  @override
+  String xOffersAdjournment(String param) {
+    return '$param offers adjournment';
+  }
+
+  @override
+  String xDeclinesAdjournment(String param) {
+    return '$param declines adjournment';
+  }
+
+  @override
+  String get yourOpponentOffersAnAdjournment => 'Your opponent offers an adjournment';
+
+  @override
+  String xOffersResumption(String param) {
+    return '$param proposes resumption';
+  }
+
+  @override
+  String xDeclinesResumption(String param) {
+    return '$param declines resumption';
+  }
+
+  @override
+  String get yourOpponentProposesResumption => 'Your opponent proposes resumption';
+
+  @override
+  String xGetsMoreTime(String param) {
+    return '$param gets more time';
+  }
+
+  @override
+  String get lishogiHasBeenUpdated => 'Lishogi has been updated! Sorry for the inconvenience.';
+
+  @override
+  String get makeASealedMove => 'Make a move, that will be played after the game is resumed';
+
+  @override
+  String get waitingForASealedMove => 'Waiting for the opponent to make a sealed move';
 
   @override
   String get accept => 'Godta';
@@ -4152,22 +3341,63 @@ class AppLocalizationsNb extends AppLocalizations {
   String get finished => 'Ferdig';
 
   @override
+  String finishesX(String param) {
+    return 'avsluttes $param';
+  }
+
+  @override
   String get abortGame => 'Avbryt partiet';
 
   @override
   String get gameAborted => 'Partiet er avbrutt';
 
   @override
+  String get rules => 'Rules';
+
+  @override
   String get standard => 'Standard';
 
   @override
-  String get customPosition => 'Brukerdefinert stilling';
+  String get minishogi => 'Minishogi';
+
+  @override
+  String get chushogi => 'Chushogi';
+
+  @override
+  String get annanshogi => 'Annanshogi';
+
+  @override
+  String get kyotoshogi => 'Kyotoshogi';
+
+  @override
+  String get checkshogi => 'Checkshogi';
+
+  @override
+  String get dobutsu => 'Dobutsu';
+
+  @override
+  String get standardDescription => 'Standard rules of shogi';
+
+  @override
+  String get minishogiDescription => 'Same rules as standard shogi, but played on a smaller 5x5 board';
+
+  @override
+  String get chushogiDescription => 'The most popular historical variant of shogi played on a 12x12 board';
+
+  @override
+  String get kyotoshogiDescription => 'Modern variant of shogi with alternating unique promotions on a 5x5 board';
+
+  @override
+  String get annanshogiDescription => 'Variant similar to standard shogi, where pieces move like friendly pieces behind them';
+
+  @override
+  String get checkshogiDescription => 'Just like standard shogi, but first to check opponent\'s king wins';
+
+  @override
+  String get dobutsuDescription => 'A beginner-friendly shogi variant on a very small board';
 
   @override
   String get unlimited => 'Ubegrenset';
-
-  @override
-  String get unlimitedDescription => 'Ta den tiden du trenger';
 
   @override
   String get mode => 'Modus';
@@ -4185,9 +3415,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get ratedTournament => 'Ratet';
 
   @override
-  String get thisGameIsRated => 'Dette partiet er rangert';
-
-  @override
   String get rematch => 'Omkamp';
 
   @override
@@ -4203,9 +3430,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get rematchOfferDeclined => 'Tilbud om omkamp avslått';
 
   @override
-  String get cancelRematchOffer => 'Avbryt tilbud om omkamp';
-
-  @override
   String get viewRematch => 'Se omkamp';
 
   @override
@@ -4218,6 +3442,12 @@ class AppLocalizationsNb extends AppLocalizations {
   String get inbox => 'Innboks';
 
   @override
+  String get streamerManager => 'Innstillinger for strømmere';
+
+  @override
+  String get coachManager => 'Coach manager';
+
+  @override
   String get chatRoom => 'Chatterom';
 
   @override
@@ -4225,9 +3455,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get youHaveBeenTimedOut => 'Du har fått timeout.';
-
-  @override
-  String get spectatorRoom => 'Tilskuerrom';
 
   @override
   String get composeMessage => 'Skriv melding';
@@ -4242,52 +3469,40 @@ class AppLocalizationsNb extends AppLocalizations {
   String get incrementInSeconds => 'Tillegg i sekunder per trekk';
 
   @override
-  String get freeOnlineChess => 'Gratis nettsjakk';
+  String get byoyomiInSeconds => 'Byoyomi in seconds';
+
+  @override
+  String get numberOfPeriods => 'Number of periods';
+
+  @override
+  String get freeOnlineShogi => 'Free Online Shogi';
 
   @override
   String get exportGames => 'Eksporter partier';
 
   @override
-  String get ratingFilter => 'Ratingfilter';
+  String get export => 'Export';
 
   @override
-  String get thisAccountViolatedTos => 'Denne kontoen brøt vilkårene for å bruke Lichess';
+  String get ratingRange => 'Ratingspenn';
 
   @override
-  String get openingExplorerAndTablebase => 'Åpningsutforsker og tabellbase';
-
-  @override
-  String get takeback => 'Angre';
+  String get thisAccountViolatedTos => 'Denne kontoen brøt vilkårene for å bruke Lishogi';
 
   @override
   String get proposeATakeback => 'Foreslå å angre';
 
   @override
-  String get whiteProposesTakeback => 'Hvit foreslår å ta tilbake trekket';
-
-  @override
-  String get blackProposesTakeback => 'Svart foreslår å ta tilbake trekket';
-
-  @override
   String get takebackPropositionSent => 'Angreforslag sendt';
 
   @override
-  String get whiteDeclinesTakeback => 'Hvit avslår å ta tilbake trekket';
+  String get takebackPropositionDeclined => 'Angreforslag avslått';
 
   @override
-  String get blackDeclinesTakeback => 'Svart avslår å ta tilbake trekket';
+  String get takebackPropositionAccepted => 'Angreforslag godtatt';
 
   @override
-  String get whiteAcceptsTakeback => 'Hvit godtar å ta tilbake trekket';
-
-  @override
-  String get blackAcceptsTakeback => 'Svart godtar å ta tilbake trekket';
-
-  @override
-  String get whiteCancelsTakeback => 'Hvit avbryter forespørselen om å ta tilbake trekket';
-
-  @override
-  String get blackCancelsTakeback => 'Svart avbryter forespørselen om å ta tilbake trekket';
+  String get takebackPropositionCanceled => 'Angreforslag trukket tilbake';
 
   @override
   String get yourOpponentProposesATakeback => 'Din motstander foreslår å angre';
@@ -4299,7 +3514,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get tournament => 'Turnering';
 
   @override
+  String get tournamentLeaderboard => 'Tournament leaderboard';
+
+  @override
   String get tournaments => 'Turneringer';
+
+  @override
+  String get myTournaments => 'My tournaments';
 
   @override
   String get tournamentPoints => 'Turneringspoeng';
@@ -4311,18 +3532,12 @@ class AppLocalizationsNb extends AppLocalizations {
   String get backToTournament => 'Tilbake til turneringen';
 
   @override
-  String get noDrawBeforeSwissLimit => 'Ingen remis før 30 trekk i sveitserturneringer.';
-
-  @override
   String get thematic => 'Tematisk';
 
   @override
   String yourPerfRatingIsProvisional(String param) {
     return '$param-ratingen din er provisorisk';
   }
-
-  @override
-  String get cannotFilterByUnstableRating => 'Det er ikke mulig å filtrere etter rating fordi ratingen din ikke er stabil.\nSpill ratede partier for å øke stabiliteten.';
 
   @override
   String yourPerfRatingIsTooHigh(String param1, String param2) {
@@ -4366,6 +3581,14 @@ class AppLocalizationsNb extends AppLocalizations {
   String get siteDescription => 'Gratis nettsjakk. Spill sjakk nå, i et enkelt og rent format. Ingen registrering, ingen reklame, ingen programtillegg er nødvendig. Spill sjakk mot datamaskinen, venner, eller tilfeldige motstandere.';
 
   @override
+  String get shogiDescription => 'Shogi, also known as \"将棋\" in Japanese, is a two-player strategy board game that has been played in Japan for centuries. It is often referred to as \"Japanese chess\" due to its similarities to the Western game of chess, but has unique features that make it a distinct game in its own right.';
+
+  @override
+  String learnShogiHereX(String param) {
+    return 'If you are not familiar with the rules of shogi, check out - $param.';
+  }
+
+  @override
   String xJoinedTeamY(String param1, String param2) {
     return '$param1 ble med på laget $param2';
   }
@@ -4374,9 +3597,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String xCreatedTeamY(String param1, String param2) {
     return '$param1 opprettet laget $param2';
   }
-
-  @override
-  String get startedStreaming => 'begynte å strømme';
 
   @override
   String xStartedStreaming(String param) {
@@ -4405,28 +3625,24 @@ class AppLocalizationsNb extends AppLocalizations {
   String get leaderboard => 'Ledertabell';
 
   @override
-  String get positionAsImage => 'Stilling som bilde';
+  String get leaderboards => 'Leaderboards';
 
   @override
-  String get gameAsGIF => 'Parti som gif';
+  String get bestPlayersInVariousCategories => 'Best players in various categories';
 
   @override
-  String get playerNames => 'Spillernavn';
+  String topXPlayersInY(String param1, String param2) {
+    return 'Top $param1 best players in $param2, sorted by rating';
+  }
 
   @override
-  String get moveAnnotations => 'Trekk-kommentarer';
+  String get pasteTheKifCsaStringHere => 'Paste the KIF or CSA text here';
 
   @override
-  String get pasteTheFenStringHere => 'Lim inn FEN-teksten her';
+  String get orUploadKifCsaFile => 'Or upload a KIF/CSA file';
 
   @override
-  String get pasteThePgnStringHere => 'Lim inn PGN-teksten her';
-
-  @override
-  String get orUploadPgnFile => 'Eller last opp en PGN-fil';
-
-  @override
-  String get selectImage => 'Velg bilde';
+  String get fromPosition => 'Fra stilling';
 
   @override
   String get continueFromHere => 'Fortsett herfra';
@@ -4438,13 +3654,21 @@ class AppLocalizationsNb extends AppLocalizations {
   String get importGame => 'Importer parti';
 
   @override
-  String get importGameExplanation => 'Lim inn PGN for gjennomblaing, maskinanalyse, partisamtale og delbar URL.';
+  String get importCategory => 'Import';
 
   @override
-  String get importGameDataPrivacyWarning => 'Denne PGN-en er offentlig tilgjengelig. Bruk en studie for å importere et parti privat.';
+  String get importedGame => 'Game was imported.';
 
   @override
-  String get thisIsAChessCaptcha => 'Dette er en sjakk-CAPTCHA.';
+  String importedByX(String param) {
+    return 'Imported by $param';
+  }
+
+  @override
+  String get importGameKifCsaExplanation => 'Paste a game KIF or CSA to get a browsable replay, computer analysis, game chat and shareable URL.';
+
+  @override
+  String get thisIsAShogiCaptcha => 'This is a shogi CAPTCHA.';
 
   @override
   String get clickOnTheBoardToMakeYourMove => 'Klikk på brettet for å gjøre et trekk og bevise at du er et menneske.';
@@ -4456,10 +3680,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get notACheckmate => 'Ikke sjakk matt';
 
   @override
-  String get whiteCheckmatesInOneMove => 'Hvit setter matt i ett trekk';
-
-  @override
-  String get blackCheckmatesInOneMove => 'Svart setter matt i ett trekk';
+  String xCheckmatesInOneMove(String param) {
+    return '$param to checkmate in one move';
+  }
 
   @override
   String get retry => 'Prøv igjen';
@@ -4468,12 +3691,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get reconnecting => 'Gjenoppretter forbindelsen';
 
   @override
-  String get noNetwork => 'Frakoblet';
-
-  @override
-  String friendsOnlineAndPlaying(String param1, String param2) {
-    return 'Venner på nett: $param1\nVenner som spiller: $param2';
-  }
+  String get noFriendsOnline => 'No friends online';
 
   @override
   String get favoriteOpponents => 'Favorittmotstandere';
@@ -4485,17 +3703,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get following => 'Følger';
 
   @override
+  String get followingList => 'Following';
+
+  @override
+  String get followers => 'Followers';
+
+  @override
+  String get allYouFollow => 'All players you follow';
+
+  @override
   String get unfollow => 'Slutt å følge';
-
-  @override
-  String followX(String param) {
-    return 'Følg $param';
-  }
-
-  @override
-  String unfollowX(String param) {
-    return 'Slutt å følge $param';
-  }
 
   @override
   String get block => 'Blokker';
@@ -4507,12 +3724,21 @@ class AppLocalizationsNb extends AppLocalizations {
   String get unblock => 'Fjern blokkering';
 
   @override
+  String get thanksForReport => 'Thanks for the report';
+
+  @override
+  String get reportedSomeoneBanned => 'Someone you reported was banned';
+
+  @override
+  String get moderatorsReportReview => 'The moderators will review it very soon, and take appropriate action.';
+
+  @override
+  String get blockSuggestions => 'In the meantime, you can block this user:';
+
+  @override
   String xStartedFollowingY(String param1, String param2) {
     return '$param1 begynte å følge $param2';
   }
-
-  @override
-  String get less => 'Mindre';
 
   @override
   String get more => 'Mer';
@@ -4526,6 +3752,15 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get challengeToPlay => 'Challenge to a game';
+
+  @override
+  String get viewChallenge => 'View challenge';
+
+  @override
+  String get noChallenges => 'No challenges';
+
+  @override
   String get player => 'Spiller';
 
   @override
@@ -4533,9 +3768,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get graph => 'Graf';
-
-  @override
-  String get required => 'Påkrevd.';
 
   @override
   String get openTournaments => 'Åpne turneringer';
@@ -4547,7 +3779,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get winner => 'Vinner';
 
   @override
-  String get standings => 'Resultatliste';
+  String get standing => 'Resultatliste';
 
   @override
   String get createANewTournament => 'Opprett en ny turnering';
@@ -4568,13 +3800,25 @@ class AppLocalizationsNb extends AppLocalizations {
   String get inappropriateNameWarning => 'Upassende innhold kan føre til at brukerkontoen din blir stengt.';
 
   @override
-  String get emptyTournamentName => 'La stå tomt for at turneringa skal få navn etter en tilfeldig stormester.';
+  String get emptyTournamentAnimalName => 'Leave empty to name the tournament after a random animal.';
 
   @override
   String get makePrivateTournament => 'Gjør turneringen privat og begrens tilgang med et passord';
 
   @override
   String get join => 'Bli med';
+
+  @override
+  String get askToJoin => 'Ask to join';
+
+  @override
+  String get waitingForApproval => 'Waiting for approval';
+
+  @override
+  String get pause => 'Pause';
+
+  @override
+  String get denied => 'Denied';
 
   @override
   String get withdraw => 'Trekk deg';
@@ -4589,7 +3833,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get losses => 'Tap';
 
   @override
-  String get startingIn => 'Starter om';
+  String get tournamentPairingsAreNowClosed => 'Oppsettet av turneringen er nå lukket.';
 
   @override
   String standByX(String param) {
@@ -4597,19 +3841,16 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get pause => 'Pause';
-
-  @override
-  String get resume => 'Fortsett';
-
-  @override
-  String get stop => 'Stopp';
+  String get waitingForPlayersToPair => 'Waiting for more players to start pairing...';
 
   @override
   String get youArePlaying => 'Du spiller!';
 
   @override
   String get winRate => 'Seierprosent';
+
+  @override
+  String get berserkRate => 'Berserkprosent';
 
   @override
   String get performance => 'Prestasjon';
@@ -4621,13 +3862,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get movesPlayed => 'Spilte trekk';
 
   @override
-  String get whiteWins => 'Hvit vinner';
-
-  @override
-  String get blackWins => 'Svart vinner';
-
-  @override
-  String get drawRate => 'Remisrate';
+  String xWins(String param) {
+    return '$param wins';
+  }
 
   @override
   String get draws => 'Remis';
@@ -4639,21 +3876,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get boardEditor => 'Oppsett';
 
   @override
-  String get setTheBoard => 'Still opp brett';
+  String get editorDescription => 'Load shogi positions or create your own shogi position on a shogi board editor';
 
   @override
-  String get popularOpenings => 'Populære åpninger';
+  String get handicaps => 'Handicaps';
 
   @override
-  String get endgamePositions => 'Sluttspillstillinger';
-
-  @override
-  String chess960StartPosition(String param) {
-    return 'Sjakk-960-utgangsstilling: $param';
-  }
-
-  @override
-  String get randomChess960Position => 'Tilfeldig sjakk-960 stilling';
+  String get handicap => 'Handicap';
 
   @override
   String get startPosition => 'Utgangsstilling';
@@ -4662,7 +3891,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get clearBoard => 'Tøm brett';
 
   @override
-  String get loadPosition => 'Last stilling';
+  String fillXHand(String param) {
+    return 'Fill hand of $param';
+  }
 
   @override
   String get isPrivate => 'Privat';
@@ -4673,17 +3904,9 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String profileCompletion(String param) {
-    return 'Profil fullført: $param';
+  String gameCompletionRate(String param) {
+    return 'Game completion rate: $param';
   }
-
-  @override
-  String xRating(String param) {
-    return '$param rating';
-  }
-
-  @override
-  String get ifNoneLeaveEmpty => 'Hvis ingen, la stå tom';
 
   @override
   String get profile => 'Profil';
@@ -4692,46 +3915,34 @@ class AppLocalizationsNb extends AppLocalizations {
   String get editProfile => 'Rediger profil';
 
   @override
-  String get realName => 'Virkelig navn';
+  String get firstName => 'Fornavn';
 
   @override
-  String get setFlair => 'Velg flair';
-
-  @override
-  String get flair => 'Flair';
-
-  @override
-  String get youCanHideFlair => 'Det finnes en innstilling for å skjule alle brukerflairer på hele nettstedet.';
+  String get lastName => 'Etternavn';
 
   @override
   String get biography => 'Biografi';
 
   @override
-  String get countryRegion => 'Land eller region';
-
-  @override
-  String get thankYou => 'Takk!';
+  String get country => 'Country';
 
   @override
   String get socialMediaLinks => 'Lenker til sosiale medier';
 
   @override
-  String get oneUrlPerLine => 'Én URL per linje.';
+  String get watchLishogiTV => 'Watch Lishogi TV';
 
   @override
-  String get inlineNotation => 'Innebygd notasjon';
+  String get watchLishogiTVDescription => 'Sit back, relax, and watch the best Lishogi players compete on Lishogi TV';
 
   @override
-  String get makeAStudy => 'Du kan lage en studie for å bevare og dele trekkene.';
-
-  @override
-  String get clearLocalData => 'Slett lokale data';
-
-  @override
-  String get previouslyOnLichessTV => 'Tidligere på Lichess TV';
+  String get previouslyOnLishogiTV => 'Tidligere på Lishogi TV';
 
   @override
   String get onlinePlayers => 'Påloggede spillere';
+
+  @override
+  String get onlineBots => 'Online bots';
 
   @override
   String get activePlayers => 'Aktive spillere';
@@ -4740,7 +3951,24 @@ class AppLocalizationsNb extends AppLocalizations {
   String get bewareTheGameIsRatedButHasNoClock => 'Legg merke til at partiet er ratet, men ikke tidsbegrenset!';
 
   @override
+  String get goodMove => 'Good move';
+
+  @override
+  String get brilliantMove => 'Brilliant move';
+
+  @override
+  String get bestMove => 'Best move!';
+
+  @override
   String get success => 'Vellykket';
+
+  @override
+  String get thankYou => 'Takk!';
+
+  @override
+  String fromGameLink(String param) {
+    return 'From game $param';
+  }
 
   @override
   String get automaticallyProceedToNextGameAfterMoving => 'Fortsett automatisk til neste parti etter utført trekk';
@@ -4752,22 +3980,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get puzzles => 'Sjakknøtter';
 
   @override
-  String get onlineBots => 'Påloggede boter';
+  String get reportPuzzle => 'Report puzzle';
 
   @override
-  String get aboutBotsOnLichess => 'Om boter på Lichess';
+  String get reportPuzzleReason => 'Why should the puzzle be removed?';
 
   @override
-  String get featuredBots => 'Fremhevede boter';
-
-  @override
-  String get tryPlayingTheseInnovativeChessEngines => 'Prøv å spille mot disse nyskapende sjakkmotorene! De er favorittene våre.';
-
-  @override
-  String get communityBots => 'Boter fra fellesskapet';
-
-  @override
-  String get moreChessEnginesCreatedByTheLichessCommunity => 'Flere sjakkmotorer laget av Lichess-fellesskapet. De driftes av skaperne sine og er kanskje ikke alltid tilgjengelige.';
+  String get tournamentWinners => 'Turneringsvinnere';
 
   @override
   String get name => 'Navn';
@@ -4776,28 +3995,19 @@ class AppLocalizationsNb extends AppLocalizations {
   String get description => 'Beskrivelse';
 
   @override
-  String get descPrivate => 'Privat beskrivelse';
-
-  @override
-  String get descPrivateHelp => 'Tekst som lagmedlemmene ser i stedet for den offentlige beskrivelsen.';
-
-  @override
   String get no => 'Nei';
 
   @override
   String get yes => 'Ja';
 
   @override
-  String get website => 'Nettsted';
-
-  @override
-  String get mobile => 'Mobil';
-
-  @override
   String get help => 'Hjelp:';
 
   @override
   String get createANewTopic => 'Opprett nytt emne';
+
+  @override
+  String get yourTeamBoards => 'Your team boards';
 
   @override
   String get topics => 'Emner';
@@ -4809,9 +4019,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get lastPost => 'Siste innlegg';
 
   @override
-  String get views => 'Visninger';
-
-  @override
   String get replies => 'Svar';
 
   @override
@@ -4821,16 +4028,32 @@ class AppLocalizationsNb extends AppLocalizations {
   String get reply => 'Svar';
 
   @override
-  String get reopen => 'Gjenopprett';
-
-  @override
-  String get quote => 'Siter';
-
-  @override
-  String get postEdited => 'redigert';
-
-  @override
   String get message => 'Melding';
+
+  @override
+  String xIsTyping(String param) {
+    return '$param is typing...';
+  }
+
+  @override
+  String get loadMore => 'Load more';
+
+  @override
+  String get thisConversationIsBlocked => 'This conversation is blocked.';
+
+  @override
+  String xDoesNotAcceptNewMessages(String param) {
+    return '$param doesn\'t accept new messages.';
+  }
+
+  @override
+  String get messageTooLong => 'The message is too long.';
+
+  @override
+  String get messageNotSent => 'Your message was not sent.';
+
+  @override
+  String get tooManyMessagesNotSent => 'You are sending too many messages. Your message was not sent.';
 
   @override
   String get createTheTopic => 'Opprett emnet';
@@ -4845,7 +4068,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get reason => 'Årsak';
 
   @override
+  String get whatIsIheMatter => 'Hva gjelder det?';
+
+  @override
   String get cheat => 'Juks';
+
+  @override
+  String get insult => 'Fornærmelse';
 
   @override
   String get troll => 'Troll';
@@ -4854,13 +4083,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get other => 'Annet';
 
   @override
-  String get reportCheatBoostHelp => 'Kopier lenken til partiet/partiene og forklar hva som er galt med denne brukerens oppførsel. Skriv en utdypende begrunnelse, ikke bare «vedkommende jukser».';
+  String get reportDescriptionHelp => 'Kopier lenken til partiet/partiene og forklar hva som er galt med denne brukerens oppførsel.';
 
   @override
-  String get reportUsernameHelp => 'Forklar hvorfor brukernavnet er støtende. Skriv en utdypende begrunnelse, ikke bare «det er støtende/upassende». Dette gjelder særlig hvis fornærmelsen er tilslørt, ikke er på engelsk, er et slanguttrykk eller er en historisk/kulturell referanse.';
-
-  @override
-  String get processReportFasterInEnglish => 'Vi kan behandle rapporten din raskere hvis du skriver på engelsk.';
+  String get error_provideOneCheatedGameLink => 'Oppgi minst én lenke til et jukseparti.';
 
   @override
   String by(String param) {
@@ -4868,15 +4094,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String importedByX(String param) {
-    return 'Importert av $param';
-  }
-
-  @override
   String get thisTopicIsNowClosed => 'Dette emnet er nå lukket.';
-
-  @override
-  String get blog => 'Blogg';
 
   @override
   String get notes => 'Notater';
@@ -4885,10 +4103,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get typePrivateNotesHere => 'Skriv private notater her';
 
   @override
-  String get writeAPrivateNoteAboutThisUser => 'Skriv et privat notat om denne brukeren';
+  String get writeAPrivateNoteAboutThisUser => 'Write a private note about this user';
 
   @override
-  String get noNoteYet => 'Intet notat ennå';
+  String get noNoteYet => 'No note yet';
 
   @override
   String get invalidUsernameOrPassword => 'Ugyldig brukernavn eller passord';
@@ -4898,18 +4116,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get invalidAuthenticationCode => 'Ugyldig autentiseringskode';
-
-  @override
-  String get clearField => 'Tøm felt';
-
-  @override
-  String get orSeparator => 'Eller';
-
-  @override
-  String get logInByEmail => 'Logg inn via e-post';
-
-  @override
-  String get emailLoginInstructions => 'Vi sender deg en e-post med en lenke du kan bruke til å logge inn.';
 
   @override
   String get emailMeALink => 'Send meg en lenke';
@@ -4924,22 +4130,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get newPasswordAgain => 'Nytt passord (igjen)';
 
   @override
-  String get newPasswordsDontMatch => 'De nye passordene er ikke like';
-
-  @override
-  String get newPasswordStrength => 'Passordstyrke';
-
-  @override
   String get clockInitialTime => 'Starttid på klokken';
 
   @override
-  String get clockIncrement => 'Klokketillegg';
+  String get clockIncrement => 'Inkrement';
+
+  @override
+  String get clockByoyomi => 'Clock byoyomi';
 
   @override
   String get privacy => 'Personvern';
-
-  @override
-  String get privacyPolicy => 'personvernerklæringen';
 
   @override
   String get letOtherPlayersFollowYou => 'La andre spillere følge deg';
@@ -4966,13 +4166,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get slow => 'Sakte';
 
   @override
+  String get compact => 'Compact';
+
+  @override
   String get insideTheBoard => 'Innenfor brettet';
 
   @override
   String get outsideTheBoard => 'Utenfor brettet';
 
   @override
-  String get allSquaresOfTheBoard => 'Alle felt på brettet';
+  String get edgeOfTheBoard => 'Edge of the board';
 
   @override
   String get onSlowGames => 'På lange partier';
@@ -4984,12 +4187,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get never => 'Aldri';
 
   @override
-  String get defeatOnly => 'Bare ved tap';
-
-  @override
-  String get drawAndDefeat => 'Remis og tap';
-
-  @override
   String xCompetesInY(String param1, String param2) {
     return '$param1 deltar i $param2';
   }
@@ -4998,7 +4195,18 @@ class AppLocalizationsNb extends AppLocalizations {
   String get victory => 'Seier';
 
   @override
+  String get youWon => 'You won';
+
+  @override
   String get defeat => 'Tap';
+
+  @override
+  String get youLost => 'You lost';
+
+  @override
+  String xVsY(String param1, String param2) {
+    return '$param1 vs $param2';
+  }
 
   @override
   String victoryVsYInZ(String param1, String param2, String param3) {
@@ -5022,6 +4230,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get starting => 'Starter:';
 
   @override
+  String get ending => 'Ending:';
+
+  @override
   String get allInformationIsPublicAndOptional => 'All informasjon er offentlig og valgfri.';
 
   @override
@@ -5032,6 +4243,9 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get human => 'Menneske';
+
+  @override
+  String get bots => 'Bots';
 
   @override
   String get computer => 'Datamaskin';
@@ -5052,9 +4266,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyMenu => 'Studier';
 
   @override
-  String get practice => 'Øvelser';
-
-  @override
   String get community => 'Fellesskap';
 
   @override
@@ -5064,7 +4275,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get increment => 'Tilleggstid';
 
   @override
-  String get error_unknown => 'Ugyldig verdi';
+  String get byoyomi => 'Byoyomi';
+
+  @override
+  String get periods => 'Periods';
 
   @override
   String get error_required => 'Dette feltet er påkrevet';
@@ -5082,50 +4296,15 @@ class AppLocalizationsNb extends AppLocalizations {
   String get error_email_different => 'Dette er allerede e-postadressen din';
 
   @override
-  String error_minLength(String param) {
-    return 'Må være minst $param tegn';
-  }
-
-  @override
-  String error_maxLength(String param) {
-    return 'Må være maks $param tegn';
-  }
-
-  @override
-  String error_min(String param) {
-    return 'Må være minst $param';
-  }
-
-  @override
-  String error_max(String param) {
-    return 'Må være maks $param';
-  }
-
-  @override
   String ifRatingIsPlusMinusX(String param) {
     return 'Hvis rating er ± $param';
   }
-
-  @override
-  String get ifRegistered => 'Hvis registrert';
-
-  @override
-  String get onlyExistingConversations => 'Bare eksisterende samtaler';
 
   @override
   String get onlyFriends => 'Bare venner';
 
   @override
   String get menu => 'Meny';
-
-  @override
-  String get castling => 'Rokade';
-
-  @override
-  String get whiteCastlingKingside => 'Hvit 0-0';
-
-  @override
-  String get blackCastlingKingside => 'Svart O-O';
 
   @override
   String tpTimeSpentPlaying(String param) {
@@ -5144,19 +4323,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get watch => 'Observer';
 
   @override
-  String get videoLibrary => 'Videobibliotek';
-
-  @override
   String get streamersMenu => 'Strømminger';
 
   @override
-  String get mobileApp => 'Mobilapplikasjon';
-
-  @override
   String get webmasters => 'Webadministratorer';
-
-  @override
-  String get about => 'Om';
 
   @override
   String aboutX(String param) {
@@ -5164,36 +4334,35 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String xIsAFreeYLibreOpenSourceChessServer(String param1, String param2) {
-    return '$param1 er en fritt tilgjengelig ($param2), libre, annonsefri, åpen kildekode sjakk-server.';
+  String xIsAFreeYLibreOpenSourceShogiServer(String param1, String param2) {
+    return '$param1 is a free ($param2), libre, no-ads, open source shogi server.';
   }
 
   @override
   String get really => 'virkelig';
 
   @override
-  String get lichessUpdates => 'Nyhetsstrøm fra Lichess';
-
-  @override
   String get contribute => 'Bidra';
-
-  @override
-  String get changelog => 'Endringslogg';
 
   @override
   String get termsOfService => 'Tjenestevilkår';
 
   @override
-  String get titleVerification => 'Tittelverifisering';
-
-  @override
   String get sourceCode => 'Kildekode';
 
   @override
-  String get blockAds => 'Blokker annonser';
+  String get simultaneousExhibitions => 'Simultanoppvisninger';
 
   @override
-  String get simultaneousExhibitions => 'Simultanoppvisninger';
+  String xSimul(String param) {
+    return '$param simul';
+  }
+
+  @override
+  String get simulComplete => 'Simul complete';
+
+  @override
+  String get backToSimul => 'Back to simul';
 
   @override
   String get host => 'Vert';
@@ -5204,16 +4373,13 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get yourPendingSimuls => 'Dine ventende simultaner';
-
-  @override
   String get createdSimuls => 'Nylig opprettede simultaner';
 
   @override
   String get hostANewSimul => 'Opprett en simultan';
 
   @override
-  String get signUpToHostOrJoinASimul => 'Registrer deg for å være vert for eller deltaker i en simultan';
+  String get yourPendingSimuls => 'Your pending simuls';
 
   @override
   String get noSimulFound => 'Simultan ikke funnet';
@@ -5240,10 +4406,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get aboutSimulSettings => 'Simultaner er alltid uformelle. Omkamper, angring og ekstra tid er ikke lov.';
 
   @override
-  String get create => 'Opprett';
-
-  @override
-  String get creatingASimul => 'Når du oppretter en simultan, kan du spille mot flere motstandere samtidig.';
+  String get whenCreateSimul => 'Når du oppretter en simultan, får du spille mot flere spillere samtidig.';
 
   @override
   String get simulVariantsHint => 'Hvis du velger flere varianter får hver spiller anledning til å velge hvilken de vil spille.';
@@ -5255,28 +4418,37 @@ class AppLocalizationsNb extends AppLocalizations {
   String get simulAddExtraTime => 'Du kan legge til ekstra tid på klokken din for å makte simultanen.';
 
   @override
-  String get extraClockTimeForHost => 'Ekstra tid på vertens klokke:';
+  String get simulHostExtraTime => 'Ekstra tid for verten';
 
   @override
-  String get simulAddExtraTimePerPlayer => 'Legg til ekstra tid på klokken din for hver deltaker.';
+  String get numberOfByoyomiPeriods => 'Number of byoyomi periods';
 
   @override
-  String get simulHostExtraTimePerPlayer => 'Ekstra tenketid som simultanverten får for hver spiller';
+  String get hostColorForEachGame => 'Host colour for each game';
 
   @override
-  String get lichessTournaments => 'Lichessturneringer';
+  String get onlyMembersOfTeam => 'Kun lagmedlemmer';
 
   @override
-  String get tournamentFAQ => 'Arenaturneringsspørsmål';
+  String get noRestriction => 'No Restriction';
 
   @override
-  String get timeBeforeTournamentStarts => 'Tid før turnering starter';
+  String get estimatedStart => 'Estimated start time';
+
+  @override
+  String get simulDescription => 'Beskrivelse av simultanen';
+
+  @override
+  String get anythingTellParticipants => 'Anything you want to tell the participants?';
+
+  @override
+  String get lishogiTournaments => 'Lishogiturneringer';
+
+  @override
+  String get tournamentShields => 'Tournament shields';
 
   @override
   String get averageCentipawnLoss => 'Gjennomsnittlig centibondetap';
-
-  @override
-  String get accuracy => 'Presisjon';
 
   @override
   String get keyboardShortcuts => 'Tastatursnarveier';
@@ -5288,46 +4460,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get keyGoToStartOrEnd => 'Gå til start/slutt';
 
   @override
-  String get keyGoToPreviousOrNextLine => 'gå til forrige/neste linje';
-
-  @override
-  String get keyCycleSelectedVariation => 'Endre valgt variant';
-
-  @override
   String get keyShowOrHideComments => 'Vis/skjul kommentarer';
 
   @override
-  String get keyShowOrHideCurrentVariation => 'vis/skjul gjeldende variant';
-
-  @override
   String get keyEnterOrExitVariation => 'Gå inn i/ut av variant';
-
-  @override
-  String get keyPreviousBranch => 'Forrige gren';
-
-  @override
-  String get keyNextBranch => 'Neste gren';
-
-  @override
-  String get toggleVariationArrows => 'Skru variantpiler av eller på';
-
-  @override
-  String get cyclePreviousOrNextVariation => 'Endre til forrige/neste variant';
-
-  @override
-  String get toggleGlyphAnnotations => 'Skru symboler i kommentarer av eller på';
-
-  @override
-  String get togglePositionAnnotations => 'Skru kommentarer for stillinger av eller på';
-
-  @override
-  String get toggleObservationAnnotations => 'Skru kommentarer for observasjoner av eller på';
-
-  @override
-  String get variationArrowsInfo => 'Variantpiler lar deg navigere uten å bruke notasjonslisten.';
-
-  @override
-  String get playSelectedMove => 'spill valgt trekk';
 
   @override
   String get newTournament => 'Ny turnering';
@@ -5351,8 +4487,8 @@ class AppLocalizationsNb extends AppLocalizations {
   String get returnToTournamentsHomepage => 'Tilbake til turneringsoversikt';
 
   @override
-  String weeklyPerfTypeRatingDistribution(String param) {
-    return 'Ukentlig $param-ratingfordeling';
+  String monthlyPerfTypeRatingDistribution(String param) {
+    return 'Monthly $param rating distribution';
   }
 
   @override
@@ -5368,11 +4504,6 @@ class AppLocalizationsNb extends AppLocalizations {
   @override
   String userIsBetterThanPercentOfPerfTypePlayers(String param1, String param2, String param3) {
     return '$param1 er bedre enn $param2 av $param3-spillerne.';
-  }
-
-  @override
-  String betterThanPercentPlayers(String param1, String param2) {
-    return 'Bedre enn $param1 av spillerne i $param2';
   }
 
   @override
@@ -5396,23 +4527,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get weHaveSentYouAnEmailClickTheLink => 'Vi har sendt en e-post til deg. Klikk på lenken i e-posten for å aktivere kontoen din.';
 
   @override
+  String get ifYourEmailMatchesWeHaveSentYouALink => 'If your email address matches an eligible account, we\'ve sent you an email with a link.';
+
+  @override
   String get ifYouDoNotSeeTheEmailCheckOtherPlaces => 'Om du ikke ser e-posten, sjekk andre steder den kan være, som søppel, spam, sosial, eller andre mapper.';
-
-  @override
-  String get ifYouDoNotGetTheEmail => 'Hvis du ikke mottar e-posten innen 5 minutter:';
-
-  @override
-  String get checkAllEmailFolders => 'Sjekk alle mapper';
-
-  @override
-  String verifyYourAddress(String param) {
-    return 'Sjekk at $param er e-postadressen din';
-  }
-
-  @override
-  String weHaveSentYouAnEmailTo(String param) {
-    return 'Vi har sendt en e-post til $param. Klikk på lenken i e-posten for å tilbakestille passordet ditt.';
-  }
 
   @override
   String byRegisteringYouAgreeToBeBoundByOur(String param) {
@@ -5420,83 +4538,36 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String readAboutOur(String param) {
-    return 'Les $param vår.';
-  }
+  String get networkLagBetweenYouAndLishogi => 'Nettverksforsinkelsen mellom deg og lishogi';
 
   @override
-  String get networkLagBetweenYouAndLichess => 'Nettverksforsinkelsen mellom deg og lichess';
-
-  @override
-  String get timeToProcessAMoveOnLichessServer => 'Tiden det tar å behandle et trekk på lichess-serveren';
-
-  @override
-  String get downloadAnnotated => 'Last ned kommentert';
-
-  @override
-  String get downloadRaw => 'Last ned rådata';
+  String get timeToProcessAMoveOnLishogiServer => 'Tiden det tar å behandle et trekk på lishogi-serveren';
 
   @override
   String get downloadImported => 'Last ned importen';
 
   @override
-  String get downloadMyGames => 'Last ned partiene mine';
-
-  @override
-  String get downloadAllGames => 'Last ned alle partiene';
-
-  @override
-  String get downloadResults => 'Last ned resultater';
-
-  @override
-  String get crosstable => 'Krysstabell';
-
-  @override
   String get youCanAlsoScrollOverTheBoardToMoveInTheGame => 'Du kan også skrolle over brettet for å flytte i partiet.';
-
-  @override
-  String get scrollOverComputerVariationsToPreviewThem => 'Hold muspekeren over maskinvarianter for å forhåndsvise dem.';
 
   @override
   String get analysisShapesHowTo => 'Trykk shift+klikk eller høyreklikk for å tegne sirkler og piler på brettet.';
 
   @override
-  String get primaryColorArrowsHowTo => 'Ctrl = rød, Shift = gul, Command eller Alt = blå.';
-
-  @override
   String get letOtherPlayersMessageYou => 'La andre spillere kontakte deg.';
-
-  @override
-  String get receiveForumNotifications => 'Bli varslet når nevnt i forumet';
 
   @override
   String get shareYourInsightsData => 'Del dataene dine for sjakkinnsikt';
 
   @override
-  String get withNobody => 'Med ingen';
-
-  @override
-  String get withFriends => 'Med venner';
-
-  @override
-  String get withEverybody => 'Med alle';
-
-  @override
   String get kidMode => 'Barnemodus';
-
-  @override
-  String get kidModeIsEnabled => 'Barnemodus er aktivert.';
 
   @override
   String get kidModeExplanation => 'Dette handler om sikkerhet. I barnemodus blir all kommunikasjon skrudd av. Bruk dette for å skjerme barn og skole-elever mot brukere på Internett.';
 
   @override
-  String inKidModeTheLichessLogoGetsIconX(String param) {
-    return 'I barnemodus får lichess-logoen et $param symbol, så du vet at barna dine er trygge.';
+  String inKidModeTheLishogiLogoGetsIconX(String param) {
+    return 'I barnemodus får lishogi-logoen et $param symbol, så du vet at barna dine er trygge.';
   }
-
-  @override
-  String get askYourChessTeacherAboutLiftingKidMode => 'Kontoen din er forvaltet. Be sjakklæreren din fjerne barnemodus.';
 
   @override
   String get enableKidMode => 'Skru på barnemodus';
@@ -5508,30 +4579,27 @@ class AppLocalizationsNb extends AppLocalizations {
   String get security => 'Sikkerhet';
 
   @override
-  String activeSessionsDescription(String param1, String param2) {
-    return 'Dette er en liste over enheter og apper som er logget inn på kontoen din. Hvis du oppdager mistenkelig aktivitet, må du <a href=\'$param1\'>kontrollere e-postadressen for kontogjenoppretting</a> og <a href=\'$param2\'>endre passordet ditt</a>.';
+  String alternativelyYouCanX(String param) {
+    return 'Alternatively you can $param.';
   }
-
-  @override
-  String get sessions => 'Økter';
 
   @override
   String get revokeAllSessions => 'lukke alle økter';
 
   @override
-  String get playChessEverywhere => 'Spill sjakk overalt';
+  String get features => 'Features';
+
+  @override
+  String get builtForTheLoveOfShogiNotMoney => 'Built for the love of shogi, not money';
 
   @override
   String get everybodyGetsAllFeaturesForFree => 'Alle får alle funksjoner gratis';
 
   @override
+  String get correspondenceShogi => 'Correspondence shogi';
+
+  @override
   String get viewTheSolution => 'Se løsning';
-
-  @override
-  String get noChallenges => 'Ingen utfordringer.';
-
-  @override
-  String get browserNotificationsDenied => 'Varslingsvinduer er deaktivert i nettleserinnstillingene';
 
   @override
   String xHostsY(String param1, String param2) {
@@ -5549,19 +4617,21 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get like => 'Lik';
-
-  @override
-  String get liked => 'Likt';
-
-  @override
-  String get quickPairing => 'Raskt parti';
+  String xCreatesStudyY(String param1, String param2) {
+    return '$param1 creates study $param2';
+  }
 
   @override
   String get lobby => 'Lobby';
 
   @override
+  String get presets => 'Presets';
+
+  @override
   String get anonymous => 'Anonym';
+
+  @override
+  String get anonymousUser => 'Anonymous';
 
   @override
   String yourScore(String param) {
@@ -5572,13 +4642,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get language => 'Språk';
 
   @override
-  String get allLanguages => 'Alle språk';
-
-  @override
   String get background => 'Bakgrunn';
-
-  @override
-  String get theme => 'Tema';
 
   @override
   String get light => 'Lys';
@@ -5587,52 +4651,49 @@ class AppLocalizationsNb extends AppLocalizations {
   String get dark => 'Mørk';
 
   @override
-  String get picture => 'Bilde';
+  String get systemBackground => 'System';
 
   @override
-  String get deviceTheme => 'Enhetstema';
+  String get transparent => 'Gjennomsiktig';
 
   @override
-  String get roundness => 'Avrunding';
-
-  @override
-  String get backgroundImage => 'Bakgrunnsbilde';
+  String get customTheme => 'Custom theme';
 
   @override
   String get backgroundImageUrl => 'URL for bakgrunnsbilde:';
 
   @override
-  String get imageOpacity => 'Bildets gjennomsiktighet';
+  String get backgroundColor => 'Background colour:';
 
   @override
-  String get board => 'Brett';
+  String get gridColor => 'Grid colour:';
 
   @override
-  String get size => 'Størrelse';
+  String get gridWidth => 'Grid width:';
 
   @override
-  String get opacity => 'Ugjennomsiktighet';
+  String get board => 'Board';
 
   @override
-  String get brightness => 'Lysstyrke';
+  String get grid => 'Grid';
 
   @override
-  String get contrast => 'Kontrast';
+  String get gridSlim => 'Slim';
 
   @override
-  String get hue => 'Fargetone';
+  String get gridThick => 'Thick';
 
   @override
-  String get boardReset => 'Tilbake til standardfarger';
+  String get gridVeryThick => 'Very thick';
+
+  @override
+  String get hands => 'Hands';
+
+  @override
+  String get boardTheme => 'Brett-tema';
 
   @override
   String get pieceSet => 'Brikkesett';
-
-  @override
-  String get showLess => 'Show less';
-
-  @override
-  String get showMore => 'Show more';
 
   @override
   String get embedInYourWebsite => 'Bygg inn på nettstedet ditt';
@@ -5653,19 +4714,42 @@ class AppLocalizationsNb extends AppLocalizations {
   String get usernameUnacceptable => 'Dette brukernavnet er ikke akseptabelt.';
 
   @override
-  String get playChessInStyle => 'Spill sjakk med stil';
+  String get directlySupportLishogi => 'Directly support Lishogi';
 
   @override
-  String get chessBasics => 'Grunnleggende sjakk';
+  String get shogiBasics => 'Shogi basics';
 
   @override
   String get coaches => 'Trenere';
 
   @override
-  String get invalidPgn => 'Ugyldig PGN';
+  String get invalidNotation => 'Invalid notation';
 
   @override
-  String get invalidFen => 'Ugyldig FEN';
+  String get invalidSfen => 'Invalid SFEN';
+
+  @override
+  String error_minLength(String param) {
+    return 'Må være minst $param tegn';
+  }
+
+  @override
+  String error_maxLength(String param) {
+    return 'Må være maks $param tegn';
+  }
+
+  @override
+  String error_min(String param) {
+    return 'Må være minst $param';
+  }
+
+  @override
+  String error_max(String param) {
+    return 'Må være maks $param';
+  }
+
+  @override
+  String get error_unknown => 'Ugyldig verdi';
 
   @override
   String get custom => 'Tilpasset';
@@ -5674,18 +4758,11 @@ class AppLocalizationsNb extends AppLocalizations {
   String get notifications => 'Varsler';
 
   @override
-  String notificationsX(String param1) {
-    return 'Varsler: $param1';
-  }
+  String get challenges => 'Challenges';
 
   @override
-  String perfRatingLabel(String param) {
-    return 'Rating: $param.';
-  }
-
-  @override
-  String yourRatingIsX(String param) {
-    return 'Ratingen din er $param';
+  String perfRatingX(String param) {
+    return 'Rating: $param';
   }
 
   @override
@@ -5708,9 +4785,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get resumePractice => 'Gjenoppta øving';
 
   @override
-  String get drawByFiftyMoves => 'Partiet er remis etter femtitrekksregelen.';
-
-  @override
   String get theGameIsADraw => 'Partiet er remis.';
 
   @override
@@ -5729,10 +4803,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get evaluatingYourMove => 'Vurderer trekket ditt...';
 
   @override
-  String get whiteWinsGame => 'Hvit vinner';
-
-  @override
-  String get blackWinsGame => 'Svart vinner';
+  String xWinsGame(String param) {
+    return '$param wins';
+  }
 
   @override
   String get learnFromYourMistakes => 'Lær av dine feil';
@@ -5747,15 +4820,17 @@ class AppLocalizationsNb extends AppLocalizations {
   String get next => 'Neste';
 
   @override
+  String get prev => 'Previous';
+
+  @override
   String xWasPlayed(String param) {
     return '$param ble spilt';
   }
 
   @override
-  String get findBetterMoveForWhite => 'Finn et bedre trekk for hvit';
-
-  @override
-  String get findBetterMoveForBlack => 'Finn et bedre trekk for svart';
+  String findBetterMoveForX(String param) {
+    return 'Find a better move for $param';
+  }
 
   @override
   String get resumeLearning => 'Fortsett læring';
@@ -5764,10 +4839,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get youCanDoBetter => 'Du kan gjøre det bedre';
 
   @override
-  String get tryAnotherMoveForWhite => 'Prøv et annet trekk for hvit';
-
-  @override
-  String get tryAnotherMoveForBlack => 'Prøv et annet trekk for svart';
+  String tryAnotherMoveForX(String param) {
+    return 'Try another move for $param';
+  }
 
   @override
   String get solution => 'Løsning';
@@ -5776,37 +4850,53 @@ class AppLocalizationsNb extends AppLocalizations {
   String get waitingForAnalysis => 'Venter på analyse';
 
   @override
-  String get noMistakesFoundForWhite => 'Ingen feil funnet for hvit';
+  String noMistakesFoundForX(String param) {
+    return 'No mistakes found for $param';
+  }
 
   @override
-  String get noMistakesFoundForBlack => 'Ingen feil funnet for svart';
-
-  @override
-  String get doneReviewingWhiteMistakes => 'Ferdig med gjennomgang av hvits feil';
-
-  @override
-  String get doneReviewingBlackMistakes => 'Ferdig med gjennomgang av svarts feil';
+  String doneReviewingXMistakes(String param) {
+    return 'Done reviewing $param mistakes';
+  }
 
   @override
   String get doItAgain => 'Gjenta';
 
   @override
-  String get reviewWhiteMistakes => 'Gå gjennom hvits feil';
-
-  @override
-  String get reviewBlackMistakes => 'Gå gjennom svarts feil';
+  String reviewXMistakes(String param) {
+    return 'Review $param mistakes';
+  }
 
   @override
   String get advantage => 'Fordel';
 
   @override
-  String get opening => 'Åpning';
+  String get registerToSendChallenges => 'Please register to send challenges.';
 
   @override
-  String get middlegame => 'Midtspill';
+  String youCannotChallengeX(String param) {
+    return 'You cannot challenge $param.';
+  }
 
   @override
-  String get endgame => 'Sluttspill';
+  String xDoesNotAcceptChallenges(String param) {
+    return '$param does not accept challenges.';
+  }
+
+  @override
+  String yourXRatingIsTooFarFromY(String param1, String param2) {
+    return 'Your $param1 rating is too far from $param2.';
+  }
+
+  @override
+  String cannotChallengeDueToProvisionalXRating(String param) {
+    return 'Cannot challenge due to provisional $param rating.';
+  }
+
+  @override
+  String xOnlyAcceptsChallengesFromFriends(String param) {
+    return '$param only accepts challenges from friends.';
+  }
 
   @override
   String get conditionalPremoves => 'Betingede forhåndstrekk';
@@ -5826,27 +4916,21 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String challengeX(String param) {
-    return 'Utfordre $param';
-  }
-
-  @override
-  String get showUnreadLichessMessage => 'Du har mottatt en privat melding fra Lichess.';
-
-  @override
-  String get readTheMessage => 'Les meldingen';
-
-  @override
   String get sorry => 'Beklager :(';
 
   @override
   String get weHadToTimeYouOutForAWhile => 'Vi måtte gi deg en timeout.';
 
   @override
+  String timeoutExpires(String param) {
+    return 'Timeouten utløper $param.';
+  }
+
+  @override
   String get why => 'Hvorfor?';
 
   @override
-  String get pleasantChessExperience => 'Vi forsøker å gi alle en god sjakkopplevelse.';
+  String get pleasantShogiExperience => 'We aim to provide a pleasant shogi experience for everyone.';
 
   @override
   String get goodPractice => 'For å oppnå det må vi sikre at alle spillere følger god praksis.';
@@ -5870,7 +4954,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get temporaryInconvenience => 'Vi beklager det midlertidige bryet,';
 
   @override
-  String get wishYouGreatGames => 'og håper du får gode partier på lichess.org.';
+  String get wishYouGreatGames => 'og håper du får gode partier på lishogi.org.';
 
   @override
   String get thankYouForReading => 'Takk for at du leste!';
@@ -5888,8 +4972,14 @@ class AppLocalizationsNb extends AppLocalizations {
   String get agreementNice => 'Jeg lover å alltid være høflig mot andre spillere.';
 
   @override
-  String agreementMultipleAccounts(String param) {
-    return 'Jeg godtar å ikke opprette flere kontoer (med unntak for grunnene nevnt i våre $param).';
+  String get agreementAccount => 'I agree that I will not create multiple accounts.';
+
+  @override
+  String get agreementPolicy => 'Jeg lover å respektere alle Lishogi\' retningslinjer.';
+
+  @override
+  String agreeWithX(String param) {
+    return 'I agree with: $param';
   }
 
   @override
@@ -5899,37 +4989,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get edit => 'Rediger';
 
   @override
-  String get ultraBullet => 'UltraBullet';
+  String get veryFastShogi => 'Very fast shogi';
 
   @override
-  String get bullet => 'Bullet';
-
-  @override
-  String get blitz => 'Blitz';
-
-  @override
-  String get rapid => 'Hurtigsjakk';
-
-  @override
-  String get classical => 'Klassisk';
-
-  @override
-  String get ultraBulletDesc => 'Superraske partier: under 30 sekunder';
-
-  @override
-  String get bulletDesc => 'Veldig raske partier: under 3 minutter';
-
-  @override
-  String get blitzDesc => 'Raske partier: 3 til 8 minutter';
-
-  @override
-  String get rapidDesc => 'Hurtige partier: 8 til 25 minutter';
-
-  @override
-  String get classicalDesc => 'Klassiske partier: 25 minutter eller mer';
-
-  @override
-  String get correspondenceDesc => 'Fjernsjakkpartier: ett eller flere døgn pr. trekk';
+  String get fastShogi => 'Fast shogi';
 
   @override
   String get puzzleDesc => 'Sjakktaktikktrener';
@@ -5962,17 +5025,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get tryTheContactPage => 'prøv kontaktsiden';
 
   @override
-  String makeSureToRead(String param1) {
-    return 'Pass på å lese $param1';
-  }
-
-  @override
-  String get theForumEtiquette => 'forumetiketten';
-
-  @override
-  String get pleaseBeNiceInTheForum => 'Hold en god tone i forumet.';
-
-  @override
   String get thisTopicIsArchived => 'Dette emnet er arkivert og kan ikke lenger besvares.';
 
   @override
@@ -5995,304 +5047,1283 @@ class AppLocalizationsNb extends AppLocalizations {
   String get unsubscribe => 'Avslutt abonnement';
 
   @override
-  String mentionedYouInX(String param1) {
-    return 'nevnte deg i «$param1».';
+  String get notationSystem => 'Notation';
+
+  @override
+  String get invadingPieces => 'Invading pieces';
+
+  @override
+  String get enteringKing => 'Entering king';
+
+  @override
+  String get totalImpasseValue => 'Total value';
+
+  @override
+  String get postGameStudy => 'Post-game study';
+
+  @override
+  String get postGameStudies => 'Post-game studies';
+
+  @override
+  String get postGameStudyExplanation => 'Post-game studies are listed in their own category and allow directly offering rematch or seeking a new game.';
+
+  @override
+  String get postGameStudiesOfGame => 'Post-game studies of this game';
+
+  @override
+  String get studyWithOpponent => 'Study with opponent';
+
+  @override
+  String get studyOfPlayers => 'Study of players';
+
+  @override
+  String get studyWith => 'Study with:';
+
+  @override
+  String get optional => 'Optional';
+
+  @override
+  String get standardStudy => 'Standard study';
+
+  @override
+  String welcomeToX(String param) {
+    return 'Welcome to $param!';
+  }
+
+  @override
+  String get hangOn => 'Hang on!';
+
+  @override
+  String gameInProgressWithX(String param) {
+    return 'You have a game in progress with $param.';
+  }
+
+  @override
+  String get or => 'or';
+
+  @override
+  String get gameInProgressDescription => 'You can\'t start a new game until this one is finished.';
+
+  @override
+  String get challengeDeclined => 'Challenge declined';
+
+  @override
+  String get challengeAccepted => 'Challenge accepted';
+
+  @override
+  String get challengeCanceled => 'Challenge canceled';
+
+  @override
+  String get challengeCorrespondenceDescription => 'Correspondence challenges stay active, even when you leave this page.';
+
+  @override
+  String get openChallenge => 'Open challenge';
+
+  @override
+  String get challengeDescription => 'Join the challenge or watch the game';
+
+  @override
+  String challengeFromX(String param) {
+    return 'Challenge from $param';
+  }
+
+  @override
+  String xChallengesY(String param1, String param2) {
+    return '$param1 challenges $param2';
+  }
+
+  @override
+  String pressXtoFocus(String param) {
+    return 'Press $param to focus';
+  }
+
+  @override
+  String pressXtoSubmit(String param) {
+    return 'Press $param to submit';
+  }
+
+  @override
+  String get clickGame => 'Click to replay, analyse, and discuss the game!';
+
+  @override
+  String get analyse => 'Analyse';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get preview => 'Preview';
+
+  @override
+  String get variantNotSupported => 'Variant not supported';
+
+  @override
+  String get readyToPlay => 'Ready to play';
+
+  @override
+  String get generalShogiDiscussionForum => 'General Shogi Discussion';
+
+  @override
+  String get gameAnalysisForum => 'Game Analysis';
+
+  @override
+  String get lishogiFeedbackForum => 'Lishogi Feedback';
+
+  @override
+  String get offTopicDiscussionForum => 'Off-Topic Discussion';
+
+  @override
+  String get kickPlayer => 'Kick player';
+
+  @override
+  String get managePlayers => 'Manage players';
+
+  @override
+  String get notReversible => 'Not reversible';
+
+  @override
+  String get shareMainlineUrl => 'Share mainline URL';
+
+  @override
+  String get tourCreated => 'Created';
+
+  @override
+  String get tourRecent => 'Recently played';
+
+  @override
+  String get tourFormat => 'Format';
+
+  @override
+  String get tourUpcoming => 'Upcoming';
+
+  @override
+  String get bestResults => 'Best results';
+
+  @override
+  String get stats => 'Stats';
+
+  @override
+  String get dateStartedNewest => 'Date started (newest)';
+
+  @override
+  String get timeAlmostUp => 'Time is almost up!';
+
+  @override
+  String gameAgainstX(String param) {
+    return 'Game vs $param';
+  }
+
+  @override
+  String get pageReload => 'Page needs to be reloaded';
+
+  @override
+  String get acceptPlayersStartSimul => 'Once you\'ve accepted two or more players, you can start the simul.';
+
+  @override
+  String get acceptRandomCandidate => 'Accept random candidate';
+
+  @override
+  String get simulIsFull => 'Full';
+
+  @override
+  String get exploreSiteAndHaveFun => 'Explore the site and have fun :)';
+
+  @override
+  String get hakoiriMusumeExplanation => 'Help the king escape through the bottom opening of the board by sliding the pieces.';
+
+  @override
+  String get startDate => 'Start date';
+
+  @override
+  String get endDate => 'End date';
+
+  @override
+  String xJoinedTheGame(String param) {
+    return '$param joined the game';
+  }
+
+  @override
+  String get connectingToTheGame => 'Connecting to the game';
+
+  @override
+  String bestMoveWasX(String param) {
+    return 'Best move was $param';
+  }
+
+  @override
+  String get mateCreatedDescription => 'Checkmate is now unavoidable';
+
+  @override
+  String get mateDelayedDescription => 'Not the best checkmate sequence';
+
+  @override
+  String get mateLostDescription => 'Lost forced checkmate sequence';
+
+  @override
+  String get dotSymbol => '.';
+
+  @override
+  String get colonSymbol => ':';
+
+  @override
+  String get tournamentCandidates => 'Tournament candidates';
+
+  @override
+  String get kickedAndDeniedPlayers => 'Kicked and denied players';
+
+  @override
+  String get noPlayersJoinedYet => 'No players joined yet';
+
+  @override
+  String get tourClosed => 'Closed';
+
+  @override
+  String get proMode => 'Professional mode';
+
+  @override
+  String get proModeDescription => 'Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed';
+
+  @override
+  String get icon => 'Icon';
+
+  @override
+  String get online => 'Online';
+
+  @override
+  String get offline => 'Offline';
+
+  @override
+  String get ranks => 'Ranks';
+
+  @override
+  String get youRankedUp => 'You ranked up!';
+
+  @override
+  String get ranksAfterStable => 'Ranks are awarded only after stable rating is reached.';
+
+  @override
+  String get oneUrlPerLine => 'One URL per line.';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translationUnavailable => 'Translation unavailable';
+
+  @override
+  String get newPlayerIntro => 'Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.';
+
+  @override
+  String get newPlayerRegisterCta => 'Create an account to unlock all features';
+
+  @override
+  String get newPlayerPreferences => 'Customize the look and feel of the site - piece sets, boards, notation, sounds and more.';
+
+  @override
+  String get newPlayerLearn => 'Learn how each piece moves, understand the basic rules, and practice with guided lessons.';
+
+  @override
+  String get newPlayerPlayPeople => 'Play rated or casual games against other players, or challenge your friends.';
+
+  @override
+  String get newPlayerPlayAi => 'Practice against the computer and choose a difficulty that matches your level.';
+
+  @override
+  String get newPlayerTournaments => 'Play in shogi tournaments against other players or organize your own tournaments.';
+
+  @override
+  String get newPlayerPuzzles => 'Improve your skills by solving shogi puzzles.';
+
+  @override
+  String get newPlayerStudies => 'Studies and lessons created by the community - or create and share your own.';
+
+  @override
+  String get allLanguages => 'All languages';
+
+  @override
+  String get begForDonations => 'Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.';
+
+  @override
+  String get chooseFileOrDrag => 'Choose a file or drag it here';
+
+  @override
+  String get profilePicture => 'Picture';
+
+  @override
+  String get documentation => 'Documentation';
+
+  @override
+  String get lishogiUsername => 'Lishogi username';
+
+  @override
+  String get nothingHere => 'Nothing here, yet.';
+
+  @override
+  String mentionedYouInX(String param) {
+    return 'mentioned you in « $param ».';
   }
 
   @override
   String xMentionedYouInY(String param1, String param2) {
-    return '$param1 nevnte deg i «$param2».';
+    return '$param1 mentioned you in « $param2 ».';
   }
 
   @override
-  String invitedYouToX(String param1) {
-    return 'inviterte deg til «$param1».';
+  String invitedYouToX(String param) {
+    return 'invited you to « $param ».';
   }
 
   @override
   String xInvitedYouToY(String param1, String param2) {
-    return '$param1 inviterte deg til «$param2».';
+    return '$param1 invited you to « $param2 ».';
   }
 
   @override
-  String get youAreNowPartOfTeam => 'Du er nå med på laget.';
+  String get youAreNowPartOfTeam => 'You are now part of the team.';
 
   @override
-  String youHaveJoinedTeamX(String param1) {
-    return 'Du har blitt med i «$param1».';
+  String youHaveJoinedTeamX(String param) {
+    return 'You have joined « $param ».';
   }
 
   @override
-  String get congratsYouWon => 'Gratulerer, du vant!';
+  String get tournamentComingUp => 'Tournament you signed up for is coming up';
 
   @override
-  String gameVsX(String param1) {
-    return 'Parti mot $param1';
+  String get doNotForget => 'Do not forget!';
+
+  @override
+  String adjournedGameWithX(String param) {
+    return 'Adjourned game with $param';
   }
 
   @override
-  String resVsX(String param1, String param2) {
-    return '$param1 mot $param2';
+  String get lostAgainstCheater => 'You lost to a cheater';
+
+  @override
+  String refundXPointsPerfY(String param1, String param2) {
+    return 'Refund: $param1 $param2 rating points.';
   }
 
   @override
-  String get lostAgainstTOSViolator => 'Du tapte ratingpoeng mot noen som brøt vilkårene våre';
+  String get noNotifications => 'No notifications.';
 
   @override
-  String refundXpointsTimeControlY(String param1, String param2) {
-    return 'Refusjon: $param1 ratingpoeng i $param2.';
+  String get browserNoNotificationPopups => 'Browser does not support notification popups';
+
+  @override
+  String get notificationPopupsDisabled => 'Notification popups disabled by browser setting';
+
+  @override
+  String get failedToLoadNotifications => 'Failed to load notifications';
+
+  @override
+  String get failedToClearNotifications => 'Failed to clear notifications';
+
+  @override
+  String get failedToLoadChallenges => 'Failed to load challenges';
+
+  @override
+  String get failedToDeclineChallenge => 'Failed to decline the challenge';
+
+  @override
+  String get failedToCancelChallenge => 'Failed to cancel the challenge';
+
+  @override
+  String get failedToUpdateSubscription => 'Failed to update the subscription';
+
+  @override
+  String get failedToSaveCategories => 'Failed to save categories';
+
+  @override
+  String get imageStillUploading => 'The image is still uploading, please wait before saving.';
+
+  @override
+  String get copyUrl => 'Copy URL';
+
+  @override
+  String get orInviteLishogiUser => 'Or invite a Lishogi user';
+
+  @override
+  String get website => 'Website';
+
+  @override
+  String get dragToResize => 'Drag to resize';
+
+  @override
+  String get noPlayerFound => 'No player found';
+
+  @override
+  String get failure => 'Failure';
+
+  @override
+  String get counters => 'Counters';
+
+  @override
+  String get highlights => 'Highlights';
+
+  @override
+  String get aboutHeading => 'About';
+
+  @override
+  String get navigation => 'Navigation';
+
+  @override
+  String get enableBlindMode => 'Accessibility: Enable blind mode';
+
+  @override
+  String get disableBlindMode => 'Accessibility: Disable blind mode';
+
+  @override
+  String get reportSpamOrOffensiveLanguage => 'Report spam or offensive language';
+
+  @override
+  String get userNotFound => 'User not found';
+
+  @override
+  String get poorConnection => 'Poor connection';
+
+  @override
+  String get decentConnection => 'Decent connection';
+
+  @override
+  String get goodConnection => 'Good connection';
+
+  @override
+  String get excellentConnection => 'Excellent connection';
+
+  @override
+  String xChampion(String param) {
+    return '$param Champion!';
   }
 
   @override
-  String get timeAlmostUp => 'Tiden er nesten ute!';
+  String xTopTwo(String param) {
+    return '$param Top 2!';
+  }
 
   @override
-  String get clickToRevealEmailAddress => '[Klikk for å vise e-postadresse]';
+  String xTopThree(String param) {
+    return '$param Top 3 player!';
+  }
 
   @override
-  String get download => 'Last ned';
+  String xTopTen(String param) {
+    return '$param Top 10 player!';
+  }
 
   @override
-  String get coachManager => 'Innstillinger for trenere';
+  String congratulationsRatingThreshold(String param) {
+    return 'Congratulations for breaking the $param rating threshold!';
+  }
 
   @override
-  String get streamerManager => 'Innstillinger for strømmere';
+  String get titleVerificationReason => 'To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.';
 
   @override
-  String get cancelTournament => 'Avlys turneringen';
+  String titleVerificationContact(String param) {
+    return 'Please contact us by email at $param. You can also contact a moderator on lishogi.org.';
+  }
 
   @override
-  String get tournDescription => 'Turneringsbeskrivelse';
+  String get gotItThanks => 'Got it, thanks!';
 
   @override
-  String get tournDescriptionHelp => 'Noe du vil si til deltakerne? Vær kortfattet. Markdown-lenker kan brukes: [name](https://url)';
+  String get noOfficialTitle => 'I don\'t have an official title';
 
   @override
-  String get ratedFormHelp => 'Partiene er ratet\nog påvirker spillernes rating';
+  String get closedAccount => 'CLOSED';
 
   @override
-  String get onlyMembersOfTeam => 'Kun lagmedlemmer';
+  String get emailUsage => 'We will only use it for your account, such as signup confirmation, login links and password reset.';
 
   @override
-  String get noRestriction => 'Ingen begrensning';
+  String get magicLinkExplanation => 'We will send you an email containing a link to log you in.';
 
   @override
-  String get minimumRatedGames => 'Minimum ratede partier';
+  String almostThereX(String param1, String param2) {
+    return 'Almost there, $param1! Now check your email ($param2) for signup confirmation.';
+  }
 
   @override
-  String get minimumAccountAge => 'Minste kontoalder';
+  String get clickHereForHelp => 'Click here for help';
 
   @override
-  String get titledPlayersBypassRestriction => 'Spillere med sjakktittel er unntatt fra dette kravet.';
+  String get torExitNode => 'Tor exit node';
+
+  @override
+  String get oops => 'Oops';
+
+  @override
+  String get torCannotSignup => 'Sorry, you can\'t sign up to Lishogi through Tor!';
+
+  @override
+  String get torPlayAnonymously => 'You can play, train and use almost all Lishogi features as an anonymous user.';
+
+  @override
+  String get notReceivingIt => 'Not receiving it?';
+
+  @override
+  String get makeSureEmailIsCorrect => 'Make sure your email address is correct:';
+
+  @override
+  String get changeIt => 'Change it';
+
+  @override
+  String get waitUpToFiveMinutes => 'Wait up to 5 minutes.';
+
+  @override
+  String get emailMayTakeAWhile => 'Depending on your email provider, it can take a while to arrive.';
+
+  @override
+  String get stillNotGettingIt => 'Still not getting it?';
+
+  @override
+  String get didYouMakeSureEmailIsCorrect => 'Did you make sure your email address is correct?';
+
+  @override
+  String get didYouWaitFiveMinutes => 'Did you wait 5 minutes?';
+
+  @override
+  String ifSoX(String param) {
+    return 'If so, $param.';
+  }
+
+  @override
+  String get proceedToHelpPage => 'proceed to this page to solve the issue';
+
+  @override
+  String get mustAgreeToPolicies => 'You must agree to the Lishogi policies listed below:';
+
+  @override
+  String get newPasswordsDontMatch => 'The new passwords don\'t match';
+
+  @override
+  String get signupFailed => 'Sign up failed. Please try again.';
+
+  @override
+  String get waitFewSecondsAndTryAgain => 'Please wait a few seconds and try again.';
+
+  @override
+  String get formExpired => 'This form has expired. Please try again.';
+
+  @override
+  String get linkInvalidOrExpired => 'This link is invalid or has expired. Please request a new one.';
+
+  @override
+  String get linkInvalidOrOtherAccount => 'This link is no longer valid, or is for a different account.';
+
+  @override
+  String get usernameAlreadyChanged => 'You have already changed your username';
+
+  @override
+  String get pleaseWaitBeforeTryingAgain => 'Please wait some time before trying again.';
+
+  @override
+  String errorOccurredX(String param) {
+    return 'Error occurred - $param';
+  }
+
+  @override
+  String get reopenYourAccount => 'Reopen your account';
+
+  @override
+  String get reopenAccountIntro => 'If you closed your account, but have since changed your mind, you can reopen it here.';
+
+  @override
+  String get reopenAccountConditions => 'You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.';
+
+  @override
+  String get reopenAccountCaptcha => 'Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.';
+
+  @override
+  String get emailOfTheAccount => 'Email address associated with the account';
+
+  @override
+  String get noAccountWithUsername => 'No account found with this username.';
+
+  @override
+  String get accountAlreadyActive => 'This account is already active.';
+
+  @override
+  String loggedInDevicesX(String param1, String param2) {
+    return 'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to $param1 and $param2.';
+  }
+
+  @override
+  String get checkYourRecoveryEmail => 'check your recovery email address';
+
+  @override
+  String get changeYourPassword => 'change your password';
+
+  @override
+  String get currentSession => 'CURRENT';
+
+  @override
+  String thirdPartyAppPermissionsX(String param) {
+    return 'Third party application with permissions: $param';
+  }
+
+  @override
+  String get thirdPartyAppPublicData => 'Third party application using only public data.';
+
+  @override
+  String lastUsedX(String param) {
+    return 'Last used $param';
+  }
+
+  @override
+  String get revoke => 'Revoke';
+
+  @override
+  String get failedToRevokeAccess => 'Failed to revoke access';
+
+  @override
+  String get emailConfirmHelp => 'Help with email confirmation';
+
+  @override
+  String get didNotReceiveConfirmation => 'You signed up, but didn\'t receive your confirmation email?';
+
+  @override
+  String get whatUsernameDidYouCreate => 'What username did you create?';
+
+  @override
+  String noUserByNameX(String param) {
+    return 'We couldn\'t find any user by this name: $param.';
+  }
+
+  @override
+  String youCanUseItToX(String param) {
+    return 'You can use it to $param.';
+  }
+
+  @override
+  String get createNewAccount => 'create a new account';
+
+  @override
+  String emailSentToX(String param) {
+    return 'We have sent an email to $param.';
+  }
+
+  @override
+  String get emailTakesTime => 'It can take some time to arrive.';
+
+  @override
+  String get waitTenMinutes => 'Wait 10 minutes and refresh your email inbox.';
+
+  @override
+  String get checkSpamFolder => 'Also check your spam folder, it might end up there. If so, mark it as NOT spam.';
+
+  @override
+  String get sendUsThisEmail => 'If everything else fails, then send us this email:';
+
+  @override
+  String copyAndSendToX(String param) {
+    return 'Copy and paste the above text and send it to $param';
+  }
+
+  @override
+  String get weWillComeBackToYou => 'We will come back to you shortly to help you complete your signup.';
+
+  @override
+  String userXIsConfirmed(String param) {
+    return 'The user $param is successfully confirmed.';
+  }
+
+  @override
+  String youCanX(String param) {
+    return 'You can $param.';
+  }
+
+  @override
+  String loginRightNowAsX(String param) {
+    return 'login right now as $param';
+  }
+
+  @override
+  String get noConfirmationNeeded => 'You do not need a confirmation email.';
+
+  @override
+  String accountXIsClosed(String param) {
+    return 'The account $param is closed.';
+  }
+
+  @override
+  String accountXHasNoEmail(String param) {
+    return 'The account $param doesn\'t have an email.';
+  }
+
+  @override
+  String visitTheX(String param) {
+    return 'Visit the $param.';
+  }
+
+  @override
+  String get contactPage => 'contact page';
+
+  @override
+  String youOrXTooManyGames(String param) {
+    return 'You or $param have too many ongoing games.';
+  }
+
+  @override
+  String alreadyPlayingX(String param) {
+    return 'You are already playing $param';
+  }
+
+  @override
+  String get failedToCreateRematch => 'Sorry, couldn\'t create the rematch.';
+
+  @override
+  String get thereIsAGameInProgress => 'There is a game in progress!';
+
+  @override
+  String get accessDenied => '403 - Access denied!';
+
+  @override
+  String get notAuthorizedToAccessPage => 'You tried to visit a page you\'re not authorized to access.';
+
+  @override
+  String get simultaneousExhibition => 'Simultaneous exhibition';
+
+  @override
+  String get simulLabel => 'SIMUL';
+
+  @override
+  String nbWinsShort(String param) {
+    return '$param W';
+  }
+
+  @override
+  String nbDrawsShort(String param) {
+    return '$param D';
+  }
+
+  @override
+  String nbLossesShort(String param) {
+    return '$param L';
+  }
+
+  @override
+  String nbOngoingShort(String param) {
+    return '$param ongoing';
+  }
+
+  @override
+  String get aboutSimulImageAlt => 'Simul IRL with Bobby Fischer';
+
+  @override
+  String get postEdited => 'edited';
+
+  @override
+  String get deleteTopic => 'Delete topic';
+
+  @override
+  String get deleteTopicConfirm => 'Delete the whole topic with all its replies?';
+
+  @override
+  String get postErased => 'erased';
+
+  @override
+  String xReactedWithY(String param1, String param2) {
+    return '$param1 reacted with $param2';
+  }
+
+  @override
+  String get cannotPostToCategory => 'You cannot post to this category';
+
+  @override
+  String postLengthXToY(String param1, String param2) {
+    return 'A post must have between $param1 and $param2 characters.';
+  }
+
+  @override
+  String get postNoLongerExists => 'Post no longer exists.';
+
+  @override
+  String get notAuthorizedToEditPost => 'You are not authorized to modify this post.';
+
+  @override
+  String get postCannotBeEdited => 'Post can no longer be edited';
+
+  @override
+  String get editWasNotSaved => 'Your edit was not saved:';
+
+  @override
+  String get tooManyRequests => 'Too many requests. Try again later.';
+
+  @override
+  String get failedToDeletePost => 'Failed to delete the post';
+
+  @override
+  String get failedToReact => 'Failed to send forum post reaction';
+
+  @override
+  String get importFailed => 'The game could not be imported, please try again later.';
+
+  @override
+  String get tooManyImports => 'Too many games imported, please try again later.';
+
+  @override
+  String get invalidClock => 'Invalid clock';
+
+  @override
+  String get variantTimeControlUnavailable => 'Can\'t play that time control with this variant';
+
+  @override
+  String get noRatedUnlimited => 'Can\'t create rated unlimited in lobby';
+
+  @override
+  String get invalidHandicap => 'Invalid handicap';
+
+  @override
+  String get chooseColorForHandicap => 'Choose a colour for a handicap game';
+
+  @override
+  String get invalidCharacters => 'Invalid characters';
+
+  @override
+  String get mustNotContainLishogi => 'Must not contain \"lishogi\"';
+
+  @override
+  String get atLeastOneVariant => 'At least one variant';
+
+  @override
+  String get customPositionOneVariant => 'Custom position allowed only with one variant';
+
+  @override
+  String get customPositionInvalid => 'Custom position is not valid';
+
+  @override
+  String get tooManySimuls => 'Too many simuls created, please try again later.';
+
+  @override
+  String get dateMustBeInFuture => 'The date must be set in the future';
+
+  @override
+  String get tooManyTournaments => 'Too many tournaments created, please try again later.';
+
+  @override
+  String get newTeamBattle => 'New Team Battle';
+
+  @override
+  String get entryConditions => 'Entry conditions';
+
+  @override
+  String get askToJoinHelp => 'Players can only join after you approve their request';
+
+  @override
+  String get maxPlayers => 'Max players allowed to join';
+
+  @override
+  String get maxPlayersHelp => 'Cannot be higher than format default';
+
+  @override
+  String get minimumRatedGames => 'Minimum rated games';
 
   @override
   String get minimumRating => 'Minimum rating';
 
   @override
-  String get maximumWeeklyRating => 'Maksimum ukerating';
+  String get maximumWeeklyRating => 'Maximum weekly rating';
 
   @override
-  String positionInputHelp(String param) {
-    return 'Lim inn gyldig FEN for å begynne hvert parti fra gitt stilling.\nDet fungerer bare for standardpartier, ikke for varianter.\nDu kan bruke $param for å generere en FEN-stilling, som du limer inn her.\nLa feltet stå tomt for å begynne partiene fra den normale utgangsstillingen.';
+  String get ratedTournamentHelp => 'Games are rated and impact players ratings';
+
+  @override
+  String get tournamentChatHelp => 'Let players discuss in a chat room';
+
+  @override
+  String get positionHelp => 'Paste a valid SFEN to start every game from a given position.';
+
+  @override
+  String positionHelpEditorX(String param) {
+    return 'You can use the $param to generate a SFEN position, then paste it here.';
   }
 
   @override
-  String get cancelSimul => 'Avbryt simultanen';
+  String get positionHelpEditorLink => 'board editor';
 
   @override
-  String get simulHostcolor => 'Vertsfarge for hvert parti';
+  String get positionHelpEmpty => 'Leave empty to start games from the normal initial position.';
 
   @override
-  String get estimatedStart => 'Forventet starttidspunkt';
+  String get leaveEmptyToStartNow => 'Leave empty to start now';
 
   @override
-  String simulFeatured(String param) {
-    return 'Vis på $param';
+  String get tournamentDescriptionHelp => 'Anything special you want to tell the participants? Try to keep it short.';
+
+  @override
+  String get cannotReceiveChallenges => 'You cannot receive challenges from all users';
+
+  @override
+  String get notOrganizedByLishogi => 'This tournament is NOT organized by Lishogi.';
+
+  @override
+  String get notResponsibleForPrizes => 'If it has prizes, Lishogi is NOT responsible for paying them.';
+
+  @override
+  String get tourFinishInFuture => 'Finish date needs to be in the future';
+
+  @override
+  String get tourVariantLocked => 'Can\'t change variant after players have joined';
+
+  @override
+  String get tourClockLocked => 'Can\'t change clock control after players have joined';
+
+  @override
+  String get tourRatedLocked => 'Can\'t change rated mode after players have joined';
+
+  @override
+  String get tourProModeLocked => 'Can\'t change to professional mode after players have joined';
+
+  @override
+  String get tourFormatLocked => 'Can\'t change format after tournament is created';
+
+  @override
+  String get tourCandidatesLocked => 'Can\'t change tournament from \'candidates only\' to open, if candidates list is not empty';
+
+  @override
+  String get tourDurationLocked => 'Can\'t change tournament duration after tournament ends';
+
+  @override
+  String get tourInvalidPosition => 'Invalid starting position';
+
+  @override
+  String get tourInvalidDuration => 'Provide valid duration';
+
+  @override
+  String get tourEndTooEarly => 'End date needs to come at least 20 minutes after start date';
+
+  @override
+  String get tourCannotBeRated => 'Games with this time control cannot be rated';
+
+  @override
+  String get tourNoArenaCorrespondence => 'Cannot have correspondence in arena format';
+
+  @override
+  String get tourDurationTooShort => 'Increase tournament duration, or decrease game clock';
+
+  @override
+  String get tourDurationTooLong => 'Reduce tournament duration';
+
+  @override
+  String get tourTeamBattleArenaOnly => 'Team battle supports only arena format';
+
+  @override
+  String get tourTeamBattleNoCandidates => 'Team battle doesn\'t support candidates only option';
+
+  @override
+  String get tourInvalidMaxPlayers => 'Invalid max players - limit must be less than format default (faq) and greater than 1';
+
+  @override
+  String get tourInvalidRatings => 'Invalid ratings';
+
+  @override
+  String xTournamentStats(String param) {
+    return '$param tournament stats';
   }
 
   @override
-  String simulFeaturedHelp(String param) {
-    return 'Vis simultanen din til alle på $param. Skru av for private simultaner.';
+  String get rankAvgExplanation => 'The rank avg is a percentage of your ranking. Lower is better.';
+
+  @override
+  String get rankAvgExample => 'For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.';
+
+  @override
+  String averagesAreX(String param) {
+    return 'All averages on this page are $param.';
   }
 
   @override
-  String get simulDescription => 'Beskrivelse av simultanen';
+  String get medians => 'medians';
 
   @override
-  String get simulDescriptionHelp => 'Er det noe du vil si til deltakerne?';
+  String get pointsAvg => 'Points avg';
 
   @override
-  String youCanFormatTextUsing(String param) {
-    return 'Du kan formatere tekst med $param.';
+  String get pointsSum => 'Points sum';
+
+  @override
+  String get rankAvg => 'Rank avg';
+
+  @override
+  String get totalRow => 'Total';
+
+  @override
+  String xHasNotCreatedTournaments(String param) {
+    return '$param hasn\'t created any tournament yet!';
   }
 
   @override
-  String get embedsAvailable => 'Lim inn en URL til et parti eller et kapittel i en studie for å bygge det inn.';
-
-  @override
-  String get inYourLocalTimezone => 'I tidssonen din';
-
-  @override
-  String get tournChat => 'Turneringssamtale';
-
-  @override
-  String get noChat => 'Ingen samtale';
-
-  @override
-  String get onlyTeamLeaders => 'Bare lagledere';
-
-  @override
-  String get onlyTeamMembers => 'Bare lagmedlemmer';
-
-  @override
-  String get moveListNavigation => 'Navigasjon i trekklisten';
-
-  @override
-  String get mouseTricks => 'Musetriks';
-
-  @override
-  String get toggleLocalAnalysis => 'Skru av eller på lokal maskinanalyse';
-
-  @override
-  String get toggleAllAnalysis => 'Skru av eller på all maskinanalyse';
-
-  @override
-  String get playComputerMove => 'Spill det beste maskintrekket';
-
-  @override
-  String get analysisOptions => 'Analysevalg';
-
-  @override
-  String get focusChat => 'Fokus på samtale';
-
-  @override
-  String get showHelpDialog => 'Vis denne hjelpedialogen';
-
-  @override
-  String get reopenYourAccount => 'Gjenopprett kontoen din';
-
-  @override
-  String get reopenYourAccountDescription => 'Hvis du angrer på at du har avsluttet kontoen din, kan du gjenopprette den.';
-
-  @override
-  String get emailAssociatedToaccount => 'E-postadresse tilknyttet kontoen';
-
-  @override
-  String get sentEmailWithLink => 'Vi har sendt deg en e-post med en lenke.';
-
-  @override
-  String get tournamentEntryCode => 'Turneringsadgangskode';
-
-  @override
-  String get hangOn => 'Vent litt!';
-
-  @override
-  String gameInProgress(String param) {
-    return 'Du har et parti på gang med $param.';
+  String xHasNotPlayedTournaments(String param) {
+    return '$param hasn\'t played in any tournament yet!';
   }
 
   @override
-  String get abortTheGame => 'Avbryt partiet';
-
-  @override
-  String get resignTheGame => 'Gi opp partiet';
-
-  @override
-  String get youCantStartNewGame => 'Du kan ikke starte et nytt parti mens det er ditt trekk.';
-
-  @override
-  String get since => 'Fra';
-
-  @override
-  String get until => 'Til';
-
-  @override
-  String get lichessDbExplanation => 'Ratede partier spilt hos Lichess';
-
-  @override
-  String get switchSides => 'Skift side';
-
-  @override
-  String get closingAccountWithdrawAppeal => 'Klagen din blir trukket hvis du stenger kontoen din';
-
-  @override
-  String get ourEventTips => 'Tips for arrangementer';
-
-  @override
-  String get instructions => 'Instruksjoner';
-
-  @override
-  String get showMeEverything => 'Vis meg alt';
-
-  @override
-  String get lichessPatronInfo => 'Lichess er en veldedig organisasjon og helt fri programvare med åpen kildekode. Vi er avhengige av donasjoner fra brukerne for å dekke driftskostnader, utvikling og innhold. Uten det gavmilde fellesskapet vårt ville vi ikke kunnet holde nettstedet i gang. Takk for at du er med!';
-
-  @override
-  String get nothingToSeeHere => 'Ingenting her for nå.';
-
-  @override
-  String get stats => 'Statistikk';
-
-  @override
-  String get accessibility => 'Tilgjengelighet';
-
-  @override
-  String get enableBlindMode => 'Aktiver blindemodus';
-
-  @override
-  String get disableBlindMode => 'Deaktiver blindemodus';
-
-  @override
-  String get copyToClipboard => 'Kopier til utklippstavlen';
-
-  @override
-  String get online => 'pålogget';
-
-  @override
-  String get offline => 'frakoblet';
-
-  @override
-  String get search => 'Søk';
-
-  @override
-  String get clearSearch => 'Tøm søk';
-
-  @override
-  String searchInX(String param) {
-    return 'Søk i «$param»';
+  String xHasNotJoinedTournaments(String param) {
+    return '$param hasn\'t joined any tournament yet!';
   }
 
   @override
-  String thereAreNoResultsForX(String param) {
-    return 'Ingen resultater for «$param»';
+  String xUpcomingTournaments(String param) {
+    return '$param upcoming tournaments';
   }
 
   @override
-  String get tags => 'Merkelapper';
+  String gameWithXIsOver(String param) {
+    return 'Your game with $param is over.';
+  }
 
   @override
-  String get enPassant => 'En passant';
+  String xPlayedAMove(String param) {
+    return '$param played a move';
+  }
 
   @override
-  String get settings => 'Innstillinger';
+  String get takebackOffer => 'Takeback offer';
 
   @override
-  String get verifyingYourDevice => 'Kontrollerer enheten din...';
+  String xProposesTakeback(String param) {
+    return '$param proposes a takeback';
+  }
 
   @override
-  String get chessOpenings => 'Sjakkåpninger';
+  String get drawOffer => 'Draw offer';
 
   @override
-  String get boards => 'Brett';
+  String aboutToLoseOnTimeAgainstX(String param) {
+    return 'You are about to lose on time against $param';
+  }
 
   @override
-  String get write => 'Skriv';
+  String xChallengesYou(String param) {
+    return '$param challenges you!';
+  }
 
   @override
-  String get preview => 'Forhåndsvisning';
+  String xAcceptsYourChallenge(String param) {
+    return '$param accepts your challenge!';
+  }
 
   @override
-  String get done => 'Ferdig';
+  String get navigateMoveTree => 'Navigate the move tree';
+
+  @override
+  String get analysisOptions => 'Analysis options';
+
+  @override
+  String get toggleLocalAnalysis => 'Toggle local computer analysis';
+
+  @override
+  String get toggleAllAnalysis => 'Toggle all computer analysis';
+
+  @override
+  String get computerArrows => 'Computer arrows';
+
+  @override
+  String get playComputerBestMove => 'Play computer best move';
+
+  @override
+  String get focusChat => 'Focus chat';
+
+  @override
+  String get showHelpDialog => 'Show this help dialog';
+
+  @override
+  String get studyActions => 'Study actions';
+
+  @override
+  String get mouseTricks => 'Mouse tricks';
+
+  @override
+  String cannotImportNotationX(String param) {
+    return 'Cannot import notation - $param';
+  }
+
+  @override
+  String get failedToSavePremoves => 'Failed to save conditional premoves. Reload the page to check the saved ones.';
+
+  @override
+  String get moveAnnotation => 'Move annotation';
+
+  @override
+  String get noEngineSupported => 'No engine supported';
+
+  @override
+  String get cannotAnalysePosition => 'Cannot analyse this position';
+
+  @override
+  String get cloud => 'Cloud';
+
+  @override
+  String fileSizeLimitX(String param) {
+    return 'File size must not exceed ${param}MB.';
+  }
+
+  @override
+  String get onlyJpgAndPng => 'Only JPG and PNG images are allowed.';
+
+  @override
+  String get uploadFailed => 'Upload failed. Please try again.';
+
+  @override
+  String get uploading => 'Uploading…';
+
+  @override
+  String uploadHintX(String param) {
+    return 'JPG, PNG; Max ${param}MB';
+  }
+
+  @override
+  String get uploadCoverImage => 'Upload cover image';
+
+  @override
+  String get coverImagePreview => 'Cover image preview';
+
+  @override
+  String get removeImage => 'Remove image';
+
+  @override
+  String unknownCommandX(String param) {
+    return 'Unknown command: \"$param\". Type /help for the list of commands';
+  }
+
+  @override
+  String get cliCommands => 'Commands';
+
+  @override
+  String get globalHotkeys => 'Global hotkeys';
+
+  @override
+  String get watchSomeonePlay => 'Watch someone play';
+
+  @override
+  String get challengeSomeone => 'Challenge someone to play';
+
+  @override
+  String get changeBackgroundTheme => 'Change the background theme';
+
+  @override
+  String get watchSomeoneStream => 'Watch someone stream';
+
+  @override
+  String get searchForUser => 'Search for a user';
+
+  @override
+  String get typeACommand => 'Type a command';
+
+  @override
+  String get focusChatInput => 'Focus the chat input';
+
+  @override
+  String get closeModals => 'Close modals like this one';
+
+  @override
+  String get clickToExpand => 'Click to expand';
+
+  @override
+  String get blocking => 'Blocking...';
+
+  @override
+  String get failedToBlock => 'Failed to block';
+
+  @override
+  String get failedToSavePreference => 'Failed to save preference';
+
+  @override
+  String get failedToLoadPage => 'Failed to load the page. Please try again.';
+
+  @override
+  String get fontColor => 'Font:';
+
+  @override
+  String colorNumberX(String param) {
+    return 'Color #$param:';
+  }
+
+  @override
+  String get notSupportedByBrowser => 'Your browser does not support this';
+
+  @override
+  String get helpTranslateLishogi => 'Help translate Lishogi';
+
+  @override
+  String keyboardX(String param) {
+    return 'Keyboard: $param';
+  }
+
+  @override
+  String get imageUrlHint => 'Use https:// or // and fewer than 350 bytes.';
+
+  @override
+  String get currentTournamentRank => 'Current tournament rank';
+
+  @override
+  String get voiceChatRequiresMediaDevices => 'Voice chat requires navigator.mediaDevices';
+
+  @override
+  String get voiceChatOff => 'off';
+
+  @override
+  String get voiceChatConnecting => 'connecting';
+
+  @override
+  String get voiceChatOn => 'on';
+
+  @override
+  String get voiceChatFailed => 'failed';
+
+  @override
+  String get searchTournamentPlayers => 'Search tournament players';
+
+  @override
+  String get tournamentIsStarting => 'Turneringen begynner';
+
+  @override
+  String cannotChallengeX(String param) {
+    return 'Cannot challenge player - $param';
+  }
+
+  @override
+  String get tourFull => 'Full';
+
+  @override
+  String get waitingToRejoin => 'Waiting to be able to re-join the tournament';
+
+  @override
+  String get openJoining => 'Open joining';
+
+  @override
+  String get closeJoining => 'Close joining';
+
+  @override
+  String get topGames => 'Topp-partier';
+
+  @override
+  String maxGamesReachedX(String param) {
+    return 'Maximum number of games reached: $param';
+  }
+
+  @override
+  String currentPerfRating(String param1, String param2) {
+    return 'Current $param1 rating: $param2.';
+  }
+
+  @override
+  String get initialPosition => 'Initial position';
+
+  @override
+  String get tourNotInProgress => 'The tournament is not in progress';
+
+  @override
+  String get arrangementHasGame => 'This pairing already has a game';
+
+  @override
+  String get arrangementPlayerLeft => 'One of the players has left the tournament';
+
+  @override
+  String get failedToCreateChallenge => 'Couldn\'t create the challenge';
 
   @override
   String opponentLeftCounter(int count) {
@@ -6306,45 +6337,12 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String mateInXHalfMoves(int count) {
+  String nbMoves(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'Matt om $count halvtrekk',
-      one: 'Matt om $count halvtrekk',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberBlunders(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Bukker',
-      one: '$count Bukk',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberMistakes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Feil',
-      one: '$count Feil',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String numberInaccuracies(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count Unøyaktigheter',
-      one: '$count Unøyaktighet',
+      other: '$count moves',
+      one: '$count move',
     );
     return '$_temp0';
   }
@@ -6367,17 +6365,6 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other: '$count partier',
       one: '$count parti',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String ratingXOverYGames(int count, String param2) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count-rating over $param2 partier',
-      one: '$count-rating over $param2 parti',
     );
     return '$_temp0';
   }
@@ -6416,17 +6403,6 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String nbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count minutter',
-      one: '$count minutt',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String rankIsUpdatedEveryNbMinutes(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6455,6 +6431,17 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other: '$count partier mot deg',
       one: '$count partier mot deg',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xGetsNbMoreSeconds(int count, String param1) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$param1 gets $count more seconds',
+      one: '$param1 gets $count more second',
     );
     return '$_temp0';
   }
@@ -6515,6 +6502,17 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String nbAdjourned(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count adjourned',
+      one: '$count adjourned',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String giveNbSeconds(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -6543,17 +6541,6 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other: '$count studier',
       one: '$count studie',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbSimuls(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count simultaner',
-      one: '$count simultan',
     );
     return '$_temp0';
   }
@@ -6592,34 +6579,12 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String needNbMoreGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Du må spille enda $count ratede partier',
-      one: 'Du må spille enda $count ratet parti',
-    );
-    return '$_temp0';
-  }
-
-  @override
   String nbImportedGames(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count importerte partier',
       one: '$count importert parti',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String nbFriendsOnline(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count venner online',
-      one: '$count venn online',
     );
     return '$_temp0';
   }
@@ -6642,6 +6607,17 @@ class AppLocalizationsNb extends AppLocalizations {
       locale: localeName,
       other: 'følger $count',
       one: '$count følger',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String playedXTimes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Played $count times',
+      one: 'Played $count time',
     );
     return '$_temp0';
   }
@@ -6691,12 +6667,12 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String nbPerfTypePlayersThisWeek(int count, String param2) {
+  String nbPerfTypePlayersThisMonth(int count, String param2) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: '$count $param2-spillere denne uken.',
-      one: '$count $param2-spiller denne uken.',
+      other: '$count $param2 players this month.',
+      one: '$count $param2 player this month.',
     );
     return '$_temp0';
   }
@@ -6735,24 +6711,117 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String nbMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count minutes',
+      one: '$count minute',
+    );
+    return '$_temp0';
+  }
+
+  @override
   String andSaveNbPremoveLines(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
-      other: 'og lagre $count forhåndstrekkvarianter',
-      one: 'og lagre $count forhåndstrekkvariant',
+      other: 'og lagre $count linjer med forhåndstrekk',
+      one: 'og lagre $count linje med forhåndstrekk',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbCandidatePlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count candidate players',
+      one: '$count candidate player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbAcceptedPlayers(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count accepted players',
+      one: '$count accepted player',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbOngoingGames(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count ongoing games',
+      one: '$count ongoing game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String ratingOverNbGames(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count rating over $param2 games',
+      one: '$count rating over $param2 game',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bannedForXMinutes(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Banned from playing for $count minutes. Reason: Too many aborts, unplayed games, or rage quits.',
+      one: 'Banned from playing for $count minute. Reason: Too many aborts, unplayed games, or rage quits.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String xAndNbOthers(int count, String param2) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count and $param2 others',
+      one: '$count and $param2 other',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String userDescription(int count, String param2, String param3) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count played $param2 games since $param3.',
+      one: '$count played $param2 game since $param3.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String nbComments(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count comments',
+      one: '$count comment',
     );
     return '$_temp0';
   }
 
   @override
   String get stormMoveToStart => 'Trekk for å begynne';
-
-  @override
-  String get stormYouPlayTheWhitePiecesInAllPuzzles => 'Du spiller med de hvite brikkene i alle sjakknøttene';
-
-  @override
-  String get stormYouPlayTheBlackPiecesInAllPuzzles => 'Du spiller med de svarte brikkene i alle sjakknøttene';
 
   @override
   String get stormPuzzlesSolved => 'sjakknøtter løst';
@@ -6810,7 +6879,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get stormNewRun => 'Ny runde (hurtigtast: mellomrom)';
 
   @override
-  String get stormEndRun => 'Avslutt runden (hurtigtast: enter)';
+  String get stormEndRun => 'Avslutt runden (hurtigtast: linjeskift)';
 
   @override
   String get stormHighscores => 'Rekorder';
@@ -6825,84 +6894,37 @@ class AppLocalizationsNb extends AppLocalizations {
   String get stormRuns => 'Runder';
 
   @override
-  String get stormGetReady => 'Gjør deg klar!';
+  String get stormNoPuzzlesAvailable => 'No puzzles are available right now.';
 
   @override
-  String get stormWaitingForMorePlayers => 'Venter på flere deltakere...';
+  String get stormAllTime => 'All-time';
 
   @override
-  String get stormRaceComplete => 'Løpet er fullført!';
+  String get stormFailedPuzzles => 'Failed puzzles';
 
   @override
-  String get stormSpectating => 'Tilskuer';
+  String get stormSlowPuzzles => 'Slow puzzles';
 
   @override
-  String get stormJoinTheRace => 'Delta i løpet!';
+  String get stormThisRunHasExpired => 'This run has expired!';
 
   @override
-  String get stormStartTheRace => 'Start løpet';
+  String get stormThisRunWasOpenedInAnotherTab => 'This run was opened in another tab!';
 
   @override
-  String stormYourRankX(String param) {
-    return 'Din plassering: $param';
-  }
+  String get stormRunFromAnotherTabSaved => 'A run from another tab was saved, so this run would not count.';
 
   @override
-  String get stormWaitForRematch => 'Vent på nytt løp';
+  String get stormClickToReload => 'Click to reload';
 
   @override
-  String get stormNextRace => 'Neste løp';
+  String get stormRunNotSaved => 'This run was not saved.';
 
   @override
-  String get stormJoinRematch => 'Delta i nytt løp';
+  String get stormRunNotSavedNotVerified => 'This run was not saved: it ended before it could be verified.';
 
   @override
-  String get stormWaitingToStart => 'Venter på start';
-
-  @override
-  String get stormCreateNewGame => 'Lag et nytt løp';
-
-  @override
-  String get stormJoinPublicRace => 'Delta i et offentlig løp';
-
-  @override
-  String get stormRaceYourFriends => 'Prøv deg mot vennene dine';
-
-  @override
-  String get stormSkip => 'hopp over';
-
-  @override
-  String get stormSkipHelp => 'Du kan hoppe over ett trekk for hvert løp:';
-
-  @override
-  String get stormSkipExplanation => 'Hopp over dette trekket for å bevare komboen din! Funker bare én gang for hvert løp.';
-
-  @override
-  String get stormFailedPuzzles => 'Mislykkede sjakknøtter';
-
-  @override
-  String get stormSlowPuzzles => 'Trege sjakknøtter';
-
-  @override
-  String get stormSkippedPuzzle => 'Sjakknøtt som ble hoppet over';
-
-  @override
-  String get stormThisWeek => 'Denne uken';
-
-  @override
-  String get stormThisMonth => 'Denne måneden';
-
-  @override
-  String get stormAllTime => 'Noensinne';
-
-  @override
-  String get stormClickToReload => 'Klikk for å laste inn på nytt';
-
-  @override
-  String get stormThisRunHasExpired => 'Denne runden er utløpt!';
-
-  @override
-  String get stormThisRunWasOpenedInAnotherTab => 'Denne runden ble åpnet i en annen fane!';
+  String get stormRunMayNotBeSaved => 'This run may not be saved: the request to the server failed. Check your connection.';
 
   @override
   String stormXRuns(int count) {
@@ -6927,7 +6949,7 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get streamerLichessStreamers => 'Lichess-strømmere';
+  String get streamerLishogiStreamers => 'Lishogi-strømmere';
 
   @override
   String get studyPrivate => 'Privat';
@@ -6948,14 +6970,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyMyFavoriteStudies => 'Mine favorittstudier';
 
   @override
-  String get studyWhatAreStudies => 'Hva er studier?';
-
-  @override
   String get studyAllStudies => 'Alle studier';
 
   @override
   String studyStudiesCreatedByX(String param) {
     return 'Studier opprettet av $param';
+  }
+
+  @override
+  String studyStudyByX(String param) {
+    return 'A shogi study by $param';
   }
 
   @override
@@ -6975,12 +6999,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studyMostPopular => 'Mest populære';
-
-  @override
-  String get studyAlphabetical => 'Alfabetisk';
-
-  @override
-  String get studyRelevant => 'Relevant';
 
   @override
   String get studyAddNewChapter => 'Legg til kapittel';
@@ -7004,7 +7022,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyContributor => 'Bidragsyter';
 
   @override
-  String get studyRemove => 'Fjern';
+  String get studyKick => 'Kast ut';
 
   @override
   String get studyLeaveTheStudy => 'Forlat studien';
@@ -7016,7 +7034,7 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyYouAreNowASpectator => 'Du er nå tilskuer';
 
   @override
-  String get studyPgnTags => 'PGN-merkelapper';
+  String get studyTags => 'Tags';
 
   @override
   String get studyLike => 'Lik';
@@ -7040,7 +7058,13 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyOnlyContributorsCanRequestAnalysis => 'Bare bidragsyterne til studien kan be om maskinanalyse.';
 
   @override
+  String get studyGetAFullComputerAnalysis => 'Få full maskinanalyse av hovedvarianten fra serveren.';
+
+  @override
   String get studyMakeSureTheChapterIsComplete => 'Sørg for at kapittelet er fullført. Du kan bare be om analyse én gang.';
+
+  @override
+  String get studyAnalysisRequestDeclined => 'The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.';
 
   @override
   String get studyAllSyncMembersRemainOnTheSamePosition => 'Alle synkroniserte medlemmer ser den samme stillingen';
@@ -7049,16 +7073,16 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyShareChanges => 'Del endringer med tilskuere og lagre dem på serveren';
 
   @override
-  String get studyPlaying => 'Pågår';
+  String get studyFirst => 'Første';
 
   @override
-  String get studyShowResults => 'Resultater';
-
-  @override
-  String get studyShowEvalBar => 'Evalueringssøyler';
+  String get studyPrevious => 'Forrige';
 
   @override
   String get studyNext => 'Neste';
+
+  @override
+  String get studyLast => 'Siste';
 
   @override
   String get studyShareAndExport => 'Del og eksporter';
@@ -7067,19 +7091,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyCloneStudy => 'Klon';
 
   @override
-  String get studyStudyPgn => 'Studie-PGN';
+  String get studyChapterKif => 'Chapter KIF';
 
   @override
-  String get studyChapterPgn => 'Kapittel-PGN';
-
-  @override
-  String get studyCopyChapterPgn => 'Kopier PGN';
-
-  @override
-  String get studyCopyRawChapterPgn => 'Kopier rå PGN';
-
-  @override
-  String get studyDownloadGame => 'Last ned partiet';
+  String get studyChapterCsa => 'Chapter CSA';
 
   @override
   String get studyStudyUrl => 'Studie-URL';
@@ -7088,7 +7103,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyCurrentChapterUrl => 'Kapittel-URL';
 
   @override
-  String get studyPasteToEmbedChapterInForumOrBlog => 'Du kan lime inn dette i forumet eller på Lichess-bloggen din for å bygge inn kapittelet.';
+  String get studyCurrentGameUrl => 'Current game URL';
+
+  @override
+  String get studyYouCanPasteThisInTheForumToEmbed => 'Du kan lime inn dette i forumet for å bygge det inn der';
 
   @override
   String get studyStartAtInitialPosition => 'Start ved innledende stilling';
@@ -7111,11 +7129,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyOpen => 'Åpne';
 
   @override
-  String studyXBroughtToYouByY(String param1, String param2) {
-    return '$param1 presentert av $param2';
-  }
-
-  @override
   String get studyStudyNotFound => 'Fant ikke studien';
 
   @override
@@ -7123,11 +7136,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studyNewChapter => 'Nytt kapittel';
-
-  @override
-  String studyImportFromChapterX(String param) {
-    return 'Importer fra $param';
-  }
 
   @override
   String get studyOrientation => 'Retning';
@@ -7143,9 +7151,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get studyClearAnnotations => 'Fjern notater';
-
-  @override
-  String get studyClearVariations => 'Fjern varianter';
 
   @override
   String get studyDeleteChapter => 'Slett kapittel';
@@ -7192,16 +7197,18 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyLoadAGameByUrl => 'Last inn partier fra URL-er';
 
   @override
-  String get studyLoadAPositionFromFen => 'Last inn en stilling fra FEN';
-
-  @override
-  String get studyLoadAGameFromPgn => 'Last inn partier fra PGN';
+  String get studyLoadAPositionFromSfen => 'Load a position from SFEN';
 
   @override
   String get studyAutomatic => 'Automatisk';
 
   @override
   String get studyUrlOfTheGame => 'URL for partiene, én pr. linje';
+
+  @override
+  String studyLoadAGameFromX(String param1) {
+    return 'Load games from $param1';
+  }
 
   @override
   String get studyCreateChapter => 'Opprett kapittel';
@@ -7252,9 +7259,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyNoLetPeopleBrowseFreely => 'Nei: la folk se fritt gjennom';
 
   @override
-  String get studyPinnedStudyComment => 'Fastspikrede studiekommentarer';
-
-  @override
   String get studyStart => 'Start';
 
   @override
@@ -7267,245 +7271,259 @@ class AppLocalizationsNb extends AppLocalizations {
   String get studyDeleteStudy => 'Slett studie';
 
   @override
-  String studyConfirmDeleteStudy(String param) {
-    return 'Slette hele studien? Du kan ikke angre! Bekreft ved å skrive inn navnet på studien: $param';
-  }
+  String get studyDeleteTheEntireStudy => 'Delete the entire study? There is no going back!';
 
   @override
   String get studyWhereDoYouWantToStudyThat => 'Hvilken studie vil du bruke?';
 
   @override
-  String get studyGoodMove => 'Godt trekk';
+  String get studyStudyTopics => 'Study topics';
 
   @override
-  String get studyBrilliantMove => 'Strålende trekk';
+  String get studyTopicsDescription => 'Topics to organize your studies with';
 
   @override
-  String get studyInterestingMove => 'Interessant trekk';
+  String get studyMyTopics => 'My topics';
 
   @override
-  String get studyDubiousMove => 'Tvilsomt trekk';
+  String get studyPopularTopics => 'Popular topics';
 
   @override
-  String get studyOnlyMove => 'Eneste trekk';
+  String get studyManageTopics => 'Manage topics';
 
   @override
-  String get studyZugzwang => 'Trekktvang';
+  String get studyStartTag => 'Start';
 
   @override
-  String get studyEqualPosition => 'Lik stilling';
+  String get studyEndTag => 'End';
 
   @override
-  String get studyUnclearPosition => 'Uavklart stilling';
+  String get studySiteTag => 'Site';
 
   @override
-  String get studyWhiteIsSlightlyBetter => 'Hvit står litt bedre';
+  String get studyEventTag => 'Event';
 
   @override
-  String get studyBlackIsSlightlyBetter => 'Svart står litt bedre';
+  String get studyTimeControlTag => 'Time control';
 
   @override
-  String get studyWhiteIsBetter => 'Hvit står bedre';
-
-  @override
-  String get studyBlackIsBetter => 'Svart står bedre';
-
-  @override
-  String get studyWhiteIsWinning => 'Hvit står til vinst';
-
-  @override
-  String get studyBlackIsWinning => 'Svart står til vinst';
-
-  @override
-  String get studyNovelty => 'Nyvinning';
-
-  @override
-  String get studyDevelopment => 'Utvikling';
-
-  @override
-  String get studyInitiative => 'Initiativ';
-
-  @override
-  String get studyAttack => 'Angrep';
-
-  @override
-  String get studyCounterplay => 'Motspill';
-
-  @override
-  String get studyTimeTrouble => 'Tidsnød';
-
-  @override
-  String get studyWithCompensation => 'Med kompensasjon';
-
-  @override
-  String get studyWithTheIdea => 'Med ideen';
-
-  @override
-  String get studyNextChapter => 'Neste kapittel';
-
-  @override
-  String get studyPrevChapter => 'Forrige kapittel';
-
-  @override
-  String get studyStudyActions => 'Studiehandlinger';
-
-  @override
-  String get studyTopics => 'Emner';
-
-  @override
-  String get studyMyTopics => 'Mine emner';
-
-  @override
-  String get studyPopularTopics => 'Populære emner';
-
-  @override
-  String get studyManageTopics => 'Administrer emner';
-
-  @override
-  String get studyBack => 'Tilbake';
-
-  @override
-  String get studyPlayAgain => 'Spill igjen';
-
-  @override
-  String get studyWhatWouldYouPlay => 'Hva vil du spille i denne stillingen?';
-
-  @override
-  String get studyYouCompletedThisLesson => 'Gratulerer! Du har fullført denne leksjonen.';
-
-  @override
-  String studyPerPage(String param) {
-    return '$param per side';
+  String studyXTeamTag(String param) {
+    return '$param team';
   }
 
   @override
-  String get studyGetTheTour => 'Trenger du hjelp? Ta omvisningen!';
+  String get studyOpeningTag => 'Opening';
 
   @override
-  String get studyWelcomeToLichessStudyTitle => 'Velkommen til Lichess-studier!';
+  String get studyProblemNameTag => 'Problem name';
 
   @override
-  String get studyWelcomeToLichessStudyText => 'Dette er et delt analysebrett.<br><br>Bruk det til å analysere og kommentere partier,<br>diskutere stillinger med venner,<br>og selvfølgelig til sjakkleksjoner!<br><br>Det er et kraftig verktøy, la oss ta oss tid til å se hvordan det fungerer.';
+  String get studyProblemIdTag => 'Problem Id';
 
   @override
-  String get studySharedAndSaveTitle => 'Delt og lagret';
+  String get studyDateOfPublicationTag => 'Date of publication';
 
   @override
-  String get studySharedAndSavedText => 'Andre medlemmer kan se trekkene dine i sanntid!<br>I tillegg blir alt lagret for alltid.';
+  String get studyComposerTag => 'Composer';
 
   @override
-  String get studyStudyMembersTitle => 'Studiemedlemmer';
+  String get studyPublicationTag => 'Publication';
 
   @override
-  String studyStudyMembersText(String param1, String param2) {
-    return '$param1 Tilskuere kan se studien og samtale.<br><br>$param2 Bidragsytere kan gjøre trekk og oppdatere studien.';
+  String get studyCollectionTag => 'Collection';
+
+  @override
+  String get studyLengthTag => 'Length';
+
+  @override
+  String get studyPrizeTag => 'Prize';
+
+  @override
+  String get studyInitHelp => 'Help the player find the initial move, with a comment.';
+
+  @override
+  String get studyIntroGamebook => 'Introduce the gamebook with a comment';
+
+  @override
+  String get studyPutFirstMove => 'Put the opponent\'s first move on the board.';
+
+  @override
+  String get studyExplainMove => 'Explain the opponent move, and help the player find the next move, with a comment.';
+
+  @override
+  String get studyReflectOnMove => 'You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.';
+
+  @override
+  String get studyVariationMoves => 'Add variation moves to explain why specific other moves are wrong.';
+
+  @override
+  String get studyExplainWrongMove => 'Explain why this move is wrong in a comment';
+
+  @override
+  String get studyOrPromote => 'Or promote it as the mainline if it is the right move.';
+
+  @override
+  String get studyOtherMove => 'When any other wrong move is played:';
+
+  @override
+  String get studyExplainAllWrong => 'Explain why all other moves are wrong';
+
+  @override
+  String get studyHintOnDemand => 'Optional, on-demand hint for the player:';
+
+  @override
+  String get studyPlayerTip => 'Give the player a tip so they can find the right move';
+
+  @override
+  String get studyPlayQuestion => 'What would you play in this position?';
+
+  @override
+  String get studyInterestingMove => 'Interesting move';
+
+  @override
+  String get studyDubiousMove => 'Dubious move';
+
+  @override
+  String get studyOnlyMove => 'Only move';
+
+  @override
+  String get studyZugzwang => 'Zugzwang';
+
+  @override
+  String get studyEqualPosition => 'Equal position';
+
+  @override
+  String get studyUnclearPosition => 'Unclear position';
+
+  @override
+  String studyXIsSlightlyBetter(String param) {
+    return '$param is slightly better';
   }
 
   @override
-  String studyAddMembersText(String param) {
-    return 'Klikk på $param-knappen.<br>Deretter bestemmer du hvem som kan bidra eller ikke.';
+  String studyXIsBetter(String param) {
+    return '$param is better';
   }
 
   @override
-  String get studyStudyChaptersTitle => 'Studiekapitler';
-
-  @override
-  String get studyStudyChaptersText => 'En studie kan inneholde flere kapitler.<br>Hvert kapittel har en egen utgangsstilling og et eget trekktre.';
-
-  @override
-  String get studyCommentPositionTitle => 'Kommenter en stilling';
-
-  @override
-  String studyCommentPositionText(String param) {
-    return 'Klikk på $param-knappen, eller høyreklikk på trekklisten til høyre.<br>Kommentarer deles og lagres.';
+  String studyXIsWinning(String param) {
+    return '$param is winning';
   }
 
   @override
-  String get studyAnnotatePositionTitle => 'Kommenter en stilling med symboler';
+  String get studyNovelty => 'Novelty';
 
   @override
-  String get studyAnnotatePositionText => 'Klikk på !? -knappen, eller høyreklikk på trekklisten til høyre.<br>Kommentarsymboler deles og lagres.';
+  String get studyDevelopment => 'Development';
 
   @override
-  String get studyConclusionTitle => 'Takk for at du tok deg tid';
+  String get studyInitiative => 'Initiative';
 
   @override
-  String get studyConclusionText => 'Du kan finne dine <a href=\'/study/mine/hot\'>tidligere studier</a> fra profilen din.<br>Det finnes også et <a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'>blogginnlegg om studier</a>.<br>Erfarne brukere kan trykke på «?» for å se hurtigtaster.<br>Ha det gøy!';
+  String get studyAttack => 'Attack';
 
   @override
-  String get studyCreateChapterTitle => 'La oss lage et studiekapittel';
+  String get studyCounterplay => 'Counterplay';
 
   @override
-  String get studyCreateChapterText => 'En studie kan ha flere kapitler.<br>Hvert kapittel har et eget trekktre,<br>og kan opprettes på forskjellige måter.';
+  String get studyTimeTrouble => 'Time trouble';
 
   @override
-  String get studyFromInitialPositionTitle => 'Fra utgangsstillingen';
+  String get studyWithCompensation => 'With compensation';
 
   @override
-  String get studyFromInitialPositionText => 'Bare et brettoppsett for et nytt parti.<br>Egnet for å utforske åpninger.';
+  String get studyWithTheIdea => 'With the idea';
 
   @override
-  String get studyCustomPositionTitle => 'Egendefinert stilling';
+  String studyXStudy(String param) {
+    return '$param\'s study';
+  }
 
   @override
-  String get studyCustomPositionText => 'Sett opp brettet slik du ønsker.<br>Egnet for å utforske sluttspill.';
+  String get studyPrivateStudyNoAccess => 'Sorry! This study is private, you cannot access it.';
 
   @override
-  String get studyLoadGameFromTheWebTitle => 'Last inn et parti fra nettet';
+  String get studyCloneCreatesPrivate => 'This will create a new private study with the same chapters.';
 
   @override
-  String get studyLoadGameFromTheWebText => 'Lim inn en lenke til et parti<br>(for eksempel lichess.org/game/7fHIU0XI)<br>for å laste inn trekkene i kapittelet.';
+  String get studyCloneOwner => 'You will be the owner of that new study.';
 
   @override
-  String get studyFromFenStringTitle => 'Fra FEN-streng';
+  String get studyCloneSeparate => 'The two studies can be updated separately.';
 
   @override
-  String get studyFromFenStringText => 'Lim inn en stilling i FEN-format<br><i>4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w</i><br>for å starte kapittelet fra en stilling.';
+  String get studyCloneDeleting => 'Deleting one study will not delete the other study.';
 
   @override
-  String get studyFromPgnGameTitle => 'Fra PGN-parti';
+  String get studyCloneTheStudy => 'Clone the study';
 
   @override
-  String get studyFromPgnGameText => 'Lim inn et parti i PGN-format.<br>for å laste inn trekk, kommentarer og varianter i kapittelet.';
+  String get studySelectMoveToComment => 'Select a move to comment';
 
   @override
-  String get studyVariantsAreSupportedTitle => 'Studier støtter varianter';
+  String get studyPressRecToComment => 'Press REC to comment moves';
 
   @override
-  String get studyVariantsAreSupportedText => 'Ja, du kan studere crazyhouse<br>og alle Lichess-varianter!';
+  String get studyOnlyMembersCanComment => 'Only the study members can comment on moves';
 
   @override
-  String get studyChapterConclusionText => 'Kapitler lagres for alltid.<br>Ha det gøy med å organisere sjakkinnholdet ditt!';
+  String get studyPressRecToAnnotate => 'Press REC to annotate moves';
 
   @override
-  String get studyDoubleDefeat => 'Dobbelt tap';
+  String get studySelectMoveToAnnotate => 'Select a move to annotate';
 
   @override
-  String get studyBlackDefeatWhiteCanNotWin => 'Svart tap, men hvit kan ikke vinne';
+  String get studyDeletePinnedComment => 'Delete permanent description?';
 
   @override
-  String get studyWhiteDefeatBlackCanNotWin => 'Hvitt tap, men svart kan ikke vinne';
+  String get studyAnalysisDisabled => 'You disabled computer analysis.';
 
   @override
-  String get studyAnalysisEditor => 'Analyseredigerer';
+  String studyChapterLimitX(String param) {
+    return 'You have reached the limit of $param chapters per study. Please create a new study.';
+  }
 
   @override
-  String get studyClearLocal => 'Tøm lokal analyse?';
+  String studyDeleteCommentOfX(String param) {
+    return 'Delete $param\'s comment?';
+  }
 
   @override
-  String get studyClearPublished => 'Tøm publisert analyse?';
+  String studyXOnY(String param1, String param2) {
+    return '$param1 on $param2';
+  }
 
   @override
-  String get studyRequestAServerAnalysis => 'Be om en serveranalyse';
+  String get studyOnlyOwnerCanInvite => 'Only the study owner or study creators can invite';
 
   @override
-  String get studyAnalyzeOnYourDevice => 'Analyser på enheten din';
+  String studyMaxMembersX(String param) {
+    return 'Max study members reached: $param';
+  }
 
   @override
-  String get studySearchChapters => 'Søk i kapitler';
+  String get studyNoSuchUser => 'No such user';
 
   @override
-  String get studySearchGames => 'Søk i partier';
+  String get studyAlreadyMember => 'Already a member';
+
+  @override
+  String get studyUserDoesNotWantToJoin => 'This user does not want to join';
+
+  @override
+  String get studyNoStudyInvitations => 'This user doesn\'t accept study invitations';
+
+  @override
+  String get studyOnlyFriendsInvitations => 'This user only accepts study invitations from friends';
+
+  @override
+  String get studyCannotInviteYourself => 'You can\'t invite yourself';
+
+  @override
+  String get studyGameNotFinished => 'The game doesn\'t exist or isn\'t finished yet';
+
+  @override
+  String get studyGameNotFinishedOrNotPlayer => 'The game doesn\'t exist, isn\'t finished yet or you are not a player in it';
 
   @override
   String studyNbChapters(int count) {
@@ -7519,65 +7537,23 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String studyNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count partier',
-      one: '$count parti',
-    );
-    return '$_temp0';
+  String teamBattleOfXTeamsYLeaders(String param1, String param2) {
+    return 'Battle of $param1 teams and $param2 leaders';
   }
 
   @override
-  String studyNbMembers(int count) {
+  String get teamPickYourTeam => 'Pick your team';
+
+  @override
+  String get teamWhichTeam => 'Which team will you represent in this battle?';
+
+  @override
+  String teamNbMembers(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
       locale: localeName,
       other: '$count medlemmer',
       one: '$count medlem',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String studyPasteYourPgnTextHereUpToNbGames(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Lim inn partier som PGN-tekst her. Hvert parti blir et nytt kapittel. Studien kan ha opptil $count kapitler.',
-      one: 'Lim inn opptil $count parti som PGN-tekst her.',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get teamTeam => 'Lag';
-
-  @override
-  String get teamTeamUpdates => 'Lagoppdateringer';
-
-  @override
-  String get teamIncorrectEntryCode => 'Feil adgangskode.';
-
-  @override
-  String teamBattleOfNbTeams(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'Kamp mellom $count lag',
-      one: 'Kamp mellom $count lag',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String teamNbLeadersPerTeam(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count ledere per lag',
-      one: 'Én leder per lag',
     );
     return '$_temp0';
   }
@@ -7589,247 +7565,5 @@ class AppLocalizationsNb extends AppLocalizations {
   String get tfaAuthenticationCode => 'Autentiseringskode';
 
   @override
-  String get tfaOpenTwoFactorApp => 'Åpne tofaktorautentiseringsappen på enheten din for å vise autentiseringskoden og bekrefte identiteten din.';
-
-  @override
-  String get timeagoJustNow => 'om litt';
-
-  @override
-  String get timeagoRightNow => 'for litt siden';
-
-  @override
-  String get timeagoCompleted => 'fullført';
-
-  @override
-  String timeagoInNbSeconds(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'om $count sekunder',
-      one: 'om $count sekund',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMinutes(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'om $count minutter',
-      one: 'om $count minutt',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbHours(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'om $count timer',
-      one: 'om $count time',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbDays(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'om $count dager',
-      one: 'om $count dag',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbWeeks(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'om $count uker',
-      one: 'om $count uke',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbMonths(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'om $count måneder',
-      one: 'om $count måned',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoInNbYears(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'om $count år',
-      one: 'om $count år',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'for $count minutter siden',
-      one: 'for $count minutt siden',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'for $count timer siden',
-      one: 'for $count time siden',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbDaysAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'for $count døgn siden',
-      one: 'for $count døgn siden',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbWeeksAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'for $count uker siden',
-      one: 'for $count uke siden',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMonthsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'for $count måneder siden',
-      one: 'for $count måned siden',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbYearsAgo(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: 'for $count år siden',
-      one: 'for $count år siden',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbMinutesRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count minutter igjen',
-      one: '$count minutt igjen',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String timeagoNbHoursRemaining(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count timer igjen',
-      one: '$count time igjen',
-    );
-    return '$_temp0';
-  }
-
-  @override
-  String get ublogCommunity => 'Fellesskap';
-
-  @override
-  String ublogXBlog(String param) {
-    return 'Bloggen til $param';
-  }
-
-  @override
-  String get variantStandard => 'Standard';
-
-  @override
-  String get variantStandardTitle => 'Standardregler for sjakk (FIDE)';
-
-  @override
-  String get variantChess960 => 'Sjakk-960';
-
-  @override
-  String get variantChess960Title => 'Offiserene har tilfeldig rekkefølge.';
-
-  @override
-  String get variantKingOfTheHill => 'Kongen på haugen';
-
-  @override
-  String get variantKingOfTheHillTitle => 'Før kongen til midten for å vinne.';
-
-  @override
-  String get variantThreeCheck => 'Tre-sjakk';
-
-  @override
-  String get variantThreeCheckTitle => 'Sett motstanderen i sjakk tre ganger for å vinne.';
-
-  @override
-  String get variantAntichess => 'Antisjakk';
-
-  @override
-  String get variantAntichessTitle => 'Få alle brikkene dine slått (eller bli satt patt) for å vinne.';
-
-  @override
-  String get variantAtomic => 'Atomsjakk';
-
-  @override
-  String get variantAtomicTitle => 'Spreng motstanderens konge for å vinne.';
-
-  @override
-  String get variantHorde => 'Horde';
-
-  @override
-  String get variantHordeTitle => 'Den ene siden har mange bønder, den andre en vanlig hær.';
-
-  @override
-  String get variantRacingKings => 'Kongeløp';
-
-  @override
-  String get variantRacingKingsTitle => 'Før kongen over brettet for å vinne.';
-
-  @override
-  String get variantCrazyhouse => 'Galimatias';
-
-  @override
-  String get variantCrazyhouseTitle => 'Slåtte brikker kan droppes tilbake på brettet i stedet for å flytte en brikke.';
-
-  @override
-  String get variantFromPosition => 'Fra stilling';
-
-  @override
-  String get variantFromPositionTitle => 'Vanlig sjakk fra en egendefinert stilling';
+  String get tfaOpenAppToViewCode => 'Open the two-factor authentication app on your device to view your authentication code and verify your identity.';
 }

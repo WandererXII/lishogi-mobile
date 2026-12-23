@@ -87,16 +87,16 @@ class _ConversationScreenState() extends ConsumerState<ConversationScreen> {
           },
         ),
         actions: [
-          if (widget.user.id.value != 'lichess')
+          if (widget.user.id.value != 'lishogi')
             IconButton(
               icon: const Icon(Icons.delete_outline),
-              tooltip: 'Delete conversation',
+              tooltip: context.l10n.mobileDeleteConversation,
               onPressed: () async {
                 final confirmed = await showDialog<bool>(
                   context: context,
                   builder: (context) => YesNoDialog(
                     title: Text(context.l10n.mobileAreYouSure),
-                    content: const Text('Are you sure you want to delete this conversation?'),
+                    content: Text(context.l10n.mobileDeleteConversationConfirm),
                     onYes: () => Navigator.of(context).pop(true),
                     onNo: () => Navigator.of(context).pop(false),
                   ),
@@ -153,7 +153,7 @@ class const _Body({required final LightUser user}) extends ConsumerWidget {
                       child: TextButton(
                         onPressed: () =>
                             ref.read(conversationControllerProvider(user.id).notifier).getMore(),
-                        child: const Text('Load more'),
+                        child: Text(context.l10n.loadMore),
                       ),
                     );
                   case ContactTypingItem():
@@ -474,11 +474,11 @@ class _MessageInputState() extends ConsumerState<_MessageInput> {
           context,
           suffixIcon: sendButton,
           hintText: isBlocked
-              ? 'This conversation is blocked.'
+              ? context.l10n.mobileConversationBlocked
               : isBot
-              ? 'Bot accounts cannot send nor receive messages.'
+              ? context.l10n.mobileBotCannotChat
               : !canPost
-              ? "${widget.user.name} doesn't accept new messages."
+              ? context.l10n.mobileNoMessagesFromX(widget.user.name)
               : null,
         ),
         controller: controller,

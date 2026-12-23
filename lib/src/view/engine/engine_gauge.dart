@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
@@ -22,17 +22,17 @@ double getEvalGaugeFontSize(BuildContext context) {
 
 class const EngineGauge({required final EngineGaugeParams params, super.key})
     extends ConsumerWidget {
-  /// The color of black's share of the gauge: a dark tone of the color scheme, in both light and
+  /// The color of sente's share of the gauge: a dark tone of the color scheme, in both light and
   /// dark themes, between the tones of [ColorScheme.onSecondaryFixedVariant] and
   /// [ColorScheme.onSecondaryFixed].
-  static Color backgroundColor(BuildContext context) {
+  static Color senteColor(BuildContext context) {
     final colorScheme = context.boardColorScheme;
     return Color.lerp(colorScheme.onSecondaryFixedVariant, colorScheme.onSecondaryFixed, 0.2)!;
   }
 
-  /// The color of white's share of the gauge: a light tone of the color scheme, in both light and
+  /// The color of gote's share of the gauge: a light tone of the color scheme, in both light and
   /// dark themes.
-  static Color valueColor(BuildContext context) => context.boardColorScheme.secondaryFixedDim;
+  static Color goteColor(BuildContext context) => context.boardColorScheme.secondaryFixedDim;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -60,15 +60,15 @@ class const _EvalGauge({
   required final Side orientation,
   final Eval? eval,
 }) extends StatefulWidget {
-  double? get whiteWinningChances => eval?.winningChances(Side.white);
-  double? get animationValue => position.outcome != null
-      ? position.outcome!.winner == null
-            ? 0.5
-            : position.outcome!.winner == Side.white
-            ? 1.0
-            : 0.0
-      : whiteWinningChances != null
-      ? (((whiteWinningChances! + 1) * 0.5).abs() * 100).roundToDouble() / 100
+  double? get senteWinningChances => eval?.winningChances(Side.sente);
+  double? get animationValue => position.outcome() != null
+      ? switch (position.outcome()!.winner) {
+          null => 0.5,
+          .sente => 1.0,
+          .gote => 0.0,
+        }
+      : senteWinningChances != null
+      ? (((senteWinningChances! + 1) * 0.5).abs() * 100).roundToDouble() / 100
       : null;
 
   @override
@@ -93,8 +93,9 @@ class _EvalGaugeState() extends State<_EvalGauge> {
 
   @override
   Widget build(BuildContext context) {
-    String? evalDisplay = widget.position.outcome != null
-        ? widget.position.outcome!.winner == null
+    final outcome = widget.position.outcome();
+    String? evalDisplay = outcome != null
+        ? outcome.winner == null
               ? '0.0'
               : '#'
         : widget.eval?.evalString ?? oldEval?.evalString;
@@ -108,7 +109,7 @@ class _EvalGaugeState() extends State<_EvalGauge> {
         : evalDisplay;
 
     final evalStyle = TextStyle(
-      color: toValue >= 0.5
+      color: toValue < 0.5
           ? context.boardColorScheme.onSecondaryFixed.withValues(alpha: 0.7)
           : context.boardColorScheme.secondaryFixed,
       fontSize: getEvalGaugeFontSize(context),
@@ -134,17 +135,17 @@ class _EvalGaugeState() extends State<_EvalGauge> {
               child: CustomPaint(
                 painter: _EvalGaugeVerticalPainter(
                   orientation: widget.orientation,
-                  backgroundColor: EngineGauge.backgroundColor(context),
-                  valueColor: EngineGauge.valueColor(context),
+                  backgroundColor: EngineGauge.goteColor(context),
+                  valueColor: EngineGauge.senteColor(context),
                   value: value,
                 ),
                 child: evalDisplay != null && evalDisplay.isNotEmpty
                     ? Align(
                         alignment: toValue >= 0.5
-                            ? widget.orientation == Side.white
+                            ? widget.orientation == Side.sente
                                   ? Alignment.bottomCenter
                                   : Alignment.topCenter
-                            : widget.orientation == Side.white
+                            : widget.orientation == Side.sente
                             ? Alignment.topCenter
                             : Alignment.bottomCenter,
                         child: Padding(
@@ -191,8 +192,8 @@ class const _EvalGaugeVerticalPainter({
     final double height = clampDouble(value, 0.0, 1.0) * size.height;
 
     drawBar(
-      orientation == Side.white ? size.height : 0.0,
-      height * (orientation == Side.white ? -1.0 : 1.0),
+      orientation == Side.sente ? size.height : 0.0,
+      height * (orientation == Side.sente ? -1.0 : 1.0),
     );
   }
 

@@ -1,7 +1,5 @@
-import 'dart:convert';
-
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart' show Side;
+import 'package:dartshogi/dartshogi.dart' show Side;
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -47,7 +45,7 @@ class UserRepository(final LichessClient client, final Aggregator aggregator) {
               (e) => (
                 game: e,
                 // we know here user is not null for at least one of the players
-                pov: e.white.user?.id == id ? Side.white : Side.black,
+                pov: e.sente.user?.id == id ? Side.sente : Side.gote,
               ),
             )
             .toIList();
@@ -87,7 +85,8 @@ class UserRepository(final LichessClient client, final Aggregator aggregator) {
 
   Future<UserPerfStats> getPerfStats(UserId id, Perf perf) {
     return client.readJson(
-      Uri(path: '/api/user/$id/perf/${perf.name}'),
+      Uri(path: '/@/$id/perf/${perf.name}'),
+      headers: {'Accept': 'application/json'},
       mapper: _userPerfStatsFromJson,
     );
   }
@@ -120,18 +119,24 @@ class UserRepository(final LichessClient client, final Aggregator aggregator) {
   }
 
   Future<IList<Streamer>> getLiveStreamers() {
-    return aggregator.readJsonList(
-      Uri(path: '/api/streamer/live'),
-      mapper: Streamer.fromServerJson,
-    );
+    return aggregator.readJsonList(Uri(path: '/streamer/live'), mapper: Streamer.fromServerJson);
   }
 
-  Future<IMap<Perf, LeaderboardUser>> getTop1() {
-    return client.readJson(Uri(path: '/api/player/top/1/standard'), mapper: _top1FromJson);
+  /// The best player of each perf that has ranked players.
+  Future<Top1Leaderboard> getTop1() async {
+    final leaderboard = await getLeaderboard();
+    return IMap({
+      for (final MapEntry(:key, :value) in leaderboard.entries)
+        if (value.isNotEmpty) key: value.first,
+    });
   }
 
   Future<Leaderboard> getLeaderboard() {
-    return client.readJson(Uri(path: '/api/player'), mapper: _leaderboardFromJson);
+    return client.readJson(
+      Uri(path: '/player'),
+      headers: {'Accept': 'application/json'},
+      mapper: _leaderboardFromJson,
+    );
   }
 
   Future<IList<LightUser>> autocompleteUser(String term) {
@@ -142,19 +147,6 @@ class UserRepository(final LichessClient client, final Aggregator aggregator) {
       ),
       mapper: _autocompleteFromJson,
     );
-  }
-
-  /// Whether [username] is an existing lichess account.
-  Future<bool> usernameExists(String username) async {
-    final term = username.toLowerCase();
-    // TODO use a dedicated endpoint if/when it becomes available.
-    final body = await client.read(
-      Uri(path: '/api/player/autocomplete', queryParameters: {'term': term}),
-    );
-    final names = jsonDecode(body) as List<dynamic>;
-
-    // Completions are prefix matches, so the name is only known if one comes back verbatim.
-    return names.any((name) => name is String && name == term);
   }
 
   Future<IList<UserRatingHistoryPerf>> getRatingHistory(UserId id) {
@@ -226,12 +218,11 @@ UserActivity _userActivityFromPick(RequiredPick pick) {
     startTime: pick('interval', 'start').asDateTimeFromMillisecondsOrThrow(),
     endTime: pick('interval', 'end').asDateTimeFromMillisecondsOrThrow(),
     games: games.isEmpty ? null : games,
-    followInNb: pick('follows', 'in', 'nb').asIntOrNull(),
-    followOutNb: pick('follows', 'in', 'nb').asIntOrNull(),
+    followInNb: pick('follows', 'in').letOrNull(_followNbFromPick),
+    followOutNb: pick('follows', 'out').letOrNull(_followNbFromPick),
     tournamentNb: pick('tournaments', 'nb').asIntOrNull(),
     bestTournament: bestTour?.firstOrNull,
     puzzles: pick('puzzles', 'score').letOrNull(UserActivityScore.fromPick),
-    streak: pick('streak').letOrNull(UserActivityStreak.fromPick),
     storm: pick('storm').letOrNull(UserActivityStreak.fromPick),
     correspondenceEnds: correspondenceEnds.isEmpty ? null : correspondenceEnds,
     correspondenceMovesNb: pick('correspondenceMoves', 'nb').asIntOrNull(),
@@ -241,6 +232,10 @@ UserActivity _userActivityFromPick(RequiredPick pick) {
     ).asListOrNull((p) => p('id').asStringOrThrow())?.length,
   );
 }
+
+/// The number of users of a list of follows, which is only given when it is longer than its `ids`.
+int _followNbFromPick(RequiredPick pick) =>
+    pick('nb').asIntOrNull() ?? pick('ids').asListOrThrow((id) => id.value).length;
 
 // --
 UserPerfStats _userPerfStatsFromJson(Map<String, dynamic> json) =>
@@ -324,7 +319,7 @@ UserPerfGame _userPerfGameFromPick(RequiredPick pick) {
   return UserPerfGame(
     finishedAt: pick('at').asDateTimeOrThrow(),
     gameId: pick('gameId').asGameIdOrThrow(),
-    opponentRating: pick('opRating').asIntOrNull(),
+    opponentRating: pick('opInt').asIntOrNull(),
     opponentId: opId('id').asStringOrNull(),
     opponentName: opId('name').asStringOrNull(),
     opponentTitle: opId('title').asStringOrNull(),
@@ -335,21 +330,12 @@ Leaderboard _leaderboardFromJson(Map<String, dynamic> json) =>
     _leaderBoardFromPick(pick(json).required());
 
 Leaderboard _leaderBoardFromPick(RequiredPick pick) {
-  return Leaderboard(
-    bullet: pick('bullet').asListOrEmpty(_leaderboardUserFromPick),
-    blitz: pick('blitz').asListOrEmpty(_leaderboardUserFromPick),
-    rapid: pick('rapid').asListOrEmpty(_leaderboardUserFromPick),
-    classical: pick('classical').asListOrEmpty(_leaderboardUserFromPick),
-    ultrabullet: pick('ultraBullet').asListOrEmpty(_leaderboardUserFromPick),
-    crazyhouse: pick('crazyhouse').asListOrEmpty(_leaderboardUserFromPick),
-    chess960: pick('chess960').asListOrEmpty(_leaderboardUserFromPick),
-    kingOfThehill: pick('kingOfTheHill').asListOrEmpty(_leaderboardUserFromPick),
-    threeCheck: pick('threeCheck').asListOrEmpty(_leaderboardUserFromPick),
-    antichess: pick('antichess').asListOrEmpty(_leaderboardUserFromPick),
-    atomic: pick('atomic').asListOrEmpty(_leaderboardUserFromPick),
-    horde: pick('horde').asListOrEmpty(_leaderboardUserFromPick),
-    racingKings: pick('racingKings').asListOrEmpty(_leaderboardUserFromPick),
-  );
+  final lists = pick.asMapOrThrow<String, dynamic>();
+  return IMap({
+    for (final perf in Perf.values)
+      if (lists.containsKey(perf.name))
+        perf: pick(perf.name).asListOrEmpty(_leaderboardUserFromPick).toIList(),
+  });
 }
 
 LeaderboardUser _leaderboardUserFromPick(RequiredPick pick) {
@@ -359,8 +345,8 @@ LeaderboardUser _leaderboardUserFromPick(RequiredPick pick) {
     id: pick('id').asUserIdOrThrow(),
     username: pick('username').asStringOrThrow(),
     title: pick('title').asStringOrNull(),
-    flair: pick('flair').asStringOrNull(),
-    patronColor: pick('patronColor').asIntOrNull(),
+    countryCode: pick('countryCode').asStringOrNull(),
+    isPatron: pick('patron').asBoolOrFalse(),
     online: pick('online').asBoolOrNull(),
     rating: pick('perfs')
         .letOrThrow((perfsPick) => perfsPick(prefMap.keys.first, 'rating'))
@@ -368,29 +354,5 @@ LeaderboardUser _leaderboardUserFromPick(RequiredPick pick) {
     progress: pick('perfs')
         .letOrThrow((prefsPick) => prefsPick(prefMap.keys.first, 'progress'))
         .asIntOrThrow(),
-  );
-}
-
-IMap<Perf, LeaderboardUser> _top1FromJson(Map<String, dynamic> json) {
-  final map = pick(json).asMapOrEmpty<String, Map<String, dynamic>>();
-  return IMap({
-    for (final entry in map.entries)
-      if (Perf.nameMap.containsKey(entry.key))
-        Perf.nameMap.get(entry.key)!: _top1userFromPick(
-          pick(map[entry.key]).required(),
-          Perf.nameMap.get(entry.key)!,
-        ),
-  });
-}
-
-LeaderboardUser _top1userFromPick(RequiredPick pick, Perf perf) {
-  return LeaderboardUser(
-    id: pick('id').asUserIdOrThrow(),
-    username: pick('username').asStringOrThrow(),
-    title: pick('title').asStringOrNull(),
-    flair: pick('flair').asStringOrNull(),
-    patronColor: pick('patronColor').asIntOrNull(),
-    rating: pick('perfs', perf.name, 'rating').asIntOrThrow(),
-    progress: pick('perfs', perf.name, 'progress').asIntOrThrow(),
   );
 }

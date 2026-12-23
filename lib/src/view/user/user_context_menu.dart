@@ -80,11 +80,11 @@ class const UserContextMenu({final User? user, final UserId? userId, super.key})
                             Navigator.of(context).pop();
                             showSnackBar(
                               context,
-                              context.l10n.challengeXDoesNotAcceptChallenges(value.username),
+                              context.l10n.xDoesNotAcceptChallenges(value.username),
                             );
                           },
-                    icon: LichessIcons.crossed_swords,
-                    child: Text(context.l10n.challengeChallengeToPlay),
+                    icon: LichessIcons.challenge,
+                    child: Text(context.l10n.challengeToPlay),
                   ),
               ],
             ),

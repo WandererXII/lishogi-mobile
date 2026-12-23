@@ -1,15 +1,9 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
-import 'package:lichess_mobile/src/model/account/account_preferences.dart';
+import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/utils/http_network_image.dart';
 import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/utils/lichess_assets.dart';
-import 'package:lichess_mobile/src/widgets/network_image.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -25,8 +19,8 @@ class const ConnectedIcon({
   @override
   Widget build(BuildContext context) {
     final label = isConnected
-        ? (shouldShowIsOnGameLabels ? 'Joined the game' : 'Online')
-        : (shouldShowIsOnGameLabels ? 'Left the game' : context.l10n.noNetwork);
+        ? (shouldShowIsOnGameLabels ? context.l10n.mobilePlayerJoined : context.l10n.online)
+        : (shouldShowIsOnGameLabels ? context.l10n.mobilePlayerLeft : context.l10n.offline);
     return Tooltip(
       message: label,
       child: Icon(
@@ -69,7 +63,7 @@ class const UserAppBarTitleWidget({
             mainAxisSize: .min,
             crossAxisAlignment: .start,
             children: [
-              UserFullNameWidget(user: user, showFlair: false),
+              UserFullNameWidget(user: user),
               if (isOnline)
                 Row(
                   mainAxisSize: .min,
@@ -108,53 +102,20 @@ class const UserAppBarTitleWidget({
   }
 }
 
-/// A wing icon representing a Lichess patron with its chosen color.
-class const PatronIcon({final int? color, final double? size, super.key}) extends StatelessWidget {
+/// A wing icon representing a Lishogi patron.
+class const PatronIcon({final double? size, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final textStyle = DefaultTextStyle.of(context).style;
-    final brightness = Theme.of(context).brightness;
     return Icon(
       LichessIcons.patron,
-      color: color != null
-          ? brightness == Brightness.dark
-                ? patronColorsDark[(color! - 1)]
-                : patronColorsLight[(color! - 1)]
-          : null,
-      size: size ?? textStyle.fontSize,
-      semanticLabel: context.l10n.patronLichessPatron,
+      size: size ?? DefaultTextStyle.of(context).style.fontSize,
+      semanticLabel: context.l10n.patronLishogiPatron,
     );
   }
-
-  static final patronColorsDark = <Color>[
-    const HSLColor.fromAHSL(1.0, 90, 0.52, 0.57).toColor(),
-    const HSLColor.fromAHSL(1.0, 120, 0.32, 0.62).toColor(),
-    const HSLColor.fromAHSL(1.0, 151.9, 0.62, 0.62).toColor(),
-    const HSLColor.fromAHSL(1.0, 190, 0.52, 0.57).toColor(),
-    const HSLColor.fromAHSL(1.0, 207, 0.63, 0.66).toColor(),
-    const HSLColor.fromAHSL(1.0, 220, 0.62, 0.67).toColor(),
-    const HSLColor.fromAHSL(1.0, 270, 0.72, 0.73).toColor(),
-    const HSLColor.fromAHSL(1.0, 310, 0.52, 0.67).toColor(),
-    const HSLColor.fromAHSL(1.0, 0, 0.52, 0.65).toColor(),
-    const HSLColor.fromAHSL(1.0, 37, 0.74, 0.43).toColor(),
-  ];
-
-  static final patronColorsLight = <Color>[
-    const HSLColor.fromAHSL(1.0, 90, 0.60, 0.43).toColor(),
-    const HSLColor.fromAHSL(1.0, 120, 0.52, 0.52).toColor(),
-    const HSLColor.fromAHSL(1.0, 162.9, 0.65, 0.44).toColor(),
-    const HSLColor.fromAHSL(1.0, 190, 0.57, 0.48).toColor(),
-    const HSLColor.fromAHSL(1.0, 207, 0.78, 0.49).toColor(),
-    const HSLColor.fromAHSL(1.0, 220, 0.60, 0.57).toColor(),
-    const HSLColor.fromAHSL(1.0, 270, 0.62, 0.67).toColor(),
-    const HSLColor.fromAHSL(1.0, 310, 0.56, 0.57).toColor(),
-    const HSLColor.fromAHSL(1.0, 0, 0.52, 0.60).toColor(),
-    const HSLColor.fromAHSL(1.0, 37, 0.74, 0.43).toColor(),
-  ];
 }
 
-/// Displays a user name, title, flair (optional) with an optional rating.
-class UserFullNameWidget extends ConsumerWidget {
+/// Displays a user name and title with an optional rating.
+class UserFullNameWidget extends StatelessWidget {
   const new({
     required this.user,
     this.name,
@@ -163,7 +124,6 @@ class UserFullNameWidget extends ConsumerWidget {
     this.ratingDiff,
     this.provisional,
     this.shouldShowOnline = false,
-    this.showFlair = true,
     this.showPatron = true,
     this.style,
     this.onTap,
@@ -178,7 +138,6 @@ class UserFullNameWidget extends ConsumerWidget {
     this.ratingDiff,
     this.provisional,
     this.shouldShowOnline = false,
-    this.showFlair = true,
     this.showPatron = true,
     this.style,
     this.onTap,
@@ -191,7 +150,7 @@ class UserFullNameWidget extends ConsumerWidget {
 
   final int? ratingDiff;
 
-  /// The AI level, if the user is lichess AI.
+  /// The AI level, if the player is the computer.
   final int? aiLevel;
 
   /// Whether the rating is provisional.
@@ -201,9 +160,6 @@ class UserFullNameWidget extends ConsumerWidget {
   /// Whether to show the online status.
   final bool? shouldShowOnline;
 
-  /// Whether to show the user's flair. Defaults to `true`.
-  final bool showFlair;
-
   /// If the user is a patron, show the patron icon in front of their name. Defaults to `true`.
   final bool showPatron;
 
@@ -211,20 +167,15 @@ class UserFullNameWidget extends ConsumerWidget {
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final provisionalStr = provisional == true ? '?' : '';
     final ratingStr = rating != null ? '$rating$provisionalStr' : null;
-    final showRatingAsync = ref.watch(showRatingsPrefProvider);
-    final shouldShowRating = switch (showRatingAsync) {
-      AsyncData(:final value) => value != ShowRatings.no,
-      _ => true,
-    };
 
     final displayName =
         user?.name ??
         name ??
         (aiLevel != null
-            ? context.l10n.aiNameLevelAiLevel('Stockfish', aiLevel.toString())
+            ? context.l10n.engineName(kEngineDisplayName, aiLevel!)
             : context.l10n.anonymous);
 
     final contextTextStyle = style ?? DefaultTextStyle.of(context).style;
@@ -240,7 +191,7 @@ class UserFullNameWidget extends ConsumerWidget {
         if (showPatron && user?.isPatron == true)
           Padding(
             padding: const EdgeInsets.only(right: 5),
-            child: PatronIcon(size: contextTextStyle.fontSize, color: user?.patronColor),
+            child: PatronIcon(size: contextTextStyle.fontSize),
           ),
         if (user?.title != null) ...[
           Text(
@@ -257,16 +208,7 @@ class UserFullNameWidget extends ConsumerWidget {
         Flexible(
           child: Text(displayName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
         ),
-        if (showFlair && user?.flair != null) ...[
-          const SizedBox(width: 5),
-          HttpNetworkImageWidget(
-            lichessFlairSrc(user!.flair!),
-            errorBuilder: (_, _, _) => kEmptyWidget,
-            width: contextTextStyle.fontSize ?? 16.0,
-            height: contextTextStyle.fontSize ?? 16.0,
-          ),
-        ],
-        if (shouldShowRating && ratingStr != null) ...[
+        if (ratingStr != null) ...[
           const SizedBox(width: 5),
           Text(
             ratingStr,
@@ -277,7 +219,7 @@ class UserFullNameWidget extends ConsumerWidget {
             ),
           ),
         ],
-        if (shouldShowRating && ratingDiff != null) ...[
+        if (ratingDiff != null) ...[
           const SizedBox(width: 5),
           Text(
             ratingDiff! > 0 ? '+$ratingDiff' : '$ratingDiff',
@@ -301,80 +243,28 @@ class UserFullNameWidget extends ConsumerWidget {
   }
 }
 
-/// A circular avatar for a Lichess user.
+/// A circular avatar for a Lishogi user.
 ///
-/// Shows the user's flair if available, otherwise their initials with a
-/// deterministic background color derived from the first letter of their name.
+/// Shows the initial of the user, with a background color derived from it.
 class const UserAvatar(final LightUser user, {final double radius = 20.0, super.key})
-    extends ConsumerStatefulWidget {
-  @override
-  ConsumerState<UserAvatar> createState() => _UserAvatarState();
-}
-
-class _UserAvatarState() extends ConsumerState<UserAvatar> {
-  bool _errorLoadingFlair = false;
-
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final client = ref.watch(imageClientProvider);
-    final user = widget.user;
     final initial = user.name[0].toUpperCase();
-    final showFlair = user.flair != null && !_errorLoadingFlair;
-
     return CircleAvatar(
-      radius: widget.radius,
-      foregroundImage: showFlair ? HttpNetworkImage(lichessFlairSrc(user.flair!), client) : null,
-      onForegroundImageError: showFlair
-          ? (_, _) => setState(() => _errorLoadingFlair = true)
-          : null,
-      backgroundColor: showFlair
-          ? ColorScheme.of(context).surfaceContainer
-          : _colorForInitial(initial, Theme.of(context).brightness),
-      child: showFlair ? null : Text(initial, style: const TextStyle(color: Colors.white)),
+      radius: radius,
+      backgroundColor: _colorForInitial(initial, Theme.of(context).brightness),
+      child: Text(initial, style: const TextStyle(color: Colors.white)),
     );
   }
 }
 
 /// The avatar of an account the user is signed in to, as shown by the account button and the
-/// account switcher.
-///
-/// Shows the account [flair] if available, otherwise the account [initials] (see
-/// [accountInitials]).
-class const AccountAvatar({
-  required final String initials,
-  final String? flair,
-  final double radius = 20.0,
-  super.key,
-}) extends ConsumerStatefulWidget {
+/// account switcher, with the account [initials] (see [accountInitials]).
+class const AccountAvatar({required final String initials, final double radius = 20.0, super.key})
+    extends StatelessWidget {
   @override
-  ConsumerState<AccountAvatar> createState() => _AccountAvatarState();
-}
-
-class _AccountAvatarState() extends ConsumerState<AccountAvatar> {
-  bool _errorLoadingFlair = false;
-
-  @override
-  void didUpdateWidget(AccountAvatar oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.flair != widget.flair) _errorLoadingFlair = false;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final client = ref.watch(imageClientProvider);
-    final flair = widget.flair;
-    final showFlair = flair != null && !_errorLoadingFlair;
-
-    return CircleAvatar(
-      radius: widget.radius,
-      foregroundImage: showFlair ? HttpNetworkImage(lichessFlairSrc(flair), client) : null,
-      onForegroundImageError: showFlair
-          ? (_, _) => setState(() => _errorLoadingFlair = true)
-          : null,
-      backgroundColor: showFlair ? ColorScheme.of(context).surfaceContainer : null,
-      child: showFlair ? null : Text(widget.initials),
-    );
-  }
+  Widget build(BuildContext context) => CircleAvatar(radius: radius, child: Text(initials));
 }
 
 Color _colorForInitial(String initial, Brightness brightness) {

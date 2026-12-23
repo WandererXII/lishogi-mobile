@@ -4,7 +4,6 @@ import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart';
-import 'package:lichess_mobile/src/model/analysis/analysis_summary.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/study/study.dart';
 import 'package:lichess_mobile/src/model/study/study_filter.dart';
@@ -23,20 +22,14 @@ class StudyRepository(final Ref ref, final Client client) {
     int page = 1,
   }) {
     return _requestStudies(
-      path: '${category.name}/${order.name}',
+      path: '${category.name}/all/${order.name}',
       queryParameters: {'page': page.toString()},
     );
   }
 
-  Future<StudyList> searchStudies({
-    required String query,
-    required StudyListOrder order,
-    int page = 1,
-  }) {
-    return _requestStudies(
-      path: 'search',
-      queryParameters: {'page': page.toString(), 'q': query, 'order': order.name},
-    );
+  /// The server ignores the order of the results of a search.
+  Future<StudyList> searchStudies({required String query, int page = 1}) {
+    return _requestStudies(path: 'search', queryParameters: {'page': page.toString(), 'q': query});
   }
 
   Future<StudyList> _requestStudies({
@@ -60,49 +53,30 @@ class StudyRepository(final Ref ref, final Client client) {
     );
   }
 
-  Future<(Study study, AnalysisSummary? analysisSummary, String pgn)> getStudy({
-    required StudyId id,
-    StudyChapterId? chapterId,
-  }) async {
-    final study = await client.readJson(
-      Uri(
-        path: (chapterId != null) ? '/study/$id/$chapterId' : '/study/$id',
-        queryParameters: {'chapters': '1'},
-      ),
-      headers: {'Accept': 'application/json'},
-      mapper: Study.fromServerJson,
-    );
+  Future<StudyData> getStudy({required StudyId id, StudyChapterId? chapterId}) => client.readJson(
+    Uri(path: chapterId != null ? '/study/$id/$chapterId' : '/study/$id'),
+    headers: {'Accept': 'application/json'},
+    mapper: StudyData.fromServerJson,
+  );
 
-    final response = await client.readResponse(
-      Uri(
-        path: '/api/study/$id/${chapterId ?? study.chapter.id}.pgn',
-        queryParameters: {'analysisHeader': '1'},
-      ),
-      headers: {'Accept': 'application/x-chess-pgn'},
+  /// The whole study, or a chapter of it, as a KIF file.
+  Future<String> getStudyKif(StudyId id, {StudyChapterId? chapterId}) async {
+    final bytes = await client.readBytes(
+      Uri(path: chapterId != null ? '/study/$id/$chapterId.kif' : '/study/$id.kif'),
     );
-
-    return (study, readAnalysisSummaryFromHeader(response), utf8.decode(response.bodyBytes));
+    return utf8.decode(bytes);
   }
 
-  Future<String> getStudyPgn(StudyId id) async {
-    final pgnBytes = await client.readBytes(
-      Uri(path: '/api/study/$id.pgn'),
-      headers: {'Accept': 'application/x-chess-pgn'},
-    );
-
-    return utf8.decode(pgnBytes);
-  }
-
-  /// Creates one or more (if the PGN contains multiple games) chapters in the study with the given [studyId].
+  /// Creates a chapter in the study with the given [studyId].
   Future<IList<StudyChapterId>> createChapter(
     StudyId studyId,
     CreateStudyChapterPayload chapter, {
     bool initialChapter = false,
   }) async {
     return await client.postReadJson<IList<StudyChapterId>>(
-      Uri(path: '/api/study/$studyId/import-pgn'),
+      Uri(path: '/api/study/$studyId/import-usi'),
       body: {
-        'pgn': chapter.pgn,
+        'usi': chapter.usiLine,
         'name': chapter.name,
         'orientation': chapter.orientation.name,
         if (chapter.variant != null) 'variant': chapter.variant!.name,

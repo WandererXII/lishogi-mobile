@@ -1,8 +1,10 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:clock/clock.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,38 +12,86 @@ import 'package:material_ui/material_ui.dart';
 const _kClockFontSize = 26.0;
 const _kClockTenthFontSize = 20.0;
 const _kClockHundredsFontSize = 18.0;
+const _kClockByoyomiFontSize = 15.0;
 
-/// A stateless widget that displays the time left on the clock.
+/// A stateless widget that displays the time left on the clock, with the byoyomi periods left.
 ///
-/// For a clock widget that automatically counts down, see [CountdownClockBuilder].
-class const Clock({
+/// For a clock widget that automatically counts down, see [CountdownClockBuilder] and
+/// [CountdownSideClockBuilder].
+class Clock extends StatelessWidget {
+  const new({
+    required this.timeLeft,
+    this.byoyomi = Duration.zero,
+    this.periodsLeft = 0,
+    this.isInByoyomi = false,
+    this.active = false,
+    this.clockStyle,
+    this.emergencyThreshold,
+    this.clockTenths,
+    this.padLeft = false,
+    this.padding = const EdgeInsets.symmetric(vertical: 3.0, horizontal: 5.0),
+    super.key,
+  });
+
+  /// The clock of a player who has [totalPeriods] periods of [byoyomi] in the game.
+  new side(
+    SideClock clock, {
+    this.byoyomi = Duration.zero,
+    int totalPeriods = 0,
+    this.active = false,
+    this.clockStyle,
+    this.emergencyThreshold,
+    this.clockTenths,
+    this.padLeft = false,
+    this.padding = const EdgeInsets.symmetric(vertical: 3.0, horizontal: 5.0),
+    super.key,
+  }) : timeLeft = clock.timeLeft,
+       periodsLeft = math.max(0, totalPeriods - clock.spentPeriods),
+       isInByoyomi = clock.isInByoyomi;
+
   /// The time left to be displayed on the clock.
-  required final Duration timeLeft,
+  final Duration timeLeft;
+
+  /// The length of a byoyomi period, zero without byoyomi.
+  final Duration byoyomi;
+
+  /// The number of byoyomi periods that are not started yet.
+  final int periodsLeft;
+
+  /// Whether [timeLeft] is that of a byoyomi period.
+  final bool isInByoyomi;
 
   /// If `true`, the active colors are used unless the clock is in emergency.
-  final bool active = false,
+  final bool active;
 
   /// Clock style to use.
-  final ClockStyle? clockStyle,
+  final ClockStyle? clockStyle;
 
   /// If [timeLeft] is at or below [emergencyThreshold], the emergency background is used, dimmed
   /// when the clock is inactive and still has time remaining.
-  final Duration? emergencyThreshold,
-  final ClockTenths? clockTenths,
+  ///
+  /// With byoyomi, it is not used: the emergency is the last third of a period.
+  final Duration? emergencyThreshold;
+  final ClockTenths? clockTenths;
 
   /// Whether to pad with a leading zero (default is `false`).
-  final bool padLeft = false,
+  final bool padLeft;
 
   /// Padding around the clock.
-  final EdgeInsets padding = const EdgeInsets.symmetric(vertical: 3.0, horizontal: 5.0),
-  super.key,
-}) extends StatelessWidget {
+  final EdgeInsets padding;
+
+  bool get _hasByoyomi => byoyomi > Duration.zero && (isInByoyomi || periodsLeft > 0);
+
+  bool get _isEmergency => _hasByoyomi
+      ? isInByoyomi && timeLeft < byoyomi ~/ 3
+      : emergencyThreshold != null && timeLeft <= emergencyThreshold!;
+
   @override
   Widget build(BuildContext context) {
     final hours = timeLeft.inHours;
     final mins = timeLeft.inMinutes.remainder(60);
     final secs = timeLeft.inSeconds.remainder(60).toString().padLeft(2, '0');
-    final isEmergency = emergencyThreshold != null && timeLeft <= emergencyThreshold!;
+    final isEmergency = _isEmergency;
 
     final showTenths = switch (clockTenths) {
       ClockTenths.never => false,
@@ -74,8 +124,8 @@ class const Clock({
       child: Padding(
         padding: padding,
         // The clock must stay on one line: wrapping (e.g. when tenths show up below 10 seconds
-        // with a large text size) makes it taller and pushes away the widgets below it, such as
-        // the crazyhouse pockets. Shrink it to fit the available width instead.
+        // with a large text size) makes it taller and pushes away the widgets below it. Shrink it to fit the
+        // available width instead.
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: MediaQuery.withClampedTextScaling(
@@ -103,7 +153,12 @@ class const Clock({
                       text: '.${timeLeft.inMilliseconds.remainder(1000) ~/ 100}',
                       style: const TextStyle(fontSize: _kClockTenthFontSize),
                     ),
-                  if (!active && timeLeft < const Duration(seconds: 1))
+                  if (_hasByoyomi && periodsLeft > 0)
+                    TextSpan(
+                      text: '|${byoyomi.inSeconds}s${periodsLeft > 1 ? '(${periodsLeft}x)' : ''}',
+                      style: const TextStyle(fontSize: _kClockByoyomiFontSize),
+                    ),
+                  if (!_hasByoyomi && !active && timeLeft < const Duration(seconds: 1))
                     TextSpan(
                       text: '${timeLeft.inMilliseconds.remainder(1000) ~/ 10 % 10}',
                       style: const TextStyle(fontSize: _kClockHundredsFontSize),
@@ -297,5 +352,35 @@ class _CountdownClockState() extends State<CountdownClockBuilder> {
   @override
   Widget build(BuildContext context) {
     return RepaintBoundary(child: widget.builder(context, timeLeft));
+  }
+}
+
+/// Like [CountdownClockBuilder], for a clock with byoyomi: the periods are used one after the other
+/// once the time has run out.
+class const CountdownSideClockBuilder({
+  required final SideClock clock,
+  required final Duration byoyomi,
+
+  /// The number of byoyomi periods the player has in the game.
+  required final int totalPeriods,
+  required final bool active,
+  required final Widget Function(BuildContext context, SideClock clock) builder,
+  final Duration? delay,
+  final DateTime? clockUpdatedAt,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final total = clock.total(byoyomi: byoyomi, totalPeriods: totalPeriods);
+    return CountdownClockBuilder(
+      timeLeft: total,
+      active: active,
+      delay: delay,
+      clockUpdatedAt: clockUpdatedAt,
+      builder: (context, timeLeft) => builder(
+        context,
+        clock.run(total - timeLeft, byoyomi: byoyomi, totalPeriods: totalPeriods),
+      ),
+    );
   }
 }

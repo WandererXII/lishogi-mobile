@@ -1,13 +1,11 @@
-import 'package:lc0/lc0.dart';
 import 'package:multistockfish/multistockfish.dart';
 
-/// A snapshot of what a native engine is doing, whichever backend it is.
+/// A snapshot of what a native engine is doing.
 ///
-/// Both plugins publish the same thing — a lifecycle phase, a step within it,
-/// how long it has been there, and whatever the native side last complained
-/// about — because the engine runs on a thread Dart does not own and `state`
-/// alone only says *that* it failed. This is that snapshot with the plugin's
-/// types flattened out, so an [EngineFailure] can describe either engine.
+/// The engine runs on a thread Dart does not own, and its state alone only says *that* it failed.
+/// The plugin publishes more: a lifecycle phase, a step within it, how long it has been there, and
+/// whatever the native side last complained about. This is that snapshot with the plugin's types
+/// flattened out.
 class EngineDiagnostics {
   const new({
     required this.phase,
@@ -18,13 +16,6 @@ class EngineDiagnostics {
   });
 
   new stockfish(StockfishDiagnostics diagnostics)
-    : phase = diagnostics.phase.name,
-      step = diagnostics.step,
-      elapsed = diagnostics.elapsed,
-      looksStuck = diagnostics.looksStuck,
-      lastError = diagnostics.lastError;
-
-  new lc0(Lc0Diagnostics diagnostics)
     : phase = diagnostics.phase.name,
       step = diagnostics.step,
       elapsed = diagnostics.elapsed,
@@ -42,9 +33,8 @@ class EngineDiagnostics {
 
   /// Whether the engine looks wedged rather than merely busy.
   ///
-  /// Decided by the plugin, because what counts as too long depends on the
-  /// engine: loading an LC0 network is real work where the equivalent Stockfish
-  /// transition is a handover.
+  /// Decided by the plugin, because what counts as too long depends on the step: loading a network is
+  /// real work where another transition is a handover.
   final bool looksStuck;
 
   /// The most recent error reported by the native library, if any.

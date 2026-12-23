@@ -1,10 +1,14 @@
 import 'package:collection/collection.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
+import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
-import 'package:lichess_mobile/src/model/common/uci.dart';
+import 'package:lichess_mobile/src/model/common/node_annotations.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/common/usi.dart';
+import 'package:lichess_mobile/src/model/common/usi_line.dart';
+import 'package:lichess_mobile/src/utils/json.dart';
 import 'package:logging/logging.dart';
 
 part 'node.freezed.dart';
@@ -24,8 +28,14 @@ abstract class Node({
   /// The local evaluation of the position.
   var ClientEval? eval,
 
-  /// The opening associated with this node.
-  var Opening? opening,
+  /// The evaluation of the position by the computer analysis of the server.
+  var ExternalEval? serverEval,
+
+  /// The comments, glyphs and shapes of the position.
+  var NodeAnnotations annotations = .empty,
+
+  /// The time left to the side that played the move, or that both sides start with at the root.
+  var Duration? clock,
 }) {
   final List<Branch> children = [];
 
@@ -39,7 +49,7 @@ abstract class Node({
     if (children.any((c) => c.id == node.id)) {
       final baseId = node.id.basePair;
       final count = children.where((c) => c.id.basePair == baseId).length;
-      node.id = UciCharPair.disambiguated(baseId, count);
+      node.id = UsiCharPair.disambiguated(baseId, count);
     }
     children.add(node);
   }
@@ -51,14 +61,14 @@ abstract class Node({
     if (matching.isNotEmpty) {
       node.id = baseId;
       for (int i = 0; i < matching.length; i++) {
-        matching[i].id = UciCharPair.disambiguated(baseId, i + 1);
+        matching[i].id = UsiCharPair.disambiguated(baseId, i + 1);
       }
     }
     children.insert(0, node);
   }
 
   /// Finds the child node with that id.
-  Branch? childById(UciCharPair id) {
+  Branch? childById(UsiCharPair id) {
     return children.firstWhereOrNull((node) => node.id == id);
   }
 
@@ -72,7 +82,7 @@ abstract class Node({
     }
   }
 
-  bool isOnMainline(UciPath path) {
+  bool isOnMainline(UsiPath path) {
     if (path.isEmpty) return true;
     final pathId = path.head;
     final child = children.firstOrNull;
@@ -84,8 +94,8 @@ abstract class Node({
   }
 
   /// Selects all nodes on that path.
-  Iterable<Node> nodesOn(UciPath path) sync* {
-    UciPath currentPath = path;
+  Iterable<Node> nodesOn(UsiPath path) sync* {
+    UsiPath currentPath = path;
 
     Branch? pickChild(Node node) {
       final id = currentPath.head;
@@ -108,8 +118,8 @@ abstract class Node({
   }
 
   /// Selects all branches on that path.
-  Iterable<Branch> branchesOn(UciPath path) sync* {
-    UciPath currentPath = path;
+  Iterable<Branch> branchesOn(UsiPath path) sync* {
+    UsiPath currentPath = path;
 
     Branch? pickChild(Node node) {
       final id = currentPath.head;
@@ -130,12 +140,12 @@ abstract class Node({
   }
 
   /// Gets the path of the mainline.
-  UciPath get mainlinePath => UciPath.fromNodeList(mainline);
+  UsiPath get mainlinePath => UsiPath.fromNodeList(mainline);
 
   /// Updates the node at the given path.
   ///
   /// Returns the updated node, or null if the node was not found.
-  Node? updateAt(UciPath path, void Function(Node node) update) {
+  Node? updateAt(UsiPath path, void Function(Node node) update) {
     final node = nodeAtOrNull(path);
     if (node != null) {
       update(node);
@@ -153,12 +163,10 @@ abstract class Node({
   }
 
   void merge(Node other) {
-    if (other.eval != null) {
-      eval = other.eval;
-    }
-    if (other.opening != null) {
-      opening = other.opening;
-    }
+    eval = other.eval ?? eval;
+    serverEval = other.serverEval ?? serverEval;
+    clock = other.clock ?? clock;
+    annotations = annotations.merge(other.annotations);
     for (final otherChild in other.children) {
       final child = childById(otherChild.id);
       if (child != null) {
@@ -178,8 +186,8 @@ abstract class Node({
   ///
   /// If [prepend] is true, the new node is added at the beginning of the children.
   /// If [replace] is true, the children of the existing node are replaced.
-  (UciPath?, bool) addNodeAt(
-    UciPath path,
+  (UsiPath?, bool) addNodeAt(
+    UsiPath path,
     Branch newNode, {
     bool prepend = false,
     bool replace = false,
@@ -207,14 +215,14 @@ abstract class Node({
   }
 
   /// Adds a list of nodes at the given path and returns the new path.
-  UciPath? addNodesAt(UciPath path, Iterable<Branch> newNodes, {bool prepend = false}) {
+  UsiPath? addNodesAt(UsiPath path, Iterable<Branch> newNodes, {bool prepend = false}) {
     final node = newNodes.elementAtOrNull(0);
     if (node == null) return path;
     final (newPath, _) = addNodeAt(path, node, prepend: prepend);
     return newPath != null ? addNodesAt(newPath, newNodes.skip(1), prepend: prepend) : null;
   }
 
-  /// Adds a new node with that [Move] at the given path.
+  /// Adds a new node with that [MoveOrDrop] at the given path.
   ///
   /// Returns a tuple of the new path and whether the node was added.
   /// Returns null if the node at path does not exist.
@@ -225,31 +233,29 @@ abstract class Node({
   /// If [replace] is true, the children of the existing node are replaced.
   /// If [isUserAdded] is true and the new node will be on the mainline, it is
   /// marked as user-added, which causes it to be displayed in italic in the move list.
-  (UciPath?, bool) addMoveAt(
-    UciPath path,
-    Move move, {
+  (UsiPath?, bool) addMoveAt(
+    UsiPath path,
+    MoveOrDrop move, {
     bool prepend = false,
     bool replace = false,
     Duration? clock,
     bool isUserAdded = false,
   }) {
     final parentNode = nodeAt(path);
-    final normalizedMove = parentNode.position.normalizeMove(move);
-
-    final (newPos, newSan) = parentNode.position.makeSan(normalizedMove);
+    final (newPos, playedMove) = parentNode.position.playMove(move);
     final willBeMainline =
         (prepend || replace || parentNode.children.isEmpty) && isOnMainline(path);
     final newNode = Branch(
-      sanMove: SanMove(newSan, normalizedMove),
+      playedMove: playedMove,
       position: newPos,
-      comments: (clock != null) ? [PgnComment(clock: clock)] : null,
+      clock: clock,
       isUserAdded: isUserAdded && willBeMainline,
     );
     return addNodeAt(path, newNode, prepend: prepend, replace: replace);
   }
 
   /// Adds a list of moves at the given path and returns the new path or null if the node at the path does not exist.
-  UciPath? addMovesAt(UciPath path, Iterable<Move> moves, {bool prepend = false}) {
+  UsiPath? addMovesAt(UsiPath path, Iterable<MoveOrDrop> moves, {bool prepend = false}) {
     final move = moves.elementAtOrNull(0);
     if (move == null) return path;
     final (newPath, _) = addMoveAt(path, move, prepend: prepend);
@@ -257,12 +263,12 @@ abstract class Node({
   }
 
   /// Deletes the node at the given path.
-  void deleteAt(UciPath path) {
+  void deleteAt(UsiPath path) {
     parentAt(path).children.removeWhere((child) => child.id == path.last);
   }
 
   /// Promotes the node at the given path.
-  void promoteAt(UciPath path, {required bool toMainline}) {
+  void promoteAt(UsiPath path, {required bool toMainline}) {
     final nodes = nodesOn(path).toList();
     for (int i = nodes.length - 2; i >= 0; i--) {
       final node = nodes[i + 1];
@@ -276,7 +282,7 @@ abstract class Node({
   }
 
   /// Gets the node at the given path.
-  Node nodeAt(UciPath path) {
+  Node nodeAt(UsiPath path) {
     if (path.isEmpty) return this;
     final child = childById(path.head!);
     if (child != null) {
@@ -287,7 +293,7 @@ abstract class Node({
   }
 
   /// Gets the node at the given path, or null if it does not exist.
-  Node? nodeAtOrNull(UciPath path) {
+  Node? nodeAtOrNull(UsiPath path) {
     if (path.isEmpty) return this;
     final child = childById(path.head!);
     if (child != null) {
@@ -298,7 +304,7 @@ abstract class Node({
   }
 
   /// Gets the branch at the given path, or null if it does not exist.
-  Branch? branchAt(UciPath path) {
+  Branch? branchAt(UsiPath path) {
     final node = nodeAtOrNull(path);
     if (node != null && node is Branch) {
       return node;
@@ -308,344 +314,222 @@ abstract class Node({
   }
 
   /// Gets the parent node at the given path
-  Node parentAt(UciPath path) {
+  Node parentAt(UsiPath path) {
     return nodeAt(path.penultimate);
   }
 
-  /// Export the tree to a PGN string.
-  ///
-  /// Optionally, headers and initial game comments can be provided.
-  String makePgn([IMap<String, String>? headers, IList<PgnComment>? rootComments]) {
-    final pgnNode = PgnNode<PgnNodeData>();
-    final List<({Node from, PgnNode<PgnNodeData> to})> stack = [(from: this, to: pgnNode)];
-
-    while (stack.isNotEmpty) {
-      final frame = stack.removeLast();
-      for (int childIdx = 0; childIdx < frame.from.children.length; childIdx++) {
-        final childFrom = frame.from.children[childIdx];
-        final childTo = PgnChildNode(
-          PgnNodeData(
-            san: childFrom.sanMove.san,
-            startingComments: childFrom.startingComments?.map((c) => c.makeComment()).toList(),
-            comments: (childFrom.lichessAnalysisComments ?? childFrom.comments)?.map((c) {
-              final eval = childFrom.eval;
-              final pgnEval = eval?.cp != null
-                  ? PgnEvaluation.pawns(pawns: cpToPawns(eval!.cp!), depth: eval.depth)
-                  : eval?.mate != null
-                  ? PgnEvaluation.mate(mate: eval!.mate, depth: eval.depth)
-                  : c.eval;
-              return PgnComment(
-                text: c.text,
-                shapes: c.shapes,
-                clock: c.clock,
-                emt: c.emt,
-                eval: pgnEval,
-              ).makeComment();
-            }).toList(),
-            nags: childFrom.nags,
-          ),
-        );
-        frame.to.children.add(childTo);
-        stack.add((from: childFrom, to: childTo));
-      }
-    }
-
-    final pgnGame = PgnGame(
-      headers: headers?.unlock ?? {},
-      moves: pgnNode,
-      comments: rootComments?.map((c) => c.makeComment()).toList() ?? [],
-    );
-
-    return pgnGame.makePgn();
-  }
-
-  /// Exports the line going through [path] as a PGN string.
-  ///
-  /// Mirrors the website's "Copy main line PGN" and "Copy variation PGN": the moves up to [path]
-  /// are exported as a single line, dropping the sidelines branching off them, then the line
-  /// follows the first child of each node to the end. Sidelines after [path] are kept only when
-  /// [includeVariations] is true.
-  ///
-  /// Comments and annotations are dropped. A `Variant` or `FEN` tag is added when the line does not
-  /// start from the standard initial position. Returns an empty string when the line has no move.
-  String makeLinePgn(UciPath path, {required Variant variant, required bool includeVariations}) {
-    final pgnRoot = PgnNode<PgnNodeData>();
-
-    PgnNode<PgnNodeData> pgnNode = pgnRoot;
+  /// The moves of the line going through [path], followed to its end by the first child of each
+  /// node.
+  Iterable<MoveOrDrop> lineMoves(UsiPath path) sync* {
     Node node = this;
     for (final branch in branchesOn(path)) {
-      final pgnChild = PgnChildNode(PgnNodeData(san: branch.sanMove.san));
-      pgnNode.children.add(pgnChild);
-      pgnNode = pgnChild;
+      yield branch.playedMove.move;
       node = branch;
     }
+    yield* node.mainline.map((branch) => branch.playedMove.move);
+  }
 
-    final List<({Node from, PgnNode<PgnNodeData> to})> stack = [(from: node, to: pgnNode)];
-    while (stack.isNotEmpty) {
-      final frame = stack.removeLast();
-      final children = includeVariations ? frame.from.children : frame.from.children.take(1);
-      for (final childFrom in children) {
-        final childTo = PgnChildNode(PgnNodeData(san: childFrom.sanMove.san));
-        frame.to.children.add(childTo);
-        stack.add((from: childFrom, to: childTo));
-      }
+  /// Writes the line going through [path] as USI: `sfen <sfen> moves 7g7f ...`.
+  ///
+  /// The part `sfen <sfen>` is `startpos` when the line starts from the usual position. Returns an
+  /// empty string when the line has no move.
+  String makeUsiLine(UsiPath path) {
+    final moves = lineMoves(path);
+    return moves.isEmpty ? '' : UsiLine(position: position, moves: moves.toList()).toString();
+  }
+
+  /// Adds the children described by a list of nodes of the server.
+  ///
+  /// With [areVariations], the first of them does not continue the line of this node.
+  void _addChildrenFromPick(Pick pick, {int nesting = 1, bool areVariations = false}) {
+    final nodes = pick.asListOrEmpty((node) => node);
+    for (final (index, node) in nodes.indexed) {
+      final isContinuation = !areVariations && index == 0 && (nodes.length == 1 || nesting == 1);
+      final childNesting = isContinuation ? nesting : nesting + 1;
+      _addChildFromPick(node, nesting: childNesting, isCollapsed: nesting > 2);
     }
+  }
 
-    // A line without any move has nothing to export: don't return bare headers.
-    if (pgnRoot.children.isEmpty) return '';
+  Branch? _addChildFromPick(
+    RequiredPick pick, {
+    int nesting = 1,
+    bool isCollapsed = false,
+    bool withChildren = true,
+  }) {
+    final move = pick('usi').asUsiMoveOrNull();
+    if (move == null || !position.isLegal(move)) {
+      _logger.warning('Invalid move: ${pick('usi').value}, on position: ${position.sfen}');
+      return null;
+    }
+    final (newPosition, playedMove) = position.playMove(move);
+    final branch = Branch(
+      position: newPosition,
+      playedMove: playedMove,
+      isComputerVariation: pick('comp').asBoolOrFalse(),
+      forceVariation: pick('forceVariation').asBoolOrFalse(),
+      isCollapsed: isCollapsed,
+    ).._readAnnotations(pick);
+    // The analysis says nothing about a checkmate, but the gauge should show it.
+    if (branch.serverEval == null && serverEval != null && newPosition.isCheckmate) {
+      branch.serverEval = ExternalEval(
+        cp: null,
+        mate: newPosition.turn == Side.sente ? -1 : 1,
+        depth: 1,
+      );
+    }
+    addChild(branch);
+    if (withChildren) branch._addChildrenFromPick(pick('children'), nesting: nesting);
+    return branch;
+  }
 
-    // Compare against the variant's own initial position: the initial FEN of crazyhouse and
-    // three-check carries extra fields and never equals the standard one.
-    final fen = position.fen;
-    return PgnGame(
-      headers: {
-        if (variant != Variant.standard) 'Variant': variant.pgnName,
-        if (fen != Position.initialPosition(variant.rule).fen) 'FEN': fen,
-      },
-      moves: pgnRoot,
-      comments: [],
-    ).makePgn();
+  void _readAnnotations(RequiredPick pick) {
+    annotations = NodeAnnotations.fromPick(pick);
+    clock = pick('clock').asDurationFromCentiSecondsOrNull();
+    serverEval = pick('eval').letOrNull(ExternalEval.fromServerPick);
   }
 }
 
 /// A branch node of a game tree
 ///
-/// It has an associated [SanMove] and an id to identify it using an [UciPath].
+/// It has an associated [PlayedMove] and an id to identify it using an [UsiPath].
 class Branch({
   required super.position,
   super.eval,
-  super.opening,
+  super.serverEval,
+  super.annotations,
+  super.clock,
 
   /// The associated move.
-  required final SanMove sanMove,
+  required final PlayedMove playedMove,
 
-  UciCharPair? id,
+  UsiCharPair? id,
 
-  /// Whether this branch is from a variation generated by lichess computer analysis.
+  /// Whether this branch is from a variation generated by the computer analysis.
   final bool isComputerVariation = false,
+
+  /// Whether this branch is a variation, even if it is the first child of its parent.
+  var bool forceVariation = false,
 
   /// Whether the branch should be hidden in the tree view.
   var bool isCollapsed = false,
 
-  /// Whether this branch was added by the user during analysis (not from the original PGN).
+  /// Whether this branch was added by the user during analysis (not from the original game).
   final bool isUserAdded = false,
-
-  /// Lichess analysis comments.
-  ///
-  /// These are standard PGN comments, but get a special treatment.
-  var List<PgnComment>? lichessAnalysisComments,
-  // below are fields from dartchess [PgnNodeData]
-  /// PGN comments before the move.
-  var List<PgnComment>? startingComments,
-
-  /// PGN comments after the move.
-  var List<PgnComment>? comments,
-
-  /// Numeric Annotation Glyphs for the move.
-  var List<int>? nags,
 }) extends Node {
-  UciCharPair? _id = id;
+  UsiCharPair? _id = id;
 
   /// The id of the branch, using a concise notation of associated move.
-  UciCharPair get id => _id ?? UciCharPair.fromMove(sanMove.move);
+  UsiCharPair get id => _id ??= UsiCharPair.fromMove(playedMove.move, rule: position.rule);
 
-  set id(UciCharPair value) => _id = value;
+  set id(UsiCharPair value) => _id = value;
 
   @override
   ViewBranch get view => ViewBranch(
     id: id,
     position: position,
-    sanMove: sanMove,
+    playedMove: playedMove,
     eval: eval,
-    opening: opening,
+    serverEval: serverEval,
+    annotations: annotations,
+    clock: clock,
     children: IList(children.map((child) => child.view)),
     isComputerVariation: isComputerVariation,
+    forceVariation: forceVariation,
     isCollapsed: isCollapsed,
     isUserAdded: isUserAdded,
-    lichessAnalysisComments: lichessAnalysisComments?.lock,
-    startingComments: startingComments?.lock,
-    comments: comments?.lock,
-    nags: nags?.lock,
   );
 
   /// Gets the branch at the given path
   @override
-  Branch branchAt(UciPath path) => nodeAt(path) as Branch;
-
-  @override
-  void merge(Node other) {
-    if (other is Branch) {
-      other.lichessAnalysisComments?.forEach((c) {
-        if (lichessAnalysisComments == null) {
-          lichessAnalysisComments = [c];
-        } else {
-          final existing = lichessAnalysisComments?.firstWhereOrNull((e) => e.text == c.text);
-          if (existing == null) {
-            lichessAnalysisComments?.add(c);
-          }
-        }
-      });
-      other.startingComments?.forEach((c) {
-        if (startingComments == null) {
-          startingComments = [c];
-        } else {
-          final existing = startingComments?.firstWhereOrNull((e) => e.text == c.text);
-          if (existing == null) {
-            startingComments?.add(c);
-          }
-        }
-      });
-      other.comments?.forEach((c) {
-        if (comments == null) {
-          comments = [c];
-        } else {
-          final existing = comments?.firstWhereOrNull((e) => e.text == c.text);
-          if (existing == null) {
-            comments?.add(c);
-          }
-        }
-      });
-      if (other.nags != null) {
-        nags = other.nags;
-      }
-    }
-    super.merge(other);
-  }
-
-  /// Gets the first available clock from the comments.
-  Duration? get clock {
-    final clockComment = (lichessAnalysisComments ?? comments)?.firstWhereOrNull(
-      (c) => c.clock != null,
-    );
-    return clockComment?.clock;
-  }
-
-  /// Gets the first available external eval from the comments.
-  ExternalEval? get externalEval {
-    final comment = (lichessAnalysisComments ?? comments)?.firstWhereOrNull((c) => c.eval != null);
-    return comment?.eval != null ? ExternalEval.fromPgnEval(comment!.eval!) : null;
-  }
+  Branch branchAt(UsiPath path) => nodeAt(path) as Branch;
 
   @override
   String toString() {
-    return 'Branch(id: $id, fen: ${position.fen}, sanMove: $sanMove, eval: $eval, children: $children)';
+    return 'Branch(id: $id, sfen: ${position.sfen}, playedMove: $playedMove, eval: $eval, children: $children)';
   }
 }
 
 /// The root node of a game tree.
 ///
 /// Represents the initial position, where no move has been played yet.
-class Root({required super.position, super.eval}) extends Node {
+class Root({required super.position, super.eval, super.serverEval, super.annotations, super.clock})
+    extends Node {
   @override
   ViewRoot get view => ViewRoot(
     position: position,
     eval: eval,
+    serverEval: serverEval,
+    annotations: annotations,
+    clock: clock,
     children: IList(children.map((child) => child.view)),
   );
 
-  /// Creates a flat game tree from a PGN string.
+  /// Creates a tree with a single line.
   ///
-  /// Assumes that the PGN string is valid and that the moves are legal.
-  factory fromPgnMoves(String pgn) {
-    Position position = Chess.initial;
+  /// Stops at the first move that is not legal.
+  factory fromMoves(Position position, Iterable<MoveOrDrop> moves) {
     final root = Root(position: position);
     Node current = root;
-    final moves = pgn.split(' ');
-    for (final san in moves) {
-      final move = position.parseSan(san);
-      position = position.playUnchecked(move!);
-      final nextNode = Branch(sanMove: SanMove(san, move), position: position);
-      current.addChild(nextNode);
-      current = nextNode;
+    for (final move in moves) {
+      if (!current.position.isLegal(move)) {
+        _logger.warning('Invalid move: ${move.usi}, on position: ${current.position.sfen}');
+        break;
+      }
+      final (newPosition, playedMove) = current.position.playMove(move);
+      final branch = Branch(playedMove: playedMove, position: newPosition);
+      current.addChild(branch);
+      current = branch;
     }
     return root;
   }
 
-  /// Creates a game tree from a PGN game.
+  /// Reads a tree of the server.
   ///
-  /// Any non legal move will be ignored.
-  /// An optional callback can be provided to be called on each visited node.
-  factory fromPgnGame(
-    PgnGame game, {
-    bool isLichessAnalysis = false,
-    bool hideVariations = false,
-    void Function(Root root, Branch branch, bool isMainline)? onVisitNode,
-  }) {
-    final root = Root(position: PgnGame.startingPosition(game.headers));
+  /// It is either the root node, with its children, or `treeParts`: the list of the nodes of the
+  /// mainline, starting with the root, in which only the variations are among the children.
+  ///
+  /// Any illegal move is ignored, with what follows it.
+  factory fromServerPick(Pick pick, {Rule rule = Rule.shogi}) {
+    final value = pick.required();
+    final parts = value.value is List ? value.asListOrThrow((part) => part) : [value];
+    final rootPick = parts.first;
+    final root = Root(position: positionFromSfen(rootPick('sfen').asStringOrThrow(), rule: rule))
+      .._readAnnotations(rootPick);
 
-    final List<({PgnNode<PgnNodeData> from, Node to, int nesting})> stack = [
-      (from: game.moves, to: root, nesting: 1),
-    ];
-
-    while (stack.isNotEmpty) {
-      final frame = stack.removeLast();
-      for (int childIdx = 0; childIdx < frame.from.children.length; childIdx++) {
-        final childFrom = frame.from.children[childIdx];
-        final move = frame.to.position.parseSan(childFrom.data.san);
-        if (move != null) {
-          final newPos = frame.to.position.playUnchecked(move);
-          final isMainline = stack.isEmpty;
-          final comments = childFrom.data.comments?.map(PgnComment.fromPgn).map((c) {
-            if (c.eval == null && isLichessAnalysis && isMainline && newPos.isCheckmate) {
-              return PgnComment(
-                text: c.text,
-                clock: c.clock,
-                emt: c.emt,
-                // lichess analysis does not provide eval for checkmate, and we want it to be displayed
-                // in the eval bar
-                eval: PgnEvaluation.mate(mate: newPos.turn == Side.white ? -1 : 1, depth: 1),
-              );
-            }
-            return c;
-          });
-
-          final branch = Branch(
-            sanMove: SanMove(childFrom.data.san, move),
-            position: newPos,
-            isCollapsed: frame.nesting > 2 || hideVariations && childIdx > 0,
-            isComputerVariation: isLichessAnalysis && childIdx > 0,
-            lichessAnalysisComments: isLichessAnalysis ? comments?.toList() : null,
-            startingComments: isLichessAnalysis
-                ? null
-                : childFrom.data.startingComments?.map(PgnComment.fromPgn).toList(),
-            comments: isLichessAnalysis ? null : comments?.toList(),
-            nags: childFrom.data.nags,
-          );
-
-          frame.to.addChild(branch);
-          stack.add((
-            from: childFrom,
-            to: branch,
-            nesting:
-                frame.from.children.length == 1 ||
-                    // mainline continuation
-                    (childIdx == 0 && frame.nesting == 1)
-                ? frame.nesting
-                : frame.nesting + 1,
-          ));
-
-          onVisitNode?.call(root, branch, isMainline);
-        } else {
-          _logger.warning('Invalid move: ${childFrom.data.san}, on position: ${frame.to.position}');
-        }
-      }
+    Node current = root;
+    Pick variations = rootPick('children');
+    for (final part in parts.skip(1)) {
+      final child = current._addChildFromPick(part, withChildren: false);
+      // The variations are the siblings of the next mainline move, so they come after it.
+      current._addChildrenFromPick(variations, areVariations: true);
+      if (child == null) return root;
+      current = child;
+      variations = part('children');
     }
+    current._addChildrenFromPick(variations);
     return root;
   }
 }
 
 /// An immutable view of a [Node].
 abstract class const ViewNode() {
-  UciCharPair? get id;
-  SanMove? get sanMove;
+  UsiCharPair? get id;
+  PlayedMove? get playedMove;
   Position get position;
   IList<ViewBranch> get children;
   ClientEval? get eval;
-  Opening? get opening;
-  IList<PgnComment>? get startingComments;
-  IList<PgnComment>? get comments;
-  IList<PgnComment>? get lichessAnalysisComments;
-  IList<int>? get nags;
+  ExternalEval? get serverEval;
+  NodeAnnotations get annotations;
+  Duration? get clock;
+
+  IList<NodeComment> get comments => annotations.comments;
+  IList<Glyph> get glyphs => annotations.glyphs;
+  IList<NodeShape> get shapes => annotations.shapes;
+
+  /// The comments that have something to show.
+  Iterable<NodeComment> get textComments => comments.where((c) => c.text.isNotEmpty);
+
+  bool get hasTextComment => textComments.isNotEmpty;
 
   Iterable<ViewBranch> get mainline sync* {
     ViewNode current = this;
@@ -657,13 +541,13 @@ abstract class const ViewNode() {
   }
 
   /// Finds the child node with that id.
-  ViewBranch? childById(UciCharPair id) {
+  ViewBranch? childById(UsiCharPair id) {
     return children.firstWhereOrNull((node) => node.id == id);
   }
 
   /// Selects all branches on that path.
-  Iterable<ViewBranch> branchesOn(UciPath path) sync* {
-    UciPath currentPath = path;
+  Iterable<ViewBranch> branchesOn(UsiPath path) sync* {
+    UsiPath currentPath = path;
 
     ViewBranch? pickChild(ViewNode node) {
       final id = currentPath.head;
@@ -691,110 +575,60 @@ sealed class const ViewRoot._() extends ViewNode with _$ViewRoot {
     required Position position,
     required IList<ViewBranch> children,
     ClientEval? eval,
+    ExternalEval? serverEval,
+    @Default(NodeAnnotations.empty) NodeAnnotations annotations,
+    Duration? clock,
   }) = _ViewRoot;
 
   @override
-  UciCharPair? get id => null;
+  UsiCharPair? get id => null;
 
   @override
-  SanMove? get sanMove => null;
-
-  @override
-  Opening? get opening => null;
-
-  @override
-  IList<PgnComment>? get startingComments => null;
-
-  @override
-  IList<PgnComment>? get comments => null;
-
-  @override
-  IList<PgnComment>? get lichessAnalysisComments => null;
-
-  @override
-  IList<int>? get nags => null;
+  PlayedMove? get playedMove => null;
 }
 
 /// An immutable view of a [Branch] node.
 @freezed
 sealed class const ViewBranch._() extends ViewNode with _$ViewBranch {
   const factory({
-    required SanMove sanMove,
+    required PlayedMove playedMove,
     required Position position,
-    Opening? opening,
     required IList<ViewBranch> children,
-    required UciCharPair id,
+    required UsiCharPair id,
     @Default(false) bool isCollapsed,
     required bool isComputerVariation,
+    @Default(false) bool forceVariation,
     @Default(false) bool isUserAdded,
     ClientEval? eval,
-    IList<PgnComment>? lichessAnalysisComments,
-    IList<PgnComment>? startingComments,
-    IList<PgnComment>? comments,
-    IList<int>? nags,
+    ExternalEval? serverEval,
+    @Default(NodeAnnotations.empty) NodeAnnotations annotations,
+    Duration? clock,
   }) = _ViewBranch;
 
-  /// Converts back to a mutable [Branch].
+  /// Converts back to a mutable [Branch], without its children.
   Branch get branch => Branch(
     id: id,
-    sanMove: sanMove,
+    playedMove: playedMove,
     position: position,
-    opening: opening,
     isCollapsed: isCollapsed,
     isComputerVariation: isComputerVariation,
+    forceVariation: forceVariation,
+    isUserAdded: isUserAdded,
     eval: eval,
-    lichessAnalysisComments: lichessAnalysisComments?.unlock,
-    startingComments: startingComments?.unlock,
-    comments: comments?.unlock,
-    nags: nags?.unlock,
+    serverEval: serverEval,
+    annotations: annotations,
+    clock: clock,
   );
-
-  /// The text comments of this branch.
-  Iterable<String> get textComments {
-    return [
-      ...lichessAnalysisComments ?? IList(const []),
-      ...comments ?? IList(const []),
-    ].where((t) => t.text?.isNotEmpty == true).map((c) => c.text!);
-  }
-
-  /// Has at least one non empty starting comment text.
-  bool get hasStartingTextComment =>
-      startingComments?.any((c) => c.text?.isNotEmpty == true) == true;
-
-  /// Has at least one non empty comment text.
-  bool get hasTextComment => textComments.isNotEmpty;
-
-  Duration? get clock {
-    final clockComment = (lichessAnalysisComments ?? comments)?.firstWhereOrNull(
-      (c) => c.clock != null,
-    );
-    return clockComment?.clock;
-  }
-
-  Duration? get elapsedMoveTime {
-    final clockComment = (lichessAnalysisComments ?? comments)?.firstWhereOrNull(
-      (c) => c.emt != null,
-    );
-    return clockComment?.emt;
-  }
-
-  /// The evaluation from the PGN comments.
-  ///
-  /// For now we only trust the eval coming from lichess analysis.
-  ExternalEval? get serverEval {
-    final pgnEval = lichessAnalysisComments?.firstWhereOrNull((c) => c.eval != null)?.eval;
-    return pgnEval != null ? ExternalEval.fromPgnEval(pgnEval) : null;
-  }
 }
 
-/// Callbacks for interaction with `DebouncedPgnTreeView`.
-abstract class PgnTreeNotifier() {
-  void expandVariations(UciPath path);
-  void collapseVariations(UciPath path);
-  void promoteVariation(UciPath path, bool toMainLine);
-  void deleteFromHere(UciPath path);
-  void userJump(UciPath path);
+/// Callbacks for interaction with `DebouncedGameTreeView`.
+abstract class GameTreeNotifier() {
+  void expandVariations(UsiPath path);
+  void collapseVariations(UsiPath path);
+  void promoteVariation(UsiPath path, bool toMainLine);
+  void deleteFromHere(UsiPath path);
+  void userJump(UsiPath path);
 
-  /// Exports the line going through [path] as a PGN string, see [Node.makeLinePgn].
-  String makeLinePgn(UciPath path, {required bool includeVariations});
+  /// Exports the line going through [path], see [Node.makeUsiLine].
+  String makeUsiLine(UsiPath path);
 }

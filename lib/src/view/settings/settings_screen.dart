@@ -10,7 +10,6 @@ import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
-import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -19,7 +18,6 @@ import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
 import 'package:lichess_mobile/src/view/settings/account_preferences_screen.dart';
 import 'package:lichess_mobile/src/view/settings/app_log_settings_screen.dart';
 import 'package:lichess_mobile/src/view/settings/board_settings_screen.dart';
-import 'package:lichess_mobile/src/view/settings/broadcast_settings_screen.dart';
 import 'package:lichess_mobile/src/view/settings/engine_settings_screen.dart';
 import 'package:lichess_mobile/src/view/settings/http_log_screen.dart';
 import 'package:lichess_mobile/src/view/settings/sound_settings_screen.dart';
@@ -28,13 +26,11 @@ import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
-import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
+import 'package:lichess_mobile/src/widgets/shogi_piece_icon.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
-import 'package:material_symbols_icons/material_symbols_icons.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class const SettingsScreen({super.key}) extends ConsumerWidget {
   static Route<dynamic> buildRoute() {
@@ -62,10 +58,7 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
                 ListTile(
                   contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
                   leading: switch (account) {
-                    AsyncData(:final User value) => AccountAvatar(
-                      initials: value.initials,
-                      flair: value.flair,
-                    ),
+                    AsyncData(:final User value) => AccountAvatar(initials: value.initials),
                     _ => const Icon(Icons.manage_accounts_outlined),
                   },
                   trailing: Theme.of(context).platform == TargetPlatform.iOS
@@ -86,7 +79,7 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
                 icon: const Icon(Icons.music_note_outlined),
                 settingsLabel: Text(context.l10n.sound),
                 settingsValue:
-                    '${soundThemeL10n(context, generalPrefs.soundTheme)} (${volumeLabel(generalPrefs.masterVolume)})',
+                    '${generalPrefs.soundTheme.label(context.l10n)} (${volumeLabel(generalPrefs.masterVolume)})',
                 onTap: () {
                   Navigator.of(context).push(SoundSettingsScreen.buildRoute());
                 },
@@ -115,7 +108,7 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
                 },
               ),
               ListTile(
-                leading: const Icon(Symbols.chess_pawn),
+                leading: const ShogiPieceIcon(),
                 title: Text(context.l10n.mobileBoardSettings, overflow: TextOverflow.ellipsis),
                 trailing: Theme.of(context).platform == TargetPlatform.iOS
                     ? const CupertinoListTileChevron()
@@ -126,22 +119,12 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.memory_outlined),
-                title: Text(context.l10n.mobileChessEngine, overflow: TextOverflow.ellipsis),
+                title: Text(context.l10n.mobileShogiEngine, overflow: TextOverflow.ellipsis),
                 trailing: Theme.of(context).platform == TargetPlatform.iOS
                     ? const CupertinoListTileChevron()
                     : null,
                 onTap: () {
                   Navigator.of(context).push(EngineSettingsScreen.buildRoute());
-                },
-              ),
-              ListTile(
-                leading: const Icon(LichessIcons.radio_tower_lichess),
-                title: Text(context.l10n.broadcastBroadcasts, overflow: .ellipsis),
-                trailing: Theme.of(context).platform == .iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                onTap: () {
-                  Navigator.of(context).push(BroadcastSettingsScreen.buildRoute());
                 },
               ),
               SettingsListTile(
@@ -163,43 +146,6 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
                   } else {
                     AppSettings.openAppSettings(type: AppSettingsType.appLocale);
                   }
-                },
-              ),
-            ],
-          ),
-          ListSection(
-            hasLeading: true,
-            footer: Padding(
-              padding: const EdgeInsets.only(left: 16.0, right: 16.0, top: 8.0),
-              child: SizedBox(
-                width: double.infinity,
-                child: Text(
-                  context.l10n.preferencesFrequentDisconnectsAdvice,
-                  style: TextTheme.of(context).bodySmall,
-                ),
-              ),
-            ),
-            children: [
-              SettingsListTile(
-                icon: const Icon(Icons.lan_outlined),
-                settingsLabel: Text(context.l10n.preferencesNetwork),
-                settingsValue: switch (generalPrefs.socketRouting) {
-                  .direct => context.l10n.preferencesUseDirectRouting,
-                  .cdn => context.l10n.preferencesUseCdnRouting,
-                },
-                onTap: () {
-                  showChoicePicker<SocketRouting>(
-                    context,
-                    title: Text(context.l10n.preferencesNetwork),
-                    choices: SocketRouting.values,
-                    selectedItem: generalPrefs.socketRouting,
-                    labelBuilder: (routing) => Text(switch (routing) {
-                      .direct => context.l10n.preferencesUseDirectRouting,
-                      .cdn => context.l10n.preferencesUseCdnRouting,
-                    }),
-                    onSelectedItemChanged: (routing) =>
-                        ref.read(generalPreferencesProvider.notifier).setSocketRouting(routing),
-                  );
                 },
               ),
             ],
@@ -229,28 +175,6 @@ class const SettingsScreen({super.key}) extends ConsumerWidget {
                 onTap: () {
                   Navigator.of(context).push(AppLogSettingsScreen.buildRoute());
                 },
-              ),
-              ListTile(
-                leading: const Icon(Icons.star_outline),
-                title: Text(context.l10n.mobileRateThisApp),
-                onTap: () async {
-                  final isAndroid = Theme.of(context).platform == TargetPlatform.android;
-                  final launched = await launchUrl(
-                    isAndroid
-                        ? Uri.parse('market://details?id=org.lichess.mobileV2')
-                        : Uri.parse('https://apps.apple.com/us/app/lichess/id1662361230'),
-                    mode: LaunchMode.externalApplication,
-                  );
-                  if (!launched && isAndroid) {
-                    launchUrl(
-                      Uri.parse(
-                        'https://play.google.com/store/apps/details?id=org.lichess.mobileV2',
-                      ),
-                      mode: LaunchMode.externalApplication,
-                    );
-                  }
-                },
-                trailing: const OpenInNewIcon(),
               ),
             ],
           ),

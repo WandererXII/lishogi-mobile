@@ -1,13 +1,12 @@
 import 'dart:ui';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
 import 'package:dynamic_system_colors/dynamic_system_colors.dart' show DynamicColorPlugin;
 import 'package:flutter/foundation.dart';
 import 'package:material_color_utilities/material_color_utilities.dart';
 // Not exported by the `material_color_utilities` barrel file.
 import 'package:material_color_utilities/palettes/core_palettes.dart';
 import 'package:material_ui/material_ui.dart' show ColorScheme;
+import 'package:shogiground/shogiground.dart';
 
 typedef ColorSchemes = ({ColorScheme light, ColorScheme dark});
 
@@ -28,7 +27,7 @@ CorePalettes? _corePalettes;
 
 ColorSchemes? _dynamicColorSchemes;
 
-ChessboardColorScheme? _boardColorScheme;
+ShogiboardColorScheme? _boardColorScheme;
 
 /// Loads the system colors, if available (android 12+ only).
 ///
@@ -86,7 +85,7 @@ ColorSchemes? getDynamicColorSchemes() {
 }
 
 /// Get the board colors based on the system core palettes, if available (android 12+).
-ChessboardColorScheme? getBoardColorScheme() {
+ShogiboardColorScheme? getBoardColorScheme() {
   return defaultTargetPlatform == .android ? _boardColorScheme : null;
 }
 
@@ -100,25 +99,10 @@ CorePalettes _corePalettesFromList(List<int> colors) {
   return CorePalettes(partition(0), partition(1), partition(2), partition(3), partition(4));
 }
 
-ChessboardColorScheme _boardColorSchemeFromPalettes(CorePalettes palettes) {
-  final darkSquare = Color(palettes.secondary.get(60));
-  final lightSquare = Color(palettes.primary.get(95));
-
-  return ChessboardColorScheme(
-    darkSquare: darkSquare,
-    lightSquare: lightSquare,
-    background: SolidColorChessboardBackground(lightSquare: lightSquare, darkSquare: darkSquare),
-    whiteCoordBackground: SolidColorChessboardBackground(
-      lightSquare: lightSquare,
-      darkSquare: darkSquare,
-      coordinates: true,
-    ),
-    blackCoordBackground: SolidColorChessboardBackground(
-      lightSquare: lightSquare,
-      darkSquare: darkSquare,
-      coordinates: true,
-      orientation: Side.black,
-    ),
+ShogiboardColorScheme _boardColorSchemeFromPalettes(CorePalettes palettes) {
+  return ShogiboardColorScheme(
+    board: Color(palettes.primary.get(90)),
+    grid: Color(palettes.primary.get(20)),
     lastMove: HighlightDetails(solidColor: Color(palettes.tertiary.get(80)).withValues(alpha: 0.6)),
     selected: HighlightDetails(solidColor: Color(palettes.neutral.get(40)).withValues(alpha: 0.80)),
     validMoves: Color(palettes.neutral.get(40)).withValues(alpha: 0.40),

@@ -1,17 +1,16 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
-import 'package:lichess_mobile/src/model/game/material_diff.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
@@ -19,9 +18,7 @@ import 'package:lichess_mobile/src/utils/json.dart';
 part 'exported_game.freezed.dart';
 part 'exported_game.g.dart';
 
-typedef ClockData = ({Duration initial, Duration increment});
-
-/// A lichess game fetched from the export API.
+/// A game fetched from the export API.
 ///
 /// This usually represents a game that is finished and can be viewed by anyone, or accessed
 /// offline.
@@ -40,7 +37,7 @@ sealed class const ExportedGame._()
     // TODO refactor to not include this field
     required LightExportedGame data,
     @JsonKey(fromJson: stepsFromJson, toJson: stepsToJson) required IList<GameStep> steps,
-    String? initialFen,
+    String? initialSfen,
     required GameStatus status,
     @JsonKey(defaultValue: GameSource.unknown, unknownEnumValue: GameSource.unknown)
     required GameSource source,
@@ -48,14 +45,13 @@ sealed class const ExportedGame._()
 
     /// The point of view of the current player or null if spectating.
     Side? youAre,
-    bool? isThreefoldRepetition,
-    required Player white,
-    required Player black,
+    required Player sente,
+    required Player gote,
     IList<ExternalEval>? evals,
     IList<Duration>? clocks,
   }) = _ExportedGame;
 
-  /// Create an exported game from the lichess api.
+  /// Create an exported game from the server API.
   ///
   /// Currently, those endpoints are supported:
   /// - GET /game/export/:id
@@ -70,12 +66,12 @@ sealed class const ExportedGame._()
 /// A [LightExportedGame] associated with a point of view of a player.
 typedef LightExportedGameWithPov = ({LightExportedGame game, Side pov});
 
-/// A lichess game exported from the API, with less data than [ExportedGame].
+/// A game exported from the API, with less data than [ExportedGame].
 ///
 /// This is commonly used to display a list of games.
-/// Lichess endpoints that return this data:
+/// Endpoints that return this data:
 /// - GET /api/games/user/:userId
-/// - GET /api/games/export/_ids
+/// - POST /games/export/_ids
 @Freezed(fromJson: true, toJson: true)
 sealed class const LightExportedGame._() with _$LightExportedGame {
   const factory({
@@ -85,30 +81,25 @@ sealed class const LightExportedGame._() with _$LightExportedGame {
     /// current logged in user.
     GameFullId? fullId,
     required bool rated,
-    required Speed speed,
     required Perf perf,
     required DateTime createdAt,
     required DateTime lastMoveAt,
     required GameStatus status,
-    required Player white,
-    required Player black,
+    required Player sente,
+    required Player gote,
     required Variant variant,
     GameSource? source,
+    String? initialSfen,
+    String? lastSfen,
 
-    /// The date of an imported game, as found in the PGN tags at import time.
-    ///
-    /// This is a raw PGN date string, which may be partially unknown (e.g. '1972.08.??').
-    String? importDate,
-    LightOpening? opening,
-    String? lastFen,
+    /// The moves in USI, separated by spaces.
     String? moves,
-    @MoveConverter() Move? lastMove,
+    @MoveConverter() MoveOrDrop? lastMove,
     Side? winner,
-    ClockData? clock,
+    ClockConfig? clock,
     int? daysPerTurn,
     bool? bookmarked,
-    TournamentId? arenaTournamentId,
-    String? arenaTournamentName,
+    TournamentId? tournamentId,
   }) = _ExportedGameData;
 
   factory fromServerJson(
@@ -137,15 +128,26 @@ sealed class const LightExportedGame._() with _$LightExportedGame {
 
   factory fromJson(Map<String, dynamic> json) => _$LightExportedGameFromJson(json);
 
+  /// The first [count] moves, written in [notation].
+  List<String> firstMovesText(MoveNotation notation, int count) => lineText(
+    notation,
+    // `initialSfen` alone is a function of dartshogi.
+    switch (this.initialSfen) {
+      final sfen? => positionFromSfen(sfen, rule: variant.rule),
+      null => variant.initialPosition,
+    },
+    (moves ?? '').split(' ').take(count).map(MoveOrDrop.parse).nonNulls,
+  );
+
   bool get isBookmarked => bookmarked == true;
 
-  /// Whether the game was imported on lichess, and thus not played on the site.
+  /// Whether the game was imported on the server, and thus not played on the site.
   bool get isImported => source?.isImport == true;
 
   String clockDisplay(AppLocalizations l10n) {
     return daysPerTurn != null
         ? l10n.nbDays(daysPerTurn!)
-        : TimeIncrement(clock?.initial.inSeconds ?? 0, clock?.increment.inSeconds ?? 0).display;
+        : (clock ?? const ClockConfig.infinite()).display;
   }
 }
 
@@ -168,72 +170,75 @@ IList<ExternalEval>? gameEvalsFromPick(RequiredPick pick) {
 ExportedGame _archivedGameFromPick(RequiredPick pick, {bool withBookmarked = false}) {
   final data = _lightExportedGameFromPick(pick, withBookmarked: withBookmarked);
   final clocks = pick('clocks')
-      .asListOrNull<Duration>((p0) => Duration(milliseconds: p0.asIntOrThrow() * 10));
-  final division = pick('division').letOrNull(_divisionFromPick);
-
-  final initialFen = pick('initialFen').asStringOrNull();
+      .asListOrNull<Duration>((p0) => p0.asDurationFromCentiSecondsOrThrow());
+  final initialSfen = pick('initialSfen').asStringOrNull();
 
   return ExportedGame(
     id: data.id,
     meta: GameMeta(
       createdAt: data.createdAt,
       variant: data.variant,
-      speed: data.speed,
       perf: data.perf,
       rated: data.rated,
-      clock: data.clock != null
-          ? (
-              initial: data.clock!.initial,
-              increment: data.clock!.increment,
-              emergency: null,
-              moreTime: null,
-            )
-          : null,
-      opening: data.opening,
-      division: division,
+      clock: data.clock != null ? clockMetaOf(data.clock!) : null,
+      daysPerTurn: data.daysPerTurn,
     ),
-    source: pick('source')
-        .letOrThrow((pick) => GameSource.nameMap[pick.asStringOrThrow()] ?? GameSource.unknown),
+    source: data.source ?? GameSource.unknown,
     data: data,
     status: data.status,
     winner: data.winner,
-    initialFen: initialFen,
-    isThreefoldRepetition: pick('threefold').asBoolOrNull(),
-    white: data.white,
-    black: data.black,
-    steps: pick('moves').letOrThrow((it) {
-      final moves = it.asStringOrThrow();
-      final movesList = moves.isEmpty ? <String>[] : moves.split(' ');
-
-      // assume lichess always send initialFen with fromPosition and chess960
-      Position position = (data.variant == Variant.fromPosition || data.variant == Variant.chess960)
-          ? Chess.fromSetup(Setup.parseFen(initialFen!))
-          : data.variant.initialPosition;
-      int index = 0;
-      final List<GameStep> steps = [GameStep(position: position)];
-      Duration? clock = data.clock?.initial;
-      for (final san in movesList) {
-        final stepClock = clocks?[index];
-        index++;
-        final move = position.parseSan(san);
-        // assume lichess only sends correct moves
-        position = position.playUnchecked(move!);
-        steps.add(
-          GameStep(
-            sanMove: SanMove(san, move),
-            position: position,
-            diff: MaterialDiff.fromPosition(position),
-            archivedWhiteClock: index.isOdd ? stepClock : clock,
-            archivedBlackClock: index.isEven ? stepClock : clock,
-          ),
-        );
-        clock = stepClock;
-      }
-      return IList(steps);
-    }),
-    clocks: IList(clocks ?? []),
+    initialSfen: initialSfen,
+    sente: data.sente,
+    gote: data.gote,
+    steps: _stepsFromMoves(
+      pick('moves').asStringOrThrow(),
+      start: initialSfen != null
+          ? positionFromSfen(initialSfen, rule: data.variant.rule)
+          : data.variant.initialPosition,
+      startTime: data.clock?.startTime,
+      clocks: clocks,
+    ),
+    clocks: clocks?.lock,
     evals: gameEvalsFromPick(pick),
   );
+}
+
+IList<GameStep> _stepsFromMoves(
+  String moves, {
+  required Position start,
+  required Duration? startTime,
+  required List<Duration>? clocks,
+}) {
+  Position position = start;
+  Duration? senteClock = clocks != null ? startTime : null;
+  Duration? goteClock = senteClock;
+  final steps = [
+    GameStep(position: position, archivedSenteClock: senteClock, archivedGoteClock: goteClock),
+  ];
+  final usis = moves.split(' ').where((usi) => usi.isNotEmpty);
+  for (final (index, usi) in usis.indexed) {
+    final side = position.turn;
+    // The server only sends correct moves.
+    final (next, playedMove) = position.playMove(MoveOrDrop.parse(usi)!);
+    position = next;
+    final clock = clocks?.elementAtOrNull(index);
+    if (clock != null) {
+      if (side == Side.sente) {
+        senteClock = clock;
+      } else {
+        goteClock = clock;
+      }
+    }
+    steps.add(
+      GameStep(
+        playedMove: playedMove,
+        position: position,
+        archivedSenteClock: senteClock,
+        archivedGoteClock: goteClock,
+      ),
+    );
+  }
+  return IList(steps);
 }
 
 LightExportedGame _lightExportedGameFromPick(
@@ -246,90 +251,39 @@ LightExportedGame _lightExportedGameFromPick(
     fullId: pick('fullId').asGameFullIdOrNull(),
     source: pick('source')
         .letOrNull((pick) => GameSource.nameMap[pick.asStringOrThrow()] ?? GameSource.unknown),
-    importDate: pick('import', 'date').asStringOrNull(),
     rated: pick('rated').asBoolOrThrow(),
-    speed: pick('speed').asSpeedOrThrow(),
     perf: pick('perf').asPerfOrThrow(),
     createdAt: pick('createdAt').asDateTimeFromMillisecondsOrThrow(),
     lastMoveAt: pick('lastMoveAt').asDateTimeFromMillisecondsOrThrow(),
     status: pick('status').asGameStatusOrThrow(),
-    white: pick('players', 'white').letOrThrow(_playerFromUserGamePick),
-    black: pick('players', 'black').letOrThrow(_playerFromUserGamePick),
+    sente: pick('players', 'sente').letOrThrow(_playerFromUserGamePick),
+    gote: pick('players', 'gote').letOrThrow(_playerFromUserGamePick),
     winner: pick('winner').asSideOrNull(),
     variant: pick('variant').asVariantOrThrow(),
-    lastFen: pick('lastFen').asStringOrNull(),
+    initialSfen: pick('initialSfen').asStringOrNull(),
+    lastSfen: pick('lastSfen').asStringOrNull(),
     moves: pick('moves').asStringOrNull(),
-    lastMove: pick('lastMove').asUciMoveOrNull(),
-    clock: pick('clock').letOrNull(_clockDataFromPick),
+    lastMove: pick('lastMove').asUsiMoveOrNull(),
+    clock: pick('clock').letOrNull(ClockConfig.fromPick),
     daysPerTurn: pick('daysPerTurn').asIntOrNull(),
-    opening: pick('opening').letOrNull(_openingFromPick),
     bookmarked: isBookmarked
         ? true
         : withBookmarked
         ? pick('bookmarked').asBoolOrFalse()
         : null,
-    arenaTournamentId: pick('arenaTour', 'id').asTournamentIdOrNull(),
-    arenaTournamentName: pick('arenaTour', 'name').asStringOrNull(),
-  );
-}
-
-LightOpening _openingFromPick(RequiredPick pick) {
-  return LightOpening(eco: pick('eco').asStringOrThrow(), name: pick('name').asStringOrThrow());
-}
-
-ClockData _clockDataFromPick(RequiredPick pick) {
-  return (
-    initial: pick('initial').asDurationFromSecondsOrThrow(),
-    increment: pick('increment').asDurationFromSecondsOrThrow(),
+    tournamentId: pick('tournament').asTournamentIdOrNull(),
   );
 }
 
 Player _playerFromUserGamePick(RequiredPick pick) {
-  final originalName = pick('name').asStringOrNull();
   return Player(
     user: pick('user').asLightUserOrNull(),
-    name: _removeRatingFromName(originalName),
-    rating: pick('rating').asIntOrNull() ?? _extractRatingFromName(originalName),
+    name: pick('name').asStringOrNull(),
+    rating: pick('rating').asIntOrNull(),
     provisional: pick('provisional').asBoolOrNull(),
     ratingDiff: pick('ratingDiff').asIntOrNull(),
     aiLevel: pick('aiLevel').asIntOrNull(),
-    analysis: pick('analysis').letOrNull(_playerAnalysisFromPick),
+    berserk: pick('berserk').asBoolOrNull(),
+    analysis: pick('analysis').letOrNull(PlayerAnalysis.fromPick),
   );
-}
-
-int? _extractRatingFromName(String? name) {
-  if (name == null) return null;
-  final regex = RegExp(r'\((\d+)\)');
-  final match = regex.firstMatch(name);
-  if (match != null) {
-    return int.tryParse(match.group(1)!);
-  }
-  return null;
-}
-
-String? _removeRatingFromName(String? name) {
-  if (name == null) return null;
-  final regex = RegExp(r'\s*\(\d+\)\s*');
-  return name.replaceAll(regex, '');
-}
-
-PlayerAnalysis _playerAnalysisFromPick(RequiredPick pick) {
-  return PlayerAnalysis(
-    inaccuracies: pick('inaccuracy').asIntOrThrow(),
-    mistakes: pick('mistake').asIntOrThrow(),
-    blunders: pick('blunder').asIntOrThrow(),
-    acpl: pick('acpl').asIntOrNull(),
-    accuracy: pick('accuracy').asIntOrNull(),
-    phases: pick('phases').letOrNull(
-      (p) => (
-        opening: p('opening').asIntOrNull(),
-        middlegame: p('middlegame').asIntOrNull(),
-        endgame: p('endgame').asIntOrNull(),
-      ),
-    ),
-  );
-}
-
-Division _divisionFromPick(RequiredPick pick) {
-  return Division(middlegame: pick('middle').asIntOrNull(), endgame: pick('end').asIntOrNull());
 }

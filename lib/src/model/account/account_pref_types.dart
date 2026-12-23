@@ -1,7 +1,6 @@
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 
 part 'account_pref_types.freezed.dart';
@@ -12,25 +11,20 @@ sealed class const AccountPrefState._() with _$AccountPrefState implements Seria
   const factory({
     // game display
     @JsonKey(unknownEnumValue: Zen.no) required Zen zenMode,
-    @JsonKey(unknownEnumValue: PieceNotation.symbol) required PieceNotation pieceNotation,
-    @JsonKey(unknownEnumValue: ShowRatings.yes) required ShowRatings showRatings,
+    @JsonKey(unknownEnumValue: MoveNotation.western) required MoveNotation notation,
     // game behavior
     required BooleanPref premove,
-    @JsonKey(unknownEnumValue: AutoQueen.premove) required AutoQueen autoQueen,
-    @JsonKey(unknownEnumValue: AutoThreefold.always) required AutoThreefold autoThreefold,
     @JsonKey(unknownEnumValue: Takeback.always) required Takeback takeback,
     required BooleanPref confirmResign,
-    required SubmitMove submitMove,
+    @JsonKey(unknownEnumValue: SubmitMove.correspondence) required SubmitMove submitMove,
     // clock
     @JsonKey(unknownEnumValue: Moretime.always) required Moretime moretime,
     @JsonKey(unknownEnumValue: ClockTenths.lessThan10s) required ClockTenths clockTenths,
     required BooleanPref clockSound,
     // privacy
     required BooleanPref follow,
-    @JsonKey(unknownEnumValue: Challenge.registered) required Challenge challenge,
+    @JsonKey(unknownEnumValue: Challenge.always) required Challenge challenge,
     @JsonKey(unknownEnumValue: Message.always) required Message message,
-    // broadcasts
-    FederationId? favoriteFederation,
   }) = _AccountPrefState;
 
   factory fromJson(Map<String, dynamic> json) {
@@ -42,34 +36,24 @@ sealed class const AccountPrefState._() with _$AccountPrefState implements Seria
   }
 }
 
-final defaultAccountPreferences = AccountPrefState(
+const defaultAccountPreferences = AccountPrefState(
   zenMode: Zen.no,
-  pieceNotation: PieceNotation.symbol,
-  showRatings: ShowRatings.yes,
-  premove: const BooleanPref(true),
-  autoQueen: AutoQueen.premove,
-  autoThreefold: AutoThreefold.always,
+  notation: MoveNotation.western,
+  premove: BooleanPref(true),
   takeback: Takeback.always,
   moretime: Moretime.always,
   clockTenths: ClockTenths.lessThan10s,
-  clockSound: const BooleanPref(true),
-  confirmResign: const BooleanPref(true),
-  submitMove: SubmitMove({SubmitMoveChoice.correspondence}),
-  follow: const BooleanPref(true),
-  challenge: Challenge.registered,
+  clockSound: BooleanPref(true),
+  confirmResign: BooleanPref(true),
+  submitMove: SubmitMove.correspondence,
+  follow: BooleanPref(true),
+  challenge: Challenge.always,
   message: Message.always,
 );
 
 abstract class AccountPref<T>() {
   T get value;
   String get toFormData;
-}
-
-/// The favorite FIDE federation, whose games are shown first in broadcast rounds.
-class const FavoriteFederation(@override final FederationId? value)
-    implements AccountPref<FederationId?> {
-  @override
-  String get toFormData => value?.value ?? '';
 }
 
 class const BooleanPref(@override final bool value) implements AccountPref<bool> {
@@ -103,9 +87,7 @@ enum Zen(@override final int value) implements AccountPref<int> {
   @JsonValue(0)
   no(0),
   @JsonValue(1)
-  yes(1),
-  @JsonValue(2)
-  gameAuto(2);
+  yes(1);
 
   @override
   String get toFormData => value.toString();
@@ -116,8 +98,6 @@ enum Zen(@override final int value) implements AccountPref<int> {
         return l10n.no;
       case Zen.yes:
         return l10n.yes;
-      case Zen.gameAuto:
-        return l10n.preferencesInGameOnly;
     }
   }
 
@@ -127,148 +107,8 @@ enum Zen(@override final int value) implements AccountPref<int> {
         return Zen.no;
       case 1:
         return Zen.yes;
-      case 2:
-        return Zen.gameAuto;
       default:
         throw Exception('Invalid value for Zen');
-    }
-  }
-}
-
-enum ShowRatings(@override final int value) implements AccountPref<int> {
-  @JsonValue(0)
-  no(0),
-  @JsonValue(1)
-  yes(1),
-  @JsonValue(2)
-  exceptInGame(2);
-
-  @override
-  String get toFormData => value.toString();
-
-  String label(AppLocalizations l10n) {
-    switch (this) {
-      case ShowRatings.no:
-        return l10n.no;
-      case ShowRatings.yes:
-        return l10n.yes;
-      case ShowRatings.exceptInGame:
-        return l10n.preferencesExceptInGame;
-    }
-  }
-
-  static ShowRatings fromInt(int value) {
-    switch (value) {
-      case 0:
-        return ShowRatings.no;
-      case 1:
-        return ShowRatings.yes;
-      case 2:
-        return ShowRatings.exceptInGame;
-      default:
-        throw Exception('Invalid value for ShowRatings');
-    }
-  }
-}
-
-enum PieceNotation(@override final int value) implements AccountPref<int> {
-  @JsonValue(0)
-  symbol(0),
-  @JsonValue(1)
-  letter(1);
-
-  @override
-  String get toFormData => value.toString();
-
-  String label(AppLocalizations l10n) {
-    switch (this) {
-      case PieceNotation.symbol:
-        return l10n.preferencesChessPieceSymbol;
-      case PieceNotation.letter:
-        return l10n.preferencesPgnLetter;
-    }
-  }
-
-  static PieceNotation fromInt(int value) {
-    switch (value) {
-      case 0:
-        return PieceNotation.symbol;
-      case 1:
-        return PieceNotation.letter;
-      default:
-        throw Exception('Invalid value for PieceNotation');
-    }
-  }
-}
-
-enum AutoQueen(@override final int value) implements AccountPref<int> {
-  @JsonValue(1)
-  never(1),
-  @JsonValue(2)
-  premove(2),
-  @JsonValue(3)
-  always(3);
-
-  @override
-  String get toFormData => value.toString();
-
-  String label(AppLocalizations l10n) {
-    switch (this) {
-      case AutoQueen.never:
-        return l10n.never;
-      case AutoQueen.premove:
-        return l10n.preferencesWhenPremoving;
-      case AutoQueen.always:
-        return l10n.always;
-    }
-  }
-
-  static AutoQueen fromInt(int value) {
-    switch (value) {
-      case 1:
-        return AutoQueen.never;
-      case 2:
-        return AutoQueen.premove;
-      case 3:
-        return AutoQueen.always;
-      default:
-        throw Exception('Invalid value for AutoQueen');
-    }
-  }
-}
-
-enum AutoThreefold(@override final int value) implements AccountPref<int> {
-  @JsonValue(1)
-  never(1),
-  @JsonValue(2)
-  time(2),
-  @JsonValue(3)
-  always(3);
-
-  @override
-  String get toFormData => value.toString();
-
-  String label(AppLocalizations l10n) {
-    switch (this) {
-      case AutoThreefold.never:
-        return l10n.never;
-      case AutoThreefold.time:
-        return l10n.preferencesWhenTimeRemainingLessThanThirtySeconds;
-      case AutoThreefold.always:
-        return l10n.always;
-    }
-  }
-
-  static AutoThreefold fromInt(int value) {
-    switch (value) {
-      case 1:
-        return AutoThreefold.never;
-      case 2:
-        return AutoThreefold.time;
-      case 3:
-        return AutoThreefold.always;
-      default:
-        throw Exception('Invalid value for AutoThreefold');
     }
   }
 }
@@ -389,9 +229,7 @@ enum Challenge(@override final int value) implements AccountPref<int> {
   @JsonValue(3)
   friends(3),
   @JsonValue(4)
-  registered(4),
-  @JsonValue(5)
-  always(5);
+  always(4);
 
   @override
   String get toFormData => value.toString();
@@ -404,8 +242,6 @@ enum Challenge(@override final int value) implements AccountPref<int> {
         return l10n.ifRatingIsPlusMinusX('300');
       case Challenge.friends:
         return l10n.onlyFriends;
-      case Challenge.registered:
-        return l10n.ifRegistered;
       case Challenge.always:
         return l10n.always;
     }
@@ -420,8 +256,6 @@ enum Challenge(@override final int value) implements AccountPref<int> {
       case 3:
         return Challenge.friends;
       case 4:
-        return Challenge.registered;
-      case 5:
         return Challenge.always;
       default:
         throw Exception('Invalid value for Challenge');
@@ -443,7 +277,7 @@ enum Message(@override final int value) implements AccountPref<int> {
   String label(AppLocalizations l10n) {
     switch (this) {
       case Message.never:
-        return l10n.onlyExistingConversations;
+        return l10n.mobileOnlyExistingConversations;
       case Message.friends:
         return l10n.onlyFriends;
       case Message.always:
@@ -465,79 +299,45 @@ enum Message(@override final int value) implements AccountPref<int> {
   }
 }
 
-class SubmitMove(Iterable<SubmitMoveChoice> choices) implements AccountPref<int> {
-  final ISet<SubmitMoveChoice> choices = ISet(choices.toSet());
+/// The games in which the player has to confirm each move.
+enum SubmitMove(@override final int value) implements AccountPref<int> {
+  @JsonValue(0)
+  never(0),
 
-  @override
-  int get value => choices.fold(0, (acc, choice) => acc | choice.value);
+  /// In games with some days per turn.
+  @JsonValue(4)
+  correspondence(4),
+
+  /// In games with some days per turn, and those without any limit.
+  @JsonValue(1)
+  correspondenceAndUnlimited(1),
+  @JsonValue(2)
+  always(2);
 
   @override
   String get toFormData => value.toString();
 
-  String label(AppLocalizations l10n) {
-    if (choices.isEmpty) {
-      return l10n.never;
-    }
+  String label(AppLocalizations l10n) => switch (this) {
+    .never => l10n.never,
+    .correspondence => l10n.correspondence,
+    .correspondenceAndUnlimited => l10n.preferencesCorrespondenceAndUnlimited,
+    .always => l10n.always,
+  };
 
-    return choices.map((choice) => choice.label(l10n)).join(', ');
-  }
+  static SubmitMove fromInt(int value) =>
+      values.firstWhere((v) => v.value == value, orElse: () => correspondence);
 
-  factory fromInt(int value) =>
-      SubmitMove(SubmitMoveChoice.values.where((choice) => _bitPresent(value, choice.value)));
-
-  factory fromJson(dynamic json) {
-    if (json is int) {
-      return SubmitMove.fromInt(json);
-    }
-    return SubmitMove([]);
-  }
-
-  int toJson() => value;
+  /// Whether moves have to be confirmed in a game with this time control.
+  bool isEnabledFor({required bool isRealTime, required bool hasDaysPerTurn}) => switch (this) {
+    .never => false,
+    .correspondence => hasDaysPerTurn,
+    .correspondenceAndUnlimited => !isRealTime,
+    .always => true,
+  };
 }
 
-enum SubmitMoveChoice(final int value) {
-  @JsonValue(1)
-  unlimited(1),
-  @JsonValue(2)
-  correspondence(2),
-  @JsonValue(4)
-  classical(4),
-  @JsonValue(8)
-  rapid(8),
-  @JsonValue(16)
-  blitz(16);
-
-  String label(AppLocalizations l10n) {
-    switch (this) {
-      case SubmitMoveChoice.unlimited:
-        return l10n.unlimited;
-      case SubmitMoveChoice.correspondence:
-        return l10n.correspondence;
-      case SubmitMoveChoice.classical:
-        return l10n.classical;
-      case SubmitMoveChoice.rapid:
-        return l10n.rapid;
-      case SubmitMoveChoice.blitz:
-        return l10n.blitz;
-    }
-  }
-
-  static SubmitMoveChoice fromInt(int value) {
-    switch (value) {
-      case 1:
-        return SubmitMoveChoice.unlimited;
-      case 2:
-        return SubmitMoveChoice.correspondence;
-      case 4:
-        return SubmitMoveChoice.classical;
-      case 8:
-        return SubmitMoveChoice.rapid;
-      case 16:
-        return SubmitMoveChoice.blitz;
-      default:
-        throw Exception('Invalid value for SubmitMoveChoice');
-    }
-  }
+/// The value of the `notation` preference, sent as a number.
+class const NotationPref(@override final MoveNotation value) implements AccountPref<MoveNotation> {
+  @override
+  String get toFormData => value.serverId.toString();
 }
-
-bool _bitPresent(int anInt, int bit) => (anInt & bit) == bit;

@@ -1,7 +1,9 @@
 import 'dart:async';
 
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
+import 'package:lichess_mobile/src/model/clock/side_clock.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_live_activity.dart';
@@ -24,8 +26,8 @@ typedef _SyncKey = ({
   int nbSteps,
   GameStatus status,
   Side? winner,
-  Duration? whiteClock,
-  Duration? blackClock,
+  SideClock? senteClock,
+  SideClock? goteClock,
 });
 
 /// Keeps the iOS Live Activity of a game in sync with its [GameController].
@@ -89,8 +91,8 @@ class GameLiveActivityController(final GameFullId gameFullId) extends Notifier<v
       nbSteps: game.steps.length,
       status: game.status,
       winner: game.winner,
-      whiteClock: game.clock?.white,
-      blackClock: game.clock?.black,
+      senteClock: game.clock?.sente,
+      goteClock: game.clock?.gote,
     );
   }
 
@@ -147,9 +149,11 @@ class GameLiveActivityController(final GameFullId gameFullId) extends Notifier<v
 
     final content = GameLiveActivityState.fromGame(
       game,
-      whiteClock: gameState.liveClock?.white.value ?? game.clock?.white ?? Duration.zero,
-      blackClock: gameState.liveClock?.black.value ?? game.clock?.black ?? Duration.zero,
+      senteClock:
+          (gameState.liveClock?.sente.value ?? game.clock?.sente)?.timeLeft ?? Duration.zero,
+      goteClock: (gameState.liveClock?.gote.value ?? game.clock?.gote)?.timeLeft ?? Duration.zero,
       now: DateTime.now(),
+      notation: ref.read(moveNotationProvider),
     );
 
     final id = _activityId;

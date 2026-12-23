@@ -7,53 +7,38 @@ import 'package:intl/intl.dart' as intl;
 
 import 'l10n_af.dart';
 import 'l10n_ar.dart';
-import 'l10n_az.dart';
 import 'l10n_be.dart';
-import 'l10n_bg.dart';
-import 'l10n_bn.dart';
-import 'l10n_bs.dart';
 import 'l10n_ca.dart';
 import 'l10n_cs.dart';
 import 'l10n_da.dart';
 import 'l10n_de.dart';
 import 'l10n_el.dart';
 import 'l10n_en.dart';
-import 'l10n_eo.dart';
 import 'l10n_es.dart';
-import 'l10n_et.dart';
-import 'l10n_eu.dart';
 import 'l10n_fa.dart';
 import 'l10n_fi.dart';
 import 'l10n_fr.dart';
 import 'l10n_gl.dart';
-import 'l10n_gsw.dart';
 import 'l10n_he.dart';
 import 'l10n_hi.dart';
-import 'l10n_hr.dart';
 import 'l10n_hu.dart';
-import 'l10n_hy.dart';
 import 'l10n_id.dart';
 import 'l10n_it.dart';
 import 'l10n_ja.dart';
-import 'l10n_kk.dart';
 import 'l10n_ko.dart';
 import 'l10n_lt.dart';
-import 'l10n_lv.dart';
-import 'l10n_mk.dart';
 import 'l10n_nb.dart';
 import 'l10n_nl.dart';
 import 'l10n_pl.dart';
 import 'l10n_pt.dart';
 import 'l10n_ro.dart';
 import 'l10n_ru.dart';
-import 'l10n_sk.dart';
-import 'l10n_sl.dart';
-import 'l10n_sq.dart';
 import 'l10n_sr.dart';
 import 'l10n_sv.dart';
+import 'l10n_th.dart';
+import 'l10n_tl.dart';
 import 'l10n_tr.dart';
 import 'l10n_uk.dart';
-import 'l10n_uz.dart';
 import 'l10n_vi.dart';
 import 'l10n_zh.dart';
 
@@ -140,39 +125,26 @@ abstract class AppLocalizations {
     Locale('en'),
     Locale('af'),
     Locale('ar'),
-    Locale('az'),
     Locale('be'),
-    Locale('bg'),
-    Locale('bn'),
-    Locale('bs'),
     Locale('ca'),
     Locale('cs'),
     Locale('da'),
     Locale('de'),
     Locale('el'),
     Locale('en', 'US'),
-    Locale('eo'),
     Locale('es'),
-    Locale('et'),
-    Locale('eu'),
     Locale('fa'),
     Locale('fi'),
     Locale('fr'),
     Locale('gl'),
-    Locale('gsw'),
     Locale('he'),
     Locale('hi'),
-    Locale('hr'),
     Locale('hu'),
-    Locale('hy'),
     Locale('id'),
     Locale('it'),
     Locale('ja'),
-    Locale('kk'),
     Locale('ko'),
     Locale('lt'),
-    Locale('lv'),
-    Locale('mk'),
     Locale('nb'),
     Locale('nl'),
     Locale('pl'),
@@ -180,24 +152,34 @@ abstract class AppLocalizations {
     Locale('pt', 'BR'),
     Locale('ro'),
     Locale('ru'),
-    Locale('sk'),
-    Locale('sl'),
-    Locale('sq'),
     Locale('sr'),
     Locale('sv'),
+    Locale('th'),
+    Locale('tl'),
     Locale('tr'),
     Locale('uk'),
-    Locale('uz'),
     Locale('vi'),
     Locale('zh'),
     Locale('zh', 'TW')
   ];
 
-  /// No description provided for @mobileAcceptDraw.
+  /// No description provided for @mobileAbortTraining.
   ///
   /// In en, this message translates to:
-  /// **'Accept draw?'**
-  String get mobileAcceptDraw;
+  /// **'Abort training'**
+  String get mobileAbortTraining;
+
+  /// No description provided for @mobileAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get mobileAbout;
+
+  /// No description provided for @mobileAcceptRematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept rematch'**
+  String get mobileAcceptRematch;
 
   /// No description provided for @mobileAccount.
   ///
@@ -214,8 +196,14 @@ abstract class AppLocalizations {
   /// No description provided for @mobileAccountPreferencesHelp.
   ///
   /// In en, this message translates to:
-  /// **'These preferences are applied to your Lichess account and will be used across all devices.'**
+  /// **'These preferences are applied to your Lishogi account and will be used across all devices.'**
   String get mobileAccountPreferencesHelp;
+
+  /// No description provided for @mobileAddAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add account'**
+  String get mobileAddAccount;
 
   /// No description provided for @mobileAddToStudy.
   ///
@@ -235,17 +223,23 @@ abstract class AppLocalizations {
   /// **'Allow takebacks and hints'**
   String get mobileAllowTakebacksAndHints;
 
-  /// No description provided for @mobileAppLogs.
-  ///
-  /// In en, this message translates to:
-  /// **'App logs'**
-  String get mobileAppLogs;
-
   /// No description provided for @mobileAmoledBlack.
   ///
   /// In en, this message translates to:
   /// **'Amoled black'**
   String get mobileAmoledBlack;
+
+  /// No description provided for @mobileAnalyseImport.
+  ///
+  /// In en, this message translates to:
+  /// **'Open on the analysis board'**
+  String get mobileAnalyseImport;
+
+  /// No description provided for @mobileAppLogs.
+  ///
+  /// In en, this message translates to:
+  /// **'App logs'**
+  String get mobileAppLogs;
 
   /// No description provided for @mobileAreYouSure.
   ///
@@ -253,11 +247,23 @@ abstract class AppLocalizations {
   /// **'Are you sure?'**
   String get mobileAreYouSure;
 
-  /// No description provided for @mobileAreYouSureDownloadNnue.
+  /// No description provided for @mobileBackgroundImage.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to download the NNUE file ({param})?'**
-  String mobileAreYouSureDownloadNnue(String param);
+  /// **'Background image'**
+  String get mobileBackgroundImage;
+
+  /// No description provided for @mobileBlindfold.
+  ///
+  /// In en, this message translates to:
+  /// **'Blindfold'**
+  String get mobileBlindfold;
+
+  /// No description provided for @mobileBoardHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Board highlights (last move and check)'**
+  String get mobileBoardHighlights;
 
   /// No description provided for @mobileBoardPositionLandscape.
   ///
@@ -265,17 +271,41 @@ abstract class AppLocalizations {
   /// **'Board position in landscape mode'**
   String get mobileBoardPositionLandscape;
 
+  /// No description provided for @mobileBoardReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset colours to default'**
+  String get mobileBoardReset;
+
   /// No description provided for @mobileBoardSettings.
   ///
   /// In en, this message translates to:
   /// **'Board settings'**
   String get mobileBoardSettings;
 
-  /// No description provided for @mobileBronsteinDelay.
+  /// No description provided for @mobileBotCannotChat.
   ///
   /// In en, this message translates to:
-  /// **'Bronstein delay'**
-  String get mobileBronsteinDelay;
+  /// **'Bot accounts cannot send nor receive messages.'**
+  String get mobileBotCannotChat;
+
+  /// No description provided for @mobileCalculatingMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating moves...'**
+  String get mobileCalculatingMoves;
+
+  /// No description provided for @mobileCanBeDisabledDuringGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Can be disabled during a game with the board menu'**
+  String get mobileCanBeDisabledDuringGame;
+
+  /// No description provided for @mobileCancelRematchOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel rematch offer'**
+  String get mobileCancelRematchOffer;
 
   /// No description provided for @mobileCancelTakebackOffer.
   ///
@@ -283,11 +313,83 @@ abstract class AppLocalizations {
   /// **'Cancel takeback offer'**
   String get mobileCancelTakebackOffer;
 
+  /// No description provided for @mobileCannotFilterByUnstableRating.
+  ///
+  /// In en, this message translates to:
+  /// **'It is not possible to filter by rating because your rating is not stable.\nPlaying rated games will increase stability.'**
+  String get mobileCannotFilterByUnstableRating;
+
   /// No description provided for @mobileChallengeCreated.
   ///
   /// In en, this message translates to:
   /// **'Challenge created: You will be notified when the game starts.\nYou can access it from the home tab.'**
   String get mobileChallengeCreated;
+
+  /// No description provided for @mobileChallengeDeclineCasual.
+  ///
+  /// In en, this message translates to:
+  /// **'Please send me a casual challenge instead.'**
+  String get mobileChallengeDeclineCasual;
+
+  /// No description provided for @mobileChallengeDeclineGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not accepting challenges at the moment.'**
+  String get mobileChallengeDeclineGeneric;
+
+  /// No description provided for @mobileChallengeDeclineLater.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not the right time for me, please ask again later.'**
+  String get mobileChallengeDeclineLater;
+
+  /// No description provided for @mobileChallengeDeclineNoBot.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not accepting challenges from bots.'**
+  String get mobileChallengeDeclineNoBot;
+
+  /// No description provided for @mobileChallengeDeclineOnlyBot.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m only accepting challenges from bots.'**
+  String get mobileChallengeDeclineOnlyBot;
+
+  /// No description provided for @mobileChallengeDeclineRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Please send me a rated challenge instead.'**
+  String get mobileChallengeDeclineRated;
+
+  /// No description provided for @mobileChallengeDeclineStandard.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not accepting variant challenges right now.'**
+  String get mobileChallengeDeclineStandard;
+
+  /// No description provided for @mobileChallengeDeclineTimeControl.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not accepting challenges with this time control.'**
+  String get mobileChallengeDeclineTimeControl;
+
+  /// No description provided for @mobileChallengeDeclineTooFast.
+  ///
+  /// In en, this message translates to:
+  /// **'This time control is too fast for me, please challenge again with a slower game.'**
+  String get mobileChallengeDeclineTooFast;
+
+  /// No description provided for @mobileChallengeDeclineTooSlow.
+  ///
+  /// In en, this message translates to:
+  /// **'This time control is too slow for me, please challenge again with a faster game.'**
+  String get mobileChallengeDeclineTooSlow;
+
+  /// No description provided for @mobileChallengeDeclineVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'I\'m not willing to play this variant right now.'**
+  String get mobileChallengeDeclineVariant;
 
   /// No description provided for @mobileChallengeFromPosition.
   ///
@@ -295,17 +397,23 @@ abstract class AppLocalizations {
   /// **'Challenge from position'**
   String get mobileChallengeFromPosition;
 
+  /// No description provided for @mobileChallengeX.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge {param}'**
+  String mobileChallengeX(String param);
+
+  /// No description provided for @mobileChapterMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Chapter moves (USI)'**
+  String get mobileChapterMoves;
+
   /// No description provided for @mobileChapterName.
   ///
   /// In en, this message translates to:
   /// **'Chapter Name'**
   String get mobileChapterName;
-
-  /// No description provided for @mobileChessEngine.
-  ///
-  /// In en, this message translates to:
-  /// **'Chess engine'**
-  String get mobileChessEngine;
 
   /// No description provided for @mobileChooseCustomBackground.
   ///
@@ -325,23 +433,83 @@ abstract class AppLocalizations {
   /// **'Clear moves'**
   String get mobileClearMoves;
 
-  /// No description provided for @mobileCodeExpiresMessage.
+  /// No description provided for @mobileCloseAccountForeverLabel.
   ///
   /// In en, this message translates to:
-  /// **'The code expires after 5 minutes and can only be used once.'**
-  String get mobileCodeExpiresMessage;
+  /// **'Close forever: make it impossible to reopen'**
+  String get mobileCloseAccountForeverLabel;
 
-  /// No description provided for @mobileCodeFieldLabel.
+  /// No description provided for @mobileCloseAccountForeverWarning.
   ///
   /// In en, this message translates to:
-  /// **'Code'**
-  String get mobileCodeFieldLabel;
+  /// **'Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.'**
+  String get mobileCloseAccountForeverWarning;
 
-  /// No description provided for @mobileCodeLengthMessage.
+  /// No description provided for @mobileCloseYourAccount.
   ///
   /// In en, this message translates to:
-  /// **'The code is {param} characters long.'**
-  String mobileCodeLengthMessage(String param);
+  /// **'close your account'**
+  String get mobileCloseYourAccount;
+
+  /// No description provided for @mobileCollapseVariations.
+  ///
+  /// In en, this message translates to:
+  /// **'Collapse variations'**
+  String get mobileCollapseVariations;
+
+  /// No description provided for @mobileColorBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue'**
+  String get mobileColorBlue;
+
+  /// No description provided for @mobileColorGreen.
+  ///
+  /// In en, this message translates to:
+  /// **'Green'**
+  String get mobileColorGreen;
+
+  /// No description provided for @mobileColorRed.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get mobileColorRed;
+
+  /// No description provided for @mobileColorYellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get mobileColorYellow;
+
+  /// No description provided for @mobileComputerAnalysisDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Computer analysis disabled'**
+  String get mobileComputerAnalysisDisabled;
+
+  /// No description provided for @mobileConversationBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is blocked.'**
+  String get mobileConversationBlocked;
+
+  /// No description provided for @mobileCoordinatesFindSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Find square'**
+  String get mobileCoordinatesFindSquare;
+
+  /// No description provided for @mobileCoordinatesNameSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Name square'**
+  String get mobileCoordinatesNameSquare;
+
+  /// No description provided for @mobileCoordinatesYouHaveThirtySeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'You have 30 seconds to correctly map as many squares as possible!'**
+  String get mobileCoordinatesYouHaveThirtySeconds;
 
   /// No description provided for @mobileCopied.
   ///
@@ -349,11 +517,35 @@ abstract class AppLocalizations {
   /// **'Copied.'**
   String get mobileCopied;
 
+  /// No description provided for @mobileCopyMainLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy main line (USI)'**
+  String get mobileCopyMainLine;
+
+  /// No description provided for @mobileCopyToClipboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy to clipboard'**
+  String get mobileCopyToClipboard;
+
+  /// No description provided for @mobileCopyVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy variation (USI)'**
+  String get mobileCopyVariation;
+
   /// No description provided for @mobileCorrespondenceClearSavedMove.
   ///
   /// In en, this message translates to:
   /// **'Clear saved move'**
   String get mobileCorrespondenceClearSavedMove;
+
+  /// No description provided for @mobileCorrespondenceGameUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Correspondence game updates'**
+  String get mobileCorrespondenceGameUpdates;
 
   /// No description provided for @mobileCustomizeButton.
   ///
@@ -373,23 +565,65 @@ abstract class AppLocalizations {
   /// **'Dismiss'**
   String get mobileCustomizeHomeTipDismiss;
 
-  /// No description provided for @mobileDeleteAllLogsConfirmation.
-  ///
-  /// In en, this message translates to:
-  /// **'Do you want to delete all logs?'**
-  String get mobileDeleteAllLogsConfirmation;
-
   /// No description provided for @mobileDangerZone.
   ///
   /// In en, this message translates to:
   /// **'Danger zone'**
   String get mobileDangerZone;
 
+  /// No description provided for @mobileDeclineRematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline rematch'**
+  String get mobileDeclineRematch;
+
+  /// No description provided for @mobileDeleteAccountConfirmText.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that deleted accounts aren\'t recoverable'**
+  String get mobileDeleteAccountConfirmText;
+
+  /// No description provided for @mobileDeleteAccountWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you delete your account, it\'s removed from Lishogi and our administrators won\'t be able to bring it back for you.'**
+  String get mobileDeleteAccountWarning;
+
+  /// No description provided for @mobileDeleteAllLogsConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you want to delete all logs?'**
+  String get mobileDeleteAllLogsConfirmation;
+
+  /// No description provided for @mobileDeleteConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete conversation'**
+  String get mobileDeleteConversation;
+
+  /// No description provided for @mobileDeleteConversationConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this conversation?'**
+  String get mobileDeleteConversationConfirm;
+
   /// No description provided for @mobileDeleteYourAccount.
   ///
   /// In en, this message translates to:
   /// **'Delete your account'**
   String get mobileDeleteYourAccount;
+
+  /// No description provided for @mobileDimBoard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dim board in dark mode'**
+  String get mobileDimBoard;
+
+  /// No description provided for @mobileDimBoardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Not available while “{param}” is on'**
+  String mobileDimBoardHint(String param);
 
   /// No description provided for @mobileDisplayModeCompact.
   ///
@@ -403,11 +637,11 @@ abstract class AppLocalizations {
   /// **'Detailed'**
   String get mobileDisplayModeDetailed;
 
-  /// No description provided for @mobileDoYouAcceptChallenge.
+  /// No description provided for @mobileDownloadAnnotated.
   ///
   /// In en, this message translates to:
-  /// **'Do you accept the challenge?'**
-  String get mobileDoYouAcceptChallenge;
+  /// **'Download annotated'**
+  String get mobileDownloadAnnotated;
 
   /// No description provided for @mobileDownloadMyGames.
   ///
@@ -415,11 +649,59 @@ abstract class AppLocalizations {
   /// **'Download my games'**
   String get mobileDownloadMyGames;
 
+  /// No description provided for @mobileDownloadRaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Download raw'**
+  String get mobileDownloadRaw;
+
+  /// No description provided for @mobileDoYouAcceptChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Do you accept the challenge?'**
+  String get mobileDoYouAcceptChallenge;
+
+  /// No description provided for @mobileDrawRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw rate'**
+  String get mobileDrawRate;
+
+  /// No description provided for @mobileEnable.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable'**
+  String get mobileEnable;
+
+  /// No description provided for @mobileEngineDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Free and open source engine for shogi and many other board games.'**
+  String get mobileEngineDescription;
+
+  /// No description provided for @mobileEngineSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine settings'**
+  String get mobileEngineSettings;
+
+  /// No description provided for @mobileEvenGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Even game'**
+  String get mobileEvenGame;
+
   /// No description provided for @mobileFeedbackButton.
   ///
   /// In en, this message translates to:
   /// **'Feedback'**
   String get mobileFeedbackButton;
+
+  /// No description provided for @mobileFetchPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to fetch new puzzles.'**
+  String get mobileFetchPuzzles;
 
   /// No description provided for @mobileFilters.
   ///
@@ -438,6 +720,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flip pieces and opponent info after move'**
   String get mobileFlipPiecesAfterMove;
+
+  /// No description provided for @mobileFollowUs.
+  ///
+  /// In en, this message translates to:
+  /// **'To get updates, follow us on social media.'**
+  String get mobileFollowUs;
+
+  /// No description provided for @mobileGameAsGIF.
+  ///
+  /// In en, this message translates to:
+  /// **'Game as GIF'**
+  String get mobileGameAsGIF;
+
+  /// No description provided for @mobileGameInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Game information'**
+  String get mobileGameInformation;
 
   /// No description provided for @mobileGetFeedbackOnMoves.
   ///
@@ -475,11 +775,23 @@ abstract class AppLocalizations {
   /// **'Good move, but there\'s better'**
   String get mobileGoodMoveButThereIsBetter;
 
+  /// No description provided for @mobileGoOnlineForPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'No more puzzles. Go online to get more.'**
+  String get mobileGoOnlineForPuzzles;
+
   /// No description provided for @mobileHello.
   ///
   /// In en, this message translates to:
   /// **'Hello'**
   String get mobileHello;
+
+  /// No description provided for @mobileHideEvaluation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide evaluation'**
+  String get mobileHideEvaluation;
 
   /// No description provided for @mobileHomeTab.
   ///
@@ -493,23 +805,47 @@ abstract class AppLocalizations {
   /// **'Network logs'**
   String get mobileHttpLogs;
 
-  /// No description provided for @mobileIfAccountMatchesCodeSent.
+  /// No description provided for @mobileInlineNotation.
   ///
   /// In en, this message translates to:
-  /// **'If an account matches {param1}, a {param2} character code was sent to it. Check your inbox and enter the code below.'**
-  String mobileIfAccountMatchesCodeSent(String param1, String param2);
+  /// **'Inline notation'**
+  String get mobileInlineNotation;
 
-  /// No description provided for @mobileInvalidOrExpiredLoginCode.
+  /// No description provided for @mobileInvalidGame.
   ///
   /// In en, this message translates to:
-  /// **'This code is invalid or has expired.'**
-  String get mobileInvalidOrExpiredLoginCode;
+  /// **'This is not a valid position or game.'**
+  String get mobileInvalidGame;
+
+  /// No description provided for @mobileKidModeIsEnabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Kid mode is enabled.'**
+  String get mobileKidModeIsEnabled;
+
+  /// No description provided for @mobileLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Less'**
+  String get mobileLess;
+
+  /// No description provided for @mobileLoadPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Load position'**
+  String get mobileLoadPosition;
 
   /// No description provided for @mobileLocalDatabaseSize.
   ///
   /// In en, this message translates to:
   /// **'Local database size'**
   String get mobileLocalDatabaseSize;
+
+  /// No description provided for @mobileManagedAccountCannotBeClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is managed, and cannot be closed.'**
+  String get mobileManagedAccountCannotBeClosed;
 
   /// No description provided for @mobileMoveOnRelease.
   ///
@@ -523,6 +859,12 @@ abstract class AppLocalizations {
   /// **'When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.'**
   String get mobileMoveOnReleaseSubtitle;
 
+  /// No description provided for @mobileMovesCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves copied.'**
+  String get mobileMovesCopied;
+
   /// No description provided for @mobileMustBeLoggedIn.
   ///
   /// In en, this message translates to:
@@ -535,17 +877,59 @@ abstract class AppLocalizations {
   /// **'Offline puzzles'**
   String get mobileNbOfflinePuzzles;
 
+  /// No description provided for @mobileNewDirectMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New direct message'**
+  String get mobileNewDirectMessage;
+
   /// No description provided for @mobileNewGame.
   ///
   /// In en, this message translates to:
   /// **'New game'**
   String get mobileNewGame;
 
+  /// No description provided for @mobileNextChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'Next chapter'**
+  String get mobileNextChapter;
+
+  /// No description provided for @mobileNextGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to the next game'**
+  String get mobileNextGame;
+
   /// No description provided for @mobileNextMistake.
   ///
   /// In en, this message translates to:
   /// **'Next mistake'**
   String get mobileNextMistake;
+
+  /// No description provided for @mobileNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection.'**
+  String get mobileNoInternet;
+
+  /// No description provided for @mobileNoMessagesFromX.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} doesn’t accept new messages.'**
+  String mobileNoMessagesFromX(String param);
+
+  /// No description provided for @mobileNoPracticeClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice mode is played without a clock.'**
+  String get mobileNoPracticeClock;
+
+  /// No description provided for @mobileNoPuzzlesToReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'No more puzzles to replay.'**
+  String get mobileNoPuzzlesToReplay;
 
   /// No description provided for @mobileNoSearchResults.
   ///
@@ -559,23 +943,35 @@ abstract class AppLocalizations {
   /// **'You are not following any users.'**
   String get mobileNotFollowingAnyUser;
 
+  /// No description provided for @mobileNothingToSeeHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to see here at the moment.'**
+  String get mobileNothingToSeeHere;
+
   /// No description provided for @mobileOkButton.
   ///
   /// In en, this message translates to:
   /// **'OK'**
   String get mobileOkButton;
 
-  /// No description provided for @mobileOpeningExplorerNotAvailableOffline.
+  /// No description provided for @mobileOngoing.
   ///
   /// In en, this message translates to:
-  /// **'Opening Explorer is not available offline.'**
-  String get mobileOpeningExplorerNotAvailableOffline;
+  /// **'Ongoing'**
+  String get mobileOngoing;
 
-  /// No description provided for @mobileOrImportPgnFile.
+  /// No description provided for @mobileOnlyExistingConversations.
   ///
   /// In en, this message translates to:
-  /// **'Or import a PGN file'**
-  String get mobileOrImportPgnFile;
+  /// **'Only existing conversations'**
+  String get mobileOnlyExistingConversations;
+
+  /// No description provided for @mobileOrLetYourOpponentScanQrCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Or let your opponent scan this QR code'**
+  String get mobileOrLetYourOpponentScanQrCode;
 
   /// No description provided for @mobileOverTheBoard.
   ///
@@ -589,41 +985,17 @@ abstract class AppLocalizations {
   /// **'Paste from clipboard'**
   String get mobilePasteFromClipboard;
 
-  /// No description provided for @mobilePerfShortAntichess.
+  /// No description provided for @mobilePasteGameHere.
   ///
   /// In en, this message translates to:
-  /// **'Antichess'**
-  String get mobilePerfShortAntichess;
+  /// **'Paste a position (SFEN) or moves (USI), for example:'**
+  String get mobilePasteGameHere;
 
-  /// No description provided for @mobilePerfShortAtomic.
+  /// No description provided for @mobilePasteSfenHere.
   ///
   /// In en, this message translates to:
-  /// **'Atomic'**
-  String get mobilePerfShortAtomic;
-
-  /// No description provided for @mobilePerfShortBlitz.
-  ///
-  /// In en, this message translates to:
-  /// **'Blitz'**
-  String get mobilePerfShortBlitz;
-
-  /// No description provided for @mobilePerfShortBullet.
-  ///
-  /// In en, this message translates to:
-  /// **'Bullet'**
-  String get mobilePerfShortBullet;
-
-  /// No description provided for @mobilePerfShortChess960.
-  ///
-  /// In en, this message translates to:
-  /// **'960'**
-  String get mobilePerfShortChess960;
-
-  /// No description provided for @mobilePerfShortClassical.
-  ///
-  /// In en, this message translates to:
-  /// **'Classical'**
-  String get mobilePerfShortClassical;
+  /// **'Paste the SFEN text here'**
+  String get mobilePasteSfenHere;
 
   /// No description provided for @mobilePerfShortCorrespondence.
   ///
@@ -631,65 +1003,23 @@ abstract class AppLocalizations {
   /// **'Corresp.'**
   String get mobilePerfShortCorrespondence;
 
-  /// No description provided for @mobilePerfShortCrazyhouse.
-  ///
-  /// In en, this message translates to:
-  /// **'Crazy'**
-  String get mobilePerfShortCrazyhouse;
-
-  /// No description provided for @mobilePerfShortFromPosition.
-  ///
-  /// In en, this message translates to:
-  /// **'From Pos.'**
-  String get mobilePerfShortFromPosition;
-
-  /// No description provided for @mobilePerfShortHorde.
-  ///
-  /// In en, this message translates to:
-  /// **'Horde'**
-  String get mobilePerfShortHorde;
-
-  /// No description provided for @mobilePerfShortKingOfTheHill.
-  ///
-  /// In en, this message translates to:
-  /// **'KotH'**
-  String get mobilePerfShortKingOfTheHill;
-
   /// No description provided for @mobilePerfShortPuzzle.
   ///
   /// In en, this message translates to:
   /// **'Puzzle'**
   String get mobilePerfShortPuzzle;
 
-  /// No description provided for @mobilePerfShortRacingKings.
+  /// No description provided for @mobilePlayerJoined.
   ///
   /// In en, this message translates to:
-  /// **'Racing'**
-  String get mobilePerfShortRacingKings;
+  /// **'Joined the game'**
+  String get mobilePlayerJoined;
 
-  /// No description provided for @mobilePerfShortRapid.
+  /// No description provided for @mobilePlayerLeft.
   ///
   /// In en, this message translates to:
-  /// **'Rapid'**
-  String get mobilePerfShortRapid;
-
-  /// No description provided for @mobilePerfShortThreeCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'3check'**
-  String get mobilePerfShortThreeCheck;
-
-  /// No description provided for @mobilePerfShortUltraBullet.
-  ///
-  /// In en, this message translates to:
-  /// **'Ultra'**
-  String get mobilePerfShortUltraBullet;
-
-  /// No description provided for @mobilePgnCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'PGN copied.'**
-  String get mobilePgnCopied;
+  /// **'Left the game'**
+  String get mobilePlayerLeft;
 
   /// No description provided for @mobilePlayersMatchingSearchTerm.
   ///
@@ -715,6 +1045,12 @@ abstract class AppLocalizations {
   /// **'Practice mode'**
   String get mobilePracticeMode;
 
+  /// No description provided for @mobilePracticeSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice settings'**
+  String get mobilePracticeSettings;
+
   /// No description provided for @mobilePrefMagnifyDraggedPiece.
   ///
   /// In en, this message translates to:
@@ -727,11 +1063,29 @@ abstract class AppLocalizations {
   /// **'Previous'**
   String get mobilePreviousPage;
 
+  /// No description provided for @mobilePuzzleDownVote.
+  ///
+  /// In en, this message translates to:
+  /// **'Bad puzzle!'**
+  String get mobilePuzzleDownVote;
+
   /// No description provided for @mobilePuzzleHistoryDescription.
   ///
   /// In en, this message translates to:
   /// **'Review your past puzzle attempts.'**
   String get mobilePuzzleHistoryDescription;
+
+  /// No description provided for @mobilePuzzleNoPuzzlesToShow.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show, go play some puzzles first!'**
+  String get mobilePuzzleNoPuzzlesToShow;
+
+  /// No description provided for @mobilePuzzlesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles'**
+  String get mobilePuzzlesTab;
 
   /// No description provided for @mobilePuzzleStormConfirmEndRun.
   ///
@@ -748,7 +1102,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobilePuzzleStormNothingToShow.
   ///
   /// In en, this message translates to:
-  /// **'Nothing to show. Play some runs of Puzzle Storm.'**
+  /// **'Nothing to show. Play some runs of Tsume Storm.'**
   String get mobilePuzzleStormNothingToShow;
 
   /// No description provided for @mobilePuzzleStormSubtitle.
@@ -760,20 +1114,26 @@ abstract class AppLocalizations {
   /// No description provided for @mobilePuzzleThemesSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Play puzzles from your favorite openings, or choose a theme.'**
+  /// **'Choose the theme of your puzzles.'**
   String get mobilePuzzleThemesSubtitle;
 
-  /// No description provided for @mobilePuzzlesTab.
+  /// No description provided for @mobilePuzzleUpVote.
   ///
   /// In en, this message translates to:
-  /// **'Puzzles'**
-  String get mobilePuzzlesTab;
+  /// **'Great puzzle!'**
+  String get mobilePuzzleUpVote;
 
-  /// No description provided for @mobileRateThisApp.
+  /// No description provided for @mobileQuickPairing.
   ///
   /// In en, this message translates to:
-  /// **'Rate this app'**
-  String get mobileRateThisApp;
+  /// **'Quick pairing'**
+  String get mobileQuickPairing;
+
+  /// No description provided for @mobileRecentGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent games'**
+  String get mobileRecentGames;
 
   /// No description provided for @mobileRecentSearches.
   ///
@@ -787,23 +1147,77 @@ abstract class AppLocalizations {
   /// **'Remove bookmark'**
   String get mobileRemoveBookmark;
 
+  /// No description provided for @mobileReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get mobileReport;
+
+  /// No description provided for @mobileResignAsX.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to resign as {param}?'**
+  String mobileResignAsX(String param);
+
+  /// No description provided for @mobileResignTheGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Resign the game'**
+  String get mobileResignTheGame;
+
+  /// No description provided for @mobileResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get mobileResult;
+
+  /// No description provided for @mobileResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get mobileResume;
+
+  /// No description provided for @mobileSearchTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Search time'**
+  String get mobileSearchTime;
+
+  /// No description provided for @mobileSearchTimeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Set time to evaluate fresh positions'**
+  String get mobileSearchTimeDescription;
+
   /// No description provided for @mobileSelectAStudy.
   ///
   /// In en, this message translates to:
   /// **'Select a study'**
   String get mobileSelectAStudy;
 
-  /// No description provided for @mobileSendMeACode.
-  ///
-  /// In en, this message translates to:
-  /// **'Send me a code'**
-  String get mobileSendMeACode;
-
   /// No description provided for @mobileServerAnalysis.
   ///
   /// In en, this message translates to:
   /// **'Server analysis'**
   String get mobileServerAnalysis;
+
+  /// No description provided for @mobileServerDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi is down. We expect to be back very soon. Thanks for your patience.'**
+  String get mobileServerDown;
+
+  /// No description provided for @mobileServerMaintenance.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi is undergoing scheduled maintenance. We expect to be back very soon.'**
+  String get mobileServerMaintenance;
+
+  /// No description provided for @mobileSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired, please sign in again.'**
+  String get mobileSessionExpired;
 
   /// No description provided for @mobileSettingsClockPosition.
   ///
@@ -865,12 +1279,6 @@ abstract class AppLocalizations {
   /// **'Hide system UI while playing. Use this if you are bothered by the system\'s navigation gestures at the edges of the screen. Applies to game and puzzle screens.'**
   String get mobileSettingsImmersiveModeSubtitle;
 
-  /// No description provided for @mobileSettingsMaterialDifferenceCapturedPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Captured pieces'**
-  String get mobileSettingsMaterialDifferenceCapturedPieces;
-
   /// No description provided for @mobileSettingsPickAnImage.
   ///
   /// In en, this message translates to:
@@ -922,7 +1330,7 @@ abstract class AppLocalizations {
   /// No description provided for @mobileSettingsPreferencesSaved.
   ///
   /// In en, this message translates to:
-  /// **'Your preferences have been saved in your Lichess account. They will be synchronized across all your devices.'**
+  /// **'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.'**
   String get mobileSettingsPreferencesSaved;
 
   /// No description provided for @mobileSettingsShapeDrawing.
@@ -967,35 +1375,35 @@ abstract class AppLocalizations {
   /// **'Share challenge URL'**
   String get mobileShareChallengeUrl;
 
-  /// No description provided for @mobileShareGamePGN.
-  ///
-  /// In en, this message translates to:
-  /// **'Share PGN'**
-  String get mobileShareGamePGN;
-
   /// No description provided for @mobileShareGameURL.
   ///
   /// In en, this message translates to:
   /// **'Share game URL'**
   String get mobileShareGameURL;
 
-  /// No description provided for @mobileShareLocalAnalysisPgn.
+  /// No description provided for @mobileShareMoves.
   ///
   /// In en, this message translates to:
-  /// **'Share local analysis PGN'**
-  String get mobileShareLocalAnalysisPgn;
+  /// **'Share moves (USI)'**
+  String get mobileShareMoves;
 
-  /// No description provided for @mobileSharePositionAsFEN.
+  /// No description provided for @mobileSharePositionAsSfen.
   ///
   /// In en, this message translates to:
-  /// **'Share position as FEN'**
-  String get mobileSharePositionAsFEN;
+  /// **'Share position as SFEN'**
+  String get mobileSharePositionAsSfen;
 
   /// No description provided for @mobileSharePuzzle.
   ///
   /// In en, this message translates to:
   /// **'Share this puzzle'**
   String get mobileSharePuzzle;
+
+  /// No description provided for @mobileShogiEngine.
+  ///
+  /// In en, this message translates to:
+  /// **'Shogi engine'**
+  String get mobileShogiEngine;
 
   /// No description provided for @mobileShowComments.
   ///
@@ -1015,29 +1423,29 @@ abstract class AppLocalizations {
   /// **'Show evaluation gauge'**
   String get mobileShowEvaluationGauge;
 
+  /// No description provided for @mobileShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get mobileShowPassword;
+
+  /// No description provided for @mobileShowPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Show pieces'**
+  String get mobileShowPieces;
+
   /// No description provided for @mobileShowResult.
   ///
   /// In en, this message translates to:
   /// **'Show result'**
   String get mobileShowResult;
 
-  /// No description provided for @mobileSignInWithBrowser.
+  /// No description provided for @mobileShowVariationArrows.
   ///
   /// In en, this message translates to:
-  /// **'Sign in with the browser'**
-  String get mobileSignInWithBrowser;
-
-  /// No description provided for @mobileSignInWithEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Sign in with an email'**
-  String get mobileSignInWithEmail;
-
-  /// No description provided for @mobileSimpleDelay.
-  ///
-  /// In en, this message translates to:
-  /// **'Simple delay'**
-  String get mobileSimpleDelay;
+  /// **'Show variation arrows'**
+  String get mobileShowVariationArrows;
 
   /// No description provided for @mobileSmallBoard.
   ///
@@ -1057,11 +1465,95 @@ abstract class AppLocalizations {
   /// **'Sort friends'**
   String get mobileSortFriends;
 
+  /// No description provided for @mobileSpectatorsX.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectators ({param})'**
+  String mobileSpectatorsX(String param);
+
+  /// No description provided for @mobileStartingIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting in'**
+  String get mobileStartingIn;
+
   /// No description provided for @mobileStopShowingThreat.
   ///
   /// In en, this message translates to:
   /// **'Stop showing threat'**
   String get mobileStopShowingThreat;
+
+  /// No description provided for @mobileStormBonusAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'Then +10s every 10 other moves.'**
+  String get mobileStormBonusAfter;
+
+  /// No description provided for @mobileStormBonusItem.
+  ///
+  /// In en, this message translates to:
+  /// **'{param1} moves: +{param2}s'**
+  String mobileStormBonusItem(String param1, String param2);
+
+  /// No description provided for @mobileStormBonusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bonus values:'**
+  String get mobileStormBonusTitle;
+
+  /// No description provided for @mobileStormComboBar.
+  ///
+  /// In en, this message translates to:
+  /// **'Combo bar'**
+  String get mobileStormComboBar;
+
+  /// No description provided for @mobileStormComboRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.'**
+  String get mobileStormComboRule;
+
+  /// No description provided for @mobileStormGoal.
+  ///
+  /// In en, this message translates to:
+  /// **'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.'**
+  String get mobileStormGoal;
+
+  /// No description provided for @mobileStormThisMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get mobileStormThisMonth;
+
+  /// No description provided for @mobileStormThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get mobileStormThisWeek;
+
+  /// No description provided for @mobileStormWrongMove.
+  ///
+  /// In en, this message translates to:
+  /// **'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.'**
+  String get mobileStormWrongMove;
+
+  /// No description provided for @mobileStudiesOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Studies are not available offline.'**
+  String get mobileStudiesOffline;
+
+  /// No description provided for @mobileStudyYouCompletedThisLesson.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! You completed this lesson.'**
+  String get mobileStudyYouCompletedThisLesson;
+
+  /// No description provided for @mobileSwitchAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch account'**
+  String get mobileSwitchAccount;
 
   /// No description provided for @mobileSystemColors.
   ///
@@ -1069,11 +1561,17 @@ abstract class AppLocalizations {
   /// **'System colors'**
   String get mobileSystemColors;
 
-  /// No description provided for @mobileTablebaseOffline.
+  /// No description provided for @mobileTakeback.
   ///
   /// In en, this message translates to:
-  /// **'Tablebase is not available offline.'**
-  String get mobileTablebaseOffline;
+  /// **'Takeback'**
+  String get mobileTakeback;
+
+  /// No description provided for @mobileTeamStandings.
+  ///
+  /// In en, this message translates to:
+  /// **'Team standings'**
+  String get mobileTeamStandings;
 
   /// No description provided for @mobileTheme.
   ///
@@ -1081,11 +1579,29 @@ abstract class AppLocalizations {
   /// **'Theme'**
   String get mobileTheme;
 
-  /// No description provided for @mobileToBeAnnounced.
+  /// No description provided for @mobileThreads.
   ///
   /// In en, this message translates to:
-  /// **'To be announced'**
-  String get mobileToBeAnnounced;
+  /// **'Threads'**
+  String get mobileThreads;
+
+  /// No description provided for @mobileThreadsDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'More threads will use more battery for better analysis'**
+  String get mobileThreadsDescription;
+
+  /// No description provided for @mobileTimeagoRightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'right now'**
+  String get mobileTimeagoRightNow;
+
+  /// No description provided for @mobileToggleGlyphAnnotations.
+  ///
+  /// In en, this message translates to:
+  /// **'Toggle move annotations'**
+  String get mobileToggleGlyphAnnotations;
 
   /// No description provided for @mobileTooManyLoginAttempts.
   ///
@@ -1099,11 +1615,29 @@ abstract class AppLocalizations {
   /// **'Completed'**
   String get mobileTournamentCompleted;
 
+  /// No description provided for @mobileTournamentFAQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Arena tournament FAQ'**
+  String get mobileTournamentFAQ;
+
   /// No description provided for @mobileTournamentJumpToMyPage.
   ///
   /// In en, this message translates to:
   /// **'Jump to my page'**
   String get mobileTournamentJumpToMyPage;
+
+  /// No description provided for @mobileUnlike.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop liking'**
+  String get mobileUnlike;
+
+  /// No description provided for @mobileUnsavedChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes will be lost.'**
+  String get mobileUnsavedChanges;
 
   /// No description provided for @mobileUnsupportedVariant.
   ///
@@ -1111,11 +1645,11 @@ abstract class AppLocalizations {
   /// **'Variant {param} is not supported in this version.'**
   String mobileUnsupportedVariant(String param);
 
-  /// No description provided for @mobileUseSymmetricPieces.
+  /// No description provided for @mobileVariantNotSupported.
   ///
   /// In en, this message translates to:
-  /// **'Use symmetric pieces'**
-  String get mobileUseSymmetricPieces;
+  /// **'This variant is not supported yet.'**
+  String get mobileVariantNotSupported;
 
   /// No description provided for @mobileViewGame.
   ///
@@ -1141,17 +1675,113 @@ abstract class AppLocalizations {
   /// **'Watch'**
   String get mobileWatchTab;
 
-  /// No description provided for @mobileWeWillEmailYouCode.
+  /// No description provided for @mobileWereSorryToSeeYouGo.
   ///
   /// In en, this message translates to:
-  /// **'We will email you a code to sign in with.'**
-  String get mobileWeWillEmailYouCode;
+  /// **'We\'re sorry to see you go.'**
+  String get mobileWereSorryToSeeYouGo;
+
+  /// No description provided for @mobileWouldYouLikeToXInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to {param} instead?'**
+  String mobileWouldYouLikeToXInstead(String param);
 
   /// No description provided for @mobileYouCannotChallengeYourself.
   ///
   /// In en, this message translates to:
   /// **'You cannot challenge yourself'**
   String get mobileYouCannotChallengeYourself;
+
+  /// No description provided for @mobileNbFriendsOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} friend online} other{{count} friends online}}'**
+  String mobileNbFriendsOnline(int count);
+
+  /// No description provided for @mobilePuzzleNbPlayed.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} played}}'**
+  String mobilePuzzleNbPlayed(int count);
+
+  /// No description provided for @mobilePuzzleNbToReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, other{{count} to replay}}'**
+  String mobilePuzzleNbToReplay(int count);
+
+  /// No description provided for @mobileTimeagoInNbDays.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in {count} day} other{in {count} days}}'**
+  String mobileTimeagoInNbDays(int count);
+
+  /// No description provided for @mobileTimeagoInNbHours.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in {count} hour} other{in {count} hours}}'**
+  String mobileTimeagoInNbHours(int count);
+
+  /// No description provided for @mobileTimeagoInNbMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in {count} minute} other{in {count} minutes}}'**
+  String mobileTimeagoInNbMinutes(int count);
+
+  /// No description provided for @mobileTimeagoInNbMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in {count} month} other{in {count} months}}'**
+  String mobileTimeagoInNbMonths(int count);
+
+  /// No description provided for @mobileTimeagoInNbSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in {count} second} other{in {count} seconds}}'**
+  String mobileTimeagoInNbSeconds(int count);
+
+  /// No description provided for @mobileTimeagoInNbWeeks.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{in {count} week} other{in {count} weeks}}'**
+  String mobileTimeagoInNbWeeks(int count);
+
+  /// No description provided for @mobileTimeagoNbDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} day ago} other{{count} days ago}}'**
+  String mobileTimeagoNbDaysAgo(int count);
+
+  /// No description provided for @mobileTimeagoNbHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} hour ago} other{{count} hours ago}}'**
+  String mobileTimeagoNbHoursAgo(int count);
+
+  /// No description provided for @mobileTimeagoNbMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} minute ago} other{{count} minutes ago}}'**
+  String mobileTimeagoNbMinutesAgo(int count);
+
+  /// No description provided for @mobileTimeagoNbMinutesRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} minute remaining} other{{count} minutes remaining}}'**
+  String mobileTimeagoNbMinutesRemaining(int count);
+
+  /// No description provided for @mobileTimeagoNbMonthsAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} month ago} other{{count} months ago}}'**
+  String mobileTimeagoNbMonthsAgo(int count);
+
+  /// No description provided for @mobileTimeagoNbWeeksAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} week ago} other{{count} weeks ago}}'**
+  String mobileTimeagoNbWeeksAgo(int count);
 
   /// No description provided for @activityActivity.
   ///
@@ -1165,34 +1795,22 @@ abstract class AppLocalizations {
   /// **'Hosted a live stream'**
   String get activityHostedALiveStream;
 
-  /// No description provided for @activityRankedInSwissTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Ranked #{param1} in {param2}'**
-  String activityRankedInSwissTournament(String param1, String param2);
-
   /// No description provided for @activitySignedUp.
   ///
   /// In en, this message translates to:
-  /// **'Signed up to lichess.org'**
+  /// **'Signed up to lishogi.org'**
   String get activitySignedUp;
 
   /// No description provided for @activitySupportedNbMonths.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Supported lichess.org for {count} month as a {param2}} other{Supported lichess.org for {count} months as a {param2}}}'**
+  /// **'{count, plural, =1{Supported lishogi.org for {count} month as a {param2}} other{Supported lishogi.org for {count} months as a {param2}}}'**
   String activitySupportedNbMonths(int count, String param2);
-
-  /// No description provided for @activityPracticedNbPositions.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Practised {count} position on {param2}} other{Practised {count} positions on {param2}}}'**
-  String activityPracticedNbPositions(int count, String param2);
 
   /// No description provided for @activitySolvedNbPuzzles.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Solved {count} training puzzle} other{Solved {count} training puzzles}}'**
+  /// **'{count, plural, =1{Solved {count} tactical puzzle} other{Solved {count} tactical puzzles}}'**
   String activitySolvedNbPuzzles(int count);
 
   /// No description provided for @activityPlayedNbGames.
@@ -1224,12 +1842,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{Completed {count} correspondence game} other{Completed {count} correspondence games}}'**
   String activityCompletedNbGames(int count);
-
-  /// No description provided for @activityCompletedNbVariantGames.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Completed {count} {param2} correspondence game} other{Completed {count} {param2} correspondence games}}'**
-  String activityCompletedNbVariantGames(int count, String param2);
 
   /// No description provided for @activityFollowedNbPlayers.
   ///
@@ -1264,20 +1876,14 @@ abstract class AppLocalizations {
   /// No description provided for @activityCompetedInNbTournaments.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Competed in {count} Arena tournament} other{Competed in {count} Arena tournaments}}'**
+  /// **'{count, plural, =1{Competed in {count} tournament} other{Competed in {count} tournaments}}'**
   String activityCompetedInNbTournaments(int count);
 
   /// No description provided for @activityRankedInTournament.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Ranked #{count} (top {param2}%) with {param3} game in {param4}} other{Ranked #{count} (top {param2}%) with {param3} games in {param4}}}'**
-  String activityRankedInTournament(int count, String param2, String param3, String param4);
-
-  /// No description provided for @activityCompetedInNbSwissTournaments.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Competed in {count} Swiss tournament} other{Competed in {count} Swiss tournaments}}'**
-  String activityCompetedInNbSwissTournaments(int count);
+  /// **'{count, plural, =1{Ranked #{param1} (top {param2}%) with {count} game in {param4}} other{Ranked #{param1} (top {param2}%) with {count} games in {param4}}}'**
+  String activityRankedInTournament(int count, String param1, String param2, String param4);
 
   /// No description provided for @activityJoinedNbTeams.
   ///
@@ -1291,23 +1897,11 @@ abstract class AppLocalizations {
   /// **'Arena'**
   String get arenaArena;
 
-  /// No description provided for @arenaArenaTournaments.
-  ///
-  /// In en, this message translates to:
-  /// **'Arena tournaments'**
-  String get arenaArenaTournaments;
-
   /// No description provided for @arenaIsItRated.
   ///
   /// In en, this message translates to:
   /// **'Is it rated?'**
   String get arenaIsItRated;
-
-  /// No description provided for @arenaWillBeNotified.
-  ///
-  /// In en, this message translates to:
-  /// **'You will be notified when the tournament starts, so feel free to leave this tab idle.'**
-  String get arenaWillBeNotified;
 
   /// No description provided for @arenaIsRated.
   ///
@@ -1336,19 +1930,19 @@ abstract class AppLocalizations {
   /// No description provided for @arenaHowAreScoresCalculatedAnswer.
   ///
   /// In en, this message translates to:
-  /// **'A win has a base score of 2 points, a draw 1 point, and a loss is worth no points.\nIf you win two games consecutively you will start a double-point streak, represented by a flame icon.\nThe following games will continue to be worth double points until you fail to win a game.\nThat is, a win will be worth 4 points, a draw 2 points and a loss will still not award any points.\n\nFor example, two wins followed by a draw will be worth 6 points: 2 + 2 + (2 x 1)'**
+  /// **'A win has a base score of 2 points, a draw 1 point, and a loss is worth no points.\nIf you win two games consecutively you will start a double point streak, represented by a flame icon.\nThe following games will continue to be worth double points until you fail to win a game.\nThat is, a win will be worth 4 points, a draw 2 points, and a loss will still not award any points.\n\nFor example, two wins followed by a draw will be worth 6 points: 2 + 2 + (2 x 1)'**
   String get arenaHowAreScoresCalculatedAnswer;
 
   /// No description provided for @arenaBerserk.
   ///
   /// In en, this message translates to:
-  /// **'Berserk'**
+  /// **'Arena Berserk'**
   String get arenaBerserk;
 
   /// No description provided for @arenaBerserkAnswer.
   ///
   /// In en, this message translates to:
-  /// **'When a player clicks the Berserk button at the beginning of the game, they lose half of their clock time, but the win is worth one extra tournament point.\n\nGoing Berserk in time controls with an increment also cancels the increment (1+2 is an exception, it gives 1+0).\n\nBerserk is not available for games with zero initial time (0+1, 0+2).\n\nBerserk only grants an extra point if you play at least 7 moves in the game.'**
+  /// **'When a player clicks the Berserk button at the beginning of the game, they lose half of their clock time, but the win is worth one extra tournament point.\n\nGoing Berserk in time controls with an increment and byoyomi also cancels the increment and byoyomi time (1+2 is an exception, it gives 1+0).\n\nBerserk is not available for games with zero initial time (0+1, 0+2).\n\nBerserk only grants an extra point if you play at least 7 moves in the game.'**
   String get arenaBerserkAnswer;
 
   /// No description provided for @arenaHowIsTheWinnerDecided.
@@ -1360,19 +1954,19 @@ abstract class AppLocalizations {
   /// No description provided for @arenaHowIsTheWinnerDecidedAnswer.
   ///
   /// In en, this message translates to:
-  /// **'When the tournament time limit expires, the player with the most points is declared the winner.\n\nIf two or more players are tied for points, tournament performance is the tie-break.'**
+  /// **'The player(s) with the most points at the conclusion of the tournament\'s set time limit will be announced winner(s).\n\nWhen two or more players have the same number of points, the tournament performance is the tie break.'**
   String get arenaHowIsTheWinnerDecidedAnswer;
 
-  /// No description provided for @arenaHowArePlayersPaired.
+  /// No description provided for @arenaHowDoesPairingWork.
   ///
   /// In en, this message translates to:
-  /// **'How are players paired?'**
-  String get arenaHowArePlayersPaired;
+  /// **'How does the pairing work?'**
+  String get arenaHowDoesPairingWork;
 
   /// No description provided for @arenaHowDoesPairingWorkAnswer.
   ///
   /// In en, this message translates to:
-  /// **'At the start of the tournament, players are paired based on their rating.\nAs soon as you finish a game and return to the tournament lobby, you will be paired with a new opponent close to your rank in the tournament. This keeps waiting times short. Note that you may not face every other player in the tournament.\nPlay quickly to play more games and score more points.'**
+  /// **'At the beginning of the tournament, players are paired based on their rating.\nAs soon as you finish a game, return to the tournament lobby: you will then be paired with a player close to your ranking. This ensures minimum wait time, however you may not face all other players in the tournament.\nPlay fast and return to the lobby to play more games and win more points.'**
   String get arenaHowDoesPairingWorkAnswer;
 
   /// No description provided for @arenaHowDoesItEnd.
@@ -1384,7 +1978,7 @@ abstract class AppLocalizations {
   /// No description provided for @arenaHowDoesItEndAnswer.
   ///
   /// In en, this message translates to:
-  /// **'The tournament has a countdown clock. When it reaches zero, the tournament rankings are frozen, and the winner is announced. Games in progress must be finished, however, they don\'t count for the tournament.'**
+  /// **'The tournament has a countdown clock. When it reaches zero, the tournament rankings are frozen, and the winner is announced. Games in progress must be finished, however they don\'t count for the tournament.'**
   String get arenaHowDoesItEndAnswer;
 
   /// No description provided for @arenaOtherRules.
@@ -1411,95 +2005,11 @@ abstract class AppLocalizations {
   /// **'Share this URL to let people join: {param}'**
   String arenaShareUrl(String param);
 
-  /// No description provided for @arenaDrawStreakStandard.
+  /// No description provided for @arenaDrawStreak.
   ///
   /// In en, this message translates to:
-  /// **'Draw streaks: When a player has consecutive draws in an arena, only the first draw will result in a point or draws lasting more than {param} moves in standard games. The draw streak can only be broken by a win, not a loss or a draw.'**
-  String arenaDrawStreakStandard(String param);
-
-  /// No description provided for @arenaDrawStreakVariants.
-  ///
-  /// In en, this message translates to:
-  /// **'The minimum game length for drawn games to award points differs by variant. The table below lists the threshold for each variant.'**
-  String get arenaDrawStreakVariants;
-
-  /// No description provided for @arenaVariant.
-  ///
-  /// In en, this message translates to:
-  /// **'Variant'**
-  String get arenaVariant;
-
-  /// No description provided for @arenaMinimumGameLength.
-  ///
-  /// In en, this message translates to:
-  /// **'Minimum game length'**
-  String get arenaMinimumGameLength;
-
-  /// No description provided for @arenaHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Arena History'**
-  String get arenaHistory;
-
-  /// No description provided for @arenaNewTeamBattle.
-  ///
-  /// In en, this message translates to:
-  /// **'New Team Battle'**
-  String get arenaNewTeamBattle;
-
-  /// No description provided for @arenaStartDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Start date'**
-  String get arenaStartDate;
-
-  /// No description provided for @arenaEntryConditions.
-  ///
-  /// In en, this message translates to:
-  /// **'Entry conditions'**
-  String get arenaEntryConditions;
-
-  /// No description provided for @arenaCustomStartDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom start date'**
-  String get arenaCustomStartDate;
-
-  /// No description provided for @arenaCustomStartDateHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'In your own local timezone. This overrides the \"Time before tournament starts\" setting'**
-  String get arenaCustomStartDateHelp;
-
-  /// No description provided for @arenaAllowBerserk.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow Berserk'**
-  String get arenaAllowBerserk;
-
-  /// No description provided for @arenaAllowBerserkHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Let players halve their clock time to gain an extra point'**
-  String get arenaAllowBerserkHelp;
-
-  /// No description provided for @arenaAllowChatHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Let players discuss in a chat room'**
-  String get arenaAllowChatHelp;
-
-  /// No description provided for @arenaArenaStreaks.
-  ///
-  /// In en, this message translates to:
-  /// **'Arena streaks'**
-  String get arenaArenaStreaks;
-
-  /// No description provided for @arenaArenaStreaksHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'After 2 wins, consecutive wins grant 4 points instead of 2.'**
-  String get arenaArenaStreaksHelp;
+  /// **'Draw streaks: When a player has consecutive draws in an arena, only the first draw will result in a point, or draws lasting more than {param} moves. The draw streak can only be broken by a win, not a loss or a draw.'**
+  String arenaDrawStreak(String param);
 
   /// No description provided for @arenaNoBerserkAllowed.
   ///
@@ -1525,167 +2035,95 @@ abstract class AppLocalizations {
   /// **'Average score'**
   String get arenaAverageScore;
 
-  /// No description provided for @arenaMyTournaments.
+  /// No description provided for @arenaHowManyPlayersCanJoin.
   ///
   /// In en, this message translates to:
-  /// **'My tournaments'**
-  String get arenaMyTournaments;
+  /// **'How many players can join?'**
+  String get arenaHowManyPlayersCanJoin;
 
-  /// No description provided for @arenaEditTournament.
+  /// No description provided for @arenaHowManyPlayersCanJoinAnswerDefault.
   ///
   /// In en, this message translates to:
-  /// **'Edit tournament'**
-  String get arenaEditTournament;
+  /// **'By default, a tournament of this format can be joined by {param} players.'**
+  String arenaHowManyPlayersCanJoinAnswerDefault(String param);
 
-  /// No description provided for @arenaEditTeamBattle.
+  /// No description provided for @arenaHowManyPlayersCanJoinAnswer.
   ///
   /// In en, this message translates to:
-  /// **'Edit team battle'**
-  String get arenaEditTeamBattle;
+  /// **'This tournament can be joined by {param} players.'**
+  String arenaHowManyPlayersCanJoinAnswer(String param);
 
-  /// No description provided for @arenaDefenderLabel.
+  /// No description provided for @arenaHowManyPlayersCanJoinDenied.
   ///
   /// In en, this message translates to:
-  /// **'Defender:'**
-  String get arenaDefenderLabel;
+  /// **'After the tournament starts, players who are kicked out still count toward the total player limit.'**
+  String get arenaHowManyPlayersCanJoinDenied;
 
-  /// No description provided for @arenaPickYourTeam.
+  /// No description provided for @arenaDefender.
   ///
   /// In en, this message translates to:
-  /// **'Pick your team'**
-  String get arenaPickYourTeam;
+  /// **'Defender'**
+  String get arenaDefender;
 
-  /// No description provided for @arenaWhichTeamWillYouRepresentInThisBattle.
+  /// No description provided for @arenaBerserkHelp.
   ///
   /// In en, this message translates to:
-  /// **'Which team will you represent in this battle?'**
-  String get arenaWhichTeamWillYouRepresentInThisBattle;
+  /// **'Let players halve their clock time to gain an extra point'**
+  String get arenaBerserkHelp;
 
-  /// No description provided for @arenaYouMustJoinOneOfTheseTeamsToParticipate.
+  /// No description provided for @arenaStreaks.
   ///
   /// In en, this message translates to:
-  /// **'You must join one of these teams to participate!'**
-  String get arenaYouMustJoinOneOfTheseTeamsToParticipate;
+  /// **'Streaks'**
+  String get arenaStreaks;
 
-  /// No description provided for @arenaCreated.
+  /// No description provided for @arenaStreaksHelp.
   ///
   /// In en, this message translates to:
-  /// **'Created'**
-  String get arenaCreated;
+  /// **'After 2 wins, consecutive wins grant 4 points instead of 2.'**
+  String get arenaStreaksHelp;
 
-  /// No description provided for @arenaRecentlyPlayed.
+  /// No description provided for @arenaBerserked.
   ///
   /// In en, this message translates to:
-  /// **'Last played'**
-  String get arenaRecentlyPlayed;
+  /// **'Berserk'**
+  String get arenaBerserked;
 
-  /// No description provided for @arenaBestResults.
+  /// No description provided for @arenaGoBerserk.
   ///
   /// In en, this message translates to:
-  /// **'Best results'**
-  String get arenaBestResults;
+  /// **'GO BERSERK!'**
+  String get arenaGoBerserk;
 
-  /// No description provided for @arenaTournamentStats.
+  /// No description provided for @arenaHalfTheTime.
   ///
   /// In en, this message translates to:
-  /// **'Tournament stats'**
-  String get arenaTournamentStats;
+  /// **'Half the time'**
+  String get arenaHalfTheTime;
 
-  /// No description provided for @arenaRankAverageHelp.
+  /// No description provided for @arenaFullMainTime.
   ///
   /// In en, this message translates to:
-  /// **'Your rank average represents your typical finishing position, relative to the total number of players in each tournament.\nThis is a measure of your tournament placement, not your general rating.\n\nFor example, a rank average of 3% means you typically finish in the top 3% (such as 30th place out of 1,000 players).'**
-  String get arenaRankAverageHelp;
+  /// **'Full main time'**
+  String get arenaFullMainTime;
 
-  /// No description provided for @arenaMedians.
+  /// No description provided for @arenaNoIncrement.
   ///
   /// In en, this message translates to:
-  /// **'medians'**
-  String get arenaMedians;
+  /// **'no increment'**
+  String get arenaNoIncrement;
 
-  /// No description provided for @arenaAllAveragesAreX.
+  /// No description provided for @arenaNoByoyomi.
   ///
   /// In en, this message translates to:
-  /// **'All averages on this page are {param}.'**
-  String arenaAllAveragesAreX(String param);
+  /// **'no byoyomi'**
+  String get arenaNoByoyomi;
 
-  /// No description provided for @arenaTotal.
+  /// No description provided for @arenaBonusPoint.
   ///
   /// In en, this message translates to:
-  /// **'Total'**
-  String get arenaTotal;
-
-  /// No description provided for @arenaPointsAvg.
-  ///
-  /// In en, this message translates to:
-  /// **'Points average'**
-  String get arenaPointsAvg;
-
-  /// No description provided for @arenaPointsSum.
-  ///
-  /// In en, this message translates to:
-  /// **'Points sum'**
-  String get arenaPointsSum;
-
-  /// No description provided for @arenaRankAvg.
-  ///
-  /// In en, this message translates to:
-  /// **'Rank average'**
-  String get arenaRankAvg;
-
-  /// No description provided for @arenaTournamentWinners.
-  ///
-  /// In en, this message translates to:
-  /// **'Tournament winners'**
-  String get arenaTournamentWinners;
-
-  /// No description provided for @arenaTournamentShields.
-  ///
-  /// In en, this message translates to:
-  /// **'Tournament shields'**
-  String get arenaTournamentShields;
-
-  /// No description provided for @arenaOnlyTitled.
-  ///
-  /// In en, this message translates to:
-  /// **'Only titled players'**
-  String get arenaOnlyTitled;
-
-  /// No description provided for @arenaOnlyTitledHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Require an official title to join the tournament'**
-  String get arenaOnlyTitledHelp;
-
-  /// No description provided for @arenaTournamentPairingsAreNowClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'The tournament pairings are now closed.'**
-  String get arenaTournamentPairingsAreNowClosed;
-
-  /// No description provided for @arenaBerserkRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Berserk rate'**
-  String get arenaBerserkRate;
-
-  /// No description provided for @arenaLeaguesAndStreamerBattles.
-  ///
-  /// In en, this message translates to:
-  /// **'Leagues & Streamer Battles'**
-  String get arenaLeaguesAndStreamerBattles;
-
-  /// No description provided for @arenaAllowBotAccounts.
-  ///
-  /// In en, this message translates to:
-  /// **'Allow bot accounts'**
-  String get arenaAllowBotAccounts;
-
-  /// No description provided for @arenaAllowBotAccountsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Let <a href=\'{param}\' target=\'_blank\'>bots</a> join the tournament and play with their engines. This often repels human players.'**
-  String arenaAllowBotAccountsDescription(String param);
+  /// **'bonus point'**
+  String get arenaBonusPoint;
 
   /// No description provided for @arenaDrawingWithinNbMoves.
   ///
@@ -1699,791 +2137,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{View the team} other{View all {count} teams}}'**
   String arenaViewAllXTeams(int count);
 
-  /// No description provided for @broadcastBroadcasts.
+  /// No description provided for @coachAlphabetical.
   ///
   /// In en, this message translates to:
-  /// **'Broadcasts'**
-  String get broadcastBroadcasts;
-
-  /// No description provided for @broadcastMyBroadcasts.
-  ///
-  /// In en, this message translates to:
-  /// **'My broadcasts'**
-  String get broadcastMyBroadcasts;
-
-  /// No description provided for @broadcastLiveBroadcasts.
-  ///
-  /// In en, this message translates to:
-  /// **'Live tournament broadcasts'**
-  String get broadcastLiveBroadcasts;
-
-  /// No description provided for @broadcastBroadcastCalendar.
-  ///
-  /// In en, this message translates to:
-  /// **'Broadcast calendar'**
-  String get broadcastBroadcastCalendar;
-
-  /// No description provided for @broadcastNewBroadcast.
-  ///
-  /// In en, this message translates to:
-  /// **'New live broadcast'**
-  String get broadcastNewBroadcast;
-
-  /// No description provided for @broadcastSubscribedBroadcasts.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscribed broadcasts'**
-  String get broadcastSubscribedBroadcasts;
-
-  /// No description provided for @broadcastAboutBroadcasts.
-  ///
-  /// In en, this message translates to:
-  /// **'About broadcasts'**
-  String get broadcastAboutBroadcasts;
-
-  /// No description provided for @broadcastHowToUseLichessBroadcasts.
-  ///
-  /// In en, this message translates to:
-  /// **'How to use Lichess Broadcasts.'**
-  String get broadcastHowToUseLichessBroadcasts;
-
-  /// No description provided for @broadcastTheNewRoundHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'The new round will have the same members and contributors as the previous one.'**
-  String get broadcastTheNewRoundHelp;
-
-  /// No description provided for @broadcastAddRound.
-  ///
-  /// In en, this message translates to:
-  /// **'Add a round'**
-  String get broadcastAddRound;
-
-  /// No description provided for @broadcastOngoing.
-  ///
-  /// In en, this message translates to:
-  /// **'Ongoing'**
-  String get broadcastOngoing;
-
-  /// No description provided for @broadcastUpcoming.
-  ///
-  /// In en, this message translates to:
-  /// **'Upcoming'**
-  String get broadcastUpcoming;
-
-  /// No description provided for @broadcastRoundName.
-  ///
-  /// In en, this message translates to:
-  /// **'Round name'**
-  String get broadcastRoundName;
-
-  /// No description provided for @broadcastTournamentName.
-  ///
-  /// In en, this message translates to:
-  /// **'Event name'**
-  String get broadcastTournamentName;
-
-  /// No description provided for @broadcastTournamentDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Short tournament description'**
-  String get broadcastTournamentDescription;
-
-  /// No description provided for @broadcastFullDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Full event description'**
-  String get broadcastFullDescription;
-
-  /// No description provided for @broadcastFullDescriptionHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional long description of the event. You can use {param1} for additional formatting options. Length must be less than {param2} characters.'**
-  String broadcastFullDescriptionHelp(String param1, String param2);
-
-  /// No description provided for @broadcastSourceSingleUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'PGN Source URL'**
-  String get broadcastSourceSingleUrl;
-
-  /// No description provided for @broadcastSourceUrlHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'URL that Lichess will check to get PGN updates. It must be publicly accessible from the Internet.'**
-  String get broadcastSourceUrlHelp;
-
-  /// No description provided for @broadcastSourceGameIds.
-  ///
-  /// In en, this message translates to:
-  /// **'Up to 64 Lichess game IDs, separated by spaces.'**
-  String get broadcastSourceGameIds;
-
-  /// No description provided for @broadcastStartDateTimeZone.
-  ///
-  /// In en, this message translates to:
-  /// **'Start date in the tournament local timezone: {param}'**
-  String broadcastStartDateTimeZone(String param);
-
-  /// No description provided for @broadcastStartDateHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional, if you know when the event starts'**
-  String get broadcastStartDateHelp;
-
-  /// No description provided for @broadcastCurrentGameUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Current game URL'**
-  String get broadcastCurrentGameUrl;
-
-  /// No description provided for @broadcastDownloadAllRounds.
-  ///
-  /// In en, this message translates to:
-  /// **'Download all rounds'**
-  String get broadcastDownloadAllRounds;
-
-  /// No description provided for @broadcastShareThisBroadcastByUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Share this broadcast by URL'**
-  String get broadcastShareThisBroadcastByUrl;
-
-  /// No description provided for @broadcastDownloadPgn.
-  ///
-  /// In en, this message translates to:
-  /// **'Download PGN'**
-  String get broadcastDownloadPgn;
-
-  /// No description provided for @broadcastResetRound.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset this round'**
-  String get broadcastResetRound;
-
-  /// No description provided for @broadcastDeleteRound.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this round'**
-  String get broadcastDeleteRound;
-
-  /// No description provided for @broadcastPermanentlyDeleteRound.
-  ///
-  /// In en, this message translates to:
-  /// **'Permanently delete this round and all its games?'**
-  String get broadcastPermanentlyDeleteRound;
-
-  /// No description provided for @broadcastDeleteAllGamesOfThisRound.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete all games of this round. The source will need to be active in order to re-create them.'**
-  String get broadcastDeleteAllGamesOfThisRound;
-
-  /// No description provided for @broadcastEditRoundStudy.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit round study'**
-  String get broadcastEditRoundStudy;
-
-  /// No description provided for @broadcastDeleteTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete this tournament'**
-  String get broadcastDeleteTournament;
-
-  /// No description provided for @broadcastPermanentlyDeleteTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Permanently delete this tournament, including all rounds and games?'**
-  String get broadcastPermanentlyDeleteTournament;
-
-  /// No description provided for @broadcastShowScores.
-  ///
-  /// In en, this message translates to:
-  /// **'Show player scores based on game results'**
-  String get broadcastShowScores;
-
-  /// No description provided for @broadcastReplacePlayerTags.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional: replace player names, ratings and titles'**
-  String get broadcastReplacePlayerTags;
-
-  /// No description provided for @broadcastFideFederations.
-  ///
-  /// In en, this message translates to:
-  /// **'FIDE federations'**
-  String get broadcastFideFederations;
-
-  /// No description provided for @broadcastTop10Rating.
-  ///
-  /// In en, this message translates to:
-  /// **'Top 10 rating'**
-  String get broadcastTop10Rating;
-
-  /// No description provided for @broadcastFidePlayers.
-  ///
-  /// In en, this message translates to:
-  /// **'FIDE players'**
-  String get broadcastFidePlayers;
-
-  /// No description provided for @broadcastFidePlayerNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'FIDE player not found'**
-  String get broadcastFidePlayerNotFound;
-
-  /// No description provided for @broadcastFideProfile.
-  ///
-  /// In en, this message translates to:
-  /// **'FIDE profile'**
-  String get broadcastFideProfile;
-
-  /// No description provided for @broadcastFederation.
-  ///
-  /// In en, this message translates to:
-  /// **'Federation'**
-  String get broadcastFederation;
-
-  /// No description provided for @broadcastAge.
-  ///
-  /// In en, this message translates to:
-  /// **'Age'**
-  String get broadcastAge;
-
-  /// No description provided for @broadcastUnrated.
-  ///
-  /// In en, this message translates to:
-  /// **'Unrated'**
-  String get broadcastUnrated;
-
-  /// No description provided for @broadcastRecentTournaments.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent tournaments'**
-  String get broadcastRecentTournaments;
-
-  /// No description provided for @broadcastOpenLichess.
-  ///
-  /// In en, this message translates to:
-  /// **'Open in Lichess'**
-  String get broadcastOpenLichess;
-
-  /// No description provided for @broadcastTeams.
-  ///
-  /// In en, this message translates to:
-  /// **'Teams'**
-  String get broadcastTeams;
-
-  /// No description provided for @broadcastBoards.
-  ///
-  /// In en, this message translates to:
-  /// **'Boards'**
-  String get broadcastBoards;
-
-  /// No description provided for @broadcastOverview.
-  ///
-  /// In en, this message translates to:
-  /// **'Overview'**
-  String get broadcastOverview;
-
-  /// No description provided for @broadcastSubscribeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Subscribe to be notified when each round starts. You can toggle bell or push notifications for broadcasts in your account preferences.'**
-  String get broadcastSubscribeTitle;
-
-  /// No description provided for @broadcastUploadImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload tournament image'**
-  String get broadcastUploadImage;
-
-  /// No description provided for @broadcastNoBoardsYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No boards yet. These will appear once games are uploaded.'**
-  String get broadcastNoBoardsYet;
-
-  /// No description provided for @broadcastNoPlayersYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No players yet. They will appear once games are uploaded.'**
-  String get broadcastNoPlayersYet;
-
-  /// No description provided for @broadcastBoardsCanBeLoaded.
-  ///
-  /// In en, this message translates to:
-  /// **'Boards can be loaded with a source or via the {param}'**
-  String broadcastBoardsCanBeLoaded(String param);
-
-  /// No description provided for @broadcastStartsAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'Starts after {param}'**
-  String broadcastStartsAfter(String param);
-
-  /// No description provided for @broadcastStartVerySoon.
-  ///
-  /// In en, this message translates to:
-  /// **'The broadcast will start very soon.'**
-  String get broadcastStartVerySoon;
-
-  /// No description provided for @broadcastNotYetStarted.
-  ///
-  /// In en, this message translates to:
-  /// **'The broadcast has not yet started.'**
-  String get broadcastNotYetStarted;
-
-  /// No description provided for @broadcastOfficialWebsite.
-  ///
-  /// In en, this message translates to:
-  /// **'Official website'**
-  String get broadcastOfficialWebsite;
-
-  /// No description provided for @broadcastOfficialStandings.
-  ///
-  /// In en, this message translates to:
-  /// **'Official standings'**
-  String get broadcastOfficialStandings;
-
-  /// No description provided for @broadcastRegulations.
-  ///
-  /// In en, this message translates to:
-  /// **'Regulations'**
-  String get broadcastRegulations;
-
-  /// No description provided for @broadcastIframeHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Find more options on the {param}.'**
-  String broadcastIframeHelp(String param);
-
-  /// No description provided for @broadcastWebmastersPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Webmasters page'**
-  String get broadcastWebmastersPage;
-
-  /// No description provided for @broadcastEmbedThisBroadcast.
-  ///
-  /// In en, this message translates to:
-  /// **'Embed this broadcast in your website'**
-  String get broadcastEmbedThisBroadcast;
-
-  /// No description provided for @broadcastRatingDiff.
-  ///
-  /// In en, this message translates to:
-  /// **'Rating diff'**
-  String get broadcastRatingDiff;
-
-  /// No description provided for @broadcastGamesThisTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Games in this tournament'**
-  String get broadcastGamesThisTournament;
-
-  /// No description provided for @broadcastScore.
-  ///
-  /// In en, this message translates to:
-  /// **'Score'**
-  String get broadcastScore;
-
-  /// No description provided for @broadcastStandingsDisclaimer.
-  ///
-  /// In en, this message translates to:
-  /// **'Standings are calculated using broadcasted games and may differ from official results.'**
-  String get broadcastStandingsDisclaimer;
-
-  /// No description provided for @broadcastAllTeams.
-  ///
-  /// In en, this message translates to:
-  /// **'All teams'**
-  String get broadcastAllTeams;
-
-  /// No description provided for @broadcastTournamentFormat.
-  ///
-  /// In en, this message translates to:
-  /// **'Tournament format'**
-  String get broadcastTournamentFormat;
-
-  /// No description provided for @broadcastTournamentLocation.
-  ///
-  /// In en, this message translates to:
-  /// **'Event location'**
-  String get broadcastTournamentLocation;
-
-  /// No description provided for @broadcastTopPlayers.
-  ///
-  /// In en, this message translates to:
-  /// **'Top players'**
-  String get broadcastTopPlayers;
-
-  /// No description provided for @broadcastTimezone.
-  ///
-  /// In en, this message translates to:
-  /// **'Time zone'**
-  String get broadcastTimezone;
-
-  /// No description provided for @broadcastFideRatingCategory.
-  ///
-  /// In en, this message translates to:
-  /// **'FIDE rating category'**
-  String get broadcastFideRatingCategory;
-
-  /// No description provided for @broadcastOptionalDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Optional details'**
-  String get broadcastOptionalDetails;
-
-  /// No description provided for @broadcastPastBroadcasts.
-  ///
-  /// In en, this message translates to:
-  /// **'Past broadcasts'**
-  String get broadcastPastBroadcasts;
-
-  /// No description provided for @broadcastAllBroadcastsByMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'View all broadcasts by month'**
-  String get broadcastAllBroadcastsByMonth;
-
-  /// No description provided for @broadcastBackToLiveMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Back to live move'**
-  String get broadcastBackToLiveMove;
-
-  /// No description provided for @broadcastSinceHideResults.
-  ///
-  /// In en, this message translates to:
-  /// **'Since you chose to hide the results, all the preview boards are empty to avoid spoilers.'**
-  String get broadcastSinceHideResults;
-
-  /// No description provided for @broadcastLiveboard.
-  ///
-  /// In en, this message translates to:
-  /// **'Live board'**
-  String get broadcastLiveboard;
-
-  /// No description provided for @broadcastCommunityBroadcast.
-  ///
-  /// In en, this message translates to:
-  /// **'Community broadcast'**
-  String get broadcastCommunityBroadcast;
-
-  /// No description provided for @broadcastCreatedAndManagedBy.
-  ///
-  /// In en, this message translates to:
-  /// **'Created and managed by {param}.'**
-  String broadcastCreatedAndManagedBy(String param);
-
-  /// No description provided for @broadcastMatchPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Match Points'**
-  String get broadcastMatchPoints;
-
-  /// No description provided for @broadcastGamePoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Game Points'**
-  String get broadcastGamePoints;
-
-  /// No description provided for @broadcastMatches.
-  ///
-  /// In en, this message translates to:
-  /// **'Matches'**
-  String get broadcastMatches;
-
-  /// No description provided for @broadcastMatchHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Match History'**
-  String get broadcastMatchHistory;
-
-  /// No description provided for @broadcastTeamResults.
-  ///
-  /// In en, this message translates to:
-  /// **'Team Results'**
-  String get broadcastTeamResults;
-
-  /// No description provided for @broadcastTermsAutomaticallyTranslated.
-  ///
-  /// In en, this message translates to:
-  /// **'The following term(s) will be automatically translated: {param}.'**
-  String broadcastTermsAutomaticallyTranslated(String param);
-
-  /// No description provided for @broadcastRoundX.
-  ///
-  /// In en, this message translates to:
-  /// **'Round {param}'**
-  String broadcastRoundX(String param);
-
-  /// No description provided for @broadcastDefaultRoundNameHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Keeping the default name will automatically translate it to all other languages.'**
-  String get broadcastDefaultRoundNameHelp;
-
-  /// No description provided for @broadcastOpenTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Open'**
-  String get broadcastOpenTournament;
-
-  /// No description provided for @broadcastWomenTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Women'**
-  String get broadcastWomenTournament;
-
-  /// No description provided for @broadcastMenTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Men'**
-  String get broadcastMenTournament;
-
-  /// No description provided for @broadcastGirlsTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Girls'**
-  String get broadcastGirlsTournament;
-
-  /// No description provided for @broadcastBoysTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Boys'**
-  String get broadcastBoysTournament;
-
-  /// No description provided for @broadcastOpenUnderXAgeTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Open U{param}'**
-  String broadcastOpenUnderXAgeTournament(String param);
-
-  /// No description provided for @broadcastGirlsUnderXAgeTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Girls U{param}'**
-  String broadcastGirlsUnderXAgeTournament(String param);
-
-  /// No description provided for @broadcastBoysUnderXAgeTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'Boys U{param}'**
-  String broadcastBoysUnderXAgeTournament(String param);
-
-  /// No description provided for @broadcastQuarterfinals.
-  ///
-  /// In en, this message translates to:
-  /// **'Quarterfinals'**
-  String get broadcastQuarterfinals;
-
-  /// No description provided for @broadcastSemifinals.
-  ///
-  /// In en, this message translates to:
-  /// **'Semifinals'**
-  String get broadcastSemifinals;
-
-  /// No description provided for @broadcastFinals.
-  ///
-  /// In en, this message translates to:
-  /// **'Finals'**
-  String get broadcastFinals;
-
-  /// No description provided for @broadcastTiebreaks.
-  ///
-  /// In en, this message translates to:
-  /// **'Tiebreaks'**
-  String get broadcastTiebreaks;
-
-  /// No description provided for @broadcastGameX.
-  ///
-  /// In en, this message translates to:
-  /// **'Game {param}'**
-  String broadcastGameX(String param);
-
-  /// No description provided for @broadcastKnockouts.
-  ///
-  /// In en, this message translates to:
-  /// **'Knockouts'**
-  String get broadcastKnockouts;
-
-  /// No description provided for @broadcastPinPlayer.
-  ///
-  /// In en, this message translates to:
-  /// **'Pin player'**
-  String get broadcastPinPlayer;
-
-  /// No description provided for @broadcastUnderXAgeTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'U{param}'**
-  String broadcastUnderXAgeTournament(String param);
-
-  /// No description provided for @broadcastUnderXEloTournament.
-  ///
-  /// In en, this message translates to:
-  /// **'U{param}'**
-  String broadcastUnderXEloTournament(String param);
-
-  /// No description provided for @broadcastMentionPositionInChat.
-  ///
-  /// In en, this message translates to:
-  /// **'Mention this position in chat'**
-  String get broadcastMentionPositionInChat;
-
-  /// No description provided for @broadcastNbBroadcasts.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} broadcast} other{{count} broadcasts}}'**
-  String broadcastNbBroadcasts(int count);
-
-  /// No description provided for @broadcastNbViewers.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} viewer} other{{count} viewers}}'**
-  String broadcastNbViewers(int count);
-
-  /// No description provided for @challengeChallengesX.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenges: {param1}'**
-  String challengeChallengesX(String param1);
-
-  /// No description provided for @challengeChallengeToPlay.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenge'**
-  String get challengeChallengeToPlay;
-
-  /// No description provided for @challengeChallengeDeclined.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenge declined.'**
-  String get challengeChallengeDeclined;
-
-  /// No description provided for @challengeChallengeAccepted.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenge accepted!'**
-  String get challengeChallengeAccepted;
-
-  /// No description provided for @challengeChallengeCanceled.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenge cancelled.'**
-  String get challengeChallengeCanceled;
-
-  /// No description provided for @challengeRegisterToSendChallenges.
-  ///
-  /// In en, this message translates to:
-  /// **'Please register to send challenges to this user.'**
-  String get challengeRegisterToSendChallenges;
-
-  /// No description provided for @challengeYouCannotChallengeX.
-  ///
-  /// In en, this message translates to:
-  /// **'You cannot challenge {param}.'**
-  String challengeYouCannotChallengeX(String param);
-
-  /// No description provided for @challengeXDoesNotAcceptChallenges.
-  ///
-  /// In en, this message translates to:
-  /// **'{param} does not accept challenges.'**
-  String challengeXDoesNotAcceptChallenges(String param);
-
-  /// No description provided for @challengeYourXRatingIsTooFarFromY.
-  ///
-  /// In en, this message translates to:
-  /// **'Your {param1} rating is too far from {param2}.'**
-  String challengeYourXRatingIsTooFarFromY(String param1, String param2);
-
-  /// No description provided for @challengeCannotChallengeDueToProvisionalXRating.
-  ///
-  /// In en, this message translates to:
-  /// **'Cannot challenge due to provisional {param} rating.'**
-  String challengeCannotChallengeDueToProvisionalXRating(String param);
-
-  /// No description provided for @challengeXOnlyAcceptsChallengesFromFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'{param} only accepts challenges from friends.'**
-  String challengeXOnlyAcceptsChallengesFromFriends(String param);
-
-  /// No description provided for @challengeDeclineGeneric.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m not accepting challenges at the moment.'**
-  String get challengeDeclineGeneric;
-
-  /// No description provided for @challengeDeclineLater.
-  ///
-  /// In en, this message translates to:
-  /// **'This is not the right time for me, please ask again later.'**
-  String get challengeDeclineLater;
-
-  /// No description provided for @challengeDeclineTooFast.
-  ///
-  /// In en, this message translates to:
-  /// **'This time control is too fast for me, please challenge again with a slower game.'**
-  String get challengeDeclineTooFast;
-
-  /// No description provided for @challengeDeclineTooSlow.
-  ///
-  /// In en, this message translates to:
-  /// **'This time control is too slow for me, please challenge again with a faster game.'**
-  String get challengeDeclineTooSlow;
-
-  /// No description provided for @challengeDeclineTimeControl.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m not accepting challenges with this time control.'**
-  String get challengeDeclineTimeControl;
-
-  /// No description provided for @challengeDeclineRated.
-  ///
-  /// In en, this message translates to:
-  /// **'Please send me a rated challenge instead.'**
-  String get challengeDeclineRated;
-
-  /// No description provided for @challengeDeclineCasual.
-  ///
-  /// In en, this message translates to:
-  /// **'Please send me a casual challenge instead.'**
-  String get challengeDeclineCasual;
-
-  /// No description provided for @challengeDeclineStandard.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m not accepting variant challenges right now.'**
-  String get challengeDeclineStandard;
-
-  /// No description provided for @challengeDeclineVariant.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m not willing to play this variant right now.'**
-  String get challengeDeclineVariant;
-
-  /// No description provided for @challengeDeclineNoBot.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m not accepting challenges from bots.'**
-  String get challengeDeclineNoBot;
-
-  /// No description provided for @challengeDeclineOnlyBot.
-  ///
-  /// In en, this message translates to:
-  /// **'I\'m only accepting challenges from bots.'**
-  String get challengeDeclineOnlyBot;
-
-  /// No description provided for @challengeInviteLichessUser.
-  ///
-  /// In en, this message translates to:
-  /// **'Or invite a Lichess user:'**
-  String get challengeInviteLichessUser;
+  /// **'Alphabetical'**
+  String get coachAlphabetical;
 
   /// No description provided for @contactContact.
   ///
@@ -2491,11 +2149,11 @@ abstract class AppLocalizations {
   /// **'Contact'**
   String get contactContact;
 
-  /// No description provided for @contactContactLichess.
+  /// No description provided for @contactContactLishogi.
   ///
   /// In en, this message translates to:
-  /// **'Contact Lichess'**
-  String get contactContactLichess;
+  /// **'Contact Lishogi'**
+  String get contactContactLishogi;
 
   /// No description provided for @coordinatesCoordinates.
   ///
@@ -2509,35 +2167,29 @@ abstract class AppLocalizations {
   /// **'Coordinate training'**
   String get coordinatesCoordinateTraining;
 
-  /// No description provided for @coordinatesAverageScoreAsWhiteX.
+  /// No description provided for @coordinatesAverageScoreAsXY.
   ///
   /// In en, this message translates to:
-  /// **'Average score as white: {param}'**
-  String coordinatesAverageScoreAsWhiteX(String param);
+  /// **'Average score as {param1}: {param2}'**
+  String coordinatesAverageScoreAsXY(String param1, String param2);
 
-  /// No description provided for @coordinatesAverageScoreAsBlackX.
+  /// No description provided for @coordinatesKnowingTheShogiBoard.
   ///
   /// In en, this message translates to:
-  /// **'Average score as black: {param}'**
-  String coordinatesAverageScoreAsBlackX(String param);
+  /// **'Knowing the shogiboard coordinates is a very important shogi skill:'**
+  String get coordinatesKnowingTheShogiBoard;
 
-  /// No description provided for @coordinatesKnowingTheChessBoard.
+  /// No description provided for @coordinatesMostShogiCourses.
   ///
   /// In en, this message translates to:
-  /// **'Knowing the chessboard coordinates is a very important skill for several reasons:'**
-  String get coordinatesKnowingTheChessBoard;
+  /// **'All shogi courses and exercises use some kind of a shogi notation. You can pick between the Japanese one and the western one.'**
+  String get coordinatesMostShogiCourses;
 
-  /// No description provided for @coordinatesMostChessCourses.
+  /// No description provided for @coordinatesTalkToYourShogiFriends.
   ///
   /// In en, this message translates to:
-  /// **'Most chess courses and exercises use the algebraic notation extensively.'**
-  String get coordinatesMostChessCourses;
-
-  /// No description provided for @coordinatesTalkToYourChessFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'It makes it easier to talk to your chess friends, since you both understand the \'language of chess\'.'**
-  String get coordinatesTalkToYourChessFriends;
+  /// **'It makes it easier to talk to your shogi friends, since you both understand the \'language of shogi\'.'**
+  String get coordinatesTalkToYourShogiFriends;
 
   /// No description provided for @coordinatesYouCanAnalyseAGameMoreEffectively.
   ///
@@ -2545,47 +2197,11 @@ abstract class AppLocalizations {
   /// **'You can analyse a game more effectively if you can quickly recognise coordinates.'**
   String get coordinatesYouCanAnalyseAGameMoreEffectively;
 
-  /// No description provided for @coordinatesACoordinateAppears.
+  /// No description provided for @coordinatesASquareNameAppears.
   ///
   /// In en, this message translates to:
-  /// **'A coordinate appears on the board and you must click on the corresponding square.'**
-  String get coordinatesACoordinateAppears;
-
-  /// No description provided for @coordinatesASquareIsHighlightedExplanation.
-  ///
-  /// In en, this message translates to:
-  /// **'A square is highlighted on the board and you must enter its coordinate (e.g. \"e4\").'**
-  String get coordinatesASquareIsHighlightedExplanation;
-
-  /// No description provided for @coordinatesYouHaveThirtySeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'You have 30 seconds to correctly map as many squares as possible!'**
-  String get coordinatesYouHaveThirtySeconds;
-
-  /// No description provided for @coordinatesGoAsLongAsYouWant.
-  ///
-  /// In en, this message translates to:
-  /// **'Go as long as you want, there is no time limit!'**
-  String get coordinatesGoAsLongAsYouWant;
-
-  /// No description provided for @coordinatesShowCoordinates.
-  ///
-  /// In en, this message translates to:
-  /// **'Show coordinates'**
-  String get coordinatesShowCoordinates;
-
-  /// No description provided for @coordinatesShowCoordsOnAllSquares.
-  ///
-  /// In en, this message translates to:
-  /// **'Coordinates on every square'**
-  String get coordinatesShowCoordsOnAllSquares;
-
-  /// No description provided for @coordinatesShowPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Show pieces'**
-  String get coordinatesShowPieces;
+  /// **'A coordinate appears on the board and you must click on the corresponding square. You have 30 seconds to correctly map as many squares as possible!'**
+  String get coordinatesASquareNameAppears;
 
   /// No description provided for @coordinatesStartTraining.
   ///
@@ -2593,41 +2209,11 @@ abstract class AppLocalizations {
   /// **'Start training'**
   String get coordinatesStartTraining;
 
-  /// No description provided for @coordinatesFindSquare.
+  /// No description provided for @learnLearnShogi.
   ///
   /// In en, this message translates to:
-  /// **'Find square'**
-  String get coordinatesFindSquare;
-
-  /// No description provided for @coordinatesNameSquare.
-  ///
-  /// In en, this message translates to:
-  /// **'Name square'**
-  String get coordinatesNameSquare;
-
-  /// No description provided for @coordinatesPracticeOnlySomeFilesAndRanks.
-  ///
-  /// In en, this message translates to:
-  /// **'Practice only some files & ranks'**
-  String get coordinatesPracticeOnlySomeFilesAndRanks;
-
-  /// No description provided for @coordinatesEnterTheCoordinate.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter the coordinate'**
-  String get coordinatesEnterTheCoordinate;
-
-  /// No description provided for @coordinatesPressEnterToStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Press {param} to start'**
-  String coordinatesPressEnterToStart(String param);
-
-  /// No description provided for @learnLearnChess.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn chess'**
-  String get learnLearnChess;
+  /// **'Learn shogi'**
+  String get learnLearnShogi;
 
   /// No description provided for @learnByPlaying.
   ///
@@ -2659,11 +2245,59 @@ abstract class AppLocalizations {
   /// **'play!'**
   String get learnPlay;
 
-  /// No description provided for @learnChessPieces.
+  /// No description provided for @learnShogiPieces.
   ///
   /// In en, this message translates to:
-  /// **'Chess pieces'**
-  String get learnChessPieces;
+  /// **'Shogi pieces'**
+  String get learnShogiPieces;
+
+  /// No description provided for @learnTheIntroduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduction'**
+  String get learnTheIntroduction;
+
+  /// No description provided for @learnIntroBasics.
+  ///
+  /// In en, this message translates to:
+  /// **'Let\'s learn some basics.'**
+  String get learnIntroBasics;
+
+  /// No description provided for @learnIntroIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Your journey begins here.'**
+  String get learnIntroIntro;
+
+  /// No description provided for @learnClickHereAfterYouveChosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Click here or make a move after you\'ve chosen the piece design you like.'**
+  String get learnClickHereAfterYouveChosen;
+
+  /// No description provided for @learnChoosePieceDesign.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.\nTo do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.'**
+  String get learnChoosePieceDesign;
+
+  /// No description provided for @learnPromotionZone.
+  ///
+  /// In en, this message translates to:
+  /// **'When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.'**
+  String get learnPromotionZone;
+
+  /// No description provided for @learnSenteGoesFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.'**
+  String get learnSenteGoesFirst;
+
+  /// No description provided for @learnIntroCompleteTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'You now know some basics! Now learn how individual pieces move.'**
+  String get learnIntroCompleteTwo;
 
   /// No description provided for @learnTheRook.
   ///
@@ -2686,8 +2320,32 @@ abstract class AppLocalizations {
   /// No description provided for @learnRookGoal.
   ///
   /// In en, this message translates to:
-  /// **'Click on the rook\nto bring it to the star!'**
+  /// **'Click on the rook to bring it to the star!'**
   String get learnRookGoal;
+
+  /// No description provided for @learnGrabAllTheStarsRemember.
+  ///
+  /// In en, this message translates to:
+  /// **'Grab all the stars! Remember, look outside of the board.'**
+  String get learnGrabAllTheStarsRemember;
+
+  /// No description provided for @learnRookPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.'**
+  String get learnRookPromotion;
+
+  /// No description provided for @learnRookSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'The rook can go up, down, left or right as much as it wants.'**
+  String get learnRookSummary;
+
+  /// No description provided for @learnDragonSummaryTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.'**
+  String get learnDragonSummaryTwo;
 
   /// No description provided for @learnGrabAllTheStars.
   ///
@@ -2698,14 +2356,8 @@ abstract class AppLocalizations {
   /// No description provided for @learnTheFewerMoves.
   ///
   /// In en, this message translates to:
-  /// **'The fewer moves you make,\nthe more points you win!'**
+  /// **'The fewer moves you make, the more points you win!'**
   String get learnTheFewerMoves;
-
-  /// No description provided for @learnUseTwoRooks.
-  ///
-  /// In en, this message translates to:
-  /// **'Use two rooks\nto speed things up!'**
-  String get learnUseTwoRooks;
 
   /// No description provided for @learnRookComplete.
   ///
@@ -2731,41 +2383,35 @@ abstract class AppLocalizations {
   /// **'Next we will learn how to manoeuvre a bishop!'**
   String get learnBishopIntro;
 
-  /// No description provided for @learnYouNeedBothBishops.
+  /// No description provided for @learnEhThereIsNoPiece.
   ///
   /// In en, this message translates to:
-  /// **'One light-squared bishop,\none dark-squared bishop.\nYou need both!'**
-  String get learnYouNeedBothBishops;
+  /// **'Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.'**
+  String get learnEhThereIsNoPiece;
+
+  /// No description provided for @learnBishopPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Promoting your bishop will make it stronger, it will turn into a piece called \"the horse\".'**
+  String get learnBishopPromotion;
+
+  /// No description provided for @learnBishopSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'The bishop moves in any diagonal direction.'**
+  String get learnBishopSummary;
+
+  /// No description provided for @learnHorseSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'The promoted bishop moves also diagonally, but it can also go one square up, down, left or right as well.'**
+  String get learnHorseSummary;
 
   /// No description provided for @learnBishopComplete.
   ///
   /// In en, this message translates to:
   /// **'Congratulations! You can command a bishop.'**
   String get learnBishopComplete;
-
-  /// No description provided for @learnTheQueen.
-  ///
-  /// In en, this message translates to:
-  /// **'The queen'**
-  String get learnTheQueen;
-
-  /// No description provided for @learnQueenCombinesRookAndBishop.
-  ///
-  /// In en, this message translates to:
-  /// **'Queen = rook + bishop'**
-  String get learnQueenCombinesRookAndBishop;
-
-  /// No description provided for @learnQueenIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'The most powerful chess piece enters. Her majesty the queen!'**
-  String get learnQueenIntro;
-
-  /// No description provided for @learnQueenComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Congratulations! Queens have no secrets for you.'**
-  String get learnQueenComplete;
 
   /// No description provided for @learnTheKing.
   ///
@@ -2788,14 +2434,14 @@ abstract class AppLocalizations {
   /// No description provided for @learnTheKingIsSlow.
   ///
   /// In en, this message translates to:
-  /// **'The king is slow.'**
+  /// **'The king is rather slow.'**
   String get learnTheKingIsSlow;
 
-  /// No description provided for @learnLastOne.
+  /// No description provided for @learnKingSummary.
   ///
   /// In en, this message translates to:
-  /// **'Last one!'**
-  String get learnLastOne;
+  /// **'King can move in any direction, but only by one sqaure.'**
+  String get learnKingSummary;
 
   /// No description provided for @learnKingComplete.
   ///
@@ -2812,26 +2458,38 @@ abstract class AppLocalizations {
   /// No description provided for @learnItMovesInAnLShape.
   ///
   /// In en, this message translates to:
-  /// **'It moves in an L shape'**
+  /// **'It moves in an L shape, but only FORWARD!'**
   String get learnItMovesInAnLShape;
 
   /// No description provided for @learnKnightIntro.
   ///
   /// In en, this message translates to:
-  /// **'Here\'s a challenge for you. The knight is... a tricky piece.'**
+  /// **'Here\'s another challenge for you. The knight is... a tricky piece.'**
   String get learnKnightIntro;
 
   /// No description provided for @learnKnightsHaveAFancyWay.
   ///
   /// In en, this message translates to:
-  /// **'Knights have a fancy way\nof jumping around!'**
+  /// **'Knights have a fancy way of jumping around!'**
   String get learnKnightsHaveAFancyWay;
 
-  /// No description provided for @learnKnightsCanJumpOverObstacles.
+  /// No description provided for @learnKnightSummary.
   ///
   /// In en, this message translates to:
-  /// **'Knights can jump over obstacles!\nEscape and vanquish the stars!'**
-  String get learnKnightsCanJumpOverObstacles;
+  /// **'The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.'**
+  String get learnKnightSummary;
+
+  /// No description provided for @learnPknightSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.'**
+  String get learnPknightSummary;
+
+  /// No description provided for @learnKnightPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'The knight can also be promoted. His movements change a lot after that, so pay attention.'**
+  String get learnKnightPromotion;
 
   /// No description provided for @learnKnightComplete.
   ///
@@ -2848,7 +2506,7 @@ abstract class AppLocalizations {
   /// No description provided for @learnItMovesForwardOnly.
   ///
   /// In en, this message translates to:
-  /// **'It moves forward only'**
+  /// **'March forward!'**
   String get learnItMovesForwardOnly;
 
   /// No description provided for @learnPawnIntro.
@@ -2860,44 +2518,14 @@ abstract class AppLocalizations {
   /// No description provided for @learnPawnsMoveOneSquareOnly.
   ///
   /// In en, this message translates to:
-  /// **'Pawns move one square only.\nBut when they reach the other side of the board, they become a stronger piece!'**
+  /// **'Pawns can move to the square directly in front of them, they capture the same way.'**
   String get learnPawnsMoveOneSquareOnly;
 
-  /// No description provided for @learnMostOfTheTimePromotingToAQueenIsBest.
+  /// No description provided for @learnPawnPromotion.
   ///
   /// In en, this message translates to:
-  /// **'Most of the time promoting to a queen is the best.\nBut sometimes a knight can come in handy!'**
-  String get learnMostOfTheTimePromotingToAQueenIsBest;
-
-  /// No description provided for @learnPawnsMoveForward.
-  ///
-  /// In en, this message translates to:
-  /// **'Pawns move forward,\nbut capture diagonally!'**
-  String get learnPawnsMoveForward;
-
-  /// No description provided for @learnCaptureThenPromote.
-  ///
-  /// In en, this message translates to:
-  /// **'Capture, then promote!'**
-  String get learnCaptureThenPromote;
-
-  /// No description provided for @learnUseAllThePawns.
-  ///
-  /// In en, this message translates to:
-  /// **'Use all the pawns!\nNo need to promote.'**
-  String get learnUseAllThePawns;
-
-  /// No description provided for @learnAPawnOnTheSecondRank.
-  ///
-  /// In en, this message translates to:
-  /// **'A pawn on the second rank can move 2 squares at once!'**
-  String get learnAPawnOnTheSecondRank;
-
-  /// No description provided for @learnGrabAllTheStarsNoNeedToPromote.
-  ///
-  /// In en, this message translates to:
-  /// **'Grab all the stars!\nNo need to promote.'**
-  String get learnGrabAllTheStarsNoNeedToPromote;
+  /// **'The pawn can also be promoted, the moves are once again the same as the gold general.'**
+  String get learnPawnPromotion;
 
   /// No description provided for @learnPawnComplete.
   ///
@@ -2905,29 +2533,143 @@ abstract class AppLocalizations {
   /// **'Congratulations! Pawns have no secrets for you.'**
   String get learnPawnComplete;
 
-  /// No description provided for @learnPawnPromotion.
+  /// No description provided for @learnPawnSummary.
   ///
   /// In en, this message translates to:
-  /// **'Pawn promotion'**
-  String get learnPawnPromotion;
+  /// **'The pawn is a rather straightforward piece to understand.'**
+  String get learnPawnSummary;
 
-  /// No description provided for @learnYourPawnReachedTheEndOfTheBoard.
+  /// No description provided for @learnTokinSummary.
   ///
   /// In en, this message translates to:
-  /// **'Your pawn reached the end of the board!'**
-  String get learnYourPawnReachedTheEndOfTheBoard;
+  /// **'You should already be familiar with this pattern by now.'**
+  String get learnTokinSummary;
 
-  /// No description provided for @learnItNowPromotesToAStrongerPiece.
+  /// No description provided for @learnTheLance.
   ///
   /// In en, this message translates to:
-  /// **'It now promotes to a stronger piece.'**
-  String get learnItNowPromotesToAStrongerPiece;
+  /// **'The lance'**
+  String get learnTheLance;
 
-  /// No description provided for @learnSelectThePieceYouWant.
+  /// No description provided for @learnItMovesStraightForward.
   ///
   /// In en, this message translates to:
-  /// **'Select the piece you want!'**
-  String get learnSelectThePieceYouWant;
+  /// **'It can go only forward.'**
+  String get learnItMovesStraightForward;
+
+  /// No description provided for @learnLanceIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Use it wisely.'**
+  String get learnLanceIntro;
+
+  /// No description provided for @learnLancesAreStraighforward.
+  ///
+  /// In en, this message translates to:
+  /// **'Just move forward as much as you can, this should be easy for you.'**
+  String get learnLancesAreStraighforward;
+
+  /// No description provided for @learnLancePromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.'**
+  String get learnLancePromotion;
+
+  /// No description provided for @learnLanceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Moves forward, this is really easy.'**
+  String get learnLanceSummary;
+
+  /// No description provided for @learnPlanceSummaryTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'The promoted lance moves the same as the gold general.'**
+  String get learnPlanceSummaryTwo;
+
+  /// No description provided for @learnLanceComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Great job!'**
+  String get learnLanceComplete;
+
+  /// No description provided for @learnTheGold.
+  ///
+  /// In en, this message translates to:
+  /// **'The gold general'**
+  String get learnTheGold;
+
+  /// No description provided for @learnItMovesInAnyDirectionExceptDiagonallyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The gold general moves in any direction EXCEPT diagonally back.'**
+  String get learnItMovesInAnyDirectionExceptDiagonallyBack;
+
+  /// No description provided for @learnGoldIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The gold general movements might be a bit harder to remember at first, but you can surely do it.'**
+  String get learnGoldIntro;
+
+  /// No description provided for @learnGoldDoesntPromote.
+  ///
+  /// In en, this message translates to:
+  /// **'The gold general together with the king is the only piece you CAN\'T promote.'**
+  String get learnGoldDoesntPromote;
+
+  /// No description provided for @learnGoldSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Try to remember these moves, many pieces move the same after they are promoted.'**
+  String get learnGoldSummary;
+
+  /// No description provided for @learnGoldComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! You got this.'**
+  String get learnGoldComplete;
+
+  /// No description provided for @learnTheSilver.
+  ///
+  /// In en, this message translates to:
+  /// **'The silver general'**
+  String get learnTheSilver;
+
+  /// No description provided for @learnItMovesEitherForwardOrDiagonallyBack.
+  ///
+  /// In en, this message translates to:
+  /// **'The silver general moves either forward or diagonally back.'**
+  String get learnItMovesEitherForwardOrDiagonallyBack;
+
+  /// No description provided for @learnSilverIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Another piece with unusual movements, but this is the last one. Promise!'**
+  String get learnSilverIntro;
+
+  /// No description provided for @learnSilverPromotion.
+  ///
+  /// In en, this message translates to:
+  /// **'When you promote the silver general his movements are the same as the gold general.'**
+  String get learnSilverPromotion;
+
+  /// No description provided for @learnSilverSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'You will surely remember these moves with some practice.'**
+  String get learnSilverSummary;
+
+  /// No description provided for @learnPsilverSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Same as the gold general, you will see this a lot.'**
+  String get learnPsilverSummary;
+
+  /// No description provided for @learnSilverComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations! You are on a roll.'**
+  String get learnSilverComplete;
 
   /// No description provided for @learnFundamentals.
   ///
@@ -2953,23 +2695,53 @@ abstract class AppLocalizations {
   /// **'Identify the opponent\'s undefended pieces, and capture them!'**
   String get learnCaptureIntro;
 
-  /// No description provided for @learnTakeTheBlackPieces.
+  /// No description provided for @learnTakeTheEnemyPiecesAndDontLoseYours.
   ///
   /// In en, this message translates to:
-  /// **'Take the black pieces!'**
-  String get learnTakeTheBlackPieces;
-
-  /// No description provided for @learnTakeTheBlackPiecesAndDontLoseYours.
-  ///
-  /// In en, this message translates to:
-  /// **'Take the black pieces!\nAnd don\'t lose yours.'**
-  String get learnTakeTheBlackPiecesAndDontLoseYours;
+  /// **'Take the enemy pieces!\nAnd don\'t lose yours.'**
+  String get learnTakeTheEnemyPiecesAndDontLoseYours;
 
   /// No description provided for @learnCaptureComplete.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! You know how to fight with chess pieces!'**
+  /// **'Congratulations! You know how to fight with shogi pieces!'**
   String get learnCaptureComplete;
+
+  /// No description provided for @learnPieceDrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Piece drops'**
+  String get learnPieceDrops;
+
+  /// No description provided for @learnReuseCapturedPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Reuse captured pieces!'**
+  String get learnReuseCapturedPieces;
+
+  /// No description provided for @learnDropIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Once again, capture all the opponent\'s pieces, without losing yours!'**
+  String get learnDropIntro;
+
+  /// No description provided for @learnCapturedPiecesCanBeDropped.
+  ///
+  /// In en, this message translates to:
+  /// **'Captured pieces can be dropped back on the board on your turn!'**
+  String get learnCapturedPiecesCanBeDropped;
+
+  /// No description provided for @learnDropLimitations.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.\nTake the enemy pieces!'**
+  String get learnDropLimitations;
+
+  /// No description provided for @learnYouCannotHaveTwoUnpromotedPawns.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot have two unpromoted pawns in the same file.'**
+  String get learnYouCannotHaveTwoUnpromotedPawns;
 
   /// No description provided for @learnProtection.
   ///
@@ -3007,35 +2779,23 @@ abstract class AppLocalizations {
   /// **'There is no escape,\nbut you can defend!'**
   String get learnNoEscape;
 
+  /// No description provided for @learnMakeSureAllSafe.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure all your pieces are safe!'**
+  String get learnMakeSureAllSafe;
+
+  /// No description provided for @learnDontForgetYouCanDropToDefend.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t forget you can drop pieces to defend!'**
+  String get learnDontForgetYouCanDropToDefend;
+
   /// No description provided for @learnDontLetThemTakeAnyUndefendedPiece.
   ///
   /// In en, this message translates to:
   /// **'Don\'t let them take\nany undefended piece!'**
   String get learnDontLetThemTakeAnyUndefendedPiece;
-
-  /// No description provided for @learnCombat.
-  ///
-  /// In en, this message translates to:
-  /// **'Combat'**
-  String get learnCombat;
-
-  /// No description provided for @learnCaptureAndDefendPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Capture and defend pieces'**
-  String get learnCaptureAndDefendPieces;
-
-  /// No description provided for @learnCombatIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'A good warrior knows both attack and defence!'**
-  String get learnCombatIntro;
-
-  /// No description provided for @learnCombatComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Congratulations! You know how to fight with chess pieces!'**
-  String get learnCombatComplete;
 
   /// No description provided for @learnCheckInOne.
   ///
@@ -3085,6 +2845,12 @@ abstract class AppLocalizations {
   /// **'You are in check! You must escape or block the attack.'**
   String get learnOutOfCheckIntro;
 
+  /// No description provided for @learnIfYourKingIsAttacked.
+  ///
+  /// In en, this message translates to:
+  /// **'If your king is attacked, you must deal with the attack.'**
+  String get learnIfYourKingIsAttacked;
+
   /// No description provided for @learnEscapeWithTheKing.
   ///
   /// In en, this message translates to:
@@ -3103,22 +2869,22 @@ abstract class AppLocalizations {
   /// **'You can get out of check\nby taking the attacking piece.'**
   String get learnYouCanGetOutOfCheckByTaking;
 
-  /// No description provided for @learnThisKnightIsCheckingThroughYourDefenses.
+  /// No description provided for @learnGetOutOfCheck.
   ///
   /// In en, this message translates to:
-  /// **'This knight is checking\nthrough your defences!'**
-  String get learnThisKnightIsCheckingThroughYourDefenses;
+  /// **'Get out of check!'**
+  String get learnGetOutOfCheck;
 
-  /// No description provided for @learnEscapeOrBlock.
+  /// No description provided for @learnWatchOutForYourOpponentsReply.
   ///
   /// In en, this message translates to:
-  /// **'Escape with the king\nor block the attack!'**
-  String get learnEscapeOrBlock;
+  /// **'Watch out for your opponent\'s reply!'**
+  String get learnWatchOutForYourOpponentsReply;
 
   /// No description provided for @learnOutOfCheckComplete.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! Your king must never be taken, so make sure you can defend against a check!'**
+  /// **'Congratulations! Your king can never be taken, make sure you can defend against a check!'**
   String get learnOutOfCheckComplete;
 
   /// No description provided for @learnMateInOne.
@@ -3139,16 +2905,46 @@ abstract class AppLocalizations {
   /// **'You win when your opponent cannot defend against a check.'**
   String get learnMateInOneIntro;
 
+  /// No description provided for @learnToWinInShogi.
+  ///
+  /// In en, this message translates to:
+  /// **'To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.'**
+  String get learnToWinInShogi;
+
+  /// No description provided for @learnDropsCommonDeliverMate.
+  ///
+  /// In en, this message translates to:
+  /// **'Drops are a very common way to deliver mate.'**
+  String get learnDropsCommonDeliverMate;
+
   /// No description provided for @learnAttackYourOpponentsKing.
   ///
   /// In en, this message translates to:
   /// **'Attack your opponent\'s king\nin a way that cannot be defended!'**
   String get learnAttackYourOpponentsKing;
 
+  /// No description provided for @learnChooseYourPieceCarefully.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your piece carefully!'**
+  String get learnChooseYourPieceCarefully;
+
+  /// No description provided for @learnMateWithADroppedPawnIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Mate with a dropped pawn is illegal - in a real game you would be forfeited!'**
+  String get learnMateWithADroppedPawnIs;
+
+  /// No description provided for @learnMateWithAPushedPawnIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Mate with a pushed pawn is fine.'**
+  String get learnMateWithAPushedPawnIs;
+
   /// No description provided for @learnMateInOneComplete.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! That is how you win chess games!'**
+  /// **'Congratulations! That is how you win shogi games!'**
   String get learnMateInOneComplete;
 
   /// No description provided for @learnIntermediate.
@@ -3178,206 +2974,104 @@ abstract class AppLocalizations {
   /// No description provided for @learnThisIsTheInitialPosition.
   ///
   /// In en, this message translates to:
-  /// **'This is the initial position\nof every game of chess!\nMake any move to continue.'**
+  /// **'This is the initial position\nof every game of shogi!\nMake any move to continue.'**
   String get learnThisIsTheInitialPosition;
 
-  /// No description provided for @learnFirstPlaceTheRooks.
+  /// No description provided for @learnFirstPlaceTheKing.
   ///
   /// In en, this message translates to:
-  /// **'First place the rooks!\nThey go in the corners.'**
-  String get learnFirstPlaceTheRooks;
+  /// **'There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank\'s center square.\n'**
+  String get learnFirstPlaceTheKing;
 
-  /// No description provided for @learnThenPlaceTheKnights.
+  /// No description provided for @learnDropAGold.
   ///
   /// In en, this message translates to:
-  /// **'Then place the knights!\nThey go next to the rooks.'**
-  String get learnThenPlaceTheKnights;
+  /// **'Drop a gold on the left side of the king, then place another gold on the right.'**
+  String get learnDropAGold;
 
-  /// No description provided for @learnPlaceTheBishops.
+  /// No description provided for @learnThenPlaceASilver.
   ///
   /// In en, this message translates to:
-  /// **'Place the bishops!\nThey go next to the knights.'**
-  String get learnPlaceTheBishops;
+  /// **'Then place the silver next to the left-side gold, and a silver beside the right gold.'**
+  String get learnThenPlaceASilver;
 
-  /// No description provided for @learnPlaceTheQueen.
+  /// No description provided for @learnDropTheKnights.
   ///
   /// In en, this message translates to:
-  /// **'Place the queen!\nShe goes on her own colour.'**
-  String get learnPlaceTheQueen;
+  /// **'Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.'**
+  String get learnDropTheKnights;
 
-  /// No description provided for @learnPlaceTheKing.
+  /// No description provided for @learnDropTheLances.
   ///
   /// In en, this message translates to:
-  /// **'Place the king!\nRight next to his queen.'**
-  String get learnPlaceTheKing;
+  /// **'Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.'**
+  String get learnDropTheLances;
 
-  /// No description provided for @learnPawnsFormTheFrontLine.
+  /// No description provided for @learnPlaceTheBishopThenRook.
   ///
   /// In en, this message translates to:
-  /// **'Pawns form the front line.\nMake any move to continue.'**
-  String get learnPawnsFormTheFrontLine;
+  /// **'Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.'**
+  String get learnPlaceTheBishopThenRook;
+
+  /// No description provided for @learnPlaceThePawns.
+  ///
+  /// In en, this message translates to:
+  /// **'Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.'**
+  String get learnPlaceThePawns;
+
+  /// No description provided for @learnPushingThe3rdPawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Pushing the 3rd pawn to open the bishop\'s diagonal is the most common first move. Make this move to continue.'**
+  String get learnPushingThe3rdPawn;
 
   /// No description provided for @learnBoardSetupComplete.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! You know how to set up the chess board.'**
+  /// **'Congratulations! You know how to set up the shogi board.'**
   String get learnBoardSetupComplete;
 
-  /// No description provided for @learnCastling.
+  /// No description provided for @learnRepetition.
   ///
   /// In en, this message translates to:
-  /// **'Castling'**
-  String get learnCastling;
+  /// **'Repetition'**
+  String get learnRepetition;
 
-  /// No description provided for @learnEnPassant.
+  /// No description provided for @learnFourfoldRepetitionIsADrawExcept.
   ///
   /// In en, this message translates to:
-  /// **'En passant'**
-  String get learnEnPassant;
+  /// **'Fourfold repetition is a draw, EXCEPT...'**
+  String get learnFourfoldRepetitionIsADrawExcept;
 
-  /// No description provided for @learnTheSpecialKingMove.
+  /// No description provided for @learnRepetitionIntro.
   ///
   /// In en, this message translates to:
-  /// **'The special king move'**
-  String get learnTheSpecialKingMove;
+  /// **'Fourfold repetition is a draw Perpetual check is a loss.'**
+  String get learnRepetitionIntro;
 
-  /// No description provided for @learnCastlingIntro.
+  /// No description provided for @learnIfTheSamePositionOccurs.
   ///
   /// In en, this message translates to:
-  /// **'Bring your king to safety, and deploy your rook for attack!'**
-  String get learnCastlingIntro;
+  /// **'If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.'**
+  String get learnIfTheSamePositionOccurs;
 
-  /// No description provided for @learnCastleKingSide.
+  /// No description provided for @learnPerpetualCheckIsALoss.
   ///
   /// In en, this message translates to:
-  /// **'Move your king two squares\nto castle king-side!'**
-  String get learnCastleKingSide;
+  /// **'But, perpetually checking the opponent\'s king is a loss for the checking side. Unfortunately for your opponent, they don\'t know! Make the only legal move.'**
+  String get learnPerpetualCheckIsALoss;
 
-  /// No description provided for @learnCastleQueenSide.
+  /// No description provided for @learnBoardFlippedFindBestMove.
   ///
   /// In en, this message translates to:
-  /// **'Move your king two squares\nto castle queen-side!'**
-  String get learnCastleQueenSide;
+  /// **'The board was just flipped. What is the best move here?'**
+  String get learnBoardFlippedFindBestMove;
 
-  /// No description provided for @learnTheKnightIsInTheWay.
+  /// No description provided for @learnRepetitionComplete.
   ///
   /// In en, this message translates to:
-  /// **'The knight is in the way!\nMove it, then castle king-side.'**
-  String get learnTheKnightIsInTheWay;
-
-  /// No description provided for @learnCastleKingSideMovePiecesFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Castle king-side!\nYou need to move out pieces first.'**
-  String get learnCastleKingSideMovePiecesFirst;
-
-  /// No description provided for @learnCastleQueenSideMovePiecesFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Castle queen-side!\nYou need to move out pieces first.'**
-  String get learnCastleQueenSideMovePiecesFirst;
-
-  /// No description provided for @learnYouCannotCastleIfMoved.
-  ///
-  /// In en, this message translates to:
-  /// **'You cannot castle if\nthe king has already moved\nor the rook has already moved.'**
-  String get learnYouCannotCastleIfMoved;
-
-  /// No description provided for @learnYouCannotCastleIfAttacked.
-  ///
-  /// In en, this message translates to:
-  /// **'You cannot castle if\nthe king is attacked on the way.\nBlock the check then castle!'**
-  String get learnYouCannotCastleIfAttacked;
-
-  /// No description provided for @learnFindAWayToCastleKingSide.
-  ///
-  /// In en, this message translates to:
-  /// **'Find a way to\ncastle king-side!'**
-  String get learnFindAWayToCastleKingSide;
-
-  /// No description provided for @learnFindAWayToCastleQueenSide.
-  ///
-  /// In en, this message translates to:
-  /// **'Find a way to\ncastle queen-side!'**
-  String get learnFindAWayToCastleQueenSide;
-
-  /// No description provided for @learnCastlingComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Congratulations! You should almost always castle in a game.'**
-  String get learnCastlingComplete;
-
-  /// No description provided for @learnTheSpecialPawnMove.
-  ///
-  /// In en, this message translates to:
-  /// **'The special pawn move'**
-  String get learnTheSpecialPawnMove;
-
-  /// No description provided for @learnEnPassantIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'When the opponent\'s pawn moves two squares, you can still take it as if it had only moved one square.'**
-  String get learnEnPassantIntro;
-
-  /// No description provided for @learnBlackJustMovedThePawnByTwoSquares.
-  ///
-  /// In en, this message translates to:
-  /// **'Black just moved the pawn\nby two squares!\nTake it en passant.'**
-  String get learnBlackJustMovedThePawnByTwoSquares;
-
-  /// No description provided for @learnEnPassantOnlyWorksImmediately.
-  ///
-  /// In en, this message translates to:
-  /// **'En passant only works\nimmediately after the opponent\nmoved the pawn.'**
-  String get learnEnPassantOnlyWorksImmediately;
-
-  /// No description provided for @learnEnPassantOnlyWorksOnFifthRank.
-  ///
-  /// In en, this message translates to:
-  /// **'En passant only works\nif your pawn is on the 5th rank.'**
-  String get learnEnPassantOnlyWorksOnFifthRank;
-
-  /// No description provided for @learnTakeAllThePawnsEnPassant.
-  ///
-  /// In en, this message translates to:
-  /// **'Take all the pawns en passant!'**
-  String get learnTakeAllThePawnsEnPassant;
-
-  /// No description provided for @learnEnPassantComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Congratulations! You can now take en passant.'**
-  String get learnEnPassantComplete;
-
-  /// No description provided for @learnStalemate.
-  ///
-  /// In en, this message translates to:
-  /// **'Stalemate'**
-  String get learnStalemate;
-
-  /// No description provided for @learnTheGameIsADraw.
-  ///
-  /// In en, this message translates to:
-  /// **'The game is a draw'**
-  String get learnTheGameIsADraw;
-
-  /// No description provided for @learnStalemateIntro.
-  ///
-  /// In en, this message translates to:
-  /// **'When a player is not in check and does not have a legal move, it\'s a stalemate. The game is drawn: no one wins, no one loses.'**
-  String get learnStalemateIntro;
-
-  /// No description provided for @learnStalemateGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'To stalemate black:\n- Black cannot move anywhere\n- There is no check.'**
-  String get learnStalemateGoal;
-
-  /// No description provided for @learnStalemateComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Congratulations! Better be stalemated than checkmated!'**
-  String get learnStalemateComplete;
+  /// **'The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.'**
+  String get learnRepetitionComplete;
 
   /// No description provided for @learnAdvanced.
   ///
@@ -3397,71 +3091,71 @@ abstract class AppLocalizations {
   /// **'Evaluate piece strength'**
   String get learnEvaluatePieceStrength;
 
-  /// No description provided for @learnPieceValueIntro.
+  /// No description provided for @learnPieceValueIntroNew.
   ///
   /// In en, this message translates to:
-  /// **'Pieces with high mobility have a higher value!\nQueen = 9\nRook = 5\nBishop = 3\nKnight = 3\nPawn = 1\nThe king is priceless! Losing it means losing the game.'**
-  String get learnPieceValueIntro;
+  /// **'Pieces with high mobility have a higher value.\nThe king is priceless! Losing it means losing the game.'**
+  String get learnPieceValueIntroNew;
 
-  /// No description provided for @learnQueenOverBishop.
+  /// No description provided for @learnPawnsAreTheLeastValuable.
   ///
   /// In en, this message translates to:
-  /// **'Take the piece\nwith the highest value!\nQueen > Bishop'**
-  String get learnQueenOverBishop;
+  /// **'Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.\nTake the most valuable piece.'**
+  String get learnPawnsAreTheLeastValuable;
 
-  /// No description provided for @learnPieceValueExchange.
+  /// No description provided for @learnKnightSilverGold.
   ///
   /// In en, this message translates to:
-  /// **'Take the piece with the highest value!\nDo not exchange\na higher valued piece for a less valuable one.'**
-  String get learnPieceValueExchange;
+  /// **'Knight < Silver < Gold\nTake the most valuable piece without losing your own.'**
+  String get learnKnightSilverGold;
 
-  /// No description provided for @learnPieceValueLegal.
+  /// No description provided for @learnGoldBishopRook.
   ///
   /// In en, this message translates to:
-  /// **'Take the piece\nwith the highest value!\nMake sure your move is legal!'**
-  String get learnPieceValueLegal;
+  /// **'Gold < Bishop < Rook\nTake the most valuable piece.'**
+  String get learnGoldBishopRook;
 
-  /// No description provided for @learnTakeThePieceWithTheHighestValue.
+  /// No description provided for @learnTakeAllThePiecesStartingFromTheMost.
   ///
   /// In en, this message translates to:
-  /// **'Take the piece\nwith the highest value!'**
-  String get learnTakeThePieceWithTheHighestValue;
+  /// **'Take all the pieces in order, starting from the most valuable until the least valuable!'**
+  String get learnTakeAllThePiecesStartingFromTheMost;
 
-  /// No description provided for @learnPieceValueComplete.
+  /// No description provided for @learnAnExchangeIs.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! You know the value of material!\nQueen = 9\nRook = 5\nBishop = 3\nKnight = 3\nPawn = 1'**
-  String get learnPieceValueComplete;
+  /// **'An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?'**
+  String get learnAnExchangeIs;
 
-  /// No description provided for @learnCheckInTwo.
+  /// No description provided for @learnTheOpponentJustGaveAway.
   ///
   /// In en, this message translates to:
-  /// **'Check in two'**
-  String get learnCheckInTwo;
+  /// **'The opponent just gave away his valuable rook for free! Do you take it?'**
+  String get learnTheOpponentJustGaveAway;
 
-  /// No description provided for @learnTwoMovesToGiveCheck.
+  /// No description provided for @learnYourKingsValueIsInfinite.
   ///
   /// In en, this message translates to:
-  /// **'Two moves to give a check'**
-  String get learnTwoMovesToGiveCheck;
+  /// **'The king\'s value is infinite, compared to a rook. What is the best move here?'**
+  String get learnYourKingsValueIsInfinite;
 
-  /// No description provided for @learnCheckInTwoIntro.
+  /// No description provided for @learnTwoGeneralsAreBetter.
   ///
   /// In en, this message translates to:
-  /// **'Find the right combination of two moves that checks the opponent\'s king!'**
-  String get learnCheckInTwoIntro;
+  /// **'Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.'**
+  String get learnTwoGeneralsAreBetter;
 
-  /// No description provided for @learnCheckInTwoGoal.
+  /// No description provided for @learnRememberWhichPieceIsTheMostValuable.
   ///
   /// In en, this message translates to:
-  /// **'Threaten the opponent\'s king\nin two moves!'**
-  String get learnCheckInTwoGoal;
+  /// **'Do you remember which piece is the most valuable?'**
+  String get learnRememberWhichPieceIsTheMostValuable;
 
-  /// No description provided for @learnCheckInTwoComplete.
+  /// No description provided for @learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! You checked your opponent, forcing them to defend their king!'**
-  String get learnCheckInTwoComplete;
+  /// **'The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!'**
+  String get learnRememberTheKingIsMoreValuableThanEveryOtherPieceCombined;
 
   /// No description provided for @learnWhatNext.
   ///
@@ -3469,11 +3163,11 @@ abstract class AppLocalizations {
   /// **'What next?'**
   String get learnWhatNext;
 
-  /// No description provided for @learnYouKnowHowToPlayChess.
+  /// No description provided for @learnYouKnowHowToPlayShogi.
   ///
   /// In en, this message translates to:
-  /// **'You know how to play chess, congratulations! Do you want to become a stronger player?'**
-  String get learnYouKnowHowToPlayChess;
+  /// **'You know how to play shogi, congratulations! Do you want to become a stronger player?'**
+  String get learnYouKnowHowToPlayShogi;
 
   /// No description provided for @learnRegister.
   ///
@@ -3481,29 +3175,11 @@ abstract class AppLocalizations {
   /// **'Register'**
   String get learnRegister;
 
-  /// No description provided for @learnGetAFreeLichessAccount.
+  /// No description provided for @learnGetAFreeLishogiAccount.
   ///
   /// In en, this message translates to:
-  /// **'Get a free Lichess account'**
-  String get learnGetAFreeLichessAccount;
-
-  /// No description provided for @learnPractice.
-  ///
-  /// In en, this message translates to:
-  /// **'Practise'**
-  String get learnPractice;
-
-  /// No description provided for @learnLearnCommonChessPositions.
-  ///
-  /// In en, this message translates to:
-  /// **'Learn common chess positions'**
-  String get learnLearnCommonChessPositions;
-
-  /// No description provided for @learnPuzzles.
-  ///
-  /// In en, this message translates to:
-  /// **'Puzzles'**
-  String get learnPuzzles;
+  /// **'Get a free Lishogi account'**
+  String get learnGetAFreeLishogiAccount;
 
   /// No description provided for @learnExerciseYourTacticalSkills.
   ///
@@ -3511,17 +3187,17 @@ abstract class AppLocalizations {
   /// **'Exercise your tactical skills'**
   String get learnExerciseYourTacticalSkills;
 
-  /// No description provided for @learnVideos.
+  /// No description provided for @learnShogiResources.
   ///
   /// In en, this message translates to:
-  /// **'Videos'**
-  String get learnVideos;
+  /// **'Shogi resources'**
+  String get learnShogiResources;
 
-  /// No description provided for @learnWatchInstructiveChessVideos.
+  /// No description provided for @learnCuratedShogiResources.
   ///
   /// In en, this message translates to:
-  /// **'Watch instructive chess videos'**
-  String get learnWatchInstructiveChessVideos;
+  /// **'See our curated list of shogi resources'**
+  String get learnCuratedShogiResources;
 
   /// No description provided for @learnPlayPeople.
   ///
@@ -3631,12 +3307,6 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get learnNext;
 
-  /// No description provided for @learnNextX.
-  ///
-  /// In en, this message translates to:
-  /// **'Next: {param}'**
-  String learnNextX(String param);
-
   /// No description provided for @learnBackToMenu.
   ///
   /// In en, this message translates to:
@@ -3655,22 +3325,34 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get learnRetry;
 
+  /// No description provided for @learnFailedToSaveScore.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save your score'**
+  String get learnFailedToSaveScore;
+
+  /// No description provided for @learnFailedToResetProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to reset your progress'**
+  String get learnFailedToResetProgress;
+
   /// No description provided for @patronDonate.
   ///
   /// In en, this message translates to:
   /// **'Donate'**
   String get patronDonate;
 
-  /// No description provided for @patronLichessPatron.
+  /// No description provided for @patronLishogiPatron.
   ///
   /// In en, this message translates to:
-  /// **'Lichess Patron'**
-  String get patronLichessPatron;
+  /// **'Lishogi Patron'**
+  String get patronLishogiPatron;
 
   /// No description provided for @patronBecomePatron.
   ///
   /// In en, this message translates to:
-  /// **'Become a Lichess Patron'**
+  /// **'Become a Lishogi Patron'**
   String get patronBecomePatron;
 
   /// No description provided for @perfStatPerfStats.
@@ -3709,11 +3391,11 @@ abstract class AppLocalizations {
   /// **'Rating deviation: {param}.'**
   String perfStatRatingDeviation(String param);
 
-  /// No description provided for @perfStatRatingDeviationTooltip.
+  /// No description provided for @perfStatRatingDeviationHelp.
   ///
   /// In en, this message translates to:
-  /// **'Lower value means the rating is more stable. Above {param1}, the rating is considered provisional. To be included in the rankings, this value should be below {param2} (standard chess) or {param3} (variants).'**
-  String perfStatRatingDeviationTooltip(String param1, String param2, String param3);
+  /// **'Lower value means the rating is more stable. Above {param}, the rating is considered provisional.'**
+  String perfStatRatingDeviationHelp(String param);
 
   /// No description provided for @perfStatTotalGames.
   ///
@@ -3823,6 +3505,12 @@ abstract class AppLocalizations {
   /// **'Best rated victories'**
   String get perfStatBestRated;
 
+  /// No description provided for @perfStatWorstRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Worst rated defeats'**
+  String get perfStatWorstRated;
+
   /// No description provided for @perfStatGamesInARow.
   ///
   /// In en, this message translates to:
@@ -3847,407 +3535,89 @@ abstract class AppLocalizations {
   /// **'now'**
   String get perfStatNow;
 
-  /// No description provided for @practiceMakesPerfect.
+  /// No description provided for @piecesPawn.
   ///
   /// In en, this message translates to:
-  /// **'makes your chess perfect'**
-  String get practiceMakesPerfect;
+  /// **'Pawn'**
+  String get piecesPawn;
 
-  /// No description provided for @practiceSignUpToSaveYourProgress.
+  /// No description provided for @piecesLance.
   ///
   /// In en, this message translates to:
-  /// **'Sign up to save your progress'**
-  String get practiceSignUpToSaveYourProgress;
+  /// **'Lance'**
+  String get piecesLance;
 
-  /// No description provided for @practiceSecHeadCheckmates.
+  /// No description provided for @piecesKnight.
   ///
   /// In en, this message translates to:
-  /// **'Checkmates'**
-  String get practiceSecHeadCheckmates;
+  /// **'Knight'**
+  String get piecesKnight;
 
-  /// No description provided for @practiceSecHeadFundamentalTactics.
+  /// No description provided for @piecesSilver.
   ///
   /// In en, this message translates to:
-  /// **'Fundamental tactics'**
-  String get practiceSecHeadFundamentalTactics;
+  /// **'Silver'**
+  String get piecesSilver;
 
-  /// No description provided for @practiceSecHeadAdvancedTactics.
+  /// No description provided for @piecesGold.
   ///
   /// In en, this message translates to:
-  /// **'Advanced tactics'**
-  String get practiceSecHeadAdvancedTactics;
+  /// **'Gold'**
+  String get piecesGold;
 
-  /// No description provided for @practiceSecHeadPawnEndgames.
+  /// No description provided for @piecesBishop.
   ///
   /// In en, this message translates to:
-  /// **'Pawn Endgames'**
-  String get practiceSecHeadPawnEndgames;
+  /// **'Bishop'**
+  String get piecesBishop;
 
-  /// No description provided for @practiceSecHeadRookEndgames.
+  /// No description provided for @piecesRook.
   ///
   /// In en, this message translates to:
-  /// **'Rook Endgames'**
-  String get practiceSecHeadRookEndgames;
+  /// **'Rook'**
+  String get piecesRook;
 
-  /// No description provided for @practiceStNamPieceCheckmatesI.
+  /// No description provided for @piecesKing.
   ///
   /// In en, this message translates to:
-  /// **'Piece Checkmates I'**
-  String get practiceStNamPieceCheckmatesI;
+  /// **'King'**
+  String get piecesKing;
 
-  /// No description provided for @practiceStNamCheckmatePatternsI.
+  /// No description provided for @piecesTokin.
   ///
   /// In en, this message translates to:
-  /// **'Checkmate Patterns I'**
-  String get practiceStNamCheckmatePatternsI;
+  /// **'Tokin'**
+  String get piecesTokin;
 
-  /// No description provided for @practiceStNamCheckmatePatternsII.
+  /// No description provided for @piecesPromotedlance.
   ///
   /// In en, this message translates to:
-  /// **'Checkmate Patterns II'**
-  String get practiceStNamCheckmatePatternsII;
+  /// **'Promoted lance'**
+  String get piecesPromotedlance;
 
-  /// No description provided for @practiceStNamCheckmatePatternsIII.
+  /// No description provided for @piecesPromotedknight.
   ///
   /// In en, this message translates to:
-  /// **'Checkmate Patterns III'**
-  String get practiceStNamCheckmatePatternsIII;
+  /// **'Promoted knight'**
+  String get piecesPromotedknight;
 
-  /// No description provided for @practiceStNamCheckmatePatternsIV.
+  /// No description provided for @piecesPromotedsilver.
   ///
   /// In en, this message translates to:
-  /// **'Checkmate Patterns IV'**
-  String get practiceStNamCheckmatePatternsIV;
+  /// **'Promoted silver'**
+  String get piecesPromotedsilver;
 
-  /// No description provided for @practiceStNamPieceCheckmatesII.
+  /// No description provided for @piecesHorse.
   ///
   /// In en, this message translates to:
-  /// **'Piece Checkmates II'**
-  String get practiceStNamPieceCheckmatesII;
+  /// **'Horse'**
+  String get piecesHorse;
 
-  /// No description provided for @practiceStNamKnightAndBishopMate.
+  /// No description provided for @piecesDragon.
   ///
   /// In en, this message translates to:
-  /// **'Knight & Bishop Mate'**
-  String get practiceStNamKnightAndBishopMate;
-
-  /// No description provided for @practiceStNamThePin.
-  ///
-  /// In en, this message translates to:
-  /// **'The Pin'**
-  String get practiceStNamThePin;
-
-  /// No description provided for @practiceStNamTheSkewer.
-  ///
-  /// In en, this message translates to:
-  /// **'The Skewer'**
-  String get practiceStNamTheSkewer;
-
-  /// No description provided for @practiceStNamTheFork.
-  ///
-  /// In en, this message translates to:
-  /// **'The Fork'**
-  String get practiceStNamTheFork;
-
-  /// No description provided for @practiceStNamDiscoveredAttacks.
-  ///
-  /// In en, this message translates to:
-  /// **'Discovered Attacks'**
-  String get practiceStNamDiscoveredAttacks;
-
-  /// No description provided for @practiceStNamDoubleCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Double Check'**
-  String get practiceStNamDoubleCheck;
-
-  /// No description provided for @practiceStNamOverloadedPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Overloaded Pieces'**
-  String get practiceStNamOverloadedPieces;
-
-  /// No description provided for @practiceStNamZwischenzug.
-  ///
-  /// In en, this message translates to:
-  /// **'Zwischenzug'**
-  String get practiceStNamZwischenzug;
-
-  /// No description provided for @practiceStNamXRay.
-  ///
-  /// In en, this message translates to:
-  /// **'X-Ray'**
-  String get practiceStNamXRay;
-
-  /// No description provided for @practiceStNamZugzwang.
-  ///
-  /// In en, this message translates to:
-  /// **'Zugzwang'**
-  String get practiceStNamZugzwang;
-
-  /// No description provided for @practiceStNamInterference.
-  ///
-  /// In en, this message translates to:
-  /// **'Interference'**
-  String get practiceStNamInterference;
-
-  /// No description provided for @practiceStNamGreekGift.
-  ///
-  /// In en, this message translates to:
-  /// **'Greek Gift'**
-  String get practiceStNamGreekGift;
-
-  /// No description provided for @practiceStNamDeflection.
-  ///
-  /// In en, this message translates to:
-  /// **'Deflection'**
-  String get practiceStNamDeflection;
-
-  /// No description provided for @practiceStNamAttraction.
-  ///
-  /// In en, this message translates to:
-  /// **'Attraction'**
-  String get practiceStNamAttraction;
-
-  /// No description provided for @practiceStNamUnderpromotion.
-  ///
-  /// In en, this message translates to:
-  /// **'Underpromotion'**
-  String get practiceStNamUnderpromotion;
-
-  /// No description provided for @practiceStNamDesperado.
-  ///
-  /// In en, this message translates to:
-  /// **'Desperado'**
-  String get practiceStNamDesperado;
-
-  /// No description provided for @practiceStNamCounterCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Counter Check'**
-  String get practiceStNamCounterCheck;
-
-  /// No description provided for @practiceStNamUndermining.
-  ///
-  /// In en, this message translates to:
-  /// **'Undermining'**
-  String get practiceStNamUndermining;
-
-  /// No description provided for @practiceStNamClearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Clearance'**
-  String get practiceStNamClearance;
-
-  /// No description provided for @practiceStNamKeySquares.
-  ///
-  /// In en, this message translates to:
-  /// **'Key Squares'**
-  String get practiceStNamKeySquares;
-
-  /// No description provided for @practiceStNamOpposition.
-  ///
-  /// In en, this message translates to:
-  /// **'Opposition'**
-  String get practiceStNamOpposition;
-
-  /// No description provided for @practiceStNam7thRankRookPawn.
-  ///
-  /// In en, this message translates to:
-  /// **'7th-Rank Rook Pawn'**
-  String get practiceStNam7thRankRookPawn;
-
-  /// No description provided for @practiceStNamBasicRookEndgames.
-  ///
-  /// In en, this message translates to:
-  /// **'Basic Rook Endgames'**
-  String get practiceStNamBasicRookEndgames;
-
-  /// No description provided for @practiceStNamIntermediateRookEndings.
-  ///
-  /// In en, this message translates to:
-  /// **'Intermediate Rook Endings'**
-  String get practiceStNamIntermediateRookEndings;
-
-  /// No description provided for @practiceStNamPracticalRookEndings.
-  ///
-  /// In en, this message translates to:
-  /// **'Practical Rook Endings'**
-  String get practiceStNamPracticalRookEndings;
-
-  /// No description provided for @practiceStDesBasicCheckmates.
-  ///
-  /// In en, this message translates to:
-  /// **'Basic checkmates'**
-  String get practiceStDesBasicCheckmates;
-
-  /// No description provided for @practiceStDesRecognizeThePatterns.
-  ///
-  /// In en, this message translates to:
-  /// **'Recognize the patterns'**
-  String get practiceStDesRecognizeThePatterns;
-
-  /// No description provided for @practiceStDesChallengingCheckmates.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenging checkmates'**
-  String get practiceStDesChallengingCheckmates;
-
-  /// No description provided for @practiceStDesInteractiveLesson.
-  ///
-  /// In en, this message translates to:
-  /// **'Interactive lesson'**
-  String get practiceStDesInteractiveLesson;
-
-  /// No description provided for @practiceStDesPinItToWinIt.
-  ///
-  /// In en, this message translates to:
-  /// **'Pin it to win it'**
-  String get practiceStDesPinItToWinIt;
-
-  /// No description provided for @practiceStDesYumSkewers.
-  ///
-  /// In en, this message translates to:
-  /// **'Yum - skewers!'**
-  String get practiceStDesYumSkewers;
-
-  /// No description provided for @practiceStDesUseTheForkLuke.
-  ///
-  /// In en, this message translates to:
-  /// **'Use the fork, Luke'**
-  String get practiceStDesUseTheForkLuke;
-
-  /// No description provided for @practiceStDesIncludingDiscoveredChecks.
-  ///
-  /// In en, this message translates to:
-  /// **'Including discovered checks'**
-  String get practiceStDesIncludingDiscoveredChecks;
-
-  /// No description provided for @practiceStDesAVeryPowerfulTactic.
-  ///
-  /// In en, this message translates to:
-  /// **'A very powerful tactic'**
-  String get practiceStDesAVeryPowerfulTactic;
-
-  /// No description provided for @practiceStDesTheyHaveTooMuchWork.
-  ///
-  /// In en, this message translates to:
-  /// **'They have too much work'**
-  String get practiceStDesTheyHaveTooMuchWork;
-
-  /// No description provided for @practiceStDesInBetweenMoves.
-  ///
-  /// In en, this message translates to:
-  /// **'In-between moves'**
-  String get practiceStDesInBetweenMoves;
-
-  /// No description provided for @practiceStDesAttackingThroughAnEnemyPiece.
-  ///
-  /// In en, this message translates to:
-  /// **'Attacking through an enemy piece'**
-  String get practiceStDesAttackingThroughAnEnemyPiece;
-
-  /// No description provided for @practiceStDesBeingForcedToMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Being forced to move'**
-  String get practiceStDesBeingForcedToMove;
-
-  /// No description provided for @practiceStDesInterposeAPieceToGreatEffect.
-  ///
-  /// In en, this message translates to:
-  /// **'Interpose a piece to great effect'**
-  String get practiceStDesInterposeAPieceToGreatEffect;
-
-  /// No description provided for @practiceStDesStudyTheGreekGiftSacrifice.
-  ///
-  /// In en, this message translates to:
-  /// **'Study the greek gift sacrifice'**
-  String get practiceStDesStudyTheGreekGiftSacrifice;
-
-  /// No description provided for @practiceStDesDistractingADefender.
-  ///
-  /// In en, this message translates to:
-  /// **'Distracting a defender'**
-  String get practiceStDesDistractingADefender;
-
-  /// No description provided for @practiceStDesLureAPieceToABadSquare.
-  ///
-  /// In en, this message translates to:
-  /// **'Lure a piece to a bad square'**
-  String get practiceStDesLureAPieceToABadSquare;
-
-  /// No description provided for @practiceStDesPromoteButNotToAQueen.
-  ///
-  /// In en, this message translates to:
-  /// **'Promote - but not to a queen!'**
-  String get practiceStDesPromoteButNotToAQueen;
-
-  /// No description provided for @practiceStDesAPieceIsLostButItCanStillHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'A piece is lost, but it can still help'**
-  String get practiceStDesAPieceIsLostButItCanStillHelp;
-
-  /// No description provided for @practiceStDesRespondToACheckWithACheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Respond to a check with a check'**
-  String get practiceStDesRespondToACheckWithACheck;
-
-  /// No description provided for @practiceStDesRemoveTheDefendingPiece.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove the defending piece'**
-  String get practiceStDesRemoveTheDefendingPiece;
-
-  /// No description provided for @practiceStDesGetOutOfTheWay.
-  ///
-  /// In en, this message translates to:
-  /// **'Get out of the way!'**
-  String get practiceStDesGetOutOfTheWay;
-
-  /// No description provided for @practiceStDesReachAKeySquare.
-  ///
-  /// In en, this message translates to:
-  /// **'Reach a key square'**
-  String get practiceStDesReachAKeySquare;
-
-  /// No description provided for @practiceStDesTakeTheOpposition.
-  ///
-  /// In en, this message translates to:
-  /// **'Take the opposition'**
-  String get practiceStDesTakeTheOpposition;
-
-  /// No description provided for @practiceStDesVersusAQueen.
-  ///
-  /// In en, this message translates to:
-  /// **'Versus a Queen'**
-  String get practiceStDesVersusAQueen;
-
-  /// No description provided for @practiceStDesAndPassiveRookVsRook.
-  ///
-  /// In en, this message translates to:
-  /// **'And Passive Rook vs Rook'**
-  String get practiceStDesAndPassiveRookVsRook;
-
-  /// No description provided for @practiceStDesLucenaAndPhilidor.
-  ///
-  /// In en, this message translates to:
-  /// **'Lucena and Philidor'**
-  String get practiceStDesLucenaAndPhilidor;
-
-  /// No description provided for @practiceStDesBroadenYourKnowledge.
-  ///
-  /// In en, this message translates to:
-  /// **'Broaden your knowledge'**
-  String get practiceStDesBroadenYourKnowledge;
-
-  /// No description provided for @practiceStDesRookEndingsWithSeveralPawns.
-  ///
-  /// In en, this message translates to:
-  /// **'Rook endings with several pawns'**
-  String get practiceStDesRookEndingsWithSeveralPawns;
+  /// **'Dragon'**
+  String get piecesDragon;
 
   /// No description provided for @preferencesPreferences.
   ///
@@ -4255,23 +3625,35 @@ abstract class AppLocalizations {
   /// **'Preferences'**
   String get preferencesPreferences;
 
-  /// No description provided for @preferencesDisplay.
+  /// No description provided for @preferencesGameDisplay.
   ///
   /// In en, this message translates to:
-  /// **'Display'**
-  String get preferencesDisplay;
+  /// **'Game display'**
+  String get preferencesGameDisplay;
 
-  /// No description provided for @preferencesPrivacy.
+  /// No description provided for @preferencesBoardLayout.
   ///
   /// In en, this message translates to:
-  /// **'Privacy'**
-  String get preferencesPrivacy;
+  /// **'Game board layout'**
+  String get preferencesBoardLayout;
 
-  /// No description provided for @preferencesNotifications.
+  /// No description provided for @preferencesDefaultBoardLayout.
   ///
   /// In en, this message translates to:
-  /// **'Notifications'**
-  String get preferencesNotifications;
+  /// **'Default'**
+  String get preferencesDefaultBoardLayout;
+
+  /// No description provided for @preferencesClearHands.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide ghosts of pieces in hand'**
+  String get preferencesClearHands;
+
+  /// No description provided for @preferencesHandsBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Show background behind pieces in hand'**
+  String get preferencesHandsBackground;
 
   /// No description provided for @preferencesPieceAnimation.
   ///
@@ -4279,17 +3661,17 @@ abstract class AppLocalizations {
   /// **'Piece animation'**
   String get preferencesPieceAnimation;
 
-  /// No description provided for @preferencesMaterialDifference.
+  /// No description provided for @preferencesBoardHighlightsLastDests.
   ///
   /// In en, this message translates to:
-  /// **'Material difference'**
-  String get preferencesMaterialDifference;
+  /// **'Board highlights - last move/drop'**
+  String get preferencesBoardHighlightsLastDests;
 
-  /// No description provided for @preferencesBoardHighlights.
+  /// No description provided for @preferencesBoardHighlightsCheck.
   ///
   /// In en, this message translates to:
-  /// **'Board highlights (last move and check)'**
-  String get preferencesBoardHighlights;
+  /// **'Board highlights - check'**
+  String get preferencesBoardHighlightsCheck;
 
   /// No description provided for @preferencesPieceDestinations.
   ///
@@ -4297,10 +3679,16 @@ abstract class AppLocalizations {
   /// **'Piece destinations (valid moves and premoves)'**
   String get preferencesPieceDestinations;
 
+  /// No description provided for @preferencesDropDestinations.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop destinations (valid drops and predrops)'**
+  String get preferencesDropDestinations;
+
   /// No description provided for @preferencesBoardCoordinates.
   ///
   /// In en, this message translates to:
-  /// **'Board coordinates (A-H, 1-8)'**
+  /// **'Board coordinates'**
   String get preferencesBoardCoordinates;
 
   /// No description provided for @preferencesMoveListWhilePlaying.
@@ -4309,47 +3697,23 @@ abstract class AppLocalizations {
   /// **'Move list while playing'**
   String get preferencesMoveListWhilePlaying;
 
-  /// No description provided for @preferencesPgnPieceNotation.
+  /// No description provided for @preferencesColorName.
   ///
   /// In en, this message translates to:
-  /// **'Move notation'**
-  String get preferencesPgnPieceNotation;
+  /// **'Name used for individual players'**
+  String get preferencesColorName;
 
-  /// No description provided for @preferencesChessPieceSymbol.
+  /// No description provided for @preferencesDisplayTouchSquareOverlay.
   ///
   /// In en, this message translates to:
-  /// **'Chess piece symbol'**
-  String get preferencesChessPieceSymbol;
-
-  /// No description provided for @preferencesPgnLetter.
-  ///
-  /// In en, this message translates to:
-  /// **'Letter (K, Q, R, B, N)'**
-  String get preferencesPgnLetter;
+  /// **'Square highlight overlay on touch devices'**
+  String get preferencesDisplayTouchSquareOverlay;
 
   /// No description provided for @preferencesZenMode.
   ///
   /// In en, this message translates to:
   /// **'Zen mode'**
   String get preferencesZenMode;
-
-  /// No description provided for @preferencesShowPlayerRatings.
-  ///
-  /// In en, this message translates to:
-  /// **'Show player ratings'**
-  String get preferencesShowPlayerRatings;
-
-  /// No description provided for @preferencesShowFlairs.
-  ///
-  /// In en, this message translates to:
-  /// **'Show player flairs'**
-  String get preferencesShowFlairs;
-
-  /// No description provided for @preferencesExplainShowPlayerRatings.
-  ///
-  /// In en, this message translates to:
-  /// **'Hides all ratings from Lichess, to help you focus on the game.\nThis setting only affects what you see. Rated games will still impact your rating.'**
-  String get preferencesExplainShowPlayerRatings;
 
   /// No description provided for @preferencesDisplayBoardResizeHandle.
   ///
@@ -4363,23 +3727,11 @@ abstract class AppLocalizations {
   /// **'Only on initial position'**
   String get preferencesOnlyOnInitialPosition;
 
-  /// No description provided for @preferencesInGameOnly.
+  /// No description provided for @preferencesShogiClock.
   ///
   /// In en, this message translates to:
-  /// **'In-game only'**
-  String get preferencesInGameOnly;
-
-  /// No description provided for @preferencesExceptInGame.
-  ///
-  /// In en, this message translates to:
-  /// **'Except in-game'**
-  String get preferencesExceptInGame;
-
-  /// No description provided for @preferencesChessClock.
-  ///
-  /// In en, this message translates to:
-  /// **'Chess clock'**
-  String get preferencesChessClock;
+  /// **'Shogi clock'**
+  String get preferencesShogiClock;
 
   /// No description provided for @preferencesTenthsOfSeconds.
   ///
@@ -4392,12 +3744,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When time remaining < 10 seconds'**
   String get preferencesWhenTimeRemainingLessThanTenSeconds;
-
-  /// No description provided for @preferencesHorizontalGreenProgressBars.
-  ///
-  /// In en, this message translates to:
-  /// **'Horizontal green progress bars'**
-  String get preferencesHorizontalGreenProgressBars;
 
   /// No description provided for @preferencesSoundWhenTimeGetsCritical.
   ///
@@ -4459,47 +3805,11 @@ abstract class AppLocalizations {
   /// **'In casual games only'**
   String get preferencesInCasualGamesOnly;
 
-  /// No description provided for @preferencesPromoteToQueenAutomatically.
-  ///
-  /// In en, this message translates to:
-  /// **'Promote to Queen automatically'**
-  String get preferencesPromoteToQueenAutomatically;
-
-  /// No description provided for @preferencesExplainPromoteToQueenAutomatically.
-  ///
-  /// In en, this message translates to:
-  /// **'Hold the ctrl key while promoting to temporarily disable auto-promotion'**
-  String get preferencesExplainPromoteToQueenAutomatically;
-
-  /// No description provided for @preferencesWhenPremoving.
-  ///
-  /// In en, this message translates to:
-  /// **'When premoving'**
-  String get preferencesWhenPremoving;
-
-  /// No description provided for @preferencesClaimDrawOnThreefoldRepetitionAutomatically.
-  ///
-  /// In en, this message translates to:
-  /// **'Claim draw on threefold repetition automatically'**
-  String get preferencesClaimDrawOnThreefoldRepetitionAutomatically;
-
-  /// No description provided for @preferencesWhenTimeRemainingLessThanThirtySeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'When time remaining < 30 seconds'**
-  String get preferencesWhenTimeRemainingLessThanThirtySeconds;
-
   /// No description provided for @preferencesMoveConfirmation.
   ///
   /// In en, this message translates to:
   /// **'Move confirmation'**
   String get preferencesMoveConfirmation;
-
-  /// No description provided for @preferencesExplainCanThenBeTemporarilyDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Can be disabled during a game with the board menu'**
-  String get preferencesExplainCanThenBeTemporarilyDisabled;
 
   /// No description provided for @preferencesInCorrespondenceGames.
   ///
@@ -4519,53 +3829,11 @@ abstract class AppLocalizations {
   /// **'Confirm resignation and draw offers'**
   String get preferencesConfirmResignationAndDrawOffers;
 
-  /// No description provided for @preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook.
-  ///
-  /// In en, this message translates to:
-  /// **'Castling method'**
-  String get preferencesCastleByMovingTheKingTwoSquaresOrOntoTheRook;
-
-  /// No description provided for @preferencesCastleByMovingTwoSquares.
-  ///
-  /// In en, this message translates to:
-  /// **'Move king two squares'**
-  String get preferencesCastleByMovingTwoSquares;
-
-  /// No description provided for @preferencesCastleByMovingOntoTheRook.
-  ///
-  /// In en, this message translates to:
-  /// **'Move king onto rook'**
-  String get preferencesCastleByMovingOntoTheRook;
-
   /// No description provided for @preferencesInputMovesWithTheKeyboard.
   ///
   /// In en, this message translates to:
   /// **'Input moves with the keyboard'**
   String get preferencesInputMovesWithTheKeyboard;
-
-  /// No description provided for @preferencesInputMovesWithVoice.
-  ///
-  /// In en, this message translates to:
-  /// **'Input moves with your voice'**
-  String get preferencesInputMovesWithVoice;
-
-  /// No description provided for @preferencesSnapArrowsToValidMoves.
-  ///
-  /// In en, this message translates to:
-  /// **'Snap arrows to valid moves'**
-  String get preferencesSnapArrowsToValidMoves;
-
-  /// No description provided for @preferencesSayGgWpAfterLosingOrDrawing.
-  ///
-  /// In en, this message translates to:
-  /// **'Say \"Good game, well played\" upon defeat or draw'**
-  String get preferencesSayGgWpAfterLosingOrDrawing;
-
-  /// No description provided for @preferencesYourPreferencesHaveBeenSaved.
-  ///
-  /// In en, this message translates to:
-  /// **'Your preferences have been saved.'**
-  String get preferencesYourPreferencesHaveBeenSaved;
 
   /// No description provided for @preferencesScrollOnTheBoardToReplayMoves.
   ///
@@ -4573,268 +3841,100 @@ abstract class AppLocalizations {
   /// **'Scroll on the board to replay moves'**
   String get preferencesScrollOnTheBoardToReplayMoves;
 
-  /// No description provided for @preferencesCorrespondenceEmailNotification.
+  /// No description provided for @preferencesWesternNotation.
   ///
   /// In en, this message translates to:
-  /// **'Daily email listing your correspondence games'**
-  String get preferencesCorrespondenceEmailNotification;
+  /// **'Western notation'**
+  String get preferencesWesternNotation;
 
-  /// No description provided for @preferencesNotifyStreamStart.
+  /// No description provided for @preferencesJapaneseNotation.
   ///
   /// In en, this message translates to:
-  /// **'Streamer goes live'**
-  String get preferencesNotifyStreamStart;
+  /// **'Japanese notatation'**
+  String get preferencesJapaneseNotation;
 
-  /// No description provided for @preferencesNotifyDirectMessage.
+  /// No description provided for @preferencesKitaoKawasakiNotation.
   ///
   /// In en, this message translates to:
-  /// **'New direct message'**
-  String get preferencesNotifyDirectMessage;
+  /// **'Kitao-Kawasaki notation'**
+  String get preferencesKitaoKawasakiNotation;
 
-  /// No description provided for @preferencesNotifyForumMentions.
+  /// No description provided for @preferencesKifNotation.
   ///
   /// In en, this message translates to:
-  /// **'Forum mentions'**
-  String get preferencesNotifyForumMentions;
+  /// **'Kif notation'**
+  String get preferencesKifNotation;
 
-  /// No description provided for @preferencesNotifyStudyInvites.
+  /// No description provided for @preferencesYorozuyaNotation.
   ///
   /// In en, this message translates to:
-  /// **'Study invites'**
-  String get preferencesNotifyStudyInvites;
+  /// **'Yorozuya notation'**
+  String get preferencesYorozuyaNotation;
 
-  /// No description provided for @preferencesNotifyGameEvent.
+  /// No description provided for @preferencesYourPreferencesHaveBeenSaved.
   ///
   /// In en, this message translates to:
-  /// **'Correspondence game updates'**
-  String get preferencesNotifyGameEvent;
+  /// **'Your preferences have been saved.'**
+  String get preferencesYourPreferencesHaveBeenSaved;
 
-  /// No description provided for @preferencesNotifyChallenge.
+  /// No description provided for @preferencesSmallMoves.
   ///
   /// In en, this message translates to:
-  /// **'Challenges'**
-  String get preferencesNotifyChallenge;
+  /// **'Small moves'**
+  String get preferencesSmallMoves;
 
-  /// No description provided for @preferencesNotifyTournamentStartReminders.
+  /// No description provided for @preferencesTraditional.
   ///
   /// In en, this message translates to:
-  /// **'Tournaments start reminders'**
-  String get preferencesNotifyTournamentStartReminders;
+  /// **'Traditional'**
+  String get preferencesTraditional;
 
-  /// No description provided for @preferencesNotifyBroadcasts.
+  /// No description provided for @preferencesAudibleClocks.
   ///
   /// In en, this message translates to:
-  /// **'Broadcasts'**
-  String get preferencesNotifyBroadcasts;
+  /// **'Clocks allowed to make sounds'**
+  String get preferencesAudibleClocks;
 
-  /// No description provided for @preferencesNotifyTimeAlarm.
+  /// No description provided for @preferencesSystemSound.
   ///
   /// In en, this message translates to:
-  /// **'Correspondence time running out'**
-  String get preferencesNotifyTimeAlarm;
+  /// **'System'**
+  String get preferencesSystemSound;
 
-  /// No description provided for @preferencesNotifyBell.
+  /// No description provided for @preferencesMyClock.
   ///
   /// In en, this message translates to:
-  /// **'Notification within Lichess'**
-  String get preferencesNotifyBell;
+  /// **'My clock'**
+  String get preferencesMyClock;
 
-  /// No description provided for @preferencesNotifyPush.
+  /// No description provided for @preferencesMyAndOpponentClock.
   ///
   /// In en, this message translates to:
-  /// **'Device notification when you\'re not on Lichess'**
-  String get preferencesNotifyPush;
+  /// **'My and my opponent\'s clock'**
+  String get preferencesMyAndOpponentClock;
 
-  /// No description provided for @preferencesNotifyWeb.
+  /// No description provided for @preferencesAllClocks.
   ///
   /// In en, this message translates to:
-  /// **'Browser'**
-  String get preferencesNotifyWeb;
+  /// **'All clocks'**
+  String get preferencesAllClocks;
 
-  /// No description provided for @preferencesNotifyDevice.
+  /// No description provided for @preferencesNoFlags.
   ///
   /// In en, this message translates to:
-  /// **'Device'**
-  String get preferencesNotifyDevice;
+  /// **'Hide all flags'**
+  String get preferencesNoFlags;
 
-  /// No description provided for @preferencesBellNotificationSound.
+  /// No description provided for @preferencesNoRanks.
   ///
   /// In en, this message translates to:
-  /// **'Bell notification sound'**
-  String get preferencesBellNotificationSound;
-
-  /// No description provided for @preferencesBlindfold.
-  ///
-  /// In en, this message translates to:
-  /// **'Blindfold'**
-  String get preferencesBlindfold;
-
-  /// No description provided for @preferencesShowClockOnTheLeft.
-  ///
-  /// In en, this message translates to:
-  /// **'Show on the left on mobile devices'**
-  String get preferencesShowClockOnTheLeft;
-
-  /// No description provided for @preferencesInlineNotation.
-  ///
-  /// In en, this message translates to:
-  /// **'Inline notation'**
-  String get preferencesInlineNotation;
-
-  /// No description provided for @preferencesShowMainlineAnalysis.
-  ///
-  /// In en, this message translates to:
-  /// **'Show mainline analysis'**
-  String get preferencesShowMainlineAnalysis;
-
-  /// No description provided for @preferencesShowBestMoveArrows.
-  ///
-  /// In en, this message translates to:
-  /// **'Show best move arrows'**
-  String get preferencesShowBestMoveArrows;
-
-  /// No description provided for @preferencesShowManeuverArrows.
-  ///
-  /// In en, this message translates to:
-  /// **'Show maneuver arrows'**
-  String get preferencesShowManeuverArrows;
-
-  /// No description provided for @preferencesShowGauge.
-  ///
-  /// In en, this message translates to:
-  /// **'Show evaluation gauge'**
-  String get preferencesShowGauge;
-
-  /// No description provided for @preferencesShowMoveAnnotationsOnBoard.
-  ///
-  /// In en, this message translates to:
-  /// **'Show move annotations'**
-  String get preferencesShowMoveAnnotationsOnBoard;
-
-  /// No description provided for @preferencesShowVariationArrows.
-  ///
-  /// In en, this message translates to:
-  /// **'Show variation arrows'**
-  String get preferencesShowVariationArrows;
-
-  /// No description provided for @preferencesShowLiveGlyphs.
-  ///
-  /// In en, this message translates to:
-  /// **'Live engine annotations'**
-  String get preferencesShowLiveGlyphs;
-
-  /// No description provided for @preferencesShowUndefendedPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Show undefended pieces'**
-  String get preferencesShowUndefendedPieces;
-
-  /// No description provided for @preferencesShowPinnedPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Show pinned pieces'**
-  String get preferencesShowPinnedPieces;
-
-  /// No description provided for @preferencesShowCheckableKing.
-  ///
-  /// In en, this message translates to:
-  /// **'Show checkable king'**
-  String get preferencesShowCheckableKing;
-
-  /// No description provided for @preferencesShowTrappedPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Show trapped pieces'**
-  String get preferencesShowTrappedPieces;
-
-  /// No description provided for @preferencesDisclosureMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable variation hiding'**
-  String get preferencesDisclosureMode;
-
-  /// No description provided for @preferencesGeneralSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'General'**
-  String get preferencesGeneralSettings;
-
-  /// No description provided for @preferencesMoveListSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Move list'**
-  String get preferencesMoveListSettings;
-
-  /// No description provided for @preferencesBoardSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Board'**
-  String get preferencesBoardSettings;
-
-  /// No description provided for @preferencesAnalysisSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Analysis settings'**
-  String get preferencesAnalysisSettings;
-
-  /// No description provided for @preferencesManeuverArrowsHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Sequence of engine moves for one piece'**
-  String get preferencesManeuverArrowsHelp;
-
-  /// No description provided for @preferencesHoverOverSettingLabelsForHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Hover over setting labels for help'**
-  String get preferencesHoverOverSettingLabelsForHelp;
-
-  /// No description provided for @preferencesNetwork.
-  ///
-  /// In en, this message translates to:
-  /// **'Network'**
-  String get preferencesNetwork;
-
-  /// No description provided for @preferencesYouAreCurrentlyUsingDirectRouting.
-  ///
-  /// In en, this message translates to:
-  /// **'You are currently using direct routing.'**
-  String get preferencesYouAreCurrentlyUsingDirectRouting;
-
-  /// No description provided for @preferencesYouAreCurrentlyUsingCdnRouting.
-  ///
-  /// In en, this message translates to:
-  /// **'You are currently using Content Delivery Network (CDN) routing.'**
-  String get preferencesYouAreCurrentlyUsingCdnRouting;
-
-  /// No description provided for @preferencesFrequentDisconnectsAdvice.
-  ///
-  /// In en, this message translates to:
-  /// **'If you have frequent disconnects, try changing the routing.'**
-  String get preferencesFrequentDisconnectsAdvice;
-
-  /// No description provided for @preferencesUseDirectRouting.
-  ///
-  /// In en, this message translates to:
-  /// **'Use direct routing'**
-  String get preferencesUseDirectRouting;
-
-  /// No description provided for @preferencesUseCdnRouting.
-  ///
-  /// In en, this message translates to:
-  /// **'Use CDN routing'**
-  String get preferencesUseCdnRouting;
-
-  /// No description provided for @puzzlePuzzles.
-  ///
-  /// In en, this message translates to:
-  /// **'Puzzles'**
-  String get puzzlePuzzles;
+  /// **'Hide all ranks'**
+  String get preferencesNoRanks;
 
   /// No description provided for @puzzlePuzzleThemes.
   ///
   /// In en, this message translates to:
-  /// **'Puzzle Themes'**
+  /// **'Puzzle themes'**
   String get puzzlePuzzleThemes;
 
   /// No description provided for @puzzleRecommended.
@@ -4855,12 +3955,6 @@ abstract class AppLocalizations {
   /// **'Motifs'**
   String get puzzleMotifs;
 
-  /// No description provided for @puzzleAdvanced.
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced'**
-  String get puzzleAdvanced;
-
   /// No description provided for @puzzleLengths.
   ///
   /// In en, this message translates to:
@@ -4872,12 +3966,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Mates'**
   String get puzzleMates;
-
-  /// No description provided for @puzzleMateThemes.
-  ///
-  /// In en, this message translates to:
-  /// **'Mate themes'**
-  String get puzzleMateThemes;
 
   /// No description provided for @puzzleGoals.
   ///
@@ -4891,52 +3979,34 @@ abstract class AppLocalizations {
   /// **'Origin'**
   String get puzzleOrigin;
 
-  /// No description provided for @puzzleSpecialMoves.
-  ///
-  /// In en, this message translates to:
-  /// **'Special moves'**
-  String get puzzleSpecialMoves;
-
   /// No description provided for @puzzleDidYouLikeThisPuzzle.
   ///
   /// In en, this message translates to:
   /// **'Did you like this puzzle?'**
   String get puzzleDidYouLikeThisPuzzle;
 
-  /// No description provided for @puzzleUpVote.
+  /// No description provided for @puzzleVoteToLoadNextOne.
   ///
   /// In en, this message translates to:
-  /// **'Great puzzle!'**
-  String get puzzleUpVote;
+  /// **'Vote to load the next one!'**
+  String get puzzleVoteToLoadNextOne;
 
-  /// No description provided for @puzzleDownVote.
+  /// No description provided for @puzzleYourPuzzleRatingX.
   ///
   /// In en, this message translates to:
-  /// **'Bad puzzle!'**
-  String get puzzleDownVote;
+  /// **'Your puzzle rating: {param}'**
+  String puzzleYourPuzzleRatingX(String param);
 
-  /// No description provided for @puzzleYourPuzzleRatingWillNotChange.
+  /// No description provided for @puzzleFindTheBestMoveForX.
   ///
   /// In en, this message translates to:
-  /// **'Your puzzle rating will not change. Note that puzzles are not a competition. Your rating helps select the most appropriate puzzles for your skill level.'**
-  String get puzzleYourPuzzleRatingWillNotChange;
-
-  /// No description provided for @puzzleFindTheBestMoveForWhite.
-  ///
-  /// In en, this message translates to:
-  /// **'Find the best move for white.'**
-  String get puzzleFindTheBestMoveForWhite;
-
-  /// No description provided for @puzzleFindTheBestMoveForBlack.
-  ///
-  /// In en, this message translates to:
-  /// **'Find the best move for black.'**
-  String get puzzleFindTheBestMoveForBlack;
+  /// **'Find the best move for {param}.'**
+  String puzzleFindTheBestMoveForX(String param);
 
   /// No description provided for @puzzleToGetPersonalizedPuzzles.
   ///
   /// In en, this message translates to:
-  /// **'To get personalised puzzles:'**
+  /// **'To get personalized puzzles:'**
   String get puzzleToGetPersonalizedPuzzles;
 
   /// No description provided for @puzzlePuzzleId.
@@ -4951,23 +4021,11 @@ abstract class AppLocalizations {
   /// **'Puzzle of the day'**
   String get puzzlePuzzleOfTheDay;
 
-  /// No description provided for @puzzleDailyPuzzle.
-  ///
-  /// In en, this message translates to:
-  /// **'Daily Puzzle'**
-  String get puzzleDailyPuzzle;
-
   /// No description provided for @puzzleClickToSolve.
   ///
   /// In en, this message translates to:
   /// **'Click to solve'**
   String get puzzleClickToSolve;
-
-  /// No description provided for @puzzleGoodMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Good move'**
-  String get puzzleGoodMove;
 
   /// No description provided for @puzzleBestMove.
   ///
@@ -4993,36 +4051,6 @@ abstract class AppLocalizations {
   /// **'Puzzle complete!'**
   String get puzzlePuzzleComplete;
 
-  /// No description provided for @puzzleByOpenings.
-  ///
-  /// In en, this message translates to:
-  /// **'By openings'**
-  String get puzzleByOpenings;
-
-  /// No description provided for @puzzlePuzzlesByOpenings.
-  ///
-  /// In en, this message translates to:
-  /// **'Puzzles by openings'**
-  String get puzzlePuzzlesByOpenings;
-
-  /// No description provided for @puzzleOpeningsYouPlayedTheMost.
-  ///
-  /// In en, this message translates to:
-  /// **'Openings you played the most in rated games'**
-  String get puzzleOpeningsYouPlayedTheMost;
-
-  /// No description provided for @puzzleUseFindInPage.
-  ///
-  /// In en, this message translates to:
-  /// **'Use \"Find in page\" in the browser menu to find your favourite opening!'**
-  String get puzzleUseFindInPage;
-
-  /// No description provided for @puzzleUseCtrlF.
-  ///
-  /// In en, this message translates to:
-  /// **'Use Ctrl+f to find your favourite opening!'**
-  String get puzzleUseCtrlF;
-
   /// No description provided for @puzzleNotTheMove.
   ///
   /// In en, this message translates to:
@@ -5047,11 +4075,11 @@ abstract class AppLocalizations {
   /// **'hidden'**
   String get puzzleHidden;
 
-  /// No description provided for @puzzleFromGameLink.
+  /// No description provided for @puzzlePuzzleSource.
   ///
   /// In en, this message translates to:
-  /// **'From game {param}'**
-  String puzzleFromGameLink(String param);
+  /// **'Source: {param}'**
+  String puzzlePuzzleSource(String param);
 
   /// No description provided for @puzzleContinueTraining.
   ///
@@ -5095,23 +4123,11 @@ abstract class AppLocalizations {
   /// **'Hardest'**
   String get puzzleHardest;
 
-  /// No description provided for @puzzleExample.
-  ///
-  /// In en, this message translates to:
-  /// **'Example'**
-  String get puzzleExample;
-
   /// No description provided for @puzzleAddAnotherTheme.
   ///
   /// In en, this message translates to:
   /// **'Add another theme'**
   String get puzzleAddAnotherTheme;
-
-  /// No description provided for @puzzleNextPuzzle.
-  ///
-  /// In en, this message translates to:
-  /// **'Next puzzle'**
-  String get puzzleNextPuzzle;
 
   /// No description provided for @puzzleJumpToNextPuzzleImmediately.
   ///
@@ -5122,8 +4138,14 @@ abstract class AppLocalizations {
   /// No description provided for @puzzlePuzzleDashboard.
   ///
   /// In en, this message translates to:
-  /// **'Puzzle Dashboard'**
+  /// **'Puzzle dashboard'**
   String get puzzlePuzzleDashboard;
+
+  /// No description provided for @puzzlePuzzleDashboardSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train, analyse, improve'**
+  String get puzzlePuzzleDashboardSubtitle;
 
   /// No description provided for @puzzleImprovementAreas.
   ///
@@ -5131,11 +4153,23 @@ abstract class AppLocalizations {
   /// **'Improvement areas'**
   String get puzzleImprovementAreas;
 
+  /// No description provided for @puzzleImprovementAreasSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Train these to optimize your progress!'**
+  String get puzzleImprovementAreasSubtitle;
+
   /// No description provided for @puzzleStrengths.
   ///
   /// In en, this message translates to:
   /// **'Strengths'**
   String get puzzleStrengths;
+
+  /// No description provided for @puzzleStrengthsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You perform the best in these themes'**
+  String get puzzleStrengthsSubtitle;
 
   /// No description provided for @puzzleHistory.
   ///
@@ -5152,38 +4186,8 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleFailed.
   ///
   /// In en, this message translates to:
-  /// **'incorrect'**
+  /// **'failed'**
   String get puzzleFailed;
-
-  /// No description provided for @puzzleStreakDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Solve progressively harder puzzles and build a win streak. There is no clock, so take your time. One wrong move, and it\'s game over! But you can skip one move per session.'**
-  String get puzzleStreakDescription;
-
-  /// No description provided for @puzzleYourStreakX.
-  ///
-  /// In en, this message translates to:
-  /// **'Your streak: {param}'**
-  String puzzleYourStreakX(String param);
-
-  /// No description provided for @puzzleStreakSkipExplanation.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip this move to preserve your streak! Only works once per run.'**
-  String get puzzleStreakSkipExplanation;
-
-  /// No description provided for @puzzleContinueTheStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'Continue the streak'**
-  String get puzzleContinueTheStreak;
-
-  /// No description provided for @puzzleNewStreak.
-  ///
-  /// In en, this message translates to:
-  /// **'New streak'**
-  String get puzzleNewStreak;
 
   /// No description provided for @puzzleFromMyGames.
   ///
@@ -5194,8 +4198,20 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleLookupOfPlayer.
   ///
   /// In en, this message translates to:
-  /// **'View puzzles from a player\'s games'**
+  /// **'Lookup puzzles from a player\'s games'**
   String get puzzleLookupOfPlayer;
+
+  /// No description provided for @puzzleFromXGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles from {param}\' games'**
+  String puzzleFromXGames(String param);
+
+  /// No description provided for @puzzleSubmissions.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle submissions'**
+  String get puzzleSubmissions;
 
   /// No description provided for @puzzleSearchPuzzles.
   ///
@@ -5203,41 +4219,167 @@ abstract class AppLocalizations {
   /// **'Search puzzles'**
   String get puzzleSearchPuzzles;
 
-  /// No description provided for @puzzleFromMyGamesNone.
+  /// No description provided for @puzzleFromXGamesFound.
   ///
   /// In en, this message translates to:
-  /// **'You have no puzzles in the database, but Lichess still loves you very much.\n\nPlay rapid and classical games to increase your chances of having a puzzle added from your games!'**
-  String get puzzleFromMyGamesNone;
+  /// **'{param1} puzzles found in {param2} games'**
+  String puzzleFromXGamesFound(String param1, String param2);
 
-  /// No description provided for @puzzlePuzzleDashboardDescription.
+  /// No description provided for @puzzleMarkedForDeletion.
   ///
   /// In en, this message translates to:
-  /// **'Train, analyse, improve'**
-  String get puzzlePuzzleDashboardDescription;
+  /// **'This puzzle is marked for deletion'**
+  String get puzzleMarkedForDeletion;
 
-  /// No description provided for @puzzlePercentSolved.
+  /// No description provided for @puzzleNothingToShow.
   ///
   /// In en, this message translates to:
-  /// **'{param} solved'**
-  String puzzlePercentSolved(String param);
+  /// **'Nothing to show.'**
+  String get puzzleNothingToShow;
 
-  /// No description provided for @puzzleNoPuzzlesToShow.
+  /// No description provided for @puzzlePlayMorePuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to show, go play some more puzzles!'**
+  String get puzzlePlayMorePuzzles;
+
+  /// No description provided for @puzzlePlayPuzzlesFirst.
   ///
   /// In en, this message translates to:
   /// **'Nothing to show, go play some puzzles first!'**
-  String get puzzleNoPuzzlesToShow;
+  String get puzzlePlayPuzzlesFirst;
 
-  /// No description provided for @puzzleImprovementAreasDescription.
+  /// No description provided for @puzzleMetricPlayed.
   ///
   /// In en, this message translates to:
-  /// **'Train these to optimise your progress!'**
-  String get puzzleImprovementAreasDescription;
+  /// **'played'**
+  String get puzzleMetricPlayed;
 
-  /// No description provided for @puzzleStrengthDescription.
+  /// No description provided for @puzzleMetricPerformance.
   ///
   /// In en, this message translates to:
-  /// **'You perform the best in these themes'**
-  String get puzzleStrengthDescription;
+  /// **'performance'**
+  String get puzzleMetricPerformance;
+
+  /// No description provided for @puzzleMetricSolved.
+  ///
+  /// In en, this message translates to:
+  /// **'solved'**
+  String get puzzleMetricSolved;
+
+  /// No description provided for @puzzleMetricToReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'to replay'**
+  String get puzzleMetricToReplay;
+
+  /// No description provided for @puzzleSubmitNewPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit new puzzles'**
+  String get puzzleSubmitNewPuzzles;
+
+  /// No description provided for @puzzleSubmitIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'If you found an interesting position and want to share the problem with others, you can submit it here.'**
+  String get puzzleSubmitIntro;
+
+  /// No description provided for @puzzleSubmitOneSolution.
+  ///
+  /// In en, this message translates to:
+  /// **'A puzzle should have only one possible solution. You can check this on the analysis board with the engine set to output multiple pvs.'**
+  String get puzzleSubmitOneSolution;
+
+  /// No description provided for @puzzleSubmitQueue.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle will be verified by Lishogi together with generating solution and themes. Submitted puzzles are put into a queue and it might take days before they appear publicly.'**
+  String get puzzleSubmitQueue;
+
+  /// No description provided for @puzzleSubmitRejection.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi usually has to go through thousands of positions before a puzzle is found, so the puzzles you submit might be rejected.'**
+  String get puzzleSubmitRejection;
+
+  /// No description provided for @puzzleSubmitAuthorship.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit only puzzles you have authored, have the consent of the author or puzzles that are in public domain.'**
+  String get puzzleSubmitAuthorship;
+
+  /// No description provided for @puzzlePuzzlesInSfen.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzles in SFEN format'**
+  String get puzzlePuzzlesInSfen;
+
+  /// No description provided for @puzzleOneSfenPerLineX.
+  ///
+  /// In en, this message translates to:
+  /// **'One SFEN per line (max {param})'**
+  String puzzleOneSfenPerLineX(String param);
+
+  /// No description provided for @puzzleSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get puzzleSource;
+
+  /// No description provided for @puzzleSourceHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional - will be shown next to the puzzle'**
+  String get puzzleSourceHelp;
+
+  /// No description provided for @puzzleTooManySubmittedX.
+  ///
+  /// In en, this message translates to:
+  /// **'You can submit at most {param} positions per day. Try again later.'**
+  String puzzleTooManySubmittedX(String param);
+
+  /// No description provided for @puzzleNoPuzzlesFromGames.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no puzzles in the database, but Lishogi still loves you very much.'**
+  String get puzzleNoPuzzlesFromGames;
+
+  /// No description provided for @puzzleNoSubmissions.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not submitted any puzzles, but you can always change that.'**
+  String get puzzleNoSubmissions;
+
+  /// No description provided for @puzzlePlayerGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Player games'**
+  String get puzzlePlayerGames;
+
+  /// No description provided for @puzzlePlayerGamesDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Lookup puzzles generated from your games, or from another player\'s games.'**
+  String get puzzlePlayerGamesDescription;
+
+  /// No description provided for @puzzleNoMorePuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'No more puzzles available! Try another theme.'**
+  String get puzzleNoMorePuzzles;
+
+  /// No description provided for @puzzleUnknownAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown author'**
+  String get puzzleUnknownAuthor;
+
+  /// No description provided for @puzzleReplayingXPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Replaying {param} puzzles'**
+  String puzzleReplayingXPuzzles(String param);
 
   /// No description provided for @puzzlePlayedXTimes.
   ///
@@ -5245,47 +4387,23 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Played {count} time} other{Played {count} times}}'**
   String puzzlePlayedXTimes(int count);
 
-  /// No description provided for @puzzleNbPointsBelowYourPuzzleRating.
+  /// No description provided for @puzzleSubmissionsBeingVerified.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{One point below your puzzle rating} other{{count} points below your puzzle rating}}'**
-  String puzzleNbPointsBelowYourPuzzleRating(int count);
+  /// **'{count, plural, =1{Puzzles you have submitted are being verified ({count} puzzle in queue). Thank you!} other{Puzzles you have submitted are being verified ({count} puzzles in queue). Thank you!}}'**
+  String puzzleSubmissionsBeingVerified(int count);
 
-  /// No description provided for @puzzleNbPointsAboveYourPuzzleRating.
+  /// No description provided for @puzzleNbSubmittedByX.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{One point above your puzzle rating} other{{count} points above your puzzle rating}}'**
-  String puzzleNbPointsAboveYourPuzzleRating(int count);
+  /// **'{count, plural, =1{{count} puzzle submitted by {param2}} other{{count} puzzles submitted by {param2}}}'**
+  String puzzleNbSubmittedByX(int count, String param2);
 
-  /// No description provided for @puzzlePuzzlesFoundInUserGames.
+  /// No description provided for @puzzleNbInQueue.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{One puzzle found in games by {param2}} other{{count} puzzles found in games by {param2}}}'**
-  String puzzlePuzzlesFoundInUserGames(int count, String param2);
-
-  /// No description provided for @puzzleNbPlayed.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} played}}'**
-  String puzzleNbPlayed(int count);
-
-  /// No description provided for @puzzleNbToReplay.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, other{{count} to replay}}'**
-  String puzzleNbToReplay(int count);
-
-  /// No description provided for @puzzleThemeAdvancedPawn.
-  ///
-  /// In en, this message translates to:
-  /// **'Advanced pawn'**
-  String get puzzleThemeAdvancedPawn;
-
-  /// No description provided for @puzzleThemeAdvancedPawnDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'One of your pawns is deep into the opponent position, maybe threatening to promote.'**
-  String get puzzleThemeAdvancedPawnDescription;
+  /// **'{count, plural, =1{{count} puzzle in queue} other{{count} puzzles in queue}}'**
+  String puzzleNbInQueue(int count);
 
   /// No description provided for @puzzleThemeAdvantage.
   ///
@@ -5296,164 +4414,8 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleThemeAdvantageDescription.
   ///
   /// In en, this message translates to:
-  /// **'Seize your chance to get a decisive advantage. (200cp ≤ eval ≤ 600cp)'**
+  /// **'Seize your chance to get a decisive advantage.'**
   String get puzzleThemeAdvantageDescription;
-
-  /// No description provided for @puzzleThemeAnastasiaMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Anastasia\'s mate'**
-  String get puzzleThemeAnastasiaMate;
-
-  /// No description provided for @puzzleThemeAnastasiaMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A knight and rook or queen team up to trap the opposing king between the side of the board and a friendly piece.'**
-  String get puzzleThemeAnastasiaMateDescription;
-
-  /// No description provided for @puzzleThemeArabianMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Arabian mate'**
-  String get puzzleThemeArabianMate;
-
-  /// No description provided for @puzzleThemeArabianMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A knight and a rook team up to trap the opposing king on a corner of the board.'**
-  String get puzzleThemeArabianMateDescription;
-
-  /// No description provided for @puzzleThemeAttackingF2F7.
-  ///
-  /// In en, this message translates to:
-  /// **'Attacking f2 or f7'**
-  String get puzzleThemeAttackingF2F7;
-
-  /// No description provided for @puzzleThemeAttackingF2F7Description.
-  ///
-  /// In en, this message translates to:
-  /// **'An attack focusing on the f2 or f7 pawn, such as in the fried liver opening.'**
-  String get puzzleThemeAttackingF2F7Description;
-
-  /// No description provided for @puzzleThemeAttraction.
-  ///
-  /// In en, this message translates to:
-  /// **'Attraction'**
-  String get puzzleThemeAttraction;
-
-  /// No description provided for @puzzleThemeAttractionDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An exchange or sacrifice encouraging or forcing an opponent piece to a square that allows a follow-up tactic.'**
-  String get puzzleThemeAttractionDescription;
-
-  /// No description provided for @puzzleThemeBackRankMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Back rank mate'**
-  String get puzzleThemeBackRankMate;
-
-  /// No description provided for @puzzleThemeBackRankMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkmate the king on the home rank, when it is trapped there by its own pieces.'**
-  String get puzzleThemeBackRankMateDescription;
-
-  /// No description provided for @puzzleThemeBalestraMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Balestra mate'**
-  String get puzzleThemeBalestraMate;
-
-  /// No description provided for @puzzleThemeBalestraMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A bishop delivers the checkmate, while a queen blocks the remaining escape squares'**
-  String get puzzleThemeBalestraMateDescription;
-
-  /// No description provided for @puzzleThemeBlindSwineMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Blind Swine mate'**
-  String get puzzleThemeBlindSwineMate;
-
-  /// No description provided for @puzzleThemeBlindSwineMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Two rooks team up to mate the king in an area of 2 by 2 squares.'**
-  String get puzzleThemeBlindSwineMateDescription;
-
-  /// No description provided for @puzzleThemeBishopEndgame.
-  ///
-  /// In en, this message translates to:
-  /// **'Bishop endgame'**
-  String get puzzleThemeBishopEndgame;
-
-  /// No description provided for @puzzleThemeBishopEndgameDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An endgame with only bishops and pawns.'**
-  String get puzzleThemeBishopEndgameDescription;
-
-  /// No description provided for @puzzleThemeBodenMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Boden\'s mate'**
-  String get puzzleThemeBodenMate;
-
-  /// No description provided for @puzzleThemeBodenMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Two attacking bishops on criss-crossing diagonals deliver mate to a king obstructed by friendly pieces.'**
-  String get puzzleThemeBodenMateDescription;
-
-  /// No description provided for @puzzleThemeCastling.
-  ///
-  /// In en, this message translates to:
-  /// **'Castling'**
-  String get puzzleThemeCastling;
-
-  /// No description provided for @puzzleThemeCastlingDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Bring the king to safety, and deploy the rook for attack.'**
-  String get puzzleThemeCastlingDescription;
-
-  /// No description provided for @puzzleThemeCapturingDefender.
-  ///
-  /// In en, this message translates to:
-  /// **'Capture the defender'**
-  String get puzzleThemeCapturingDefender;
-
-  /// No description provided for @puzzleThemeCapturingDefenderDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Removing a piece that is critical to defence of another piece, allowing the now undefended piece to be captured on a following move.'**
-  String get puzzleThemeCapturingDefenderDescription;
-
-  /// No description provided for @puzzleThemeCollinearMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Collinear move'**
-  String get puzzleThemeCollinearMove;
-
-  /// No description provided for @puzzleThemeCollinearMoveDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Two opposing pieces face each other, and one slides along the line of attack without capturing the enemy piece.'**
-  String get puzzleThemeCollinearMoveDescription;
-
-  /// No description provided for @puzzleThemeCornerMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Corner mate'**
-  String get puzzleThemeCornerMate;
-
-  /// No description provided for @puzzleThemeCornerMateKnightDeliversDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Confine the king to the corner using a rook or queen, and use a knight to deliver the checkmate.'**
-  String get puzzleThemeCornerMateKnightDeliversDescription;
 
   /// No description provided for @puzzleThemeCrushing.
   ///
@@ -5464,44 +4426,8 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleThemeCrushingDescription.
   ///
   /// In en, this message translates to:
-  /// **'Spot the opponent blunder to obtain a crushing advantage. (eval ≥ 600cp)'**
+  /// **'Spot the opponent blunder to obtain a crushing advantage.'**
   String get puzzleThemeCrushingDescription;
-
-  /// No description provided for @puzzleThemeDiscoveredCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Discovered check'**
-  String get puzzleThemeDiscoveredCheck;
-
-  /// No description provided for @puzzleThemeDiscoveredCheckDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Move a piece to reveal a check from a hidden attacking piece, which often leads to a decisive advantage.'**
-  String get puzzleThemeDiscoveredCheckDescription;
-
-  /// No description provided for @puzzleThemeDoubleBishopMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Double bishop mate'**
-  String get puzzleThemeDoubleBishopMate;
-
-  /// No description provided for @puzzleThemeDoubleBishopMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Two attacking bishops on adjacent diagonals deliver mate to a king obstructed by friendly pieces.'**
-  String get puzzleThemeDoubleBishopMateDescription;
-
-  /// No description provided for @puzzleThemeDovetailMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Dovetail mate'**
-  String get puzzleThemeDovetailMate;
-
-  /// No description provided for @puzzleThemeDovetailMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A queen delivers mate to an adjacent king, whose only two escape squares are obstructed by friendly pieces.'**
-  String get puzzleThemeDovetailMateDescription;
 
   /// No description provided for @puzzleThemeEquality.
   ///
@@ -5512,80 +4438,8 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleThemeEqualityDescription.
   ///
   /// In en, this message translates to:
-  /// **'Come back from a losing position, and secure a draw or a balanced position. (eval ≤ 200cp)'**
+  /// **'Come back from a losing position, and secure a draw or a balanced position.'**
   String get puzzleThemeEqualityDescription;
-
-  /// No description provided for @puzzleThemeKingsideAttack.
-  ///
-  /// In en, this message translates to:
-  /// **'Kingside attack'**
-  String get puzzleThemeKingsideAttack;
-
-  /// No description provided for @puzzleThemeKingsideAttackDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An attack of the opponent\'s king, after they castled on the king side.'**
-  String get puzzleThemeKingsideAttackDescription;
-
-  /// No description provided for @puzzleThemeClearance.
-  ///
-  /// In en, this message translates to:
-  /// **'Clearance'**
-  String get puzzleThemeClearance;
-
-  /// No description provided for @puzzleThemeClearanceDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A move, often with tempo, that clears a square, file or diagonal for a follow-up tactical idea.'**
-  String get puzzleThemeClearanceDescription;
-
-  /// No description provided for @puzzleThemeDefensiveMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Defensive move'**
-  String get puzzleThemeDefensiveMove;
-
-  /// No description provided for @puzzleThemeDefensiveMoveDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A precise move or sequence of moves that is needed to avoid losing material or another advantage.'**
-  String get puzzleThemeDefensiveMoveDescription;
-
-  /// No description provided for @puzzleThemeDeflection.
-  ///
-  /// In en, this message translates to:
-  /// **'Deflection'**
-  String get puzzleThemeDeflection;
-
-  /// No description provided for @puzzleThemeDeflectionDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A move that distracts an opposing piece from another duty that it performs, such as guarding a key square. Sometimes also called \"overloading\".'**
-  String get puzzleThemeDeflectionDescription;
-
-  /// No description provided for @puzzleThemeDiscoveredAttack.
-  ///
-  /// In en, this message translates to:
-  /// **'Discovered attack'**
-  String get puzzleThemeDiscoveredAttack;
-
-  /// No description provided for @puzzleThemeDiscoveredAttackDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Moving a piece (such as a knight), that previously blocked an attack by a long range piece (such as a rook), out of the way of that piece.'**
-  String get puzzleThemeDiscoveredAttackDescription;
-
-  /// No description provided for @puzzleThemeDoubleCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Double check'**
-  String get puzzleThemeDoubleCheck;
-
-  /// No description provided for @puzzleThemeDoubleCheckDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking with two pieces at once, as a result of a discovered attack where both the moving piece and the unveiled piece attack the opponent\'s king.'**
-  String get puzzleThemeDoubleCheckDescription;
 
   /// No description provided for @puzzleThemeEndgame.
   ///
@@ -5599,185 +4453,17 @@ abstract class AppLocalizations {
   /// **'A tactic during the last phase of the game.'**
   String get puzzleThemeEndgameDescription;
 
-  /// No description provided for @puzzleThemeEnPassant.
-  ///
-  /// In en, this message translates to:
-  /// **'En passant'**
-  String get puzzleThemeEnPassant;
-
-  /// No description provided for @puzzleThemeEnPassantAdjacentCaptureDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A tactic involving the en passant rule, where a pawn can capture an opposing pawn that has just moved next to it with its initial two-square move.'**
-  String get puzzleThemeEnPassantAdjacentCaptureDescription;
-
-  /// No description provided for @puzzleThemeEpauletteMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Epaulette mate'**
-  String get puzzleThemeEpauletteMate;
-
-  /// No description provided for @puzzleThemeEpauletteMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Two adjacent escape squares for a checked king are occupied by other pieces.'**
-  String get puzzleThemeEpauletteMateDescription;
-
-  /// No description provided for @puzzleThemeExposedKing.
-  ///
-  /// In en, this message translates to:
-  /// **'Exposed king'**
-  String get puzzleThemeExposedKing;
-
-  /// No description provided for @puzzleThemeExposedKingDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A tactic involving a king with few defenders around it, often leading to checkmate.'**
-  String get puzzleThemeExposedKingDescription;
-
   /// No description provided for @puzzleThemeFork.
   ///
   /// In en, this message translates to:
   /// **'Fork'**
   String get puzzleThemeFork;
 
-  /// No description provided for @puzzleThemeForkOpposingPiecesDescription.
+  /// No description provided for @puzzleThemeForkDescription.
   ///
   /// In en, this message translates to:
-  /// **'A move where a piece attacks two or more opposing pieces simultaneously.'**
-  String get puzzleThemeForkOpposingPiecesDescription;
-
-  /// No description provided for @puzzleThemeHangingPiece.
-  ///
-  /// In en, this message translates to:
-  /// **'Hanging piece'**
-  String get puzzleThemeHangingPiece;
-
-  /// No description provided for @puzzleThemeHangingPieceDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A tactic involving an opponent piece being undefended or insufficiently defended and free to capture.'**
-  String get puzzleThemeHangingPieceDescription;
-
-  /// No description provided for @puzzleThemeHookMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Hook mate'**
-  String get puzzleThemeHookMate;
-
-  /// No description provided for @puzzleThemeHookMateOpposingPawnDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkmate using a rook, knight, and pawn, where an opposing pawn blocks the king\'s escape.'**
-  String get puzzleThemeHookMateOpposingPawnDescription;
-
-  /// No description provided for @puzzleThemeInterference.
-  ///
-  /// In en, this message translates to:
-  /// **'Interference'**
-  String get puzzleThemeInterference;
-
-  /// No description provided for @puzzleThemeInterferenceDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Moving a piece between two opponent pieces to leave one or both opponent pieces undefended, such as a knight on a defended square between two rooks.'**
-  String get puzzleThemeInterferenceDescription;
-
-  /// No description provided for @puzzleThemeIntermezzo.
-  ///
-  /// In en, this message translates to:
-  /// **'Intermezzo'**
-  String get puzzleThemeIntermezzo;
-
-  /// No description provided for @puzzleThemeIntermezzoDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Instead of playing the expected move, first interpose another move posing an immediate threat that the opponent must answer. Also known as \"Zwischenzug\" or \"In between\".'**
-  String get puzzleThemeIntermezzoDescription;
-
-  /// No description provided for @puzzleThemeKillBoxMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Kill box mate'**
-  String get puzzleThemeKillBoxMate;
-
-  /// No description provided for @puzzleThemeKillBoxMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A rook is next to the enemy king and supported by a queen that also blocks the king\'s escape squares. The rook and the queen catch the enemy king in a 3 by 3 \"kill box\".'**
-  String get puzzleThemeKillBoxMateDescription;
-
-  /// No description provided for @puzzleThemePillsburysMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Pillsbury\'s mate'**
-  String get puzzleThemePillsburysMate;
-
-  /// No description provided for @puzzleThemePillsburyMateRookAndBishopDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A rook delivers checkmate to the king, while a bishop helps confine it.'**
-  String get puzzleThemePillsburyMateRookAndBishopDescription;
-
-  /// No description provided for @puzzleThemeMorphysMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Morphy\'s mate'**
-  String get puzzleThemeMorphysMate;
-
-  /// No description provided for @puzzleThemeMorphyMateBishopAndRookDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A bishop delivers checkmate to the king, while a rook helps confine it.'**
-  String get puzzleThemeMorphyMateBishopAndRookDescription;
-
-  /// No description provided for @puzzleThemeSwallowstailMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Swallow\'s tail mate'**
-  String get puzzleThemeSwallowstailMate;
-
-  /// No description provided for @puzzleThemeSwallowstailMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A checkmate pattern that visually resembles the appearance of a swallow’s tail, similar to a V shape.'**
-  String get puzzleThemeSwallowstailMateDescription;
-
-  /// No description provided for @puzzleThemeTriangleMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Triangle mate'**
-  String get puzzleThemeTriangleMate;
-
-  /// No description provided for @puzzleThemeTriangleMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'The queen and rook, one square away from the enemy king, are on the same rank or file, separated by one square, forming a triangle.'**
-  String get puzzleThemeTriangleMateDescription;
-
-  /// No description provided for @puzzleThemeVukovicMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Vuković mate'**
-  String get puzzleThemeVukovicMate;
-
-  /// No description provided for @puzzleThemeVukovicMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A rook and knight team up to mate the king. The rook delivers mate while supported by a third piece, and the knight is used to block the king\'s escape squares.'**
-  String get puzzleThemeVukovicMateDescription;
-
-  /// No description provided for @puzzleThemeKnightEndgame.
-  ///
-  /// In en, this message translates to:
-  /// **'Knight endgame'**
-  String get puzzleThemeKnightEndgame;
-
-  /// No description provided for @puzzleThemeKnightEndgameDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An endgame with only knights and pawns.'**
-  String get puzzleThemeKnightEndgameDescription;
+  /// **'A move where the moved piece attacks two opponent pieces at once.'**
+  String get puzzleThemeForkDescription;
 
   /// No description provided for @puzzleThemeLong.
   ///
@@ -5788,37 +4474,13 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleThemeLongDescription.
   ///
   /// In en, this message translates to:
-  /// **'Three moves to win.'**
+  /// **'Five moves to win.'**
   String get puzzleThemeLongDescription;
-
-  /// No description provided for @puzzleThemeMaster.
-  ///
-  /// In en, this message translates to:
-  /// **'Master games'**
-  String get puzzleThemeMaster;
-
-  /// No description provided for @puzzleThemeMasterDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Puzzles from games played by titled players.'**
-  String get puzzleThemeMasterDescription;
-
-  /// No description provided for @puzzleThemeMasterVsMaster.
-  ///
-  /// In en, this message translates to:
-  /// **'Master vs Master games'**
-  String get puzzleThemeMasterVsMaster;
-
-  /// No description provided for @puzzleThemeMasterVsMasterDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Puzzles from games between two titled players.'**
-  String get puzzleThemeMasterVsMasterDescription;
 
   /// No description provided for @puzzleThemeMate.
   ///
   /// In en, this message translates to:
-  /// **'Checkmate'**
+  /// **'Mate'**
   String get puzzleThemeMate;
 
   /// No description provided for @puzzleThemeMateDescription.
@@ -5839,18 +4501,6 @@ abstract class AppLocalizations {
   /// **'Deliver checkmate in one move.'**
   String get puzzleThemeMateIn1Description;
 
-  /// No description provided for @puzzleThemeMateIn2.
-  ///
-  /// In en, this message translates to:
-  /// **'Mate in 2'**
-  String get puzzleThemeMateIn2;
-
-  /// No description provided for @puzzleThemeMateIn2Description.
-  ///
-  /// In en, this message translates to:
-  /// **'Deliver checkmate in two moves.'**
-  String get puzzleThemeMateIn2Description;
-
   /// No description provided for @puzzleThemeMateIn3.
   ///
   /// In en, this message translates to:
@@ -5863,29 +4513,41 @@ abstract class AppLocalizations {
   /// **'Deliver checkmate in three moves.'**
   String get puzzleThemeMateIn3Description;
 
-  /// No description provided for @puzzleThemeMateIn4.
-  ///
-  /// In en, this message translates to:
-  /// **'Mate in 4'**
-  String get puzzleThemeMateIn4;
-
-  /// No description provided for @puzzleThemeMateIn4Description.
-  ///
-  /// In en, this message translates to:
-  /// **'Deliver checkmate in four moves.'**
-  String get puzzleThemeMateIn4Description;
-
   /// No description provided for @puzzleThemeMateIn5.
   ///
   /// In en, this message translates to:
-  /// **'Mate in 5 or more'**
+  /// **'Mate in 5'**
   String get puzzleThemeMateIn5;
 
   /// No description provided for @puzzleThemeMateIn5Description.
   ///
   /// In en, this message translates to:
-  /// **'Figure out a long mating sequence.'**
+  /// **'Deliver checkmate in five moves.'**
   String get puzzleThemeMateIn5Description;
+
+  /// No description provided for @puzzleThemeMateIn7.
+  ///
+  /// In en, this message translates to:
+  /// **'Mate in 7'**
+  String get puzzleThemeMateIn7;
+
+  /// No description provided for @puzzleThemeMateIn7Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver checkmate in seven moves.'**
+  String get puzzleThemeMateIn7Description;
+
+  /// No description provided for @puzzleThemeMateIn9.
+  ///
+  /// In en, this message translates to:
+  /// **'Mate in 9 or more'**
+  String get puzzleThemeMateIn9;
+
+  /// No description provided for @puzzleThemeMateIn9Description.
+  ///
+  /// In en, this message translates to:
+  /// **'Figure out a long mating sequence.'**
+  String get puzzleThemeMateIn9Description;
 
   /// No description provided for @puzzleThemeMiddlegame.
   ///
@@ -5923,30 +4585,6 @@ abstract class AppLocalizations {
   /// **'A tactic during the first phase of the game.'**
   String get puzzleThemeOpeningDescription;
 
-  /// No description provided for @puzzleThemeOperaMate.
-  ///
-  /// In en, this message translates to:
-  /// **'Opera mate'**
-  String get puzzleThemeOperaMate;
-
-  /// No description provided for @puzzleThemeOperaMateDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Check the king with a rook and use a bishop to defend the rook.'**
-  String get puzzleThemeOperaMateDescription;
-
-  /// No description provided for @puzzleThemePawnEndgame.
-  ///
-  /// In en, this message translates to:
-  /// **'Pawn endgame'**
-  String get puzzleThemePawnEndgame;
-
-  /// No description provided for @puzzleThemePawnEndgameDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An endgame with only pawns.'**
-  String get puzzleThemePawnEndgameDescription;
-
   /// No description provided for @puzzleThemePin.
   ///
   /// In en, this message translates to:
@@ -5958,78 +4596,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'A tactic involving pins, where a piece is unable to move without revealing an attack on a higher value piece.'**
   String get puzzleThemePinDescription;
-
-  /// No description provided for @puzzleThemePromotion.
-  ///
-  /// In en, this message translates to:
-  /// **'Promotion'**
-  String get puzzleThemePromotion;
-
-  /// No description provided for @puzzleThemePromotePawnToQueenRookOrMinor.
-  ///
-  /// In en, this message translates to:
-  /// **'Promote one of your pawns to a queen, rook or minor piece.'**
-  String get puzzleThemePromotePawnToQueenRookOrMinor;
-
-  /// No description provided for @puzzleThemeQueenEndgame.
-  ///
-  /// In en, this message translates to:
-  /// **'Queen endgame'**
-  String get puzzleThemeQueenEndgame;
-
-  /// No description provided for @puzzleThemeQueenEndgameDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An endgame with only queens and pawns.'**
-  String get puzzleThemeQueenEndgameDescription;
-
-  /// No description provided for @puzzleThemeQueenRookEndgame.
-  ///
-  /// In en, this message translates to:
-  /// **'Queen and Rook'**
-  String get puzzleThemeQueenRookEndgame;
-
-  /// No description provided for @puzzleThemeQueenRookEndgameDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An endgame with only queens, rooks and pawns.'**
-  String get puzzleThemeQueenRookEndgameDescription;
-
-  /// No description provided for @puzzleThemeQueensideAttack.
-  ///
-  /// In en, this message translates to:
-  /// **'Queenside attack'**
-  String get puzzleThemeQueensideAttack;
-
-  /// No description provided for @puzzleThemeQueensideAttackDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An attack of the opponent\'s king, after they castled on the queen side.'**
-  String get puzzleThemeQueensideAttackDescription;
-
-  /// No description provided for @puzzleThemeQuietMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Quiet move'**
-  String get puzzleThemeQuietMove;
-
-  /// No description provided for @puzzleThemeQuietMoveDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A move that does not check, capture, or create an immediate threat to capture. Instead, it prepares a hidden and unavoidable threat for a later move.'**
-  String get puzzleThemeQuietMoveDescription;
-
-  /// No description provided for @puzzleThemeRookEndgame.
-  ///
-  /// In en, this message translates to:
-  /// **'Rook endgame'**
-  String get puzzleThemeRookEndgame;
-
-  /// No description provided for @puzzleThemeRookEndgameDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'An endgame with only rooks and pawns.'**
-  String get puzzleThemeRookEndgameDescription;
 
   /// No description provided for @puzzleThemeSacrifice.
   ///
@@ -6052,68 +4618,68 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleThemeShortDescription.
   ///
   /// In en, this message translates to:
-  /// **'Two moves to win.'**
+  /// **'Three moves to win.'**
   String get puzzleThemeShortDescription;
 
-  /// No description provided for @puzzleThemeSkewer.
+  /// No description provided for @puzzleThemeHealthyMix.
   ///
   /// In en, this message translates to:
-  /// **'Skewer'**
-  String get puzzleThemeSkewer;
+  /// **'Healthy mix'**
+  String get puzzleThemeHealthyMix;
 
-  /// No description provided for @puzzleThemeSkewerDescription.
+  /// No description provided for @puzzleThemeHealthyMixDescription.
   ///
   /// In en, this message translates to:
-  /// **'A motif involving a high value piece being attacked, moving out the way, and allowing a lower value piece behind it to be captured or attacked, the inverse of a pin.'**
-  String get puzzleThemeSkewerDescription;
+  /// **'A bit of everything. You don\'t know what to expect, so you remain ready for anything! Just like in real games.'**
+  String get puzzleThemeHealthyMixDescription;
 
-  /// No description provided for @puzzleThemeSmotheredMate.
+  /// No description provided for @puzzleThemeTsume.
   ///
   /// In en, this message translates to:
-  /// **'Smothered mate'**
-  String get puzzleThemeSmotheredMate;
+  /// **'Tsume'**
+  String get puzzleThemeTsume;
 
-  /// No description provided for @puzzleThemeSmotheredMateDescription.
+  /// No description provided for @puzzleThemeTsumeDescription.
   ///
   /// In en, this message translates to:
-  /// **'A checkmate delivered by a knight in which the mated king is unable to move because it is surrounded (or smothered) by its own pieces.'**
-  String get puzzleThemeSmotheredMateDescription;
+  /// **'Your goal is to checkmate your opponent. Every move you make has to be a check.'**
+  String get puzzleThemeTsumeDescription;
 
-  /// No description provided for @puzzleThemeSuperGM.
+  /// No description provided for @puzzleThemeStrikingPawn.
   ///
   /// In en, this message translates to:
-  /// **'Super GM games'**
-  String get puzzleThemeSuperGM;
+  /// **'Striking pawn'**
+  String get puzzleThemeStrikingPawn;
 
-  /// No description provided for @puzzleThemeSuperGMDescription.
+  /// No description provided for @puzzleThemeStrikingPawnDescription.
   ///
   /// In en, this message translates to:
-  /// **'Puzzles from games played by the best players in the world.'**
-  String get puzzleThemeSuperGMDescription;
+  /// **'A tactitc involving dropping a pawn in front of opponent\'s piece and attacking it.'**
+  String get puzzleThemeStrikingPawnDescription;
 
-  /// No description provided for @puzzleThemeTrappedPiece.
+  /// No description provided for @puzzleThemeJoiningPawn.
   ///
   /// In en, this message translates to:
-  /// **'Trapped piece'**
-  String get puzzleThemeTrappedPiece;
+  /// **'Joining pawn'**
+  String get puzzleThemeJoiningPawn;
 
-  /// No description provided for @puzzleThemeTrappedPieceDescription.
+  /// No description provided for @puzzleThemeJoiningPawnDescription.
   ///
   /// In en, this message translates to:
-  /// **'A piece is unable to escape capture as it has limited moves.'**
-  String get puzzleThemeTrappedPieceDescription;
+  /// **'A tactic in which a pawn is sacrificially dropped in front of opponent\'s piece.'**
+  String get puzzleThemeJoiningPawnDescription;
 
-  /// No description provided for @puzzleThemeUnderPromotion.
+  /// No description provided for @puzzleThemeEdgeAttack.
   ///
   /// In en, this message translates to:
-  /// **'Underpromotion'**
-  String get puzzleThemeUnderPromotion;
+  /// **'Edge attack'**
+  String get puzzleThemeEdgeAttack;
 
-  /// No description provided for @puzzleThemeUnderPromotionDescription.
+  /// No description provided for @puzzleThemeEdgeAttackDescription.
   ///
   /// In en, this message translates to:
-  /// **'Promotion to a knight, bishop, or rook.'**
-  String get puzzleThemeUnderPromotionDescription;
+  /// **'A tactic involving attacking opponent\'s first or ninth file.'**
+  String get puzzleThemeEdgeAttackDescription;
 
   /// No description provided for @puzzleThemeVeryLong.
   ///
@@ -6124,74 +4690,32 @@ abstract class AppLocalizations {
   /// No description provided for @puzzleThemeVeryLongDescription.
   ///
   /// In en, this message translates to:
-  /// **'Four moves or more to win.'**
+  /// **'Seven moves or more to win.'**
   String get puzzleThemeVeryLongDescription;
 
-  /// No description provided for @puzzleThemeXRayAttack.
+  /// No description provided for @puzzleThemeLishogiGames.
   ///
   /// In en, this message translates to:
-  /// **'X-Ray attack'**
-  String get puzzleThemeXRayAttack;
+  /// **'From Lishogi games'**
+  String get puzzleThemeLishogiGames;
 
-  /// No description provided for @puzzleThemeXRayAttackDescription.
+  /// No description provided for @puzzleThemeLishogiGamesDescription.
   ///
   /// In en, this message translates to:
-  /// **'A piece attacks or defends a square, through an enemy piece.'**
-  String get puzzleThemeXRayAttackDescription;
+  /// **'Puzzles generated from games played on Lishogi.'**
+  String get puzzleThemeLishogiGamesDescription;
 
-  /// No description provided for @puzzleThemeZugzwang.
+  /// No description provided for @puzzleThemeOtherSources.
   ///
   /// In en, this message translates to:
-  /// **'Zugzwang'**
-  String get puzzleThemeZugzwang;
+  /// **'From other sources'**
+  String get puzzleThemeOtherSources;
 
-  /// No description provided for @puzzleThemeZugzwangDescription.
+  /// No description provided for @puzzleThemeOtherSourcesDescription.
   ///
   /// In en, this message translates to:
-  /// **'The opponent is limited in the moves they can make, and all moves worsen their position.'**
-  String get puzzleThemeZugzwangDescription;
-
-  /// No description provided for @puzzleThemeMix.
-  ///
-  /// In en, this message translates to:
-  /// **'Healthy mix'**
-  String get puzzleThemeMix;
-
-  /// No description provided for @puzzleThemeMixDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'A bit of everything. You don\'t know what to expect, so be ready for anything! Just like in real games.'**
-  String get puzzleThemeMixDescription;
-
-  /// No description provided for @puzzleThemePlayerGames.
-  ///
-  /// In en, this message translates to:
-  /// **'Player games'**
-  String get puzzleThemePlayerGames;
-
-  /// No description provided for @puzzleThemePlayerGamesDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'View puzzles generated from your games, or from another player\'s games'**
-  String get puzzleThemePlayerGamesDescription;
-
-  /// No description provided for @puzzleThemePuzzleDownloadInformation.
-  ///
-  /// In en, this message translates to:
-  /// **'These puzzles are in the public domain, and can be downloaded from {param}.'**
-  String puzzleThemePuzzleDownloadInformation(String param);
-
-  /// No description provided for @recapAwaitQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'What have you been up to this year?'**
-  String get recapAwaitQuestion;
-
-  /// No description provided for @recapRecapReady.
-  ///
-  /// In en, this message translates to:
-  /// **'Your {param} recap is ready!'**
-  String recapRecapReady(String param);
+  /// **'Many thanks to everyone who submitted or allowed Lishogi to use these puzzles!'**
+  String get puzzleThemeOtherSourcesDescription;
 
   /// No description provided for @searchSearch.
   ///
@@ -6211,29 +4735,29 @@ abstract class AppLocalizations {
   /// **'Close account'**
   String get settingsCloseAccount;
 
-  /// No description provided for @settingsManagedAccountCannotBeClosed.
+  /// No description provided for @settingsClosingIsDefinitive.
   ///
   /// In en, this message translates to:
-  /// **'Your account is managed, and cannot be closed.'**
-  String get settingsManagedAccountCannotBeClosed;
+  /// **'Are you sure you want to close your account?'**
+  String get settingsClosingIsDefinitive;
 
   /// No description provided for @settingsCantOpenSimilarAccount.
   ///
   /// In en, this message translates to:
-  /// **'The username will NOT be available for registration again.'**
+  /// **'You will not be allowed to open a new account with the same name, even if the case is different.'**
   String get settingsCantOpenSimilarAccount;
 
-  /// No description provided for @settingsCancelKeepAccount.
+  /// No description provided for @settingsChangedMindDoNotCloseAccount.
   ///
   /// In en, this message translates to:
-  /// **'Cancel and keep my account'**
-  String get settingsCancelKeepAccount;
+  /// **'I changed my mind, don\'t close my account'**
+  String get settingsChangedMindDoNotCloseAccount;
 
-  /// No description provided for @settingsCloseAccountAreYouSure.
+  /// No description provided for @settingsCloseAccountExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Are you sure you want to close your account?'**
-  String get settingsCloseAccountAreYouSure;
+  /// **'Are you sure you want to close your account? You will no longer be able to log in. If you change your mind later, you can reopen it with its email address, unless the account was restricted or another account uses that address by then.'**
+  String get settingsCloseAccountExplanation;
 
   /// No description provided for @settingsThisAccountIsClosed.
   ///
@@ -6241,77 +4765,29 @@ abstract class AppLocalizations {
   /// **'This account is closed.'**
   String get settingsThisAccountIsClosed;
 
-  /// No description provided for @settingsWereSorryToSeeYouGo.
+  /// No description provided for @shogi.
   ///
   /// In en, this message translates to:
-  /// **'We\'re sorry to see you go.'**
-  String get settingsWereSorryToSeeYouGo;
+  /// **'Shogi'**
+  String get shogi;
 
-  /// No description provided for @settingsCloseAccountForeverLabel.
+  /// No description provided for @playWithAFriend.
   ///
   /// In en, this message translates to:
-  /// **'Close forever: make it impossible to reopen'**
-  String get settingsCloseAccountForeverLabel;
+  /// **'Play with a friend'**
+  String get playWithAFriend;
 
-  /// No description provided for @settingsCloseAccountForeverWarning.
+  /// No description provided for @playWithTheMachine.
   ///
   /// In en, this message translates to:
-  /// **'Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.'**
-  String get settingsCloseAccountForeverWarning;
+  /// **'Play with the computer'**
+  String get playWithTheMachine;
 
-  /// No description provided for @settingsDeleteYourAccount.
+  /// No description provided for @playOtherPlayers.
   ///
   /// In en, this message translates to:
-  /// **'Delete your account'**
-  String get settingsDeleteYourAccount;
-
-  /// No description provided for @settingsDeleteAccountWarning.
-  ///
-  /// In en, this message translates to:
-  /// **'Once you delete your account, it\'s removed from Lichess and our administrators won\'t be able to bring it back for you.'**
-  String get settingsDeleteAccountWarning;
-
-  /// No description provided for @settingsWouldYouLikeToXInstead.
-  ///
-  /// In en, this message translates to:
-  /// **'Would you like to {param} instead?'**
-  String settingsWouldYouLikeToXInstead(String param);
-
-  /// No description provided for @settingsCloseYourAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'close your account'**
-  String get settingsCloseYourAccount;
-
-  /// No description provided for @settingsDeleteAccountConfirmText.
-  ///
-  /// In en, this message translates to:
-  /// **'I understand that deleted accounts aren\'t recoverable'**
-  String get settingsDeleteAccountConfirmText;
-
-  /// No description provided for @challengeAFriend.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenge a friend'**
-  String get challengeAFriend;
-
-  /// No description provided for @playAgainstComputer.
-  ///
-  /// In en, this message translates to:
-  /// **'Play against computer'**
-  String get playAgainstComputer;
-
-  /// No description provided for @gameMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Game mode'**
-  String get gameMode;
-
-  /// No description provided for @createLobbyGame.
-  ///
-  /// In en, this message translates to:
-  /// **'Create lobby game'**
-  String get createLobbyGame;
+  /// **'Play other players'**
+  String get playOtherPlayers;
 
   /// No description provided for @toInviteSomeoneToPlayGiveThisUrl.
   ///
@@ -6331,24 +4807,6 @@ abstract class AppLocalizations {
   /// **'Waiting for opponent'**
   String get waitingForOpponent;
 
-  /// No description provided for @orLetYourOpponentScanQrCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Or let your opponent scan this QR code'**
-  String get orLetYourOpponentScanQrCode;
-
-  /// No description provided for @reusableChallengeUrl.
-  ///
-  /// In en, this message translates to:
-  /// **'Reusable challenge URL'**
-  String get reusableChallengeUrl;
-
-  /// No description provided for @permanentLinkForAnyoneToChallengeYou.
-  ///
-  /// In en, this message translates to:
-  /// **'A permanent link for anyone to challenge you with these exact settings.'**
-  String get permanentLinkForAnyoneToChallengeYou;
-
   /// No description provided for @waiting.
   ///
   /// In en, this message translates to:
@@ -6361,11 +4819,11 @@ abstract class AppLocalizations {
   /// **'Your turn'**
   String get yourTurn;
 
-  /// No description provided for @aiNameLevelAiLevel.
+  /// No description provided for @defeatedAiNameAiLevel.
   ///
   /// In en, this message translates to:
-  /// **'{param1} level {param2}'**
-  String aiNameLevelAiLevel(String param1, String param2);
+  /// **'Defeated {param1} level {param2}'**
+  String defeatedAiNameAiLevel(String param1, String param2);
 
   /// No description provided for @level.
   ///
@@ -6373,11 +4831,11 @@ abstract class AppLocalizations {
   /// **'Level'**
   String get level;
 
-  /// No description provided for @strength.
+  /// No description provided for @levelX.
   ///
   /// In en, this message translates to:
-  /// **'Strength'**
-  String get strength;
+  /// **'Level {param}'**
+  String levelX(String param);
 
   /// No description provided for @toggleTheChat.
   ///
@@ -6390,6 +4848,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Chat'**
   String get chat;
+
+  /// No description provided for @page.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get page;
 
   /// No description provided for @resign.
   ///
@@ -6409,11 +4873,119 @@ abstract class AppLocalizations {
   /// **'Stalemate'**
   String get stalemate;
 
+  /// No description provided for @resignation.
+  ///
+  /// In en, this message translates to:
+  /// **'Resignation'**
+  String get resignation;
+
+  /// No description provided for @check.
+  ///
+  /// In en, this message translates to:
+  /// **'Check'**
+  String get check;
+
+  /// No description provided for @impasse.
+  ///
+  /// In en, this message translates to:
+  /// **'Impasse'**
+  String get impasse;
+
+  /// No description provided for @repetition.
+  ///
+  /// In en, this message translates to:
+  /// **'Repetition'**
+  String get repetition;
+
+  /// No description provided for @perpetualCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpetual check'**
+  String get perpetualCheck;
+
+  /// No description provided for @royalsLost.
+  ///
+  /// In en, this message translates to:
+  /// **'All royal pieces lost'**
+  String get royalsLost;
+
+  /// No description provided for @bareKing.
+  ///
+  /// In en, this message translates to:
+  /// **'Bare king'**
+  String get bareKing;
+
+  /// No description provided for @lionCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'The lion was captured'**
+  String get lionCaptured;
+
+  /// No description provided for @tryRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Try rule'**
+  String get tryRule;
+
+  /// No description provided for @illegalMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal move'**
+  String get illegalMove;
+
+  /// No description provided for @xPlayedY.
+  ///
+  /// In en, this message translates to:
+  /// **'{param1} played {param2}'**
+  String xPlayedY(String param1, String param2);
+
+  /// No description provided for @xIsPlayingY.
+  ///
+  /// In en, this message translates to:
+  /// **'{param1} is playing {param2}'**
+  String xIsPlayingY(String param1, String param2);
+
+  /// No description provided for @xWon.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} won!'**
+  String xWon(String param);
+
+  /// No description provided for @xLost.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} lost!'**
+  String xLost(String param);
+
+  /// No description provided for @gameWasDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Game was a draw!'**
+  String get gameWasDraw;
+
+  /// No description provided for @winnerIsNotYetDecided.
+  ///
+  /// In en, this message translates to:
+  /// **'Winner is not yet decided.'**
+  String get winnerIsNotYetDecided;
+
+  /// No description provided for @gote.
+  ///
+  /// In en, this message translates to:
+  /// **'Gote'**
+  String get gote;
+
   /// No description provided for @white.
   ///
   /// In en, this message translates to:
   /// **'White'**
   String get white;
+
+  /// No description provided for @sente.
+  ///
+  /// In en, this message translates to:
+  /// **'Sente'**
+  String get sente;
 
   /// No description provided for @black.
   ///
@@ -6421,17 +4993,17 @@ abstract class AppLocalizations {
   /// **'Black'**
   String get black;
 
-  /// No description provided for @asWhite.
+  /// No description provided for @shitate.
   ///
   /// In en, this message translates to:
-  /// **'as white'**
-  String get asWhite;
+  /// **'Shitate'**
+  String get shitate;
 
-  /// No description provided for @asBlack.
+  /// No description provided for @uwate.
   ///
   /// In en, this message translates to:
-  /// **'as black'**
-  String get asBlack;
+  /// **'Uwate'**
+  String get uwate;
 
   /// No description provided for @randomColor.
   ///
@@ -6445,35 +5017,17 @@ abstract class AppLocalizations {
   /// **'Create a game'**
   String get createAGame;
 
-  /// No description provided for @createTheGame.
+  /// No description provided for @xIsVictorious.
   ///
   /// In en, this message translates to:
-  /// **'Create the game'**
-  String get createTheGame;
+  /// **'{param} is victorious'**
+  String xIsVictorious(String param);
 
-  /// No description provided for @whiteIsVictorious.
+  /// No description provided for @youPlayAsX.
   ///
   /// In en, this message translates to:
-  /// **'White is victorious'**
-  String get whiteIsVictorious;
-
-  /// No description provided for @blackIsVictorious.
-  ///
-  /// In en, this message translates to:
-  /// **'Black is victorious'**
-  String get blackIsVictorious;
-
-  /// No description provided for @youPlayTheWhitePieces.
-  ///
-  /// In en, this message translates to:
-  /// **'You play the white pieces'**
-  String get youPlayTheWhitePieces;
-
-  /// No description provided for @youPlayTheBlackPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'You play the black pieces'**
-  String get youPlayTheBlackPieces;
+  /// **'You play as {param}'**
+  String youPlayAsX(String param);
 
   /// No description provided for @itsYourTurn.
   ///
@@ -6486,30 +5040,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cheat Detected'**
   String get cheatDetected;
-
-  /// No description provided for @kingInTheCenter.
-  ///
-  /// In en, this message translates to:
-  /// **'King in the centre'**
-  String get kingInTheCenter;
-
-  /// No description provided for @threeChecks.
-  ///
-  /// In en, this message translates to:
-  /// **'Three checks'**
-  String get threeChecks;
-
-  /// No description provided for @raceFinished.
-  ///
-  /// In en, this message translates to:
-  /// **'Race finished'**
-  String get raceFinished;
-
-  /// No description provided for @variantEnding.
-  ///
-  /// In en, this message translates to:
-  /// **'Variant ending'**
-  String get variantEnding;
 
   /// No description provided for @newOpponent.
   ///
@@ -6529,17 +5059,35 @@ abstract class AppLocalizations {
   /// **'Join the game'**
   String get joinTheGame;
 
-  /// No description provided for @whitePlays.
+  /// No description provided for @registeredJoinTheGame.
   ///
   /// In en, this message translates to:
-  /// **'White to play'**
-  String get whitePlays;
+  /// **'Only registered users can join games from other registered users'**
+  String get registeredJoinTheGame;
 
-  /// No description provided for @blackPlays.
+  /// No description provided for @outsideYourRating.
   ///
   /// In en, this message translates to:
-  /// **'Black to play'**
-  String get blackPlays;
+  /// **'Your rating is outside the allowed range for this game'**
+  String get outsideYourRating;
+
+  /// No description provided for @gameWasNotCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Game was not created'**
+  String get gameWasNotCreated;
+
+  /// No description provided for @gamesOutsideYourRatingRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Show games outside your rating range'**
+  String get gamesOutsideYourRatingRange;
+
+  /// No description provided for @xPlays.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} to play'**
+  String xPlays(String param);
 
   /// No description provided for @opponentLeftChoices.
   ///
@@ -6565,59 +5113,83 @@ abstract class AppLocalizations {
   /// **'Please be nice in the chat!'**
   String get talkInChat;
 
+  /// No description provided for @playersCannotSeeMessagesDuringGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Players cannot see your messages during the game!'**
+  String get playersCannotSeeMessagesDuringGame;
+
+  /// No description provided for @noTeamAdsInChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Please don\'t advertise teams in the chat.'**
+  String get noTeamAdsInChat;
+
+  /// No description provided for @voiceChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice chat'**
+  String get voiceChat;
+
   /// No description provided for @theFirstPersonToComeOnThisUrlWillPlayWithYou.
   ///
   /// In en, this message translates to:
   /// **'The first person to come to this URL will play with you.'**
   String get theFirstPersonToComeOnThisUrlWillPlayWithYou;
 
-  /// No description provided for @whiteResigned.
+  /// No description provided for @xResigned.
   ///
   /// In en, this message translates to:
-  /// **'White resigned'**
-  String get whiteResigned;
+  /// **'{param} resigned'**
+  String xResigned(String param);
 
-  /// No description provided for @blackResigned.
+  /// No description provided for @xLeftTheGame.
   ///
   /// In en, this message translates to:
-  /// **'Black resigned'**
-  String get blackResigned;
+  /// **'{param} left the game'**
+  String xLeftTheGame(String param);
 
-  /// No description provided for @whiteLeftTheGame.
+  /// No description provided for @xDidntMove.
   ///
   /// In en, this message translates to:
-  /// **'White left the game'**
-  String get whiteLeftTheGame;
+  /// **'{param} didn\'t move'**
+  String xDidntMove(String param);
 
-  /// No description provided for @blackLeftTheGame.
+  /// No description provided for @xPlayedIllegalMove.
   ///
   /// In en, this message translates to:
-  /// **'Black left the game'**
-  String get blackLeftTheGame;
+  /// **'{param} played an illegal move'**
+  String xPlayedIllegalMove(String param);
 
-  /// No description provided for @whiteDidntMove.
+  /// No description provided for @playbanWarningAbort.
   ///
   /// In en, this message translates to:
-  /// **'White didn\'t move'**
-  String get whiteDidntMove;
+  /// **'Warning, {param}. Aborting too many games will result in a temporary ban.'**
+  String playbanWarningAbort(String param);
 
-  /// No description provided for @blackDidntMove.
+  /// No description provided for @playbanWarningNoStart.
   ///
   /// In en, this message translates to:
-  /// **'Black didn\'t move'**
-  String get blackDidntMove;
+  /// **'Warning, {param}. Failing to start games will result in a temporary ban.'**
+  String playbanWarningNoStart(String param);
 
-  /// No description provided for @whiteAborted.
+  /// No description provided for @playbanWarningRageQuit.
   ///
   /// In en, this message translates to:
-  /// **'White aborted the game'**
-  String get whiteAborted;
+  /// **'Warning, {param}. Leaving games without resigning will result in a temporary ban.'**
+  String playbanWarningRageQuit(String param);
 
-  /// No description provided for @blackAborted.
+  /// No description provided for @playbanWarningSitting.
   ///
   /// In en, this message translates to:
-  /// **'Black aborted the game'**
-  String get blackAborted;
+  /// **'Warning, {param}. Letting time run out instead of resigning will result in a temporary ban.'**
+  String playbanWarningSitting(String param);
+
+  /// No description provided for @playbanWarningSandbag.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning, {param}. Losing games on purpose will result in a ban.'**
+  String playbanWarningSandbag(String param);
 
   /// No description provided for @requestAComputerAnalysis.
   ///
@@ -6637,23 +5209,29 @@ abstract class AppLocalizations {
   /// **'Computer analysis available'**
   String get computerAnalysisAvailable;
 
-  /// No description provided for @computerAnalysisDisabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Computer analysis disabled'**
-  String get computerAnalysisDisabled;
-
   /// No description provided for @analysis.
   ///
   /// In en, this message translates to:
   /// **'Analysis board'**
   String get analysis;
 
+  /// No description provided for @analysisDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyse shogi positions and variations on an interactive shogi board'**
+  String get analysisDescription;
+
   /// No description provided for @depthX.
   ///
   /// In en, this message translates to:
   /// **'Depth {param}'**
   String depthX(String param);
+
+  /// No description provided for @serverAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Server analysis'**
+  String get serverAnalysis;
 
   /// No description provided for @usingServerAnalysis.
   ///
@@ -6664,26 +5242,26 @@ abstract class AppLocalizations {
   /// No description provided for @loadingEngine.
   ///
   /// In en, this message translates to:
-  /// **'Loading engine...'**
+  /// **'Loading engine ...'**
   String get loadingEngine;
 
-  /// No description provided for @calculatingMoves.
+  /// No description provided for @engineFailedToLoad.
   ///
   /// In en, this message translates to:
-  /// **'Calculating moves...'**
-  String get calculatingMoves;
-
-  /// No description provided for @engineFailed.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading engine'**
-  String get engineFailed;
+  /// **'Engine failed to load'**
+  String get engineFailedToLoad;
 
   /// No description provided for @cloudAnalysis.
   ///
   /// In en, this message translates to:
   /// **'Cloud analysis'**
   String get cloudAnalysis;
+
+  /// No description provided for @localAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Local analysis'**
+  String get localAnalysis;
 
   /// No description provided for @goDeeper.
   ///
@@ -6718,7 +5296,7 @@ abstract class AppLocalizations {
   /// No description provided for @makeMainLine.
   ///
   /// In en, this message translates to:
-  /// **'Make main line'**
+  /// **'Make mainline'**
   String get makeMainLine;
 
   /// No description provided for @deleteFromHere.
@@ -6727,65 +5305,17 @@ abstract class AppLocalizations {
   /// **'Delete from here'**
   String get deleteFromHere;
 
-  /// No description provided for @collapseVariations.
-  ///
-  /// In en, this message translates to:
-  /// **'Collapse variations'**
-  String get collapseVariations;
-
-  /// No description provided for @expandVariations.
-  ///
-  /// In en, this message translates to:
-  /// **'Expand variations'**
-  String get expandVariations;
-
   /// No description provided for @forceVariation.
   ///
   /// In en, this message translates to:
-  /// **'Convert to variation'**
+  /// **'Force variation'**
   String get forceVariation;
-
-  /// No description provided for @copyVariationPgn.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy variation PGN'**
-  String get copyVariationPgn;
-
-  /// No description provided for @copyMainLinePgn.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy main line PGN'**
-  String get copyMainLinePgn;
 
   /// No description provided for @move.
   ///
   /// In en, this message translates to:
   /// **'Move'**
   String get move;
-
-  /// No description provided for @variantLoss.
-  ///
-  /// In en, this message translates to:
-  /// **'Variant loss'**
-  String get variantLoss;
-
-  /// No description provided for @variantWin.
-  ///
-  /// In en, this message translates to:
-  /// **'Variant win'**
-  String get variantWin;
-
-  /// No description provided for @insufficientMaterial.
-  ///
-  /// In en, this message translates to:
-  /// **'Insufficient material'**
-  String get insufficientMaterial;
-
-  /// No description provided for @pawnMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Pawn move'**
-  String get pawnMove;
 
   /// No description provided for @capture.
   ///
@@ -6799,41 +5329,11 @@ abstract class AppLocalizations {
   /// **'Close'**
   String get close;
 
-  /// No description provided for @winning.
-  ///
-  /// In en, this message translates to:
-  /// **'Winning'**
-  String get winning;
-
-  /// No description provided for @losing.
-  ///
-  /// In en, this message translates to:
-  /// **'Losing'**
-  String get losing;
-
-  /// No description provided for @drawn.
-  ///
-  /// In en, this message translates to:
-  /// **'Drawn'**
-  String get drawn;
-
   /// No description provided for @unknown.
   ///
   /// In en, this message translates to:
   /// **'Unknown'**
   String get unknown;
-
-  /// No description provided for @database.
-  ///
-  /// In en, this message translates to:
-  /// **'Database'**
-  String get database;
-
-  /// No description provided for @whiteDrawBlack.
-  ///
-  /// In en, this message translates to:
-  /// **'White / Draw / Black'**
-  String get whiteDrawBlack;
 
   /// No description provided for @averageRatingX.
   ///
@@ -6841,131 +5341,47 @@ abstract class AppLocalizations {
   /// **'Average rating: {param}'**
   String averageRatingX(String param);
 
-  /// No description provided for @minRatingX.
-  ///
-  /// In en, this message translates to:
-  /// **'Minimum rating of {param}'**
-  String minRatingX(String param);
-
-  /// No description provided for @maxRatingX.
-  ///
-  /// In en, this message translates to:
-  /// **'Maximum rating of {param}'**
-  String maxRatingX(String param);
-
-  /// No description provided for @recentGames.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent games'**
-  String get recentGames;
-
-  /// No description provided for @topGames.
-  ///
-  /// In en, this message translates to:
-  /// **'Top games'**
-  String get topGames;
-
-  /// No description provided for @masterDbExplanation.
-  ///
-  /// In en, this message translates to:
-  /// **'OTB games of {param1}+ FIDE-rated players from {param2} to {param3}'**
-  String masterDbExplanation(String param1, String param2, String param3);
-
-  /// No description provided for @dtzWithRounding.
-  ///
-  /// In en, this message translates to:
-  /// **'DTZ50′′ with rounding, based on number of half-moves until next capture or pawn move'**
-  String get dtzWithRounding;
-
   /// No description provided for @noGameFound.
   ///
   /// In en, this message translates to:
-  /// **'No games found'**
+  /// **'No game found'**
   String get noGameFound;
 
-  /// No description provided for @maxDepthReached.
+  /// No description provided for @pageNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Max depth reached!'**
-  String get maxDepthReached;
+  /// **'Page not found'**
+  String get pageNotFound;
 
-  /// No description provided for @maybeIncludeMoreGamesFromThePreferencesMenu.
+  /// No description provided for @returnToHomepage.
   ///
   /// In en, this message translates to:
-  /// **'Maybe include more games from the preferences menu?'**
-  String get maybeIncludeMoreGamesFromThePreferencesMenu;
+  /// **'Return to homepage'**
+  String get returnToHomepage;
 
-  /// No description provided for @openings.
+  /// No description provided for @kif.
   ///
   /// In en, this message translates to:
-  /// **'Openings'**
-  String get openings;
+  /// **'KIF'**
+  String get kif;
 
-  /// No description provided for @openingExplorer.
+  /// No description provided for @csa.
   ///
   /// In en, this message translates to:
-  /// **'Opening explorer'**
-  String get openingExplorer;
+  /// **'CSA'**
+  String get csa;
 
-  /// No description provided for @openingEndgameExplorer.
+  /// No description provided for @importKif.
   ///
   /// In en, this message translates to:
-  /// **'Opening/endgame explorer'**
-  String get openingEndgameExplorer;
+  /// **'Import KIF'**
+  String get importKif;
 
-  /// No description provided for @xOpeningExplorer.
+  /// No description provided for @importCsa.
   ///
   /// In en, this message translates to:
-  /// **'{param} opening explorer'**
-  String xOpeningExplorer(String param);
-
-  /// No description provided for @playFirstOpeningEndgameExplorerMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Play first opening/endgame-explorer move'**
-  String get playFirstOpeningEndgameExplorerMove;
-
-  /// No description provided for @winPreventedBy50MoveRule.
-  ///
-  /// In en, this message translates to:
-  /// **'Win prevented by 50-move rule'**
-  String get winPreventedBy50MoveRule;
-
-  /// No description provided for @lossSavedBy50MoveRule.
-  ///
-  /// In en, this message translates to:
-  /// **'Loss prevented by 50-move rule'**
-  String get lossSavedBy50MoveRule;
-
-  /// No description provided for @winOr50MovesByPriorMistake.
-  ///
-  /// In en, this message translates to:
-  /// **'Win or 50 moves by prior mistake'**
-  String get winOr50MovesByPriorMistake;
-
-  /// No description provided for @lossOr50MovesByPriorMistake.
-  ///
-  /// In en, this message translates to:
-  /// **'Loss or 50 moves by prior mistake'**
-  String get lossOr50MovesByPriorMistake;
-
-  /// No description provided for @unknownDueToRounding.
-  ///
-  /// In en, this message translates to:
-  /// **'Due to possible rounding of DTZ values in Syzygy tablebases, a win/loss is only guaranteed if the recommended tablebase line has been followed since the last capture or pawn move.'**
-  String get unknownDueToRounding;
-
-  /// No description provided for @allSet.
-  ///
-  /// In en, this message translates to:
-  /// **'All set!'**
-  String get allSet;
-
-  /// No description provided for @importPgn.
-  ///
-  /// In en, this message translates to:
-  /// **'Import PGN'**
-  String get importPgn;
+  /// **'Import CSA'**
+  String get importCsa;
 
   /// No description provided for @delete.
   ///
@@ -6997,89 +5413,23 @@ abstract class AppLocalizations {
   /// **'By CPL'**
   String get byCPL;
 
-  /// No description provided for @enable.
-  ///
-  /// In en, this message translates to:
-  /// **'Enable'**
-  String get enable;
-
   /// No description provided for @bestMoveArrow.
   ///
   /// In en, this message translates to:
   /// **'Best move arrow'**
   String get bestMoveArrow;
 
-  /// No description provided for @showVariationArrows.
+  /// No description provided for @evaluationGauge.
   ///
   /// In en, this message translates to:
-  /// **'Show variation arrows'**
-  String get showVariationArrows;
-
-  /// No description provided for @visualMotifs.
-  ///
-  /// In en, this message translates to:
-  /// **'Visual motifs'**
-  String get visualMotifs;
-
-  /// No description provided for @undefendedPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Undefended pieces'**
-  String get undefendedPieces;
-
-  /// No description provided for @pinnedPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Pinned pieces'**
-  String get pinnedPieces;
-
-  /// No description provided for @checkableKing.
-  ///
-  /// In en, this message translates to:
-  /// **'Checkable king'**
-  String get checkableKing;
+  /// **'Evaluation gauge'**
+  String get evaluationGauge;
 
   /// No description provided for @multipleLines.
   ///
   /// In en, this message translates to:
   /// **'Multiple lines'**
   String get multipleLines;
-
-  /// No description provided for @multipleLinesDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Set number of evaluation lines and move arrows on the board'**
-  String get multipleLinesDescription;
-
-  /// No description provided for @searchTime.
-  ///
-  /// In en, this message translates to:
-  /// **'Search time'**
-  String get searchTime;
-
-  /// No description provided for @searchTimeDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Set time to evaluate fresh positions'**
-  String get searchTimeDescription;
-
-  /// No description provided for @threads.
-  ///
-  /// In en, this message translates to:
-  /// **'Threads'**
-  String get threads;
-
-  /// No description provided for @threadsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Set this below your CPU\'s thread count, the ticks mark a good safe choice'**
-  String get threadsDescription;
-
-  /// No description provided for @threadsDescriptionMobile.
-  ///
-  /// In en, this message translates to:
-  /// **'More threads will use more battery for better analysis'**
-  String get threadsDescriptionMobile;
 
   /// No description provided for @cpus.
   ///
@@ -7092,12 +5442,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Memory'**
   String get memory;
-
-  /// No description provided for @memoryDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Higher values may improve performance'**
-  String get memoryDescription;
 
   /// No description provided for @infiniteAnalysis.
   ///
@@ -7117,17 +5461,35 @@ abstract class AppLocalizations {
   /// **'Blunder'**
   String get blunder;
 
+  /// No description provided for @blunders.
+  ///
+  /// In en, this message translates to:
+  /// **'Blunders'**
+  String get blunders;
+
   /// No description provided for @mistake.
   ///
   /// In en, this message translates to:
   /// **'Mistake'**
   String get mistake;
 
+  /// No description provided for @mistakes.
+  ///
+  /// In en, this message translates to:
+  /// **'Mistakes'**
+  String get mistakes;
+
   /// No description provided for @inaccuracy.
   ///
   /// In en, this message translates to:
   /// **'Inaccuracy'**
   String get inaccuracy;
+
+  /// No description provided for @inaccuracies.
+  ///
+  /// In en, this message translates to:
+  /// **'Inaccuracies'**
+  String get inaccuracies;
 
   /// No description provided for @moveTimes.
   ///
@@ -7141,59 +5503,29 @@ abstract class AppLocalizations {
   /// **'Flip board'**
   String get flipBoard;
 
-  /// No description provided for @toggleLocalEngine.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle local engine'**
-  String get toggleLocalEngine;
-
-  /// No description provided for @engineSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Engine settings'**
-  String get engineSettings;
-
-  /// No description provided for @engine.
-  ///
-  /// In en, this message translates to:
-  /// **'Engine'**
-  String get engine;
-
-  /// No description provided for @enginesFromStrongestToWeakest.
-  ///
-  /// In en, this message translates to:
-  /// **'Engines from strongest to weakest'**
-  String get enginesFromStrongestToWeakest;
-
-  /// No description provided for @illegalPosition.
-  ///
-  /// In en, this message translates to:
-  /// **'Illegal position'**
-  String get illegalPosition;
-
-  /// No description provided for @threefoldRepetition.
-  ///
-  /// In en, this message translates to:
-  /// **'Threefold repetition'**
-  String get threefoldRepetition;
-
-  /// No description provided for @claimADraw.
-  ///
-  /// In en, this message translates to:
-  /// **'Claim a draw'**
-  String get claimADraw;
-
-  /// No description provided for @drawClaimed.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw claimed'**
-  String get drawClaimed;
-
   /// No description provided for @offerDraw.
   ///
   /// In en, this message translates to:
   /// **'Offer draw'**
   String get offerDraw;
+
+  /// No description provided for @offerAdjournment.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer adjournment'**
+  String get offerAdjournment;
+
+  /// No description provided for @offerResumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Offer resumption'**
+  String get offerResumption;
+
+  /// No description provided for @acceptResumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept resumption'**
+  String get acceptResumption;
 
   /// No description provided for @draw.
   ///
@@ -7201,29 +5533,23 @@ abstract class AppLocalizations {
   /// **'Draw'**
   String get draw;
 
-  /// No description provided for @drawByMutualAgreement.
+  /// No description provided for @gameAdjourned.
   ///
   /// In en, this message translates to:
-  /// **'Draw by agreement'**
-  String get drawByMutualAgreement;
+  /// **'Game was adjourned'**
+  String get gameAdjourned;
 
-  /// No description provided for @fiftyMovesWithoutProgress.
+  /// No description provided for @gameResumed.
   ///
   /// In en, this message translates to:
-  /// **'Fifty moves without progress'**
-  String get fiftyMovesWithoutProgress;
+  /// **'Game was resumed'**
+  String get gameResumed;
 
   /// No description provided for @currentGames.
   ///
   /// In en, this message translates to:
   /// **'Current games'**
   String get currentGames;
-
-  /// No description provided for @joinedX.
-  ///
-  /// In en, this message translates to:
-  /// **'Joined {param}'**
-  String joinedX(String param);
 
   /// No description provided for @viewInFullSize.
   ///
@@ -7243,12 +5569,6 @@ abstract class AppLocalizations {
   /// **'Sign in'**
   String get signIn;
 
-  /// No description provided for @rememberMe.
-  ///
-  /// In en, this message translates to:
-  /// **'Keep me logged in'**
-  String get rememberMe;
-
   /// No description provided for @youNeedAnAccountToDoThat.
   ///
   /// In en, this message translates to:
@@ -7264,7 +5584,7 @@ abstract class AppLocalizations {
   /// No description provided for @computersAreNotAllowedToPlay.
   ///
   /// In en, this message translates to:
-  /// **'Computers and computer-assisted players are not allowed to play. Please do not get assistance from chess engines, databases, or from other players while playing. Also note that making multiple accounts is strongly discouraged and excessive multi-accounting will lead to being banned.'**
+  /// **'Computers and computer-assisted players are not allowed to play. Please do not get assistance from engines, databases, or from other players while playing. Also note that making multiple accounts is strongly discouraged and excessive multi-accounting will lead to being banned.'**
   String get computersAreNotAllowedToPlay;
 
   /// No description provided for @games.
@@ -7278,6 +5598,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Forum'**
   String get forum;
+
+  /// No description provided for @forumDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shogi discussions and feedback about Lishogi development'**
+  String get forumDescription;
 
   /// No description provided for @xPostedInForumY.
   ///
@@ -7302,12 +5628,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Friends'**
   String get friends;
-
-  /// No description provided for @otherPlayers.
-  ///
-  /// In en, this message translates to:
-  /// **'other players'**
-  String get otherPlayers;
 
   /// No description provided for @discussions.
   ///
@@ -7344,12 +5664,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Variants'**
   String get variants;
-
-  /// No description provided for @variantsDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'More ways to play'**
-  String get variantsDescription;
 
   /// No description provided for @timeControl.
   ///
@@ -7402,13 +5716,13 @@ abstract class AppLocalizations {
   /// No description provided for @username.
   ///
   /// In en, this message translates to:
-  /// **'Username'**
+  /// **'User name'**
   String get username;
 
   /// No description provided for @usernameOrEmail.
   ///
   /// In en, this message translates to:
-  /// **'Username or email'**
+  /// **'User name or email'**
   String get usernameOrEmail;
 
   /// No description provided for @changeUsername.
@@ -7429,29 +5743,11 @@ abstract class AppLocalizations {
   /// **'Change your username. This can only be done once and you are only allowed to change the case of the letters in your username.'**
   String get changeUsernameDescription;
 
-  /// No description provided for @signupUsernameHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Be sure to choose a username appropriate for all ages. You cannot change it later, and accounts with inappropriate usernames will be closed!'**
-  String get signupUsernameHint;
-
-  /// No description provided for @signupEmailPromise.
-  ///
-  /// In en, this message translates to:
-  /// **'We will only send you emails about your account and never share your email.'**
-  String get signupEmailPromise;
-
   /// No description provided for @password.
   ///
   /// In en, this message translates to:
   /// **'Password'**
   String get password;
-
-  /// No description provided for @showPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Show password'**
-  String get showPassword;
 
   /// No description provided for @changePassword.
   ///
@@ -7477,155 +5773,23 @@ abstract class AppLocalizations {
   /// **'Password reset'**
   String get passwordReset;
 
-  /// No description provided for @forgotPassword.
+  /// No description provided for @loginByEmail.
   ///
   /// In en, this message translates to:
-  /// **'Forgot password?'**
-  String get forgotPassword;
-
-  /// No description provided for @error_weakPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'This password is extremely common and too easy to guess.'**
-  String get error_weakPassword;
-
-  /// No description provided for @error_namePassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Please don\'t use your username as your password.'**
-  String get error_namePassword;
-
-  /// No description provided for @blankedPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'You have used the same password on another site, and that site has been compromised. To ensure the safety of your Lichess account, we need you to set a new password. Thank you for your understanding.'**
-  String get blankedPassword;
-
-  /// No description provided for @youAreLeavingLichess.
-  ///
-  /// In en, this message translates to:
-  /// **'You are leaving Lichess'**
-  String get youAreLeavingLichess;
-
-  /// No description provided for @neverTypeYourPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Never type your Lichess password on another site!'**
-  String get neverTypeYourPassword;
-
-  /// No description provided for @proceedToX.
-  ///
-  /// In en, this message translates to:
-  /// **'Proceed to {param}'**
-  String proceedToX(String param);
-
-  /// No description provided for @passwordSuggestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Do not set a password suggested by someone else. They can use it to steal your account.'**
-  String get passwordSuggestion;
-
-  /// No description provided for @emailSuggestion.
-  ///
-  /// In en, this message translates to:
-  /// **'Do not set an email address suggested by someone else. They can use it to steal your account.'**
-  String get emailSuggestion;
-
-  /// No description provided for @emailConfirmHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Help with email confirmation'**
-  String get emailConfirmHelp;
-
-  /// No description provided for @emailConfirmNotReceived.
-  ///
-  /// In en, this message translates to:
-  /// **'Didn\'t receive your confirmation email after signing up?'**
-  String get emailConfirmNotReceived;
-
-  /// No description provided for @whatSignupUsername.
-  ///
-  /// In en, this message translates to:
-  /// **'What username did you register with?'**
-  String get whatSignupUsername;
-
-  /// No description provided for @usernameNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'We couldn\'t find any user by this name: {param}.'**
-  String usernameNotFound(String param);
-
-  /// No description provided for @usernameCanBeUsedForNewAccount.
-  ///
-  /// In en, this message translates to:
-  /// **'You can use this username to create a new account'**
-  String get usernameCanBeUsedForNewAccount;
-
-  /// No description provided for @emailSent.
-  ///
-  /// In en, this message translates to:
-  /// **'We have sent an email to {param}.'**
-  String emailSent(String param);
-
-  /// No description provided for @emailCanTakeSomeTime.
-  ///
-  /// In en, this message translates to:
-  /// **'It can take some time to arrive.'**
-  String get emailCanTakeSomeTime;
-
-  /// No description provided for @refreshInboxAfterFiveMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'Wait 5 minutes and refresh your email inbox.'**
-  String get refreshInboxAfterFiveMinutes;
-
-  /// No description provided for @checkSpamOrJunkFolder.
-  ///
-  /// In en, this message translates to:
-  /// **'If you do not receive a confirmation email, check your Spam or Junk folder. Be sure to indicate messages from lichess.org as safe and \"not spam\", so you can stay informed of important communications.'**
-  String get checkSpamOrJunkFolder;
-
-  /// No description provided for @sendEmailForAccountVerification.
-  ///
-  /// In en, this message translates to:
-  /// **'If you can\'t find your confirmation email, send an email to {param} and we\'ll confirm your account for you.'**
-  String sendEmailForAccountVerification(String param);
-
-  /// No description provided for @accountConfirmed.
-  ///
-  /// In en, this message translates to:
-  /// **'The user {param} is successfully confirmed.'**
-  String accountConfirmed(String param);
-
-  /// No description provided for @accountCanLogin.
-  ///
-  /// In en, this message translates to:
-  /// **'You can login right now as {param}.'**
-  String accountCanLogin(String param);
-
-  /// No description provided for @accountConfirmationEmailNotNeeded.
-  ///
-  /// In en, this message translates to:
-  /// **'You do not need a confirmation email.'**
-  String get accountConfirmationEmailNotNeeded;
-
-  /// No description provided for @accountClosed.
-  ///
-  /// In en, this message translates to:
-  /// **'The account {param} is closed.'**
-  String accountClosed(String param);
-
-  /// No description provided for @accountRegisteredWithoutEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'The account {param} was registered without an email.'**
-  String accountRegisteredWithoutEmail(String param);
+  /// **'Log in by email'**
+  String get loginByEmail;
 
   /// No description provided for @rank.
   ///
   /// In en, this message translates to:
   /// **'Rank'**
   String get rank;
+
+  /// No description provided for @rankGrade.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank'**
+  String get rankGrade;
 
   /// No description provided for @rankX.
   ///
@@ -7639,11 +5803,11 @@ abstract class AppLocalizations {
   /// **'Games played'**
   String get gamesPlayed;
 
-  /// No description provided for @ok.
+  /// No description provided for @confirm.
   ///
   /// In en, this message translates to:
-  /// **'OK'**
-  String get ok;
+  /// **'Confirm'**
+  String get confirm;
 
   /// No description provided for @cancel.
   ///
@@ -7651,17 +5815,17 @@ abstract class AppLocalizations {
   /// **'Cancel'**
   String get cancel;
 
-  /// No description provided for @whiteRanOutOfTime.
+  /// No description provided for @start.
   ///
   /// In en, this message translates to:
-  /// **'White ran out of time'**
-  String get whiteRanOutOfTime;
+  /// **'Start'**
+  String get start;
 
-  /// No description provided for @blackRanOutOfTime.
+  /// No description provided for @timeOut.
   ///
   /// In en, this message translates to:
-  /// **'Black ran out of time'**
-  String get blackRanOutOfTime;
+  /// **'Time out'**
+  String get timeOut;
 
   /// No description provided for @drawOfferSent.
   ///
@@ -7675,35 +5839,119 @@ abstract class AppLocalizations {
   /// **'Draw offer accepted'**
   String get drawOfferAccepted;
 
-  /// No description provided for @whiteOffersDraw.
+  /// No description provided for @drawOfferCanceled.
   ///
   /// In en, this message translates to:
-  /// **'White offers draw'**
-  String get whiteOffersDraw;
+  /// **'Draw offer cancelled'**
+  String get drawOfferCanceled;
 
-  /// No description provided for @blackOffersDraw.
+  /// No description provided for @adjournmentOfferSent.
   ///
   /// In en, this message translates to:
-  /// **'Black offers draw'**
-  String get blackOffersDraw;
+  /// **'Adjournment offer sent'**
+  String get adjournmentOfferSent;
 
-  /// No description provided for @whiteDeclinesDraw.
+  /// No description provided for @adjournmentOfferCanceled.
   ///
   /// In en, this message translates to:
-  /// **'White declines draw'**
-  String get whiteDeclinesDraw;
+  /// **'Adjournment offer cancelled'**
+  String get adjournmentOfferCanceled;
 
-  /// No description provided for @blackDeclinesDraw.
+  /// No description provided for @adjournmentOfferAccepted.
   ///
   /// In en, this message translates to:
-  /// **'Black declines draw'**
-  String get blackDeclinesDraw;
+  /// **'Adjournment offer accepted'**
+  String get adjournmentOfferAccepted;
+
+  /// No description provided for @resumptionOfferSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumption offer sent'**
+  String get resumptionOfferSent;
+
+  /// No description provided for @resumptionOfferCanceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Resumption offer cancelled'**
+  String get resumptionOfferCanceled;
+
+  /// No description provided for @xOffersDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} offers draw'**
+  String xOffersDraw(String param);
+
+  /// No description provided for @xDeclinesDraw.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} declines draw'**
+  String xDeclinesDraw(String param);
 
   /// No description provided for @yourOpponentOffersADraw.
   ///
   /// In en, this message translates to:
   /// **'Your opponent offers a draw'**
   String get yourOpponentOffersADraw;
+
+  /// No description provided for @xOffersAdjournment.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} offers adjournment'**
+  String xOffersAdjournment(String param);
+
+  /// No description provided for @xDeclinesAdjournment.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} declines adjournment'**
+  String xDeclinesAdjournment(String param);
+
+  /// No description provided for @yourOpponentOffersAnAdjournment.
+  ///
+  /// In en, this message translates to:
+  /// **'Your opponent offers an adjournment'**
+  String get yourOpponentOffersAnAdjournment;
+
+  /// No description provided for @xOffersResumption.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} proposes resumption'**
+  String xOffersResumption(String param);
+
+  /// No description provided for @xDeclinesResumption.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} declines resumption'**
+  String xDeclinesResumption(String param);
+
+  /// No description provided for @yourOpponentProposesResumption.
+  ///
+  /// In en, this message translates to:
+  /// **'Your opponent proposes resumption'**
+  String get yourOpponentProposesResumption;
+
+  /// No description provided for @xGetsMoreTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} gets more time'**
+  String xGetsMoreTime(String param);
+
+  /// No description provided for @lishogiHasBeenUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi has been updated! Sorry for the inconvenience.'**
+  String get lishogiHasBeenUpdated;
+
+  /// No description provided for @makeASealedMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a move, that will be played after the game is resumed'**
+  String get makeASealedMove;
+
+  /// No description provided for @waitingForASealedMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the opponent to make a sealed move'**
+  String get waitingForASealedMove;
 
   /// No description provided for @accept.
   ///
@@ -7726,7 +5974,7 @@ abstract class AppLocalizations {
   /// No description provided for @eventInProgress.
   ///
   /// In en, this message translates to:
-  /// **'Playing now'**
+  /// **'Playing right now'**
   String get eventInProgress;
 
   /// No description provided for @finished.
@@ -7734,6 +5982,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finished'**
   String get finished;
+
+  /// No description provided for @finishesX.
+  ///
+  /// In en, this message translates to:
+  /// **'finishes {param}'**
+  String finishesX(String param);
 
   /// No description provided for @abortGame.
   ///
@@ -7747,29 +6001,101 @@ abstract class AppLocalizations {
   /// **'Game aborted'**
   String get gameAborted;
 
+  /// No description provided for @rules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get rules;
+
   /// No description provided for @standard.
   ///
   /// In en, this message translates to:
   /// **'Standard'**
   String get standard;
 
-  /// No description provided for @customPosition.
+  /// No description provided for @minishogi.
   ///
   /// In en, this message translates to:
-  /// **'Custom position'**
-  String get customPosition;
+  /// **'Minishogi'**
+  String get minishogi;
+
+  /// No description provided for @chushogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Chushogi'**
+  String get chushogi;
+
+  /// No description provided for @annanshogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Annanshogi'**
+  String get annanshogi;
+
+  /// No description provided for @kyotoshogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Kyotoshogi'**
+  String get kyotoshogi;
+
+  /// No description provided for @checkshogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkshogi'**
+  String get checkshogi;
+
+  /// No description provided for @dobutsu.
+  ///
+  /// In en, this message translates to:
+  /// **'Dobutsu'**
+  String get dobutsu;
+
+  /// No description provided for @standardDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard rules of shogi'**
+  String get standardDescription;
+
+  /// No description provided for @minishogiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Same rules as standard shogi, but played on a smaller 5x5 board'**
+  String get minishogiDescription;
+
+  /// No description provided for @chushogiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The most popular historical variant of shogi played on a 12x12 board'**
+  String get chushogiDescription;
+
+  /// No description provided for @kyotoshogiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Modern variant of shogi with alternating unique promotions on a 5x5 board'**
+  String get kyotoshogiDescription;
+
+  /// No description provided for @annanshogiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant similar to standard shogi, where pieces move like friendly pieces behind them'**
+  String get annanshogiDescription;
+
+  /// No description provided for @checkshogiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Just like standard shogi, but first to check opponent\'s king wins'**
+  String get checkshogiDescription;
+
+  /// No description provided for @dobutsuDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A beginner-friendly shogi variant on a very small board'**
+  String get dobutsuDescription;
 
   /// No description provided for @unlimited.
   ///
   /// In en, this message translates to:
   /// **'Unlimited'**
   String get unlimited;
-
-  /// No description provided for @unlimitedDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Take all the time you need'**
-  String get unlimitedDescription;
 
   /// No description provided for @mode.
   ///
@@ -7801,12 +6127,6 @@ abstract class AppLocalizations {
   /// **'Rated'**
   String get ratedTournament;
 
-  /// No description provided for @thisGameIsRated.
-  ///
-  /// In en, this message translates to:
-  /// **'This game is rated'**
-  String get thisGameIsRated;
-
   /// No description provided for @rematch.
   ///
   /// In en, this message translates to:
@@ -7837,12 +6157,6 @@ abstract class AppLocalizations {
   /// **'Rematch offer declined'**
   String get rematchOfferDeclined;
 
-  /// No description provided for @cancelRematchOffer.
-  ///
-  /// In en, this message translates to:
-  /// **'Cancel rematch offer'**
-  String get cancelRematchOffer;
-
   /// No description provided for @viewRematch.
   ///
   /// In en, this message translates to:
@@ -7867,6 +6181,18 @@ abstract class AppLocalizations {
   /// **'Inbox'**
   String get inbox;
 
+  /// No description provided for @streamerManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Streamer manager'**
+  String get streamerManager;
+
+  /// No description provided for @coachManager.
+  ///
+  /// In en, this message translates to:
+  /// **'Coach manager'**
+  String get coachManager;
+
   /// No description provided for @chatRoom.
   ///
   /// In en, this message translates to:
@@ -7885,16 +6211,10 @@ abstract class AppLocalizations {
   /// **'You have been timed out.'**
   String get youHaveBeenTimedOut;
 
-  /// No description provided for @spectatorRoom.
-  ///
-  /// In en, this message translates to:
-  /// **'Spectator room'**
-  String get spectatorRoom;
-
   /// No description provided for @composeMessage.
   ///
   /// In en, this message translates to:
-  /// **'Message'**
+  /// **'Compose message'**
   String get composeMessage;
 
   /// No description provided for @subject.
@@ -7915,11 +6235,23 @@ abstract class AppLocalizations {
   /// **'Increment in seconds'**
   String get incrementInSeconds;
 
-  /// No description provided for @freeOnlineChess.
+  /// No description provided for @byoyomiInSeconds.
   ///
   /// In en, this message translates to:
-  /// **'Free Online Chess'**
-  String get freeOnlineChess;
+  /// **'Byoyomi in seconds'**
+  String get byoyomiInSeconds;
+
+  /// No description provided for @numberOfPeriods.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of periods'**
+  String get numberOfPeriods;
+
+  /// No description provided for @freeOnlineShogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Free Online Shogi'**
+  String get freeOnlineShogi;
 
   /// No description provided for @exportGames.
   ///
@@ -7927,29 +6259,23 @@ abstract class AppLocalizations {
   /// **'Export games'**
   String get exportGames;
 
-  /// No description provided for @ratingFilter.
+  /// No description provided for @export.
   ///
   /// In en, this message translates to:
-  /// **'Rating filter'**
-  String get ratingFilter;
+  /// **'Export'**
+  String get export;
+
+  /// No description provided for @ratingRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating range'**
+  String get ratingRange;
 
   /// No description provided for @thisAccountViolatedTos.
   ///
   /// In en, this message translates to:
-  /// **'The Lichess Terms of Service were violated on this account'**
+  /// **'This account violated the Lishogi Terms of Service'**
   String get thisAccountViolatedTos;
-
-  /// No description provided for @openingExplorerAndTablebase.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening explorer & tablebase'**
-  String get openingExplorerAndTablebase;
-
-  /// No description provided for @takeback.
-  ///
-  /// In en, this message translates to:
-  /// **'Takeback'**
-  String get takeback;
 
   /// No description provided for @proposeATakeback.
   ///
@@ -7957,59 +6283,29 @@ abstract class AppLocalizations {
   /// **'Propose a takeback'**
   String get proposeATakeback;
 
-  /// No description provided for @whiteProposesTakeback.
-  ///
-  /// In en, this message translates to:
-  /// **'White proposes takeback'**
-  String get whiteProposesTakeback;
-
-  /// No description provided for @blackProposesTakeback.
-  ///
-  /// In en, this message translates to:
-  /// **'Black proposes takeback'**
-  String get blackProposesTakeback;
-
   /// No description provided for @takebackPropositionSent.
   ///
   /// In en, this message translates to:
   /// **'Takeback sent'**
   String get takebackPropositionSent;
 
-  /// No description provided for @whiteDeclinesTakeback.
+  /// No description provided for @takebackPropositionDeclined.
   ///
   /// In en, this message translates to:
-  /// **'White declines takeback'**
-  String get whiteDeclinesTakeback;
+  /// **'Takeback declined'**
+  String get takebackPropositionDeclined;
 
-  /// No description provided for @blackDeclinesTakeback.
+  /// No description provided for @takebackPropositionAccepted.
   ///
   /// In en, this message translates to:
-  /// **'Black declines takeback'**
-  String get blackDeclinesTakeback;
+  /// **'Takeback accepted'**
+  String get takebackPropositionAccepted;
 
-  /// No description provided for @whiteAcceptsTakeback.
+  /// No description provided for @takebackPropositionCanceled.
   ///
   /// In en, this message translates to:
-  /// **'White accepts takeback'**
-  String get whiteAcceptsTakeback;
-
-  /// No description provided for @blackAcceptsTakeback.
-  ///
-  /// In en, this message translates to:
-  /// **'Black accepts takeback'**
-  String get blackAcceptsTakeback;
-
-  /// No description provided for @whiteCancelsTakeback.
-  ///
-  /// In en, this message translates to:
-  /// **'White cancels takeback'**
-  String get whiteCancelsTakeback;
-
-  /// No description provided for @blackCancelsTakeback.
-  ///
-  /// In en, this message translates to:
-  /// **'Black cancels takeback'**
-  String get blackCancelsTakeback;
+  /// **'Takeback cancelled'**
+  String get takebackPropositionCanceled;
 
   /// No description provided for @yourOpponentProposesATakeback.
   ///
@@ -8029,11 +6325,23 @@ abstract class AppLocalizations {
   /// **'Tournament'**
   String get tournament;
 
+  /// No description provided for @tournamentLeaderboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament leaderboard'**
+  String get tournamentLeaderboard;
+
   /// No description provided for @tournaments.
   ///
   /// In en, this message translates to:
   /// **'Tournaments'**
   String get tournaments;
+
+  /// No description provided for @myTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'My tournaments'**
+  String get myTournaments;
 
   /// No description provided for @tournamentPoints.
   ///
@@ -8053,12 +6361,6 @@ abstract class AppLocalizations {
   /// **'Back to tournament'**
   String get backToTournament;
 
-  /// No description provided for @noDrawBeforeSwissLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'You cannot draw before 30 moves are played in a Swiss tournament.'**
-  String get noDrawBeforeSwissLimit;
-
   /// No description provided for @thematic.
   ///
   /// In en, this message translates to:
@@ -8070,12 +6372,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your {param} rating is provisional'**
   String yourPerfRatingIsProvisional(String param);
-
-  /// No description provided for @cannotFilterByUnstableRating.
-  ///
-  /// In en, this message translates to:
-  /// **'It is not possible to filter by rating because your rating is not stable.\nPlaying rated games will increase stability.'**
-  String get cannotFilterByUnstableRating;
 
   /// No description provided for @yourPerfRatingIsTooHigh.
   ///
@@ -8104,7 +6400,7 @@ abstract class AppLocalizations {
   /// No description provided for @ratedLessThanInPerf.
   ///
   /// In en, this message translates to:
-  /// **'Rated ≤ {param1} in {param2} for the last week'**
+  /// **'Rated ≤ {param1} in {param2} this week'**
   String ratedLessThanInPerf(String param1, String param2);
 
   /// No description provided for @mustBeInTeam.
@@ -8128,8 +6424,20 @@ abstract class AppLocalizations {
   /// No description provided for @siteDescription.
   ///
   /// In en, this message translates to:
-  /// **'Free online chess server. Play chess in a clean interface. No registration, no ads, no plugin required. Play chess with the computer, friends or random opponents.'**
+  /// **'Free online shogi server. Play shogi in a clean interface. No registration, no ads, no plugin required. Play shogi with the computer, friends or random opponents.'**
   String get siteDescription;
+
+  /// No description provided for @shogiDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shogi, also known as \"将棋\" in Japanese, is a two-player strategy board game that has been played in Japan for centuries. It is often referred to as \"Japanese chess\" due to its similarities to the Western game of chess, but has unique features that make it a distinct game in its own right.'**
+  String get shogiDescription;
+
+  /// No description provided for @learnShogiHereX.
+  ///
+  /// In en, this message translates to:
+  /// **'If you are not familiar with the rules of shogi, check out - {param}.'**
+  String learnShogiHereX(String param);
 
   /// No description provided for @xJoinedTeamY.
   ///
@@ -8142,12 +6450,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{param1} created team {param2}'**
   String xCreatedTeamY(String param1, String param2);
-
-  /// No description provided for @startedStreaming.
-  ///
-  /// In en, this message translates to:
-  /// **'started streaming'**
-  String get startedStreaming;
 
   /// No description provided for @xStartedStreaming.
   ///
@@ -8197,53 +6499,41 @@ abstract class AppLocalizations {
   /// **'Leaderboard'**
   String get leaderboard;
 
-  /// No description provided for @positionAsImage.
+  /// No description provided for @leaderboards.
   ///
   /// In en, this message translates to:
-  /// **'Position as image'**
-  String get positionAsImage;
+  /// **'Leaderboards'**
+  String get leaderboards;
 
-  /// No description provided for @gameAsGIF.
+  /// No description provided for @bestPlayersInVariousCategories.
   ///
   /// In en, this message translates to:
-  /// **'Game as GIF'**
-  String get gameAsGIF;
+  /// **'Best players in various categories'**
+  String get bestPlayersInVariousCategories;
 
-  /// No description provided for @playerNames.
+  /// No description provided for @topXPlayersInY.
   ///
   /// In en, this message translates to:
-  /// **'Player names'**
-  String get playerNames;
+  /// **'Top {param1} best players in {param2}, sorted by rating'**
+  String topXPlayersInY(String param1, String param2);
 
-  /// No description provided for @moveAnnotations.
+  /// No description provided for @pasteTheKifCsaStringHere.
   ///
   /// In en, this message translates to:
-  /// **'Move annotations'**
-  String get moveAnnotations;
+  /// **'Paste the KIF or CSA text here'**
+  String get pasteTheKifCsaStringHere;
 
-  /// No description provided for @pasteTheFenStringHere.
+  /// No description provided for @orUploadKifCsaFile.
   ///
   /// In en, this message translates to:
-  /// **'Paste the FEN text here'**
-  String get pasteTheFenStringHere;
+  /// **'Or upload a KIF/CSA file'**
+  String get orUploadKifCsaFile;
 
-  /// No description provided for @pasteThePgnStringHere.
+  /// No description provided for @fromPosition.
   ///
   /// In en, this message translates to:
-  /// **'Paste the PGN text here'**
-  String get pasteThePgnStringHere;
-
-  /// No description provided for @orUploadPgnFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Or upload a PGN file'**
-  String get orUploadPgnFile;
-
-  /// No description provided for @selectImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Select image'**
-  String get selectImage;
+  /// **'From position'**
+  String get fromPosition;
 
   /// No description provided for @continueFromHere.
   ///
@@ -8263,23 +6553,35 @@ abstract class AppLocalizations {
   /// **'Import game'**
   String get importGame;
 
-  /// No description provided for @importGameExplanation.
+  /// No description provided for @importCategory.
   ///
   /// In en, this message translates to:
-  /// **'Paste a game PGN to get a browsable replay, computer analysis, game chat, and a shareable link.'**
-  String get importGameExplanation;
+  /// **'Import'**
+  String get importCategory;
 
-  /// No description provided for @importGameDataPrivacyWarning.
+  /// No description provided for @importedGame.
   ///
   /// In en, this message translates to:
-  /// **'This PGN can be accessed by the public. To import a game privately, use a study.'**
-  String get importGameDataPrivacyWarning;
+  /// **'Game was imported.'**
+  String get importedGame;
 
-  /// No description provided for @thisIsAChessCaptcha.
+  /// No description provided for @importedByX.
   ///
   /// In en, this message translates to:
-  /// **'This is a chess CAPTCHA.'**
-  String get thisIsAChessCaptcha;
+  /// **'Imported by {param}'**
+  String importedByX(String param);
+
+  /// No description provided for @importGameKifCsaExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Paste a game KIF or CSA to get a browsable replay, computer analysis, game chat and shareable URL.'**
+  String get importGameKifCsaExplanation;
+
+  /// No description provided for @thisIsAShogiCaptcha.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a shogi CAPTCHA.'**
+  String get thisIsAShogiCaptcha;
 
   /// No description provided for @clickOnTheBoardToMakeYourMove.
   ///
@@ -8290,7 +6592,7 @@ abstract class AppLocalizations {
   /// No description provided for @captcha_fail.
   ///
   /// In en, this message translates to:
-  /// **'Please solve the chess captcha.'**
+  /// **'Please solve the shogi captcha.'**
   String get captcha_fail;
 
   /// No description provided for @notACheckmate.
@@ -8299,17 +6601,11 @@ abstract class AppLocalizations {
   /// **'Not a checkmate'**
   String get notACheckmate;
 
-  /// No description provided for @whiteCheckmatesInOneMove.
+  /// No description provided for @xCheckmatesInOneMove.
   ///
   /// In en, this message translates to:
-  /// **'White to checkmate in one move'**
-  String get whiteCheckmatesInOneMove;
-
-  /// No description provided for @blackCheckmatesInOneMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Black to checkmate in one move'**
-  String get blackCheckmatesInOneMove;
+  /// **'{param} to checkmate in one move'**
+  String xCheckmatesInOneMove(String param);
 
   /// No description provided for @retry.
   ///
@@ -8323,17 +6619,11 @@ abstract class AppLocalizations {
   /// **'Reconnecting'**
   String get reconnecting;
 
-  /// No description provided for @noNetwork.
+  /// No description provided for @noFriendsOnline.
   ///
   /// In en, this message translates to:
-  /// **'Offline'**
-  String get noNetwork;
-
-  /// No description provided for @friendsOnlineAndPlaying.
-  ///
-  /// In en, this message translates to:
-  /// **'Friends online: {param1}\nFriends playing: {param2}'**
-  String friendsOnlineAndPlaying(String param1, String param2);
+  /// **'No friends online'**
+  String get noFriendsOnline;
 
   /// No description provided for @favoriteOpponents.
   ///
@@ -8353,23 +6643,29 @@ abstract class AppLocalizations {
   /// **'Following'**
   String get following;
 
+  /// No description provided for @followingList.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get followingList;
+
+  /// No description provided for @followers.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers'**
+  String get followers;
+
+  /// No description provided for @allYouFollow.
+  ///
+  /// In en, this message translates to:
+  /// **'All players you follow'**
+  String get allYouFollow;
+
   /// No description provided for @unfollow.
   ///
   /// In en, this message translates to:
   /// **'Unfollow'**
   String get unfollow;
-
-  /// No description provided for @followX.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow {param}'**
-  String followX(String param);
-
-  /// No description provided for @unfollowX.
-  ///
-  /// In en, this message translates to:
-  /// **'Unfollow {param}'**
-  String unfollowX(String param);
 
   /// No description provided for @block.
   ///
@@ -8389,17 +6685,35 @@ abstract class AppLocalizations {
   /// **'Unblock'**
   String get unblock;
 
+  /// No description provided for @thanksForReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for the report'**
+  String get thanksForReport;
+
+  /// No description provided for @reportedSomeoneBanned.
+  ///
+  /// In en, this message translates to:
+  /// **'Someone you reported was banned'**
+  String get reportedSomeoneBanned;
+
+  /// No description provided for @moderatorsReportReview.
+  ///
+  /// In en, this message translates to:
+  /// **'The moderators will review it very soon, and take appropriate action.'**
+  String get moderatorsReportReview;
+
+  /// No description provided for @blockSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'In the meantime, you can block this user:'**
+  String get blockSuggestions;
+
   /// No description provided for @xStartedFollowingY.
   ///
   /// In en, this message translates to:
   /// **'{param1} started following {param2}'**
   String xStartedFollowingY(String param1, String param2);
-
-  /// No description provided for @less.
-  ///
-  /// In en, this message translates to:
-  /// **'Less'**
-  String get less;
 
   /// No description provided for @more.
   ///
@@ -8419,6 +6733,24 @@ abstract class AppLocalizations {
   /// **'Active {param}'**
   String lastSeenActive(String param);
 
+  /// No description provided for @challengeToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge to a game'**
+  String get challengeToPlay;
+
+  /// No description provided for @viewChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'View challenge'**
+  String get viewChallenge;
+
+  /// No description provided for @noChallenges.
+  ///
+  /// In en, this message translates to:
+  /// **'No challenges'**
+  String get noChallenges;
+
   /// No description provided for @player.
   ///
   /// In en, this message translates to:
@@ -8436,12 +6768,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Graph'**
   String get graph;
-
-  /// No description provided for @required.
-  ///
-  /// In en, this message translates to:
-  /// **'Required.'**
-  String get required;
 
   /// No description provided for @openTournaments.
   ///
@@ -8461,11 +6787,11 @@ abstract class AppLocalizations {
   /// **'Winner'**
   String get winner;
 
-  /// No description provided for @standings.
+  /// No description provided for @standing.
   ///
   /// In en, this message translates to:
-  /// **'Standings'**
-  String get standings;
+  /// **'Standing'**
+  String get standing;
 
   /// No description provided for @createANewTournament.
   ///
@@ -8503,11 +6829,11 @@ abstract class AppLocalizations {
   /// **'Anything even slightly inappropriate could get your account closed.'**
   String get inappropriateNameWarning;
 
-  /// No description provided for @emptyTournamentName.
+  /// No description provided for @emptyTournamentAnimalName.
   ///
   /// In en, this message translates to:
-  /// **'Leave empty to name the tournament after a notable chess player.'**
-  String get emptyTournamentName;
+  /// **'Leave empty to name the tournament after a random animal.'**
+  String get emptyTournamentAnimalName;
 
   /// No description provided for @makePrivateTournament.
   ///
@@ -8520,6 +6846,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Join'**
   String get join;
+
+  /// No description provided for @askToJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask to join'**
+  String get askToJoin;
+
+  /// No description provided for @waitingForApproval.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get waitingForApproval;
+
+  /// No description provided for @pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get pause;
+
+  /// No description provided for @denied.
+  ///
+  /// In en, this message translates to:
+  /// **'Denied'**
+  String get denied;
 
   /// No description provided for @withdraw.
   ///
@@ -8545,11 +6895,11 @@ abstract class AppLocalizations {
   /// **'Losses'**
   String get losses;
 
-  /// No description provided for @startingIn.
+  /// No description provided for @tournamentPairingsAreNowClosed.
   ///
   /// In en, this message translates to:
-  /// **'Starting in'**
-  String get startingIn;
+  /// **'The tournament pairings are now closed.'**
+  String get tournamentPairingsAreNowClosed;
 
   /// No description provided for @standByX.
   ///
@@ -8557,23 +6907,11 @@ abstract class AppLocalizations {
   /// **'Stand by {param}, pairing players, get ready!'**
   String standByX(String param);
 
-  /// No description provided for @pause.
+  /// No description provided for @waitingForPlayersToPair.
   ///
   /// In en, this message translates to:
-  /// **'Pause'**
-  String get pause;
-
-  /// No description provided for @resume.
-  ///
-  /// In en, this message translates to:
-  /// **'Resume'**
-  String get resume;
-
-  /// No description provided for @stop.
-  ///
-  /// In en, this message translates to:
-  /// **'Stop'**
-  String get stop;
+  /// **'Waiting for more players to start pairing...'**
+  String get waitingForPlayersToPair;
 
   /// No description provided for @youArePlaying.
   ///
@@ -8586,6 +6924,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Win rate'**
   String get winRate;
+
+  /// No description provided for @berserkRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Berserk rate'**
+  String get berserkRate;
 
   /// No description provided for @performance.
   ///
@@ -8605,23 +6949,11 @@ abstract class AppLocalizations {
   /// **'Moves played'**
   String get movesPlayed;
 
-  /// No description provided for @whiteWins.
+  /// No description provided for @xWins.
   ///
   /// In en, this message translates to:
-  /// **'White wins'**
-  String get whiteWins;
-
-  /// No description provided for @blackWins.
-  ///
-  /// In en, this message translates to:
-  /// **'Black wins'**
-  String get blackWins;
-
-  /// No description provided for @drawRate.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw rate'**
-  String get drawRate;
+  /// **'{param} wins'**
+  String xWins(String param);
 
   /// No description provided for @draws.
   ///
@@ -8641,35 +6973,23 @@ abstract class AppLocalizations {
   /// **'Board editor'**
   String get boardEditor;
 
-  /// No description provided for @setTheBoard.
+  /// No description provided for @editorDescription.
   ///
   /// In en, this message translates to:
-  /// **'Set the board'**
-  String get setTheBoard;
+  /// **'Load shogi positions or create your own shogi position on a shogi board editor'**
+  String get editorDescription;
 
-  /// No description provided for @popularOpenings.
+  /// No description provided for @handicaps.
   ///
   /// In en, this message translates to:
-  /// **'Popular openings'**
-  String get popularOpenings;
+  /// **'Handicaps'**
+  String get handicaps;
 
-  /// No description provided for @endgamePositions.
+  /// No description provided for @handicap.
   ///
   /// In en, this message translates to:
-  /// **'Endgame positions'**
-  String get endgamePositions;
-
-  /// No description provided for @chess960StartPosition.
-  ///
-  /// In en, this message translates to:
-  /// **'Chess960 start position: {param}'**
-  String chess960StartPosition(String param);
-
-  /// No description provided for @randomChess960Position.
-  ///
-  /// In en, this message translates to:
-  /// **'Random Chess960 position'**
-  String get randomChess960Position;
+  /// **'Handicap'**
+  String get handicap;
 
   /// No description provided for @startPosition.
   ///
@@ -8683,11 +7003,11 @@ abstract class AppLocalizations {
   /// **'Clear board'**
   String get clearBoard;
 
-  /// No description provided for @loadPosition.
+  /// No description provided for @fillXHand.
   ///
   /// In en, this message translates to:
-  /// **'Load position'**
-  String get loadPosition;
+  /// **'Fill hand of {param}'**
+  String fillXHand(String param);
 
   /// No description provided for @isPrivate.
   ///
@@ -8701,23 +7021,11 @@ abstract class AppLocalizations {
   /// **'Report {param} to moderators'**
   String reportXToModerators(String param);
 
-  /// No description provided for @profileCompletion.
+  /// No description provided for @gameCompletionRate.
   ///
   /// In en, this message translates to:
-  /// **'Profile completion: {param}'**
-  String profileCompletion(String param);
-
-  /// No description provided for @xRating.
-  ///
-  /// In en, this message translates to:
-  /// **'{param} rating'**
-  String xRating(String param);
-
-  /// No description provided for @ifNoneLeaveEmpty.
-  ///
-  /// In en, this message translates to:
-  /// **'If none, leave empty'**
-  String get ifNoneLeaveEmpty;
+  /// **'Game completion rate: {param}'**
+  String gameCompletionRate(String param);
 
   /// No description provided for @profile.
   ///
@@ -8731,29 +7039,17 @@ abstract class AppLocalizations {
   /// **'Edit profile'**
   String get editProfile;
 
-  /// No description provided for @realName.
+  /// No description provided for @firstName.
   ///
   /// In en, this message translates to:
-  /// **'Real name'**
-  String get realName;
+  /// **'Given name'**
+  String get firstName;
 
-  /// No description provided for @setFlair.
+  /// No description provided for @lastName.
   ///
   /// In en, this message translates to:
-  /// **'Set your flair'**
-  String get setFlair;
-
-  /// No description provided for @flair.
-  ///
-  /// In en, this message translates to:
-  /// **'Flair'**
-  String get flair;
-
-  /// No description provided for @youCanHideFlair.
-  ///
-  /// In en, this message translates to:
-  /// **'There is a setting to hide all user flairs across the entire site.'**
-  String get youCanHideFlair;
+  /// **'Surname'**
+  String get lastName;
 
   /// No description provided for @biography.
   ///
@@ -8761,17 +7057,11 @@ abstract class AppLocalizations {
   /// **'Biography'**
   String get biography;
 
-  /// No description provided for @countryRegion.
+  /// No description provided for @country.
   ///
   /// In en, this message translates to:
-  /// **'Country or region'**
-  String get countryRegion;
-
-  /// No description provided for @thankYou.
-  ///
-  /// In en, this message translates to:
-  /// **'Thank you!'**
-  String get thankYou;
+  /// **'Country'**
+  String get country;
 
   /// No description provided for @socialMediaLinks.
   ///
@@ -8779,41 +7069,35 @@ abstract class AppLocalizations {
   /// **'Social media links'**
   String get socialMediaLinks;
 
-  /// No description provided for @oneUrlPerLine.
+  /// No description provided for @watchLishogiTV.
   ///
   /// In en, this message translates to:
-  /// **'One URL per line.'**
-  String get oneUrlPerLine;
+  /// **'Watch Lishogi TV'**
+  String get watchLishogiTV;
 
-  /// No description provided for @inlineNotation.
+  /// No description provided for @watchLishogiTVDescription.
   ///
   /// In en, this message translates to:
-  /// **'Inline notation'**
-  String get inlineNotation;
+  /// **'Sit back, relax, and watch the best Lishogi players compete on Lishogi TV'**
+  String get watchLishogiTVDescription;
 
-  /// No description provided for @makeAStudy.
+  /// No description provided for @previouslyOnLishogiTV.
   ///
   /// In en, this message translates to:
-  /// **'For safekeeping and sharing, consider making a study.'**
-  String get makeAStudy;
-
-  /// No description provided for @clearLocalData.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear local data'**
-  String get clearLocalData;
-
-  /// No description provided for @previouslyOnLichessTV.
-  ///
-  /// In en, this message translates to:
-  /// **'Previously on Lichess TV'**
-  String get previouslyOnLichessTV;
+  /// **'Previously on Lishogi TV'**
+  String get previouslyOnLishogiTV;
 
   /// No description provided for @onlinePlayers.
   ///
   /// In en, this message translates to:
   /// **'Online players'**
   String get onlinePlayers;
+
+  /// No description provided for @onlineBots.
+  ///
+  /// In en, this message translates to:
+  /// **'Online bots'**
+  String get onlineBots;
 
   /// No description provided for @activePlayers.
   ///
@@ -8827,11 +7111,41 @@ abstract class AppLocalizations {
   /// **'Beware, the game is rated but has no clock!'**
   String get bewareTheGameIsRatedButHasNoClock;
 
+  /// No description provided for @goodMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Good move'**
+  String get goodMove;
+
+  /// No description provided for @brilliantMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Brilliant move'**
+  String get brilliantMove;
+
+  /// No description provided for @bestMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Best move!'**
+  String get bestMove;
+
   /// No description provided for @success.
   ///
   /// In en, this message translates to:
   /// **'Success'**
   String get success;
+
+  /// No description provided for @thankYou.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you!'**
+  String get thankYou;
+
+  /// No description provided for @fromGameLink.
+  ///
+  /// In en, this message translates to:
+  /// **'From game {param}'**
+  String fromGameLink(String param);
 
   /// No description provided for @automaticallyProceedToNextGameAfterMoving.
   ///
@@ -8851,41 +7165,23 @@ abstract class AppLocalizations {
   /// **'Puzzles'**
   String get puzzles;
 
-  /// No description provided for @onlineBots.
+  /// No description provided for @reportPuzzle.
   ///
   /// In en, this message translates to:
-  /// **'Online bots'**
-  String get onlineBots;
+  /// **'Report puzzle'**
+  String get reportPuzzle;
 
-  /// No description provided for @aboutBotsOnLichess.
+  /// No description provided for @reportPuzzleReason.
   ///
   /// In en, this message translates to:
-  /// **'About bots on Lichess'**
-  String get aboutBotsOnLichess;
+  /// **'Why should the puzzle be removed?'**
+  String get reportPuzzleReason;
 
-  /// No description provided for @featuredBots.
+  /// No description provided for @tournamentWinners.
   ///
   /// In en, this message translates to:
-  /// **'Featured bots'**
-  String get featuredBots;
-
-  /// No description provided for @tryPlayingTheseInnovativeChessEngines.
-  ///
-  /// In en, this message translates to:
-  /// **'Try playing these innovative chess engines! They are our favourites.'**
-  String get tryPlayingTheseInnovativeChessEngines;
-
-  /// No description provided for @communityBots.
-  ///
-  /// In en, this message translates to:
-  /// **'Community bots'**
-  String get communityBots;
-
-  /// No description provided for @moreChessEnginesCreatedByTheLichessCommunity.
-  ///
-  /// In en, this message translates to:
-  /// **'More chess engines created by the Lichess community. They are hosted by their creators, and might not always be online.'**
-  String get moreChessEnginesCreatedByTheLichessCommunity;
+  /// **'Tournament winners'**
+  String get tournamentWinners;
 
   /// No description provided for @name.
   ///
@@ -8899,18 +7195,6 @@ abstract class AppLocalizations {
   /// **'Description'**
   String get description;
 
-  /// No description provided for @descPrivate.
-  ///
-  /// In en, this message translates to:
-  /// **'Private description'**
-  String get descPrivate;
-
-  /// No description provided for @descPrivateHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Text that only the team members will see. If set, replaces the public description for team members.'**
-  String get descPrivateHelp;
-
   /// No description provided for @no.
   ///
   /// In en, this message translates to:
@@ -8923,18 +7207,6 @@ abstract class AppLocalizations {
   /// **'Yes'**
   String get yes;
 
-  /// No description provided for @website.
-  ///
-  /// In en, this message translates to:
-  /// **'Website'**
-  String get website;
-
-  /// No description provided for @mobile.
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile'**
-  String get mobile;
-
   /// No description provided for @help.
   ///
   /// In en, this message translates to:
@@ -8946,6 +7218,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Create a new topic'**
   String get createANewTopic;
+
+  /// No description provided for @yourTeamBoards.
+  ///
+  /// In en, this message translates to:
+  /// **'Your team boards'**
+  String get yourTeamBoards;
 
   /// No description provided for @topics.
   ///
@@ -8965,12 +7243,6 @@ abstract class AppLocalizations {
   /// **'Last post'**
   String get lastPost;
 
-  /// No description provided for @views.
-  ///
-  /// In en, this message translates to:
-  /// **'Views'**
-  String get views;
-
   /// No description provided for @replies.
   ///
   /// In en, this message translates to:
@@ -8989,29 +7261,53 @@ abstract class AppLocalizations {
   /// **'Reply'**
   String get reply;
 
-  /// No description provided for @reopen.
-  ///
-  /// In en, this message translates to:
-  /// **'Reopen'**
-  String get reopen;
-
-  /// No description provided for @quote.
-  ///
-  /// In en, this message translates to:
-  /// **'Quote'**
-  String get quote;
-
-  /// No description provided for @postEdited.
-  ///
-  /// In en, this message translates to:
-  /// **'edited'**
-  String get postEdited;
-
   /// No description provided for @message.
   ///
   /// In en, this message translates to:
   /// **'Message'**
   String get message;
+
+  /// No description provided for @xIsTyping.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} is typing...'**
+  String xIsTyping(String param);
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Load more'**
+  String get loadMore;
+
+  /// No description provided for @thisConversationIsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This conversation is blocked.'**
+  String get thisConversationIsBlocked;
+
+  /// No description provided for @xDoesNotAcceptNewMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} doesn\'t accept new messages.'**
+  String xDoesNotAcceptNewMessages(String param);
+
+  /// No description provided for @messageTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The message is too long.'**
+  String get messageTooLong;
+
+  /// No description provided for @messageNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message was not sent.'**
+  String get messageNotSent;
+
+  /// No description provided for @tooManyMessagesNotSent.
+  ///
+  /// In en, this message translates to:
+  /// **'You are sending too many messages. Your message was not sent.'**
+  String get tooManyMessagesNotSent;
 
   /// No description provided for @createTheTopic.
   ///
@@ -9037,11 +7333,23 @@ abstract class AppLocalizations {
   /// **'Reason'**
   String get reason;
 
+  /// No description provided for @whatIsIheMatter.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the matter?'**
+  String get whatIsIheMatter;
+
   /// No description provided for @cheat.
   ///
   /// In en, this message translates to:
   /// **'Cheat'**
   String get cheat;
+
+  /// No description provided for @insult.
+  ///
+  /// In en, this message translates to:
+  /// **'Insult'**
+  String get insult;
 
   /// No description provided for @troll.
   ///
@@ -9055,23 +7363,17 @@ abstract class AppLocalizations {
   /// **'Other'**
   String get other;
 
-  /// No description provided for @reportCheatBoostHelp.
+  /// No description provided for @reportDescriptionHelp.
   ///
   /// In en, this message translates to:
-  /// **'Paste the link to the game(s) and explain what is wrong about this user\'s behaviour. Don\'t just say \"they cheat\", but tell us how you came to this conclusion.'**
-  String get reportCheatBoostHelp;
+  /// **'Paste the link to the game(s) and explain what is wrong about this user\'s behaviour. Don\'t just say \"they cheat\", but tell us how you came to this conclusion. Your report will be processed faster if written in English.'**
+  String get reportDescriptionHelp;
 
-  /// No description provided for @reportUsernameHelp.
+  /// No description provided for @error_provideOneCheatedGameLink.
   ///
   /// In en, this message translates to:
-  /// **'Explain why this username is offensive. Don\'t just say \"it\'s offensive/inappropriate,\" but tell us how you came to this conclusion, especially if the offense is obscure, not in English, in slang, or a historical/cultural reference.'**
-  String get reportUsernameHelp;
-
-  /// No description provided for @processReportFasterInEnglish.
-  ///
-  /// In en, this message translates to:
-  /// **'We can process your report faster if you write in English.'**
-  String get processReportFasterInEnglish;
+  /// **'Please provide at least one link to a cheated game.'**
+  String get error_provideOneCheatedGameLink;
 
   /// No description provided for @by.
   ///
@@ -9079,23 +7381,11 @@ abstract class AppLocalizations {
   /// **'by {param}'**
   String by(String param);
 
-  /// No description provided for @importedByX.
-  ///
-  /// In en, this message translates to:
-  /// **'Imported by {param}'**
-  String importedByX(String param);
-
   /// No description provided for @thisTopicIsNowClosed.
   ///
   /// In en, this message translates to:
   /// **'This topic is now closed.'**
   String get thisTopicIsNowClosed;
-
-  /// No description provided for @blog.
-  ///
-  /// In en, this message translates to:
-  /// **'Blog'**
-  String get blog;
 
   /// No description provided for @notes.
   ///
@@ -9139,30 +7429,6 @@ abstract class AppLocalizations {
   /// **'Invalid authentication code'**
   String get invalidAuthenticationCode;
 
-  /// No description provided for @clearField.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear field'**
-  String get clearField;
-
-  /// No description provided for @orSeparator.
-  ///
-  /// In en, this message translates to:
-  /// **'Or'**
-  String get orSeparator;
-
-  /// No description provided for @logInByEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'Log in by email'**
-  String get logInByEmail;
-
-  /// No description provided for @emailLoginInstructions.
-  ///
-  /// In en, this message translates to:
-  /// **'We will send you an email containing a link to log you in.'**
-  String get emailLoginInstructions;
-
   /// No description provided for @emailMeALink.
   ///
   /// In en, this message translates to:
@@ -9187,18 +7453,6 @@ abstract class AppLocalizations {
   /// **'New password (again)'**
   String get newPasswordAgain;
 
-  /// No description provided for @newPasswordsDontMatch.
-  ///
-  /// In en, this message translates to:
-  /// **'The new passwords don\'t match'**
-  String get newPasswordsDontMatch;
-
-  /// No description provided for @newPasswordStrength.
-  ///
-  /// In en, this message translates to:
-  /// **'Password strength'**
-  String get newPasswordStrength;
-
   /// No description provided for @clockInitialTime.
   ///
   /// In en, this message translates to:
@@ -9211,17 +7465,17 @@ abstract class AppLocalizations {
   /// **'Clock increment'**
   String get clockIncrement;
 
+  /// No description provided for @clockByoyomi.
+  ///
+  /// In en, this message translates to:
+  /// **'Clock byoyomi'**
+  String get clockByoyomi;
+
   /// No description provided for @privacy.
   ///
   /// In en, this message translates to:
   /// **'Privacy'**
   String get privacy;
-
-  /// No description provided for @privacyPolicy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy policy'**
-  String get privacyPolicy;
 
   /// No description provided for @letOtherPlayersFollowYou.
   ///
@@ -9271,6 +7525,12 @@ abstract class AppLocalizations {
   /// **'Slow'**
   String get slow;
 
+  /// No description provided for @compact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get compact;
+
   /// No description provided for @insideTheBoard.
   ///
   /// In en, this message translates to:
@@ -9283,11 +7543,11 @@ abstract class AppLocalizations {
   /// **'Outside the board'**
   String get outsideTheBoard;
 
-  /// No description provided for @allSquaresOfTheBoard.
+  /// No description provided for @edgeOfTheBoard.
   ///
   /// In en, this message translates to:
-  /// **'All squares'**
-  String get allSquaresOfTheBoard;
+  /// **'Edge of the board'**
+  String get edgeOfTheBoard;
 
   /// No description provided for @onSlowGames.
   ///
@@ -9307,18 +7567,6 @@ abstract class AppLocalizations {
   /// **'Never'**
   String get never;
 
-  /// No description provided for @defeatOnly.
-  ///
-  /// In en, this message translates to:
-  /// **'Defeat only'**
-  String get defeatOnly;
-
-  /// No description provided for @drawAndDefeat.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw and defeat'**
-  String get drawAndDefeat;
-
   /// No description provided for @xCompetesInY.
   ///
   /// In en, this message translates to:
@@ -9331,11 +7579,29 @@ abstract class AppLocalizations {
   /// **'Victory'**
   String get victory;
 
+  /// No description provided for @youWon.
+  ///
+  /// In en, this message translates to:
+  /// **'You won'**
+  String get youWon;
+
   /// No description provided for @defeat.
   ///
   /// In en, this message translates to:
   /// **'Defeat'**
   String get defeat;
+
+  /// No description provided for @youLost.
+  ///
+  /// In en, this message translates to:
+  /// **'You lost'**
+  String get youLost;
+
+  /// No description provided for @xVsY.
+  ///
+  /// In en, this message translates to:
+  /// **'{param1} vs {param2}'**
+  String xVsY(String param1, String param2);
 
   /// No description provided for @victoryVsYInZ.
   ///
@@ -9367,6 +7633,12 @@ abstract class AppLocalizations {
   /// **'Starting:'**
   String get starting;
 
+  /// No description provided for @ending.
+  ///
+  /// In en, this message translates to:
+  /// **'Ending:'**
+  String get ending;
+
   /// No description provided for @allInformationIsPublicAndOptional.
   ///
   /// In en, this message translates to:
@@ -9376,7 +7648,7 @@ abstract class AppLocalizations {
   /// No description provided for @biographyDescription.
   ///
   /// In en, this message translates to:
-  /// **'Talk about yourself, your interests, what you like in chess, your favourite openings, players, ...'**
+  /// **'Talk about yourself, your interests, what you like in shogi, your favourite openings, players, ...'**
   String get biographyDescription;
 
   /// No description provided for @listBlockedPlayers.
@@ -9390,6 +7662,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Human'**
   String get human;
+
+  /// No description provided for @bots.
+  ///
+  /// In en, this message translates to:
+  /// **'Bots'**
+  String get bots;
 
   /// No description provided for @computer.
   ///
@@ -9427,12 +7705,6 @@ abstract class AppLocalizations {
   /// **'Study'**
   String get studyMenu;
 
-  /// No description provided for @practice.
-  ///
-  /// In en, this message translates to:
-  /// **'Practice'**
-  String get practice;
-
   /// No description provided for @community.
   ///
   /// In en, this message translates to:
@@ -9451,11 +7723,17 @@ abstract class AppLocalizations {
   /// **'Increment'**
   String get increment;
 
-  /// No description provided for @error_unknown.
+  /// No description provided for @byoyomi.
   ///
   /// In en, this message translates to:
-  /// **'Invalid value'**
-  String get error_unknown;
+  /// **'Byoyomi'**
+  String get byoyomi;
+
+  /// No description provided for @periods.
+  ///
+  /// In en, this message translates to:
+  /// **'Periods'**
+  String get periods;
 
   /// No description provided for @error_required.
   ///
@@ -9478,7 +7756,7 @@ abstract class AppLocalizations {
   /// No description provided for @error_email_unique.
   ///
   /// In en, this message translates to:
-  /// **'Email address invalid or already taken'**
+  /// **'This email address is already taken'**
   String get error_email_unique;
 
   /// No description provided for @error_email_different.
@@ -9487,47 +7765,11 @@ abstract class AppLocalizations {
   /// **'This is already your email address'**
   String get error_email_different;
 
-  /// No description provided for @error_minLength.
-  ///
-  /// In en, this message translates to:
-  /// **'Must be at least {param} characters long'**
-  String error_minLength(String param);
-
-  /// No description provided for @error_maxLength.
-  ///
-  /// In en, this message translates to:
-  /// **'Must be at most {param} characters long'**
-  String error_maxLength(String param);
-
-  /// No description provided for @error_min.
-  ///
-  /// In en, this message translates to:
-  /// **'Must be at least {param}'**
-  String error_min(String param);
-
-  /// No description provided for @error_max.
-  ///
-  /// In en, this message translates to:
-  /// **'Must be at most {param}'**
-  String error_max(String param);
-
   /// No description provided for @ifRatingIsPlusMinusX.
   ///
   /// In en, this message translates to:
   /// **'If rating is ± {param}'**
   String ifRatingIsPlusMinusX(String param);
-
-  /// No description provided for @ifRegistered.
-  ///
-  /// In en, this message translates to:
-  /// **'If registered'**
-  String get ifRegistered;
-
-  /// No description provided for @onlyExistingConversations.
-  ///
-  /// In en, this message translates to:
-  /// **'Only existing conversations'**
-  String get onlyExistingConversations;
 
   /// No description provided for @onlyFriends.
   ///
@@ -9540,24 +7782,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Menu'**
   String get menu;
-
-  /// No description provided for @castling.
-  ///
-  /// In en, this message translates to:
-  /// **'Castling rights'**
-  String get castling;
-
-  /// No description provided for @whiteCastlingKingside.
-  ///
-  /// In en, this message translates to:
-  /// **'White O-O'**
-  String get whiteCastlingKingside;
-
-  /// No description provided for @blackCastlingKingside.
-  ///
-  /// In en, this message translates to:
-  /// **'Black O-O'**
-  String get blackCastlingKingside;
 
   /// No description provided for @tpTimeSpentPlaying.
   ///
@@ -9574,7 +7798,7 @@ abstract class AppLocalizations {
   /// No description provided for @tpTimeSpentOnTV.
   ///
   /// In en, this message translates to:
-  /// **'Time featured on TV: {param}'**
+  /// **'Time on TV: {param}'**
   String tpTimeSpentOnTV(String param);
 
   /// No description provided for @watch.
@@ -9583,23 +7807,11 @@ abstract class AppLocalizations {
   /// **'Watch'**
   String get watch;
 
-  /// No description provided for @videoLibrary.
-  ///
-  /// In en, this message translates to:
-  /// **'Video library'**
-  String get videoLibrary;
-
   /// No description provided for @streamersMenu.
   ///
   /// In en, this message translates to:
   /// **'Streamers'**
   String get streamersMenu;
-
-  /// No description provided for @mobileApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Mobile App'**
-  String get mobileApp;
 
   /// No description provided for @webmasters.
   ///
@@ -9607,23 +7819,17 @@ abstract class AppLocalizations {
   /// **'Webmasters'**
   String get webmasters;
 
-  /// No description provided for @about.
-  ///
-  /// In en, this message translates to:
-  /// **'About'**
-  String get about;
-
   /// No description provided for @aboutX.
   ///
   /// In en, this message translates to:
   /// **'About {param}'**
   String aboutX(String param);
 
-  /// No description provided for @xIsAFreeYLibreOpenSourceChessServer.
+  /// No description provided for @xIsAFreeYLibreOpenSourceShogiServer.
   ///
   /// In en, this message translates to:
-  /// **'{param1} is a free ({param2}), libre, no-ads, open source chess server.'**
-  String xIsAFreeYLibreOpenSourceChessServer(String param1, String param2);
+  /// **'{param1} is a free ({param2}), libre, no-ads, open source shogi server.'**
+  String xIsAFreeYLibreOpenSourceShogiServer(String param1, String param2);
 
   /// No description provided for @really.
   ///
@@ -9631,23 +7837,11 @@ abstract class AppLocalizations {
   /// **'really'**
   String get really;
 
-  /// No description provided for @lichessUpdates.
-  ///
-  /// In en, this message translates to:
-  /// **'Lichess feed'**
-  String get lichessUpdates;
-
   /// No description provided for @contribute.
   ///
   /// In en, this message translates to:
   /// **'Contribute'**
   String get contribute;
-
-  /// No description provided for @changelog.
-  ///
-  /// In en, this message translates to:
-  /// **'Changelog'**
-  String get changelog;
 
   /// No description provided for @termsOfService.
   ///
@@ -9655,29 +7849,35 @@ abstract class AppLocalizations {
   /// **'Terms of Service'**
   String get termsOfService;
 
-  /// No description provided for @titleVerification.
-  ///
-  /// In en, this message translates to:
-  /// **'Title verification'**
-  String get titleVerification;
-
   /// No description provided for @sourceCode.
   ///
   /// In en, this message translates to:
   /// **'Source Code'**
   String get sourceCode;
 
-  /// No description provided for @blockAds.
-  ///
-  /// In en, this message translates to:
-  /// **'Block ads'**
-  String get blockAds;
-
   /// No description provided for @simultaneousExhibitions.
   ///
   /// In en, this message translates to:
   /// **'Simultaneous exhibitions'**
   String get simultaneousExhibitions;
+
+  /// No description provided for @xSimul.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} simul'**
+  String xSimul(String param);
+
+  /// No description provided for @simulComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Simul complete'**
+  String get simulComplete;
+
+  /// No description provided for @backToSimul.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to simul'**
+  String get backToSimul;
 
   /// No description provided for @host.
   ///
@@ -9691,12 +7891,6 @@ abstract class AppLocalizations {
   /// **'Host colour: {param}'**
   String hostColorX(String param);
 
-  /// No description provided for @yourPendingSimuls.
-  ///
-  /// In en, this message translates to:
-  /// **'Your pending simuls'**
-  String get yourPendingSimuls;
-
   /// No description provided for @createdSimuls.
   ///
   /// In en, this message translates to:
@@ -9709,11 +7903,11 @@ abstract class AppLocalizations {
   /// **'Host a new simul'**
   String get hostANewSimul;
 
-  /// No description provided for @signUpToHostOrJoinASimul.
+  /// No description provided for @yourPendingSimuls.
   ///
   /// In en, this message translates to:
-  /// **'Register to join or host a simul'**
-  String get signUpToHostOrJoinASimul;
+  /// **'Your pending simuls'**
+  String get yourPendingSimuls;
 
   /// No description provided for @noSimulFound.
   ///
@@ -9754,7 +7948,7 @@ abstract class AppLocalizations {
   /// No description provided for @aboutSimulRules.
   ///
   /// In en, this message translates to:
-  /// **'When the simul starts, every player starts a game with the host. The simul ends when all games are complete.'**
+  /// **'When the simul starts, every player starts a game with the host, who starts as sente. The simul ends when all games are complete.'**
   String get aboutSimulRules;
 
   /// No description provided for @aboutSimulSettings.
@@ -9763,17 +7957,11 @@ abstract class AppLocalizations {
   /// **'Simuls are always casual. Rematches, takebacks and adding time are disabled.'**
   String get aboutSimulSettings;
 
-  /// No description provided for @create.
+  /// No description provided for @whenCreateSimul.
   ///
   /// In en, this message translates to:
-  /// **'Create'**
-  String get create;
-
-  /// No description provided for @creatingASimul.
-  ///
-  /// In en, this message translates to:
-  /// **'Creating a simul lets you play against multiple opponents at the same time.'**
-  String get creatingASimul;
+  /// **'When you create a Simul, you get to play several players at once.'**
+  String get whenCreateSimul;
 
   /// No description provided for @simulVariantsHint.
   ///
@@ -9790,56 +7978,74 @@ abstract class AppLocalizations {
   /// No description provided for @simulAddExtraTime.
   ///
   /// In en, this message translates to:
-  /// **'You may add extra initial time to your clock to help you cope with the simul.'**
+  /// **'You may add extra time to your clock to help you cope with the simul.'**
   String get simulAddExtraTime;
 
-  /// No description provided for @extraClockTimeForHost.
+  /// No description provided for @simulHostExtraTime.
   ///
   /// In en, this message translates to:
-  /// **'Extra clock time for the host:'**
-  String get extraClockTimeForHost;
+  /// **'Host extra clock time'**
+  String get simulHostExtraTime;
 
-  /// No description provided for @simulAddExtraTimePerPlayer.
+  /// No description provided for @numberOfByoyomiPeriods.
   ///
   /// In en, this message translates to:
-  /// **'Add initial time to your clock for each player joining the simul.'**
-  String get simulAddExtraTimePerPlayer;
+  /// **'Number of byoyomi periods'**
+  String get numberOfByoyomiPeriods;
 
-  /// No description provided for @simulHostExtraTimePerPlayer.
+  /// No description provided for @hostColorForEachGame.
   ///
   /// In en, this message translates to:
-  /// **'Host extra clock time per player'**
-  String get simulHostExtraTimePerPlayer;
+  /// **'Host colour for each game'**
+  String get hostColorForEachGame;
 
-  /// No description provided for @lichessTournaments.
+  /// No description provided for @onlyMembersOfTeam.
   ///
   /// In en, this message translates to:
-  /// **'Lichess tournaments'**
-  String get lichessTournaments;
+  /// **'Only members of team'**
+  String get onlyMembersOfTeam;
 
-  /// No description provided for @tournamentFAQ.
+  /// No description provided for @noRestriction.
   ///
   /// In en, this message translates to:
-  /// **'Arena tournament FAQ'**
-  String get tournamentFAQ;
+  /// **'No Restriction'**
+  String get noRestriction;
 
-  /// No description provided for @timeBeforeTournamentStarts.
+  /// No description provided for @estimatedStart.
   ///
   /// In en, this message translates to:
-  /// **'Time before tournament starts'**
-  String get timeBeforeTournamentStarts;
+  /// **'Estimated start time'**
+  String get estimatedStart;
+
+  /// No description provided for @simulDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Simul description'**
+  String get simulDescription;
+
+  /// No description provided for @anythingTellParticipants.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything you want to tell the participants?'**
+  String get anythingTellParticipants;
+
+  /// No description provided for @lishogiTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi tournaments'**
+  String get lishogiTournaments;
+
+  /// No description provided for @tournamentShields.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament shields'**
+  String get tournamentShields;
 
   /// No description provided for @averageCentipawnLoss.
   ///
   /// In en, this message translates to:
   /// **'Average centipawn loss'**
   String get averageCentipawnLoss;
-
-  /// No description provided for @accuracy.
-  ///
-  /// In en, this message translates to:
-  /// **'Accuracy'**
-  String get accuracy;
 
   /// No description provided for @keyboardShortcuts.
   ///
@@ -9859,89 +8065,17 @@ abstract class AppLocalizations {
   /// **'go to start/end'**
   String get keyGoToStartOrEnd;
 
-  /// No description provided for @keyGoToPreviousOrNextLine.
-  ///
-  /// In en, this message translates to:
-  /// **'go to previous/next line'**
-  String get keyGoToPreviousOrNextLine;
-
-  /// No description provided for @keyCycleSelectedVariation.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle selected variation'**
-  String get keyCycleSelectedVariation;
-
   /// No description provided for @keyShowOrHideComments.
   ///
   /// In en, this message translates to:
   /// **'show/hide comments'**
   String get keyShowOrHideComments;
 
-  /// No description provided for @keyShowOrHideCurrentVariation.
-  ///
-  /// In en, this message translates to:
-  /// **'show/hide current variation'**
-  String get keyShowOrHideCurrentVariation;
-
   /// No description provided for @keyEnterOrExitVariation.
   ///
   /// In en, this message translates to:
   /// **'enter/exit variation'**
   String get keyEnterOrExitVariation;
-
-  /// No description provided for @keyPreviousBranch.
-  ///
-  /// In en, this message translates to:
-  /// **'Previous branch'**
-  String get keyPreviousBranch;
-
-  /// No description provided for @keyNextBranch.
-  ///
-  /// In en, this message translates to:
-  /// **'Next branch'**
-  String get keyNextBranch;
-
-  /// No description provided for @toggleVariationArrows.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle variation arrows'**
-  String get toggleVariationArrows;
-
-  /// No description provided for @cyclePreviousOrNextVariation.
-  ///
-  /// In en, this message translates to:
-  /// **'Cycle previous/next variation'**
-  String get cyclePreviousOrNextVariation;
-
-  /// No description provided for @toggleGlyphAnnotations.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle move annotations'**
-  String get toggleGlyphAnnotations;
-
-  /// No description provided for @togglePositionAnnotations.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle position annotations'**
-  String get togglePositionAnnotations;
-
-  /// No description provided for @toggleObservationAnnotations.
-  ///
-  /// In en, this message translates to:
-  /// **'Toggle observation annotations'**
-  String get toggleObservationAnnotations;
-
-  /// No description provided for @variationArrowsInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Variation arrows let you navigate without using the move list.'**
-  String get variationArrowsInfo;
-
-  /// No description provided for @playSelectedMove.
-  ///
-  /// In en, this message translates to:
-  /// **'play selected move'**
-  String get playSelectedMove;
 
   /// No description provided for @newTournament.
   ///
@@ -9952,13 +8086,13 @@ abstract class AppLocalizations {
   /// No description provided for @tournamentHomeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Chess tournaments featuring various time controls and variants'**
+  /// **'Shogi tournaments featuring various time controls and variants'**
   String get tournamentHomeTitle;
 
   /// No description provided for @tournamentHomeDescription.
   ///
   /// In en, this message translates to:
-  /// **'Play fast-paced chess tournaments! Join an official scheduled tournament, or create your own. Bullet, Blitz, Classical, Chess960, King of the Hill, Threecheck, and more options available for endless chess fun.'**
+  /// **'Play fast-paced shogi tournaments! Join an official scheduled tournament, or create your own. Bullet, Blitz, Classical and more options available for endless shogi fun.'**
   String get tournamentHomeDescription;
 
   /// No description provided for @tournamentNotFound.
@@ -9985,11 +8119,11 @@ abstract class AppLocalizations {
   /// **'Return to tournaments homepage'**
   String get returnToTournamentsHomepage;
 
-  /// No description provided for @weeklyPerfTypeRatingDistribution.
+  /// No description provided for @monthlyPerfTypeRatingDistribution.
   ///
   /// In en, this message translates to:
-  /// **'Weekly {param} rating distribution'**
-  String weeklyPerfTypeRatingDistribution(String param);
+  /// **'Monthly {param} rating distribution'**
+  String monthlyPerfTypeRatingDistribution(String param);
 
   /// No description provided for @yourPerfTypeRatingIsRating.
   ///
@@ -10008,12 +8142,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{param1} is better than {param2} of {param3} players.'**
   String userIsBetterThanPercentOfPerfTypePlayers(String param1, String param2, String param3);
-
-  /// No description provided for @betterThanPercentPlayers.
-  ///
-  /// In en, this message translates to:
-  /// **'Better than {param1} of {param2} players'**
-  String betterThanPercentPlayers(String param1, String param2);
 
   /// No description provided for @youDoNotHaveAnEstablishedPerfTypeRating.
   ///
@@ -10051,71 +8179,35 @@ abstract class AppLocalizations {
   /// **'We\'ve sent you an email. Click the link in the email to activate your account.'**
   String get weHaveSentYouAnEmailClickTheLink;
 
+  /// No description provided for @ifYourEmailMatchesWeHaveSentYouALink.
+  ///
+  /// In en, this message translates to:
+  /// **'If your email address matches an eligible account, we\'ve sent you an email with a link.'**
+  String get ifYourEmailMatchesWeHaveSentYouALink;
+
   /// No description provided for @ifYouDoNotSeeTheEmailCheckOtherPlaces.
   ///
   /// In en, this message translates to:
   /// **'If you don\'t see the email, check other places it might be, like your junk, spam, social, or other folders.'**
   String get ifYouDoNotSeeTheEmailCheckOtherPlaces;
 
-  /// No description provided for @ifYouDoNotGetTheEmail.
-  ///
-  /// In en, this message translates to:
-  /// **'If you do not get the email within 5 minutes:'**
-  String get ifYouDoNotGetTheEmail;
-
-  /// No description provided for @checkAllEmailFolders.
-  ///
-  /// In en, this message translates to:
-  /// **'Check all junk, spam, and other folders'**
-  String get checkAllEmailFolders;
-
-  /// No description provided for @verifyYourAddress.
-  ///
-  /// In en, this message translates to:
-  /// **'Verify that {param} is your email address'**
-  String verifyYourAddress(String param);
-
-  /// No description provided for @weHaveSentYouAnEmailTo.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ve sent an email to {param}. Click the link in the email to reset your password.'**
-  String weHaveSentYouAnEmailTo(String param);
-
   /// No description provided for @byRegisteringYouAgreeToBeBoundByOur.
   ///
   /// In en, this message translates to:
-  /// **'By registering, you agree to the {param}.'**
+  /// **'By registering, you agree to be bound by our {param}.'**
   String byRegisteringYouAgreeToBeBoundByOur(String param);
 
-  /// No description provided for @readAboutOur.
+  /// No description provided for @networkLagBetweenYouAndLishogi.
   ///
   /// In en, this message translates to:
-  /// **'Read about our {param}.'**
-  String readAboutOur(String param);
+  /// **'Network lag between you and Lishogi'**
+  String get networkLagBetweenYouAndLishogi;
 
-  /// No description provided for @networkLagBetweenYouAndLichess.
+  /// No description provided for @timeToProcessAMoveOnLishogiServer.
   ///
   /// In en, this message translates to:
-  /// **'Network lag between you and Lichess'**
-  String get networkLagBetweenYouAndLichess;
-
-  /// No description provided for @timeToProcessAMoveOnLichessServer.
-  ///
-  /// In en, this message translates to:
-  /// **'Time to process a move on Lichess\'s server'**
-  String get timeToProcessAMoveOnLichessServer;
-
-  /// No description provided for @downloadAnnotated.
-  ///
-  /// In en, this message translates to:
-  /// **'Download annotated'**
-  String get downloadAnnotated;
-
-  /// No description provided for @downloadRaw.
-  ///
-  /// In en, this message translates to:
-  /// **'Download raw'**
-  String get downloadRaw;
+  /// **'Time to process a move on Lishogi\'s server'**
+  String get timeToProcessAMoveOnLishogiServer;
 
   /// No description provided for @downloadImported.
   ///
@@ -10123,53 +8215,17 @@ abstract class AppLocalizations {
   /// **'Download imported'**
   String get downloadImported;
 
-  /// No description provided for @downloadMyGames.
-  ///
-  /// In en, this message translates to:
-  /// **'Download my games'**
-  String get downloadMyGames;
-
-  /// No description provided for @downloadAllGames.
-  ///
-  /// In en, this message translates to:
-  /// **'Download all games'**
-  String get downloadAllGames;
-
-  /// No description provided for @downloadResults.
-  ///
-  /// In en, this message translates to:
-  /// **'Download results'**
-  String get downloadResults;
-
-  /// No description provided for @crosstable.
-  ///
-  /// In en, this message translates to:
-  /// **'Crosstable'**
-  String get crosstable;
-
   /// No description provided for @youCanAlsoScrollOverTheBoardToMoveInTheGame.
   ///
   /// In en, this message translates to:
-  /// **'Scroll over the board to move in the game.'**
+  /// **'You can also scroll over the board to move in the game.'**
   String get youCanAlsoScrollOverTheBoardToMoveInTheGame;
-
-  /// No description provided for @scrollOverComputerVariationsToPreviewThem.
-  ///
-  /// In en, this message translates to:
-  /// **'Scroll over computer variations to preview them.'**
-  String get scrollOverComputerVariationsToPreviewThem;
 
   /// No description provided for @analysisShapesHowTo.
   ///
   /// In en, this message translates to:
-  /// **'Press right-click (or shift+click) to draw circles and arrows on the board. For other colours, combine the following with right-click:'**
+  /// **'Press shift+click or right-click to draw circles and arrows on the board.'**
   String get analysisShapesHowTo;
-
-  /// No description provided for @primaryColorArrowsHowTo.
-  ///
-  /// In en, this message translates to:
-  /// **'Ctrl or shift = red; command, alt, or meta = blue; a key from each = yellow.'**
-  String get primaryColorArrowsHowTo;
 
   /// No description provided for @letOtherPlayersMessageYou.
   ///
@@ -10177,35 +8233,11 @@ abstract class AppLocalizations {
   /// **'Let other players message you'**
   String get letOtherPlayersMessageYou;
 
-  /// No description provided for @receiveForumNotifications.
-  ///
-  /// In en, this message translates to:
-  /// **'Receive notifications when mentioned in the forum'**
-  String get receiveForumNotifications;
-
   /// No description provided for @shareYourInsightsData.
   ///
   /// In en, this message translates to:
-  /// **'Share your chess insights data'**
+  /// **'Share your shogi insights data'**
   String get shareYourInsightsData;
-
-  /// No description provided for @withNobody.
-  ///
-  /// In en, this message translates to:
-  /// **'With nobody'**
-  String get withNobody;
-
-  /// No description provided for @withFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'With friends'**
-  String get withFriends;
-
-  /// No description provided for @withEverybody.
-  ///
-  /// In en, this message translates to:
-  /// **'With everybody'**
-  String get withEverybody;
 
   /// No description provided for @kidMode.
   ///
@@ -10213,29 +8245,17 @@ abstract class AppLocalizations {
   /// **'Kid mode'**
   String get kidMode;
 
-  /// No description provided for @kidModeIsEnabled.
-  ///
-  /// In en, this message translates to:
-  /// **'Kid mode is enabled.'**
-  String get kidModeIsEnabled;
-
   /// No description provided for @kidModeExplanation.
   ///
   /// In en, this message translates to:
   /// **'This is about safety. In kid mode, all site communications are disabled. Enable this for your children and school students, to protect them from other internet users.'**
   String get kidModeExplanation;
 
-  /// No description provided for @inKidModeTheLichessLogoGetsIconX.
+  /// No description provided for @inKidModeTheLishogiLogoGetsIconX.
   ///
   /// In en, this message translates to:
-  /// **'In kid mode, the Lichess logo gets a {param} icon, so you know your kids are safe.'**
-  String inKidModeTheLichessLogoGetsIconX(String param);
-
-  /// No description provided for @askYourChessTeacherAboutLiftingKidMode.
-  ///
-  /// In en, this message translates to:
-  /// **'Your account is managed. Ask your chess teacher about removing kid mode.'**
-  String get askYourChessTeacherAboutLiftingKidMode;
+  /// **'In kid mode, the Lishogi logo gets a {param} icon, so you know your kids are safe.'**
+  String inKidModeTheLishogiLogoGetsIconX(String param);
 
   /// No description provided for @enableKidMode.
   ///
@@ -10255,29 +8275,29 @@ abstract class AppLocalizations {
   /// **'Security'**
   String get security;
 
-  /// No description provided for @activeSessionsDescription.
+  /// No description provided for @alternativelyYouCanX.
   ///
   /// In en, this message translates to:
-  /// **'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to <a href=\'{param1}\'>check your recovery email address</a> and <a href=\'{param2}\'>change your password</a>.'**
-  String activeSessionsDescription(String param1, String param2);
-
-  /// No description provided for @sessions.
-  ///
-  /// In en, this message translates to:
-  /// **'Sessions'**
-  String get sessions;
+  /// **'Alternatively you can {param}.'**
+  String alternativelyYouCanX(String param);
 
   /// No description provided for @revokeAllSessions.
   ///
   /// In en, this message translates to:
-  /// **'revoke all sessions'**
+  /// **'revoke all sessions except the current one'**
   String get revokeAllSessions;
 
-  /// No description provided for @playChessEverywhere.
+  /// No description provided for @features.
   ///
   /// In en, this message translates to:
-  /// **'Play chess everywhere'**
-  String get playChessEverywhere;
+  /// **'Features'**
+  String get features;
+
+  /// No description provided for @builtForTheLoveOfShogiNotMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Built for the love of shogi, not money'**
+  String get builtForTheLoveOfShogiNotMoney;
 
   /// No description provided for @everybodyGetsAllFeaturesForFree.
   ///
@@ -10285,23 +8305,17 @@ abstract class AppLocalizations {
   /// **'Everybody gets all features for free'**
   String get everybodyGetsAllFeaturesForFree;
 
+  /// No description provided for @correspondenceShogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Correspondence shogi'**
+  String get correspondenceShogi;
+
   /// No description provided for @viewTheSolution.
   ///
   /// In en, this message translates to:
   /// **'View the solution'**
   String get viewTheSolution;
-
-  /// No description provided for @noChallenges.
-  ///
-  /// In en, this message translates to:
-  /// **'No challenges.'**
-  String get noChallenges;
-
-  /// No description provided for @browserNotificationsDenied.
-  ///
-  /// In en, this message translates to:
-  /// **'Notification popups disabled by browser setting'**
-  String get browserNotificationsDenied;
 
   /// No description provided for @xHostsY.
   ///
@@ -10321,23 +8335,11 @@ abstract class AppLocalizations {
   /// **'{param1} likes {param2}'**
   String xLikesY(String param1, String param2);
 
-  /// No description provided for @like.
+  /// No description provided for @xCreatesStudyY.
   ///
   /// In en, this message translates to:
-  /// **'Like'**
-  String get like;
-
-  /// No description provided for @liked.
-  ///
-  /// In en, this message translates to:
-  /// **'Liked'**
-  String get liked;
-
-  /// No description provided for @quickPairing.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick pairing'**
-  String get quickPairing;
+  /// **'{param1} creates study {param2}'**
+  String xCreatesStudyY(String param1, String param2);
 
   /// No description provided for @lobby.
   ///
@@ -10345,11 +8347,23 @@ abstract class AppLocalizations {
   /// **'Lobby'**
   String get lobby;
 
+  /// No description provided for @presets.
+  ///
+  /// In en, this message translates to:
+  /// **'Presets'**
+  String get presets;
+
   /// No description provided for @anonymous.
   ///
   /// In en, this message translates to:
   /// **'Anonymous'**
   String get anonymous;
+
+  /// No description provided for @anonymousUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Anonymous'**
+  String get anonymousUser;
 
   /// No description provided for @yourScore.
   ///
@@ -10363,23 +8377,11 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get language;
 
-  /// No description provided for @allLanguages.
-  ///
-  /// In en, this message translates to:
-  /// **'All languages'**
-  String get allLanguages;
-
   /// No description provided for @background.
   ///
   /// In en, this message translates to:
   /// **'Background'**
   String get background;
-
-  /// No description provided for @theme.
-  ///
-  /// In en, this message translates to:
-  /// **'Theme'**
-  String get theme;
 
   /// No description provided for @light.
   ///
@@ -10393,29 +8395,23 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get dark;
 
-  /// No description provided for @picture.
+  /// No description provided for @systemBackground.
   ///
   /// In en, this message translates to:
-  /// **'Picture'**
-  String get picture;
+  /// **'System'**
+  String get systemBackground;
 
-  /// No description provided for @deviceTheme.
+  /// No description provided for @transparent.
   ///
   /// In en, this message translates to:
-  /// **'Device theme'**
-  String get deviceTheme;
+  /// **'Transparent'**
+  String get transparent;
 
-  /// No description provided for @roundness.
+  /// No description provided for @customTheme.
   ///
   /// In en, this message translates to:
-  /// **'Roundness'**
-  String get roundness;
-
-  /// No description provided for @backgroundImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Background image'**
-  String get backgroundImage;
+  /// **'Custom theme'**
+  String get customTheme;
 
   /// No description provided for @backgroundImageUrl.
   ///
@@ -10423,11 +8419,23 @@ abstract class AppLocalizations {
   /// **'Background image URL:'**
   String get backgroundImageUrl;
 
-  /// No description provided for @imageOpacity.
+  /// No description provided for @backgroundColor.
   ///
   /// In en, this message translates to:
-  /// **'Image opacity'**
-  String get imageOpacity;
+  /// **'Background colour:'**
+  String get backgroundColor;
+
+  /// No description provided for @gridColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid colour:'**
+  String get gridColor;
+
+  /// No description provided for @gridWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid width:'**
+  String get gridWidth;
 
   /// No description provided for @board.
   ///
@@ -10435,59 +8443,47 @@ abstract class AppLocalizations {
   /// **'Board'**
   String get board;
 
-  /// No description provided for @size.
+  /// No description provided for @grid.
   ///
   /// In en, this message translates to:
-  /// **'Size'**
-  String get size;
+  /// **'Grid'**
+  String get grid;
 
-  /// No description provided for @opacity.
+  /// No description provided for @gridSlim.
   ///
   /// In en, this message translates to:
-  /// **'Opacity'**
-  String get opacity;
+  /// **'Slim'**
+  String get gridSlim;
 
-  /// No description provided for @brightness.
+  /// No description provided for @gridThick.
   ///
   /// In en, this message translates to:
-  /// **'Brightness'**
-  String get brightness;
+  /// **'Thick'**
+  String get gridThick;
 
-  /// No description provided for @contrast.
+  /// No description provided for @gridVeryThick.
   ///
   /// In en, this message translates to:
-  /// **'Contrast'**
-  String get contrast;
+  /// **'Very thick'**
+  String get gridVeryThick;
 
-  /// No description provided for @hue.
+  /// No description provided for @hands.
   ///
   /// In en, this message translates to:
-  /// **'Hue'**
-  String get hue;
+  /// **'Hands'**
+  String get hands;
 
-  /// No description provided for @boardReset.
+  /// No description provided for @boardTheme.
   ///
   /// In en, this message translates to:
-  /// **'Reset colours to default'**
-  String get boardReset;
+  /// **'Board theme'**
+  String get boardTheme;
 
   /// No description provided for @pieceSet.
   ///
   /// In en, this message translates to:
   /// **'Piece set'**
   String get pieceSet;
-
-  /// No description provided for @showLess.
-  ///
-  /// In en, this message translates to:
-  /// **'Show less'**
-  String get showLess;
-
-  /// No description provided for @showMore.
-  ///
-  /// In en, this message translates to:
-  /// **'Show more'**
-  String get showMore;
 
   /// No description provided for @embedInYourWebsite.
   ///
@@ -10516,7 +8512,7 @@ abstract class AppLocalizations {
   /// No description provided for @usernameCharsInvalid.
   ///
   /// In en, this message translates to:
-  /// **'The username must only contain letters, numbers, underscores, and hyphens. Consecutive underscores and hyphens are not allowed.'**
+  /// **'The username must only contain letters, numbers, underscores, and hyphens.'**
   String get usernameCharsInvalid;
 
   /// No description provided for @usernameUnacceptable.
@@ -10525,17 +8521,17 @@ abstract class AppLocalizations {
   /// **'This username is not acceptable.'**
   String get usernameUnacceptable;
 
-  /// No description provided for @playChessInStyle.
+  /// No description provided for @directlySupportLishogi.
   ///
   /// In en, this message translates to:
-  /// **'Play chess in style'**
-  String get playChessInStyle;
+  /// **'Directly support Lishogi'**
+  String get directlySupportLishogi;
 
-  /// No description provided for @chessBasics.
+  /// No description provided for @shogiBasics.
   ///
   /// In en, this message translates to:
-  /// **'Chess basics'**
-  String get chessBasics;
+  /// **'Shogi basics'**
+  String get shogiBasics;
 
   /// No description provided for @coaches.
   ///
@@ -10543,17 +8539,47 @@ abstract class AppLocalizations {
   /// **'Coaches'**
   String get coaches;
 
-  /// No description provided for @invalidPgn.
+  /// No description provided for @invalidNotation.
   ///
   /// In en, this message translates to:
-  /// **'Invalid PGN'**
-  String get invalidPgn;
+  /// **'Invalid notation'**
+  String get invalidNotation;
 
-  /// No description provided for @invalidFen.
+  /// No description provided for @invalidSfen.
   ///
   /// In en, this message translates to:
-  /// **'Invalid FEN'**
-  String get invalidFen;
+  /// **'Invalid SFEN'**
+  String get invalidSfen;
+
+  /// No description provided for @error_minLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum length is {param}'**
+  String error_minLength(String param);
+
+  /// No description provided for @error_maxLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum length is {param}'**
+  String error_maxLength(String param);
+
+  /// No description provided for @error_min.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be greater or equal to {param}'**
+  String error_min(String param);
+
+  /// No description provided for @error_max.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be less or equal to {param}'**
+  String error_max(String param);
+
+  /// No description provided for @error_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error_unknown;
 
   /// No description provided for @custom.
   ///
@@ -10567,23 +8593,17 @@ abstract class AppLocalizations {
   /// **'Notifications'**
   String get notifications;
 
-  /// No description provided for @notificationsX.
+  /// No description provided for @challenges.
   ///
   /// In en, this message translates to:
-  /// **'Notifications: {param1}'**
-  String notificationsX(String param1);
+  /// **'Challenges'**
+  String get challenges;
 
-  /// No description provided for @perfRatingLabel.
+  /// No description provided for @perfRatingX.
   ///
   /// In en, this message translates to:
-  /// **'Rating: {param}.'**
-  String perfRatingLabel(String param);
-
-  /// No description provided for @yourRatingIsX.
-  ///
-  /// In en, this message translates to:
-  /// **'Your rating is {param}'**
-  String yourRatingIsX(String param);
+  /// **'Rating: {param}'**
+  String perfRatingX(String param);
 
   /// No description provided for @practiceWithComputer.
   ///
@@ -10614,12 +8634,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resume practice'**
   String get resumePractice;
-
-  /// No description provided for @drawByFiftyMoves.
-  ///
-  /// In en, this message translates to:
-  /// **'The game has been drawn by the fifty-move rule.'**
-  String get drawByFiftyMoves;
 
   /// No description provided for @theGameIsADraw.
   ///
@@ -10657,17 +8671,11 @@ abstract class AppLocalizations {
   /// **'Evaluating your move ...'**
   String get evaluatingYourMove;
 
-  /// No description provided for @whiteWinsGame.
+  /// No description provided for @xWinsGame.
   ///
   /// In en, this message translates to:
-  /// **'White wins'**
-  String get whiteWinsGame;
-
-  /// No description provided for @blackWinsGame.
-  ///
-  /// In en, this message translates to:
-  /// **'Black wins'**
-  String get blackWinsGame;
+  /// **'{param} wins'**
+  String xWinsGame(String param);
 
   /// No description provided for @learnFromYourMistakes.
   ///
@@ -10693,23 +8701,23 @@ abstract class AppLocalizations {
   /// **'Next'**
   String get next;
 
+  /// No description provided for @prev.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get prev;
+
   /// No description provided for @xWasPlayed.
   ///
   /// In en, this message translates to:
   /// **'{param} was played'**
   String xWasPlayed(String param);
 
-  /// No description provided for @findBetterMoveForWhite.
+  /// No description provided for @findBetterMoveForX.
   ///
   /// In en, this message translates to:
-  /// **'Find a better move for white'**
-  String get findBetterMoveForWhite;
-
-  /// No description provided for @findBetterMoveForBlack.
-  ///
-  /// In en, this message translates to:
-  /// **'Find a better move for black'**
-  String get findBetterMoveForBlack;
+  /// **'Find a better move for {param}'**
+  String findBetterMoveForX(String param);
 
   /// No description provided for @resumeLearning.
   ///
@@ -10723,17 +8731,11 @@ abstract class AppLocalizations {
   /// **'You can do better'**
   String get youCanDoBetter;
 
-  /// No description provided for @tryAnotherMoveForWhite.
+  /// No description provided for @tryAnotherMoveForX.
   ///
   /// In en, this message translates to:
-  /// **'Try another move for white'**
-  String get tryAnotherMoveForWhite;
-
-  /// No description provided for @tryAnotherMoveForBlack.
-  ///
-  /// In en, this message translates to:
-  /// **'Try another move for black'**
-  String get tryAnotherMoveForBlack;
+  /// **'Try another move for {param}'**
+  String tryAnotherMoveForX(String param);
 
   /// No description provided for @solution.
   ///
@@ -10747,29 +8749,17 @@ abstract class AppLocalizations {
   /// **'Waiting for analysis'**
   String get waitingForAnalysis;
 
-  /// No description provided for @noMistakesFoundForWhite.
+  /// No description provided for @noMistakesFoundForX.
   ///
   /// In en, this message translates to:
-  /// **'No mistakes found for white'**
-  String get noMistakesFoundForWhite;
+  /// **'No mistakes found for {param}'**
+  String noMistakesFoundForX(String param);
 
-  /// No description provided for @noMistakesFoundForBlack.
+  /// No description provided for @doneReviewingXMistakes.
   ///
   /// In en, this message translates to:
-  /// **'No mistakes found for black'**
-  String get noMistakesFoundForBlack;
-
-  /// No description provided for @doneReviewingWhiteMistakes.
-  ///
-  /// In en, this message translates to:
-  /// **'Done reviewing white\'s mistakes'**
-  String get doneReviewingWhiteMistakes;
-
-  /// No description provided for @doneReviewingBlackMistakes.
-  ///
-  /// In en, this message translates to:
-  /// **'Done reviewing black\'s mistakes'**
-  String get doneReviewingBlackMistakes;
+  /// **'Done reviewing {param} mistakes'**
+  String doneReviewingXMistakes(String param);
 
   /// No description provided for @doItAgain.
   ///
@@ -10777,17 +8767,11 @@ abstract class AppLocalizations {
   /// **'Do it again'**
   String get doItAgain;
 
-  /// No description provided for @reviewWhiteMistakes.
+  /// No description provided for @reviewXMistakes.
   ///
   /// In en, this message translates to:
-  /// **'Review white\'s mistakes'**
-  String get reviewWhiteMistakes;
-
-  /// No description provided for @reviewBlackMistakes.
-  ///
-  /// In en, this message translates to:
-  /// **'Review black\'s mistakes'**
-  String get reviewBlackMistakes;
+  /// **'Review {param} mistakes'**
+  String reviewXMistakes(String param);
 
   /// No description provided for @advantage.
   ///
@@ -10795,23 +8779,41 @@ abstract class AppLocalizations {
   /// **'Advantage'**
   String get advantage;
 
-  /// No description provided for @opening.
+  /// No description provided for @registerToSendChallenges.
   ///
   /// In en, this message translates to:
-  /// **'Opening'**
-  String get opening;
+  /// **'Please register to send challenges.'**
+  String get registerToSendChallenges;
 
-  /// No description provided for @middlegame.
+  /// No description provided for @youCannotChallengeX.
   ///
   /// In en, this message translates to:
-  /// **'Middlegame'**
-  String get middlegame;
+  /// **'You cannot challenge {param}.'**
+  String youCannotChallengeX(String param);
 
-  /// No description provided for @endgame.
+  /// No description provided for @xDoesNotAcceptChallenges.
   ///
   /// In en, this message translates to:
-  /// **'Endgame'**
-  String get endgame;
+  /// **'{param} does not accept challenges.'**
+  String xDoesNotAcceptChallenges(String param);
+
+  /// No description provided for @yourXRatingIsTooFarFromY.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {param1} rating is too far from {param2}.'**
+  String yourXRatingIsTooFarFromY(String param1, String param2);
+
+  /// No description provided for @cannotChallengeDueToProvisionalXRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot challenge due to provisional {param} rating.'**
+  String cannotChallengeDueToProvisionalXRating(String param);
+
+  /// No description provided for @xOnlyAcceptsChallengesFromFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} only accepts challenges from friends.'**
+  String xOnlyAcceptsChallengesFromFriends(String param);
 
   /// No description provided for @conditionalPremoves.
   ///
@@ -10843,24 +8845,6 @@ abstract class AppLocalizations {
   /// **'Play {param}'**
   String playX(String param);
 
-  /// No description provided for @challengeX.
-  ///
-  /// In en, this message translates to:
-  /// **'Challenge {param}'**
-  String challengeX(String param);
-
-  /// No description provided for @showUnreadLichessMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'You have received a private message from Lichess.'**
-  String get showUnreadLichessMessage;
-
-  /// No description provided for @readTheMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Read the message'**
-  String get readTheMessage;
-
   /// No description provided for @sorry.
   ///
   /// In en, this message translates to:
@@ -10873,17 +8857,23 @@ abstract class AppLocalizations {
   /// **'We had to time you out for a while.'**
   String get weHadToTimeYouOutForAWhile;
 
+  /// No description provided for @timeoutExpires.
+  ///
+  /// In en, this message translates to:
+  /// **'The timeout expires {param}.'**
+  String timeoutExpires(String param);
+
   /// No description provided for @why.
   ///
   /// In en, this message translates to:
   /// **'Why?'**
   String get why;
 
-  /// No description provided for @pleasantChessExperience.
+  /// No description provided for @pleasantShogiExperience.
   ///
   /// In en, this message translates to:
-  /// **'We aim to provide a pleasant chess experience for everyone.'**
-  String get pleasantChessExperience;
+  /// **'We aim to provide a pleasant shogi experience for everyone.'**
+  String get pleasantShogiExperience;
 
   /// No description provided for @goodPractice.
   ///
@@ -10930,7 +8920,7 @@ abstract class AppLocalizations {
   /// No description provided for @wishYouGreatGames.
   ///
   /// In en, this message translates to:
-  /// **'and wish you great games on lichess.org.'**
+  /// **'and wish you great games on lishogi.org.'**
   String get wishYouGreatGames;
 
   /// No description provided for @thankYouForReading.
@@ -10954,7 +8944,7 @@ abstract class AppLocalizations {
   /// No description provided for @agreementAssistance.
   ///
   /// In en, this message translates to:
-  /// **'I agree that I will at no time receive assistance during my games (from a chess computer, book, database or another person).'**
+  /// **'I agree that I will at no time receive assistance during my games (from a shogi computer, book, database or another person).'**
   String get agreementAssistance;
 
   /// No description provided for @agreementNice.
@@ -10963,11 +8953,23 @@ abstract class AppLocalizations {
   /// **'I agree that I will always be respectful to other players.'**
   String get agreementNice;
 
-  /// No description provided for @agreementMultipleAccounts.
+  /// No description provided for @agreementAccount.
   ///
   /// In en, this message translates to:
-  /// **'I agree that I will not create multiple accounts (except for the reasons stated in the {param}).'**
-  String agreementMultipleAccounts(String param);
+  /// **'I agree that I will not create multiple accounts.'**
+  String get agreementAccount;
+
+  /// No description provided for @agreementPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that I will follow all Lishogi policies.'**
+  String get agreementPolicy;
+
+  /// No description provided for @agreeWithX.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree with: {param}'**
+  String agreeWithX(String param);
 
   /// No description provided for @searchOrStartNewDiscussion.
   ///
@@ -10981,76 +8983,22 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get edit;
 
-  /// No description provided for @ultraBullet.
+  /// No description provided for @veryFastShogi.
   ///
   /// In en, this message translates to:
-  /// **'UltraBullet'**
-  String get ultraBullet;
+  /// **'Very fast shogi'**
+  String get veryFastShogi;
 
-  /// No description provided for @bullet.
+  /// No description provided for @fastShogi.
   ///
   /// In en, this message translates to:
-  /// **'Bullet'**
-  String get bullet;
-
-  /// No description provided for @blitz.
-  ///
-  /// In en, this message translates to:
-  /// **'Blitz'**
-  String get blitz;
-
-  /// No description provided for @rapid.
-  ///
-  /// In en, this message translates to:
-  /// **'Rapid'**
-  String get rapid;
-
-  /// No description provided for @classical.
-  ///
-  /// In en, this message translates to:
-  /// **'Classical'**
-  String get classical;
-
-  /// No description provided for @ultraBulletDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Insanely fast games: less than 30 seconds'**
-  String get ultraBulletDesc;
-
-  /// No description provided for @bulletDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Very fast games: less than 3 minutes'**
-  String get bulletDesc;
-
-  /// No description provided for @blitzDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Fast games: 3 to 8 minutes'**
-  String get blitzDesc;
-
-  /// No description provided for @rapidDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Rapid games: 8 to 25 minutes'**
-  String get rapidDesc;
-
-  /// No description provided for @classicalDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Classical games: 25 minutes and more'**
-  String get classicalDesc;
-
-  /// No description provided for @correspondenceDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Correspondence games: one or several days per move'**
-  String get correspondenceDesc;
+  /// **'Fast shogi'**
+  String get fastShogi;
 
   /// No description provided for @puzzleDesc.
   ///
   /// In en, this message translates to:
-  /// **'Chess tactics trainer'**
+  /// **'Shogi tactics trainer'**
   String get puzzleDesc;
 
   /// No description provided for @important.
@@ -11068,7 +9016,7 @@ abstract class AppLocalizations {
   /// No description provided for @inTheFAQ.
   ///
   /// In en, this message translates to:
-  /// **'in the FAQ'**
+  /// **'in the F.A.Q.'**
   String get inTheFAQ;
 
   /// No description provided for @toReportSomeoneForCheatingOrBadBehavior.
@@ -11094,24 +9042,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'try the contact page'**
   String get tryTheContactPage;
-
-  /// No description provided for @makeSureToRead.
-  ///
-  /// In en, this message translates to:
-  /// **'Make sure to read {param1}'**
-  String makeSureToRead(String param1);
-
-  /// No description provided for @theForumEtiquette.
-  ///
-  /// In en, this message translates to:
-  /// **'the forum etiquette'**
-  String get theForumEtiquette;
-
-  /// No description provided for @pleaseBeNiceInTheForum.
-  ///
-  /// In en, this message translates to:
-  /// **'Please be nice in the forum.'**
-  String get pleaseBeNiceInTheForum;
 
   /// No description provided for @thisTopicIsArchived.
   ///
@@ -11149,28 +9079,616 @@ abstract class AppLocalizations {
   /// **'Unsubscribe'**
   String get unsubscribe;
 
+  /// No description provided for @notationSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Notation'**
+  String get notationSystem;
+
+  /// No description provided for @invadingPieces.
+  ///
+  /// In en, this message translates to:
+  /// **'Invading pieces'**
+  String get invadingPieces;
+
+  /// No description provided for @enteringKing.
+  ///
+  /// In en, this message translates to:
+  /// **'Entering king'**
+  String get enteringKing;
+
+  /// No description provided for @totalImpasseValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Total value'**
+  String get totalImpasseValue;
+
+  /// No description provided for @postGameStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-game study'**
+  String get postGameStudy;
+
+  /// No description provided for @postGameStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-game studies'**
+  String get postGameStudies;
+
+  /// No description provided for @postGameStudyExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-game studies are listed in their own category and allow directly offering rematch or seeking a new game.'**
+  String get postGameStudyExplanation;
+
+  /// No description provided for @postGameStudiesOfGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Post-game studies of this game'**
+  String get postGameStudiesOfGame;
+
+  /// No description provided for @studyWithOpponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Study with opponent'**
+  String get studyWithOpponent;
+
+  /// No description provided for @studyOfPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Study of players'**
+  String get studyOfPlayers;
+
+  /// No description provided for @studyWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Study with:'**
+  String get studyWith;
+
+  /// No description provided for @optional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional'**
+  String get optional;
+
+  /// No description provided for @standardStudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard study'**
+  String get standardStudy;
+
+  /// No description provided for @welcomeToX.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to {param}!'**
+  String welcomeToX(String param);
+
+  /// No description provided for @hangOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Hang on!'**
+  String get hangOn;
+
+  /// No description provided for @gameInProgressWithX.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a game in progress with {param}.'**
+  String gameInProgressWithX(String param);
+
+  /// No description provided for @or.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get or;
+
+  /// No description provided for @gameInProgressDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You can\'t start a new game until this one is finished.'**
+  String get gameInProgressDescription;
+
+  /// No description provided for @challengeDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge declined'**
+  String get challengeDeclined;
+
+  /// No description provided for @challengeAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge accepted'**
+  String get challengeAccepted;
+
+  /// No description provided for @challengeCanceled.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge canceled'**
+  String get challengeCanceled;
+
+  /// No description provided for @challengeCorrespondenceDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Correspondence challenges stay active, even when you leave this page.'**
+  String get challengeCorrespondenceDescription;
+
+  /// No description provided for @openChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Open challenge'**
+  String get openChallenge;
+
+  /// No description provided for @challengeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the challenge or watch the game'**
+  String get challengeDescription;
+
+  /// No description provided for @challengeFromX.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenge from {param}'**
+  String challengeFromX(String param);
+
+  /// No description provided for @xChallengesY.
+  ///
+  /// In en, this message translates to:
+  /// **'{param1} challenges {param2}'**
+  String xChallengesY(String param1, String param2);
+
+  /// No description provided for @pressXtoFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Press {param} to focus'**
+  String pressXtoFocus(String param);
+
+  /// No description provided for @pressXtoSubmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press {param} to submit'**
+  String pressXtoSubmit(String param);
+
+  /// No description provided for @clickGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to replay, analyse, and discuss the game!'**
+  String get clickGame;
+
+  /// No description provided for @analyse.
+  ///
+  /// In en, this message translates to:
+  /// **'Analyse'**
+  String get analyse;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @preview.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview'**
+  String get preview;
+
+  /// No description provided for @variantNotSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant not supported'**
+  String get variantNotSupported;
+
+  /// No description provided for @readyToPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to play'**
+  String get readyToPlay;
+
+  /// No description provided for @generalShogiDiscussionForum.
+  ///
+  /// In en, this message translates to:
+  /// **'General Shogi Discussion'**
+  String get generalShogiDiscussionForum;
+
+  /// No description provided for @gameAnalysisForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Game Analysis'**
+  String get gameAnalysisForum;
+
+  /// No description provided for @lishogiFeedbackForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi Feedback'**
+  String get lishogiFeedbackForum;
+
+  /// No description provided for @offTopicDiscussionForum.
+  ///
+  /// In en, this message translates to:
+  /// **'Off-Topic Discussion'**
+  String get offTopicDiscussionForum;
+
+  /// No description provided for @kickPlayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Kick player'**
+  String get kickPlayer;
+
+  /// No description provided for @managePlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage players'**
+  String get managePlayers;
+
+  /// No description provided for @notReversible.
+  ///
+  /// In en, this message translates to:
+  /// **'Not reversible'**
+  String get notReversible;
+
+  /// No description provided for @shareMainlineUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Share mainline URL'**
+  String get shareMainlineUrl;
+
+  /// No description provided for @tourCreated.
+  ///
+  /// In en, this message translates to:
+  /// **'Created'**
+  String get tourCreated;
+
+  /// No description provided for @tourRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently played'**
+  String get tourRecent;
+
+  /// No description provided for @tourFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Format'**
+  String get tourFormat;
+
+  /// No description provided for @tourUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get tourUpcoming;
+
+  /// No description provided for @bestResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Best results'**
+  String get bestResults;
+
+  /// No description provided for @stats.
+  ///
+  /// In en, this message translates to:
+  /// **'Stats'**
+  String get stats;
+
+  /// No description provided for @dateStartedNewest.
+  ///
+  /// In en, this message translates to:
+  /// **'Date started (newest)'**
+  String get dateStartedNewest;
+
+  /// No description provided for @timeAlmostUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Time is almost up!'**
+  String get timeAlmostUp;
+
+  /// No description provided for @gameAgainstX.
+  ///
+  /// In en, this message translates to:
+  /// **'Game vs {param}'**
+  String gameAgainstX(String param);
+
+  /// No description provided for @pageReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Page needs to be reloaded'**
+  String get pageReload;
+
+  /// No description provided for @acceptPlayersStartSimul.
+  ///
+  /// In en, this message translates to:
+  /// **'Once you\'ve accepted two or more players, you can start the simul.'**
+  String get acceptPlayersStartSimul;
+
+  /// No description provided for @acceptRandomCandidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept random candidate'**
+  String get acceptRandomCandidate;
+
+  /// No description provided for @simulIsFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get simulIsFull;
+
+  /// No description provided for @exploreSiteAndHaveFun.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore the site and have fun :)'**
+  String get exploreSiteAndHaveFun;
+
+  /// No description provided for @hakoiriMusumeExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Help the king escape through the bottom opening of the board by sliding the pieces.'**
+  String get hakoiriMusumeExplanation;
+
+  /// No description provided for @startDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Start date'**
+  String get startDate;
+
+  /// No description provided for @endDate.
+  ///
+  /// In en, this message translates to:
+  /// **'End date'**
+  String get endDate;
+
+  /// No description provided for @xJoinedTheGame.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} joined the game'**
+  String xJoinedTheGame(String param);
+
+  /// No description provided for @connectingToTheGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to the game'**
+  String get connectingToTheGame;
+
+  /// No description provided for @bestMoveWasX.
+  ///
+  /// In en, this message translates to:
+  /// **'Best move was {param}'**
+  String bestMoveWasX(String param);
+
+  /// No description provided for @mateCreatedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Checkmate is now unavoidable'**
+  String get mateCreatedDescription;
+
+  /// No description provided for @mateDelayedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Not the best checkmate sequence'**
+  String get mateDelayedDescription;
+
+  /// No description provided for @mateLostDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Lost forced checkmate sequence'**
+  String get mateLostDescription;
+
+  /// No description provided for @dotSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **'.'**
+  String get dotSymbol;
+
+  /// No description provided for @colonSymbol.
+  ///
+  /// In en, this message translates to:
+  /// **':'**
+  String get colonSymbol;
+
+  /// No description provided for @tournamentCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'Tournament candidates'**
+  String get tournamentCandidates;
+
+  /// No description provided for @kickedAndDeniedPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Kicked and denied players'**
+  String get kickedAndDeniedPlayers;
+
+  /// No description provided for @noPlayersJoinedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No players joined yet'**
+  String get noPlayersJoinedYet;
+
+  /// No description provided for @tourClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get tourClosed;
+
+  /// No description provided for @proMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Professional mode'**
+  String get proMode;
+
+  /// No description provided for @proModeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed'**
+  String get proModeDescription;
+
+  /// No description provided for @icon.
+  ///
+  /// In en, this message translates to:
+  /// **'Icon'**
+  String get icon;
+
+  /// No description provided for @online.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get online;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get offline;
+
+  /// No description provided for @ranks.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks'**
+  String get ranks;
+
+  /// No description provided for @youRankedUp.
+  ///
+  /// In en, this message translates to:
+  /// **'You ranked up!'**
+  String get youRankedUp;
+
+  /// No description provided for @ranksAfterStable.
+  ///
+  /// In en, this message translates to:
+  /// **'Ranks are awarded only after stable rating is reached.'**
+  String get ranksAfterStable;
+
+  /// No description provided for @oneUrlPerLine.
+  ///
+  /// In en, this message translates to:
+  /// **'One URL per line.'**
+  String get oneUrlPerLine;
+
+  /// No description provided for @translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get translate;
+
+  /// No description provided for @translationUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation unavailable'**
+  String get translationUnavailable;
+
+  /// No description provided for @newPlayerIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.'**
+  String get newPlayerIntro;
+
+  /// No description provided for @newPlayerRegisterCta.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to unlock all features'**
+  String get newPlayerRegisterCta;
+
+  /// No description provided for @newPlayerPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Customize the look and feel of the site - piece sets, boards, notation, sounds and more.'**
+  String get newPlayerPreferences;
+
+  /// No description provided for @newPlayerLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn how each piece moves, understand the basic rules, and practice with guided lessons.'**
+  String get newPlayerLearn;
+
+  /// No description provided for @newPlayerPlayPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Play rated or casual games against other players, or challenge your friends.'**
+  String get newPlayerPlayPeople;
+
+  /// No description provided for @newPlayerPlayAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice against the computer and choose a difficulty that matches your level.'**
+  String get newPlayerPlayAi;
+
+  /// No description provided for @newPlayerTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Play in shogi tournaments against other players or organize your own tournaments.'**
+  String get newPlayerTournaments;
+
+  /// No description provided for @newPlayerPuzzles.
+  ///
+  /// In en, this message translates to:
+  /// **'Improve your skills by solving shogi puzzles.'**
+  String get newPlayerPuzzles;
+
+  /// No description provided for @newPlayerStudies.
+  ///
+  /// In en, this message translates to:
+  /// **'Studies and lessons created by the community - or create and share your own.'**
+  String get newPlayerStudies;
+
+  /// No description provided for @allLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'All languages'**
+  String get allLanguages;
+
+  /// No description provided for @begForDonations.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.'**
+  String get begForDonations;
+
+  /// No description provided for @chooseFileOrDrag.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file or drag it here'**
+  String get chooseFileOrDrag;
+
+  /// No description provided for @profilePicture.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get profilePicture;
+
+  /// No description provided for @documentation.
+  ///
+  /// In en, this message translates to:
+  /// **'Documentation'**
+  String get documentation;
+
+  /// No description provided for @lishogiUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi username'**
+  String get lishogiUsername;
+
+  /// No description provided for @nothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here, yet.'**
+  String get nothingHere;
+
   /// No description provided for @mentionedYouInX.
   ///
   /// In en, this message translates to:
-  /// **'mentioned you in \"{param1}\".'**
-  String mentionedYouInX(String param1);
+  /// **'mentioned you in « {param} ».'**
+  String mentionedYouInX(String param);
 
   /// No description provided for @xMentionedYouInY.
   ///
   /// In en, this message translates to:
-  /// **'{param1} mentioned you in \"{param2}\".'**
+  /// **'{param1} mentioned you in « {param2} ».'**
   String xMentionedYouInY(String param1, String param2);
 
   /// No description provided for @invitedYouToX.
   ///
   /// In en, this message translates to:
-  /// **'invited you to \"{param1}\".'**
-  String invitedYouToX(String param1);
+  /// **'invited you to « {param} ».'**
+  String invitedYouToX(String param);
 
   /// No description provided for @xInvitedYouToY.
   ///
   /// In en, this message translates to:
-  /// **'{param1} invited you to \"{param2}\".'**
+  /// **'{param1} invited you to « {param2} ».'**
   String xInvitedYouToY(String param1, String param2);
 
   /// No description provided for @youAreNowPartOfTeam.
@@ -11182,122 +9700,950 @@ abstract class AppLocalizations {
   /// No description provided for @youHaveJoinedTeamX.
   ///
   /// In en, this message translates to:
-  /// **'You have joined \"{param1}\".'**
-  String youHaveJoinedTeamX(String param1);
+  /// **'You have joined « {param} ».'**
+  String youHaveJoinedTeamX(String param);
 
-  /// No description provided for @congratsYouWon.
+  /// No description provided for @tournamentComingUp.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations, you won!'**
-  String get congratsYouWon;
+  /// **'Tournament you signed up for is coming up'**
+  String get tournamentComingUp;
 
-  /// No description provided for @gameVsX.
+  /// No description provided for @doNotForget.
   ///
   /// In en, this message translates to:
-  /// **'Game vs {param1}'**
-  String gameVsX(String param1);
+  /// **'Do not forget!'**
+  String get doNotForget;
 
-  /// No description provided for @resVsX.
+  /// No description provided for @adjournedGameWithX.
   ///
   /// In en, this message translates to:
-  /// **'{param1} vs {param2}'**
-  String resVsX(String param1, String param2);
+  /// **'Adjourned game with {param}'**
+  String adjournedGameWithX(String param);
 
-  /// No description provided for @lostAgainstTOSViolator.
+  /// No description provided for @lostAgainstCheater.
   ///
   /// In en, this message translates to:
-  /// **'You lost rating points to someone who violated the Lichess TOS'**
-  String get lostAgainstTOSViolator;
+  /// **'You lost to a cheater'**
+  String get lostAgainstCheater;
 
-  /// No description provided for @refundXpointsTimeControlY.
+  /// No description provided for @refundXPointsPerfY.
   ///
   /// In en, this message translates to:
   /// **'Refund: {param1} {param2} rating points.'**
-  String refundXpointsTimeControlY(String param1, String param2);
+  String refundXPointsPerfY(String param1, String param2);
 
-  /// No description provided for @timeAlmostUp.
+  /// No description provided for @noNotifications.
   ///
   /// In en, this message translates to:
-  /// **'Time is almost up!'**
-  String get timeAlmostUp;
+  /// **'No notifications.'**
+  String get noNotifications;
 
-  /// No description provided for @clickToRevealEmailAddress.
+  /// No description provided for @browserNoNotificationPopups.
   ///
   /// In en, this message translates to:
-  /// **'[Click to reveal email address]'**
-  String get clickToRevealEmailAddress;
+  /// **'Browser does not support notification popups'**
+  String get browserNoNotificationPopups;
 
-  /// No description provided for @download.
+  /// No description provided for @notificationPopupsDisabled.
   ///
   /// In en, this message translates to:
-  /// **'Download'**
-  String get download;
+  /// **'Notification popups disabled by browser setting'**
+  String get notificationPopupsDisabled;
 
-  /// No description provided for @coachManager.
+  /// No description provided for @failedToLoadNotifications.
   ///
   /// In en, this message translates to:
-  /// **'Coach manager'**
-  String get coachManager;
+  /// **'Failed to load notifications'**
+  String get failedToLoadNotifications;
 
-  /// No description provided for @streamerManager.
+  /// No description provided for @failedToClearNotifications.
   ///
   /// In en, this message translates to:
-  /// **'Streamer manager'**
-  String get streamerManager;
+  /// **'Failed to clear notifications'**
+  String get failedToClearNotifications;
 
-  /// No description provided for @cancelTournament.
+  /// No description provided for @failedToLoadChallenges.
   ///
   /// In en, this message translates to:
-  /// **'Cancel the tournament'**
-  String get cancelTournament;
+  /// **'Failed to load challenges'**
+  String get failedToLoadChallenges;
 
-  /// No description provided for @tournDescription.
+  /// No description provided for @failedToDeclineChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Tournament description'**
-  String get tournDescription;
+  /// **'Failed to decline the challenge'**
+  String get failedToDeclineChallenge;
 
-  /// No description provided for @tournDescriptionHelp.
+  /// No description provided for @failedToCancelChallenge.
   ///
   /// In en, this message translates to:
-  /// **'Anything special you want to tell the participants? Try to keep it short. Markdown links are available: [name](https://url)'**
-  String get tournDescriptionHelp;
+  /// **'Failed to cancel the challenge'**
+  String get failedToCancelChallenge;
 
-  /// No description provided for @ratedFormHelp.
+  /// No description provided for @failedToUpdateSubscription.
   ///
   /// In en, this message translates to:
-  /// **'Games are rated and impact players ratings'**
-  String get ratedFormHelp;
+  /// **'Failed to update the subscription'**
+  String get failedToUpdateSubscription;
 
-  /// No description provided for @onlyMembersOfTeam.
+  /// No description provided for @failedToSaveCategories.
   ///
   /// In en, this message translates to:
-  /// **'Only members of team'**
-  String get onlyMembersOfTeam;
+  /// **'Failed to save categories'**
+  String get failedToSaveCategories;
 
-  /// No description provided for @noRestriction.
+  /// No description provided for @imageStillUploading.
   ///
   /// In en, this message translates to:
-  /// **'No restriction'**
-  String get noRestriction;
+  /// **'The image is still uploading, please wait before saving.'**
+  String get imageStillUploading;
+
+  /// No description provided for @copyUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy URL'**
+  String get copyUrl;
+
+  /// No description provided for @orInviteLishogiUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Or invite a Lishogi user'**
+  String get orInviteLishogiUser;
+
+  /// No description provided for @website.
+  ///
+  /// In en, this message translates to:
+  /// **'Website'**
+  String get website;
+
+  /// No description provided for @dragToResize.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to resize'**
+  String get dragToResize;
+
+  /// No description provided for @noPlayerFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No player found'**
+  String get noPlayerFound;
+
+  /// No description provided for @failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Failure'**
+  String get failure;
+
+  /// No description provided for @counters.
+  ///
+  /// In en, this message translates to:
+  /// **'Counters'**
+  String get counters;
+
+  /// No description provided for @highlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Highlights'**
+  String get highlights;
+
+  /// No description provided for @aboutHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get aboutHeading;
+
+  /// No description provided for @navigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation'**
+  String get navigation;
+
+  /// No description provided for @enableBlindMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility: Enable blind mode'**
+  String get enableBlindMode;
+
+  /// No description provided for @disableBlindMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Accessibility: Disable blind mode'**
+  String get disableBlindMode;
+
+  /// No description provided for @reportSpamOrOffensiveLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Report spam or offensive language'**
+  String get reportSpamOrOffensiveLanguage;
+
+  /// No description provided for @userNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'User not found'**
+  String get userNotFound;
+
+  /// No description provided for @poorConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor connection'**
+  String get poorConnection;
+
+  /// No description provided for @decentConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Decent connection'**
+  String get decentConnection;
+
+  /// No description provided for @goodConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Good connection'**
+  String get goodConnection;
+
+  /// No description provided for @excellentConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Excellent connection'**
+  String get excellentConnection;
+
+  /// No description provided for @xChampion.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} Champion!'**
+  String xChampion(String param);
+
+  /// No description provided for @xTopTwo.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} Top 2!'**
+  String xTopTwo(String param);
+
+  /// No description provided for @xTopThree.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} Top 3 player!'**
+  String xTopThree(String param);
+
+  /// No description provided for @xTopTen.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} Top 10 player!'**
+  String xTopTen(String param);
+
+  /// No description provided for @congratulationsRatingThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Congratulations for breaking the {param} rating threshold!'**
+  String congratulationsRatingThreshold(String param);
+
+  /// No description provided for @titleVerificationReason.
+  ///
+  /// In en, this message translates to:
+  /// **'To ensure honest players aren\'t falsely accused of cheating, we request titled players to identify themselves. You can confirm your title and decide to remain anonymous. We will not reveal your identity.'**
+  String get titleVerificationReason;
+
+  /// No description provided for @titleVerificationContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Please contact us by email at {param}. You can also contact a moderator on lishogi.org.'**
+  String titleVerificationContact(String param);
+
+  /// No description provided for @gotItThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it, thanks!'**
+  String get gotItThanks;
+
+  /// No description provided for @noOfficialTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t have an official title'**
+  String get noOfficialTitle;
+
+  /// No description provided for @closedAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'CLOSED'**
+  String get closedAccount;
+
+  /// No description provided for @emailUsage.
+  ///
+  /// In en, this message translates to:
+  /// **'We will only use it for your account, such as signup confirmation, login links and password reset.'**
+  String get emailUsage;
+
+  /// No description provided for @magicLinkExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'We will send you an email containing a link to log you in.'**
+  String get magicLinkExplanation;
+
+  /// No description provided for @almostThereX.
+  ///
+  /// In en, this message translates to:
+  /// **'Almost there, {param1}! Now check your email ({param2}) for signup confirmation.'**
+  String almostThereX(String param1, String param2);
+
+  /// No description provided for @clickHereForHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Click here for help'**
+  String get clickHereForHelp;
+
+  /// No description provided for @torExitNode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tor exit node'**
+  String get torExitNode;
+
+  /// No description provided for @oops.
+  ///
+  /// In en, this message translates to:
+  /// **'Oops'**
+  String get oops;
+
+  /// No description provided for @torCannotSignup.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, you can\'t sign up to Lishogi through Tor!'**
+  String get torCannotSignup;
+
+  /// No description provided for @torPlayAnonymously.
+  ///
+  /// In en, this message translates to:
+  /// **'You can play, train and use almost all Lishogi features as an anonymous user.'**
+  String get torPlayAnonymously;
+
+  /// No description provided for @notReceivingIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Not receiving it?'**
+  String get notReceivingIt;
+
+  /// No description provided for @makeSureEmailIsCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Make sure your email address is correct:'**
+  String get makeSureEmailIsCorrect;
+
+  /// No description provided for @changeIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Change it'**
+  String get changeIt;
+
+  /// No description provided for @waitUpToFiveMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait up to 5 minutes.'**
+  String get waitUpToFiveMinutes;
+
+  /// No description provided for @emailMayTakeAWhile.
+  ///
+  /// In en, this message translates to:
+  /// **'Depending on your email provider, it can take a while to arrive.'**
+  String get emailMayTakeAWhile;
+
+  /// No description provided for @stillNotGettingIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Still not getting it?'**
+  String get stillNotGettingIt;
+
+  /// No description provided for @didYouMakeSureEmailIsCorrect.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you make sure your email address is correct?'**
+  String get didYouMakeSureEmailIsCorrect;
+
+  /// No description provided for @didYouWaitFiveMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you wait 5 minutes?'**
+  String get didYouWaitFiveMinutes;
+
+  /// No description provided for @ifSoX.
+  ///
+  /// In en, this message translates to:
+  /// **'If so, {param}.'**
+  String ifSoX(String param);
+
+  /// No description provided for @proceedToHelpPage.
+  ///
+  /// In en, this message translates to:
+  /// **'proceed to this page to solve the issue'**
+  String get proceedToHelpPage;
+
+  /// No description provided for @mustAgreeToPolicies.
+  ///
+  /// In en, this message translates to:
+  /// **'You must agree to the Lishogi policies listed below:'**
+  String get mustAgreeToPolicies;
+
+  /// No description provided for @newPasswordsDontMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The new passwords don\'t match'**
+  String get newPasswordsDontMatch;
+
+  /// No description provided for @signupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up failed. Please try again.'**
+  String get signupFailed;
+
+  /// No description provided for @waitFewSecondsAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait a few seconds and try again.'**
+  String get waitFewSecondsAndTryAgain;
+
+  /// No description provided for @formExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This form has expired. Please try again.'**
+  String get formExpired;
+
+  /// No description provided for @linkInvalidOrExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is invalid or has expired. Please request a new one.'**
+  String get linkInvalidOrExpired;
+
+  /// No description provided for @linkInvalidOrOtherAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'This link is no longer valid, or is for a different account.'**
+  String get linkInvalidOrOtherAccount;
+
+  /// No description provided for @usernameAlreadyChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already changed your username'**
+  String get usernameAlreadyChanged;
+
+  /// No description provided for @pleaseWaitBeforeTryingAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please wait some time before trying again.'**
+  String get pleaseWaitBeforeTryingAgain;
+
+  /// No description provided for @errorOccurredX.
+  ///
+  /// In en, this message translates to:
+  /// **'Error occurred - {param}'**
+  String errorOccurredX(String param);
+
+  /// No description provided for @reopenYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Reopen your account'**
+  String get reopenYourAccount;
+
+  /// No description provided for @reopenAccountIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'If you closed your account, but have since changed your mind, you can reopen it here.'**
+  String get reopenAccountIntro;
+
+  /// No description provided for @reopenAccountConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'You need the email address the account had when you closed it. Reopening does not work if a moderator closed the account, if the account was restricted, or if another account now uses that email address.'**
+  String get reopenAccountConditions;
+
+  /// No description provided for @reopenAccountCaptcha.
+  ///
+  /// In en, this message translates to:
+  /// **'Solve the shogi captcha below, and we will send you an email containing a link to reopen your account.'**
+  String get reopenAccountCaptcha;
+
+  /// No description provided for @emailOfTheAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Email address associated with the account'**
+  String get emailOfTheAccount;
+
+  /// No description provided for @noAccountWithUsername.
+  ///
+  /// In en, this message translates to:
+  /// **'No account found with this username.'**
+  String get noAccountWithUsername;
+
+  /// No description provided for @accountAlreadyActive.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is already active.'**
+  String get accountAlreadyActive;
+
+  /// No description provided for @loggedInDevicesX.
+  ///
+  /// In en, this message translates to:
+  /// **'This is a list of devices and applications that are logged into your account. If you notice any suspicious activity, make sure to {param1} and {param2}.'**
+  String loggedInDevicesX(String param1, String param2);
+
+  /// No description provided for @checkYourRecoveryEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'check your recovery email address'**
+  String get checkYourRecoveryEmail;
+
+  /// No description provided for @changeYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'change your password'**
+  String get changeYourPassword;
+
+  /// No description provided for @currentSession.
+  ///
+  /// In en, this message translates to:
+  /// **'CURRENT'**
+  String get currentSession;
+
+  /// No description provided for @thirdPartyAppPermissionsX.
+  ///
+  /// In en, this message translates to:
+  /// **'Third party application with permissions: {param}'**
+  String thirdPartyAppPermissionsX(String param);
+
+  /// No description provided for @thirdPartyAppPublicData.
+  ///
+  /// In en, this message translates to:
+  /// **'Third party application using only public data.'**
+  String get thirdPartyAppPublicData;
+
+  /// No description provided for @lastUsedX.
+  ///
+  /// In en, this message translates to:
+  /// **'Last used {param}'**
+  String lastUsedX(String param);
+
+  /// No description provided for @revoke.
+  ///
+  /// In en, this message translates to:
+  /// **'Revoke'**
+  String get revoke;
+
+  /// No description provided for @failedToRevokeAccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to revoke access'**
+  String get failedToRevokeAccess;
+
+  /// No description provided for @emailConfirmHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help with email confirmation'**
+  String get emailConfirmHelp;
+
+  /// No description provided for @didNotReceiveConfirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'You signed up, but didn\'t receive your confirmation email?'**
+  String get didNotReceiveConfirmation;
+
+  /// No description provided for @whatUsernameDidYouCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'What username did you create?'**
+  String get whatUsernameDidYouCreate;
+
+  /// No description provided for @noUserByNameX.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find any user by this name: {param}.'**
+  String noUserByNameX(String param);
+
+  /// No description provided for @youCanUseItToX.
+  ///
+  /// In en, this message translates to:
+  /// **'You can use it to {param}.'**
+  String youCanUseItToX(String param);
+
+  /// No description provided for @createNewAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'create a new account'**
+  String get createNewAccount;
+
+  /// No description provided for @emailSentToX.
+  ///
+  /// In en, this message translates to:
+  /// **'We have sent an email to {param}.'**
+  String emailSentToX(String param);
+
+  /// No description provided for @emailTakesTime.
+  ///
+  /// In en, this message translates to:
+  /// **'It can take some time to arrive.'**
+  String get emailTakesTime;
+
+  /// No description provided for @waitTenMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait 10 minutes and refresh your email inbox.'**
+  String get waitTenMinutes;
+
+  /// No description provided for @checkSpamFolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Also check your spam folder, it might end up there. If so, mark it as NOT spam.'**
+  String get checkSpamFolder;
+
+  /// No description provided for @sendUsThisEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'If everything else fails, then send us this email:'**
+  String get sendUsThisEmail;
+
+  /// No description provided for @copyAndSendToX.
+  ///
+  /// In en, this message translates to:
+  /// **'Copy and paste the above text and send it to {param}'**
+  String copyAndSendToX(String param);
+
+  /// No description provided for @weWillComeBackToYou.
+  ///
+  /// In en, this message translates to:
+  /// **'We will come back to you shortly to help you complete your signup.'**
+  String get weWillComeBackToYou;
+
+  /// No description provided for @userXIsConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'The user {param} is successfully confirmed.'**
+  String userXIsConfirmed(String param);
+
+  /// No description provided for @youCanX.
+  ///
+  /// In en, this message translates to:
+  /// **'You can {param}.'**
+  String youCanX(String param);
+
+  /// No description provided for @loginRightNowAsX.
+  ///
+  /// In en, this message translates to:
+  /// **'login right now as {param}'**
+  String loginRightNowAsX(String param);
+
+  /// No description provided for @noConfirmationNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not need a confirmation email.'**
+  String get noConfirmationNeeded;
+
+  /// No description provided for @accountXIsClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'The account {param} is closed.'**
+  String accountXIsClosed(String param);
+
+  /// No description provided for @accountXHasNoEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'The account {param} doesn\'t have an email.'**
+  String accountXHasNoEmail(String param);
+
+  /// No description provided for @visitTheX.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit the {param}.'**
+  String visitTheX(String param);
+
+  /// No description provided for @contactPage.
+  ///
+  /// In en, this message translates to:
+  /// **'contact page'**
+  String get contactPage;
+
+  /// No description provided for @youOrXTooManyGames.
+  ///
+  /// In en, this message translates to:
+  /// **'You or {param} have too many ongoing games.'**
+  String youOrXTooManyGames(String param);
+
+  /// No description provided for @alreadyPlayingX.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already playing {param}'**
+  String alreadyPlayingX(String param);
+
+  /// No description provided for @failedToCreateRematch.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, couldn\'t create the rematch.'**
+  String get failedToCreateRematch;
+
+  /// No description provided for @thereIsAGameInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'There is a game in progress!'**
+  String get thereIsAGameInProgress;
+
+  /// No description provided for @accessDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'403 - Access denied!'**
+  String get accessDenied;
+
+  /// No description provided for @notAuthorizedToAccessPage.
+  ///
+  /// In en, this message translates to:
+  /// **'You tried to visit a page you\'re not authorized to access.'**
+  String get notAuthorizedToAccessPage;
+
+  /// No description provided for @simultaneousExhibition.
+  ///
+  /// In en, this message translates to:
+  /// **'Simultaneous exhibition'**
+  String get simultaneousExhibition;
+
+  /// No description provided for @simulLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'SIMUL'**
+  String get simulLabel;
+
+  /// No description provided for @nbWinsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} W'**
+  String nbWinsShort(String param);
+
+  /// No description provided for @nbDrawsShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} D'**
+  String nbDrawsShort(String param);
+
+  /// No description provided for @nbLossesShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} L'**
+  String nbLossesShort(String param);
+
+  /// No description provided for @nbOngoingShort.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} ongoing'**
+  String nbOngoingShort(String param);
+
+  /// No description provided for @aboutSimulImageAlt.
+  ///
+  /// In en, this message translates to:
+  /// **'Simul IRL with Bobby Fischer'**
+  String get aboutSimulImageAlt;
+
+  /// No description provided for @postEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'edited'**
+  String get postEdited;
+
+  /// No description provided for @deleteTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete topic'**
+  String get deleteTopic;
+
+  /// No description provided for @deleteTopicConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the whole topic with all its replies?'**
+  String get deleteTopicConfirm;
+
+  /// No description provided for @postErased.
+  ///
+  /// In en, this message translates to:
+  /// **'erased'**
+  String get postErased;
+
+  /// No description provided for @xReactedWithY.
+  ///
+  /// In en, this message translates to:
+  /// **'{param1} reacted with {param2}'**
+  String xReactedWithY(String param1, String param2);
+
+  /// No description provided for @cannotPostToCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot post to this category'**
+  String get cannotPostToCategory;
+
+  /// No description provided for @postLengthXToY.
+  ///
+  /// In en, this message translates to:
+  /// **'A post must have between {param1} and {param2} characters.'**
+  String postLengthXToY(String param1, String param2);
+
+  /// No description provided for @postNoLongerExists.
+  ///
+  /// In en, this message translates to:
+  /// **'Post no longer exists.'**
+  String get postNoLongerExists;
+
+  /// No description provided for @notAuthorizedToEditPost.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not authorized to modify this post.'**
+  String get notAuthorizedToEditPost;
+
+  /// No description provided for @postCannotBeEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'Post can no longer be edited'**
+  String get postCannotBeEdited;
+
+  /// No description provided for @editWasNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Your edit was not saved:'**
+  String get editWasNotSaved;
+
+  /// No description provided for @tooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Try again later.'**
+  String get tooManyRequests;
+
+  /// No description provided for @failedToDeletePost.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to delete the post'**
+  String get failedToDeletePost;
+
+  /// No description provided for @failedToReact.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to send forum post reaction'**
+  String get failedToReact;
+
+  /// No description provided for @importFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The game could not be imported, please try again later.'**
+  String get importFailed;
+
+  /// No description provided for @tooManyImports.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many games imported, please try again later.'**
+  String get tooManyImports;
+
+  /// No description provided for @invalidClock.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid clock'**
+  String get invalidClock;
+
+  /// No description provided for @variantTimeControlUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t play that time control with this variant'**
+  String get variantTimeControlUnavailable;
+
+  /// No description provided for @noRatedUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t create rated unlimited in lobby'**
+  String get noRatedUnlimited;
+
+  /// No description provided for @invalidHandicap.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid handicap'**
+  String get invalidHandicap;
+
+  /// No description provided for @chooseColorForHandicap.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a colour for a handicap game'**
+  String get chooseColorForHandicap;
+
+  /// No description provided for @invalidCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid characters'**
+  String get invalidCharacters;
+
+  /// No description provided for @mustNotContainLishogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Must not contain \"lishogi\"'**
+  String get mustNotContainLishogi;
+
+  /// No description provided for @atLeastOneVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'At least one variant'**
+  String get atLeastOneVariant;
+
+  /// No description provided for @customPositionOneVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom position allowed only with one variant'**
+  String get customPositionOneVariant;
+
+  /// No description provided for @customPositionInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom position is not valid'**
+  String get customPositionInvalid;
+
+  /// No description provided for @tooManySimuls.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many simuls created, please try again later.'**
+  String get tooManySimuls;
+
+  /// No description provided for @dateMustBeInFuture.
+  ///
+  /// In en, this message translates to:
+  /// **'The date must be set in the future'**
+  String get dateMustBeInFuture;
+
+  /// No description provided for @tooManyTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tournaments created, please try again later.'**
+  String get tooManyTournaments;
+
+  /// No description provided for @newTeamBattle.
+  ///
+  /// In en, this message translates to:
+  /// **'New Team Battle'**
+  String get newTeamBattle;
+
+  /// No description provided for @entryConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Entry conditions'**
+  String get entryConditions;
+
+  /// No description provided for @askToJoinHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Players can only join after you approve their request'**
+  String get askToJoinHelp;
+
+  /// No description provided for @maxPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Max players allowed to join'**
+  String get maxPlayers;
+
+  /// No description provided for @maxPlayersHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot be higher than format default'**
+  String get maxPlayersHelp;
 
   /// No description provided for @minimumRatedGames.
   ///
   /// In en, this message translates to:
   /// **'Minimum rated games'**
   String get minimumRatedGames;
-
-  /// No description provided for @minimumAccountAge.
-  ///
-  /// In en, this message translates to:
-  /// **'Minimum account age'**
-  String get minimumAccountAge;
-
-  /// No description provided for @titledPlayersBypassRestriction.
-  ///
-  /// In en, this message translates to:
-  /// **'Titled players bypass this restriction.'**
-  String get titledPlayersBypassRestriction;
 
   /// No description provided for @minimumRating.
   ///
@@ -11311,107 +10657,323 @@ abstract class AppLocalizations {
   /// **'Maximum weekly rating'**
   String get maximumWeeklyRating;
 
-  /// No description provided for @positionInputHelp.
+  /// No description provided for @ratedTournamentHelp.
   ///
   /// In en, this message translates to:
-  /// **'Paste a valid FEN to start every game from a given position.\nIt only works for standard games, not with variants.\nYou can use the {param} to generate a FEN position, then paste it here.\nLeave empty to start games from the normal initial position.'**
-  String positionInputHelp(String param);
+  /// **'Games are rated and impact players ratings'**
+  String get ratedTournamentHelp;
 
-  /// No description provided for @cancelSimul.
+  /// No description provided for @tournamentChatHelp.
   ///
   /// In en, this message translates to:
-  /// **'Cancel the simul'**
-  String get cancelSimul;
+  /// **'Let players discuss in a chat room'**
+  String get tournamentChatHelp;
 
-  /// No description provided for @simulHostcolor.
+  /// No description provided for @positionHelp.
   ///
   /// In en, this message translates to:
-  /// **'Host colour for each game'**
-  String get simulHostcolor;
+  /// **'Paste a valid SFEN to start every game from a given position.'**
+  String get positionHelp;
 
-  /// No description provided for @estimatedStart.
+  /// No description provided for @positionHelpEditorX.
   ///
   /// In en, this message translates to:
-  /// **'Estimated start time'**
-  String get estimatedStart;
+  /// **'You can use the {param} to generate a SFEN position, then paste it here.'**
+  String positionHelpEditorX(String param);
 
-  /// No description provided for @simulFeatured.
+  /// No description provided for @positionHelpEditorLink.
   ///
   /// In en, this message translates to:
-  /// **'Feature on {param}'**
-  String simulFeatured(String param);
+  /// **'board editor'**
+  String get positionHelpEditorLink;
 
-  /// No description provided for @simulFeaturedHelp.
+  /// No description provided for @positionHelpEmpty.
   ///
   /// In en, this message translates to:
-  /// **'Show your simul to everyone on {param}. Disable for private simuls.'**
-  String simulFeaturedHelp(String param);
+  /// **'Leave empty to start games from the normal initial position.'**
+  String get positionHelpEmpty;
 
-  /// No description provided for @simulDescription.
+  /// No description provided for @leaveEmptyToStartNow.
   ///
   /// In en, this message translates to:
-  /// **'Simul description'**
-  String get simulDescription;
+  /// **'Leave empty to start now'**
+  String get leaveEmptyToStartNow;
 
-  /// No description provided for @simulDescriptionHelp.
+  /// No description provided for @tournamentDescriptionHelp.
   ///
   /// In en, this message translates to:
-  /// **'Anything you want to tell the participants?'**
-  String get simulDescriptionHelp;
+  /// **'Anything special you want to tell the participants? Try to keep it short.'**
+  String get tournamentDescriptionHelp;
 
-  /// No description provided for @youCanFormatTextUsing.
+  /// No description provided for @cannotReceiveChallenges.
   ///
   /// In en, this message translates to:
-  /// **'You can format text using {param}.'**
-  String youCanFormatTextUsing(String param);
+  /// **'You cannot receive challenges from all users'**
+  String get cannotReceiveChallenges;
 
-  /// No description provided for @embedsAvailable.
+  /// No description provided for @notOrganizedByLishogi.
   ///
   /// In en, this message translates to:
-  /// **'Paste a game URL or a study chapter URL to embed it.'**
-  String get embedsAvailable;
+  /// **'This tournament is NOT organized by Lishogi.'**
+  String get notOrganizedByLishogi;
 
-  /// No description provided for @inYourLocalTimezone.
+  /// No description provided for @notResponsibleForPrizes.
   ///
   /// In en, this message translates to:
-  /// **'In your own local timezone'**
-  String get inYourLocalTimezone;
+  /// **'If it has prizes, Lishogi is NOT responsible for paying them.'**
+  String get notResponsibleForPrizes;
 
-  /// No description provided for @tournChat.
+  /// No description provided for @tourFinishInFuture.
   ///
   /// In en, this message translates to:
-  /// **'Tournament chat'**
-  String get tournChat;
+  /// **'Finish date needs to be in the future'**
+  String get tourFinishInFuture;
 
-  /// No description provided for @noChat.
+  /// No description provided for @tourVariantLocked.
   ///
   /// In en, this message translates to:
-  /// **'No chat'**
-  String get noChat;
+  /// **'Can\'t change variant after players have joined'**
+  String get tourVariantLocked;
 
-  /// No description provided for @onlyTeamLeaders.
+  /// No description provided for @tourClockLocked.
   ///
   /// In en, this message translates to:
-  /// **'Only team leaders'**
-  String get onlyTeamLeaders;
+  /// **'Can\'t change clock control after players have joined'**
+  String get tourClockLocked;
 
-  /// No description provided for @onlyTeamMembers.
+  /// No description provided for @tourRatedLocked.
   ///
   /// In en, this message translates to:
-  /// **'Only team members'**
-  String get onlyTeamMembers;
+  /// **'Can\'t change rated mode after players have joined'**
+  String get tourRatedLocked;
 
-  /// No description provided for @moveListNavigation.
+  /// No description provided for @tourProModeLocked.
   ///
   /// In en, this message translates to:
-  /// **'Move list navigation'**
-  String get moveListNavigation;
+  /// **'Can\'t change to professional mode after players have joined'**
+  String get tourProModeLocked;
 
-  /// No description provided for @mouseTricks.
+  /// No description provided for @tourFormatLocked.
   ///
   /// In en, this message translates to:
-  /// **'Mouse tricks'**
-  String get mouseTricks;
+  /// **'Can\'t change format after tournament is created'**
+  String get tourFormatLocked;
+
+  /// No description provided for @tourCandidatesLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t change tournament from \'candidates only\' to open, if candidates list is not empty'**
+  String get tourCandidatesLocked;
+
+  /// No description provided for @tourDurationLocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t change tournament duration after tournament ends'**
+  String get tourDurationLocked;
+
+  /// No description provided for @tourInvalidPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid starting position'**
+  String get tourInvalidPosition;
+
+  /// No description provided for @tourInvalidDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Provide valid duration'**
+  String get tourInvalidDuration;
+
+  /// No description provided for @tourEndTooEarly.
+  ///
+  /// In en, this message translates to:
+  /// **'End date needs to come at least 20 minutes after start date'**
+  String get tourEndTooEarly;
+
+  /// No description provided for @tourCannotBeRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Games with this time control cannot be rated'**
+  String get tourCannotBeRated;
+
+  /// No description provided for @tourNoArenaCorrespondence.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot have correspondence in arena format'**
+  String get tourNoArenaCorrespondence;
+
+  /// No description provided for @tourDurationTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Increase tournament duration, or decrease game clock'**
+  String get tourDurationTooShort;
+
+  /// No description provided for @tourDurationTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduce tournament duration'**
+  String get tourDurationTooLong;
+
+  /// No description provided for @tourTeamBattleArenaOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Team battle supports only arena format'**
+  String get tourTeamBattleArenaOnly;
+
+  /// No description provided for @tourTeamBattleNoCandidates.
+  ///
+  /// In en, this message translates to:
+  /// **'Team battle doesn\'t support candidates only option'**
+  String get tourTeamBattleNoCandidates;
+
+  /// No description provided for @tourInvalidMaxPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid max players - limit must be less than format default (faq) and greater than 1'**
+  String get tourInvalidMaxPlayers;
+
+  /// No description provided for @tourInvalidRatings.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid ratings'**
+  String get tourInvalidRatings;
+
+  /// No description provided for @xTournamentStats.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} tournament stats'**
+  String xTournamentStats(String param);
+
+  /// No description provided for @rankAvgExplanation.
+  ///
+  /// In en, this message translates to:
+  /// **'The rank avg is a percentage of your ranking. Lower is better.'**
+  String get rankAvgExplanation;
+
+  /// No description provided for @rankAvgExample.
+  ///
+  /// In en, this message translates to:
+  /// **'For instance, being ranked 3 in a tournament of 100 players = 3%. Being ranked 10 in a tournament of 1000 players = 1%.'**
+  String get rankAvgExample;
+
+  /// No description provided for @averagesAreX.
+  ///
+  /// In en, this message translates to:
+  /// **'All averages on this page are {param}.'**
+  String averagesAreX(String param);
+
+  /// No description provided for @medians.
+  ///
+  /// In en, this message translates to:
+  /// **'medians'**
+  String get medians;
+
+  /// No description provided for @pointsAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Points avg'**
+  String get pointsAvg;
+
+  /// No description provided for @pointsSum.
+  ///
+  /// In en, this message translates to:
+  /// **'Points sum'**
+  String get pointsSum;
+
+  /// No description provided for @rankAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Rank avg'**
+  String get rankAvg;
+
+  /// No description provided for @totalRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get totalRow;
+
+  /// No description provided for @xHasNotCreatedTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} hasn\'t created any tournament yet!'**
+  String xHasNotCreatedTournaments(String param);
+
+  /// No description provided for @xHasNotPlayedTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} hasn\'t played in any tournament yet!'**
+  String xHasNotPlayedTournaments(String param);
+
+  /// No description provided for @xHasNotJoinedTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} hasn\'t joined any tournament yet!'**
+  String xHasNotJoinedTournaments(String param);
+
+  /// No description provided for @xUpcomingTournaments.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} upcoming tournaments'**
+  String xUpcomingTournaments(String param);
+
+  /// No description provided for @gameWithXIsOver.
+  ///
+  /// In en, this message translates to:
+  /// **'Your game with {param} is over.'**
+  String gameWithXIsOver(String param);
+
+  /// No description provided for @xPlayedAMove.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} played a move'**
+  String xPlayedAMove(String param);
+
+  /// No description provided for @takebackOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Takeback offer'**
+  String get takebackOffer;
+
+  /// No description provided for @xProposesTakeback.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} proposes a takeback'**
+  String xProposesTakeback(String param);
+
+  /// No description provided for @drawOffer.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw offer'**
+  String get drawOffer;
+
+  /// No description provided for @aboutToLoseOnTimeAgainstX.
+  ///
+  /// In en, this message translates to:
+  /// **'You are about to lose on time against {param}'**
+  String aboutToLoseOnTimeAgainstX(String param);
+
+  /// No description provided for @xChallengesYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} challenges you!'**
+  String xChallengesYou(String param);
+
+  /// No description provided for @xAcceptsYourChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} accepts your challenge!'**
+  String xAcceptsYourChallenge(String param);
+
+  /// No description provided for @navigateMoveTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigate the move tree'**
+  String get navigateMoveTree;
+
+  /// No description provided for @analysisOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis options'**
+  String get analysisOptions;
 
   /// No description provided for @toggleLocalAnalysis.
   ///
@@ -11425,17 +10987,17 @@ abstract class AppLocalizations {
   /// **'Toggle all computer analysis'**
   String get toggleAllAnalysis;
 
-  /// No description provided for @playComputerMove.
+  /// No description provided for @computerArrows.
   ///
   /// In en, this message translates to:
-  /// **'Play best computer move'**
-  String get playComputerMove;
+  /// **'Computer arrows'**
+  String get computerArrows;
 
-  /// No description provided for @analysisOptions.
+  /// No description provided for @playComputerBestMove.
   ///
   /// In en, this message translates to:
-  /// **'Analysis options'**
-  String get analysisOptions;
+  /// **'Play computer best move'**
+  String get playComputerBestMove;
 
   /// No description provided for @focusChat.
   ///
@@ -11446,248 +11008,362 @@ abstract class AppLocalizations {
   /// No description provided for @showHelpDialog.
   ///
   /// In en, this message translates to:
-  /// **'View this help overlay'**
+  /// **'Show this help dialog'**
   String get showHelpDialog;
 
-  /// No description provided for @reopenYourAccount.
+  /// No description provided for @studyActions.
   ///
   /// In en, this message translates to:
-  /// **'Reopen your account'**
-  String get reopenYourAccount;
+  /// **'Study actions'**
+  String get studyActions;
 
-  /// No description provided for @reopenYourAccountDescription.
+  /// No description provided for @mouseTricks.
   ///
   /// In en, this message translates to:
-  /// **'If you closed your account, but have since changed your mind, you get a chance of getting your account back.'**
-  String get reopenYourAccountDescription;
+  /// **'Mouse tricks'**
+  String get mouseTricks;
 
-  /// No description provided for @emailAssociatedToaccount.
+  /// No description provided for @cannotImportNotationX.
   ///
   /// In en, this message translates to:
-  /// **'Email address associated to the account'**
-  String get emailAssociatedToaccount;
+  /// **'Cannot import notation - {param}'**
+  String cannotImportNotationX(String param);
 
-  /// No description provided for @sentEmailWithLink.
+  /// No description provided for @failedToSavePremoves.
   ///
   /// In en, this message translates to:
-  /// **'We\'ve sent you an email with a link.'**
-  String get sentEmailWithLink;
+  /// **'Failed to save conditional premoves. Reload the page to check the saved ones.'**
+  String get failedToSavePremoves;
 
-  /// No description provided for @tournamentEntryCode.
+  /// No description provided for @moveAnnotation.
   ///
   /// In en, this message translates to:
-  /// **'Tournament entry code'**
-  String get tournamentEntryCode;
+  /// **'Move annotation'**
+  String get moveAnnotation;
 
-  /// No description provided for @hangOn.
+  /// No description provided for @noEngineSupported.
   ///
   /// In en, this message translates to:
-  /// **'Hang on!'**
-  String get hangOn;
+  /// **'No engine supported'**
+  String get noEngineSupported;
 
-  /// No description provided for @gameInProgress.
+  /// No description provided for @cannotAnalysePosition.
   ///
   /// In en, this message translates to:
-  /// **'You have a game in progress with {param}.'**
-  String gameInProgress(String param);
+  /// **'Cannot analyse this position'**
+  String get cannotAnalysePosition;
 
-  /// No description provided for @abortTheGame.
+  /// No description provided for @cloud.
   ///
   /// In en, this message translates to:
-  /// **'Abort the game'**
-  String get abortTheGame;
+  /// **'Cloud'**
+  String get cloud;
 
-  /// No description provided for @resignTheGame.
+  /// No description provided for @fileSizeLimitX.
   ///
   /// In en, this message translates to:
-  /// **'Resign the game'**
-  String get resignTheGame;
+  /// **'File size must not exceed {param}MB.'**
+  String fileSizeLimitX(String param);
 
-  /// No description provided for @youCantStartNewGame.
+  /// No description provided for @onlyJpgAndPng.
   ///
   /// In en, this message translates to:
-  /// **'You can\'t start a new game while it\'s your turn.'**
-  String get youCantStartNewGame;
+  /// **'Only JPG and PNG images are allowed.'**
+  String get onlyJpgAndPng;
 
-  /// No description provided for @since.
+  /// No description provided for @uploadFailed.
   ///
   /// In en, this message translates to:
-  /// **'Since'**
-  String get since;
+  /// **'Upload failed. Please try again.'**
+  String get uploadFailed;
 
-  /// No description provided for @until.
+  /// No description provided for @uploading.
   ///
   /// In en, this message translates to:
-  /// **'Until'**
-  String get until;
+  /// **'Uploading…'**
+  String get uploading;
 
-  /// No description provided for @lichessDbExplanation.
+  /// No description provided for @uploadHintX.
   ///
   /// In en, this message translates to:
-  /// **'Rated games played on Lichess'**
-  String get lichessDbExplanation;
+  /// **'JPG, PNG; Max {param}MB'**
+  String uploadHintX(String param);
 
-  /// No description provided for @switchSides.
+  /// No description provided for @uploadCoverImage.
   ///
   /// In en, this message translates to:
-  /// **'Switch sides'**
-  String get switchSides;
+  /// **'Upload cover image'**
+  String get uploadCoverImage;
 
-  /// No description provided for @closingAccountWithdrawAppeal.
+  /// No description provided for @coverImagePreview.
   ///
   /// In en, this message translates to:
-  /// **'Closing your account will withdraw your appeal'**
-  String get closingAccountWithdrawAppeal;
+  /// **'Cover image preview'**
+  String get coverImagePreview;
 
-  /// No description provided for @ourEventTips.
+  /// No description provided for @removeImage.
   ///
   /// In en, this message translates to:
-  /// **'Our tips for organising events'**
-  String get ourEventTips;
+  /// **'Remove image'**
+  String get removeImage;
 
-  /// No description provided for @instructions.
+  /// No description provided for @unknownCommandX.
   ///
   /// In en, this message translates to:
-  /// **'Instructions'**
-  String get instructions;
+  /// **'Unknown command: \"{param}\". Type /help for the list of commands'**
+  String unknownCommandX(String param);
 
-  /// No description provided for @showMeEverything.
+  /// No description provided for @cliCommands.
   ///
   /// In en, this message translates to:
-  /// **'Show me everything'**
-  String get showMeEverything;
+  /// **'Commands'**
+  String get cliCommands;
 
-  /// No description provided for @lichessPatronInfo.
+  /// No description provided for @globalHotkeys.
   ///
   /// In en, this message translates to:
-  /// **'Lichess is a charity and entirely free/libre open source software. We depend on user donations to support our operating costs, development, and content. Without our generous community, we would not be able to keep the site running. Thank you for joining us!'**
-  String get lichessPatronInfo;
+  /// **'Global hotkeys'**
+  String get globalHotkeys;
 
-  /// No description provided for @nothingToSeeHere.
+  /// No description provided for @watchSomeonePlay.
   ///
   /// In en, this message translates to:
-  /// **'Nothing to see here at the moment.'**
-  String get nothingToSeeHere;
+  /// **'Watch someone play'**
+  String get watchSomeonePlay;
 
-  /// No description provided for @stats.
+  /// No description provided for @challengeSomeone.
   ///
   /// In en, this message translates to:
-  /// **'Stats'**
-  String get stats;
+  /// **'Challenge someone to play'**
+  String get challengeSomeone;
 
-  /// No description provided for @accessibility.
+  /// No description provided for @changeBackgroundTheme.
   ///
   /// In en, this message translates to:
-  /// **'Accessibility'**
-  String get accessibility;
+  /// **'Change the background theme'**
+  String get changeBackgroundTheme;
 
-  /// No description provided for @enableBlindMode.
+  /// No description provided for @watchSomeoneStream.
   ///
   /// In en, this message translates to:
-  /// **'Enable blind mode'**
-  String get enableBlindMode;
+  /// **'Watch someone stream'**
+  String get watchSomeoneStream;
 
-  /// No description provided for @disableBlindMode.
+  /// No description provided for @searchForUser.
   ///
   /// In en, this message translates to:
-  /// **'Disable blind mode'**
-  String get disableBlindMode;
+  /// **'Search for a user'**
+  String get searchForUser;
 
-  /// No description provided for @copyToClipboard.
+  /// No description provided for @typeACommand.
   ///
   /// In en, this message translates to:
-  /// **'Copy to clipboard'**
-  String get copyToClipboard;
+  /// **'Type a command'**
+  String get typeACommand;
 
-  /// No description provided for @online.
+  /// No description provided for @focusChatInput.
   ///
   /// In en, this message translates to:
-  /// **'online'**
-  String get online;
+  /// **'Focus the chat input'**
+  String get focusChatInput;
 
-  /// No description provided for @offline.
+  /// No description provided for @closeModals.
   ///
   /// In en, this message translates to:
-  /// **'offline'**
-  String get offline;
+  /// **'Close modals like this one'**
+  String get closeModals;
 
-  /// No description provided for @search.
+  /// No description provided for @clickToExpand.
   ///
   /// In en, this message translates to:
-  /// **'Search'**
-  String get search;
+  /// **'Click to expand'**
+  String get clickToExpand;
 
-  /// No description provided for @clearSearch.
+  /// No description provided for @blocking.
   ///
   /// In en, this message translates to:
-  /// **'Clear search'**
-  String get clearSearch;
+  /// **'Blocking...'**
+  String get blocking;
 
-  /// No description provided for @searchInX.
+  /// No description provided for @failedToBlock.
   ///
   /// In en, this message translates to:
-  /// **'Search in \"{param}\"'**
-  String searchInX(String param);
+  /// **'Failed to block'**
+  String get failedToBlock;
 
-  /// No description provided for @thereAreNoResultsForX.
+  /// No description provided for @failedToSavePreference.
   ///
   /// In en, this message translates to:
-  /// **'No results for \"{param}\"'**
-  String thereAreNoResultsForX(String param);
+  /// **'Failed to save preference'**
+  String get failedToSavePreference;
 
-  /// No description provided for @tags.
+  /// No description provided for @failedToLoadPage.
   ///
   /// In en, this message translates to:
-  /// **'Tags'**
-  String get tags;
+  /// **'Failed to load the page. Please try again.'**
+  String get failedToLoadPage;
 
-  /// No description provided for @enPassant.
+  /// No description provided for @fontColor.
   ///
   /// In en, this message translates to:
-  /// **'En passant rights'**
-  String get enPassant;
+  /// **'Font:'**
+  String get fontColor;
 
-  /// No description provided for @settings.
+  /// No description provided for @colorNumberX.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
-  String get settings;
+  /// **'Color #{param}:'**
+  String colorNumberX(String param);
 
-  /// No description provided for @verifyingYourDevice.
+  /// No description provided for @notSupportedByBrowser.
   ///
   /// In en, this message translates to:
-  /// **'Verifying your device...'**
-  String get verifyingYourDevice;
+  /// **'Your browser does not support this'**
+  String get notSupportedByBrowser;
 
-  /// No description provided for @chessOpenings.
+  /// No description provided for @helpTranslateLishogi.
   ///
   /// In en, this message translates to:
-  /// **'Chess openings'**
-  String get chessOpenings;
+  /// **'Help translate Lishogi'**
+  String get helpTranslateLishogi;
 
-  /// No description provided for @boards.
+  /// No description provided for @keyboardX.
   ///
   /// In en, this message translates to:
-  /// **'Boards'**
-  String get boards;
+  /// **'Keyboard: {param}'**
+  String keyboardX(String param);
 
-  /// No description provided for @write.
+  /// No description provided for @imageUrlHint.
   ///
   /// In en, this message translates to:
-  /// **'Write'**
-  String get write;
+  /// **'Use https:// or // and fewer than 350 bytes.'**
+  String get imageUrlHint;
 
-  /// No description provided for @preview.
+  /// No description provided for @currentTournamentRank.
   ///
   /// In en, this message translates to:
-  /// **'Preview'**
-  String get preview;
+  /// **'Current tournament rank'**
+  String get currentTournamentRank;
 
-  /// No description provided for @done.
+  /// No description provided for @voiceChatRequiresMediaDevices.
   ///
   /// In en, this message translates to:
-  /// **'Done'**
-  String get done;
+  /// **'Voice chat requires navigator.mediaDevices'**
+  String get voiceChatRequiresMediaDevices;
+
+  /// No description provided for @voiceChatOff.
+  ///
+  /// In en, this message translates to:
+  /// **'off'**
+  String get voiceChatOff;
+
+  /// No description provided for @voiceChatConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'connecting'**
+  String get voiceChatConnecting;
+
+  /// No description provided for @voiceChatOn.
+  ///
+  /// In en, this message translates to:
+  /// **'on'**
+  String get voiceChatOn;
+
+  /// No description provided for @voiceChatFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'failed'**
+  String get voiceChatFailed;
+
+  /// No description provided for @searchTournamentPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'Search tournament players'**
+  String get searchTournamentPlayers;
+
+  /// No description provided for @tournamentIsStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'The tournament is starting!'**
+  String get tournamentIsStarting;
+
+  /// No description provided for @cannotChallengeX.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot challenge player - {param}'**
+  String cannotChallengeX(String param);
+
+  /// No description provided for @tourFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get tourFull;
+
+  /// No description provided for @waitingToRejoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting to be able to re-join the tournament'**
+  String get waitingToRejoin;
+
+  /// No description provided for @openJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Open joining'**
+  String get openJoining;
+
+  /// No description provided for @closeJoining.
+  ///
+  /// In en, this message translates to:
+  /// **'Close joining'**
+  String get closeJoining;
+
+  /// No description provided for @topGames.
+  ///
+  /// In en, this message translates to:
+  /// **'Top games'**
+  String get topGames;
+
+  /// No description provided for @maxGamesReachedX.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum number of games reached: {param}'**
+  String maxGamesReachedX(String param);
+
+  /// No description provided for @currentPerfRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Current {param1} rating: {param2}.'**
+  String currentPerfRating(String param1, String param2);
+
+  /// No description provided for @initialPosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Initial position'**
+  String get initialPosition;
+
+  /// No description provided for @tourNotInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'The tournament is not in progress'**
+  String get tourNotInProgress;
+
+  /// No description provided for @arrangementHasGame.
+  ///
+  /// In en, this message translates to:
+  /// **'This pairing already has a game'**
+  String get arrangementHasGame;
+
+  /// No description provided for @arrangementPlayerLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'One of the players has left the tournament'**
+  String get arrangementPlayerLeft;
+
+  /// No description provided for @failedToCreateChallenge.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t create the challenge'**
+  String get failedToCreateChallenge;
 
   /// No description provided for @opponentLeftCounter.
   ///
@@ -11695,29 +11371,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Your opponent left the game. You can claim victory in {count} second.} other{Your opponent left the game. You can claim victory in {count} seconds.}}'**
   String opponentLeftCounter(int count);
 
-  /// No description provided for @mateInXHalfMoves.
+  /// No description provided for @nbMoves.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Mate in {count} half-move} other{Mate in {count} half-moves}}'**
-  String mateInXHalfMoves(int count);
-
-  /// No description provided for @numberBlunders.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} Blunder} other{{count} Blunders}}'**
-  String numberBlunders(int count);
-
-  /// No description provided for @numberMistakes.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} Mistake} other{{count} Mistakes}}'**
-  String numberMistakes(int count);
-
-  /// No description provided for @numberInaccuracies.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} Inaccuracy} other{{count} Inaccuracies}}'**
-  String numberInaccuracies(int count);
+  /// **'{count, plural, =1{{count} move} other{{count} moves}}'**
+  String nbMoves(int count);
 
   /// No description provided for @nbPlayers.
   ///
@@ -11730,12 +11388,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{{count} game} other{{count} games}}'**
   String nbGames(int count);
-
-  /// No description provided for @ratingXOverYGames.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} rating over {param2} game} other{{count} rating over {param2} games}}'**
-  String ratingXOverYGames(int count, String param2);
 
   /// No description provided for @nbBookmarks.
   ///
@@ -11755,12 +11407,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{count} hour} other{{count} hours}}'**
   String nbHours(int count);
 
-  /// No description provided for @nbMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} minute} other{{count} minutes}}'**
-  String nbMinutes(int count);
-
   /// No description provided for @rankIsUpdatedEveryNbMinutes.
   ///
   /// In en, this message translates to:
@@ -11778,6 +11424,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{{count} game with you} other{{count} games with you}}'**
   String nbGamesWithYou(int count);
+
+  /// No description provided for @xGetsNbMoreSeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{param1} gets {count} more second} other{{param1} gets {count} more seconds}}'**
+  String xGetsNbMoreSeconds(int count, String param1);
 
   /// No description provided for @nbRated.
   ///
@@ -11809,6 +11461,12 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{count} playing} other{{count} playing}}'**
   String nbPlaying(int count);
 
+  /// No description provided for @nbAdjourned.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} adjourned} other{{count} adjourned}}'**
+  String nbAdjourned(int count);
+
   /// No description provided for @giveNbSeconds.
   ///
   /// In en, this message translates to:
@@ -11827,12 +11485,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{count} study} other{{count} studies}}'**
   String nbStudies(int count);
 
-  /// No description provided for @nbSimuls.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} simul} other{{count} simuls}}'**
-  String nbSimuls(int count);
-
   /// No description provided for @moreThanNbRatedGames.
   ///
   /// In en, this message translates to:
@@ -11842,7 +11494,7 @@ abstract class AppLocalizations {
   /// No description provided for @moreThanNbPerfRatedGames.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{≥ {count} rated {param2} game} other{≥ {count} rated {param2} games}}'**
+  /// **'{count, plural, =1{≥ {count} {param2} rated game} other{≥ {count} {param2} rated games}}'**
   String moreThanNbPerfRatedGames(int count, String param2);
 
   /// No description provided for @needNbMorePerfGames.
@@ -11851,23 +11503,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{You need to play {count} more {param2} rated game} other{You need to play {count} more {param2} rated games}}'**
   String needNbMorePerfGames(int count, String param2);
 
-  /// No description provided for @needNbMoreGames.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{You need to play {count} more rated game} other{You need to play {count} more rated games}}'**
-  String needNbMoreGames(int count);
-
   /// No description provided for @nbImportedGames.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{{count} imported game} other{{count} imported games}}'**
   String nbImportedGames(int count);
-
-  /// No description provided for @nbFriendsOnline.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} friend online} other{{count} friends online}}'**
-  String nbFriendsOnline(int count);
 
   /// No description provided for @nbFollowers.
   ///
@@ -11880,6 +11520,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{{count} following} other{{count} following}}'**
   String nbFollowing(int count);
+
+  /// No description provided for @playedXTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Played {count} time} other{Played {count} times}}'**
+  String playedXTimes(int count);
 
   /// No description provided for @nbGamesInPlay.
   ///
@@ -11905,11 +11551,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{count} forum post} other{{count} forum posts}}'**
   String nbForumPosts(int count);
 
-  /// No description provided for @nbPerfTypePlayersThisWeek.
+  /// No description provided for @nbPerfTypePlayersThisMonth.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} {param2} player this week.} other{{count} {param2} players this week.}}'**
-  String nbPerfTypePlayersThisWeek(int count, String param2);
+  /// **'{count, plural, =1{{count} {param2} player this month.} other{{count} {param2} players this month.}}'**
+  String nbPerfTypePlayersThisMonth(int count, String param2);
 
   /// No description provided for @availableInNbLanguages.
   ///
@@ -11929,29 +11575,71 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{count} second} other{{count} seconds}}'**
   String nbSeconds(int count);
 
+  /// No description provided for @nbMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} minute} other{{count} minutes}}'**
+  String nbMinutes(int count);
+
   /// No description provided for @andSaveNbPremoveLines.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{and save {count} premove line} other{and save {count} premove lines}}'**
   String andSaveNbPremoveLines(int count);
 
+  /// No description provided for @nbCandidatePlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} candidate player} other{{count} candidate players}}'**
+  String nbCandidatePlayers(int count);
+
+  /// No description provided for @nbAcceptedPlayers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} accepted player} other{{count} accepted players}}'**
+  String nbAcceptedPlayers(int count);
+
+  /// No description provided for @nbOngoingGames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} ongoing game} other{{count} ongoing games}}'**
+  String nbOngoingGames(int count);
+
+  /// No description provided for @ratingOverNbGames.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} rating over {param2} game} other{{count} rating over {param2} games}}'**
+  String ratingOverNbGames(int count, String param2);
+
+  /// No description provided for @bannedForXMinutes.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Banned from playing for {count} minute. Reason: Too many aborts, unplayed games, or rage quits.} other{Banned from playing for {count} minutes. Reason: Too many aborts, unplayed games, or rage quits.}}'**
+  String bannedForXMinutes(int count);
+
+  /// No description provided for @xAndNbOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} and {param2} other} other{{count} and {param2} others}}'**
+  String xAndNbOthers(int count, String param2);
+
+  /// No description provided for @userDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} played {param2} game since {param3}.} other{{count} played {param2} games since {param3}.}}'**
+  String userDescription(int count, String param2, String param3);
+
+  /// No description provided for @nbComments.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{{count} comment} other{{count} comments}}'**
+  String nbComments(int count);
+
   /// No description provided for @stormMoveToStart.
   ///
   /// In en, this message translates to:
   /// **'Move to start'**
   String get stormMoveToStart;
-
-  /// No description provided for @stormYouPlayTheWhitePiecesInAllPuzzles.
-  ///
-  /// In en, this message translates to:
-  /// **'You play the white pieces in all puzzles'**
-  String get stormYouPlayTheWhitePiecesInAllPuzzles;
-
-  /// No description provided for @stormYouPlayTheBlackPiecesInAllPuzzles.
-  ///
-  /// In en, this message translates to:
-  /// **'You play the black pieces in all puzzles'**
-  String get stormYouPlayTheBlackPiecesInAllPuzzles;
 
   /// No description provided for @stormPuzzlesSolved.
   ///
@@ -12085,107 +11773,17 @@ abstract class AppLocalizations {
   /// **'Runs'**
   String get stormRuns;
 
-  /// No description provided for @stormGetReady.
+  /// No description provided for @stormNoPuzzlesAvailable.
   ///
   /// In en, this message translates to:
-  /// **'Get ready!'**
-  String get stormGetReady;
+  /// **'No puzzles are available right now.'**
+  String get stormNoPuzzlesAvailable;
 
-  /// No description provided for @stormWaitingForMorePlayers.
+  /// No description provided for @stormAllTime.
   ///
   /// In en, this message translates to:
-  /// **'Waiting for more players to join...'**
-  String get stormWaitingForMorePlayers;
-
-  /// No description provided for @stormRaceComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'Race complete!'**
-  String get stormRaceComplete;
-
-  /// No description provided for @stormSpectating.
-  ///
-  /// In en, this message translates to:
-  /// **'Spectating'**
-  String get stormSpectating;
-
-  /// No description provided for @stormJoinTheRace.
-  ///
-  /// In en, this message translates to:
-  /// **'Join the race!'**
-  String get stormJoinTheRace;
-
-  /// No description provided for @stormStartTheRace.
-  ///
-  /// In en, this message translates to:
-  /// **'Start the race'**
-  String get stormStartTheRace;
-
-  /// No description provided for @stormYourRankX.
-  ///
-  /// In en, this message translates to:
-  /// **'Your rank: {param}'**
-  String stormYourRankX(String param);
-
-  /// No description provided for @stormWaitForRematch.
-  ///
-  /// In en, this message translates to:
-  /// **'Wait for rematch'**
-  String get stormWaitForRematch;
-
-  /// No description provided for @stormNextRace.
-  ///
-  /// In en, this message translates to:
-  /// **'Next race'**
-  String get stormNextRace;
-
-  /// No description provided for @stormJoinRematch.
-  ///
-  /// In en, this message translates to:
-  /// **'Join rematch'**
-  String get stormJoinRematch;
-
-  /// No description provided for @stormWaitingToStart.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting to start'**
-  String get stormWaitingToStart;
-
-  /// No description provided for @stormCreateNewGame.
-  ///
-  /// In en, this message translates to:
-  /// **'Create a new game'**
-  String get stormCreateNewGame;
-
-  /// No description provided for @stormJoinPublicRace.
-  ///
-  /// In en, this message translates to:
-  /// **'Join a public race'**
-  String get stormJoinPublicRace;
-
-  /// No description provided for @stormRaceYourFriends.
-  ///
-  /// In en, this message translates to:
-  /// **'Race your friends'**
-  String get stormRaceYourFriends;
-
-  /// No description provided for @stormSkip.
-  ///
-  /// In en, this message translates to:
-  /// **'skip'**
-  String get stormSkip;
-
-  /// No description provided for @stormSkipHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'You can skip one move per race:'**
-  String get stormSkipHelp;
-
-  /// No description provided for @stormSkipExplanation.
-  ///
-  /// In en, this message translates to:
-  /// **'Skip this move to preserve your combo! Only works once per race.'**
-  String get stormSkipExplanation;
+  /// **'All-time'**
+  String get stormAllTime;
 
   /// No description provided for @stormFailedPuzzles.
   ///
@@ -12199,36 +11797,6 @@ abstract class AppLocalizations {
   /// **'Slow puzzles'**
   String get stormSlowPuzzles;
 
-  /// No description provided for @stormSkippedPuzzle.
-  ///
-  /// In en, this message translates to:
-  /// **'Skipped puzzle'**
-  String get stormSkippedPuzzle;
-
-  /// No description provided for @stormThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get stormThisWeek;
-
-  /// No description provided for @stormThisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get stormThisMonth;
-
-  /// No description provided for @stormAllTime.
-  ///
-  /// In en, this message translates to:
-  /// **'All-time'**
-  String get stormAllTime;
-
-  /// No description provided for @stormClickToReload.
-  ///
-  /// In en, this message translates to:
-  /// **'Click to reload'**
-  String get stormClickToReload;
-
   /// No description provided for @stormThisRunHasExpired.
   ///
   /// In en, this message translates to:
@@ -12240,6 +11808,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This run was opened in another tab!'**
   String get stormThisRunWasOpenedInAnotherTab;
+
+  /// No description provided for @stormRunFromAnotherTabSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'A run from another tab was saved, so this run would not count.'**
+  String get stormRunFromAnotherTabSaved;
+
+  /// No description provided for @stormClickToReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Click to reload'**
+  String get stormClickToReload;
+
+  /// No description provided for @stormRunNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'This run was not saved.'**
+  String get stormRunNotSaved;
+
+  /// No description provided for @stormRunNotSavedNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'This run was not saved: it ended before it could be verified.'**
+  String get stormRunNotSavedNotVerified;
+
+  /// No description provided for @stormRunMayNotBeSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'This run may not be saved: the request to the server failed. Check your connection.'**
+  String get stormRunMayNotBeSaved;
 
   /// No description provided for @stormXRuns.
   ///
@@ -12253,11 +11851,11 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{Played one run of {param2}} other{Played {count} runs of {param2}}}'**
   String stormPlayedNbRunsOfPuzzleStorm(int count, String param2);
 
-  /// No description provided for @streamerLichessStreamers.
+  /// No description provided for @streamerLishogiStreamers.
   ///
   /// In en, this message translates to:
-  /// **'Lichess streamers'**
-  String get streamerLichessStreamers;
+  /// **'Lishogi streamers'**
+  String get streamerLishogiStreamers;
 
   /// No description provided for @studyPrivate.
   ///
@@ -12295,12 +11893,6 @@ abstract class AppLocalizations {
   /// **'My favourite studies'**
   String get studyMyFavoriteStudies;
 
-  /// No description provided for @studyWhatAreStudies.
-  ///
-  /// In en, this message translates to:
-  /// **'What are studies?'**
-  String get studyWhatAreStudies;
-
   /// No description provided for @studyAllStudies.
   ///
   /// In en, this message translates to:
@@ -12312,6 +11904,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Studies created by {param}'**
   String studyStudiesCreatedByX(String param);
+
+  /// No description provided for @studyStudyByX.
+  ///
+  /// In en, this message translates to:
+  /// **'A shogi study by {param}'**
+  String studyStudyByX(String param);
 
   /// No description provided for @studyNoneYet.
   ///
@@ -12349,18 +11947,6 @@ abstract class AppLocalizations {
   /// **'Most popular'**
   String get studyMostPopular;
 
-  /// No description provided for @studyAlphabetical.
-  ///
-  /// In en, this message translates to:
-  /// **'Alphabetical'**
-  String get studyAlphabetical;
-
-  /// No description provided for @studyRelevant.
-  ///
-  /// In en, this message translates to:
-  /// **'Relevant'**
-  String get studyRelevant;
-
   /// No description provided for @studyAddNewChapter.
   ///
   /// In en, this message translates to:
@@ -12382,7 +11968,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyPleaseOnlyInvitePeopleYouKnow.
   ///
   /// In en, this message translates to:
-  /// **'Please only invite people who know you, and who actively want to join this study.'**
+  /// **'Please only invite people you know, and who actively want to join this study.'**
   String get studyPleaseOnlyInvitePeopleYouKnow;
 
   /// No description provided for @studySearchByUsername.
@@ -12403,11 +11989,11 @@ abstract class AppLocalizations {
   /// **'Contributor'**
   String get studyContributor;
 
-  /// No description provided for @studyRemove.
+  /// No description provided for @studyKick.
   ///
   /// In en, this message translates to:
-  /// **'Remove'**
-  String get studyRemove;
+  /// **'Kick'**
+  String get studyKick;
 
   /// No description provided for @studyLeaveTheStudy.
   ///
@@ -12427,11 +12013,11 @@ abstract class AppLocalizations {
   /// **'You are now a spectator'**
   String get studyYouAreNowASpectator;
 
-  /// No description provided for @studyPgnTags.
+  /// No description provided for @studyTags.
   ///
   /// In en, this message translates to:
-  /// **'PGN tags'**
-  String get studyPgnTags;
+  /// **'Tags'**
+  String get studyTags;
 
   /// No description provided for @studyLike.
   ///
@@ -12475,11 +12061,23 @@ abstract class AppLocalizations {
   /// **'Only the study contributors can request a computer analysis.'**
   String get studyOnlyContributorsCanRequestAnalysis;
 
+  /// No description provided for @studyGetAFullComputerAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a full server-side computer analysis of the mainline.'**
+  String get studyGetAFullComputerAnalysis;
+
   /// No description provided for @studyMakeSureTheChapterIsComplete.
   ///
   /// In en, this message translates to:
   /// **'Make sure the chapter is complete. You can only request analysis once.'**
   String get studyMakeSureTheChapterIsComplete;
+
+  /// No description provided for @studyAnalysisRequestDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'The computer analysis request was declined. You may have reached the daily limit, or another of your analyses is still in progress.'**
+  String get studyAnalysisRequestDeclined;
 
   /// No description provided for @studyAllSyncMembersRemainOnTheSamePosition.
   ///
@@ -12493,29 +12091,29 @@ abstract class AppLocalizations {
   /// **'Share changes with spectators and save them on the server'**
   String get studyShareChanges;
 
-  /// No description provided for @studyPlaying.
+  /// No description provided for @studyFirst.
   ///
   /// In en, this message translates to:
-  /// **'Playing'**
-  String get studyPlaying;
+  /// **'First'**
+  String get studyFirst;
 
-  /// No description provided for @studyShowResults.
+  /// No description provided for @studyPrevious.
   ///
   /// In en, this message translates to:
-  /// **'Results'**
-  String get studyShowResults;
-
-  /// No description provided for @studyShowEvalBar.
-  ///
-  /// In en, this message translates to:
-  /// **'Evaluation bars'**
-  String get studyShowEvalBar;
+  /// **'Previous'**
+  String get studyPrevious;
 
   /// No description provided for @studyNext.
   ///
   /// In en, this message translates to:
   /// **'Next'**
   String get studyNext;
+
+  /// No description provided for @studyLast.
+  ///
+  /// In en, this message translates to:
+  /// **'Last'**
+  String get studyLast;
 
   /// No description provided for @studyShareAndExport.
   ///
@@ -12529,35 +12127,17 @@ abstract class AppLocalizations {
   /// **'Clone'**
   String get studyCloneStudy;
 
-  /// No description provided for @studyStudyPgn.
+  /// No description provided for @studyChapterKif.
   ///
   /// In en, this message translates to:
-  /// **'Study PGN'**
-  String get studyStudyPgn;
+  /// **'Chapter KIF'**
+  String get studyChapterKif;
 
-  /// No description provided for @studyChapterPgn.
+  /// No description provided for @studyChapterCsa.
   ///
   /// In en, this message translates to:
-  /// **'Chapter PGN'**
-  String get studyChapterPgn;
-
-  /// No description provided for @studyCopyChapterPgn.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy PGN'**
-  String get studyCopyChapterPgn;
-
-  /// No description provided for @studyCopyRawChapterPgn.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy Raw PGN'**
-  String get studyCopyRawChapterPgn;
-
-  /// No description provided for @studyDownloadGame.
-  ///
-  /// In en, this message translates to:
-  /// **'Download game'**
-  String get studyDownloadGame;
+  /// **'Chapter CSA'**
+  String get studyChapterCsa;
 
   /// No description provided for @studyStudyUrl.
   ///
@@ -12571,11 +12151,17 @@ abstract class AppLocalizations {
   /// **'Current chapter URL'**
   String get studyCurrentChapterUrl;
 
-  /// No description provided for @studyPasteToEmbedChapterInForumOrBlog.
+  /// No description provided for @studyCurrentGameUrl.
   ///
   /// In en, this message translates to:
-  /// **'You can paste this in the forum or your Lichess blog to embed the chapter.'**
-  String get studyPasteToEmbedChapterInForumOrBlog;
+  /// **'Current game URL'**
+  String get studyCurrentGameUrl;
+
+  /// No description provided for @studyYouCanPasteThisInTheForumToEmbed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can paste this in the forum to embed'**
+  String get studyYouCanPasteThisInTheForumToEmbed;
 
   /// No description provided for @studyStartAtInitialPosition.
   ///
@@ -12592,7 +12178,7 @@ abstract class AppLocalizations {
   /// No description provided for @studyEmbedInYourWebsite.
   ///
   /// In en, this message translates to:
-  /// **'Embed in your website'**
+  /// **'Embed in your website or blog'**
   String get studyEmbedInYourWebsite;
 
   /// No description provided for @studyReadMoreAboutEmbedding.
@@ -12613,12 +12199,6 @@ abstract class AppLocalizations {
   /// **'Open'**
   String get studyOpen;
 
-  /// No description provided for @studyXBroughtToYouByY.
-  ///
-  /// In en, this message translates to:
-  /// **'{param1}, brought to you by {param2}'**
-  String studyXBroughtToYouByY(String param1, String param2);
-
   /// No description provided for @studyStudyNotFound.
   ///
   /// In en, this message translates to:
@@ -12636,12 +12216,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'New chapter'**
   String get studyNewChapter;
-
-  /// No description provided for @studyImportFromChapterX.
-  ///
-  /// In en, this message translates to:
-  /// **'Import from {param}'**
-  String studyImportFromChapterX(String param);
 
   /// No description provided for @studyOrientation.
   ///
@@ -12673,12 +12247,6 @@ abstract class AppLocalizations {
   /// **'Clear annotations'**
   String get studyClearAnnotations;
 
-  /// No description provided for @studyClearVariations.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear variations'**
-  String get studyClearVariations;
-
   /// No description provided for @studyDeleteChapter.
   ///
   /// In en, this message translates to:
@@ -12688,13 +12256,13 @@ abstract class AppLocalizations {
   /// No description provided for @studyDeleteThisChapter.
   ///
   /// In en, this message translates to:
-  /// **'Delete this chapter. There is no going back!'**
+  /// **'Delete this chapter? There is no going back!'**
   String get studyDeleteThisChapter;
 
   /// No description provided for @studyClearAllCommentsInThisChapter.
   ///
   /// In en, this message translates to:
-  /// **'Clear all comments, glyphs and drawn shapes in this chapter'**
+  /// **'Clear all comments, glyphs and drawn shapes in this chapter?'**
   String get studyClearAllCommentsInThisChapter;
 
   /// No description provided for @studyRightUnderTheBoard.
@@ -12763,17 +12331,11 @@ abstract class AppLocalizations {
   /// **'Load games by URLs'**
   String get studyLoadAGameByUrl;
 
-  /// No description provided for @studyLoadAPositionFromFen.
+  /// No description provided for @studyLoadAPositionFromSfen.
   ///
   /// In en, this message translates to:
-  /// **'Load a position from FEN'**
-  String get studyLoadAPositionFromFen;
-
-  /// No description provided for @studyLoadAGameFromPgn.
-  ///
-  /// In en, this message translates to:
-  /// **'Load games from PGN'**
-  String get studyLoadAGameFromPgn;
+  /// **'Load a position from SFEN'**
+  String get studyLoadAPositionFromSfen;
 
   /// No description provided for @studyAutomatic.
   ///
@@ -12786,6 +12348,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'URL of the games, one per line'**
   String get studyUrlOfTheGame;
+
+  /// No description provided for @studyLoadAGameFromX.
+  ///
+  /// In en, this message translates to:
+  /// **'Load games from {param1}'**
+  String studyLoadAGameFromX(String param1);
 
   /// No description provided for @studyCreateChapter.
   ///
@@ -12883,12 +12451,6 @@ abstract class AppLocalizations {
   /// **'No: let people browse freely'**
   String get studyNoLetPeopleBrowseFreely;
 
-  /// No description provided for @studyPinnedStudyComment.
-  ///
-  /// In en, this message translates to:
-  /// **'Pinned study comment'**
-  String get studyPinnedStudyComment;
-
   /// No description provided for @studyStart.
   ///
   /// In en, this message translates to:
@@ -12913,11 +12475,11 @@ abstract class AppLocalizations {
   /// **'Delete study'**
   String get studyDeleteStudy;
 
-  /// No description provided for @studyConfirmDeleteStudy.
+  /// No description provided for @studyDeleteTheEntireStudy.
   ///
   /// In en, this message translates to:
-  /// **'Delete the entire study? There is no going back! Type the name of the study to confirm: {param}'**
-  String studyConfirmDeleteStudy(String param);
+  /// **'Delete the entire study? There is no going back!'**
+  String get studyDeleteTheEntireStudy;
 
   /// No description provided for @studyWhereDoYouWantToStudyThat.
   ///
@@ -12925,17 +12487,203 @@ abstract class AppLocalizations {
   /// **'Where do you want to study that?'**
   String get studyWhereDoYouWantToStudyThat;
 
-  /// No description provided for @studyGoodMove.
+  /// No description provided for @studyStudyTopics.
   ///
   /// In en, this message translates to:
-  /// **'Good move'**
-  String get studyGoodMove;
+  /// **'Study topics'**
+  String get studyStudyTopics;
 
-  /// No description provided for @studyBrilliantMove.
+  /// No description provided for @studyTopicsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Brilliant move'**
-  String get studyBrilliantMove;
+  /// **'Topics to organize your studies with'**
+  String get studyTopicsDescription;
+
+  /// No description provided for @studyMyTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'My topics'**
+  String get studyMyTopics;
+
+  /// No description provided for @studyPopularTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Popular topics'**
+  String get studyPopularTopics;
+
+  /// No description provided for @studyManageTopics.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage topics'**
+  String get studyManageTopics;
+
+  /// No description provided for @studyStartTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get studyStartTag;
+
+  /// No description provided for @studyEndTag.
+  ///
+  /// In en, this message translates to:
+  /// **'End'**
+  String get studyEndTag;
+
+  /// No description provided for @studySiteTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get studySiteTag;
+
+  /// No description provided for @studyEventTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Event'**
+  String get studyEventTag;
+
+  /// No description provided for @studyTimeControlTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Time control'**
+  String get studyTimeControlTag;
+
+  /// No description provided for @studyXTeamTag.
+  ///
+  /// In en, this message translates to:
+  /// **'{param} team'**
+  String studyXTeamTag(String param);
+
+  /// No description provided for @studyOpeningTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get studyOpeningTag;
+
+  /// No description provided for @studyProblemNameTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem name'**
+  String get studyProblemNameTag;
+
+  /// No description provided for @studyProblemIdTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Problem Id'**
+  String get studyProblemIdTag;
+
+  /// No description provided for @studyDateOfPublicationTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of publication'**
+  String get studyDateOfPublicationTag;
+
+  /// No description provided for @studyComposerTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Composer'**
+  String get studyComposerTag;
+
+  /// No description provided for @studyPublicationTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Publication'**
+  String get studyPublicationTag;
+
+  /// No description provided for @studyCollectionTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Collection'**
+  String get studyCollectionTag;
+
+  /// No description provided for @studyLengthTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get studyLengthTag;
+
+  /// No description provided for @studyPrizeTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Prize'**
+  String get studyPrizeTag;
+
+  /// No description provided for @studyInitHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Help the player find the initial move, with a comment.'**
+  String get studyInitHelp;
+
+  /// No description provided for @studyIntroGamebook.
+  ///
+  /// In en, this message translates to:
+  /// **'Introduce the gamebook with a comment'**
+  String get studyIntroGamebook;
+
+  /// No description provided for @studyPutFirstMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Put the opponent\'s first move on the board.'**
+  String get studyPutFirstMove;
+
+  /// No description provided for @studyExplainMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain the opponent move, and help the player find the next move, with a comment.'**
+  String get studyExplainMove;
+
+  /// No description provided for @studyReflectOnMove.
+  ///
+  /// In en, this message translates to:
+  /// **'You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.'**
+  String get studyReflectOnMove;
+
+  /// No description provided for @studyVariationMoves.
+  ///
+  /// In en, this message translates to:
+  /// **'Add variation moves to explain why specific other moves are wrong.'**
+  String get studyVariationMoves;
+
+  /// No description provided for @studyExplainWrongMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain why this move is wrong in a comment'**
+  String get studyExplainWrongMove;
+
+  /// No description provided for @studyOrPromote.
+  ///
+  /// In en, this message translates to:
+  /// **'Or promote it as the mainline if it is the right move.'**
+  String get studyOrPromote;
+
+  /// No description provided for @studyOtherMove.
+  ///
+  /// In en, this message translates to:
+  /// **'When any other wrong move is played:'**
+  String get studyOtherMove;
+
+  /// No description provided for @studyExplainAllWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain why all other moves are wrong'**
+  String get studyExplainAllWrong;
+
+  /// No description provided for @studyHintOnDemand.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional, on-demand hint for the player:'**
+  String get studyHintOnDemand;
+
+  /// No description provided for @studyPlayerTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the player a tip so they can find the right move'**
+  String get studyPlayerTip;
+
+  /// No description provided for @studyPlayQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'What would you play in this position?'**
+  String get studyPlayQuestion;
 
   /// No description provided for @studyInterestingMove.
   ///
@@ -12973,41 +12721,23 @@ abstract class AppLocalizations {
   /// **'Unclear position'**
   String get studyUnclearPosition;
 
-  /// No description provided for @studyWhiteIsSlightlyBetter.
+  /// No description provided for @studyXIsSlightlyBetter.
   ///
   /// In en, this message translates to:
-  /// **'White is slightly better'**
-  String get studyWhiteIsSlightlyBetter;
+  /// **'{param} is slightly better'**
+  String studyXIsSlightlyBetter(String param);
 
-  /// No description provided for @studyBlackIsSlightlyBetter.
+  /// No description provided for @studyXIsBetter.
   ///
   /// In en, this message translates to:
-  /// **'Black is slightly better'**
-  String get studyBlackIsSlightlyBetter;
+  /// **'{param} is better'**
+  String studyXIsBetter(String param);
 
-  /// No description provided for @studyWhiteIsBetter.
+  /// No description provided for @studyXIsWinning.
   ///
   /// In en, this message translates to:
-  /// **'White is better'**
-  String get studyWhiteIsBetter;
-
-  /// No description provided for @studyBlackIsBetter.
-  ///
-  /// In en, this message translates to:
-  /// **'Black is better'**
-  String get studyBlackIsBetter;
-
-  /// No description provided for @studyWhiteIsWinning.
-  ///
-  /// In en, this message translates to:
-  /// **'White is winning'**
-  String get studyWhiteIsWinning;
-
-  /// No description provided for @studyBlackIsWinning.
-  ///
-  /// In en, this message translates to:
-  /// **'Black is winning'**
-  String get studyBlackIsWinning;
+  /// **'{param} is winning'**
+  String studyXIsWinning(String param);
 
   /// No description provided for @studyNovelty.
   ///
@@ -13057,323 +12787,167 @@ abstract class AppLocalizations {
   /// **'With the idea'**
   String get studyWithTheIdea;
 
-  /// No description provided for @studyNextChapter.
+  /// No description provided for @studyXStudy.
   ///
   /// In en, this message translates to:
-  /// **'Next chapter'**
-  String get studyNextChapter;
+  /// **'{param}\'s study'**
+  String studyXStudy(String param);
 
-  /// No description provided for @studyPrevChapter.
+  /// No description provided for @studyPrivateStudyNoAccess.
   ///
   /// In en, this message translates to:
-  /// **'Previous chapter'**
-  String get studyPrevChapter;
+  /// **'Sorry! This study is private, you cannot access it.'**
+  String get studyPrivateStudyNoAccess;
 
-  /// No description provided for @studyStudyActions.
+  /// No description provided for @studyCloneCreatesPrivate.
   ///
   /// In en, this message translates to:
-  /// **'Study actions'**
-  String get studyStudyActions;
+  /// **'This will create a new private study with the same chapters.'**
+  String get studyCloneCreatesPrivate;
 
-  /// No description provided for @studyTopics.
+  /// No description provided for @studyCloneOwner.
   ///
   /// In en, this message translates to:
-  /// **'Topics'**
-  String get studyTopics;
+  /// **'You will be the owner of that new study.'**
+  String get studyCloneOwner;
 
-  /// No description provided for @studyMyTopics.
+  /// No description provided for @studyCloneSeparate.
   ///
   /// In en, this message translates to:
-  /// **'My topics'**
-  String get studyMyTopics;
+  /// **'The two studies can be updated separately.'**
+  String get studyCloneSeparate;
 
-  /// No description provided for @studyPopularTopics.
+  /// No description provided for @studyCloneDeleting.
   ///
   /// In en, this message translates to:
-  /// **'Popular topics'**
-  String get studyPopularTopics;
+  /// **'Deleting one study will not delete the other study.'**
+  String get studyCloneDeleting;
 
-  /// No description provided for @studyManageTopics.
+  /// No description provided for @studyCloneTheStudy.
   ///
   /// In en, this message translates to:
-  /// **'Manage topics'**
-  String get studyManageTopics;
+  /// **'Clone the study'**
+  String get studyCloneTheStudy;
 
-  /// No description provided for @studyBack.
+  /// No description provided for @studySelectMoveToComment.
   ///
   /// In en, this message translates to:
-  /// **'Back'**
-  String get studyBack;
+  /// **'Select a move to comment'**
+  String get studySelectMoveToComment;
 
-  /// No description provided for @studyPlayAgain.
+  /// No description provided for @studyPressRecToComment.
   ///
   /// In en, this message translates to:
-  /// **'Play again'**
-  String get studyPlayAgain;
+  /// **'Press REC to comment moves'**
+  String get studyPressRecToComment;
 
-  /// No description provided for @studyWhatWouldYouPlay.
+  /// No description provided for @studyOnlyMembersCanComment.
   ///
   /// In en, this message translates to:
-  /// **'What would you play in this position?'**
-  String get studyWhatWouldYouPlay;
+  /// **'Only the study members can comment on moves'**
+  String get studyOnlyMembersCanComment;
 
-  /// No description provided for @studyYouCompletedThisLesson.
+  /// No description provided for @studyPressRecToAnnotate.
   ///
   /// In en, this message translates to:
-  /// **'Congratulations! You completed this lesson.'**
-  String get studyYouCompletedThisLesson;
+  /// **'Press REC to annotate moves'**
+  String get studyPressRecToAnnotate;
 
-  /// No description provided for @studyPerPage.
+  /// No description provided for @studySelectMoveToAnnotate.
   ///
   /// In en, this message translates to:
-  /// **'{param} per page'**
-  String studyPerPage(String param);
+  /// **'Select a move to annotate'**
+  String get studySelectMoveToAnnotate;
 
-  /// No description provided for @studyGetTheTour.
+  /// No description provided for @studyDeletePinnedComment.
   ///
   /// In en, this message translates to:
-  /// **'Need help? Get the tour!'**
-  String get studyGetTheTour;
+  /// **'Delete permanent description?'**
+  String get studyDeletePinnedComment;
 
-  /// No description provided for @studyWelcomeToLichessStudyTitle.
+  /// No description provided for @studyAnalysisDisabled.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Lichess Study!'**
-  String get studyWelcomeToLichessStudyTitle;
+  /// **'You disabled computer analysis.'**
+  String get studyAnalysisDisabled;
 
-  /// No description provided for @studyWelcomeToLichessStudyText.
+  /// No description provided for @studyChapterLimitX.
   ///
   /// In en, this message translates to:
-  /// **'This is a shared analysis board.<br><br>Use it to analyse and annotate games,<br>to discuss positions with friends,<br>and of course for chess lessons!<br><br>It\'s a powerful tool. Let\'s take some time to see how it works.'**
-  String get studyWelcomeToLichessStudyText;
+  /// **'You have reached the limit of {param} chapters per study. Please create a new study.'**
+  String studyChapterLimitX(String param);
 
-  /// No description provided for @studySharedAndSaveTitle.
+  /// No description provided for @studyDeleteCommentOfX.
   ///
   /// In en, this message translates to:
-  /// **'Shared and saved'**
-  String get studySharedAndSaveTitle;
+  /// **'Delete {param}\'s comment?'**
+  String studyDeleteCommentOfX(String param);
 
-  /// No description provided for @studySharedAndSavedText.
+  /// No description provided for @studyXOnY.
   ///
   /// In en, this message translates to:
-  /// **'Other members can see your moves in real time!<br>Plus, everything is saved forever.'**
-  String get studySharedAndSavedText;
+  /// **'{param1} on {param2}'**
+  String studyXOnY(String param1, String param2);
 
-  /// No description provided for @studyStudyMembersTitle.
+  /// No description provided for @studyOnlyOwnerCanInvite.
   ///
   /// In en, this message translates to:
-  /// **'Study members'**
-  String get studyStudyMembersTitle;
+  /// **'Only the study owner or study creators can invite'**
+  String get studyOnlyOwnerCanInvite;
 
-  /// No description provided for @studyStudyMembersText.
+  /// No description provided for @studyMaxMembersX.
   ///
   /// In en, this message translates to:
-  /// **'{param1} Spectators can view the study and talk in the chat.<br><br>{param2} Contributors can make moves and update the study.'**
-  String studyStudyMembersText(String param1, String param2);
+  /// **'Max study members reached: {param}'**
+  String studyMaxMembersX(String param);
 
-  /// No description provided for @studyAddMembersText.
+  /// No description provided for @studyNoSuchUser.
   ///
   /// In en, this message translates to:
-  /// **'Select {param}.<br>Then decide who will be allowed to contribute.'**
-  String studyAddMembersText(String param);
+  /// **'No such user'**
+  String get studyNoSuchUser;
 
-  /// No description provided for @studyStudyChaptersTitle.
+  /// No description provided for @studyAlreadyMember.
   ///
   /// In en, this message translates to:
-  /// **'Study chapters'**
-  String get studyStudyChaptersTitle;
+  /// **'Already a member'**
+  String get studyAlreadyMember;
 
-  /// No description provided for @studyStudyChaptersText.
+  /// No description provided for @studyUserDoesNotWantToJoin.
   ///
   /// In en, this message translates to:
-  /// **'A study can contain several chapters.<br>Each chapter has a distinct initial position and move tree.'**
-  String get studyStudyChaptersText;
+  /// **'This user does not want to join'**
+  String get studyUserDoesNotWantToJoin;
 
-  /// No description provided for @studyCommentPositionTitle.
+  /// No description provided for @studyNoStudyInvitations.
   ///
   /// In en, this message translates to:
-  /// **'Comment on a position'**
-  String get studyCommentPositionTitle;
+  /// **'This user doesn\'t accept study invitations'**
+  String get studyNoStudyInvitations;
 
-  /// No description provided for @studyCommentPositionText.
+  /// No description provided for @studyOnlyFriendsInvitations.
   ///
   /// In en, this message translates to:
-  /// **'Click the {param} button, or right-click on the move list.<br>Comments are shared and saved.'**
-  String studyCommentPositionText(String param);
+  /// **'This user only accepts study invitations from friends'**
+  String get studyOnlyFriendsInvitations;
 
-  /// No description provided for @studyAnnotatePositionTitle.
+  /// No description provided for @studyCannotInviteYourself.
   ///
   /// In en, this message translates to:
-  /// **'Annotate a position'**
-  String get studyAnnotatePositionTitle;
+  /// **'You can\'t invite yourself'**
+  String get studyCannotInviteYourself;
 
-  /// No description provided for @studyAnnotatePositionText.
+  /// No description provided for @studyGameNotFinished.
   ///
   /// In en, this message translates to:
-  /// **'Click the !? button, or right-click on the move list.<br>Annotation glyphs are shared and saved.'**
-  String get studyAnnotatePositionText;
+  /// **'The game doesn\'t exist or isn\'t finished yet'**
+  String get studyGameNotFinished;
 
-  /// No description provided for @studyConclusionTitle.
+  /// No description provided for @studyGameNotFinishedOrNotPlayer.
   ///
   /// In en, this message translates to:
-  /// **'Thanks for your time'**
-  String get studyConclusionTitle;
-
-  /// No description provided for @studyConclusionText.
-  ///
-  /// In en, this message translates to:
-  /// **'You can find your <a href=\'/study/mine/hot\'>previous studies</a> on your profile page.<br>There is also a <a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'>blog post about studies</a>.<br>Power users might want to press \"?\" to see keyboard shortcuts.<br>Have fun!'**
-  String get studyConclusionText;
-
-  /// No description provided for @studyCreateChapterTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Let\'s create a study chapter'**
-  String get studyCreateChapterTitle;
-
-  /// No description provided for @studyCreateChapterText.
-  ///
-  /// In en, this message translates to:
-  /// **'A study can have several chapters.<br>Each chapter has a distinct move tree <br>and can be created in various ways.'**
-  String get studyCreateChapterText;
-
-  /// No description provided for @studyFromInitialPositionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'From initial position'**
-  String get studyFromInitialPositionTitle;
-
-  /// No description provided for @studyFromInitialPositionText.
-  ///
-  /// In en, this message translates to:
-  /// **'A board set up for a new game.<br>Useful for exploring openings.'**
-  String get studyFromInitialPositionText;
-
-  /// No description provided for @studyCustomPositionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Custom position'**
-  String get studyCustomPositionTitle;
-
-  /// No description provided for @studyCustomPositionText.
-  ///
-  /// In en, this message translates to:
-  /// **'Set up the board your way.<br>Suited to explore endgames.'**
-  String get studyCustomPositionText;
-
-  /// No description provided for @studyLoadGameFromTheWebTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Load a game from the web'**
-  String get studyLoadGameFromTheWebTitle;
-
-  /// No description provided for @studyLoadGameFromTheWebText.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste a game URL<br>(like lichess.org/game/7fHIU0XI)<br>to load game moves in the chapter.'**
-  String get studyLoadGameFromTheWebText;
-
-  /// No description provided for @studyFromFenStringTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'From a FEN string'**
-  String get studyFromFenStringTitle;
-
-  /// No description provided for @studyFromFenStringText.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste a position in FEN format<br><i>4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w</i><br>to start the chapter from a position.'**
-  String get studyFromFenStringText;
-
-  /// No description provided for @studyFromPgnGameTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'From a PGN game'**
-  String get studyFromPgnGameTitle;
-
-  /// No description provided for @studyFromPgnGameText.
-  ///
-  /// In en, this message translates to:
-  /// **'Paste a game in PGN format<br>to load moves, comments and variations in the chapter.'**
-  String get studyFromPgnGameText;
-
-  /// No description provided for @studyVariantsAreSupportedTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Studies support variants'**
-  String get studyVariantsAreSupportedTitle;
-
-  /// No description provided for @studyVariantsAreSupportedText.
-  ///
-  /// In en, this message translates to:
-  /// **'Yes, you can study crazyhouse<br>and all lichess variants!'**
-  String get studyVariantsAreSupportedText;
-
-  /// No description provided for @studyChapterConclusionText.
-  ///
-  /// In en, this message translates to:
-  /// **'Chapters are saved forever.<br>Have fun organizing your chess content!'**
-  String get studyChapterConclusionText;
-
-  /// No description provided for @studyDoubleDefeat.
-  ///
-  /// In en, this message translates to:
-  /// **'Double defeat'**
-  String get studyDoubleDefeat;
-
-  /// No description provided for @studyBlackDefeatWhiteCanNotWin.
-  ///
-  /// In en, this message translates to:
-  /// **'Black defeat, but White can\'t win'**
-  String get studyBlackDefeatWhiteCanNotWin;
-
-  /// No description provided for @studyWhiteDefeatBlackCanNotWin.
-  ///
-  /// In en, this message translates to:
-  /// **'White defeat, but Black can\'t win'**
-  String get studyWhiteDefeatBlackCanNotWin;
-
-  /// No description provided for @studyAnalysisEditor.
-  ///
-  /// In en, this message translates to:
-  /// **'Analysis editor'**
-  String get studyAnalysisEditor;
-
-  /// No description provided for @studyClearLocal.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear local analysis?'**
-  String get studyClearLocal;
-
-  /// No description provided for @studyClearPublished.
-  ///
-  /// In en, this message translates to:
-  /// **'Clear published analysis?'**
-  String get studyClearPublished;
-
-  /// No description provided for @studyRequestAServerAnalysis.
-  ///
-  /// In en, this message translates to:
-  /// **'Request a server analysis'**
-  String get studyRequestAServerAnalysis;
-
-  /// No description provided for @studyAnalyzeOnYourDevice.
-  ///
-  /// In en, this message translates to:
-  /// **'Analyse on your device'**
-  String get studyAnalyzeOnYourDevice;
-
-  /// No description provided for @studySearchChapters.
-  ///
-  /// In en, this message translates to:
-  /// **'Search chapters'**
-  String get studySearchChapters;
-
-  /// No description provided for @studySearchGames.
-  ///
-  /// In en, this message translates to:
-  /// **'Search games'**
-  String get studySearchGames;
+  /// **'The game doesn\'t exist, isn\'t finished yet or you are not a player in it'**
+  String get studyGameNotFinishedOrNotPlayer;
 
   /// No description provided for @studyNbChapters.
   ///
@@ -13381,53 +12955,29 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{{count} Chapter} other{{count} Chapters}}'**
   String studyNbChapters(int count);
 
-  /// No description provided for @studyNbGames.
+  /// No description provided for @teamBattleOfXTeamsYLeaders.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} Game} other{{count} Games}}'**
-  String studyNbGames(int count);
+  /// **'Battle of {param1} teams and {param2} leaders'**
+  String teamBattleOfXTeamsYLeaders(String param1, String param2);
 
-  /// No description provided for @studyNbMembers.
+  /// No description provided for @teamPickYourTeam.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} Member} other{{count} Members}}'**
-  String studyNbMembers(int count);
+  /// **'Pick your team'**
+  String get teamPickYourTeam;
 
-  /// No description provided for @studyPasteYourPgnTextHereUpToNbGames.
+  /// No description provided for @teamWhichTeam.
   ///
   /// In en, this message translates to:
-  /// **'{count, plural, =1{Paste your PGN text here, up to {count} game.} other{Paste games as PGN text here. For each game, a new chapter is created. The study can have up to {count} chapters.}}'**
-  String studyPasteYourPgnTextHereUpToNbGames(int count);
+  /// **'Which team will you represent in this battle?'**
+  String get teamWhichTeam;
 
-  /// No description provided for @teamTeam.
+  /// No description provided for @teamNbMembers.
   ///
   /// In en, this message translates to:
-  /// **'Team'**
-  String get teamTeam;
-
-  /// No description provided for @teamTeamUpdates.
-  ///
-  /// In en, this message translates to:
-  /// **'Team updates'**
-  String get teamTeamUpdates;
-
-  /// No description provided for @teamIncorrectEntryCode.
-  ///
-  /// In en, this message translates to:
-  /// **'Incorrect entry code.'**
-  String get teamIncorrectEntryCode;
-
-  /// No description provided for @teamBattleOfNbTeams.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{Battle of {count} teams} other{Battle of {count} teams}}'**
-  String teamBattleOfNbTeams(int count);
-
-  /// No description provided for @teamNbLeadersPerTeam.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{One leader per team} other{{count} leaders per team}}'**
-  String teamNbLeadersPerTeam(int count);
+  /// **'{count, plural, =1{{count} member} other{{count} members}}'**
+  String teamNbMembers(int count);
 
   /// No description provided for @tfaTwoFactorAuth.
   ///
@@ -13441,251 +12991,11 @@ abstract class AppLocalizations {
   /// **'Authentication code'**
   String get tfaAuthenticationCode;
 
-  /// No description provided for @tfaOpenTwoFactorApp.
+  /// No description provided for @tfaOpenAppToViewCode.
   ///
   /// In en, this message translates to:
   /// **'Open the two-factor authentication app on your device to view your authentication code and verify your identity.'**
-  String get tfaOpenTwoFactorApp;
-
-  /// No description provided for @timeagoJustNow.
-  ///
-  /// In en, this message translates to:
-  /// **'just now'**
-  String get timeagoJustNow;
-
-  /// No description provided for @timeagoRightNow.
-  ///
-  /// In en, this message translates to:
-  /// **'right now'**
-  String get timeagoRightNow;
-
-  /// No description provided for @timeagoCompleted.
-  ///
-  /// In en, this message translates to:
-  /// **'completed'**
-  String get timeagoCompleted;
-
-  /// No description provided for @timeagoInNbSeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{in {count} second} other{in {count} seconds}}'**
-  String timeagoInNbSeconds(int count);
-
-  /// No description provided for @timeagoInNbMinutes.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{in {count} minute} other{in {count} minutes}}'**
-  String timeagoInNbMinutes(int count);
-
-  /// No description provided for @timeagoInNbHours.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{in {count} hour} other{in {count} hours}}'**
-  String timeagoInNbHours(int count);
-
-  /// No description provided for @timeagoInNbDays.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{in {count} day} other{in {count} days}}'**
-  String timeagoInNbDays(int count);
-
-  /// No description provided for @timeagoInNbWeeks.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{in {count} week} other{in {count} weeks}}'**
-  String timeagoInNbWeeks(int count);
-
-  /// No description provided for @timeagoInNbMonths.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{in {count} month} other{in {count} months}}'**
-  String timeagoInNbMonths(int count);
-
-  /// No description provided for @timeagoInNbYears.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{in {count} year} other{in {count} years}}'**
-  String timeagoInNbYears(int count);
-
-  /// No description provided for @timeagoNbMinutesAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} minute ago} other{{count} minutes ago}}'**
-  String timeagoNbMinutesAgo(int count);
-
-  /// No description provided for @timeagoNbHoursAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} hour ago} other{{count} hours ago}}'**
-  String timeagoNbHoursAgo(int count);
-
-  /// No description provided for @timeagoNbDaysAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} day ago} other{{count} days ago}}'**
-  String timeagoNbDaysAgo(int count);
-
-  /// No description provided for @timeagoNbWeeksAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} week ago} other{{count} weeks ago}}'**
-  String timeagoNbWeeksAgo(int count);
-
-  /// No description provided for @timeagoNbMonthsAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} month ago} other{{count} months ago}}'**
-  String timeagoNbMonthsAgo(int count);
-
-  /// No description provided for @timeagoNbYearsAgo.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} year ago} other{{count} years ago}}'**
-  String timeagoNbYearsAgo(int count);
-
-  /// No description provided for @timeagoNbMinutesRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} minute remaining} other{{count} minutes remaining}}'**
-  String timeagoNbMinutesRemaining(int count);
-
-  /// No description provided for @timeagoNbHoursRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{{count} hour remaining} other{{count} hours remaining}}'**
-  String timeagoNbHoursRemaining(int count);
-
-  /// No description provided for @ublogCommunity.
-  ///
-  /// In en, this message translates to:
-  /// **'Community'**
-  String get ublogCommunity;
-
-  /// No description provided for @ublogXBlog.
-  ///
-  /// In en, this message translates to:
-  /// **'{param}\'s Blog'**
-  String ublogXBlog(String param);
-
-  /// No description provided for @variantStandard.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard'**
-  String get variantStandard;
-
-  /// No description provided for @variantStandardTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard rules of chess (FIDE)'**
-  String get variantStandardTitle;
-
-  /// No description provided for @variantChess960.
-  ///
-  /// In en, this message translates to:
-  /// **'Chess960'**
-  String get variantChess960;
-
-  /// No description provided for @variantChess960Title.
-  ///
-  /// In en, this message translates to:
-  /// **'The starting position of the home rank pieces is randomised.'**
-  String get variantChess960Title;
-
-  /// No description provided for @variantKingOfTheHill.
-  ///
-  /// In en, this message translates to:
-  /// **'King of the Hill'**
-  String get variantKingOfTheHill;
-
-  /// No description provided for @variantKingOfTheHillTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bring your King to the centre to win the game.'**
-  String get variantKingOfTheHillTitle;
-
-  /// No description provided for @variantThreeCheck.
-  ///
-  /// In en, this message translates to:
-  /// **'Three-Check'**
-  String get variantThreeCheck;
-
-  /// No description provided for @variantThreeCheckTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Check your opponent 3 times to win the game.'**
-  String get variantThreeCheckTitle;
-
-  /// No description provided for @variantAntichess.
-  ///
-  /// In en, this message translates to:
-  /// **'Antichess'**
-  String get variantAntichess;
-
-  /// No description provided for @variantAntichessTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Lose all your pieces (or get stalemated) to win the game.'**
-  String get variantAntichessTitle;
-
-  /// No description provided for @variantAtomic.
-  ///
-  /// In en, this message translates to:
-  /// **'Atomic'**
-  String get variantAtomic;
-
-  /// No description provided for @variantAtomicTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Nuke your opponent\'s king to win.'**
-  String get variantAtomicTitle;
-
-  /// No description provided for @variantHorde.
-  ///
-  /// In en, this message translates to:
-  /// **'Horde'**
-  String get variantHorde;
-
-  /// No description provided for @variantHordeTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'One side has a large number of pawns, the other has a normal army.'**
-  String get variantHordeTitle;
-
-  /// No description provided for @variantRacingKings.
-  ///
-  /// In en, this message translates to:
-  /// **'Racing Kings'**
-  String get variantRacingKings;
-
-  /// No description provided for @variantRacingKingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Get your king to the other side of the board to win.'**
-  String get variantRacingKingsTitle;
-
-  /// No description provided for @variantCrazyhouse.
-  ///
-  /// In en, this message translates to:
-  /// **'Crazyhouse'**
-  String get variantCrazyhouse;
-
-  /// No description provided for @variantCrazyhouseTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Captured pieces can be dropped back on the board instead of moving a piece.'**
-  String get variantCrazyhouseTitle;
-
-  /// No description provided for @variantFromPosition.
-  ///
-  /// In en, this message translates to:
-  /// **'From Position'**
-  String get variantFromPosition;
-
-  /// No description provided for @variantFromPositionTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Standard chess from a custom position'**
-  String get variantFromPositionTitle;
+  String get tfaOpenAppToViewCode;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
@@ -13697,7 +13007,7 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['af', 'ar', 'az', 'be', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'eo', 'es', 'et', 'eu', 'fa', 'fi', 'fr', 'gl', 'gsw', 'he', 'hi', 'hr', 'hu', 'hy', 'id', 'it', 'ja', 'kk', 'ko', 'lt', 'lv', 'mk', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sk', 'sl', 'sq', 'sr', 'sv', 'tr', 'uk', 'uz', 'vi', 'zh'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['af', 'ar', 'be', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'gl', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'lt', 'nb', 'nl', 'pl', 'pt', 'ro', 'ru', 'sr', 'sv', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -13731,53 +13041,38 @@ AppLocalizations lookupAppLocalizations(Locale locale) {
   switch (locale.languageCode) {
     case 'af': return AppLocalizationsAf();
     case 'ar': return AppLocalizationsAr();
-    case 'az': return AppLocalizationsAz();
     case 'be': return AppLocalizationsBe();
-    case 'bg': return AppLocalizationsBg();
-    case 'bn': return AppLocalizationsBn();
-    case 'bs': return AppLocalizationsBs();
     case 'ca': return AppLocalizationsCa();
     case 'cs': return AppLocalizationsCs();
     case 'da': return AppLocalizationsDa();
     case 'de': return AppLocalizationsDe();
     case 'el': return AppLocalizationsEl();
     case 'en': return AppLocalizationsEn();
-    case 'eo': return AppLocalizationsEo();
     case 'es': return AppLocalizationsEs();
-    case 'et': return AppLocalizationsEt();
-    case 'eu': return AppLocalizationsEu();
     case 'fa': return AppLocalizationsFa();
     case 'fi': return AppLocalizationsFi();
     case 'fr': return AppLocalizationsFr();
     case 'gl': return AppLocalizationsGl();
-    case 'gsw': return AppLocalizationsGsw();
     case 'he': return AppLocalizationsHe();
     case 'hi': return AppLocalizationsHi();
-    case 'hr': return AppLocalizationsHr();
     case 'hu': return AppLocalizationsHu();
-    case 'hy': return AppLocalizationsHy();
     case 'id': return AppLocalizationsId();
     case 'it': return AppLocalizationsIt();
     case 'ja': return AppLocalizationsJa();
-    case 'kk': return AppLocalizationsKk();
     case 'ko': return AppLocalizationsKo();
     case 'lt': return AppLocalizationsLt();
-    case 'lv': return AppLocalizationsLv();
-    case 'mk': return AppLocalizationsMk();
     case 'nb': return AppLocalizationsNb();
     case 'nl': return AppLocalizationsNl();
     case 'pl': return AppLocalizationsPl();
     case 'pt': return AppLocalizationsPt();
     case 'ro': return AppLocalizationsRo();
     case 'ru': return AppLocalizationsRu();
-    case 'sk': return AppLocalizationsSk();
-    case 'sl': return AppLocalizationsSl();
-    case 'sq': return AppLocalizationsSq();
     case 'sr': return AppLocalizationsSr();
     case 'sv': return AppLocalizationsSv();
+    case 'th': return AppLocalizationsTh();
+    case 'tl': return AppLocalizationsTl();
     case 'tr': return AppLocalizationsTr();
     case 'uk': return AppLocalizationsUk();
-    case 'uz': return AppLocalizationsUz();
     case 'vi': return AppLocalizationsVi();
     case 'zh': return AppLocalizationsZh();
   }

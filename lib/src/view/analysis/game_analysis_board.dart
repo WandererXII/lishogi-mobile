@@ -1,16 +1,18 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_preferences.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_board.dart';
+import 'package:lichess_mobile/src/widgets/node_shapes.dart';
+import 'package:shogiground/shogiground.dart';
 
 class const GameAnalysisBoard({
   required final AnalysisOptions options,
-  required super.boardSize,
+  required super.layout,
   super.boardRadius,
   final bool shouldReplaceChildOnUserMove = false,
 }) extends AnalysisBoard {
@@ -39,7 +41,7 @@ class _GameAnalysisBoardState()
       (context: analysisState.evaluationContext, path: analysisState.currentPath);
 
   @override
-  String computeFen(AnalysisState state) => state.currentPosition.fen;
+  String computeSfen(AnalysisState state) => state.currentPosition.sfen;
 
   @override
   AnalysisPrefs get analysisPrefs => ref.watch(analysisPreferencesProvider);
@@ -54,28 +56,16 @@ class _GameAnalysisBoardState()
       analysisPrefs.showAnnotations;
 
   @override
-  void onUserMove(Move move) => ref
+  void onUserMove(MoveOrDrop move) => ref
       .read(analysisControllerProvider(widget.options).notifier)
       .onUserMove(move, shouldReplace: widget.shouldReplaceChildOnUserMove);
 
   @override
   ISet<Shape> get extraShapes {
-    final analysisState = ref.watch(analysisControllerProvider(widget.options)).requireValue;
-    final pgnShapes = ISet(analysisState.pgnShapes.map((shape) => shape.chessground));
-    return pgnShapes;
-  }
-}
-
-extension on PgnCommentShape {
-  Shape get chessground {
-    final shapeColor = switch (color) {
-      CommentShapeColor.green => ShapeColor.green,
-      CommentShapeColor.red => ShapeColor.red,
-      CommentShapeColor.blue => ShapeColor.blue,
-      CommentShapeColor.yellow => ShapeColor.yellow,
-    };
-    return from != to
-        ? Arrow(color: shapeColor.color, orig: from, dest: to)
-        : Circle(color: shapeColor.color, orig: from);
+    final shapes = ref.watch(
+      analysisControllerProvider(widget.options).select((s) => s.requireValue.currentNode.shapes),
+    );
+    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
+    return shapes.expand((shape) => shape.toBoardShapes(pieceAssets)).toISet();
   }
 }

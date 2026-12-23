@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/account/home_preferences.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -28,7 +27,7 @@ class const QuickGameMatrix({super.key}) extends ConsumerWidget {
     final brightness = Theme.of(context).brightness;
     final logoColor = brightness == Brightness.light
         ? const Color(0x0F000000)
-        : const Color(0x80FFFFFF);
+        : const Color(0x12FFFFFF);
     final scaffoldOpacity = Theme.of(context).scaffoldBackgroundColor.a;
 
     if (playban != null) {
@@ -36,12 +35,12 @@ class const QuickGameMatrix({super.key}) extends ConsumerWidget {
     }
 
     final homePrefs = ref.watch(homePreferencesProvider);
-    final enabledControls = TimeIncrement.matrixPresets
+    final enabledControls = ClockConfig.presets
         .where((tc) => !homePrefs.disabledTimeControls.contains(tc))
         .toList();
     final showCustom = homePrefs.customButtonEnabled;
 
-    final rows = <List<TimeIncrement>>[];
+    final rows = <List<ClockConfig>>[];
     for (var i = 0; i < enabledControls.length; i += 3) {
       rows.add(enabledControls.sublist(i, (i + 3).clamp(0, enabledControls.length)));
     }
@@ -52,14 +51,14 @@ class const QuickGameMatrix({super.key}) extends ConsumerWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(context.l10n.quickPairing, style: Styles.sectionTitle),
+        Text(context.l10n.mobileQuickPairing, style: Styles.sectionTitle),
         const SizedBox(height: 6.0),
         Container(
           decoration: scaffoldOpacity != 0
               ? BoxDecoration(
                   image: DecorationImage(
                     colorFilter: ColorFilter.mode(logoColor, BlendMode.modulate),
-                    image: const AssetImage('assets/images/logo-transp.webp'),
+                    image: const AssetImage('assets/images/logo-white.webp'),
                     fit: BoxFit.contain,
                   ),
                 )
@@ -86,7 +85,7 @@ class const QuickGameMatrix({super.key}) extends ConsumerWidget {
 }
 
 class const _SectionChoices({
-  required final List<TimeIncrement> choices,
+  required final List<ClockConfig> choices,
   final bool showCustom = false,
 }) extends ConsumerWidget {
   @override
@@ -103,11 +102,6 @@ class const _SectionChoices({
                   choice.display,
                   style: const TextStyle(fontWeight: FontWeight.w500, fontSize: 20.0),
                 ),
-                subtitle: Text(
-                  choice.speed.label(context.l10n),
-                  style: const TextStyle(fontSize: 14.0),
-                ),
-                speed: choice.speed,
                 onTap: connectionStatus == LichessConnectionStatus.online
                     ? () {
                         Navigator.of(context).pushHidingTabBar(
@@ -156,8 +150,6 @@ class const _SectionChoices({
 
 class const _ChoiceChip({
   required final Widget title,
-  final Widget? subtitle,
-  final Speed? speed,
   required final void Function()? onTap,
   super.key,
 }) extends StatelessWidget {
@@ -183,7 +175,7 @@ class const _ChoiceChip({
           onTap: onTap,
           splashColor: Theme.of(context).primaryColor.withValues(alpha: 0.5),
           child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 12.0),
+            padding: const EdgeInsets.symmetric(vertical: 18.0),
             child: DefaultTextStyle.merge(
               style: TextStyle(
                 color: Theme.of(context).textTheme.labelMedium?.color?.withValues(alpha: 0.8),
@@ -191,7 +183,7 @@ class const _ChoiceChip({
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
-                children: [title, ?subtitle],
+                children: [title],
               ),
             ),
           ),
@@ -203,10 +195,8 @@ class const _ChoiceChip({
 
 Future<void> showTimeControlPicker(BuildContext context, WidgetRef ref) {
   final homePrefs = ref.read(homePreferencesProvider);
-  final disabledControls = Set<TimeIncrement>.from(homePrefs.disabledTimeControls);
+  final disabledControls = Set<ClockConfig>.from(homePrefs.disabledTimeControls);
   var customEnabled = homePrefs.customButtonEnabled;
-
-  final grouped = groupBy(TimeIncrement.matrixPresets, (tc) => tc.speed);
 
   return showAdaptiveDialog<void>(
     context: context,
@@ -214,12 +204,10 @@ Future<void> showTimeControlPicker(BuildContext context, WidgetRef ref) {
       return StatefulBuilder(
         builder: (context, setState) {
           final enabledCount =
-              TimeIncrement.matrixPresets.length -
-              disabledControls.length +
-              (customEnabled ? 1 : 0);
+              ClockConfig.presets.length - disabledControls.length + (customEnabled ? 1 : 0);
 
           return PlatformAlertDialog(
-            title: Text(context.l10n.quickPairing),
+            title: Text(context.l10n.mobileQuickPairing),
             contentPadding: const EdgeInsets.only(top: 12),
             scrollable: true,
             content: Material(
@@ -227,34 +215,22 @@ Future<void> showTimeControlPicker(BuildContext context, WidgetRef ref) {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  for (final speed in grouped.keys) ...[
-                    Padding(
-                      padding: const EdgeInsets.only(left: 16.0, top: 8.0),
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          speed.label(context.l10n),
-                          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14.0),
-                        ),
-                      ),
+                  for (final tc in ClockConfig.presets)
+                    CheckboxListTile.adaptive(
+                      title: Text(tc.display),
+                      value: !disabledControls.contains(tc),
+                      onChanged: !disabledControls.contains(tc) && enabledCount <= 1
+                          ? null
+                          : (value) {
+                              setState(() {
+                                if (value!) {
+                                  disabledControls.remove(tc);
+                                } else {
+                                  disabledControls.add(tc);
+                                }
+                              });
+                            },
                     ),
-                    for (final tc in grouped[speed]!)
-                      CheckboxListTile.adaptive(
-                        title: Text(tc.display),
-                        value: !disabledControls.contains(tc),
-                        onChanged: !disabledControls.contains(tc) && enabledCount <= 1
-                            ? null
-                            : (value) {
-                                setState(() {
-                                  if (value!) {
-                                    disabledControls.remove(tc);
-                                  } else {
-                                    disabledControls.add(tc);
-                                  }
-                                });
-                              },
-                      ),
-                  ],
                   const Divider(),
                   CheckboxListTile.adaptive(
                     title: Text(context.l10n.custom),

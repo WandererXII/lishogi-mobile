@@ -5,7 +5,6 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
-import 'package:lichess_mobile/src/widgets/network_image.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -48,9 +47,6 @@ class const StreamerListTile({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final codes = streamer.lang.split('-');
-    final locale = Locale(codes[0], codes.length > 1 ? codes[1] : null);
-
     Future<void> onTap() async {
       final url = streamer.platform == 'twitch' ? streamer.twitch : streamer.youTube;
       if (!await launchUrl(Uri.parse(url!), mode: LaunchMode.externalApplication)) {
@@ -60,21 +56,14 @@ class const StreamerListTile({
 
     final leading = ClipRRect(
       borderRadius: Styles.thumbnailBorderRadius,
-      child: streamer.image != null
-          ? HttpNetworkImageWidget(
-              streamer.image!,
-              width: thumbnailSize,
-              height: thumbnailSize,
-              fit: BoxFit.cover,
-            )
-          : Image.asset(
-              Theme.of(context).brightness == Brightness.light
-                  ? 'assets/images/logo-black.webp'
-                  : 'assets/images/logo-white.webp',
-              width: thumbnailSize,
-              height: thumbnailSize,
-              fit: BoxFit.cover,
-            ),
+      child: Image.asset(
+        Theme.of(context).brightness == Brightness.light
+            ? 'assets/images/logo-black.webp'
+            : 'assets/images/logo-white.webp',
+        width: thumbnailSize,
+        height: thumbnailSize,
+        fit: BoxFit.cover,
+      ),
     );
 
     final title = Row(
@@ -100,7 +89,6 @@ class const StreamerListTile({
         } else ...{
           const Icon(SocialIcons.youtube),
         },
-        if (streamer.lang.isNotEmpty) Text(locale.languageCode.toUpperCase()),
       ],
     );
 

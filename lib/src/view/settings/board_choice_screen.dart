@@ -3,6 +3,7 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/utils/color_palette.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
+import 'package:lichess_mobile/src/widgets/board_theme_thumbnail.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
@@ -33,7 +34,7 @@ class const _Body() extends ConsumerWidget {
         .toList();
 
     void onChanged(BoardTheme? value) =>
-        ref.read(boardPreferencesProvider.notifier).setBoardTheme(value ?? BoardTheme.brown);
+        ref.read(boardPreferencesProvider.notifier).setBoardTheme(value ?? BoardTheme.wood);
 
     const checkedIcon = Icon(Icons.check);
 
@@ -45,7 +46,10 @@ class const _Body() extends ConsumerWidget {
             selected: t == boardTheme,
             trailing: t == boardTheme ? checkedIcon : null,
             title: Text(t.label),
-            subtitle: Align(alignment: Alignment.topLeft, child: t.thumbnail),
+            subtitle: Align(
+              alignment: Alignment.topLeft,
+              child: BoardThemeThumbnail(theme: t),
+            ),
             onTap: () => onChanged(t),
           );
         },

@@ -1,35 +1,31 @@
+import 'package:dartshogi/dartshogi.dart' show Side;
 import 'package:deep_pick/deep_pick.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/speed.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
-import 'package:lichess_mobile/src/utils/json.dart';
 
 part 'challenge.freezed.dart';
 part 'challenge.g.dart';
 
 abstract mixin class BaseChallenge() {
   Variant get variant;
-  Speed get speed;
   ChallengeTimeControlType get timeControl;
-  ({Duration time, Duration increment})? get clock;
+  ClockConfig? get clock;
   int? get days;
   bool get rated;
   SideChoice get sideChoice;
-  String? get initialFen;
+  String? get initialSfen;
 
-  TimeIncrement? get timeIncrement =>
-      clock != null ? TimeIncrement(clock!.time.inSeconds, clock!.increment.inSeconds) : null;
+  Perf get perf => Perf.of(variant, hasClock: clock != null);
 
-  Perf get perf => Perf.fromVariantAndSpeed(
-    variant,
-    timeIncrement != null ? Speed.fromTimeIncrement(timeIncrement!) : Speed.correspondence,
-  );
+  /// The name of the handicap the game starts from, if it is one.
+  String? get handicap =>
+      initialSfen != null ? handicapName(initialSfen!, rule: variant.rule) : null;
 }
 
 /// A challenge already created server-side.
@@ -41,16 +37,15 @@ sealed class const Challenge._() with _$Challenge, BaseChallenge implements Base
     GameFullId? gameFullId,
     required ChallengeStatus status,
     required Variant variant,
-    required Speed speed,
     required ChallengeTimeControlType timeControl,
     required bool rated,
-    ({Duration time, Duration increment})? clock,
+    ClockConfig? clock,
     int? days,
     required SideChoice sideChoice,
     ChallengeUser? challenger,
     ChallengeUser? destUser,
     ChallengeDeclineReason? declineReason,
-    String? initialFen,
+    String? initialSfen,
     ChallengeDirection? direction,
     GameId? rematchOf,
   }) = _Challenge;
@@ -58,10 +53,25 @@ sealed class const Challenge._() with _$Challenge, BaseChallenge implements Base
   factory fromJson(Map<String, dynamic> json) => _$ChallengeFromJson(json);
 
   factory fromServerJson(Map<String, dynamic> json) {
-    return _challengeFromPick(pick(json).required());
+    final jsonPick = pick(json).required();
+    // A challenge shown or created comes with the version of its socket next to it.
+    final challengePick = jsonPick('challenge');
+    if (challengePick.value == null) return _challengeFromPick(jsonPick);
+    return _challengeFromPick(challengePick.required())
+        .copyWith(socketVersion: jsonPick('socketVersion').asIntOrNull());
   }
 
   factory fromPick(RequiredPick pick) => _challengeFromPick(pick);
+
+  /// The side of the reader: the server gives the one the challenger chose, null when random.
+  Side? get mySide {
+    final challengerSide = switch (sideChoice) {
+      .sente => Side.sente,
+      .gote => Side.gote,
+      .random => null,
+    };
+    return direction == .outward ? challengerSide : challengerSide?.opposite;
+  }
 
   /// The description of the challenge.
   String description(AppLocalizations l10n) {
@@ -70,37 +80,26 @@ sealed class const Challenge._() with _$Challenge, BaseChallenge implements Base
     }
 
     final time = switch (timeControl) {
-      ChallengeTimeControlType.clock => () {
-        final minutes = switch (clock!.time.inSeconds) {
-          15 => '¼',
-          30 => '½',
-          45 => '¾',
-          90 => '1.5',
-          _ => clock!.time.inMinutes,
-        };
-        return '$minutes+${clock!.increment.inSeconds}';
-      }(),
+      ChallengeTimeControlType.clock => clock!.display,
       ChallengeTimeControlType.correspondence => '${l10n.daysPerTurn}: $days',
       ChallengeTimeControlType.unlimited => '∞',
     };
 
-    final variantStr = variant == Variant.standard ? '' : ' • ${variant.label(l10n)}';
-
-    final sidePiece = sideChoice == SideChoice.black
-        ? '♔ '
-        : sideChoice == SideChoice.white
-        ? '♚ '
-        : '';
-
-    final side = sideChoice == SideChoice.black
-        ? l10n.white
-        : sideChoice == SideChoice.white
-        ? l10n.black
-        : l10n.randomColor;
+    final side = switch (mySide) {
+      Side.sente => '☗ ${SideChoice.sente.label(l10n)}',
+      Side.gote => '☖ ${SideChoice.gote.label(l10n)}',
+      null => SideChoice.random.label(l10n),
+    };
 
     final mode = rated ? l10n.rated : l10n.casual;
 
-    return '$sidePiece$side • $mode • $time$variantStr';
+    return [
+      side,
+      mode,
+      time,
+      ?handicap,
+      if (variant != Variant.standard) variant.label(l10n),
+    ].join(' • ');
   }
 
   bool get isOpenOrRealTime => timeControl == ChallengeTimeControlType.clock || destUser == null;
@@ -116,29 +115,25 @@ sealed class const ChallengeRequest._()
     LightUser? destUser,
     required Variant variant,
     required ChallengeTimeControlType timeControl,
-    ({Duration time, Duration increment})? clock,
+    ClockConfig? clock,
     int? days,
     required bool rated,
     required SideChoice sideChoice,
-    String? initialFen,
+    String? initialSfen,
   }) = _ChallengeRequest;
-
-  @override
-  Speed get speed => Speed.fromTimeIncrement(
-    TimeIncrement(
-      clock != null ? clock!.time.inSeconds : 0,
-      clock != null ? clock!.increment.inSeconds : 0,
-    ),
-  );
 
   Map<String, dynamic> get toRequestBody {
     return {
       'variant': variant.name,
-      if (clock != null) 'clock.limit': clock!.time.inSeconds.toString(),
-      if (clock != null) 'clock.increment': clock!.increment.inSeconds.toString(),
+      if (clock case final clock?) ...{
+        'clock.limit': clock.time.toString(),
+        'clock.increment': clock.increment.toString(),
+        'clock.byoyomi': clock.byoyomi.toString(),
+        'clock.periods': clock.totalPeriods.toString(),
+      },
       if (days != null) 'days': days.toString(),
-      if (rated) 'rated': 'true',
-      if (variant == Variant.fromPosition) 'fen': initialFen,
+      'rated': rated.toString(),
+      'sfen': ?initialSfen,
       if (sideChoice != SideChoice.random) 'color': sideChoice.name,
     };
   }
@@ -218,17 +213,17 @@ enum ChallengeDeclineReason() {
   onlyBot;
 
   String label(AppLocalizations l10n) => switch (this) {
-    ChallengeDeclineReason.generic => l10n.challengeDeclineGeneric,
-    ChallengeDeclineReason.later => l10n.challengeDeclineLater,
-    ChallengeDeclineReason.tooFast => l10n.challengeDeclineTooFast,
-    ChallengeDeclineReason.tooSlow => l10n.challengeDeclineTooSlow,
-    ChallengeDeclineReason.timeControl => l10n.challengeDeclineTimeControl,
-    ChallengeDeclineReason.rated => l10n.challengeDeclineRated,
-    ChallengeDeclineReason.casual => l10n.challengeDeclineCasual,
-    ChallengeDeclineReason.standard => l10n.challengeDeclineStandard,
-    ChallengeDeclineReason.variant => l10n.challengeDeclineVariant,
-    ChallengeDeclineReason.noBot => l10n.challengeDeclineNoBot,
-    ChallengeDeclineReason.onlyBot => l10n.challengeDeclineOnlyBot,
+    ChallengeDeclineReason.generic => l10n.mobileChallengeDeclineGeneric,
+    ChallengeDeclineReason.later => l10n.mobileChallengeDeclineLater,
+    ChallengeDeclineReason.tooFast => l10n.mobileChallengeDeclineTooFast,
+    ChallengeDeclineReason.tooSlow => l10n.mobileChallengeDeclineTooSlow,
+    ChallengeDeclineReason.timeControl => l10n.mobileChallengeDeclineTimeControl,
+    ChallengeDeclineReason.rated => l10n.mobileChallengeDeclineRated,
+    ChallengeDeclineReason.casual => l10n.mobileChallengeDeclineCasual,
+    ChallengeDeclineReason.standard => l10n.mobileChallengeDeclineStandard,
+    ChallengeDeclineReason.variant => l10n.mobileChallengeDeclineVariant,
+    ChallengeDeclineReason.noBot => l10n.mobileChallengeDeclineNoBot,
+    ChallengeDeclineReason.onlyBot => l10n.mobileChallengeDeclineOnlyBot,
   };
 }
 
@@ -345,10 +340,10 @@ extension ChallengeExtension on Pick {
       switch (value) {
         case 'random':
           return SideChoice.random;
-        case 'white':
-          return SideChoice.white;
-        case 'black':
-          return SideChoice.black;
+        case 'sente':
+          return SideChoice.sente;
+        case 'gote':
+          return SideChoice.gote;
         default:
           throw PickException.fromPick(
             this,
@@ -376,7 +371,7 @@ extension ChallengeExtension on Pick {
     }
     if (value is String) {
       return ChallengeDeclineReason.values.firstWhere(
-        (element) => element.name.toLowerCase() == value,
+        (element) => element.name == value,
         orElse: () => throw PickException.fromPick(
           this,
           "can't be casted to ChallengeDeclineReason",
@@ -404,13 +399,10 @@ Challenge _challengeFromPick(RequiredPick pick) {
     gameFullId: pick('fullId').asGameFullIdOrNull(),
     status: pick('status').asChallengeStatusOrThrow(),
     variant: pick('variant').asVariantOrThrow(),
-    speed: pick('speed').asSpeedOrThrow(),
     timeControl: pick('timeControl', 'type').asChallengeTimeControlTypeOrThrow(),
-    clock: pick('timeControl').letOrThrow((clockPick) {
-      final time = clockPick('limit').asDurationFromSecondsOrNull();
-      final increment = clockPick('increment').asDurationFromSecondsOrNull();
-      return time != null && increment != null ? (time: time, increment: increment) : null;
-    }),
+    clock: pick('timeControl', 'type').asStringOrNull() == 'clock'
+        ? ClockConfig.fromPick(pick('timeControl').required())
+        : null,
     days: pick('timeControl', 'daysPerTurn').asIntOrNull(),
     rated: pick('rated').asBoolOrThrow(),
     sideChoice: pick('color').asSideChoiceOrThrow(),
@@ -432,7 +424,7 @@ Challenge _challengeFromPick(RequiredPick pick) {
         lagRating: destPick('lag').asIntOrNull(),
       );
     }),
-    initialFen: pick('initialFen').asStringOrNull(),
+    initialSfen: pick('initialSfen').asStringOrNull(),
     direction: pick('direction').asChallengeDirectionOrNull(),
     declineReason: pick('declineReasonKey').asDeclineReasonOrNull(),
     rematchOf: pick('rematchOf').asGameIdOrNull(),

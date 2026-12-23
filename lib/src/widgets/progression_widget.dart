@@ -14,7 +14,7 @@ class const ProgressionWidget(final int progress, {final double fontSize = 20})
       children: [
         if (progress != 0) ...[
           Icon(
-            progress > 0 ? LichessIcons.arrow_full_upperright : LichessIcons.arrow_full_lowerright,
+            progress > 0 ? LichessIcons.upRight : LichessIcons.downRight,
             size: fontSize,
             color: progress > 0 ? context.lichessColors.green : context.lichessColors.red,
           ),

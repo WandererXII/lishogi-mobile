@@ -5,7 +5,7 @@ import 'dart:math' as math;
 
 import 'package:cronet_http/cronet_http.dart';
 import 'package:cupertino_http/cupertino_http.dart';
-import 'package:dartchess/dartchess.dart' show Side;
+import 'package:dartshogi/dartshogi.dart' show Side;
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
@@ -57,21 +57,23 @@ bool guessIsUnsecureSchemeFromHost(String host) {
   return host.startsWith('localhost') || host.startsWith('10.') || host.startsWith('192.168.');
 }
 
-/// Creates a Uri pointing to lichess server with the given unencoded path and query parameters.
+/// Creates a Uri pointing to the server with the given unencoded path and query parameters.
 Uri lichessUri(String unencodedPath, [Map<String, dynamic>? queryParameters]) =>
     guessIsUnsecureSchemeFromHost(kLichessHost)
     ? Uri.http(kLichessHost, unencodedPath, queryParameters)
     : Uri.https(kLichessHost, unencodedPath, queryParameters);
 
-/// Creates the Uri of the lichess page of the game [id], seen from [orientation] if given.
+/// Creates the Uri of the page of the game [id], seen from [orientation] if given.
 Uri lichessGameUri(GameId id, {Side? orientation}) =>
-    lichessUri(orientation != null ? '/game/$id/${orientation.name}' : '/game/$id');
+    lichessUri(orientation != null ? '/$id/${orientation.name}' : '/$id');
 
-/// The host of the lichess main server, without the port part.
+/// The host of the main server, without the port part.
 ///
-/// Other lichess services, such as the opening explorer, the tablebase or the
-/// CDN, are served by different hosts.
+/// Other services, such as the CDN, are served by different hosts.
 final _lichessMainHost = lichessUri('/').host;
+
+/// Whether [url] is on the main server, with the scheme and port that the app uses for it.
+bool _isMainServer(Uri url) => url.isAbsolute && url.origin == lichessUri('/').origin;
 
 /// Creates the appropriate http client for the platform.
 ///
@@ -81,7 +83,7 @@ class const HttpClientFactory({
   final Client Function(Client client, {required bool diskCache})? wrapper,
 }) {
   Client _createClient({Directory? diskCacheDirectory}) {
-    const userAgent = 'Lichess Mobile';
+    const userAgent = 'Lishogi Mobile';
     try {
       if (Platform.isAndroid) {
         final engine = CronetEngine.build(
@@ -216,9 +218,9 @@ bool isCachedResponse(BaseResponse response, {DateTime? now}) {
 /// The http client for requests that must not carry the user's session.
 ///
 /// It never adds an Authorization header by itself. Use it for external hosts, and for the requests
-/// to the main lichess server that are anonymous or sign themselves with a specific token.
+/// to the main lishogi server that are anonymous or sign themselves with a specific token.
 ///
-/// Only the main lichess server gets the full user agent: see [SessionlessClient].
+/// Only the main lishogi server gets the full user agent: see [SessionlessClient].
 ///
 /// Only one instance of this client is created and kept alive for the whole app.
 final sessionlessClientProvider = Provider<SessionlessClient>((Ref ref) {
@@ -233,11 +235,11 @@ final sessionlessClientProvider = Provider<SessionlessClient>((Ref ref) {
   return client;
 }, name: 'SessionlessHttpClientProvider');
 
-/// The http client used to download images, such as flairs or blog and broadcast images.
+/// The http client used to download images.
 ///
 /// It is the same as [sessionlessClientProvider], except that it caches the responses on disk, so
 /// the images survive app restarts and are not evicted by other responses. It follows the cache
-/// headers of the responses: the lichess CDN serves its assets with a one year max-age.
+/// headers of the responses: the lishogi CDN serves its assets with a one year max-age.
 ///
 /// Falls back to an in-memory cache if the cache directory could not be created.
 ///
@@ -254,9 +256,9 @@ final imageClientProvider = Provider<SessionlessClient>((Ref ref) {
   return client;
 }, name: 'ImageHttpClientProvider');
 
-/// The http client for the lichess API, acting as the signed in user if there is one.
+/// The http client for the lishogi API, acting as the signed in user if there is one.
 ///
-/// This is the client to use for lichess requests, unless they must not depend on the user's
+/// This is the client to use for lishogi requests, unless they must not depend on the user's
 /// session: see [sessionlessClientProvider].
 ///
 /// Only one instance of this client is created and kept alive for the whole app.
@@ -278,12 +280,12 @@ final lichessClientProvider = Provider<LichessClient>((Ref ref) {
 /// Whether a response should be retried once by [lichessClientProvider].
 ///
 /// Retries on 429 Too Many Requests, except for endpoints which are rate-limited deliberately:
-/// - puzzle solve submissions (`POST /api/puzzle/batch/…`) are handled with a back-off by
+/// - puzzle solve submissions (`POST /training/mobile-solve`) are handled with a back-off by
 ///   `PuzzleSolveLimiter`, so retrying here only burns a request and delays arming the back-off;
-/// - puzzle batch downloads (`GET /api/puzzle/batch/…`) are issued once per puzzle angle, so a
+/// - puzzle batch downloads (`GET /training/mobile/…`) are issued once per puzzle angle, so a
 ///   retry doubles an already large burst against an endpoint that has just said it is receiving
 ///   too many requests;
-/// - account closing and deletion (`POST /account/close`, `POST /account/delete`) check the
+/// - account closing and deletion (`POST /account/closeConfirm`, `POST /account/delete`) check the
 ///   password under the password hasher rate limit, so a retry sends the credentials again and
 ///   counts as another attempt.
 @visibleForTesting
@@ -292,8 +294,8 @@ bool shouldRetryOn429(BaseResponse response) {
   final request = response.request;
   if (request == null) return true;
   final path = request.url.path;
-  return !path.startsWith('/api/puzzle/batch/') &&
-      path != '/account/close' &&
+  return !path.startsWith('/training/mobile') &&
+      path != '/account/closeConfirm' &&
       path != '/account/delete';
 }
 
@@ -313,7 +315,7 @@ final userAgentProvider = Provider<String>((Ref ref) {
 
 /// Creates a user-agent string with the app version, build number, and device info and possibly the user ID if a user is logged in.
 String makeUserAgent(PackageInfo info, BaseDeviceInfo deviceInfo, String sri, LightUser? user) {
-  final base = 'Lichess Mobile/${info.version} as:${user?.id ?? 'anon'} sri:$sri';
+  final base = 'Lishogi Mobile/${info.version} as:${user?.id ?? 'anon'} sri:$sri';
 
   if (deviceInfo is AndroidDeviceInfo) {
     return '$base os:Android/${deviceInfo.version.release} dev:${deviceInfo.model}';
@@ -498,10 +500,10 @@ class _StreamedResponseWithUrl(
   super.reasonPhrase,
 }) extends StreamedResponse implements BaseResponseWithUrl;
 
-/// Lichess HTTP client.
+/// Lishogi HTTP client.
 ///
 /// * Requests made with [head], [get], [post], [put], [patch], [delete] that contain
-/// only a path (no host or scheme) are automatically routed to the lichess server
+/// only a path (no host or scheme) are automatically routed to the lishogi server
 /// defined in [kLichessHost]. If the URL already contains a host and scheme, it is
 /// used as-is. It does not apply to the low-level [send] method.
 /// * Sets the Authorization header when a token has been stored.
@@ -523,7 +525,10 @@ class LichessClient(final Client _inner, final Ref _ref) implements Client {
   Future<StreamedResponse> send(BaseRequest request) async {
     final authUser = _ref.read(authControllerProvider);
 
-    if (authUser != null && !request.headers.containsKey('Authorization')) {
+    // The token is for the main server only: a request can be made to another host.
+    if (authUser != null &&
+        _isMainServer(request.url) &&
+        !request.headers.containsKey('Authorization')) {
       final bearer = signBearerToken(authUser.token);
       request.headers['Authorization'] = 'Bearer $bearer';
     }
@@ -533,6 +538,9 @@ class LichessClient(final Client _inner, final Ref _ref) implements Client {
       _cachedSri,
       authUser?.user,
     );
+
+    // Without it, many routes of the website answer with a page or a redirect.
+    request.headers.putIfAbsent('Accept', () => 'application/json');
 
     final quiet = request.headers.remove(kQuietRequestHeader) != null;
 
@@ -546,9 +554,9 @@ class LichessClient(final Client _inner, final Ref _ref) implements Client {
 
       _logIfError(response, quiet: quiet);
 
-      // Only the main server can tell us whether lichess is up: the opening
-      // explorer and the tablebase run on their own servers and may well be
-      // available while lichess itself is down (and vice versa).
+      // Only the main server can tell us whether lishogi is up: the other
+      // services, such as the CDN, run on their own servers and may well be
+      // available while lishogi itself is down (and vice versa).
       if (_ref.mounted && request.url.host == _lichessMainHost) {
         _ref.read(serverStatusProvider.notifier).handleHttpResponse(response.statusCode);
       }
@@ -664,7 +672,7 @@ class LichessClient(final Client _inner, final Ref _ref) implements Client {
 
 /// HTTP client that does not use the session of the signed in user.
 ///
-/// * Sets the user-agent header. The main lichess server gets the app version, the SRI and the device
+/// * Sets the user-agent header. The main lishogi server gets the app version, the SRI and the device
 /// info. Any other host gets the app version only, because the SRI identifies the installation.
 /// * Logs all requests and responses with status code >= 400.
 class SessionlessClient(
@@ -674,7 +682,7 @@ class SessionlessClient(
   required String sri,
 }) implements Client {
   final String _lichessUserAgent = makeUserAgent(packageInfo, deviceInfo, sri, null);
-  final String _externalUserAgent = 'Lichess Mobile/${packageInfo.version}';
+  final String _externalUserAgent = 'Lishogi Mobile/${packageInfo.version}';
 
   @override
   Future<StreamedResponse> send(BaseRequest request) async {
@@ -828,7 +836,7 @@ void _checkResponseSuccess(Uri url, Response response) {
   throw ServerException(response.statusCode, message, url, jsonError);
 }
 
-/// Resolves a [url] without a host, such as `Uri(path: '/api/account')`, against the lichess server.
+/// Resolves a [url] without a host, such as `Uri(path: '/api/account')`, against the server.
 Uri _resolveLichessUri(Uri url) =>
     url.host.isNotEmpty ? url : lichessUri(url.path, url.hasQuery ? url.queryParameters : null);
 
@@ -916,6 +924,28 @@ extension ClientExtension on Client {
   }) async {
     final response = await get(url, headers: headers);
     _checkResponseSuccess(url, response);
+    return _readJsonList(url, response, mapper);
+  }
+
+  /// Sends an HTTP POST request with the given headers and body to the given URL and
+  /// returns a Future that completes to the body of the response as a JSON list
+  /// of objects mapped to [T].
+  ///
+  /// Throws a [ServerException] if the response doesn't have a success status code.
+  /// Throws a [ClientException] if the response JSON body can't be decoded.
+  Future<IList<T>> postReadJsonList<T>(
+    Uri url, {
+    Map<String, String>? headers,
+    Object? body,
+    Encoding? encoding,
+    required T? Function(Map<String, dynamic>) mapper,
+  }) async {
+    final response = await post(url, headers: headers, body: body, encoding: encoding);
+    _checkResponseSuccess(url, response);
+    return _readJsonList(url, response, mapper);
+  }
+
+  IList<T> _readJsonList<T>(Uri url, Response response, T? Function(Map<String, dynamic>) mapper) {
     final json = jsonUtf8Decoder.convert(response.bodyBytes);
     if (json is! List<dynamic>) {
       _logger.severe('Could not read JSON object as List: expected a list.');
@@ -955,42 +985,6 @@ extension ClientExtension on Client {
     final response = await get(url, headers: headers);
     _checkResponseSuccess(url, response);
     return _readNdJsonList(response, mapper);
-  }
-
-  /// Sends an HTTP GET request with the given headers to the given URL and
-  /// returns a Future that completes to the stream of the response as a ND-JSON
-  /// object mapped to T.
-  ///
-  /// The request is aborted when [abortTrigger] completes, throwing a [RequestAbortedException].
-  ///
-  /// Throws a [ServerException] if the response doesn't have a success status code.
-  /// Throws a [ClientException] if the response JSON body can't be decoded.
-  Future<Stream<T>> readNdJsonStream<T>(
-    Uri url, {
-    Map<String, String>? headers,
-    required T Function(Map<String, dynamic>) mapper,
-    Future<void>? abortTrigger,
-  }) async {
-    final request = AbortableRequest('GET', _resolveLichessUri(url), abortTrigger: abortTrigger);
-    if (headers != null) request.headers.addAll(headers);
-    final response = await send(request);
-    if (response.statusCode >= 400) {
-      var message = 'Request to $url failed with status ${response.statusCode}';
-      if (response.reasonPhrase != null) {
-        message = '$message: ${response.reasonPhrase}';
-      }
-      throw ServerException(response.statusCode, '$message.', url, null);
-    }
-    try {
-      return response.stream
-          .transform(utf8.decoder)
-          .transform(const LineSplitter())
-          .where((e) => e.isNotEmpty)
-          .map((e) => mapper(jsonDecode(e) as Map<String, dynamic>));
-    } catch (e, st) {
-      _logger.severe('Could not read nd-json object as $T.', e, st);
-      throw ClientException('Could not read nd-json object as $T: $e', url);
-    }
   }
 
   /// Sends an HTTP POST request with the given headers and body to the given URL and

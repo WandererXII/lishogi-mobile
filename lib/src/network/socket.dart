@@ -15,7 +15,6 @@ import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/auth/bearer.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/cupertino_web_socket.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -55,7 +54,7 @@ const kDisconnectOnBackgroundTimeout = Duration(minutes: 1);
 final _logger = Logger('Socket');
 
 /// Set of topics that are allowed to be broadcasted to the global stream.
-const _globalSocketStreamAllowedTopics = {'n', 'message', 'challenges', 'announce'};
+const _globalSocketStreamAllowedTopics = {'n', 'message', 'challenges', 'announce', 'msgNew'};
 
 final _globalStreamController = StreamController<SocketEvent>.broadcast();
 
@@ -65,9 +64,11 @@ final _globalStreamController = StreamController<SocketEvent>.broadcast();
 /// - 'n' (number of players and games currently on the server)
 /// - 'message'
 /// - 'challenges'
+/// - 'announce'
+/// - 'msgNew' (a private message)
 final socketGlobalStream = _globalStreamController.stream;
 
-/// Creates a WebSocket URI for the lichess server.
+/// Creates a WebSocket URI for the lishogi server.
 ///
 /// [host] is the one [SocketHostResolver] resolves for each connection.
 Uri lichessWSUri(
@@ -93,7 +94,7 @@ String _directSocketHost() => kLichessWSHost;
 /// retries.
 typedef _PendingAck = ({DateTime at, int id, Map<String, Object> message, String? retryKey});
 
-/// A lichess WebSocket client.
+/// A lishogi WebSocket client.
 ///
 /// Handles authentication:
 ///  - adds the following headers on connect:
@@ -105,7 +106,10 @@ class SocketClient(
   /// The route to connect to.
   final Uri route, {
 
-  /// The current event version if this socket is versioned.
+  /// The version of the last event received, if this socket is versioned.
+  ///
+  /// It starts as the version of the state fetched over HTTP: the server then sends the events
+  /// that came after it.
   var int? version,
   required final WebSocketChannelFactory channelFactory,
   required final AuthUser? Function() getSession,
@@ -297,15 +301,12 @@ class SocketClient(
       if (isDisposed || epoch != _connectionEpoch) return;
       _host = host;
 
-      final queryParameters = Map<String, String>.of(route.queryParameters);
-      if (version != null) {
-        queryParameters['v'] = version.toString();
-      }
-      final uri = lichessWSUri(
-        route.path,
-        queryParameters: queryParameters.isNotEmpty ? queryParameters : null,
-        host: host,
-      );
+      final queryParameters = {
+        ...route.queryParameters,
+        'sri': sri,
+        if (version case final version?) 'v': version.toString(),
+      };
+      final uri = lichessWSUri(route.path, queryParameters: queryParameters, host: host);
 
       _logger.info('Creating WebSocket connection to $route on $host');
 
@@ -556,11 +557,6 @@ class SocketClient(
   }
 
   void _handleEvent(SocketEvent event) {
-    final fullVersion = _fullEventVersion(event);
-    if (fullVersion != null) {
-      version = fullVersion;
-    }
-
     final eventVersion = event.version;
     final currentVersion = version;
     if (eventVersion != null && currentVersion != null) {
@@ -577,24 +573,20 @@ class SocketClient(
 
     _dispatchEvent(event);
 
-    if (eventVersion != null || fullVersion != null) {
+    if (eventVersion != null) {
       _replayGapEvents();
     }
   }
 
-  /// The version of the game state a `full` event carries, if [event] is one.
+  /// Takes the [version] of a state just fetched over HTTP.
   ///
-  /// A round socket sends `full` first on each connection, with the game as it is now. The socket
-  /// takes its version here, where the event is in the stream, rather than leave it to a listener:
-  /// listeners get events later, by which time the socket may have gone past it with the events
-  /// that came right behind. The version is taken as it is, even lower than the current one, as it
-  /// is after the server restarted with the game's history lost.
-  static int? _fullEventVersion(SocketEvent event) {
-    if (event.topic != 'full') return null;
-    final data = event.data;
-    if (data is! Map<String, dynamic>) return null;
-    final socketVersion = data['socket'];
-    return socketVersion is int ? socketVersion : null;
+  /// Returns true if the socket is past it: the events in between are lost to that state, and only
+  /// a new connection brings them back.
+  bool setVersion(int newVersion) {
+    final isPast = version != null && version! > newVersion;
+    version = newVersion;
+    _replayGapEvents();
+    return isPast;
   }
 
   /// Holds [event], which arrived ahead of the next version, until the gap before it closes.
@@ -737,7 +729,7 @@ class SocketClient(
     _sink?.add(
       _pongCount % 10 == 2
           ? jsonEncode({'t': 'p', 'l': (_averageLag.value.inMilliseconds * 0.1).round()})
-          : 'p',
+          : 'null',
     );
     _lastPing = clock_package.clock.now();
     _schedulePongTimeout();
@@ -885,7 +877,7 @@ class SocketClient(
 ///
 /// The pool is used to manage multiple socket connections to different routes.
 /// It ensures that only one connection is active at a time, and that a client
-/// created for a route other than the lichess default socket route is disposed
+/// created for a route other than the lishogi default socket route is disposed
 /// when it becomes idle.
 ///
 /// A client for the default route is created upon initialization and is never
@@ -1036,20 +1028,6 @@ class SocketPool(
     }
   }
 
-  /// Call when the routing preference changes: the socket has to be reopened on a host of the new
-  /// route.
-  ///
-  /// A socket closed in the background stays closed; it will connect to the new route whenever it
-  /// is opened again.
-  @visibleForTesting
-  void onRoutingChanged() {
-    // The other clients of the pool are closed: they will resolve a host of the new route when
-    // they are opened again.
-    if (currentClient.isActive) {
-      currentClient.connect();
-    }
-  }
-
   /// Reflects [client]'s connection state in the pool's own, for as long as it is the current one.
   void _mirrorCurrentClientState(SocketClient client) {
     client.averageLag.addListener(() {
@@ -1080,6 +1058,9 @@ class SocketPool(
   /// It will use an existing connection if it is already active, unless [forceReconnect] is set to
   /// true.
   /// Any other active connection will be closed.
+  ///
+  /// [version] is the version of the state the caller has fetched. An existing connection carries on
+  /// from there: it reconnects if it is past it, to get again the events the state lacks.
   ///
   /// This is the one way to a connection that the app being in the background does not stop:
   /// a caller asking for a socket by route is asking for it now, and every one of them is a screen
@@ -1151,7 +1132,9 @@ class SocketPool(
       _eventGapCallbacks[route] = onEventGapFailure;
     }
 
-    if (forceReconnect == true || !client.isActive) {
+    final needsReplay = version != null && client.setVersion(version);
+
+    if (forceReconnect == true || needsReplay || !client.isActive) {
       client.connect();
     }
 
@@ -1172,18 +1155,13 @@ class SocketPool(
 }
 
 /// The global socket pool provider.
+///
+/// The app connects it at start.
 final socketPoolProvider = Provider<SocketPool>((Ref ref) {
   final pool = SocketPool(ref);
 
-  pool.currentClient.connect();
-
   // force reconnect to the current socket with the new token
   final subscription = authEventsStream.listen((_) => pool.onAuthChanged());
-
-  ref.listen(
-    generalPreferencesProvider.select((prefs) => prefs.socketRouting),
-    (_, _) => pool.onRoutingChanged(),
-  );
 
   // Observing the app lifecycle here rather than in [SocketPool], because an
   // [AppLifecycleListener] needs a [WidgetsBinding], which the pool must not require of the tests

@@ -3,7 +3,6 @@ import 'dart:math' show max;
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_angle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
@@ -11,13 +10,11 @@ import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:logging/logging.dart';
 
-/// The server caps each batch request at 50 puzzles regardless of the requested
-/// `nb` (`nb.atMost(50)` in lila's `Puzzle` controller), so a queue larger than
-/// this is filled with several sequential requests, each asking for the current
-/// deficit and receiving at most 50.
-
 /// Delay between successive fill requests, to spread the burst rather than fire
 /// it all at the server at once.
+///
+/// There can be several of them: each asks for the puzzles that are missing, but the server decides
+/// how many it gives at once.
 const _kFillRequestDelay = Duration(milliseconds: 200);
 
 /// Whether a one-time offline-queue background fill is currently running.
@@ -43,10 +40,7 @@ class PuzzleQueueFiller() extends Notifier<bool> {
   /// overlapping calls can't double-fetch. No-op for anonymous users: the
   /// configurable queue length is a logged-in-only feature. Never throws:
   /// network and storage failures stop the fill.
-  Future<void> fill({
-    required UserId? userId,
-    PuzzleAngle angle = const PuzzleTheme(PuzzleThemeKey.mix),
-  }) async {
+  Future<void> fill({required UserId? userId, PuzzleThemeKey angle = PuzzleThemeKey.mix}) async {
     // The larger offline queue is a logged-in-only feature: anonymous players
     // face a much higher server rate limit for fetching puzzles, so the fill is
     // a no-op for them.
@@ -78,8 +72,6 @@ class PuzzleQueueFiller() extends Notifier<bool> {
 
         // Don't grow the unsolved queue while there are solves we still owe the
         // server: fetching more only enlarges a backlog we can't flush yet.
-        // Solving is the binding constraint (lila caps solves at 500/h, far
-        // tighter than puzzle fetching), so nothing else throttles this refill.
         if (current != null && current.solved.isNotEmpty) break;
 
         if (unsolved.length == lastLength) break;

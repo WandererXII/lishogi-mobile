@@ -13,10 +13,10 @@ enum LichessAppGroup {
         UserDefaults(suiteName: id)?.bool(forKey: kidModeKey) ?? false
     }
 
-    /// The lichess host configured in the main app (e.g. "lichess.org" or "localhost:8080").
-    /// Falls back to "lichess.org" when the main app has never been launched.
+    /// The lishogi host configured in the main app (e.g. "lishogi.org" or "localhost:8080").
+    /// Falls back to "lishogi.org" when the main app has never been launched.
     static var lichessHost: String {
-        UserDefaults(suiteName: id)?.string(forKey: lichessHostKey) ?? "lichess.org"
+        UserDefaults(suiteName: id)?.string(forKey: lichessHostKey) ?? "lishogi.org"
     }
 
     /// Builds a lichess URL for the given path, using http for localhost and https otherwise.

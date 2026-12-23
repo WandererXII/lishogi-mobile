@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
@@ -14,13 +14,6 @@ export 'package:lichess_mobile/src/model/engine/opponent_level.dart';
 part 'offline_computer_game.freezed.dart';
 part 'offline_computer_game.g.dart';
 
-/// Reads the [OfflineComputerGame.opponentSpec] of a saved game.
-///
-/// Games saved before there was more than one engine to play carry a `stockfishLevel` instead, so
-/// one is turned into the other rather than being lost.
-Object? readOpponent(Map<dynamic, dynamic> json, String key) =>
-    json[key] ?? {'type': 'stockfish', 'level': json['stockfishLevel']};
-
 /// An offline game played against the local engine.
 @Freezed(fromJson: true, toJson: true)
 abstract class const OfflineComputerGame._()
@@ -29,15 +22,15 @@ abstract class const OfflineComputerGame._()
   factory({
     required StringId id,
     required GameMeta meta,
-    required String? initialFen,
+    required String? initialSfen,
     required GameStatus status,
     @JsonKey(fromJson: stepsFromJson, toJson: stepsToJson) required IList<GameStep> steps,
 
     /// The side the human player is playing as.
     required Side playerSide,
 
-    /// The computer opponent: a Stockfish level, or a Maia rating.
-    @JsonKey(readValue: readOpponent) required OpponentSpec opponentSpec,
+    /// The level the computer plays at.
+    required StockfishLevel stockfishLevel,
 
     /// Whether the game is casual (allows takebacks and hints).
     @Default(true) bool casual,
@@ -52,7 +45,6 @@ abstract class const OfflineComputerGame._()
     @Default(Player(onGame: true)) Player enginePlayer,
 
     Side? winner,
-    bool? isThreefoldRepetition,
   }) = _OfflineComputerGame;
 
   factory fromJson(Map<String, dynamic> json) => _$OfflineComputerGameFromJson(json);
@@ -63,26 +55,19 @@ abstract class const OfflineComputerGame._()
   @override
   IList<ExternalEval>? get evals => null;
 
-  bool get abortable => playable && lastPosition.fullmoves <= 1;
+  bool get abortable => playable && !bothPlayersHavePlayed;
 
   bool get resignable => playable && !abortable;
 
   @override
-  Player get white => playerSide == Side.white ? humanPlayer : enginePlayer;
+  Player get sente => playerSide == Side.sente ? humanPlayer : enginePlayer;
 
   @override
-  Player get black => playerSide == Side.black ? humanPlayer : enginePlayer;
+  Player get gote => playerSide == Side.gote ? humanPlayer : enginePlayer;
 }
 
-/// The [Player] standing for [opponent].
-Player enginePlayerFor(OpponentSpec opponent) => Player(
+/// The [Player] standing for the computer playing at [level].
+Player enginePlayerFor(StockfishLevel level) => Player(
   onGame: true,
-  user: LightUser(
-    id: switch (opponent) {
-      StockfishOpponentSpec() => const UserId('stockfish'),
-      MaiaOpponentSpec() => const UserId('maia'),
-    },
-    name: opponent.displayName,
-    title: 'BOT',
-  ),
+  user: LightUser(id: const UserId('stockfish'), name: level.displayName, title: 'BOT'),
 );

@@ -4,42 +4,30 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 
-/// The smallest table worth giving an engine at all.
+/// The smallest table worth giving the engine at all.
 const _kMinHashInMb = 16;
 
-/// The biggest table size a single engine can ask for.
+/// The biggest table size the engine can ask for.
 const kMaxHashPerEngineInMb = 256;
 
-/// The most engines that can hold a transposition table at the same time.
-///
-/// An offline game runs an evaluator and an opponent. Every other screen runs one engine, and the
-/// engine provider releases an unwatched engine before the next one allocates, so this is the
-/// worst case rather than the usual one.
-const kMaxResidentEngines = 2;
-
-/// How the engines that can be resident at once share the device.
+/// How the engine shares the device with the app.
 ///
 /// The two axes are settled at different times, and that asymmetry is the whole of this class.
 ///
-/// **Memory is fixed when the engine is created.** `Hash` is allocated when the option is set and
+/// **Memory is fixed when the engine is created.** `USI_Hash` is allocated when the option is set and
 /// freed when the engine exits, so the table belongs to the engine and not to any one search —
 /// and no caller has a reason to want a different one, which is what lets [engineHash] be a single
 /// number nobody passes around. See [engineHash] for what bounds it.
 ///
-/// **Cores are negotiated per search**, because two callers legitimately disagree about them: a
-/// weak [StockfishLevel] plays on one thread deliberately, and the analysis screen has a slider.
-/// That freedom is not free. `setoption name Threads` destroys and recreates the thread pool,
-/// clears the search history, reallocates and zeroes the table *at the current `Hash`*, and
-/// re-runs `Search::init()` — all synchronously on the thread running the UCI loop. So the one
-/// case where two roles share an engine has to make them agree: on a variant offline game the
-/// evaluator and the opponent are literally the same Fairy-Stockfish, and a `Threads` they
-/// disagreed about would tear the pool down several times a move. Hence the
-/// [offlineOpponentThreads] `sharesEngineWithEvaluator` argument below.
+/// **Cores are negotiated per search**, because callers legitimately disagree about them: the analysis
+/// screen has a slider, an offline game does not. That freedom is not free. `setoption name Threads`
+/// destroys and recreates the thread pool, clears the search history, reallocates and zeroes the table
+/// *at the current size*, and re-runs `Search::init()` — all synchronously on the thread running the
+/// USI loop. So in an offline game, where the opponent and the evaluator behind the hints take turns on
+/// the same engine, both ask for the same [offlineThreads].
 class const EngineBudget({
-  /// The whole memory budget for engines on this device, in MB.
-  ///
-  /// A share of the device's RAM — see [engineMaxMemoryFor] — divided between the engines that can
-  /// be resident at once rather than handed to any one of them.
+  /// The memory budget for the engine on this device, in MB: a share of the device's RAM, see
+  /// [engineMaxMemoryFor].
   required final int maxMemoryInMb,
 
   /// The most cores an engine may search on.
@@ -51,22 +39,18 @@ class const EngineBudget({
   /// one deciding how much of it to spend.
   int analysisThreads(int requested) => _clamp(requested);
 
-  /// The transposition table every engine is created with.
+  /// The transposition table the engine is created with.
   ///
-  /// A share *and* a cap, because the two protect against different things: the share keeps two
-  /// resident engines from asking a small device for more than it has, the cap keeps a large one
-  /// from being asked to find [kMaxHashPerEngineInMb] more than once in a single block.
-  int get engineHash => math.min(
-    kMaxHashPerEngineInMb,
-    math.max(_kMinHashInMb, maxMemoryInMb ~/ kMaxResidentEngines),
-  );
+  /// Half the budget, as the table is not all the memory an engine takes, and never more than
+  /// [kMaxHashPerEngineInMb] in a single block.
+  int get engineHash =>
+      math.min(kMaxHashPerEngineInMb, math.max(_kMinHashInMb, maxMemoryInMb ~/ 2));
 
-  /// The threads the evaluator of an offline computer game asks for — the engine behind hints and
-  /// move feedback, not the one playing the moves.
+  /// The threads the engine of an offline computer game asks for, to play as well as to evaluate.
   ///
-  /// Half the budget, floored at 1. It searches during the player's turn, while the board is being
+  /// Half the budget, floored at 1. It searches during the player's turn too, while the board is being
   /// touched and animated, so an engine that saturates the device shows up as dropped frames.
-  int get offlineEvalThreads => math.max(1, maxCores ~/ 2);
+  int get offlineThreads => math.max(1, maxCores ~/ 2);
 
   /// The lines the evaluator of an offline computer game asks for.
   ///
@@ -74,13 +58,6 @@ class const EngineBudget({
   /// cores to spare — where it buys a hint a third good move to choose between, instead of a
   /// slower one with two.
   int get offlineEvalMultiPv => maxCores >= 6 ? 3 : 2;
-
-  /// The threads the opponent of an offline computer game asks for, given what its level wants.
-  ///
-  /// The evaluator's figure when they are the same engine, because the alternative is tearing the
-  /// thread pool down and back up on every hand-off between them.
-  int offlineOpponentThreads({required bool sharesEngineWithEvaluator, required int threads}) =>
-      sharesEngineWithEvaluator ? offlineEvalThreads : _clamp(threads);
 
   /// A thread count a caller asked for, brought inside the budget.
   int _clamp(int requested) => math.min(math.max(1, requested), maxCores);

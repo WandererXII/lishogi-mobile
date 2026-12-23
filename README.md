@@ -1,6 +1,11 @@
-# Lichess Mobile
+# Lishogi Mobile
 
-Second iteration of the [Lichess mobile app](https://lichess.org/mobile).
+The Android and iOS app of [lishogi.org](https://lishogi.org), a free, open source shogi server.
+
+It is a fork of [Lichess Mobile](https://github.com/lichess-org/mobile), and uses
+[dartshogi](https://github.com/WandererXII/dartshogi) for the rules and
+[shogiground](https://github.com/WandererXII/flutter-shogiground) for the board. Both are expected
+next to this repository, in `../dartshogi` and `../flutter-shogiground`.
 
 ## How to contribute
 
@@ -35,6 +40,9 @@ dart run build_runner build
 flutter run -d all
 ```
 
+By default the app talks to lishogi.org. [tool/mock_server](./tool/mock_server) has a mock of the
+server for development, see [the dev environment docs](./docs/setting_dev_env.md#mock-server).
+
 ### Previewing the platform designs
 
 To check the iOS and Android designs on any device, run the app in device preview:
@@ -59,13 +67,14 @@ flutter test
 
 ## Internationalisation
 
-Do not edit the files in `translation/` folder (except `translation/source/mobile.xml`), nor the `app_en.arb` file: these files are generated.
+Do not edit the files in `translation/` folder (except `translation/source/mobile.xml`), nor the `lib/l10n/app_*.arb` files: these files are copied from lishogi or generated.
 For more information, see [Internationalisation](./docs/internationalisation.md).
 
 ## Releasing
 
-Only for members of lichess team.
-
 1. Bump the pubspec.yaml version number. This can be in a PR making a change or a separate PR. Use semantic versioning to determine which part to increment. The version number after the + should also be incremented. For example 0.3.3+000303 with a patch should become 0.3.4+000304.
-2. Run workflow [Deploy to Play Store](https://github.com/lichess-org/mobile/actions/workflows/deploy_play_store.yml)
-3. [Publish on F-Droid](./docs/publish_fdroid.md)
+2. Run workflow [Deploy to Play Store](https://github.com/WandererXII/lishogi-mobile/actions/workflows/deploy_play_store.yml)
+
+## Licence
+
+GPL-3.0-or-later. See [COPYING.md](./COPYING.md) for the origin and licences of the code and assets.

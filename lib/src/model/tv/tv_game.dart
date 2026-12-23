@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/tv/featured_player.dart';
@@ -20,7 +20,7 @@ sealed class TvGameSnapshot with _$TvGameSnapshot {
     required GameId id,
     required Side orientation,
     required FeaturedPlayer player,
-    String? fen,
-    Move? lastMove,
+    String? sfen,
+    MoveOrDrop? lastMove,
   }) = _TvGameSnapshot;
 }

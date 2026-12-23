@@ -1,4 +1,4 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
@@ -37,23 +37,20 @@ sealed class const ComputerAnalysis._() with _$ComputerAnalysis {
   /// Hint moves for display on the board.
   ///
   /// Derived from [bestMoves] by filtering out moves that drop the evaluation
-  /// by more than 10% winning chances, then deduplicating by origin square.
-  IList<Move>? get hintMoves {
+  /// by more than 10% winning chances, then keeping one per piece moved or dropped.
+  IList<MoveOrDrop>? get hintMoves {
     final moves = bestMoves;
     if (moves == null || moves.isEmpty) return null;
     final topWinningChances = moves.first.winningChances;
-    final seenOrigins = <Square>{};
-    final goodMoves = <Move>[];
+    final seenPieces = <Object>{};
+    final goodMoves = <MoveOrDrop>[];
     for (final m in moves) {
       if (topWinningChances - m.winningChances > 0.1) continue;
-      final origin = switch (m.move) {
+      final piece = switch (m.move) {
         NormalMove(:final from) => from,
-        DropMove() => null,
+        DropMove(:final role) => role,
       };
-      if (origin != null && !seenOrigins.contains(origin)) {
-        seenOrigins.add(origin);
-        goodMoves.add(m.move);
-      }
+      if (seenPieces.add(piece)) goodMoves.add(m.move);
     }
     return goodMoves.isEmpty ? null : goodMoves.toIList();
   }

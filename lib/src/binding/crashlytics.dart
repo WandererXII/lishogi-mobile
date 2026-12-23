@@ -57,7 +57,7 @@ class PlayCrashlytics(final FirebaseCrashlytics _delegate) implements Crashlytic
   }
 }
 
-/// A no-op implementation of [Crashlytics] for F-Droid, which does not include Firebase Crashlytics.
+/// A no-op implementation of [Crashlytics] for apps without Firebase.
 class const NoOpCrashlytics() implements Crashlytics {
   @override
   Future<void> recordError(

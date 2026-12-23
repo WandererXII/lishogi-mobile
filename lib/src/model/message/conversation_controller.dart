@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
@@ -51,34 +52,37 @@ class ConversationController(final UserId userId) extends AsyncNotifier<Conversa
     final convoData = await repo.loadConvo(userId);
     final userRepo = ref.read(userRepositoryProvider);
     final userData = await userRepo.getUser(userId);
-    final oldFirstMsg = convoData.convo.messages.length >= kMessagesPerPage
-        ? convoData.convo.messages[kMessagesPerPage - 1]
-        : null;
 
     return ConversationState(
       me: convoData.me,
       isBot: convoData.isBot,
       convo: convoData.convo,
-      canGetMoreSince: oldFirstMsg?.date,
+      canGetMoreSince: _nextPageDate(convoData.convo.messages),
       isBlocked: userData.blocking ?? false,
     );
   }
+
+  /// The date before which to ask for more messages after [page], null if it is the last one.
+  DateTime? _nextPageDate(IList<Message> page) =>
+      page.length >= kMessagesPerPage ? page.last.date : null;
 
   Future<void> getMore() async {
     if (!state.hasValue || state.requireValue.canGetMoreSince == null) {
       return;
     }
-    final convo = state.requireValue.convo;
     final before = state.requireValue.canGetMoreSince!;
 
     final repo = ref.read(messageRepositoryProvider);
     final newConvoData = await repo.getMore(userId, before);
 
-    final newMessages = convo.messages.addAll(newConvoData.convo.messages);
+    if (!ref.mounted || state.value?.canGetMoreSince != before) return;
+
+    final convo = state.requireValue.convo;
+    final olderMessages = newConvoData.convo.messages;
     state = AsyncData(
       state.requireValue.copyWith(
-        convo: convo.copyWith(messages: newMessages),
-        canGetMoreSince: null,
+        convo: convo.copyWith(messages: convo.messages.addAll(olderMessages)),
+        canGetMoreSince: _nextPageDate(olderMessages),
       ),
     );
   }

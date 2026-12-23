@@ -1,6 +1,5 @@
 import 'dart:async';
 
-import 'package:collection/collection.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
@@ -77,8 +76,10 @@ class OnlineFriends() extends AsyncNotifier<IList<OnlineFriend>> {
         state = AsyncValue.data(_parseFriendsList(event));
 
       case 'following_enters':
-        final patronColor = event.json?['patronColor'] as int?;
-        final user = _parseFriend(event.data.toString(), patronColor);
+        final user = _parseFriend(
+          event.data.toString(),
+          isPatron: event.json?['patron'] as bool? ?? false,
+        );
         final playing = event.json?['playing'] as bool? ?? false;
         state = AsyncValue.data(currentList.add((user: user, playing: playing)));
 
@@ -106,31 +107,24 @@ class OnlineFriends() extends AsyncNotifier<IList<OnlineFriend>> {
 
   SocketPool get _socketPool => ref.read(socketPoolProvider);
 
-  LightUser _parseFriend(String friend, [int? patronColor]) {
+  /// Reads a friend given as a name, with the title before it if there is one, or as an id.
+  LightUser _parseFriend(String friend, {bool isPatron = false}) {
     final splitted = friend.split(' ');
     final name = splitted.length > 1 ? splitted[1] : splitted[0];
     final title = splitted.length > 1 ? splitted[0] : null;
-    return LightUser(
-      id: UserId.fromUserName(name),
-      name: name,
-      title: title,
-      patronColor: patronColor,
-    );
+    return LightUser(id: UserId.fromUserName(name), name: name, title: title, isPatron: isPatron);
   }
 
   IList<OnlineFriend> _parseFriendsList(SocketEvent event) {
     final friends = event.data as List<dynamic>;
-    final patronColors = event.json?['patronColors'] as List<dynamic>? ?? [];
+    final patrons = event.json?['patrons'] as List<dynamic>? ?? [];
     final playing = event.json?['playing'] as List<dynamic>? ?? [];
-    return friends.mapIndexed((i, v) {
-      final patronColor = friends.length == patronColors.length ? patronColors[i] as int? : null;
-      final user = _parseFriend(
-        v.toString(),
-        // patron colors here being sent as 0 when the user is not a patron
-        patronColor != null && patronColor > 0 ? patronColor : null,
+    return friends.map((friend) {
+      final user = _parseFriend(friend.toString());
+      return (
+        user: user.copyWith(isPatron: patrons.contains(user.id.toString())),
+        playing: playing.contains(user.id.toString()),
       );
-      final isPlaying = playing.contains(user.id.toString());
-      return (user: user, playing: isPlaying);
     }).toIList();
   }
 }

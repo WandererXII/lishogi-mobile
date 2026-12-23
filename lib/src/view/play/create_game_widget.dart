@@ -1,7 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
@@ -17,7 +16,6 @@ import 'package:lichess_mobile/src/view/play/time_control_modal.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
-import 'package:lichess_mobile/src/widgets/variant_app_bar_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const CreateGameWidget({
@@ -41,90 +39,41 @@ class const CreateGameWidget({
       mainAxisSize: .min,
       crossAxisAlignment: .stretch,
       children: [
-        Row(
-          mainAxisAlignment: .spaceBetween,
-          children: [
-            Expanded(
-              child: Semantics(
-                container: true,
-                button: true,
-                label: '${context.l10n.timeControl}: ${playPrefs.timeIncrement.display}',
-                excludeSemantics: true,
-                child: Column(
-                  crossAxisAlignment: .stretch,
-                  mainAxisSize: .min,
-                  children: [
-                    Text(context.l10n.timeControl, style: labelStyle),
-                    _PickerButton(
-                      icon: playPrefs.timeIncrement.speed.icon,
-                      label: Text(
-                        playPrefs.timeIncrement.display,
-                        style: const TextStyle(letterSpacing: 2.0),
-                      ),
-                      onPressed: () {
-                        final double screenHeight = MediaQuery.heightOf(context);
-                        showAdaptiveBottomSheet<void>(
-                          context: context,
-                          isScrollControlled: true,
-                          constraints: BoxConstraints(
-                            maxHeight: screenHeight - (screenHeight / 10),
-                          ),
-                          builder: (BuildContext context) {
-                            return TimeControlModal(
-                              timeIncrement: playPrefs.timeIncrement,
-                              onSelected: (choice) {
-                                ref
-                                    .read(gameSetupPreferencesProvider.notifier)
-                                    .setTimeIncrement(choice);
-                              },
-                            );
-                          },
-                        );
-                      },
-                    ),
-                  ],
+        Semantics(
+          container: true,
+          button: true,
+          label: '${context.l10n.timeControl}: ${playPrefs.clockConfig.display}',
+          excludeSemantics: true,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
+            children: [
+              Text(context.l10n.timeControl, style: labelStyle),
+              _PickerButton(
+                icon: playPrefs.realTimePerf.icon,
+                label: Text(
+                  playPrefs.clockConfig.display,
+                  style: const TextStyle(letterSpacing: 2.0),
                 ),
+                onPressed: () {
+                  final double screenHeight = MediaQuery.heightOf(context);
+                  showAdaptiveBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    constraints: BoxConstraints(maxHeight: screenHeight - (screenHeight / 10)),
+                    builder: (BuildContext context) {
+                      return TimeControlModal(
+                        clockConfig: playPrefs.clockConfig,
+                        onSelected: (choice) {
+                          ref.read(gameSetupPreferencesProvider.notifier).setClockConfig(choice);
+                        },
+                      );
+                    },
+                  );
+                },
               ),
-            ),
-            const SizedBox(width: 8.0),
-            Expanded(
-              child: Semantics(
-                container: true,
-                button: true,
-                label: '${context.l10n.variant}: ${playPrefs.customVariant.label(context.l10n)}',
-                excludeSemantics: true,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(context.l10n.variant, style: labelStyle),
-                    _PickerButton(
-                      icon: playPrefs.customVariant != Variant.standard
-                          ? playPrefs.customVariant.icon
-                          : null,
-                      label: Text(playPrefs.customVariant.label(context.l10n)),
-                      onPressed: () {
-                        showChoicePicker(
-                          context,
-                          title: Text(context.l10n.variant),
-                          choices: playSupportedVariants
-                              .where((v) => v != Variant.fromPosition)
-                              .toList(),
-                          selectedItem: playPrefs.customVariant,
-                          labelBuilder: (variant) => VariantLabel(variant),
-                          onSelectedItemChanged: (Variant variant) {
-                            ref
-                                .read(gameSetupPreferencesProvider.notifier)
-                                .setCustomVariant(variant);
-                          },
-                        );
-                      },
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
         if (account != null) ...[
           const SizedBox(height: 6.0),
@@ -135,18 +84,18 @@ class const CreateGameWidget({
                   container: true,
                   button: true,
                   label:
-                      '${context.l10n.gameMode}: ${playPrefs.customRated ? context.l10n.rated : context.l10n.casual}',
+                      '${context.l10n.mode}: ${playPrefs.customRated ? context.l10n.rated : context.l10n.casual}',
                   excludeSemantics: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Text(context.l10n.gameMode, style: labelStyle),
+                      Text(context.l10n.mode, style: labelStyle),
                       _PickerButton(
                         onPressed: () {
                           showChoicePicker(
                             context,
-                            title: Text(context.l10n.gameMode),
+                            title: Text(context.l10n.mode),
                             choices: [context.l10n.casual, context.l10n.rated],
                             selectedItem: playPrefs.customRated
                                 ? context.l10n.rated
@@ -173,7 +122,7 @@ class const CreateGameWidget({
                   container: true,
                   button: true,
                   label:
-                      '${context.l10n.ratingFilter}: ${canUseRatingRange ? '${playPrefs.customRatingDelta.$1 == 0 ? '-' : ''}${playPrefs.customRatingDelta.$1} / +${playPrefs.customRatingDelta.$2}' : '-500 / +500'}',
+                      '${context.l10n.ratingRange}: ${canUseRatingRange ? '${playPrefs.customRatingDelta.$1 == 0 ? '-' : ''}${playPrefs.customRatingDelta.$1} / +${playPrefs.customRatingDelta.$2}' : '-500 / +500'}',
                   excludeSemantics: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -186,7 +135,7 @@ class const CreateGameWidget({
                         child: Row(
                           mainAxisSize: .min,
                           children: [
-                            Text(context.l10n.ratingFilter, style: labelStyle),
+                            Text(context.l10n.ratingRange, style: labelStyle),
                             if (!canUseRatingRange)
                               Padding(
                                 padding: const EdgeInsets.only(left: 4.0),
@@ -267,7 +216,7 @@ class const CreateGameWidget({
     showAdaptiveDialog<void>(
       context: context,
       builder: (context) => PlatformAlertDialog(
-        content: Text(context.l10n.cannotFilterByUnstableRating),
+        content: Text(context.l10n.mobileCannotFilterByUnstableRating),
         actions: [
           PlatformDialogAction(
             onPressed: () => Navigator.of(context).pop(),

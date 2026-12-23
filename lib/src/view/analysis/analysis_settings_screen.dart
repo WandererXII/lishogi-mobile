@@ -5,8 +5,6 @@ import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/engine_settings_widget.dart';
-import 'package:lichess_mobile/src/view/explorer/opening_explorer_settings.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
@@ -46,7 +44,7 @@ class const AnalysisSettingsScreen(final AnalysisOptions options) extends Consum
                   },
                 ),
                 SwitchSettingTile(
-                  title: Text(context.l10n.inlineNotation),
+                  title: Text(context.l10n.mobileInlineNotation),
                   value: prefs.inlineNotation,
                   onChanged: (value) =>
                       ref.read(analysisPreferencesProvider.notifier).toggleInlineNotation(),
@@ -56,15 +54,6 @@ class const AnalysisSettingsScreen(final AnalysisOptions options) extends Consum
                   value: prefs.showEngineLines,
                   onChanged: (value) =>
                       ref.read(analysisPreferencesProvider.notifier).toggleShowEngineLines(),
-                ),
-                ListTile(
-                  title: Text(context.l10n.openingExplorer),
-                  onTap: () => showAdaptiveBottomSheet<void>(
-                    context: context,
-                    isScrollControlled: true,
-                    showDragHandle: true,
-                    builder: (_) => const OpeningExplorerSettings(),
-                  ),
                 ),
               ],
             ),
@@ -86,16 +75,16 @@ class const AnalysisSettingsScreen(final AnalysisOptions options) extends Consum
                         ref.read(analysisPreferencesProvider.notifier).toggleShowEvaluationGauge(),
                   ),
                   SwitchSettingTile(
-                    title: Text(context.l10n.toggleGlyphAnnotations),
+                    title: Text(context.l10n.mobileToggleGlyphAnnotations),
                     value: prefs.showAnnotations,
                     onChanged: (_) =>
                         ref.read(analysisPreferencesProvider.notifier).toggleAnnotations(),
                   ),
                   SwitchSettingTile(
                     title: Text(context.l10n.mobileShowComments),
-                    value: prefs.showPgnComments,
+                    value: prefs.showComments,
                     onChanged: (_) =>
-                        ref.read(analysisPreferencesProvider.notifier).togglePgnComments(),
+                        ref.read(analysisPreferencesProvider.notifier).toggleComments(),
                   ),
                   SwitchSettingTile(
                     title: Text(context.l10n.bestMoveArrow),

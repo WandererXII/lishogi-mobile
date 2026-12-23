@@ -1,18 +1,12 @@
 import 'package:async/async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
-import 'package:lichess_mobile/src/model/account/flair_provider.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/utils/lichess_assets.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/user/countries.dart';
-import 'package:lichess_mobile/src/widgets/emoji_picker/emoji_item.dart';
-import 'package:lichess_mobile/src/widgets/emoji_picker/emoji_picker.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
-import 'package:lichess_mobile/src/widgets/glass_modal.dart';
-import 'package:lichess_mobile/src/widgets/network_image.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_ui/material_ui.dart';
@@ -32,17 +26,11 @@ class const EditProfileScreen({super.key}) extends ConsumerStatefulWidget {
 class _EditProfileScreenState() extends ConsumerState<EditProfileScreen> {
   final _formKey = GlobalKey<FormState>();
   final _formData = <String, dynamic>{
-    'flag': null,
+    'country': null,
     'location': null,
     'bio': null,
-    'flair': null,
-    'realName': null,
-    'fideRating': null,
-    'uscfRating': null,
-    'ecfRating': null,
-    'rcfRating': null,
-    'cfcRating': null,
-    'dsbRating': null,
+    'firstName': null,
+    'lastName': null,
     'links': null,
   };
 
@@ -52,16 +40,10 @@ class _EditProfileScreenState() extends ConsumerState<EditProfileScreen> {
       if (formState.validate()) {
         formState.save();
         return _formData['bio'] != user.profile?.bio ||
-            _formData['flair'] != user.flair ||
-            _formData['flag'] != user.profile?.country ||
+            _formData['country'] != user.profile?.country ||
             _formData['location'] != user.profile?.location ||
-            _formData['realName'] != user.profile?.realName ||
-            _formData['fideRating'] != user.profile?.fideRating ||
-            _formData['uscfRating'] != user.profile?.uscfRating ||
-            _formData['ecfRating'] != user.profile?.ecfRating ||
-            _formData['rcfRating'] != user.profile?.rcfRating ||
-            _formData['cfcRating'] != user.profile?.cfcRating ||
-            _formData['dsbRating'] != user.profile?.dsbRating ||
+            _formData['firstName'] != user.profile?.firstName ||
+            _formData['lastName'] != user.profile?.lastName ||
             _formData['links'] != user.profile?.links?.map((e) => e.url).join('\r\n');
       }
     }
@@ -130,7 +112,7 @@ class _EditProfileScreenState() extends ConsumerState<EditProfileScreen> {
       builder: (context) {
         return YesNoDialog(
           title: Text(context.l10n.mobileAreYouSure),
-          content: const Text('Your changes will be lost.'),
+          content: Text(context.l10n.mobileUnsavedChanges),
           onNo: () => Navigator.of(context).pop(false),
           onYes: () => Navigator.of(context).pop(true),
         );
@@ -166,126 +148,22 @@ class _EditProfileFormState() extends ConsumerState<_EditProfileForm> {
             formKey: 'bio',
             formData: widget.formData,
             description: context.l10n.biographyDescription,
-            maxLength: 400,
+            maxLength: 600,
             maxLines: 6,
             textInputAction: TextInputAction.newline,
           ),
           Padding(
             padding: const EdgeInsets.only(bottom: 16.0),
             child: FormField<String>(
-              initialValue: widget.user.flair,
-              onSaved: (value) {
-                widget.formData['flair'] = value;
-              },
-              builder: (FormFieldState<String> field) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(context.l10n.flair, style: Styles.formLabel),
-                    const SizedBox(height: 6.0),
-                    InkWell(
-                      onTap: () {
-                        showAdaptiveDialog<String>(
-                          context: context,
-                          barrierDismissible: true,
-                          builder: (context) {
-                            return Consumer(
-                              builder: (context, ref, _) {
-                                final flairListAsync = ref.watch(flairListProvider);
-                                switch (flairListAsync) {
-                                  case AsyncData(:final value):
-                                    return _FlairDialog(
-                                      child: Column(
-                                        children: [
-                                          Expanded(
-                                            child: Padding(
-                                              padding: const EdgeInsets.symmetric(
-                                                vertical: 12.0,
-                                                horizontal: 4.0,
-                                              ),
-                                              child: EmojiPicker(
-                                                emojiData: value,
-                                                itemBuilder: (context, emojiId, emoji, callback) {
-                                                  return EmojiItem(
-                                                    onTap: () {
-                                                      callback(emojiId, emoji);
-                                                    },
-                                                    emoji: emoji,
-                                                  );
-                                                },
-                                                onEmojiSelected: (emojiId, emoji) {
-                                                  Navigator.of(context).pop(emojiId);
-                                                },
-                                              ),
-                                            ),
-                                          ),
-                                          Row(
-                                            mainAxisAlignment: MainAxisAlignment.end,
-                                            children: [
-                                              TextButton(
-                                                onPressed: () {
-                                                  Navigator.of(context).pop('__clear__');
-                                                },
-                                                child: Text(context.l10n.mobileClearButton),
-                                              ),
-                                              const SizedBox(width: 8.0),
-                                              TextButton(
-                                                onPressed: () {
-                                                  Navigator.of(context).pop();
-                                                },
-                                                child: Text(context.l10n.cancel),
-                                              ),
-                                            ],
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  case _:
-                                    return const _FlairDialog(
-                                      child: Center(child: CircularProgressIndicator.adaptive()),
-                                    );
-                                }
-                              },
-                            );
-                          },
-                        ).then((value) {
-                          if (value != null) {
-                            if (value == '__clear__') {
-                              field.didChange(null);
-                            } else {
-                              field.didChange(value);
-                            }
-                          }
-                        });
-                      },
-                      child: Container(
-                        padding: const EdgeInsets.all(8.0),
-                        decoration: BoxDecoration(
-                          border: Border.all(color: Theme.of(context).dividerColor),
-                          borderRadius: BorderRadius.circular(4.0),
-                        ),
-                        child: field.value != null
-                            ? HttpNetworkImageWidget(lichessFlairSrc(field.value!))
-                            : Text(context.l10n.setFlair),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 16.0),
-            child: FormField<String>(
               initialValue: widget.user.profile?.country,
               onSaved: (value) {
-                widget.formData['flag'] = value;
+                widget.formData['country'] = value;
               },
               builder: (FormFieldState<String> field) {
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(context.l10n.countryRegion, style: Styles.formLabel),
+                    Text(context.l10n.country, style: Styles.formLabel),
                     const SizedBox(height: 6.0),
                     Autocomplete<String>(
                       initialValue: field.value != null
@@ -335,85 +213,20 @@ class _EditProfileFormState() extends ConsumerState<_EditProfileForm> {
             maxLength: 80,
           ),
           _TextField(
-            label: context.l10n.realName,
-            initialValue: widget.user.profile?.realName,
-            formKey: 'realName',
+            label: context.l10n.firstName,
+            initialValue: widget.user.profile?.firstName,
+            formKey: 'firstName',
             formData: widget.formData,
-            maxLength: 100,
+            maxLength: 20,
+          ),
+          _TextField(
+            label: context.l10n.lastName,
+            initialValue: widget.user.profile?.lastName,
+            formKey: 'lastName',
+            formData: widget.formData,
+            maxLength: 20,
           ),
 
-          _NumericField(
-            label: context.l10n.xRating('FIDE'),
-            initialValue: widget.user.profile?.fideRating,
-            formKey: 'fideRating',
-            formData: widget.formData,
-            validator: (value) {
-              if (value != null && (value < 1400 || value > 3000)) {
-                return 'Rating must be between 1400 and 3000';
-              }
-              return null;
-            },
-          ),
-          _NumericField(
-            label: context.l10n.xRating('USCF'),
-            initialValue: widget.user.profile?.uscfRating,
-            formKey: 'uscfRating',
-            formData: widget.formData,
-            validator: (value) {
-              if (value != null && (value < 100 || value > 3000)) {
-                return 'Rating must be between 100 and 3000';
-              }
-              return null;
-            },
-          ),
-          _NumericField(
-            label: context.l10n.xRating('ECF'),
-            initialValue: widget.user.profile?.ecfRating,
-            formKey: 'ecfRating',
-            formData: widget.formData,
-            validator: (value) {
-              if (value != null && (value < 0 || value > 3000)) {
-                return 'Rating must be between 0 and 3000';
-              }
-              return null;
-            },
-          ),
-          _NumericField(
-            label: context.l10n.xRating('RCF'),
-            initialValue: widget.user.profile?.rcfRating,
-            formKey: 'rcfRating',
-            formData: widget.formData,
-            validator: (value) {
-              if (value != null && (value < 0 || value > 3000)) {
-                return 'Rating must be between 0 and 3000';
-              }
-              return null;
-            },
-          ),
-          _NumericField(
-            label: context.l10n.xRating('CFC'),
-            initialValue: widget.user.profile?.cfcRating,
-            formKey: 'cfcRating',
-            formData: widget.formData,
-            validator: (value) {
-              if (value != null && (value < 200 || value > 3000)) {
-                return 'Rating must be between 200 and 3000';
-              }
-              return null;
-            },
-          ),
-          _NumericField(
-            label: context.l10n.xRating('DSB'),
-            initialValue: widget.user.profile?.dsbRating,
-            formKey: 'dsbRating',
-            formData: widget.formData,
-            validator: (value) {
-              if (value != null && (value < 0 || value > 3000)) {
-                return 'Rating must be between 0 and 3000';
-              }
-              return null;
-            },
-          ),
           _TextField(
             label: context.l10n.socialMediaLinks,
             initialValue: initialLinks,
@@ -423,7 +236,7 @@ class _EditProfileFormState() extends ConsumerState<_EditProfileForm> {
             maxLines: 4,
             textInputAction: TextInputAction.newline,
             description:
-                'Mastodon, Facebook, GitHub, Chess.com, ...\r\n${context.l10n.oneUrlPerLine}',
+                'Mastodon, Facebook, GitHub, YouTube, ...\r\n${context.l10n.oneUrlPerLine}',
           ),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 24.0),
@@ -608,29 +421,6 @@ class __TextFieldState() extends State<_TextField> {
             ],
           );
         },
-      ),
-    );
-  }
-}
-
-/// The frame of the flair picker dialog: a wide glass dialog on iOS.
-class const _FlairDialog({required final Widget child}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    final height = MediaQuery.heightOf(context) * 0.5;
-    final maxWidth = MediaQuery.widthOf(context) * 0.9;
-    if (Theme.of(context).platform == TargetPlatform.iOS) {
-      return GlassDialogFrame(
-        maxWidth: maxWidth,
-        child: SizedBox(height: height, child: child),
-      );
-    }
-    return SafeArea(
-      child: Dialog(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxHeight: height, maxWidth: maxWidth),
-          child: child,
-        ),
       ),
     );
   }

@@ -30,19 +30,42 @@ overrides: {
 - Overriding a non-network provider (a repository backed by a mock, a service without HTTP) is
   fine.
 
-## Chessboard
+## Shogiboard
 
-Pieces and highlights are drawn by `CustomPainter`s: never use `find.byKey(Key('e2-whitepawn'))`
-or `find.byKey(ValueKey('$sq-highlight'))`. Use the helpers in `test/test_helpers.dart`:
+Pieces and highlights are drawn by `CustomPainter`s: never look for them with `find.byKey`. Use the
+helpers in `test/test_helpers.dart`. Squares are written in USI (`'7g'`):
 
 ```dart
-getBoardPieces(tester)                              // Map<Square, Piece>
-boardHasPiece(tester, Square.f3, Piece.whiteKnight) // bool
-boardHasPremove(tester, move)                       // bool
-squareOffset(square, tester.getRect(find.byType(Chessboard))) // to tap/move at a square
+getBoardPieces(tester)                                 // Map<Square, Piece>
+boardHasPiece(tester, Square.parse('7f')!, const Piece(side: Side.sente, role: Role.pawn))
+getBoardLastMove(tester)                               // MoveOrDrop?
+boardHasPremove(tester, MoveOrDrop.parse('B*5e')!)     // premoves and predrops
+await playMove(tester, '7g', '7f');                    // add `orientation: .gote` on a flipped board
+await playDrop(tester, .sente, .pawn, '5e');           // taps the piece in hand, then the square
+await choosePromotion(tester, '2b', promote: true);    // answers the promotion dialog
+squareOffset(square, tester.getRect(find.byType(Shogiboard))) // to tap/move at a square
+handPieceOffset(...)                                   // to tap/drag from a hand
 ```
 
-For `ChessboardEditor`, read `tester.widget<ChessboardEditor>(find.byType(ChessboardEditor)).pieces`.
+For the board editor use `editorSquareOffset` and `dragEditorPiece`, and read the pieces on
+`tester.widget<ShogiboardEditor>(find.byType(ShogiboardEditor))`.
+
+## Shogi test data
+
+- Never guess a position, a SFEN or a move: derive them by playing USI moves with dartshogi.
+  `test/example_data.dart` has `makeSteps(moves)`, `makeStepsFrom(sfen, moves)`,
+  `generateExportedGames` and `kYaguraMoves`, a quiet legal opening.
+- Payloads have the shape lishogi sends, see `docs/port/SERVER_ENDPOINTS.md` and the `JsonView`s
+  of the server, not the shape that makes the parser happy.
+- A game is fetched with `GET /:fullId`, then the socket only sends events. Build that round with
+  `makeRoundJson` (`test/model/game/round_example_data.dart`), its clock with
+  `roundTestClock(const ClockConfig(60, byoyomi: 10, periods: 2), ...)`. In
+  `test/view/game/game_screen_test.dart`, `moveEvent` builds a `usi` event and `reloadTestGame`
+  changes the game on the server, then makes the app fetch it again.
+- Puzzles: `test/model/puzzle/example_data.dart`. Analysis and study trees:
+  `test/tree_helpers.dart`.
+- Engine fakes (`test/model/engine/fake_engine.dart`) give scores from the point of view of the
+  side to move, as the engine does.
 
 ## iOS liquid glass
 
@@ -52,8 +75,8 @@ For `ChessboardEditor`, read `tester.widget<ChessboardEditor>(find.byType(Chessb
 - `pump()` once more after a screen's app bar actions change (the pinned copy is redrawn a frame
   later).
 - Accessibility checks can't reach custom bar items
-  (https://github.com/sdegenaar/liquid_glass_widgets/issues/432): the puzzle, storm and streak a11y
-  tests run on Android only until it is fixed.
+  (https://github.com/sdegenaar/liquid_glass_widgets/issues/432): the puzzle and storm a11y tests
+  run on Android only until it is fixed.
 
 ## Timers
 

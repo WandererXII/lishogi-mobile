@@ -1,8 +1,8 @@
 # Setting up the development environment
 
-The following instructions outline how to set up your development environment for starting development on Lichess mobile.
+The following instructions outline how to set up your development environment for starting development on Lishogi Mobile.
 
-If you get stuck during the installation process the most suitable place to seek help is the `#lichess-dev-onboarding` channel on Discord (https://discord.gg/lichess).
+If you get stuck during the installation process you can ask for help on [Discord](https://discord.gg/YFtpMGg3rR).
 
 ## Installing Flutter
 
@@ -29,23 +29,35 @@ This project is currently using FVM 3.x.
 
 **Pro Tip:** Remember to prepend the 'flutter' prefix when using FVM commands, like this: `fvm flutter [command]`.
 
-## Lila Server
+## dartshogi and shogiground
 
-By default, the app will target the [Lichess dev server](https://lichess.dev/),
-so you can start developing without setting up a local server.
+The app takes these two packages from the directories next to this one:
 
-During development, you may need a local [lila](https://github.com/lichess-org/lila) (lichess server scala app)
-instance to work on this project.
+```bash
+cd ..
+git clone https://github.com/WandererXII/dartshogi
+git clone https://github.com/WandererXII/flutter-shogiground
+```
 
-If you work with a local lila, you will also need to setup [lila-ws](https://github.com/lichess-org/lila-ws) (websocket server).
+## Server
 
-### lila-docker
+By default, the app talks to [lishogi.org](https://lishogi.org), the production server. Use one of these for development.
 
-If you have Docker installed on your system, you will probably prefer to use [lila-docker](https://github.com/lichess-org/lila-docker).
+### Mock server
 
-### Local lila server (manual installation)
+The simplest is the mock server of this repository, which plays games, serves puzzles, studies, tournaments and so on
+from made up data. It needs nothing but Dart:
 
-Instructions to install both `lila` and `lila-ws` locally can be found in [the lila wiki](https://github.com/lichess-org/lila/wiki/Lichess-Development-Onboarding).
+```bash
+dart run tool/mock_server/main.dart
+```
+
+See [its README](../tool/mock_server/README.md).
+
+### Local lishogi server
+
+To run the real one, see the [lishogi repository](https://github.com/WandererXII/lishogi). You will also need to set up
+its websocket server, [lila-ws](https://github.com/WandererXII/lila-ws).
 
 ## Setting up a device
 
@@ -148,20 +160,17 @@ It will run analysis continuously, watching the filesystem for changes. It is im
 
 ## Run
 
-Use the `flutter run` command to run the app on an emulator or a real device. If you need to change the lichess host you can do it like so:
+Use the `flutter run` command to run the app on an emulator or a real device. If you need to change the server you can do it like so:
 
 ```bash
-flutter run --dart-define=LICHESS_HOST=lichess.org
+flutter run --dart-define=LISHOGI_HOST=example.org
 ```
 
 The websocket hosts are given by the server (`/api/mobile/sockets`). Only pass
-`--dart-define=LICHESS_WS_HOST=...` to force one, such as a local development server.
+`--dart-define=LISHOGI_WS_HOST=...` to force one, such as a local development server.
 
 > [!WARNING]
 > Do not use any scheme (https:// or ws://) in url in host, since it's already handled by URI helper method
-
-> [!NOTE]
-> If you use the production server, note that you will not be able to log in.
 
 ### iOS
 
@@ -175,7 +184,7 @@ every `flutter pub get`, and only raises it to the project's deployment target d
 If you build from Xcode after a `flutter pub get`, the build can fail with an error like:
 
 ```
-The package product 'flutter-onnxruntime' requires minimum platform version 16.0 for the iOS platform, but this
+The package product 'some-plugin' requires minimum platform version 16.0 for the iOS platform, but this
 target supports 15.0 (in target 'FlutterGeneratedPluginSwiftPackage')
 ```
 
@@ -189,35 +198,9 @@ Using `flutter run` instead of Xcode avoids the problem, since it raises the ver
 
 ### Android
 
-#### When using lila-docker
+#### When using a server on your computer
 
-When using [lila-docker](https://github.com/lichess-org/lila-docker), the easiest solution is to use the adb reverse command:
-
-```bash
-adb reverse tcp:8080 tcp:8080
-```
-
-You can then run the app with the following hosts:
-
-```bash
-flutter run \
-  --dart-define=LICHESS_HOST=localhost:8080 \
-  --dart-define=LICHESS_WS_HOST=localhost:8080
-```
-
-Another option is to use the `./lila-docker hostname` command and select your computer's IP address.
-
-You can then run the app with the following hosts:
-
-```bash
-flutter run \
-  --dart-define=LICHESS_HOST=[your_computer_ip]:8080 \
-  --dart-define=LICHESS_WS_HOST=[your_computer_ip]:8080
-```
-
-#### When using a manually installed lila server
-
-If you are working with a local `lila` server, you need to map some ports from the remote device to the local lila server.
+If you are working with a local server, you need to map some ports from the remote device to the local server.
 Once your device is available, you can do this by running the following command (you can check if your device is available with `adb devices`):
 
 ```bash
@@ -232,12 +215,12 @@ To run the application with the local server, you can use the following command:
 
 ```bash
 flutter run \
-  --dart-define=LICHESS_HOST=localhost:9663 \
-  --dart-define=LICHESS_WS_HOST=localhost:9664
+  --dart-define=LISHOGI_HOST=localhost:9663 \
+  --dart-define=LISHOGI_WS_HOST=localhost:9664
 ```
 
 > [!NOTE]
-> The ports above are the default ones for lila, if you have changed them, you
+> The ports above are the default ones of lishogi, if you have changed them, you
 will need to adjust the commands accordingly.
 
 ### Logging
@@ -273,7 +256,7 @@ the **device_preview** tab. The extension is enabled in `devtools_options.yaml`.
 a device to switch designs:
 
 - **Any iPhone or iPad**: the iOS 26+ liquid glass design.
-- **Lichess iOS <26 (iPhone 16)** or **Lichess iPadOS <26 (iPad 10th gen)**: the iOS design before
+- **Lishogi iOS <26 (iPhone 16)** or **Lishogi iPadOS <26 (iPad 10th gen)**: the iOS design before
   26, with plain controls and opaque bars.
 - **Any Android device**: the Android design.
 - **Real device**: no simulation, the app looks as it does on the device it runs on.

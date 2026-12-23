@@ -1,18 +1,22 @@
-import 'package:dartchess/dartchess.dart';
+import 'package:collection/collection.dart' show IterableExtension;
+import 'package:dartshogi/dartshogi.dart';
 import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/chat/chat.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
-import 'package:lichess_mobile/src/model/common/time_increment.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/game/game.dart' show TournamentFormat;
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:logging/logging.dart';
 
 part 'tournament.freezed.dart';
+
+final _logger = Logger('Tournament');
 
 enum TournamentFreq() implements Comparable<TournamentFreq> {
   hourly,
@@ -22,7 +26,6 @@ enum TournamentFreq() implements Comparable<TournamentFreq> {
   weekend,
   monthly,
   shield,
-  marathon,
   yearly,
   unique;
 
@@ -34,17 +37,33 @@ enum TournamentFreq() implements Comparable<TournamentFreq> {
   }
 }
 
+enum TournamentStatus(final int id) {
+  created(10),
+  started(20),
+  finished(30);
+
+  factory fromId(int id) => values.lastWhere((s) => s.id <= id, orElse: () => .created);
+}
+
 typedef TournamentLists = ({
   IList<LightTournament> started,
   IList<LightTournament> created,
   IList<LightTournament> finished,
 });
 
-typedef TournamentMe = ({int rank, GameFullId? gameId, bool? withdraw, Duration? pauseDelay});
+/// The user in a tournament.
+///
+/// The server gives the [gameId] of the game to play, but not always the [fullId] to play it.
+typedef TournamentMe = ({
+  int rank,
+  GameId? gameId,
+  GameFullId? fullId,
+  bool? withdraw,
+  Duration? pauseDelay,
+});
 
-typedef TeamInfo = ({String name, String? flair});
-
-typedef TeamBattleData = ({IMap<TeamId, TeamInfo> teams, int nbLeaders, IList<TeamId>? joinWith});
+/// The names of the [teams] that play each other.
+typedef TeamBattleData = ({IMap<TeamId, String> teams, int nbLeaders, IList<TeamId>? joinWith});
 
 const int kStandingsPageSize = 10;
 typedef StandingPage = ({int page, IList<StandingPlayer> players});
@@ -54,9 +73,13 @@ sealed class const TournamentMeta._() with _$TournamentMeta {
   const factory({
     required String createdBy,
     required String fullName,
-    required TimeIncrement timeIncrement,
+    @Default(TournamentFormat.arena) TournamentFormat format,
+
+    /// Null for a correspondence tournament, see [daysPerTurn].
+    required ClockConfig? clockConfig,
+    int? daysPerTurn,
     required bool rated,
-    required int? maxRating,
+    @Default(false) bool hasMaxRating,
     required Duration duration,
     required Perf perf,
     required TournamentFreq? freq,
@@ -69,16 +92,23 @@ sealed class const TournamentMeta._() with _$TournamentMeta {
 }
 
 TournamentMeta _tournamentMetaFromPick(RequiredPick pick) {
+  final variant = pick('variant').asVariantOrThrow();
+  final hasClock = pick('clock', 'limit').value != null;
   return TournamentMeta(
     fullName: pick('fullName').asStringOrThrow(),
-    timeIncrement: pick('clock').asTimeIncrementOrThrow(),
+    format: TournamentFormat.nameMap[pick('system').asStringOrThrow()] ?? .arena,
+    clockConfig: hasClock ? pick('clock').letOrThrow(ClockConfig.fromPick) : null,
+    daysPerTurn: pick('clock', 'days').asIntOrNull(),
     rated: pick('rated').asBoolOrThrow(),
     createdBy: pick('createdBy').asStringOrThrow(),
-    maxRating: pick('maxRating', 'rating').asIntOrNull(),
+    hasMaxRating: pick('hasMaxRating').asBoolOrFalse(),
     duration: pick('minutes').asDurationFromMinutesOrThrow(),
-    perf: pick('perf').asPerfOrThrow(),
-    freq: pick('schedule').letOrNull((p) => p('freq').asTournamentFreqOrThrow()),
-    variant: pick('variant').asVariantOrThrow(),
+    perf: Perf.of(variant, hasClock: hasClock),
+    freq: pick(
+      'schedule',
+      'freq',
+    ).letOrNull((pick) => TournamentFreq.nameMap[pick.asStringOrThrow()]),
+    variant: variant,
     teamBattle: pick('teamBattle').asTeamBattleDataOrNull(),
   );
 }
@@ -88,7 +118,7 @@ sealed class const LightTournament._() with _$LightTournament {
   const factory({
     required TournamentId id,
     required TournamentMeta meta,
-    required int position,
+    required TournamentStatus status,
     required int nbPlayers,
     required DateTime startsAt,
     required DateTime finishesAt,
@@ -102,7 +132,7 @@ sealed class const LightTournament._() with _$LightTournament {
 
   bool get isSystemTournament => meta.freq != null;
 
-  bool get isSupportedInApp => playSupportedVariants.contains(meta.variant);
+  bool get isSupportedInApp => meta.variant.isPlaySupported;
 }
 
 LightTournament _lightTournamentFromPick(RequiredPick pick) {
@@ -111,7 +141,7 @@ LightTournament _lightTournamentFromPick(RequiredPick pick) {
     meta: _tournamentMetaFromPick(pick),
     startsAt: pick('startsAt').asDateTimeFromMillisecondsOrThrow(),
     finishesAt: pick('finishesAt').asDateTimeFromMillisecondsOrThrow(),
-    position: pick('perf', 'position').asIntOrThrow(),
+    status: TournamentStatus.fromId(pick('status').asIntOrThrow()),
     nbPlayers: pick('nbPlayers').asIntOrThrow(),
     winner: pick('winner').asLightUserOrNull(),
   );
@@ -139,15 +169,35 @@ sealed class const Tournament._() with _$Tournament {
     required int nbPlayers,
     required StandingPage? standing,
     required Verdicts verdicts,
-    required String? reloadEndpoint,
     required int socketVersion,
-    String? payouts,
-    ({String text, String author})? quote,
+
+    /// Whether only the players who are already in it can join.
+    @Default(false) bool isClosed,
+    @Default(false) bool isFull,
+
+    /// Whether the organizer has to approve the new players, who are candidates until then.
+    @Default(false) bool candidatesOnly,
+    @Default(false) bool candidatesFull,
+
+    /// Whether the user is waiting for the approval of the organizer, or was refused.
+    @Default(false) bool isCandidate,
+    @Default(false) bool isDenied,
+
+    /// The number of players who did not leave, only given to the players of small arenas.
+    int? nbActivePlayers,
+
+    /// A saying about shogi, in Japanese and in English.
+    ({String japanese, String english})? proverb,
     DateTime? startsAt,
     TournamentStats? stats,
     ChatData? chat,
     IList<TeamStanding>? teamStanding,
+
+    /// The games to play in a tournament that is not an arena.
+    @Default(IListConst([])) IList<Arrangement> arrangements,
   }) = _Tournament;
+
+  bool get isArena => meta.format == .arena;
 
   factory fromServerJson(Map<String, Object?> json) {
     return _tournamentFromPick(pick(json).required());
@@ -159,6 +209,16 @@ sealed class const Tournament._() with _$Tournament {
   Tournament updateStandingsFromServerJson(Map<String, Object?> json) {
     return copyWith(standing: pick(json).asStandingPageOrThrow());
   }
+
+  /// Adds [arrangement], or updates it if it is already there.
+  Tournament updateArrangement(Arrangement arrangement) {
+    final index = arrangements.indexWhere((a) => a.id == arrangement.id);
+    return copyWith(
+      arrangements: index == -1
+          ? arrangements.add(arrangement)
+          : arrangements.replace(index, arrangement),
+    );
+  }
 }
 
 Tournament _tournamentFromPick(RequiredPick pick) {
@@ -168,36 +228,46 @@ Tournament _tournamentFromPick(RequiredPick pick) {
     meta: _tournamentMetaFromPick(pick),
     featuredGame: pick('featured').asFeaturedGameOrNull(),
     description: pick('description').asStringOrNull(),
-    payouts: pick('payouts').asStringOrNull(),
     startsAt: pick('startsAt').letOrNull((p) => DateTime.parse(p.asStringOrThrow())),
     isFinished: pick('isFinished').asBoolOrNull(),
     isStarted: pick('isStarted').asBoolOrNull(),
     private: pick('private').asBoolOrFalse(),
-    timeToStart: pick('secondsToStart')
-        .letOrNull((p) => (p.asDurationFromSecondsOrThrow(), DateTime.now())),
+    timeToStart: _timeToStartFromPick(pick),
     timeToFinish: pick('secondsToFinish')
         .letOrNull((p) => (p.asDurationFromSecondsOrThrow(), DateTime.now())),
     pairingsClosed: pick('pairingsClosed').asBoolOrFalse(),
     me: pick('me').asTournamentMeOrNull(),
+    isClosed: pick('isClosed').asBoolOrFalse(),
+    isFull: pick('isFull').asBoolOrFalse(),
+    candidatesOnly: pick('candidatesOnly').asBoolOrFalse(),
+    candidatesFull: pick('candidatesFull').asBoolOrFalse(),
+    isCandidate: pick('isCandidate').asBoolOrFalse(),
+    isDenied: pick('isDenied').asBoolOrFalse(),
+    nbActivePlayers: pick('nbActivePlayers').asIntOrNull(),
     nbPlayers: pick('nbPlayers').asIntOrThrow(),
     standing: pick('standing').asStandingPageOrNull(),
     berserkable: pick('berserkable').asBoolOrFalse(),
     verdicts: pick('verdicts').asVerdictsOrThrow(),
-    reloadEndpoint: pick('reloadEndpoint').asStringOrNull(),
     stats: pick('stats').letOrNull((p) => TournamentStats._fromPick(p)),
     chat: pick('chat').letOrNull((p) => chatDataFromPick(p)),
-    quote: pick(
-      'quote',
-    ).letOrNull((p) => (text: p('text').asStringOrThrow(), author: p('author').asStringOrThrow())),
+    proverb: pick('proverb').letOrNull(
+      (p) => (japanese: p('japanese').asStringOrThrow(), english: p('english').asStringOrThrow()),
+    ),
     teamStanding: pick('teamStanding').asTeamStandingListOrNull(),
+    arrangements: _arrangementsFromPick(pick('standing', 'arrangements')),
   );
 }
+
+/// The time before the start, which the server gives as 0 for a tournament that is started.
+(Duration, DateTime)? _timeToStartFromPick(RequiredPick pick) => pick('isStarted').asBoolOrFalse()
+    ? null
+    : pick('secondsToStart').letOrNull((p) => (p.asDurationFromSecondsOrThrow(), DateTime.now()));
 
 Tournament _updateTournamentFromPartialPick(Tournament tournament, RequiredPick pick) {
   final newFeaturedGameId = pick('featured', 'id').asGameIdOrNull();
   return tournament.copyWith(
-    // Sometimes a new FEN comes in via the websocket, but the API reload response
-    // still has the FEN of the previous move, leading to sync issues.
+    // Sometimes a new SFEN comes in via the websocket, but the API reload response
+    // still has the SFEN of the previous move, leading to sync issues.
     // So only copy the whole game here if it's a new ID.
     featuredGame: tournament.featuredGame?.id != newFeaturedGameId
         ? pick('featured').asFeaturedGameOrNull()
@@ -205,14 +275,62 @@ Tournament _updateTournamentFromPartialPick(Tournament tournament, RequiredPick 
     isFinished: pick('isFinished').asBoolOrNull(),
     isStarted: pick('isStarted').asBoolOrNull(),
     pairingsClosed: pick('pairingsClosed').asBoolOrFalse(),
-    timeToStart: pick('secondsToStart')
-        .letOrNull((p) => (p.asDurationFromSecondsOrThrow(), DateTime.now())),
+    timeToStart: _timeToStartFromPick(pick),
     timeToFinish: pick('secondsToFinish')
         .letOrNull((p) => (p.asDurationFromSecondsOrThrow(), DateTime.now())),
     me: pick('me').asTournamentMeOrNull(),
+    isClosed: pick('isClosed').asBoolOrFalse(),
+    isFull: pick('isFull').asBoolOrFalse(),
+    candidatesOnly: pick('candidatesOnly').asBoolOrFalse(),
+    candidatesFull: pick('candidatesFull').asBoolOrFalse(),
+    isCandidate: pick('isCandidate').asBoolOrFalse(),
+    isDenied: pick('isDenied').asBoolOrFalse(),
+    nbActivePlayers: pick('nbActivePlayers').asIntOrNull(),
     nbPlayers: pick('nbPlayers').asIntOrThrow(),
     standing: pick('standing').asStandingPageOrNull(),
     teamStanding: pick('teamStanding').asTeamStandingListOrNull(),
+    arrangements: _arrangementsFromPick(pick('standing', 'arrangements')),
+  );
+}
+
+IList<Arrangement> _arrangementsFromPick(Pick pick) =>
+    pick.asListOrEmpty((p) => Arrangement._fromPick(p.required())).toIList();
+
+/// A game to play between two players of a tournament that is not an arena.
+@freezed
+sealed class const Arrangement._() with _$Arrangement {
+  const factory({
+    required String id,
+
+    /// The players, null as long as they are not decided.
+    required UserId? user1,
+    required UserId? user2,
+    String? name,
+
+    /// The side of [user1], if it is decided.
+    Side? side,
+    GameId? gameId,
+    GameStatus? status,
+    UserId? winner,
+    DateTime? scheduledAt,
+  }) = _Arrangement;
+
+  factory fromServerJson(Map<String, Object?> json) => Arrangement._fromPick(pick(json).required());
+
+  /// Whether the game is being played.
+  bool get isOngoing =>
+      gameId != null && (status == null || status!.value <= GameStatus.started.value);
+
+  factory _fromPick(RequiredPick pick) => Arrangement(
+    id: pick('id').asStringOrThrow(),
+    user1: pick('user1', 'id').asUserIdOrNull(),
+    user2: pick('user2', 'id').asUserIdOrNull(),
+    name: pick('name').asStringOrNull(),
+    side: pick('color').asSideOrNull(),
+    gameId: pick('gameId').asGameIdOrNull(),
+    status: pick('status').asGameStatusOrNull(),
+    winner: pick('winner').asUserIdOrNull(),
+    scheduledAt: pick('scheduledAt').asDateTimeFromMillisecondsOrNull(),
   );
 }
 
@@ -232,25 +350,19 @@ sealed class const StandingPlayer._() with _$StandingPlayer {
   }) = _StandingPlayer;
 }
 
-StandingPlayer _standingPlayerFromPick(RequiredPick pick) {
+/// Reads a player of a standing.
+///
+/// Only arenas give a [rank]. In the others the server sends all the players, in no order.
+StandingPlayer _standingPlayerFromPick(RequiredPick pick, {int? rank}) {
   return StandingPlayer(
-    user: LightUser(
-      id: UserId.fromUserName(pick('name').asStringOrThrow()),
-      name: pick('name').asStringOrThrow(),
-      title: pick('title').asStringOrNull(),
-      flair: pick('flair').asStringOrNull(),
-      patronColor: pick('patronColor').asIntOrNull(),
-    ),
+    user: pick.asLightUserOrThrow(),
     rating: pick('rating').asIntOrThrow(),
     provisional: pick('provisional').asBoolOrFalse(),
     score: pick('score').asIntOrThrow(),
-    rank: pick('rank').asIntOrThrow(),
+    rank: rank ?? pick('rank').asIntOrThrow(),
     sheet: (
       fire: pick('sheet', 'fire').asBoolOrFalse(),
-      scores: pick(
-        'sheet',
-        'scores',
-      ).asStringOrThrow().characters.map((e) => int.parse(e)).toIList(),
+      scores: pick('sheet', 'scores').asListOrEmpty(_sheetScoreFromPick).toIList(),
     ),
     withdraw: pick('withdraw').asBoolOrFalse(),
     teamId: pick('team').asTeamIdOrNull(),
@@ -296,43 +408,28 @@ FeaturedPlayer _featuredPlayerFromPick(RequiredPick pick) {
   );
 }
 
-typedef FeaturedGameClocks = ({Duration white, Duration black});
-
 @freezed
 sealed class const FeaturedGame._() with _$FeaturedGame {
   const factory({
     required GameId id,
-    required FeaturedPlayer white,
-    required FeaturedPlayer black,
+    required FeaturedPlayer sente,
+    required FeaturedPlayer gote,
     required Side orientation,
-    required String fen,
-    required Move? lastMove,
-    required Side? winner,
-    required FeaturedGameClocks? clocks,
+    required String sfen,
+    required MoveOrDrop? lastMove,
   }) = _FeaturedGame;
 
-  Duration? clockOf(Side side) => side == Side.white ? clocks?.white : clocks?.black;
-
-  FeaturedPlayer playerOf(Side side) => side == Side.white ? white : black;
-
-  bool get active => clocks != null;
+  FeaturedPlayer playerOf(Side side) => side == Side.sente ? sente : gote;
 }
 
 FeaturedGame _featuredGameFromPick(RequiredPick pick) {
   return FeaturedGame(
     id: pick('id').asGameIdOrThrow(),
-    white: FeaturedPlayer.fromServerJson(pick('white').asMapOrThrow()),
-    black: FeaturedPlayer.fromServerJson(pick('black').asMapOrThrow()),
-    orientation: pick('orientation').asSideOrThrow(),
-    fen: pick('fen').asStringOrThrow(),
-    lastMove: pick('lastMove').asUciMoveOrNull(),
-    winner: pick('winner').asSideOrNull(),
-    clocks: pick('c').letOrNull(
-      (pick) => (
-        white: pick('white').asDurationFromSecondsOrThrow(),
-        black: pick('black').asDurationFromSecondsOrThrow(),
-      ),
-    ),
+    sente: FeaturedPlayer.fromServerJson(pick('sente').asMapOrThrow()),
+    gote: FeaturedPlayer.fromServerJson(pick('gote').asMapOrThrow()),
+    orientation: pick('color').asSideOrThrow(),
+    sfen: pick('sfen').asStringOrThrow(),
+    lastMove: pick('lastMove').asUsiMoveOrNull(),
   );
 }
 
@@ -343,8 +440,8 @@ sealed class const TournamentStats._() with _$TournamentStats {
     required int nbGames,
     required int nbDraws,
     required int nbBerserks,
-    required int nbBlackWins,
-    required int nbWhiteWins,
+    required int nbGoteWins,
+    required int nbSenteWins,
     required int averageRating,
   }) = _TournamentStats;
 
@@ -357,41 +454,30 @@ sealed class const TournamentStats._() with _$TournamentStats {
       nbGames: pick('games').asIntOrThrow(),
       nbDraws: pick('draws').asIntOrThrow(),
       nbBerserks: pick('berserks').asIntOrThrow(),
-      nbBlackWins: pick('blackWins').asIntOrThrow(),
-      nbWhiteWins: pick('whiteWins').asIntOrThrow(),
+      nbGoteWins: pick('goteWins').asIntOrThrow(),
+      nbSenteWins: pick('senteWins').asIntOrThrow(),
       averageRating: pick('averageRating').asIntOrThrow(),
     );
   }
 
-  int get drawRate => ((nbDraws / nbGames) * 100).round();
-  int get berserkRate => ((nbBerserks / nbGames) * 100).round();
-  int get blackWinRate => ((nbBlackWins / nbGames) * 100).round();
-  int get whiteWinRate => ((nbWhiteWins / nbGames) * 100).round();
+  int get drawRate => _rate(nbDraws);
+  int get berserkRate => _rate(nbBerserks);
+  int get goteWinRate => _rate(nbGoteWins);
+  int get senteWinRate => _rate(nbSenteWins);
+
+  int _rate(int nb) => nbGames == 0 ? 0 : (nb / nbGames * 100).round();
 }
 
 extension TournamentExtension on Pick {
-  TimeIncrement asTimeIncrementOrThrow() {
-    final requiredPick = this.required();
-    return TimeIncrement(
-      requiredPick('limit').asIntOrThrow(),
-      requiredPick('increment').asIntOrThrow(),
-    );
-  }
-
-  TournamentFreq asTournamentFreqOrThrow() {
-    final value = this.required().value;
-    if (value is TournamentFreq) {
-      return value;
+  /// Reads a list of tournaments, without those that the app doesn't know how to read.
+  IList<LightTournament> asTournamentListOrThrow() => asListOrThrow((p) {
+    try {
+      return LightTournament.fromPick(p);
+    } on PickException catch (e) {
+      _logger.warning('Skipping tournament: $e');
+      return null;
     }
-    if (value is String) {
-      final freq = TournamentFreq.nameMap[value];
-      if (freq != null) return freq;
-    }
-    throw PickException.fromPick(this, "can't be casted to TournamentFreq");
-  }
-
-  IList<LightTournament> asTournamentListOrThrow() =>
-      asListOrThrow(LightTournament.fromPick).toIList();
+  }).nonNulls.toIList();
 
   Verdict asVerdictOrThrow() {
     final requiredPick = this.required();
@@ -422,7 +508,8 @@ extension TournamentExtension on Pick {
       final requiredPick = this.required();
       return (
         rank: requiredPick('rank').asIntOrThrow(),
-        gameId: requiredPick('fullId').asGameFullIdOrNull(),
+        gameId: requiredPick('gameId').asGameIdOrNull(),
+        fullId: requiredPick('fullId').asGameFullIdOrNull(),
         withdraw: requiredPick('withdraw').asBoolOrNull(),
         pauseDelay: requiredPick('pauseDelay').asDurationFromSecondsOrNull(),
       );
@@ -433,6 +520,20 @@ extension TournamentExtension on Pick {
 
   StandingPage asStandingPageOrThrow() {
     final requiredPick = this.required();
+    if (requiredPick('page').value == null) {
+      final players = requiredPick('players')
+          .asListOrThrow((p) => p.required())
+          .sortedByCompare(
+            (p) => (p('score').asIntOrThrow(), p('magicScore').asIntOrNull() ?? 0),
+            (a, b) => a.$1 != b.$1 ? b.$1.compareTo(a.$1) : b.$2.compareTo(a.$2),
+          );
+      return (
+        page: 1,
+        players: [
+          for (final (i, player) in players.indexed) _standingPlayerFromPick(player, rank: i + 1),
+        ].lock,
+      );
+    }
     return (
       page: requiredPick('page').asIntOrThrow(),
       players: requiredPick('players')
@@ -463,17 +564,17 @@ extension TournamentExtension on Pick {
     if (value == null) return null;
     try {
       final requiredPick = this.required();
-      final teamsMap = requiredPick('teams').asMapOrThrow<TeamId, dynamic>();
       return (
-        teams: IMap.fromEntries(
-          teamsMap.entries.map((entry) {
-            final teamData = entry.value as List;
-            return MapEntry(entry.key, (
-              name: teamData[0] as String,
-              flair: teamData[1] as String?,
-            ));
+        // The lists of tournaments only have the ids of the teams, without their names.
+        teams: switch (requiredPick('teams').value) {
+          final List<Object?> ids => IMap({for (final id in ids) TeamId('$id'): '$id'}),
+          _ => IMap({
+            for (final MapEntry(key: id, value: name) in requiredPick(
+              'teams',
+            ).asMapOrThrow<String, String>().entries)
+              TeamId(id): name,
           }),
-        ),
+        },
         nbLeaders: requiredPick('nbLeaders').asIntOrThrow(),
         joinWith: requiredPick('joinWith').asListOrNull((p) => p.asTeamIdOrThrow())?.toIList(),
       );
@@ -507,7 +608,7 @@ sealed class const TournamentPlayer._() with _$TournamentPlayer {
     required int score,
     required bool fire,
     required int? performance,
-    required int rank,
+    required int? rank,
     required PlayerStats stats,
     required IList<TournamentPairing> pairings,
     TeamId? teamId,
@@ -546,8 +647,10 @@ sealed class const TournamentPairing._() with _$TournamentPairing {
   const factory({
     required GameId gameId,
     required Side color,
-    required LightUser opponent,
-    required int opponentRating,
+
+    /// Null if the account is gone.
+    required LightUser? opponent,
+    required int? opponentRating,
     required bool? win,
     required GameStatus? status,
     required int? score,
@@ -558,24 +661,20 @@ sealed class const TournamentPairing._() with _$TournamentPairing {
 TournamentPlayer _tournamentPlayerFromPick(RequiredPick pick) {
   final player = pick('player').required();
   return TournamentPlayer(
-    user: LightUser(
-      id: UserId.fromUserName(player('id').asStringOrThrow()),
-      name: player('name').asStringOrThrow(),
-      title: player('title').asStringOrNull(),
-      flair: player('flair').asStringOrNull(),
-      patronColor: player('patronColor').asIntOrNull(),
-    ),
+    user: player.asLightUserOrThrow(),
     rating: player('rating').asIntOrThrow(),
     score: player('score').asIntOrThrow(),
     fire: player('fire').asBoolOrFalse(),
     stats: (
       game: player('nb', 'game').asIntOrThrow(),
-      berserk: player('nb', 'berserk').asIntOrThrow(),
+      berserk: player('nb', 'berserk').asIntOrNull() ?? 0,
       win: player('nb', 'win').asIntOrThrow(),
     ),
     performance: player('performance').asIntOrNull(),
-    rank: player('rank').asIntOrThrow(),
-    pairings: pick('pairings').asListOrThrow(_pairingFromPick).toIList(),
+    rank: player('rank').asIntOrNull(),
+    pairings: (pick('pairings').value != null ? pick('pairings') : pick('arrangements'))
+        .asListOrThrow(_pairingFromPick)
+        .toIList(),
     teamId: player('team').asTeamIdOrNull(),
   );
 }
@@ -595,34 +694,26 @@ TournamentTeam _tournamentTeamFromPick(RequiredPick pick) {
 
 TeamPlayerDetailed _teamPlayerDetailedFromPick(RequiredPick pick) {
   return TeamPlayerDetailed(
-    user: LightUser(
-      id: UserId.fromUserName(pick('name').asStringOrThrow()),
-      name: pick('name').asStringOrThrow(),
-      title: pick('title').asStringOrNull(),
-      flair: pick('flair').asStringOrNull(),
-      patronColor: pick('patronColor').asIntOrNull(),
-    ),
+    user: pick.asLightUserOrThrow(),
     rating: pick('rating').asIntOrThrow(),
     score: pick('score').asIntOrThrow(),
     fire: pick('fire').asBoolOrFalse(),
   );
 }
 
+/// Reads the points of a game, given with a flag if they are doubled or part of a streak.
+int _sheetScoreFromPick(RequiredPick pick) =>
+    pick.value is List ? pick(0).asIntOrThrow() : pick.asIntOrThrow();
+
 TournamentPairing _pairingFromPick(RequiredPick pick) {
   return TournamentPairing(
     gameId: pick('id').asGameIdOrThrow(),
     color: pick('color').asSideOrThrow(),
-    opponent: LightUser(
-      id: UserId.fromUserName(pick('op', 'name').asStringOrThrow()),
-      name: pick('op', 'name').asStringOrThrow(),
-      title: pick('op', 'title').asStringOrNull(),
-      flair: pick('op', 'flair').asStringOrNull(),
-      patronColor: pick('op', 'patronColor').asIntOrNull(),
-    ),
-    opponentRating: pick('op', 'rating').asIntOrThrow(),
+    opponent: pick('op').asLightUserOrNull(),
+    opponentRating: pick('op', 'rating').asIntOrNull(),
     win: pick('win').asBoolOrNull(),
-    status: pick('status').asGameStatusOrThrow(),
-    score: pick('score').asIntOrNull(),
+    status: pick('status').asGameStatusOrNull(),
+    score: pick('score').letOrNull(_sheetScoreFromPick),
     berserk: pick('berserk').asBoolOrFalse(),
   );
 }

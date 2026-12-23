@@ -12,9 +12,7 @@ sealed class Streamer with _$Streamer {
     required String username,
     required String status,
     required String platform,
-    required String lang,
     required String streamerName,
-    String? image,
     String? headline,
     String? title,
     bool? patron,
@@ -38,12 +36,10 @@ Streamer _streamersFromPick(RequiredPick pick) {
     patron: pick('patron').asBoolOrNull(),
     platform: stream('service').asStringOrThrow(),
     status: stream('status').asStringOrThrow(),
-    lang: stream('lang').asStringOrThrow(),
     streamerName: streamer('name').asStringOrThrow(),
     headline: streamer('headline').asStringOrNull(),
     title: pick('title').asStringOrNull(),
-    image: streamer('image').asStringOrNull(),
     twitch: streamer('twitch').asStringOrNull(),
-    youTube: streamer('youtube').asStringOrNull(),
+    youTube: streamer('youTube').asStringOrNull(),
   );
 }

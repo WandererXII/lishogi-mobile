@@ -9,8 +9,6 @@ import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/view/account/rating_pref_aware.dart';
-import 'package:lichess_mobile/src/view/play/challenge_odd_bots_screen.dart';
 import 'package:lichess_mobile/src/view/play/create_challenge_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/user/user_context_menu.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -19,6 +17,9 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
+
+/// How many bots are listed next to the friends and the leaderboard.
+const _kMaxPreviewBots = 5;
 
 class const OnlineBotsScreen() extends StatelessWidget {
   static Route<dynamic> buildRoute() {
@@ -49,10 +50,10 @@ class const OnlineBotsWidget({required final AsyncValue<IList<User>> onlineBots,
             Navigator.of(context).push(OnlineBotsScreen.buildRoute());
           },
           children: [
-            for (final bot in value.where((bot) => bot.verified == true))
+            for (final bot in value.take(_kMaxPreviewBots))
               ListTile(
                 title: UserFullNameWidget(user: bot.lightUser),
-                subtitle: (bot.perfs[Perf.blitz]?.games ?? 0) > 0 ? _BotRatings(bot: bot) : null,
+                subtitle: (bot.perfs[Perf.realTime]?.games ?? 0) > 0 ? _BotRatings(bot: bot) : null,
                 onTap: () => _challengeBot(bot, context: context, ref: ref),
                 onLongPress: () {
                   showAdaptiveBottomSheet<void>(
@@ -93,18 +94,7 @@ class const _Body() extends ConsumerWidget {
           return ListTile(
             isThreeLine: true,
             trailing: Theme.of(context).platform == TargetPlatform.iOS
-                ? Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (bot.verified == true) ...[
-                        const Icon(Icons.verified_outlined),
-                        const SizedBox(width: 5),
-                      ],
-                      const CupertinoListTileChevron(),
-                    ],
-                  )
-                : bot.verified == true
-                ? const Icon(Icons.verified_outlined)
+                ? const CupertinoListTileChevron()
                 : null,
             title: UserFullNameWidget(
               user: bot.lightUser,
@@ -144,50 +134,39 @@ class const _Body() extends ConsumerWidget {
 void _challengeBot(User bot, {required BuildContext context, required WidgetRef ref}) {
   final authUser = ref.read(authControllerProvider);
   if (authUser == null) {
-    showSnackBar(context, context.l10n.challengeRegisterToSendChallenges, type: SnackBarType.error);
+    showSnackBar(context, context.l10n.registerToSendChallenges, type: SnackBarType.error);
     return;
   }
-  final isOddBot = oddBots.contains(bot.lightUser.name.toLowerCase());
-  if (isOddBot) {
-    Navigator.of(context).push(ChallengeOddBotsScreen.buildRoute(bot.lightUser));
-  } else {
-    showAdaptiveBottomSheet<void>(
-      context: context,
-      isScrollControlled: true,
-      useRootNavigator: true,
-      builder: (_) =>
-          CreateChallengeBottomSheet(user: bot.lightUser, navigator: Navigator.of(context)),
-    );
-  }
+  showAdaptiveBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    useRootNavigator: true,
+    builder: (_) =>
+        CreateChallengeBottomSheet(user: bot.lightUser, navigator: Navigator.of(context)),
+  );
 }
 
 class const _BotRatings({required final User bot}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return RatingPrefAware(
-      orElse: const SizedBox.shrink(),
-      child: Row(
-        children: [Perf.blitz, Perf.rapid, Perf.classical].map((perf) {
-          final rating = bot.perfs[perf]?.rating;
-          final nbGames = bot.perfs[perf]?.games ?? 0;
-          return Padding(
-            padding: const EdgeInsets.only(right: 16.0, top: 4.0, bottom: 4.0),
-            child: Row(
-              children: [
-                Icon(perf.icon, size: 16),
-                const SizedBox(width: 4.0),
-                if (rating != null && nbGames > 0)
-                  Text(
-                    '$rating',
-                    style: TextStyle(color: textShade(context, Styles.subtitleOpacity)),
-                  )
-                else
-                  const Text('  -  '),
-              ],
-            ),
-          );
-        }).toList(),
-      ),
+    return Row(
+      children: [Perf.realTime, Perf.correspondence].map((perf) {
+        final rating = bot.perfs[perf]?.rating;
+        final nbGames = bot.perfs[perf]?.games ?? 0;
+        return Padding(
+          padding: const EdgeInsets.only(right: 16.0, top: 4.0, bottom: 4.0),
+          child: Row(
+            children: [
+              Icon(perf.icon, size: 16),
+              const SizedBox(width: 4.0),
+              if (rating != null && nbGames > 0)
+                Text('$rating', style: TextStyle(color: textShade(context, Styles.subtitleOpacity)))
+              else
+                const Text('  -  '),
+            ],
+          ),
+        );
+      }).toList(),
     );
   }
 }

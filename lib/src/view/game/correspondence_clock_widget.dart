@@ -113,33 +113,37 @@ class _CorrespondenceClockState() extends State<CorrespondenceClock> {
           padding: const EdgeInsets.symmetric(vertical: 3.0, horizontal: 5.0),
           child: MediaQuery.withClampedTextScaling(
             maxScaleFactor: kMaxClockTextScaleFactor,
-            child: Text.rich(
-              TextSpan(
-                text: '$daysStr$hoursStr',
-                style: TextStyle(
-                  color: widget.active ? clockStyle.activeTextColor : clockStyle.textColor,
-                  fontSize: 18,
-                  height: isShortVerticalScreen(context) ? 1.0 : null,
-                  fontFeatures: days == 0 ? const [FontFeature.tabularFigures()] : null,
-                ),
-                children: [
-                  if (days == 0) ...[
-                    TextSpan(text: hours.toString().padLeft(2, '0')),
-                    TextSpan(
-                      text: ':',
-                      style: TextStyle(
-                        color: widget.active && timeLeft.inSeconds.remainder(2) == 0
-                            ? clockStyle.activeTextColor.withValues(alpha: 0.5)
-                            : null,
+            // The bar of a player has the height of one line.
+            child: FittedBox(
+              fit: .scaleDown,
+              child: Text.rich(
+                TextSpan(
+                  text: '$daysStr$hoursStr',
+                  style: TextStyle(
+                    color: widget.active ? clockStyle.activeTextColor : clockStyle.textColor,
+                    fontSize: 18,
+                    height: isShortVerticalScreen(context) ? 1.0 : null,
+                    fontFeatures: days == 0 ? const [FontFeature.tabularFigures()] : null,
+                  ),
+                  children: [
+                    if (days == 0) ...[
+                      TextSpan(text: hours.toString().padLeft(2, '0')),
+                      TextSpan(
+                        text: ':',
+                        style: TextStyle(
+                          color: widget.active && timeLeft.inSeconds.remainder(2) == 0
+                              ? clockStyle.activeTextColor.withValues(alpha: 0.5)
+                              : null,
+                        ),
                       ),
-                    ),
-                    TextSpan(text: mins.toString().padLeft(2, '0')),
-                    if (hours == 0) ...[const TextSpan(text: ':'), TextSpan(text: secs)],
+                      TextSpan(text: mins.toString().padLeft(2, '0')),
+                      if (hours == 0) ...[const TextSpan(text: ':'), TextSpan(text: secs)],
+                    ],
                   ],
-                ],
+                ),
+                textAlign: TextAlign.center,
+                maxLines: 1,
               ),
-              textAlign: TextAlign.center,
-              maxLines: 2,
             ),
           ),
         ),

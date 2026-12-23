@@ -7,21 +7,28 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 
 part 'profile.freezed.dart';
 
+final _japaneseNameRegExp = RegExp(r'^[\u3040-\u30ff\u3400-\u9fff々]+$');
+
 @freezed
 sealed class const Profile._() with _$Profile {
   const factory({
     String? country,
     String? location,
     String? bio,
-    String? realName,
-    int? fideRating,
-    int? uscfRating,
-    int? ecfRating,
-    int? rcfRating,
-    int? cfcRating,
-    int? dsbRating,
+    String? firstName,
+    String? lastName,
     IList<SocialLink>? links,
   }) = _Profile;
+
+  /// The name the user gave, or null if they gave none.
+  ///
+  /// Names in Japanese start with the last name.
+  String? get realName {
+    final names = [firstName, lastName].nonNulls.map((n) => n.trim()).where((n) => n.isNotEmpty);
+    if (names.isEmpty) return null;
+    final isJapanese = names.every(_japaneseNameRegExp.hasMatch);
+    return (isJapanese ? names.toList().reversed : names).join(' ');
+  }
 
   factory fromJson(Map<String, dynamic> json) {
     return Profile.fromPick(pick(json).required());
@@ -32,16 +39,11 @@ sealed class const Profile._() with _$Profile {
     final rawLinks = pick('links').letOrNull((e) => lineSplitter.convert(e.asStringOrThrow()));
 
     return Profile(
-      country: pick('flag').asStringOrNull() ?? pick('country').asStringOrNull(),
+      country: pick('country').asStringOrNull(),
       location: pick('location').asStringOrNull(),
       bio: pick('bio').asStringOrNull(),
-      realName: pick('realName').asStringOrNull(),
-      fideRating: pick('fideRating').asIntOrNull(),
-      uscfRating: pick('uscfRating').asIntOrNull(),
-      ecfRating: pick('ecfRating').asIntOrNull(),
-      rcfRating: pick('rcfRating').asIntOrNull(),
-      cfcRating: pick('cfcRating').asIntOrNull(),
-      dsbRating: pick('dsbRating').asIntOrNull(),
+      firstName: pick('firstName').asStringOrNull(),
+      lastName: pick('lastName').asStringOrNull(),
       links: rawLinks
           ?.where((e) => e.trim().isNotEmpty)
           .map((e) {
@@ -108,8 +110,5 @@ enum LinkSite(final String title, final IList<String> domains) {
   github('GitHub', IListConst(['github.com'])),
   gitlab('GitLab', IListConst(['gitlab.com'])),
   vkontakte('VKontakte', IListConst(['vk.com'])),
-  chessCom('Chess.com', IListConst(['chess.com'])),
-  chessMonitor('ChessMonitor', IListConst(['chessmonitor.com'])),
-  chessTempo('ChessTempo', IListConst(['chesstempo.com'])),
   telegram('telegram.me', IListConst(['t.me', 'telegram.me'])),
 }

@@ -1,50 +1,59 @@
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'dart:math' as math;
+
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
-import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
-import 'package:lichess_mobile/src/widgets/pockets.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The height of the board header or footer in the analysis layout.
+/// The height of the players next to the board in the analysis layout, on landscape screens.
 const kAnalysisBoardHeaderOrFooterHeight = 26.0;
 
-/// The margin around a clock in the board header or footer, and between the board and the eval gauge
-/// in portrait orientation.
+/// The margin between the board and the eval gauge in portrait orientation.
 const kAnalysisBoardInnerMargin = 3.0;
 
 /// Scale factor for the small board in portrait orientation.
 const kSmallBoardScale = 0.7;
 
+/// The part of the height that the board and the engine lines leave to the tabs in portrait
+/// orientation.
+const _kTabViewHeightFactor = 0.28;
+
+/// The smallest height of the tabs in portrait orientation.
+const _kMinTabViewHeight = 110.0;
+
 typedef BoardBuilder = Widget Function(
   BuildContext context,
-  double boardSize,
+  BoardLayout layout,
   BorderRadius? boardRadius,
 );
 
 typedef EngineGaugeBuilder = Widget Function(BuildContext context);
 
+/// The space between the board and the eval gauge on landscape screens.
+const _kLandscapeGaugeMargin = 4.0;
+
+/// The smallest width of the tabs next to the board, on landscape screens.
+const _kMinSideWidth = 282.0;
+
 enum AnalysisTab(final IconData icon) {
-  pgn(Icons.sell_outlined),
-  explorer(Icons.explore),
-  moves(LichessIcons.flow_cascade),
+  tags(Icons.sell_outlined),
+  moves(Icons.account_tree_outlined),
   summary(Icons.area_chart),
   moveTimes(Icons.punch_clock),
   conditionalPremoves(Icons.save);
 
   String l10n(AppLocalizations l10n) {
     switch (this) {
-      case AnalysisTab.pgn:
-        return l10n.studyPgnTags;
-      case AnalysisTab.explorer:
-        return l10n.openingExplorerAndTablebase;
+      case AnalysisTab.tags:
+        return l10n.mobileGameInformation;
       case AnalysisTab.moves:
         return l10n.movesPlayed;
       case AnalysisTab.summary:
@@ -57,7 +66,7 @@ enum AnalysisTab(final IconData icon) {
   }
 }
 
-/// Layout for the analysis and similar screens (study, broadcast, etc.).
+/// Layout for the analysis and similar screens (study, etc.).
 ///
 /// The layout is responsive and adapts to the screen size and orientation.
 ///
@@ -85,19 +94,13 @@ class const AnalysisLayout({
   /// The side the board is displayed from.
   required final Side pov,
 
-  /// The side to move. In crazyhouse, this enables the [PocketsMenu] of this side.
-  required final Side? sideToMove,
-
-  /// A widget to show above the board.
+  /// The player at the top of the board.
   ///
-  /// The widget will included in a parent container with a height of
-  /// [kAnalysisBoardHeaderOrFooterHeight].
+  /// In portrait, it is on the right of the hand above the board, where it has the height of the
+  /// hand. In landscape, it has a height of [kAnalysisBoardHeaderOrFooterHeight].
   final Widget? boardHeader,
 
-  /// A widget to show below the board.
-  ///
-  /// The widget will included in a parent container with a height of
-  /// [kAnalysisBoardHeaderOrFooterHeight].
+  /// The player at the bottom of the board, on the left of the hand below it in portrait.
   final Widget? boardFooter,
 
   /// A builder for the engine gauge widget.
@@ -119,10 +122,6 @@ class const AnalysisLayout({
   /// This is `false` by default.
   final bool smallBoard = false,
 
-  /// Current state of the pockets, in variants like crazyhouse.
-  ///
-  /// If not null, will render a [PocketsMenu] for each player.
-  final Pockets? pockets,
   super.key,
 }) extends ConsumerWidget {
   @override
@@ -151,110 +150,83 @@ class const AnalysisLayout({
           final isTablet = isTabletOrLarger(context);
           const tabletBoardRadius = Styles.boardBorderRadius;
 
-          final playerSide = switch (sideToMove) {
-            Side.white => PlayerSide.white,
-            Side.black => PlayerSide.black,
-            null => PlayerSide.none,
-          };
-
           if (orientation == Orientation.landscape) {
-            final headerAndFooterHeight =
-                (boardHeader != null ? kAnalysisBoardHeaderOrFooterHeight : 0.0) +
-                (boardFooter != null ? kAnalysisBoardHeaderOrFooterHeight : 0.0);
-            final sideWidth = constraints.biggest.longestSide - constraints.biggest.shortestSide;
-            final defaultBoardSize =
-                constraints.biggest.shortestSide - (kTabletBoardTableSidePadding * 2);
-            final boardSize =
-                (sideWidth >= 250
-                    ? defaultBoardSize
-                    : constraints.biggest.longestSide / kGoldenRatio -
-                          (kTabletBoardTableSidePadding * 2)) -
-                headerAndFooterHeight;
+            const padding = kTabletBoardTableSidePadding;
+            final gaugeWidth = engineGaugeBuilder != null
+                ? getEvalGaugeWidth(context) + _kLandscapeGaugeMargin
+                : 0.0;
+            // On tablets the players are above and below the board. On phones the height is needed by
+            // the board, so they are above and below the tabs.
+            final areInColumn = !isTablet;
+            final headerAndFooterHeight = areInColumn
+                ? 0.0
+                : (boardHeader != null ? kAnalysisBoardHeaderOrFooterHeight : 0.0) +
+                      (boardFooter != null ? kAnalysisBoardHeaderOrFooterHeight : 0.0);
 
             final boardPrefs = ref.watch(boardPreferencesProvider);
+            final layout = BoardLayout.fit(
+              maxWidth:
+                  math.max(
+                    constraints.maxWidth / kGoldenRatio,
+                    constraints.maxWidth - _kMinSideWidth,
+                  ) -
+                  gaugeWidth,
+              maxHeight: constraints.maxHeight - 2 * padding - headerAndFooterHeight,
+              placement: .beside,
+              borderWidth: boardPrefs.borderWidth,
+            );
+
+            // The keys preserve the state of the players when the pov changes.
+            final header = boardHeader != null
+                ? SizedBox(
+                    key: ValueKey(pov.opposite),
+                    height: kAnalysisBoardHeaderOrFooterHeight,
+                    child: boardHeader,
+                  )
+                : null;
+            final footer = boardFooter != null
+                ? SizedBox(
+                    key: ValueKey(pov),
+                    height: kAnalysisBoardHeaderOrFooterHeight,
+                    child: boardFooter,
+                  )
+                : null;
 
             return Padding(
-              padding: const EdgeInsets.all(kTabletBoardTableSidePadding),
+              padding: const EdgeInsets.all(padding),
               child: Row(
                 textDirection: boardPrefs.landscapeBoardPosition.textDirection,
                 mainAxisSize: MainAxisSize.max,
                 children: [
                   Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      if (boardHeader != null)
-                        Container(
-                          // This key is used to preserve the state of the board header when the pov changes
-                          key: ValueKey(pov.opposite),
-                          decoration: BoxDecoration(
-                            borderRadius: isTablet
-                                ? tabletBoardRadius.copyWith(
-                                    bottomLeft: Radius.zero,
-                                    bottomRight: Radius.zero,
-                                  )
-                                : null,
-                          ),
-                          clipBehavior: isTablet ? Clip.hardEdge : Clip.none,
-                          child: SizedBox(
-                            height: kAnalysisBoardHeaderOrFooterHeight,
-                            width: boardSize,
-                            child: boardHeader,
-                          ),
-                        ),
-                      boardBuilder(
-                        context,
-                        boardSize,
-                        isTablet && boardHeader == null && boardFooter != null
-                            ? tabletBoardRadius
+                      if (!areInColumn && header != null)
+                        SizedBox(width: layout.boardWidth, child: header),
+                      BoardWithCompanions(
+                        layout: layout,
+                        board: boardBuilder(context, layout, tabletBoardRadius),
+                        gaugeWidth: getEvalGaugeWidth(context),
+                        gaugeMargin: _kLandscapeGaugeMargin,
+                        gauge: engineGaugeBuilder != null
+                            ? ClipRRect(
+                                borderRadius: tabletBoardRadius,
+                                child: engineGaugeBuilder!(context),
+                              )
                             : null,
                       ),
-                      if (boardFooter != null)
-                        Container(
-                          // This key is used to preserve the state of the board footer when the pov changes
-                          key: ValueKey(pov),
-                          decoration: BoxDecoration(
-                            borderRadius: isTablet
-                                ? tabletBoardRadius.copyWith(
-                                    topLeft: Radius.zero,
-                                    topRight: Radius.zero,
-                                  )
-                                : null,
-                          ),
-                          clipBehavior: isTablet ? Clip.hardEdge : Clip.none,
-                          height: kAnalysisBoardHeaderOrFooterHeight,
-                          width: boardSize,
-                          child: boardFooter,
-                        ),
+                      if (!areInColumn && footer != null)
+                        SizedBox(width: layout.boardWidth, child: footer),
                     ],
                   ),
-                  if (engineGaugeBuilder != null) ...[
-                    const SizedBox(width: 4.0),
-                    Container(
-                      clipBehavior: Clip.hardEdge,
-                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(4.0)),
-                      child: engineGaugeBuilder!(context),
-                    ),
-                  ],
                   const SizedBox(width: 16.0),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
+                        if (areInColumn) ?header,
                         ?engineLines,
-                        if (pockets != null)
-                          Align(
-                            alignment: Alignment.center,
-                            child: PocketsMenu(
-                              side: pov.opposite,
-                              sideToMove: sideToMove,
-                              playerSide: playerSide,
-                              pockets: pockets!,
-                              squareSize: pocketSquareSize(
-                                boardSize: boardSize,
-                                isTablet: isTablet,
-                              ),
-                            ),
-                          ),
                         Expanded(
                           child: Card(
                             clipBehavior: Clip.hardEdge,
@@ -267,133 +239,98 @@ class const AnalysisLayout({
                             ),
                           ),
                         ),
-                        if (pockets != null)
-                          Align(
-                            alignment: Alignment.center,
-                            child: PocketsMenu(
-                              side: pov,
-                              sideToMove: sideToMove,
-                              playerSide: playerSide,
-                              pockets: pockets!,
-                              squareSize: pocketSquareSize(
-                                boardSize: boardSize,
-                                isTablet: isTablet,
-                              ),
-                            ),
-                          ),
+                        if (areInColumn) ?footer,
                       ],
                     ),
                   ),
                 ],
               ),
             );
-          } else {
-            final boardPadding = isTablet
-                ? const EdgeInsets.all(kTabletBoardTableSidePadding)
-                : isShortVerticalScreen(context)
-                ? const EdgeInsets.symmetric(horizontal: kShortScreenBoardSideMargin)
-                : const EdgeInsets.symmetric(horizontal: kPhoneBoardSideMargin);
-
-            // The board, its eval gauge, header and footer are one centered column, as wide as the
-            // board and the gauge, whatever the board size. The board does not span the whole
-            // screen width, so it and the gauge have rounded corners, with a gap between them.
-            final evalGaugeSize = engineGaugeBuilder != null
-                ? getEvalGaugeWidth(context) + kAnalysisBoardInnerMargin
-                : 0.0;
-
-            final defaultBoardSize =
-                (smallBoard ? kSmallBoardScale : 1.0) *
-                (constraints.biggest.shortestSide - boardPadding.horizontal - evalGaugeSize);
-
-            // The height left above a bar floating over the content.
-            final remainingHeight = constraints.maxHeight - tabViewBottomInset - defaultBoardSize;
-            final isSmallScreen = remainingHeight < kSmallHeightMinusBoard;
-            final additionalBoardSidePaddingForPockets = isSmallScreen ? 70.0 : 16.0;
-
-            final boardSize =
-                defaultBoardSize - (pockets != null ? additionalBoardSidePaddingForPockets : 0.0);
-
-            return Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.max,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                ?engineLines,
-                Padding(
-                  padding: EdgeInsets.symmetric(vertical: boardPadding.vertical / 2),
-                  child: SizedBox(
-                    width: boardSize + evalGaugeSize,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (pockets != null)
-                          PocketsMenu(
-                            side: pov.opposite,
-                            sideToMove: sideToMove,
-                            playerSide: playerSide,
-                            pockets: pockets!,
-                            squareSize: pocketSquareSize(boardSize: boardSize, isTablet: isTablet),
-                          ),
-                        if (boardHeader != null)
-                          // This key is used to preserve the state of the board header when the pov changes
-                          SizedBox(
-                            key: ValueKey(pov.opposite),
-                            height: kAnalysisBoardHeaderOrFooterHeight,
-                            child: boardHeader,
-                          ),
-                        Row(
-                          children: [
-                            boardBuilder(context, boardSize, tabletBoardRadius),
-                            if (engineGaugeBuilder != null) ...[
-                              const SizedBox(width: kAnalysisBoardInnerMargin),
-                              ClipRRect(
-                                borderRadius: tabletBoardRadius,
-                                child: SizedBox(
-                                  height: boardSize,
-                                  child: engineGaugeBuilder!(context),
-                                ),
-                              ),
-                            ],
-                          ],
-                        ),
-                        if (boardFooter != null)
-                          SizedBox(
-                            // This key is used to preserve the state of the board footer when the pov changes
-                            key: ValueKey(pov),
-                            height: kAnalysisBoardHeaderOrFooterHeight,
-                            child: boardFooter,
-                          ),
-                        if (pockets != null)
-                          PocketsMenu(
-                            side: pov,
-                            sideToMove: sideToMove,
-                            playerSide: playerSide,
-                            pockets: pockets!,
-                            squareSize: pocketSquareSize(boardSize: boardSize, isTablet: isTablet),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: isTablet
-                        ? const EdgeInsets.symmetric(horizontal: kTabletBoardTableSidePadding)
-                        : EdgeInsets.zero,
-                    child: Container(
-                      decoration: BoxDecoration(color: tabViewColor),
-                      child: _AnalysisTabView(
-                        bottomInset: tabViewBottomInset,
-                        tabs: tabs,
-                        controller: tabController,
-                        children: children,
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
           }
+
+          final boardPadding = isTablet
+              ? const EdgeInsets.all(kTabletBoardTableSidePadding)
+              : const EdgeInsets.symmetric(horizontal: kPhoneBoardSideMargin);
+
+          final gaugeWidth = engineGaugeBuilder != null ? getEvalGaugeWidth(context) : 0.0;
+          final gaugeMargin = engineGaugeBuilder != null ? kAnalysisBoardInnerMargin : 0.0;
+
+          final tabView = Padding(
+            padding: isTablet
+                ? const EdgeInsets.symmetric(horizontal: kTabletBoardTableSidePadding)
+                : EdgeInsets.zero,
+            child: Container(
+              decoration: BoxDecoration(color: tabViewColor),
+              child: _AnalysisTabView(
+                bottomInset: tabViewBottomInset,
+                tabs: tabs,
+                controller: tabController,
+                children: children,
+              ),
+            ),
+          );
+
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              ?engineLines,
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, boardConstraints) {
+                    // The pieces in hand shrink first, then the board, to leave room to the tabs.
+                    final minTabViewHeight =
+                        math.max(
+                          _kMinTabViewHeight,
+                          constraints.maxHeight * _kTabViewHeightFactor -
+                              (constraints.maxHeight - boardConstraints.maxHeight),
+                        ) +
+                        tabViewBottomInset;
+                    final scale = smallBoard ? kSmallBoardScale : 1.0;
+                    final layout = BoardLayout.fit(
+                      maxWidth:
+                          scale *
+                          (boardConstraints.maxWidth -
+                              boardPadding.horizontal -
+                              gaugeWidth -
+                              gaugeMargin),
+                      maxHeight:
+                          boardConstraints.maxHeight - boardPadding.vertical - minTabViewHeight,
+                      placement: .aboveAndBelow,
+                      borderWidth: ref.watch(boardPreferencesProvider).borderWidth,
+                    );
+                    return Column(
+                      children: [
+                        Padding(
+                          padding: boardPadding,
+                          child: BoardWithCompanions(
+                            layout: layout,
+                            board: boardBuilder(context, layout, tabletBoardRadius),
+                            // The keys preserve the state of the players when the pov changes.
+                            opponentCompanion: boardHeader != null
+                                ? KeyedSubtree(key: ValueKey(pov.opposite), child: boardHeader!)
+                                : null,
+                            playerCompanion: boardFooter != null
+                                ? KeyedSubtree(key: ValueKey(pov), child: boardFooter!)
+                                : null,
+                            gaugeWidth: gaugeWidth,
+                            gaugeMargin: gaugeMargin,
+                            gauge: engineGaugeBuilder != null
+                                ? ClipRRect(
+                                    borderRadius: tabletBoardRadius,
+                                    child: engineGaugeBuilder!(context),
+                                  )
+                                : null,
+                          ),
+                        ),
+                        const SizedBox(height: kHandGap),
+                        Expanded(child: tabView),
+                      ],
+                    );
+                  },
+                ),
+              ),
+            ],
+          );
         },
       ),
     );

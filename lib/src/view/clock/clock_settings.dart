@@ -3,7 +3,7 @@ import 'package:lichess_mobile/src/model/clock/clock_tool_controller.dart';
 import 'package:lichess_mobile/src/model/clock/clock_tool_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/clock/clock_tool_settings_modal.dart';
+import 'package:lichess_mobile/src/view/clock/clock_config_modal.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -62,24 +62,17 @@ class const ClockSettings({required final Orientation orientation, super.key})
                         isScrollControlled: true,
                         constraints: BoxConstraints(maxHeight: screenHeight - (screenHeight / 10)),
                         builder: (BuildContext context) {
-                          final clockType = ref.watch(
-                            clockToolControllerProvider.select((value) => value.options.type),
-                          );
                           // Seed from the last global choice, not the current per-side
                           // times, so editing a single clock does not change what this
                           // modal shows.
-                          final timeIncrement = ref.watch(
-                            clockToolPreferencesProvider.select((prefs) => prefs.timeIncrement),
+                          final clockConfig = ref.watch(
+                            clockToolPreferencesProvider.select((prefs) => prefs.clockConfig),
                           );
-                          return ClockToolSettingsModal(
-                            clockType: clockType,
-                            timeIncrement: timeIncrement,
-                            onClockTypeSelected: (type) {
-                              ref.read(clockToolControllerProvider.notifier).updateClockType(type);
-                            },
-                            onTimeSelected: (choice) {
-                              ref.read(clockToolControllerProvider.notifier).updateOptions(choice);
-                            },
+                          return ClockConfigModal(
+                            clock: clockConfig,
+                            onSelected: ref
+                                .read(clockToolControllerProvider.notifier)
+                                .updateOptions,
                           );
                         },
                       );
@@ -153,7 +146,7 @@ class const _PlayResumeButton(final double iconSize) extends ConsumerWidget {
         : state.paused
         ? IconButton(
             padding: _kIconPadding,
-            tooltip: context.l10n.resume,
+            tooltip: context.l10n.mobileResume,
             iconSize: iconSize,
             onPressed: () => controller.resume(),
             icon: const Icon(Icons.play_arrow),

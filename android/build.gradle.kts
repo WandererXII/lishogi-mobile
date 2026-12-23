@@ -37,6 +37,34 @@ subprojects {
     }
 }
 
+// Of the three engines of the `multistockfish` package, only Fairy-Stockfish plays shogi.
+subprojects {
+    val isShogiEngine = name == "multistockfish_variant"
+    val isChessEngine = name == "multistockfish_chess" || name == "multistockfish_light"
+    if (!isShogiEngine && !isChessEngine) return@subprojects
+
+    pluginManager.withPlugin("com.android.library") {
+        extensions.configure<com.android.build.api.variant.LibraryAndroidComponentsExtension> {
+            finalizeDsl { android ->
+                if (isChessEngine) {
+                    // Not built at all: they would add megabytes of code and networks for nothing.
+                    android.externalNativeBuild.cmake.path = null
+                    return@finalizeDsl
+                }
+                android.defaultConfig.externalNativeBuild.cmake {
+                    // LARGEBOARDS is what makes boards bigger than 8x8 possible, and the variants
+                    // played on them known. On such boards, computing the magics rather than taking
+                    // the ones in the sources (PRECOMPUTED_MAGICS) takes the engine minutes at
+                    // every start.
+                    cppFlags("-DLARGEBOARDS", "-DPRECOMPUTED_MAGICS")
+                    // Without optimizations the engine is too slow to be tried in a debug build.
+                    arguments("-DCMAKE_BUILD_TYPE=Release")
+                }
+            }
+        }
+    }
+}
+
 // Some plugins declare a compileSdk lower than what their transitive dependencies require.
 // gradle.afterProject fires after each project finishes its own configuration, so it
 // runs after the module has set its compileSdk and we can safely override it.

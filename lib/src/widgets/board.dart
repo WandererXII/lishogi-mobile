@@ -1,37 +1,52 @@
 import 'dart:async';
 
-import 'package:chessground/chessground.dart';
-import 'package:dartchess/dartchess.dart';
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/gestures.dart';
-import 'package:lichess_mobile/src/model/common/chess.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/constants.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
+import 'package:lichess_mobile/src/styles/styles.dart';
+import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shogiground/shogiground.dart';
 
-/// A widget that displays an interactive chessboard driven by a [ChessboardController].
+/// A widget that displays an interactive shogiboard and the hands, driven by a
+/// [ShogiboardController].
 ///
-/// For a non-interactive board, use [StaticChessboard] instead. To disable user
+/// For a non-interactive board, use [StaticBoardWidget] instead. To disable user
 /// interaction on this board (e.g. at the end of a game), drive the [controller]
 /// with game data whose `playerSide` is [PlayerSide.none].
 class const BoardWidget({
-  required final double size,
+  /// The sizes of the board and of the hands.
+  required final BoardLayout layout,
   required final Side orientation,
-  required final ChessboardSettings settings,
+  required final ShogiboardSettings settings,
 
   /// Controller that drives the board position and game state.
-  required final ChessboardController controller,
+  required final ShogiboardController controller,
 
   /// Called when the user completes a move on the board.
-  final void Function(Move, {bool? viaDragAndDrop})? onMove,
+  final void Function(MoveOrDrop, {bool? viaDragAndDrop})? onMove,
+
+  /// Called when a square is touched, even if the board is not interactive.
+  final void Function(Square)? onTouchedSquare,
 
   /// External shapes to draw on the board (engine arrows, analysis annotations, etc.).
   final Set<Shape> shapes = const {},
 
   /// Move annotations to display on the board.
   final Map<Square, Annotation> annotations = const {},
+
+  /// The pieces to circle in the hands, e.g. to hint at a drop.
+  final Map<Piece, Color> handHighlights = const {},
   final Widget? boardOverlay,
   final String? error,
   final GlobalKey? boardKey,
+  super.key,
 }) extends StatefulWidget {
   @override
   State<BoardWidget> createState() => _BoardWidgetState();
@@ -114,22 +129,173 @@ class _BoardWidgetState() extends State<BoardWidget> {
 
   @override
   Widget build(BuildContext context) {
-    final BoardWidget(:controller, :size, :orientation, :boardOverlay, :error) = widget;
-    final chessboard = Chessboard(
-      key: widget.boardKey,
-      controller: controller,
-      size: size,
-      orientation: orientation,
-      onMove: widget.onMove,
-      shapes: widget.shapes,
-      annotations: widget.annotations,
-      settings: widget.settings,
+    final BoardWidget(:controller, :layout, :orientation, :boardOverlay, :error) = widget;
+    final BoardLayout(:boardRect) = layout;
+
+    final overlay = boardOverlay ?? (error != null ? _ErrorWidget(errorMessage: error) : null);
+
+    final board = SizedBox.fromSize(
+      size: layout.size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          if (layout.placement != .none)
+            for (final side in Side.values)
+              Positioned.fromRect(
+                rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
+                child: _BoardPointerClaim(
+                  controller: controller,
+                  child: HandBackground(
+                    child: ShogiHand(
+                      controller: controller,
+                      side: side,
+                      orientation: orientation,
+                      squareWidth: layout.handSquareWidth,
+                      axis: layout.handAxis,
+                      settings: widget.settings,
+                    ),
+                  ),
+                ),
+              ),
+          if (layout.placement != .none)
+            for (final MapEntry(key: piece, value: color) in widget.handHighlights.entries)
+              Positioned.fromRect(
+                rect: layout.handPieceRect(piece.role, isPlayer: piece.side == orientation),
+                child: IgnorePointer(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: Border.all(color: color, width: 3.0),
+                      borderRadius: const BorderRadius.all(Radius.circular(5.0)),
+                    ),
+                  ),
+                ),
+              ),
+          // Drawn over the hands, like the piece that is dragged and the promotion choice.
+          Positioned(
+            left: boardRect.left,
+            top: boardRect.top,
+            child: _BoardPointerClaim(
+              controller: controller,
+              child: Shogiboard(
+                key: widget.boardKey,
+                controller: controller,
+                width: layout.boardWidth,
+                orientation: orientation,
+                onMove: widget.onMove,
+                onTouchedSquare: widget.onTouchedSquare,
+                shapes: widget.shapes,
+                annotations: widget.annotations,
+                settings: widget.settings,
+              ),
+            ),
+          ),
+          if (overlay != null)
+            Positioned.fromRect(
+              rect: boardRect.deflate(16.0),
+              child: Center(
+                child: OverflowBox(maxHeight: double.infinity, child: overlay),
+              ),
+            ),
+        ],
+      ),
     );
 
-    // Chessground handles raw pointer events and doesn't enter the gesture arena.
-    // We use a RawGestureDetector to claim the pointer events for the board, so that they don't
-    // trigger a swipe gesture to pop the screen on iOS.
-    final board = RawGestureDetector(
+    return Theme.of(context).platform == TargetPlatform.android
+        ? AndroidBoardGesturesExclusion(
+            controller: controller,
+            orientation: orientation,
+            layout: layout,
+            child: board,
+          )
+        : board;
+  }
+}
+
+/// The surface on which the pieces in hand are.
+class const HandBackground({required final Widget child, super.key}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: ColorScheme.of(context).surfaceContainerHighest.withValues(alpha: 0.6),
+        borderRadius: const BorderRadius.all(Radius.circular(5.0)),
+      ),
+      child: child,
+    );
+  }
+}
+
+/// A board with its hands that cannot be played on, which shows the [sfen].
+class const StaticBoardWidget({
+  required final BoardLayout layout,
+  required final Side orientation,
+  required final String sfen,
+  required final ShogiboardSettings settings,
+  final MoveOrDrop? lastMove,
+  final Set<Shape> shapes = const {},
+  final Widget? boardOverlay,
+  final void Function(Square)? onTouchedSquare,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox.fromSize(
+      size: layout.size,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          if (layout.placement != .none)
+            for (final side in Side.values)
+              Positioned.fromRect(
+                rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
+                child: HandBackground(
+                  child: StaticShogiHand(
+                    rule: layout.rule,
+                    sfen: sfen,
+                    side: side,
+                    orientation: orientation,
+                    squareWidth: layout.handSquareWidth,
+                    axis: layout.handAxis,
+                    pieceAssets: settings.pieceAssets,
+                  ),
+                ),
+              ),
+          Positioned(
+            left: layout.boardRect.left,
+            top: layout.boardRect.top,
+            child: StaticShogiboard(
+              width: layout.boardWidth,
+              rule: layout.rule,
+              orientation: orientation,
+              sfen: sfen,
+              lastMove: lastMove,
+              shapes: shapes,
+              onTouchedSquare: onTouchedSquare,
+              settings: StaticShogiboardSettings.fromBoardSettings(settings),
+            ),
+          ),
+          if (boardOverlay != null)
+            Positioned.fromRect(
+              rect: layout.boardRect.deflate(16.0),
+              child: Center(child: boardOverlay),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Claims the pointers of the board and the hands.
+///
+/// Shogiground handles raw pointer events and doesn't enter the gesture arena. They are claimed
+/// with a [RawGestureDetector], so that they don't trigger a swipe gesture to pop the screen on iOS.
+class const _BoardPointerClaim({
+  required final ShogiboardController controller,
+  required final Widget child,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return RawGestureDetector(
       gestures: {
         _BoardPointerClaimRecognizer:
             GestureRecognizerFactoryWithHandlers<_BoardPointerClaimRecognizer>(
@@ -137,37 +303,8 @@ class _BoardWidgetState() extends State<BoardWidget> {
               (recognizer) => recognizer.controller = controller,
             ),
       },
-      child: Theme.of(context).platform == TargetPlatform.android
-          ? AndroidBoardGesturesExclusion(
-              controller: controller,
-              orientation: orientation,
-              size: size,
-              child: chessboard,
-            )
-          : chessboard,
+      child: child,
     );
-
-    final overlay = boardOverlay ?? (error != null ? _ErrorWidget(errorMessage: error) : null);
-
-    if (overlay != null) {
-      return Stack(
-        clipBehavior: Clip.none,
-        children: [
-          board,
-          Positioned(
-            left: 16.0,
-            right: 16.0,
-            top: 0,
-            bottom: 0,
-            child: Center(
-              child: OverflowBox(maxHeight: double.infinity, child: overlay),
-            ),
-          ),
-        ],
-      );
-    }
-
-    return board;
   }
 }
 
@@ -177,7 +314,7 @@ class _BoardWidgetState() extends State<BoardWidget> {
 /// A board that can't be played on doesn't claim its pointers, so that an edge swipe on it pops
 /// the screen.
 class _BoardPointerClaimRecognizer() extends EagerGestureRecognizer {
-  ChessboardController? controller;
+  ShogiboardController? controller;
 
   @override
   bool isPointerAllowed(PointerDownEvent event) =>
@@ -200,79 +337,74 @@ class const _ErrorWidget({required final String errorMessage}) extends Stateless
   }
 }
 
-/// Executes a pending premove on [ctrl] if it is legal in [position], calling [onMove] via
+/// Plays the premove of [ctrl] if it is legal in [position], calling [onMove] via
 /// [scheduleMicrotask] to avoid modifying Riverpod providers inside widget lifecycle callbacks.
 /// Clears the premove if it is illegal.
-void tryExecutePremove(ChessboardController ctrl, Position position, void Function(Move) onMove) {
+void tryExecutePremove(
+  ShogiboardController ctrl,
+  Position position,
+  void Function(MoveOrDrop) onMove,
+) {
   final premove = ctrl.premove;
   if (premove == null) return;
+  // Whether to promote was chosen when the premove was made.
+  ctrl.premove = null;
   if (position.isLegal(premove)) {
-    if (premove is NormalMove && isPromotionPawnMove(position, premove)) {
-      ctrl.premove = null;
-      ctrl.pendingPromotion = premove;
-    } else {
-      ctrl.premove = null;
-      scheduleMicrotask(() => onMove(premove));
-    }
-  } else {
-    // Premove became illegal (e.g. after a takeback) — clear it.
-    ctrl.premove = null;
+    scheduleMicrotask(() => onMove(premove));
   }
 }
 
-/// Builds a [GameData] object for the given position and variant, including legal moves, check status, and crazyhouse drops.
+/// Builds a [GameData] object for the given position, including legal moves and check status.
 GameData buildGameData({
-  required String fen,
-  required Variant variant,
   required Position position,
   required PlayerSide playerSide,
-  required CastlingMethod castlingMethod,
   required bool boardHighlights,
-  Move? lastMove,
+  MoveOrDrop? lastMove,
 }) {
+  final canMove = playerSide != PlayerSide.none;
   return GameData(
-    fen: fen,
+    rule: position.rule,
+    sfen: position.sfen,
     playerSide: playerSide,
     sideToMove: position.turn,
-    validMoves: _makeLegalMoves(position, variant: variant, castlingMethod: castlingMethod),
+    validMoves: {
+      if (canMove)
+        for (final MapEntry(key: from, value: dests) in position.allMoveDests().entries)
+          from: dests.squares.toSet(),
+    },
+    validDrops: {
+      if (canMove)
+        for (final MapEntry(key: piece, value: dests) in position.allDropDests().entries)
+          piece.role: dests.squares.toSet(),
+    },
     lastMove: lastMove,
-    kingSquareInCheck: boardHighlights && position.isCheck
-        ? position.board.kingOf(position.turn)
-        : null,
-    validDropSquares: variant == Variant.crazyhouse ? position.legalDrops.squares.toSet() : null,
+    checks: boardHighlights ? position.checks().squares.toSet() : const {},
   );
 }
 
-Map<Square, Set<Square>> _makeLegalMoves(
-  Position pos, {
-  required CastlingMethod castlingMethod,
-  required Variant variant,
-}) {
-  final result = <Square, Set<Square>>{};
-  for (final entry in pos.legalMoves.entries) {
-    final dests = entry.value.squares;
-    if (dests.isNotEmpty) {
-      final from = entry.key;
-      final destSet = dests.toSet();
-      if (variant != Variant.chess960 &&
-          from == pos.board.kingOf(pos.turn) &&
-          entry.key.file == 4) {
-        if (dests.contains(Square.a1)) {
-          destSet.add(Square.c1);
-        } else if (dests.contains(Square.a8)) {
-          destSet.add(Square.c8);
-        }
-        if (dests.contains(Square.h1)) {
-          destSet.add(Square.g1);
-        } else if (dests.contains(Square.h8)) {
-          destSet.add(Square.g8);
-        }
-        if (castlingMethod == CastlingMethod.kingTwoSquares) {
-          destSet.removeAll([Square.a1, Square.h1, Square.a8, Square.h8]);
-        }
-      }
-      result[from] = destSet;
-    }
+/// Lets the user play the side to move of [position], unless the game is over.
+PlayerSide playerSideToMove(Position position) => position.isEnd()
+    ? PlayerSide.none
+    : position.turn == Side.sente
+    ? PlayerSide.sente
+    : PlayerSide.gote;
+
+extension BoardSettingsRef on WidgetRef {
+  /// The settings of the boards, from the preferences of the user and the theme of the [context].
+  ShogiboardSettings watchBoardSettings(BuildContext context) => watch(boardPreferencesProvider)
+      .toBoardSettings(
+        appBrightness: Theme.of(context).brightness,
+        notation: watch(moveNotationProvider),
+      );
+}
+
+extension BoardSettingsForPlay on ShogiboardSettings {
+  /// On a tablet the board does not touch the sides of the screen, so it stands out from it.
+  ShogiboardSettings forPlay(BuildContext context) {
+    final isTablet = isTabletOrLarger(context);
+    return copyWith(
+      borderRadius: isTablet ? Styles.boardBorderRadius : BorderRadius.zero,
+      boxShadow: isTablet ? boardShadows : const <BoxShadow>[],
+    );
   }
-  return result;
 }
