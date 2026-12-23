@@ -1,37 +1,145 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">Leer meer</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Alle spelle</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Is jy seker?</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">Blinddoek</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Bord hoogtepunte (onlangste skuif en skaak)</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Bereken skuiwe...</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Wys herwedstryd aanbod af</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Stuur eerder vir my \'n vriendskaplike uitdaging asseblief.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">Ek aanvaar nie uitdagings op die oomblik nie.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">Dit is \'n ongeleë tyd, vra asseblief weer later.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">Ek aanvaar nie uitdagings deur bots nie.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">Ek aanvaar slegs uitdagings deur bots.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Stuur eerder vir my \'n gegradeerde uitdaging asseblief.</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">Ek aanvaar nie variant-uitdagings op die oomblik nie.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">Ek aanvaar nie uitdagings met hierdie tydskontrole nie.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">Die tydskontrole is te vinnig vir my, daag my weer uit met \'n stadiger tydskontrole.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">Die tydskontrole is te stadig vir my, daag my weer uit met \'n vinniger tydskontrole.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">Ek is nie bereid om hierdie variant op die oomblik te speel nie.</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Vee uit</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Verberg variasies</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Rekenaaranalise gedeaktiveer</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Vind die blokkie</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Gee die koördinate van die blokkie</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Jy het 30 sekondes om soveel blokkies moontlik te merk!</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Vee gestoorde skuif uit</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">Terugvoer</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Korrespondensiespelopdaterings</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Laai geannoteerde af</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Laai rou af</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Gelykopwaarskynlikheid</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Aktief</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Terugvoer</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Spel as \'n GIF</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Tuis</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Binnelyn notasie</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Kindermodus is geaktiveer.</string>
+  <string name="loadPosition" comment="Button of the board editor.">Laai posisie</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Jou rekening word bestuur en kan nie gesluit word nie.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">Jy moet ingeteken wees om hierdie bladsy te kan sien.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s aanlyn vriend</item>
+    <item quantity="other">%s aanlyn vriende</item>
+  </plurals>
+  <string name="nextChapter" comment="Button of a study.">Volgende hoofstuk</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">Geen resultate nie</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">Reg</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Deurlopend</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Slegs bestaande gesprekke</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Of laat jou opponent hierdie QR-kode skandeer</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">Oor die bord</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">Spelers met \"%s\"</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Links</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Reg</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Vergroot gesleepte stuk</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Stem teen raaisel</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s gespeel</item>
+    <item quantity="other">%s gespeel</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s om te herhaal</item>
+    <item quantity="other">%s om te herhaal</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Niks om te wys nie, gaan los eers \'n paar raaisels op!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Raaisels</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Wil jy hierdie lopie beëindig?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Niks om te wys nie; verander asb. die filters</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">Niks om te vertoon nie. Speel \'n paar keer Raaisels Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">Los soveel raaisels moontlik op in 3 minute.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Doen raaisels van jou gunstelingopenings, of kies \'n tema.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Raaisels</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Niks om te vertoon nie. Speel \'n paar keer Raaisels Storm.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Los soveel raaisels moontlik op in 3 minute.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Stem vir raaisel</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Vinnige plasing</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Onlangse wedstryde</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Onlangse soektogte</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Bedank die spel</string>
+  <string name="resume" comment="Button of the shogi clock.">Hervat</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Horlosie posisie</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Volskermmodus</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Deel PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Deel spel se bronadres</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">Deel posisie as FEN</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">Deel hierdie raaisel</string>
   <string name="showComments" comment="Shown in the analysis screen.">Wys kommentaar</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Wys resultaat</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Wys variasiepyle</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Iets het skeefgeloop.</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Begin in</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">Hierdie maand</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">Hierdie week</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Geluk! Jy het hierdie les voltooi.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Stelselkleure</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Terug-vat</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Tema</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">in %s dag</item>
+    <item quantity="other">in %s dae</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">in %s uur</item>
+    <item quantity="other">in %s ure</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">in %s minuut</item>
+    <item quantity="other">in %s minute</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">in %s maand</item>
+    <item quantity="other">in %s maande</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">in %s sekonde</item>
+    <item quantity="other">in %s sekondes</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">in %s week</item>
+    <item quantity="other">in %s weke</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s dag gelede</item>
+    <item quantity="other">%s dae gelede</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s uur gelede</item>
+    <item quantity="other">%s ure gelede</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s minuut gelede</item>
+    <item quantity="other">%s minute gelede</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">nog %s minuut oor</item>
+    <item quantity="other">nog %s minute oor</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s maand gelede</item>
+    <item quantity="other">%s maande gelede</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s week gelede</item>
+    <item quantity="other">%s weke gelede</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">nou</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Wissel glyf-annotasies</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Arena toernooi Vrae</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Variant %s word nie in hierdie weergawe ondersteun nie.</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Wag vir opponent om aan te sluit...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Hou dop</string>

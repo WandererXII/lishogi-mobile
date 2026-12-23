@@ -1,54 +1,174 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">על אודות</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">כל המשחקים</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">בטוח?</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">הגדרות לוח</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">משחק עיוור</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">הדגשת המשבצות בלוח: המהלך האחרון ושח</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">חזרה לצבעי ברירת המחדל</string>
+  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">הגדרות לוח</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">מתבצע חישוב מהלכים...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">ניתן לביטול במהלך המשחק באמצעות תפריט הלוח</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">ביטול ההצעה למשחק חוזר</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">ביטול ההצעה להחזיר את המהלך האחרון</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">בבקשה שלח לי הזמנה למשחק לא מדורג במקום.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">אני לא מקבל/ת הזמנות עכשיו.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">זה לא הזמן המתאים עבורי, אנא שאל שוב מאוחר יותר.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">אני לא מאשר/ת הזמנות מבוטים.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">מאשר/ת הזמנות למשחק רק מבוטים.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">בבקשה שלח/י לי הזמנה למשחק מדורג במקום.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">אני לא מאשר/ת אתגרים בקטגוריית הזמן הזו.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">קטגוריית הזמן הזו מהירה מדי בשבילי, בבקשה הזמן אותי שוב למשחק יותר איטי.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">קטגוריית הזמן הזו איטית מדי בשבילי, בבקשה הזמן אותי שוב למשחק יותר מהיר.</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">זימון %s למשחק</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">ניקוי</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">הסתרת מהלכים חלופיים</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">ניתוח ממוחשב מושבת</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">מצא/י את המשבצת</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">תן/י שם למשבצת</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">יש לך 30 שניות למקם נכונה כמה שיותר משבצות!</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">העתקה ללוח הגזירים</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">ניקוי המהלך השמור</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">עדכונים לגבי משחקים בהתכתבות</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">התאימו אישית</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">משוב</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">הורדה עם הערות</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">הורדה ללא הערות</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">שיעור תוצאות התיקו</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">הפעלה</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">משוב</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">המשחק בתור GIF</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">יום טוב, %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">יום טוב</string>
   <string name="goodEvening" comment="A greeting that is shown on the app's home page, e.g. 'Good evening, GM Magnus' (%s is substituted with the user's name). This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">ערב טוב, %s</string>
   <string name="goodEveningWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">ערב טוב</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">בית</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">תיאור מהלכים בשורה</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">מצב ילדים מופעל.</string>
+  <string name="loadPosition" comment="Button of the board editor.">טעינת עמדה</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">חשבונך מנוהל, ולכן לא ניתן לסגור אותו.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">יש להתחבר כדי לצפות בדף זה.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">חבר %s מחובר</item>
+    <item quantity="two">%s חברים מחוברים</item>
+    <item quantity="other">%s חברים מחוברים</item>
+  </plurals>
+  <string name="nextChapter" comment="Button of a study.">הפרק הבא</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">אין תוצאות</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">אין כלום להצגה כאן, בינתיים.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">בסדר</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">כרגע</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">שיחה קיימת בלבד</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">אפשר גם לתת ליריב לסרוק את קוד ה־QR הזה</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">שח-חי (על גבי לוח!)</string>
-  <string name="perfShortAtomic" comment="Short label for the Atomic performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">אטומי</string>
-  <string name="perfShortBullet" comment="Short label for the Bullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">קליע</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">960</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">פאזל</string>
-  <string name="perfShortRacingKings" comment="Short label for the Racing Kings performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">מירוץ</string>
-  <string name="perfShortRapid" comment="Short label for the Rapid chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">זריז</string>
-  <string name="perfShortUltraBullet" comment="Short label for the UltraBullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">אולטרה</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">שחקנים עם ״%s״</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">שמאל</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">ימין</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">הגדלת הכלי הנגרר</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">הצבעה נגד החידה</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s שוּחק</item>
+    <item quantity="two">%s שוחקו</item>
+    <item quantity="other">%s שוחקו</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s שכדאי לפתור שוב</item>
+    <item quantity="two">%s שכדאי לפתור שוב</item>
+    <item quantity="other">%s שכדאי לפתור שוב</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">אין מה להראות, לכו לפתור כמה חידות קודם!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">חידות</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">האם לסיים את הסבב?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">אין מה להראות. ניתן לשנות את חתכי הסינון</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">אין מה להראות. שחקו כמה סיבובים של Puzzle Storm קודם.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">פתרו כמה שיותר חידות ב־3 דקות.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">פתרו חידות עם הפתיחות האהובות עליכם או בחרו ממגוון נושאים.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">חידות</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">אין מה להראות. שחקו כמה סיבובים של Tsume Storm קודם.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">פתרו כמה שיותר חידות ב־3 דקות.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">הצבעה בעד החידה</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">הצטרפות מהירה</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">משחקים אחרונים</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">חיפושים אחרונים</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">כניעה</string>
+  <string name="resume" comment="Button of the shogi clock.">המשך</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">מיקום השעון</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">רבוע</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">מצב ריכוז</string>
   <string name="settingsPickAnImageHideBoard" comment="Displayed in theme background choice screen, to hide the board when viewing chosen image.">הסתרת לוח</string>
   <string name="settingsPickAnImageShowBoard" comment="Displayed in theme background choice screen, to show the board when viewing chosen image.">הצגת לוח</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">שיתוף ה־PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">שיתוף הקישור למשחק</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">שיתוף העמדה כ־FEN</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">שיתוף החידה</string>
   <string name="showComments" comment="Shown in the analysis screen.">הצגת הערות</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">הצגת תוצאת המשחק</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">הצגת חצי ההמשכים האלטרנטיביים</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">משהו השתבש.</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">מתחיל בעוד</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">החודש</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">השבוע</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">מזל טוב! סיימתם את השיעור.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">צבעי מערכת ההפעלה</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">החזרת מהלך</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">עיצוב</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">עוד יום %s</item>
+    <item quantity="two">עוד %s ימים</item>
+    <item quantity="other">עוד %s ימים</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">עוד שעה %s</item>
+    <item quantity="two">עוד %s שעות</item>
+    <item quantity="other">עוד %s שעות</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">עוד דקה %s</item>
+    <item quantity="two">עוד %s דקות</item>
+    <item quantity="other">עוד %s דקות</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">עוד חודש %s</item>
+    <item quantity="two">עוד %s חודשים</item>
+    <item quantity="other">עוד %s חודשים</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">עוד שנייה</item>
+    <item quantity="two">עוד %s שניות</item>
+    <item quantity="other">עוד %s שניות</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">עוד שבוע %s</item>
+    <item quantity="two">עוד %s שבועות</item>
+    <item quantity="other">עוד %s שבועות</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">לפני יום %s</item>
+    <item quantity="two">לפני %s ימים</item>
+    <item quantity="other">לפני %s ימים</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">לפני שעה %s</item>
+    <item quantity="two">לפני %s שעות</item>
+    <item quantity="other">לפני %s שעות</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">לפני דקה %s</item>
+    <item quantity="two">לפני %s דקות</item>
+    <item quantity="other">לפני %s דקות</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">דקה %s נותרה</item>
+    <item quantity="two">%s דקות נותרו</item>
+    <item quantity="other">%s דקות נותרו</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">לפני חודש %s</item>
+    <item quantity="two">לפני %s חודשים</item>
+    <item quantity="other">לפני %s חודשים</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">לפני שבוע %s</item>
+    <item quantity="two">לפני %s שבועות</item>
+    <item quantity="other">לפני %s שבועות</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">עכשיו</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">הפעלת סמלי ההערות</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">שאלות נפוצות לגבי טורנירי הזירה</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">%s לא נתמך בגרסה זו.</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">ממתין שיריב יצטרף...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">צפייה</string>

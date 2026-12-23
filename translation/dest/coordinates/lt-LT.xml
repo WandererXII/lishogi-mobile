@@ -1,22 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="coordinates">Koordinatės</string>
-  <string name="coordinateTraining">Koordinačių treniruotė</string>
-  <string name="averageScoreAsWhiteX">Vidutinis rezultatas baltaisiais: %s</string>
-  <string name="averageScoreAsBlackX">Vidutinis rezultatas juodaisiais: %s</string>
-  <string name="knowingTheChessBoard">Šachmatų lentos koordinačių žinojimas yra ypač svarbus įgūdis:</string>
-  <string name="mostChessCourses">Dauguma šachmatų kursų ir pratimų plačiai naudoja algebrinį žymėjimą.</string>
-  <string name="talkToYourChessFriends">Tai leidžia paprasčiau kalbėti su jūsų šachmatų draugais, kadangi abu suprantate „šachmatų kalbą“.</string>
-  <string name="youCanAnalyseAGameMoreEffectively">Galite efektyviau analizuoti partijas, kadangi nereikia ieškoti langelių pavadinimų.</string>
-  <string name="aCoordinateAppears">Ant lentos pateikiama koordinatė ir jums reikia spustelti ant atitinkamo langelio.</string>
-  <string name="aSquareIsHighlightedExplanation">Ant lentos paryškinamas langelis ir jums reikia spustelti ant atitinkamos koordinatės (pvz. \"e4\").</string>
-  <string name="youHaveThirtySeconds">Turite 30 sekundžių pažymėti kiek galima daugiau langelių!</string>
-  <string name="goAsLongAsYouWant">Žymėkite kiek tik norite, laiko limito nėra!</string>
-  <string name="showCoordinates">Rodyti koordinates</string>
-  <string name="showCoordsOnAllSquares">Kiekvieno laukelio koordinatės</string>
-  <string name="showPieces">Rodyti figūras</string>
-  <string name="startTraining">Pradėti treniruotę</string>
-  <string name="findSquare">Rasti langelį</string>
-  <string name="nameSquare">Pavadinti langelį</string>
-  <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Treniruotis tik kai kurias statines ir gulstines</string>
+	<string name="coordinates">Koordinatės</string>
+	<string name="coordinateTraining">Koordinačių treniruotė</string>
+	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Average score as %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Knowing the shogiboard coordinates is a very important shogi skill:</string>
+	<string name="mostShogiCourses">All shogi courses and exercises use some kind of a shogi notation. You can pick between the Japanese one and the western one.</string>
+	<string name="talkToYourShogiFriends">It makes it easier to talk to your shogi friends, since you both understand the \'language of shogi\'.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Galite efektyviau analizuoti partijas, kadangi nereikia ieškoti langelių pavadinimų.</string>
+	<string name="aSquareNameAppears">A coordinate appears on the board and you must click on the corresponding square. You have 30 seconds to correctly map as many squares as possible!</string>
+	<string name="startTraining">Pradėti treniruotę</string>
 </resources>

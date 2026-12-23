@@ -6,7 +6,7 @@
   <string name="notEnoughRatedGames">Nincs elegendő értékelt játszmád megbízható értékszám meghatározásához.</string>
   <string name="progressOverLastXGames">Az utolsó %s játszma szerinti alakulás:</string>
   <string name="ratingDeviation">Pontszám eltérés: %s.</string>
-  <string name="ratingDeviationTooltip" comment="ratingDeviationTooltip&#10;&#10;This is a tooltip (appears on mouseover) for the rating deviation. Appears on performance statistics pages such as https://lichess.org/@/thibault/perf/ultraBullet&#10;&#10;As of 2021-05-19, $1%s is set to 110.">Az alacsonyabb érték azt jelenti, hogy a minősítés stabilabb. %1$s feletti pontszám ideiglenesnek tekintendő. A ranglistán való szerepléshez ennek az értéknek %2$s (szokásos sakk) vagy %3$s (sakk változatok) alatt kell lennie.</string>
+  <string name="ratingDeviationHelp">A kisebb eltérés megbízhatóbb értékszámot jelent. %s fölött az értékszám becsültnek számít.</string>
   <string name="totalGames">Összes játszma</string>
   <string name="ratedGames">Rangsorolt játszma</string>
   <string name="tournamentGames">Verseny játszma</string>
@@ -25,6 +25,7 @@
   <string name="longestStreak">Leghosszabb sorozat: %s</string>
   <string name="currentStreak">Jelenlegi sorozat: %s</string>
   <string name="bestRated">Legjobb győzelmek</string>
+  <string name="worstRated">Legrosszabb vereségek</string>
   <string name="gamesInARow">Egymás után játszott partik</string>
   <string name="lessThanOneHour">Kevesebb, mint egy óra játszmák között</string>
   <string name="maxTimePlaying">Legtöbb játékkal töltött idő</string>

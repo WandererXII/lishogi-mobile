@@ -1,37 +1,41 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lichessStreamers">Videokanaler från Lichess</string>
-  <string name="lichessStreamer">Videokanal från Lichess</string>
-  <string name="live">LIVE!</string>
-  <string name="offline">OFFLINE</string>
-  <string name="currentlyStreaming">Aktuell direktsändning: %s</string>
+  <string name="xStreamsShogi">%s streams shogi</string>
+  <string name="lishogiStreamers">Lishogi streamers</string>
+  <string name="lishogiStreamer">Lishogi streamer</string>
+  <string name="live">DIREKTSÄNDNING!</string>
+  <string name="offline">FRÅNKOPPLAD</string>
+  <string name="currentlyStreaming">Direktsänder video nu: %s</string>
   <string name="lastStream">Senaste videosändning %s</string>
-  <string name="becomeStreamer">Börja sända video från Lichess</string>
+  <string name="becomeStreamer">Börja sända video från Lishogi</string>
   <string name="doYouHaveStream">Har du en kanal på Twitch eller YouTube?</string>
-  <string name="hereWeGo">Nu kör vi!</string>
+  <string name="hereWeGo">Låt oss börja!</string>
   <string name="allStreamers">Alla videokanaler</string>
   <string name="editPage">Redigera direktsändnings-sida</string>
   <string name="yourPage">Din direktsändnings-sida</string>
   <string name="downloadKit">Hämta sändningstillbehör</string>
   <string name="xIsStreaming">%s direktsänder video</string>
   <string name="rules">Regler för videosändningar</string>
-  <string name="rule1">Inkludera nyckelordet \"lichess.org\" i din kanaltitel när du direktsänder från Lichess.</string>
-  <string name="rule2">Ta bort sökordet när du inte sänder Lichess-saker.</string>
-  <string name="rule3">Lichess kommer att upptäcka din sändning automatiskt och ge dig följande fördelar:</string>
-  <string name="rule4" comment="the resulting message is: Read our streaming Fairplay FAQ to ensure a fair play for everyone in your stream">Läs vår %s för att säkerställa rent spel för alla under din videosändning.</string>
-  <string name="streamingFairplayFAQ">rent spel för videosändningar FAQ</string>
+  <string name="rule1">Inkludera nyckelordet \"lishogi.org\" i din kanaltitel när du direktsänder från Lishogi.</string>
+  <string name="rule2">Ta bort sökordet när du inte sänder Lishogi-saker.</string>
+  <string name="rule3">Lishogi kommer att upptäcka din sändning automatiskt och ge dig följande fördelar:</string>
   <string name="perks">Fördelar med att direktsända med sökordet</string>
-  <string name="perk1">Få en glödande mikrofon-ikon på din Lichess-profil.</string>
+  <string name="perk1">Få en glödande mikrofon-ikon på din Lishogi-profil.</string>
   <string name="perk2">Flyttas upp till toppen av listan på videokanaler.</string>
-  <string name="perk3">Avisera dina Lichess-följare.</string>
+  <string name="perk3">Avisera dina Lishogi-följare.</string>
   <string name="perk4">Visa din videosändnling i dina partier, turneringar och studier.</string>
+  <string name="youHaveBeenSelectedFrontpage">You have been selected for frontpage featuring!</string>
+  <string name="noteThatOnlyLimited">Note that we can only show a limited number of streams on the homepage, </string>
+  <string name="soYoursMayNotAlwaysAppear">so yours may not always appear.</string>
   <string name="approved">Din videokanal har godkänts.</string>
   <string name="pendingReview">Din videokanal granskas av moderatorer.</string>
   <string name="pleaseFillIn">Vänligen fyll i din kanalinformation och ladda upp en bild.</string>
-  <string name="submitForReview">Skicka in för granskning</string>
-  <string name="streamerLanguageSettings">Lichess-streamersidan är inriktad mot målgruppen med det språket som din streaming-plattform visar. Välj korrekt standardspråk för dina schackstreams i den appen eller tjänsten du använder för dina sändningar.</string>
-  <string name="connect">Koppla</string>
-  <string name="streamerName">Ditt sändningsnamn på Lichess</string>
+  <string name="whenReady">När du är redo att lista din Lishogi-kanal, %s</string>
+  <string name="requestReview">begär en moderatorgranskning</string>
+  <string name="twitchUsername">Ditt användarnamn eller din URL på Twitch</string>
+  <string name="optionalOrEmpty">Valfritt. Lämna tomt om ingen</string>
+  <string name="youtubeChannelId">Your YouTube channel ID</string>
+  <string name="streamerName">Ditt sändningsnamn på Lishogi</string>
   <plurals name="keepItShort">
     <item quantity="one">Behåll kort: max %s tecken</item>
     <item quantity="other">Behåll kort: max %s tecken</item>
@@ -41,8 +45,10 @@
   <string name="headline">Rubrik</string>
   <string name="tellUsAboutTheStream">I en mening, berätta om din videokanal</string>
   <string name="longDescription">Lång beskrivning</string>
-  <string name="xStreamerPicture">%s profilbild</string>
-  <string name="changePicture">Ändra/ta bort din bild</string>
-  <string name="uploadPicture">Ladda upp en bild</string>
   <string name="maxSize">Max storlek: %s</string>
+  <string name="installBlocker">Installera en malware-blockerare!</string>
+  <string name="beSafe">Skydda dig mot annonser och trackers
+som översvämmar Twitch och YouTube.
+Lishogi rekommenderar uBlock Origin
+som är fri och öppen källkod.</string>
 </resources>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="private">Прыватны</string>
+  <string name="private">Прыватнае</string>
   <string name="myStudies">Мае навучанні</string>
   <string name="studiesIContributeTo">Навучанні, якія я рэдагую</string>
   <string name="myPublicStudies">Мае публічныя навучанні</string>
@@ -9,13 +9,13 @@
   <string name="whatAreStudies">Што такое навучанні?</string>
   <string name="allStudies">Усе навучанні</string>
   <string name="studiesCreatedByX">Навучанні, створаныя %s</string>
+  <string name="studyByX" comment="By username">A shogi study by %s</string>
   <string name="noneYet">Пакуль нічога няма.</string>
   <string name="hot">Гарачыя</string>
   <string name="dateAddedNewest">Дата дадання (навейшыя)</string>
   <string name="dateAddedOldest">Дата дадання (старэйшыя)</string>
   <string name="recentlyUpdated">Нядаўна абноўленыя</string>
   <string name="mostPopular">Найбольш папулярныя</string>
-  <string name="alphabetical">Па алфавіце</string>
   <string name="addNewChapter">Дадаць новы раздзел</string>
   <plurals name="nbChapters">
     <item quantity="one">%s раздзел</item>
@@ -41,10 +41,11 @@
   <string name="searchByUsername">Шукаць па імені карыстальніка</string>
   <string name="spectator">Глядач</string>
   <string name="contributor">Рэдактар</string>
+  <string name="kick">Выдаліць</string>
   <string name="leaveTheStudy">Пакінуць навучанне</string>
   <string name="youAreNowAContributor">Вы цяпер рэдактар</string>
   <string name="youAreNowASpectator">Вы цяпер глядач</string>
-  <string name="pgnTags">Тэгі PGN</string>
+  <string name="tags">Тэгі</string>
   <string name="like">Упадабаць</string>
   <string name="newTag">Новы тэг</string>
   <string name="commentThisPosition">Каментаваць пазіцыю</string>
@@ -52,20 +53,27 @@
   <string name="annotateWithGlyphs">Дадаць знакавую анатацыю</string>
   <string name="theChapterIsTooShortToBeAnalysed">Раздел занадта кароткі для аналізу.</string>
   <string name="onlyContributorsCanRequestAnalysis">Толькі рэдактары навучання могуць запрасіць камп\'ютарны аналіз.</string>
+  <string name="getAFullComputerAnalysis">Атрымайце поўны серверны кампутарны аналіз галоўнай лініі.</string>
   <string name="makeSureTheChapterIsComplete">Пераканайцеся, што раздзел гатоў. Вы можаце запрасіць аналіз толькі адзін раз.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Усе сінхранізаваныя ўдзельнікі застаюцца на аднолькавай пазіцыі</string>
   <string name="shareChanges">Падзяліцца зменамі з гледачамі та захаваць іх на серверы</string>
   <string name="playing">Гуляецца</string>
-  <string name="showEvalBar">Шкалы ацэнкі</string>
+  <string name="first">На першую</string>
+  <string name="previous">Папярэдняя</string>
   <string name="next">Наступная</string>
+  <string name="last">На апошнюю</string>
   <string name="shareAndExport">Падзяліцца &amp; экспартаваць</string>
   <string name="cloneStudy">Кланаваць</string>
-  <string name="studyPgn">PGN навучання</string>
-  <string name="chapterPgn">PGN раздзелу</string>
-  <string name="copyChapterPgn">Скапіраваць PGN</string>
+  <string name="downloadAllGames">Спампаваць усе гульні</string>
   <string name="downloadGame">Спампаваць гульню</string>
+  <string name="studyKif">Студыя KIF</string>
+  <string name="chapterKif">Раздзел KIF</string>
+  <string name="chapterCsa">Раздзел CSA</string>
   <string name="studyUrl">URL навучання</string>
+  <string name="broadcastUrl">Спасылка на трансляцыю</string>
   <string name="currentChapterUrl">URL бягучага раздзелу</string>
+  <string name="currentGameUrl">Спасылка на бягучую гульню</string>
+  <string name="youCanPasteThisInTheForumToEmbed">Вы можаце ўставіць гэта на форум, каб убудаваць</string>
   <string name="startAtInitialPosition">Пачынаць у пачатковай пазіцыі</string>
   <string name="startAtX">Пачынаць з %s</string>
   <string name="embedInYourWebsite">Убудаваць у свой сайт або блог</string>
@@ -76,13 +84,11 @@
   <string name="studyNotFound">Навучанне не знойдзена</string>
   <string name="editChapter">Рэдагаваць раздзел</string>
   <string name="newChapter">Новы раздзел</string>
-  <string name="importFromChapterX">Імпартаваць з %s</string>
   <string name="orientation">Арыентацыя дошкі</string>
   <string name="analysisMode">Рэжым аналізу</string>
   <string name="pinnedChapterComment">Замацаваны каментар раздзелу</string>
   <string name="saveChapter">Захаваць раздзел</string>
   <string name="clearAnnotations">Ачысціць анатацыі</string>
-  <string name="clearVariations">Ачысціць варыянты</string>
   <string name="deleteChapter">Выдаліць раздзел</string>
   <string name="deleteThisChapter">Выдаліць гэты раздел? Гэта нельга будзе адмяніць!</string>
   <string name="clearAllCommentsInThisChapter">Выдаліць усе каментары, знакавыя анатацыі і намаляваныя фігуры ў гэтым раздзеле?</string>
@@ -97,11 +103,12 @@
   <string name="editor">Рэдактар</string>
   <string name="startFromCustomPosition">Пачынаць з абранай пазіцыі</string>
   <string name="loadAGameByUrl">Загрузіць гульні па URLs</string>
-  <string name="loadAPositionFromFen">Загрузіць пазіцыю з FEN</string>
-  <string name="loadAGameFromPgn">Загрузіць гульні з PGN</string>
+  <string name="loadAPositionFromSfen">Загрузіць пазіцыю з SFEN</string>
   <string name="automatic">Аўтаматычна</string>
   <string name="urlOfTheGame">URL гульняў, адзін на радок</string>
+  <string name="loadAGameFromX">Загружайце гульні з %1$s</string>
   <string name="createChapter">Стварыць раздзел</string>
+  <string name="configureLiveBroadcast">Наладзіць прамую трансляцыю</string>
   <string name="createStudy">Стварыць навучанне</string>
   <string name="editStudy">Рэдактаваць навучанне</string>
   <string name="visibility">Бачнасць</string>
@@ -119,42 +126,46 @@
   <string name="noLetPeopleBrowseFreely">Не: хай людзі вольна праглядаюць пазіцыі</string>
   <string name="pinnedStudyComment">Замацаваць каментар да занятку</string>
   <string name="start">Пачаць</string>
+  <string name="save">Захаваць</string>
   <string name="clearChat">Ачысціць чат</string>
   <string name="deleteTheStudyChatHistory">Выдаліць гісторыю чата навучання цалкам? Гэта нельга будзе адмяніць!</string>
   <string name="deleteStudy">Выдаліць навучанне</string>
-  <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Выдаліць навучанне поўнасцю? Гэта нельга будзе адмяніць! Увядзіце назву навучання каб падцвердзіць: %s</string>
+  <string name="deleteTheEntireStudy">Выдаліць навучанне цалкам? Гэта нельга будзе адмяніць!</string>
   <string name="whereDoYouWantToStudyThat">Дзе вы жадаеце навучацца?</string>
-  <string name="goodMove">Добры ход</string>
-  <string name="brilliantMove">Бліскучы ход</string>
-  <string name="interestingMove">Цікавы ход</string>
-  <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Сумнеўны ход</string>
-  <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Адзіны ход</string>
-  <string name="zugzwang" comment="zugzwang&#10;What zugzwang is: https://lichess.org/practice/intermediate-tactics/zugzwang/9cKgYrHb/ybYJ9gNa&#10;&#10;This specific string is a label that can be applied to a position in a study, to indicate one side is in zugzwang.">Цугцванг</string>
-  <string name="equalPosition">Раўная пазіцыя</string>
-  <string name="unclearPosition" comment="unclearPosition&#10;It is unclear who is winning or losing.">Незразумелая пазіцыя</string>
-  <string name="whiteIsSlightlyBetter">У белых трошкі лепш</string>
-  <string name="blackIsSlightlyBetter">У чорных трошкі лепш</string>
-  <string name="whiteIsBetter">У белых лепш</string>
-  <string name="blackIsBetter">У чорных лепш</string>
-  <string name="whiteIsWinning">Белыя перамагаюць</string>
-  <string name="blackIsWinning">Чорныя перамагаюць</string>
-  <string name="novelty" comment="novelty&#10;&#10;A move in the opening that has not been played before.&#10;https://en.wikipedia.org/wiki/Glossary_of_chess#theoretical_novelty">Новаўвядзенне</string>
-  <string name="development" comment="development&#10;Used in studies - shows that the player made a developing move (e.g. pushing pawns to open their bishops in the opening).">Развіццё</string>
-  <string name="initiative">Ініцыятыва</string>
-  <string name="attack" comment="attack&#10;A label that can be applied to a position in a Lichess study. Noun.">Напад</string>
-  <string name="counterplay" comment="counterplay&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Generally describes a defending player who is under attack, and makes an attacking move elsewhere.">Контргульня</string>
-  <string name="timeTrouble" comment="timeTrouble&#10;A label that can be applied to a position in a Lichess study. Noun. Indicates that a player had little time to think and make this move (clock was running low).">Цэйтнот</string>
-  <string name="withCompensation" comment="withCompensation&#10;&#10;Compensation is the short-term positional advantage a player has in exchange for typically material disadvantage. Short term advantages involve initiative and attack.&#10;https://en.wikipedia.org/wiki/Compensation_(chess)">З кампенсацыяй</string>
-  <string name="withTheIdea" comment="withTheIdea&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Shows that the player was following the theory around an opening, even after the initial opening moves.">З ідэяй</string>
-  <string name="nextChapter">Наступны раздзел</string>
-  <string name="prevChapter">Папярэдні раздзел</string>
-  <string name="studyActions">Дзеянні ў навучанні</string>
-  <string name="topics">Тэмы</string>
-  <string name="myTopics">Мае тэмы</string>
-  <string name="popularTopics">Папулярныя тэмы</string>
-  <string name="manageTopics">Кіраваць тэмамі</string>
-  <string name="back">Назад</string>
-  <string name="playAgain">Гуляць зноў</string>
-  <string name="whatWouldYouPlay">Як бы вы пахадзілі ў гэтай пазіцыі?</string>
-  <string name="youCompletedThisLesson">Віншуем! Вы прайшлі гэты ўрок.</string>
+  <string name="studyTopics">Study topics</string>
+  <string name="topicsDescription">Topics to organize your studies with</string>
+  <string name="myTopics">My topics</string>
+  <string name="popularTopics">Popular topics</string>
+  <string name="manageTopics">Manage topics</string>
+  <string name="startTag" comment="Tags for kif and csa">Пачаць</string>
+  <string name="endTag" comment="Tags for kif and csa">Скончыць</string>
+  <string name="siteTag" comment="Tags for kif and csa">Site</string>
+  <string name="eventTag" comment="Tags for kif and csa">Падзея</string>
+  <string name="timeControlTag" comment="Tags for kif and csa">Абмежаванне часу</string>
+  <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Elo</string>
+  <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s title</string>
+  <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s team</string>
+  <string name="openingTag" comment="Tags for kif and csa">Opening</string>
+  <string name="resultTag" comment="Tags for kif and csa">Вынік</string>
+  <string name="problemNameTag" comment="Tags for kif and csa">Problem name</string>
+  <string name="problemIdTag" comment="Tags for kif and csa">Problem Id</string>
+  <string name="dateOfPublicationTag" comment="Tags for kif and csa">Date of publication</string>
+  <string name="composerTag" comment="Tags for kif and csa">Composer</string>
+  <string name="publicationTag" comment="Tags for kif and csa">Publication</string>
+  <string name="collectionTag" comment="Tags for kif and csa">Калекцыя</string>
+  <string name="lengthTag" comment="Tags for kif and csa">Length</string>
+  <string name="prizeTag" comment="Tags for kif and csa">Prize</string>
+  <string name="initHelp" comment="Interactive study lesson">Help the player find the initial move, with a comment.</string>
+  <string name="introGamebook" comment="Interactive study lesson">Introduce the gamebook with a comment</string>
+  <string name="putFirstMove" comment="Interactive study lesson">Put the opponent\'s first move on the board.</string>
+  <string name="explainMove" comment="Interactive study lesson">Explain the opponent move, and help the player find the next move, with a comment.</string>
+  <string name="reflectOnMove" comment="Interactive study lesson">You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.</string>
+  <string name="variationMoves" comment="Interactive study lesson">Add variation moves to explain why specific other moves are wrong.</string>
+  <string name="explainWrongMove" comment="Interactive study lesson">Explain why this move is wrong in a comment</string>
+  <string name="orPromote" comment="Interactive study lesson">Or promote it as the mainline if it is the right move.</string>
+  <string name="otherMove" comment="Interactive study lesson">When any other wrong move is played:</string>
+  <string name="explainAllWrong" comment="Interactive study lesson">Explain why all other moves are wrong</string>
+  <string name="hintOnDemand" comment="Interactive study lesson">Optional, on-demand hint for the player:</string>
+  <string name="playerTip" comment="Interactive study lesson">Give the player a tip so they can find the right move</string>
+  <string name="playQuestion" comment="Interactive study lesson">What would you play in this position?</string>
 </resources>

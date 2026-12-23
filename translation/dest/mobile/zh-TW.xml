@@ -1,39 +1,70 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">是否同意和棋？</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">關於</string>
   <string name="account" comment="The account screen title.">帳號</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">帳號設定</string>
   <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">這些設定將應用於您帳號下的所有裝置。</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">加入學習</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">所有棋局</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">允許悔棋和提示</string>
-  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">應用程式紀錄</string>
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">黑色主題</string>
+  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">應用程式紀錄</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">您確定嗎？</string>
-  <string name="areYouSureDownloadNnue" comment="Confirmation dialog before downloading the Stockfish NNUE file. %s is the download size, e.g. '40MB'.">您確定要下載 NNUE檔案（%s）嗎？</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">盲棋</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">國王紅色亮光（最後一步與將軍）</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">橫向模式下的棋盤位置</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">棋盤設定</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">回復預設顏色設定</string>
+  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">棋盤設定</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">計算著法中...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">可以在遊戲中用棋盤選單中關閉此功能</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">取消重賽請求</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">取消悔棋請求</string>
   <string name="challengeCreated" comment="Shown as a bottom banner when another player has been challenged.">挑戰已建立：對戰開始時您將收到通知。\n您可以在首頁分頁中查看。</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">請向我發送休閒對弈。</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">我目前不接受對弈</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">我現在不接受對弈，請晚點再詢問</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">我不接受機器人的對弈。</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">我目前只接受機器人的對弈。</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">請向我發送積分對弈。</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">我不接受變體對弈。</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">我不接受這個挑戰的時間控制。</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">這個時間控制對我來說太快了，請用慢一點的遊戲再次挑戰。</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">這個時間控制對我來說太慢了，請用快一點的遊戲再次挑戰。</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">我現在不想玩這個變體。</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">挑戰 %s</string>
   <string name="chapterName" comment="Label of the text field to name a new study chapter.">章節名稱</string>
-  <string name="chessEngine" comment="Chess engine settings screen title.">象棋引擎</string>
   <string name="chooseCustomBackground" comment="Theme settings entry that opens the custom background picker.">選擇背景</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">清除</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">驗證碼</string>
+  <string name="closeYourAccount" comment="Link in the text: Would you like to close your account instead?">關閉您的帳戶</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">隱藏變體</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">未啟用電腦分析</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">尋找格子</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">說出格子的名字</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">30秒內配對越多正確的格子越好！</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">已複製。</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">複製到剪貼簿</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">清除已儲存移動</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">長期對局更新訊息</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">自訂</string>
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">提示：您可以將更多小工具新增至主畫面，或移除不需要的小工具！</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">關閉</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">危險區</string>
+  <string name="deleteAccountConfirmText" comment="Checkbox of the form that deletes the account.">我已了解刪除帳戶無法復原</string>
+  <string name="deleteAccountWarning" comment="Text of the form that deletes the account.">您的帳戶將從 Lishogi 中移除，且無法復原。</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">刪除您的帳戶</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">精簡</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">詳細</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">下載含有棋子走動方向的棋局</string>
+  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament.">下載棋局</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">下載純文字</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">你要接受挑戰嗎？</string>
-  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament as a PGN.">下載棋局</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">問題反饋</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">和棋率</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">啟用</string>
+  <string name="engineSettings" comment="Title of a section of the analysis settings.">引擎設定</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">問題反饋</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">篩選條件</string>
-  <string name="flipClock" comment="Tooltip of the button that flips the chess clock orientation.">翻轉計時器</string>
+  <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">翻轉計時器</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">保存棋局為 GIF</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">你好，%s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">你好</string>
   <string name="goodEvening" comment="A greeting that is shown on the app's home page, e.g. 'Good evening, GM Magnus' (%s is substituted with the user's name). This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">晚安，%s</string>
@@ -41,54 +72,60 @@
   <string name="goodMoveButThereIsBetter" comment="Verdict shown in the offline computer game when the player's move is good but not the best move available.">好著，但有更好的選擇</string>
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">您好</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">首頁</string>
-  <string name="ifAccountMatchesCodeSent" comment="Shown after requesting an email login code. %1$s is the email address, %2$s is the code length.">如果帳號與 %1$s 相符，系统已發送了 %2$s 位驗證碼至該電子信箱。請檢查您的收件箱並在下方輸入該驗證碼。</string>
-  <string name="invalidOrExpiredLoginCode" comment="Error shown when an email login code is wrong or expired.">驗證碼無效或已過期。</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">棋譜集中顯示</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">已啟用兒童模式</string>
+  <string name="less" comment="Button that shows fewer lines.">收起</string>
+  <string name="loadPosition" comment="Button of the board editor.">載入佈局</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">您的帳號已被管理並且無法關閉。</string>
   <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">在手指鬆開時移動該棋子</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">您必須登入才能查看此頁面。</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="other">%s 位好友在線</item>
+  </plurals>
   <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">離線謎題</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">開始新局</string>
+  <string name="nextChapter" comment="Button of a study.">下一章</string>
   <string name="nextMistake" comment="Bottom bar button in the retro (mistake finder) analysis mode.">下一個錯著</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">沒有任何搜尋結果</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">您尚未追蹤任何使用者。</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">目前這裡沒有什麼好看的。</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">確認</string>
-  <string name="openingExplorerNotAvailableOffline" comment="Shown in the opening explorer when the device is offline.">開局瀏覽器無法在離線狀態下使用。</string>
-  <string name="orImportPgnFile" comment="Button text to import a PGN file from the device">或匯入 PGN 檔案</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">進行中</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">僅目前對話</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">或是讓對手掃描這個 QR code</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">實體對弈</string>
   <string name="pasteFromClipboard" comment="Tooltip of the paste button in study chapter creation.">從剪貼簿貼上</string>
-  <string name="perfShortAntichess" comment="Short label for the Antichess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">棄子棋</string>
-  <string name="perfShortAtomic" comment="Short label for the Atomic performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">原子棋</string>
-  <string name="perfShortBlitz" comment="Short label for the Blitz chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">超快棋</string>
-  <string name="perfShortBullet" comment="Short label for the Bullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">子彈棋</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Chess 960</string>
-  <string name="perfShortClassical" comment="Short label for the Classical chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">慢棋</string>
-  <string name="perfShortCorrespondence" comment="Short label for the Correspondence chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">通訊棋。</string>
-  <string name="perfShortCrazyhouse" comment="Short label for the Crazyhouse performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Crazy</string>
-  <string name="perfShortFromPosition" comment="Short label for the From Position chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">自訂局面。</string>
-  <string name="perfShortHorde" comment="Short label for the Horde performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">部落棋</string>
-  <string name="perfShortKingOfTheHill" comment="Short label for the King of the Hill performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">山丘之王</string>
+  <string name="perfShortCorrespondence" comment="Short label for the Correspondence performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">通訊棋。</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">謎題</string>
-  <string name="perfShortRacingKings" comment="Short label for the Racing Kings performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">競速棋</string>
-  <string name="perfShortRapid" comment="Short label for the Rapid chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">快棋</string>
-  <string name="perfShortThreeCheck" comment="Short label for the Three-check performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">三次將軍</string>
-  <string name="perfShortUltraBullet" comment="Short label for the UltraBullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">超子彈棋</string>
-  <string name="pgnCopied" comment="Snackbar shown after copying a PGN line to the clipboard.">已複製 PGN。</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">名稱包含「%s」的玩家</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">靠左</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">靠右</string>
   <string name="practiceMode" comment="Offline computer game setting that enables practice mode.">練習模式</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">放大被拖曳的棋子</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">上一頁</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">投票為壞謎題！</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="other">%s 已遊玩</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="other">%s 重玩</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">沒有什麼可展示的，先去玩一些謎題吧！</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">謎題</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">是否中斷？</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">無內容可顯示，請更改篩選條件</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">無內容可顯示。請遊玩幾場 Puzzle Storm 。</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">在 3 分鐘內盡可能解開最多的謎題。</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">從您偏好的開局開始挑戰謎題，或選擇特定主題。</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">謎題</string>
-  <string name="rateThisApp" comment="Settings screen entry that opens the app store listing.">為此應用程式評分</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">無內容可顯示。請遊玩幾場 Tsume Storm 。</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">在 3 分鐘內盡可能解開最多的謎題。</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">投票為好謎題！</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">快速配對</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">最近的棋局</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">搜尋紀錄</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">移除書籤</string>
-  <string name="selectAStudy" comment="Screen title when choosing a study to add a PGN to.">選擇研究</string>
-  <string name="sendMeACode" comment="Button that requests an email login code on the email sign in screen.">發送驗證碼</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">認輸</string>
+  <string name="resume" comment="Button of the shogi clock.">繼續</string>
+  <string name="searchTime" comment="Engine setting: how long it looks at a position.">搜尋時間</string>
+  <string name="searchTimeDescription" comment="Explains the search time of the engine.">設定評估新局面的時間</string>
+  <string name="selectAStudy" comment="Screen title when choosing a study to add a game to.">選擇研究</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">伺服器分析</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">棋鐘位置</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">預設集</string>
@@ -98,7 +135,6 @@
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">首頁配置</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">沉浸模式</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">對弈時隱藏系統介面。若您會被螢幕邊緣的系統導覽手勢干擾，請使用此功能。將會應用到遊戲和謎題界面中。</string>
-  <string name="settingsMaterialDifferenceCapturedPieces" comment="A value of the material difference settings choice (to show all captured pieces instead of material difference).">吃子</string>
   <string name="settingsPickAnImage" comment="Displayed in theme background choice screen, to allow user to pick an image from the image library as app custom background.">選擇圖片</string>
   <string name="settingsPickAnImageBlur" comment="Displayed in theme background choice screen, to blur the chosen image.">模糊圖片</string>
   <string name="settingsPickAnImageHelp" comment="Displayed in theme background choice screen, to help user pick an image.">自訂背景僅在深色模式下運作，建議使用深色圖片。</string>
@@ -113,20 +149,67 @@
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">震動回饋</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">啟用後，移動棋子或吃子時裝置會短暫震動。</string>
   <string name="share" comment="Generic label of a button or menu action that shares something (a game, a position, a link...).">分享</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">分享 PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">分享對局網址</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">以 FEN 分享棋局位置</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">分享這個謎題</string>
   <string name="showComments" comment="Shown in the analysis screen.">顯示留言</string>
+  <string name="showPassword" comment="Label of the button of a password field.">顯示密碼</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">顯示結果</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">顯示變體箭頭</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">發生了一些問題。</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">開始於</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">停止顯示威脅</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">本月</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">本星期</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">恭喜！您完成了這個課程。</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">系統顏色</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">悔棋</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">佈景主題</string>
+  <string name="threads" comment="Engine setting: number of threads.">執行緒</string>
+  <string name="threadsDescription" comment="Explains the number of threads of the engine.">更多執行緒會消耗更多電量，藉此提升分析能力</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="other">%s天後</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="other">%s小時後</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="other">%s分後</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="other">%s個月後</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="other">%s秒後</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="other">%s週後</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="other">%s天前</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="other">%s小時前</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="other">%s分鐘前</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="other">還剩 %s 分鐘</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="other">%s個月前</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="other">%s週前</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">正在進行</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">顯示圖形標註</string>
   <string name="tournamentCompleted" comment="Title of a tab in the tournament screen, showing tournaments that are already completed. Translation should be short ideally one word" maxLength="10">已結束</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">競技場錦標賽常見問題</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">跳轉至我的頁面</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">此版本不支援變體 %s。</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">查看對局</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">正在等待對手加入...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">觀戰</string>
+  <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">看到您要離開，我們十分難過。</string>
 </resources>

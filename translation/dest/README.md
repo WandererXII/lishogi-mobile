@@ -1,7 +1,9 @@
-# IMPORTANT - Do not modify these files!
+# IMPORTANT - Do not modify the translations of the site
 
-They are generated, and will be overwritten.
+Only the files in `mobile` belong to this repository. All the others are copied from
+[lishogi](https://github.com/WandererXII/lishogi/tree/master/translation/dest), and will be
+overwritten.
 
-### Instead, [use Crowdin to contribute to lichess translations](https://crowdin.com/project/lichess).
+To improve them, [use Crowdin](https://crowdin.com/project/lishogi).
 
 Thank you!

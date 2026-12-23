@@ -1,24 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="coordinates">Coordenadas</string>
-  <string name="coordinateTraining">Treino de coordenadas</string>
-  <string name="averageScoreAsWhiteX">Pontuação média com as brancas: %s</string>
-  <string name="averageScoreAsBlackX">Pontuação média com as pretas: %s</string>
-  <string name="knowingTheChessBoard">Saber as coordenadas do tabuleiro é uma habilidade muito importante no xadrez:</string>
-  <string name="mostChessCourses">A maioria dos cursos e exercícios usam extensamente a notação algébrica.</string>
-  <string name="talkToYourChessFriends">Torna-se mais fácil falar de xadrez com os teus amigos, já que ambos entendem o \"idioma do xadrez\".</string>
-  <string name="youCanAnalyseAGameMoreEffectively">Podes analisar um jogo com maior eficiência se conseguires reconhecer as coordenadas rapidamente.</string>
-  <string name="aCoordinateAppears">Aparece uma coordenada no tabuleiro e deve clicar no quadrado correspondente.</string>
-  <string name="aSquareIsHighlightedExplanation">É destacado um quadrado no tabuleiro e deve introduzir a sua coordenada (ex: \"e4\").</string>
-  <string name="youHaveThirtySeconds">Tem 30 segundos para mapear corretamente o máximo de quadrados possível!</string>
-  <string name="goAsLongAsYouWant">Pode continuar enquanto quiser, não há limite de tempo!</string>
-  <string name="showCoordinates">Mostrar coordenadas</string>
-  <string name="showCoordsOnAllSquares">Coordenadas em cada quadrado</string>
-  <string name="showPieces">Mostrar as peças</string>
-  <string name="startTraining">Começar o treino</string>
-  <string name="findSquare">Encontrar quadrado</string>
-  <string name="nameSquare">Designar quadrado</string>
-  <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Pratica só algumas linhas &amp; colunas</string>
-  <string name="enterTheCoordinate">Digite a coordenada</string>
-  <string name="pressEnterToStart">Pressione %s para começar</string>
+	<string name="coordinates">Coordenadas</string>
+	<string name="coordinateTraining">Treino de coordenadas</string>
+	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Pontuação média com as %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Knowing the shogiboard coordinates is a very important shogi skill:</string>
+	<string name="mostShogiCourses">All shogi courses and exercises use some kind of a shogi notation. You can pick between the Japanese one and the western one.</string>
+	<string name="talkToYourShogiFriends">It makes it easier to talk to your shogi friends, since you both understand the \'language of shogi\'.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Podes analisar um jogo com maior eficiência se conseguires reconhecer as coordenadas rapidamente.</string>
+	<string name="aSquareNameAppears">O nome da casa aparece no tabuleiro e tens de clicar na casa correspondente. Tenta reconhecer o maior número de casas em 30 segundos!</string>
+	<string name="startTraining">Começar o treino</string>
 </resources>

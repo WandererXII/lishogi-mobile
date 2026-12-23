@@ -1,22 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="coordinates">Koordináták</string>
-  <string name="coordinateTraining">Koordináta gyakorló</string>
-  <string name="averageScoreAsWhiteX">Átlagos pontszám világosként: %s</string>
-  <string name="averageScoreAsBlackX">Átlagos pontszám sötétként: %s</string>
-  <string name="knowingTheChessBoard">A sakktábla koordinátáinak ismerete nagyon fontos sakk készség:</string>
-  <string name="mostChessCourses">A sakk tanfolyamok és feladványok többnyire az algebrai jelölési rendszert alkalmazzák.</string>
-  <string name="talkToYourChessFriends">Könnyebbé teszi a sakk társalgást a barátokkal, ha mindketten beszélik a \"sakk nyelvét\".</string>
-  <string name="youCanAnalyseAGameMoreEffectively">A játszmák hatékonyabban elemezhetőek, ha nem kell keresgetni a mezőket.</string>
-  <string name="aCoordinateAppears">Kattints arra a mezőre, amelynek a koordinátáját látod.</string>
-  <string name="aSquareIsHighlightedExplanation">Egy mező ki lesz jelölve a táblán és neked kell beírni a koordinátáit (pl. \"e4\").</string>
-  <string name="youHaveThirtySeconds">30 másodperced van helyesen megnevezni annyi mezőt amennyit csak tudsz!</string>
-  <string name="goAsLongAsYouWant">Folytasd csak amíg szeretnéd, nincs időkorlát!</string>
-  <string name="showCoordinates">Koordináták megjelenítése</string>
-  <string name="showCoordsOnAllSquares">Koordináták minden mezőn</string>
-  <string name="showPieces">Figurák megjelenítése</string>
-  <string name="startTraining">Gyakorlás kezdése</string>
-  <string name="findSquare">Találd meg a mezőt</string>
-  <string name="nameSquare">Nevezd meg a mezőt</string>
-  <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Gyakorolj csak pár oszloppal &amp; sorral</string>
+	<string name="coordinates">Koordináták</string>
+	<string name="coordinateTraining">Koordináta gyakorló</string>
+	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Átlagos pontszám %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Knowing the shogiboard coordinates is a very important shogi skill:</string>
+	<string name="mostShogiCourses">All shogi courses and exercises use some kind of a shogi notation. You can pick between the Japanese one and the western one.</string>
+	<string name="talkToYourShogiFriends">It makes it easier to talk to your shogi friends, since you both understand the \'language of shogi\'.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">A játszmák hatékonyabban elemezhetőek, ha nem kell keresgetni a mezőket.</string>
+	<string name="aSquareNameAppears">Mindig arra a mezőre kell kattintani, amelyiknek a neve megjelenik a tábla előtt. A cél, minél több találat elérése 30 másodperc alatt.</string>
+	<string name="startTraining">Gyakorlás kezdése</string>
 </resources>

@@ -1,45 +1,72 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">Δέχεσαι ισοπαλία;</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">Σχετικά με</string>
   <string name="account" comment="The account screen title.">Λογαριασμός</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Ρυθμίσεις</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Αυτές οι ρυθμίσεις αποθηκεύονται στον λογαριασμό σας στο Lichess και θα ισχύουν σε όλες τις συσκευές σας.</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Αυτές οι ρυθμίσεις αποθηκεύονται στον λογαριασμό σας στο Lishogi και θα ισχύουν σε όλες τις συσκευές σας.</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Προσθήκη στη μελέτη</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Όλες οι παρτίδες</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Να επιτρέπονται οι ανακλήσεις κινήσεων και οι υποδείξεις</string>
-  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Αρχεία καταγραφής εφαρμογής</string>
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">Amoled Μαύρο</string>
+  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Αρχεία καταγραφής εφαρμογής</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Είστε σίγουρος/η;</string>
-  <string name="areYouSureDownloadNnue" comment="Confirmation dialog before downloading the Stockfish NNUE file. %s is the download size, e.g. '40MB'.">Είστε βέβαιοι ότι θέλετε να κατεβάσετε το αρχείο NNUE (%s);</string>
-  <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Θέση σκακιέρας στην οριζόντια διάταξη</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">Ρυθμίσεις σκακιέρας</string>
-  <string name="bronsteinDelay" comment="Name of the Bronstein delay chess clock time control type.">Καθυστέρηση Μπρονστάιν</string>
+  <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Εικόνα φόντου</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">Τυφλό</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Επαναφορά χρωμάτων στα προκαθορισμένα</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Υπολογισμός κινήσεων...</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Ακύρωση πρότασης ρεβάνς</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Ακύρωση προσφοράς ανάκλησης κίνησης</string>
   <string name="challengeCreated" comment="Shown as a bottom banner when another player has been challenged.">Η πρόσκληση δημιουργήθηκε: Θα ειδοποιηθείτε μόλις ξεκινήσει η παρτίδα.\nΜπορείτε να έχετε πρόσβαση από την αρχική καρτέλα.</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Στείλτε μου μία φιλική και όχι βαθμολογημένη πρόκληση.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">Δε δέχομαι προκλήσεις αυτή τη στιγμή.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">Δεν είμαι διαθέσιμος αυτήν τη στιγμή, ρωτήστε με ξανά αργότερα.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">Δε δέχομαι προκλήσεις από bots.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">Δέχομαι προκλήσεις μόνο από bots.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Στείλτε μου μία βαθμολογημένη και όχι φιλική πρόκληση.</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">Δε δέχομαι προκλήσεις με παραλλαγές αυτή τη στιγμή.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">Δε δέχομαι προκλήσεις με αυτόν τον χρόνο σκέψης.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">Αυτός ο χρόνος είναι πολύ γρήγορος για μένα, προκαλέστε με ξανά με έναν πιο αργό.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">Αυτός ο χρόνος είναι πολύ αργός για μένα, προκαλέστε με ξανά με έναν πιο γρήγορο.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">Δε θέλω να παίξω αυτήν την παραλλαγή.</string>
   <string name="challengeFromPosition" comment="Menu action in the board editor to challenge a friend from the edited position.">Πρόκληση από τη θέση</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">Προκαλέστε τον χρήστη %s</string>
   <string name="chapterName" comment="Label of the text field to name a new study chapter.">Όνομα κεφαλαίου</string>
-  <string name="chessEngine" comment="Chess engine settings screen title.">Σκακιστική Μηχανή</string>
   <string name="chooseCustomBackground" comment="Theme settings entry that opens the custom background picker.">Επιλέξτε ένα δικός σας φόντο</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Εκκαθάριση</string>
-  <string name="codeExpiresMessage" comment="Shown below the login code field in the email sign in flow.">Ο κωδικός λήγει μετά από 5 λεπτά και μπορεί να χρησιμοποιηθεί μόνο μία φορά.</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">Κωδικός</string>
-  <string name="codeLengthMessage" comment="Validation error when the entered login code has the wrong length. %s is the expected length, e.g. 6.">Ο κωδικός πρέπει να έχει %s χαρακτήρες.</string>
+  <string name="closeAccountForeverLabel" comment="Checkbox of the form that closes the account.">Οριστικό κλείσιμο: δεν είναι δυνατή η επαναφορά</string>
+  <string name="closeAccountForeverWarning" comment="Explains the checkbox that closes the account forever.">Αποτρέπει την επανενεργοποίηση του λογαριασμού σας. Ακόμα και οι διαχειριστές δεν θα μπορούν να επανενεργοποιήσουν τον λογαριασμό σας, αν το ζητήσετε αργότερα.</string>
+  <string name="closeYourAccount" comment="Link in the text: Would you like to close your account instead?">κλείσετε τον λογαριασμό σας</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Σύμπτυξη βαριάντων</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Η ανάλυση υπολογιστή απενεργοποιήθηκε</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Εύρεση τετραγώνου</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Ονομασία τετραγώνου</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Έχετε 30 δευτερόλεπτα για να αντιστοιχίσετε σωστά όσο το δυνατόν περισσότερα τετράγωνα μπορείτε!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Αντιγράφηκε.</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">Αντιγραφή στο πρόχειρο</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Εκκαθάριση αποθηκευμένης κίνησης</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Ενημερώσεις σε παρτίδες δι\' αλληλογραφίας</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">Προσαρμογή</string>
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">Συμβουλή: Μπορείτε να προσθέσετε περισσότερα εργαλεία στην αρχική οθόνη ή να αφαιρέσετε αυτά που δε χρειάζεστε!</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">Απόκρυψη</string>
-  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Θέλετε να διαγράψετε όλα τα αρχεία καταγραφής;</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">Ζώνη Κινδύνου</string>
+  <string name="deleteAccountConfirmText" comment="Checkbox of the form that deletes the account.">Κατανοώ ότι δεν γίνεται να ανακτηθούν λογαριασμοί που έχουν διαγραφεί</string>
+  <string name="deleteAccountWarning" comment="Text of the form that deletes the account.">Μόλις διαγράψετε τον λογαριασμό σας, θα αφαιρεθεί από το Lishogi. Ακόμα και οι διαχειριστές μας δεν θα μπορούν να τον επαναφέρουν.</string>
+  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Θέλετε να διαγράψετε όλα τα αρχεία καταγραφής;</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">Διαγράψτε τον λογαριασμό σας</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">Συμπαγής</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">Λεπτομερής</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Λήψη με υποσημειώσεις</string>
+  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament.">Λήψη των παρτίδων σου</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Λήψη ακατέργαστο</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">Αποδέχεστε την πρόκληση;</string>
-  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament as a PGN.">Λήψη των παρτίδων σου</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">Πείτε μας τη γνώμη σας</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Ποσοστό ισοπαλιών</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Ενεργοποίηση</string>
+  <string name="engineSettings" comment="Title of a section of the analysis settings.">Ρυθμίσεις μηχανής</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Πείτε μας τη γνώμη σας</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Φίλτρα</string>
-  <string name="flipClock" comment="Tooltip of the button that flips the chess clock orientation.">Αναστροφή ρολογιού</string>
+  <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Αναστροφή ρολογιού</string>
   <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Αναποδογύρισμα κομματιών και πληροφοριών του αντιπάλου μετά από κάθε κίνηση</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Αποθήκευση ως GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Λάβετε σχόλια για τις κινήσεις σας</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Καλημέρα, %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Καλημέρα</string>
@@ -49,57 +76,67 @@
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">Καλωσορίσατε</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Αρχική</string>
   <string name="httpLogs" comment="Settings entry and screen title showing the network request logs stored on the device.">Αρχεία καταγραφής δικτύου</string>
-  <string name="ifAccountMatchesCodeSent" comment="Shown after requesting an email login code. %1$s is the email address, %2$s is the code length.">Αν ένας λογαριασμός αντιστοιχεί σε %1$s, στάλθηκε κωδικός χαρακτήρων %2$s. Ελέγξτε τα εισερχόμενά σας και εισαγάγετε τον κωδικό παρακάτω.</string>
-  <string name="invalidOrExpiredLoginCode" comment="Error shown when an email login code is wrong or expired.">Αυτός ο κωδικός δεν είναι έγκυρος ή έχει λήξει.</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Ενσωματωμένη σημειογραφία</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Η λειτουργία για παιδιά είναι ενεργοποιημένη.</string>
+  <string name="less" comment="Button that shows fewer lines.">Λιγότερα</string>
+  <string name="loadPosition" comment="Button of the board editor.">Φορτώστε θέση</string>
   <string name="localDatabaseSize" comment="Settings screen entry showing the size of the local database.">Μέγεθος τοπικής βάσης δεδομένων</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Ο λογαριασμός σας βρίσκεται υπό διαχείριση και δεν μπορεί να κλείσει.</string>
   <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">Κίνηση στο άφημα του ποντίκι</string>
   <string name="moveOnReleaseSubtitle" comment="Explanation of the 'Move on release' board setting.">Όταν μετακινείτε ένα κομμάτι πατώντας, η κίνηση γίνεται όταν σηκώνετε το δάχτυλό σας, επιτρέποντάς σας να σύρετε για να αλλάξετε το τετράγωνο προορισμού.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">Πρέπει να συνδεθείτε για να δείτε αυτή τη σελίδα.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s φίλος/η συνδεδεμένος/η</item>
+    <item quantity="other">%s Φίλοι συνδεδεμένοι</item>
+  </plurals>
   <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">Γρίφοι εκτός σύνδεσης</string>
+  <string name="newDirectMessage" comment="Name of a category of notifications in the system settings.">Νέο μήνυμα</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">Νέα παρτίδα</string>
+  <string name="nextChapter" comment="Button of a study.">Επόμενο κεφάλαιο</string>
   <string name="nextMistake" comment="Bottom bar button in the retro (mistake finder) analysis mode.">Επόμενο λάθος</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">Δε βρέθηκαν αποτελέσματα</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">Δεν ακολουθείτε κανέναν χρήστη.</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">Δεν υπάρχει τίποτα εδώ αυτή τη στιγμή.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">ΟΚ</string>
-  <string name="openingExplorerNotAvailableOffline" comment="Shown in the opening explorer when the device is offline.">Ο εξερευνητής ανοιγμάτων δεν είναι διαθέσιμος εκτός σύνδεσης.</string>
-  <string name="orImportPgnFile" comment="Button text to import a PGN file from the device">Ή μεταφορτώστε ένα αρχείο PGN</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Σε εξέλιξη</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Μόνο σε υπάρχουσες συνομιλίες</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Ή ζητήστε από τον αντίπαλό σας να σαρώσει αυτόν τον κωδικό QR</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">Παρτίδα χωρίς σύνδεση</string>
   <string name="pasteFromClipboard" comment="Tooltip of the paste button in study chapter creation.">Επικόλληση από το πρόχειρο</string>
-  <string name="perfShortAntichess" comment="Short label for the Antichess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Φάτο</string>
-  <string name="perfShortAtomic" comment="Short label for the Atomic performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Πυρηνικό</string>
-  <string name="perfShortBlitz" comment="Short label for the Blitz chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Blitz</string>
-  <string name="perfShortBullet" comment="Short label for the Bullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Bullet</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">960</string>
-  <string name="perfShortClassical" comment="Short label for the Classical chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Κλασικό</string>
-  <string name="perfShortCorrespondence" comment="Short label for the Correspondence chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Αλληλογρ.</string>
-  <string name="perfShortCrazyhouse" comment="Short label for the Crazyhouse performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Τρελάδικο</string>
-  <string name="perfShortFromPosition" comment="Short label for the From Position chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Από θέση</string>
-  <string name="perfShortHorde" comment="Short label for the Horde performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Ορδής</string>
-  <string name="perfShortKingOfTheHill" comment="Short label for the King of the Hill performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Βασ. Λόφου</string>
+  <string name="perfShortCorrespondence" comment="Short label for the Correspondence performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Αλληλογρ.</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Γρίφος</string>
-  <string name="perfShortRacingKings" comment="Short label for the Racing Kings performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Αγώνας</string>
-  <string name="perfShortRapid" comment="Short label for the Rapid chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Rapid</string>
-  <string name="perfShortThreeCheck" comment="Short label for the Three-check performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Τριών σαχ</string>
-  <string name="perfShortUltraBullet" comment="Short label for the UltraBullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Ultra</string>
-  <string name="pgnCopied" comment="Snackbar shown after copying a PGN line to the clipboard.">Αντιγραφή PGN.</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">Παίκτες με \"%s\"</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Αριστερά</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Δεξιά</string>
   <string name="practiceMode" comment="Offline computer game setting that enables practice mode.">Λειτουργία εξάσκησης</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Μεγέθυνση του επιλεγμένου κομματιού</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Προηγούμενη</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Δε μου άρεσε το τακτικό</string>
   <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Ανασκόπηση στις παλιές σας προσπάθειες γρίφων.</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s παίχτηκε</item>
+    <item quantity="other">%s παίχτηκαν</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s για επανάληψη</item>
+    <item quantity="other">%s για επανάληψη</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Δεν υπάρχουν δεδομένα για εμφάνιση — δοκιμάστε να λύσετε μερικά τακτικά πρώτα!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Τακτικά</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Θέλετε να τερματίσετε αυτόν τον γύρο;</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Δε βρέθηκαν τακτικά για τις συγκεκριμένες επιλογές φίλτρων, παρακαλώ δοκιμάστε κάποιες άλλες</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">Δεν υπάρχουν στοιχεία. Παίξτε κάποιους γύρους Puzzle Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">Λύστε όσα περισσότερα τακτικά μπορείτε σε 3 λεπτά.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Λύστε τακτικά από τα αγαπημένα σας ανοίγματα, ή επιλέξτε κάποιο θέμα.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Τακτικά</string>
-  <string name="rateThisApp" comment="Settings screen entry that opens the app store listing.">Αξιολογείστε την εφαρμογή</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Δεν υπάρχουν στοιχεία. Παίξτε κάποιους γύρους Tsume Storm.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Λύστε όσα περισσότερα τακτικά μπορείτε σε 3 λεπτά.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Μου άρεσε το τακτικό</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Γρήγορη αντιστοίχιση</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Πρόσφατα παιχνίδια</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Πρόσφατες αναζητήσεις</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Διαγραφή σελιδοδείκτη</string>
-  <string name="selectAStudy" comment="Screen title when choosing a study to add a PGN to.">Επιλογή μελέτης</string>
-  <string name="sendMeACode" comment="Button that requests an email login code on the email sign in screen.">Αποστολή κωδικού</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Παραίτηση</string>
+  <string name="resume" comment="Button of the shogi clock.">Συνέχεια</string>
+  <string name="searchTime" comment="Engine setting: how long it looks at a position.">Χρόνος αναζήτησης</string>
+  <string name="searchTimeDescription" comment="Explains the search time of the engine.">Ορισμός ώρας για την αξιολόγηση νέων θέσεων</string>
+  <string name="selectAStudy" comment="Screen title when choosing a study to add a game to.">Επιλογή μελέτης</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">Ανάλυση στον διακομιστή</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Θέση ρολογιού</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">Πρότυπα</string>
@@ -110,16 +147,13 @@
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Widget αρχικής σελίδες</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Λειτουργία εστίασης</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Απόκρυψη της διεπαφής συστήματος κατά την παρτίδα. Ενεργοποιήστε αυτή τη ρύθμιση αν σας αποπροσανατολίζει η λειτουργία πλοήγησης με κινήσεις του συστήματος στις άκρες της οθόνης. Η ρύθμιση εφαρμόζεται στις οθόνες παρτίδων και τακτικών.</string>
-  <string name="settingsMaterialDifferenceCapturedPieces" comment="A value of the material difference settings choice (to show all captured pieces instead of material difference).">Αιχμαλωτισμένα κομμάτια</string>
   <string name="settingsPickAnImage" comment="Displayed in theme background choice screen, to allow user to pick an image from the image library as app custom background.">Επιλέξτε μια εικόνα</string>
   <string name="settingsPickAnImageBlur" comment="Displayed in theme background choice screen, to blur the chosen image.">Θόλωμα εικόνας</string>
   <string name="settingsPickAnImageHelp" comment="Displayed in theme background choice screen, to help user pick an image.">Η χρήση προσαρμοσμένου υποβάθρου υποστηρίζεται μόνο στη σκουρόχρωμη λειτουργία — για τον λόγο αυτό συνιστάται η επιλογή μιας σκουρόχρωμης εικόνας.</string>
-  <string name="settingsPickAnImageHideBoard" comment="Displayed in theme background choice screen, to hide the board when viewing chosen image.">Απόκρυψη σκακιέρας</string>
-  <string name="settingsPickAnImageShowBoard" comment="Displayed in theme background choice screen, to show the board when viewing chosen image.">Εμφάνιση σκακιέρας</string>
   <string name="settingsPickAnImageSwipeToDisplay" comment="Displayed in theme background choice screen, when viewing colors presets to display other colors backgrounds.">Σύρετε για να δείτε και άλλα χρώματα υποβάθρου</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Και με τους δύο τρόπους</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Αγγίζοντας τα δύο τετράγωνα</string>
-  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lichess account.">Οι προτιμήσεις σας έχουν αποθηκευτεί στο λογαριασμό σας Lichess. Θα συγχρονιστούν σε όλες τις συσκευές σας.</string>
+  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Οι προτιμήσεις σας έχουν αποθηκευτεί στο λογαριασμό σας Lishogi. Θα συγχρονιστούν σε όλες τις συσκευές σας.</string>
   <string name="settingsShapeDrawing" comment="Entry in the settings.">Σχεδίαση σχημάτων</string>
   <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Ζωγραφίστε σχήματα χρησιμοποιώντας δύο δάχτυλα ως εξής: κρατήστε το ένα δάχτυλο σε ένα άδειο τετράγωνο και με το άλλο σχεδιάστε το σχήμα που θέλετε.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Εμφάνιση περιγράμματος</string>
@@ -127,35 +161,86 @@
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Όταν αυτή η ρύθμιση είναι ενεργοποιημένη, η συσκευή σας θα δονείται σύντομα κάθε φορά που κάνετε μια κίνηση.</string>
   <string name="share" comment="Generic label of a button or menu action that shares something (a game, a position, a link...).">Κοινοποίηση</string>
   <string name="shareChallengeUrl" comment="Bottom bar button that shares the open challenge URL.">Κοινοποίηση URL πρόκλησης</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Κοινοποίηση PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Κοινοποίηση URL παρτίδας</string>
-  <string name="shareLocalAnalysisPgn" comment="Menu action that shares the local analysis PGN from the analysis screen.">Μοιραστείτε την τοπική ανάλυση PGN</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">Κοινοποίηση του FEN της θέσης</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">Κοινοποίηση τακτικού</string>
   <string name="showComments" comment="Shown in the analysis screen.">Εμφάνιση σχολίων</string>
   <string name="showEngineLines" comment="Analysis/broadcast/study settings switch that toggles engine lines.">Εμφάνιση γραμμών ανάλυσης</string>
   <string name="showEvaluationGauge" comment="Analysis/broadcast settings switch that toggles the evaluation gauge.">Εμφάνιση μπάρας υπεροχής</string>
+  <string name="showPassword" comment="Label of the button of a password field.">Εμφάνιση κωδικού πρόσβασης</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Εμφάνιση αποτελέσματος</string>
-  <string name="signInWithBrowser" comment="Sign in option that starts the OAuth browser flow.">Συνδεθείτε με τον φυλλομετρητή</string>
-  <string name="signInWithEmail" comment="Sign in option and screen title for the email login code flow.">Συνδεθείτε με ένα email</string>
-  <string name="simpleDelay" comment="Name of the simple delay chess clock time control type.">Απλή καθυστέρηση</string>
-  <string name="smallBoard" comment="Analysis/broadcast/study settings switch that uses a smaller board.">Μικρή σκακιέρα</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Εμφάνιση βελών για βαριάντες</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Κάτι πήγε στραβά.</string>
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Ταξινόμηση φίλων</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Εκκίνηση σε</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Απόκρυψη ένδειξης απειλής</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">Aυτόν τον μήνα</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">Αυτήν την εβδομάδα</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Συγχαρητήρια! Ολοκληρώσατε αυτό το μάθημα.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Χρώματα συστήματος</string>
-  <string name="tablebaseOffline" comment="Message shown when the endgame tablebase is not available offline.">Η βάση των φινάλε δεν είναι διαθέσιμη εκτός σύνδεσης.</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Ανάκληση κίνησης</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Εμφάνιση</string>
-  <string name="toBeAnnounced" comment="Label for a broadcast calendar section when the broadcast date has not been announced.">Πρόκειται να ανακοινωθούν</string>
+  <string name="threads" comment="Engine setting: number of threads.">Νήματα</string>
+  <string name="threadsDescription" comment="Explains the number of threads of the engine.">Περισσότερα νήματα θα χρησιμοποιήσουν περισσότερη μπαταρία για καλύτερη ανάλυση</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">σε %s ημέρα</item>
+    <item quantity="other">σε %s ημέρες</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">σε %s ώρα</item>
+    <item quantity="other">σε %s ώρες</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">σε %s λεπτό</item>
+    <item quantity="other">σε %s λεπτά</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">σε %s μήνα</item>
+    <item quantity="other">σε %s μήνες</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">σε %s δευτερόλεπτο</item>
+    <item quantity="other">σε %s δευτερόλεπτα</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">σε %s εβδομάδα</item>
+    <item quantity="other">σε %s εβδομάδες</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s μέρα πριν</item>
+    <item quantity="other">%s ημέρες πριν</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s ώρα πριν</item>
+    <item quantity="other">%s ώρες πριν</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s λεπτό πριν</item>
+    <item quantity="other">%s λεπτά πριν</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">απομένει %s λεπτό</item>
+    <item quantity="other">απομένουν %s λεπτά</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s μήνα πριν</item>
+    <item quantity="other">%s μήνες πριν</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s εβδομάδα πριν</item>
+    <item quantity="other">%s εβδομάδες πριν</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">αυτή τη στιγμή</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Εμφάνιση/απόκρυψη σχολίων κινήσεων</string>
   <string name="tooManyLoginAttempts" comment="Error shown when too many email login code requests were made.">Πάρα πολλές προσπάθειες. Δοκιμάστε ξανά αργότερα.</string>
   <string name="tournamentCompleted" comment="Title of a tab in the tournament screen, showing tournaments that are already completed. Translation should be short ideally one word" maxLength="10">Ολοκληρωμένο</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Συχνές ερωτήσεις για τα τουρνουά αρένας</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">Μετάβαση στη σελίδα μου</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Η παραλλαγή %s δεν υποστηρίζεται σε αυτήν την έκδοση.</string>
-  <string name="useSymmetricPieces" comment="Over the board display setting: use the same piece shape for both sides.">Χρήση συμμετρικών κομματιών</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Προβολή παρτίδας</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Προβολή αδειών</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Αναμονή για αντίπαλο...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Δείτε</string>
-  <string name="weWillEmailYouCode" comment="Shown on the email sign in screen before requesting a login code.">Θα σας στείλουμε ένα email με τον κωδικό σύνδεσης.</string>
+  <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Λυπούμαστε που φεύγετε.</string>
+  <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Μήπως προτιμάτε να %s;</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Δεν μπορείτε να προκαλέσετε τον εαυτό σας</string>
 </resources>

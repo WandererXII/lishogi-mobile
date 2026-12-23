@@ -1,240 +1,246 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="learnChess">เรียนรู้หมากรุก</string>
-  <string name="byPlaying">ด้วยการเล่น!</string>
-  <string name="menu">เมนู</string>
-  <string name="progressX">คืบหน้า: %s</string>
-  <string name="resetMyProgress">คืนค่าความคืบหน้าของฉัน</string>
-  <string name="youWillLoseAllYourProgress">คุณจะสูญเสียความคืบหน้าของคุณทั้งหมด!</string>
-  <string name="play">เล่น!</string>
-  <string name="chessPieces">ตัวหมากรุก</string>
-  <string name="theRook">เรือ</string>
-  <string name="itMovesInStraightLines">มันเดินตามแนวตรง</string>
-  <string name="rookIntro">เรือเป็นหมากที่มีประสิทธิภาพสูง คุณพร้อมจะบัญชาการมันรึยัง?</string>
-  <string name="rookGoal">คลิกที่เรือ
+	<string name="learnShogi">Learn shogi</string>
+	<string name="byPlaying">ด้วยการเล่น!</string>
+	<string name="menu">เมนู</string>
+	<string name="progressX">คืบหน้า: %s</string>
+	<string name="resetMyProgress">คืนค่าความคืบหน้าของฉัน</string>
+	<string name="youWillLoseAllYourProgress">คุณจะสูญเสียความคืบหน้าของคุณทั้งหมด!</string>
+	<string name="play">เล่น!</string>
+	<string name="shogiPieces">Shogi pieces</string>
+	<string name="theIntroduction">Introduction</string>
+	<string name="introBasics">Let\'s learn some basics.</string>
+	<string name="introIntro">Your journey begins here.</string>
+	<string name="clickHereAfterYouveChosen">Click here or make a move after you\'ve chosen the piece design you like.</string>
+	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
+	<string name="howToSelectPieceSet">How to select your piece set?</string>
+	<string name="choosePieceDesign">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.
+To do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.</string>
+	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
+	<string name="promotionZone">When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.</string>
+	<string name="senteGoesFirst">In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.</string>
+	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
+	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
+	<string name="theRook">เรือ</string>
+	<string name="itMovesInStraightLines">มันเดินตามแนวตรง</string>
+	<string name="rookIntro">เรือเป็นหมากที่มีประสิทธิภาพสูง คุณพร้อมจะบัญชาการมันรึยัง?</string>
+	<string name="rookGoal">คลิกที่เรือ
 เพื่อนำมันไปสู่ดาว!</string>
-  <string name="grabAllTheStars">คว้าดาวทั้งหมด!</string>
-  <string name="theFewerMoves">ยิ่งคุณใช้การเดินน้อย
+	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
+	<string name="rookPromotion">The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.</string>
+	<string name="rookSummary">The rook can go up, down, left or right as much as it wants.</string>
+	<string name="dragonSummary">It can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
+	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
+	<string name="grabAllTheStars">คว้าดาวทั้งหมด!</string>
+	<string name="theFewerMoves">ยิ่งคุณใช้การเดินน้อย
 คุณยิ่งได้คะแนนเพิ่ม!</string>
-  <string name="useTwoRooks">ใช้เรือสองชิ้น
-เพื่อเร่งให้เร็วขึ้น!</string>
-  <string name="rookComplete">ยินดีด้วย! คุณเข้าใจเกี่ยวกับเรือสำเร็จแล้ว</string>
-  <string name="theBishop">บิชอป</string>
-  <string name="itMovesDiagonally">มันเดินตามแนวทแยง</string>
-  <string name="bishopIntro">ต่อไปเราจะเรียนรู้วิธีซ้อมรบบิชอป!</string>
-  <string name="youNeedBothBishops">บิชอปช่องสีอ่อนหนึ่งชิ้น,
-บิชอปช่องสีเข้มหนึ่งชิ้น,
-คุณต้องการพวกมันทั้งคู่!</string>
-  <string name="bishopComplete">ยินดีด้วย! คุณสามารถบัญชาการบิชอปได้</string>
-  <string name="theQueen">ควีน</string>
-  <string name="queenCombinesRookAndBishop">ควีน = เรือ + บิชอป</string>
-  <string name="queenIntro">เข้าสู่ตัวหมากรุกที่ประสิทธิภาพสูงสุด สมเด็จพระราชินี!</string>
-  <string name="queenComplete">ยินดีด้วย! ควีนไม่มีความลับใดต่อคุณแล้ว</string>
-  <string name="theKing">คิง</string>
-  <string name="theMostImportantPiece">หมากที่สำคัญที่สุด</string>
-  <string name="kingIntro">คุณคือกษัตริย์ ถ้าคุณล้มในการสู้รบ เกมจะพ่ายแพ้</string>
-  <string name="theKingIsSlow">คิงนั้นเชื่องช้า</string>
-  <string name="lastOne">ท้ายสุด!</string>
-  <string name="kingComplete">ตอนนี้คุณสามารถสั่งผู้บัญชาการได้แล้ว!</string>
-  <string name="theKnight">อัศวิน</string>
-  <string name="itMovesInAnLShape">มันจะเดินแนวรูปตัว L</string>
-  <string name="knightIntro">นี่คือความท้าทายสำหรับคุณ อัศวินคือ... ชิ้นส่วนเล่ห์เหลี่ยม</string>
-  <string name="knightsHaveAFancyWay">อัศวินมีวิธีการกระโดดไปรอบๆอย่างแพรวพราว!</string>
-  <string name="knightsCanJumpOverObstacles">อัศวินสามารถกระโดดข้ามอุปสรรค!
+	<string name="rookComplete">ยินดีด้วย! คุณเข้าใจเกี่ยวกับเรือสำเร็จแล้ว</string>
+	<string name="theBishop">บิชอป</string>
+	<string name="itMovesDiagonally">มันเดินตามแนวทแยง</string>
+	<string name="bishopIntro">ต่อไปเราจะเรียนรู้วิธีซ้อมรบบิชอป!</string>
+	<string name="ehThereIsNoPiece">Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.</string>
+	<string name="bishopPromotion">Promoting your bishop will make it stronger, it will turn into a piece called \"the horse\".</string>
+	<string name="bishopSummary">The bishop moves in any diagonal direction.</string>
+	<string name="horseSummary">The promoted bishop moves also diagonally, but it can also go one square up, down, left or right as well.</string>
+	<string name="bishopComplete">ยินดีด้วย! คุณสามารถบัญชาการบิชอปได้</string>
+	<string name="theKing">คิง</string>
+	<string name="theMostImportantPiece">หมากที่สำคัญที่สุด</string>
+	<string name="kingIntro">คุณคือกษัตริย์ ถ้าคุณล้มในการสู้รบ เกมจะพ่ายแพ้</string>
+	<string name="theKingIsSlow">คิงนั้นเชื่องช้า</string>
+	<string name="kingSummary">King can move in any direction, but only by one sqaure.</string>
+	<string name="kingComplete">ตอนนี้คุณสามารถสั่งผู้บัญชาการได้แล้ว!</string>
+	<string name="theKnight">อัศวิน</string>
+	<string name="itMovesInAnLShape">มันจะเดินแนวรูปตัว L</string>
+	<string name="knightIntro">นี่คือความท้าทายสำหรับคุณ อัศวินคือ... ชิ้นส่วนเล่ห์เหลี่ยม</string>
+	<string name="knightsHaveAFancyWay">อัศวินมีวิธีการกระโดดไปรอบๆอย่างแพรวพราว!</string>
+	<string name="knightsCanJumpOverObstacles">อัศวินสามารถกระโดดข้ามอุปสรรค!
 หลบหนีและพิชิตดวงดาว!</string>
-  <string name="knightComplete">ยินดีด้วย! คุณได้เรียนรู้อัศวินแล้ว</string>
-  <string name="thePawn">เบี้ย</string>
-  <string name="itMovesForwardOnly">มันเดินไปข้างหน้าเท่านั้น</string>
-  <string name="pawnIntro">เบี้ยอ่อนแอ แต่พวกมันบรรจุศักยภาพไว้มาก</string>
-  <string name="pawnsMoveOneSquareOnly">เบี้ยเดินหนึ่งช่องเท่านั้น
+	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
+	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
+	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
+	<string name="knightComplete">ยินดีด้วย! คุณได้เรียนรู้อัศวินแล้ว</string>
+	<string name="thePawn">เบี้ย</string>
+	<string name="itMovesForwardOnly">มันเดินไปข้างหน้าเท่านั้น</string>
+	<string name="pawnIntro">เบี้ยอ่อนแอ แต่พวกมันบรรจุศักยภาพไว้มาก</string>
+	<string name="pawnsMoveOneSquareOnly">เบี้ยเดินหนึ่งช่องเท่านั้น
 แต่เมื่อพวกมันเดินไปถึงอีกด้านของกระดาน พวกมันจะกลายเป็นชิ้นที่แข็งแกร่งขึ้น!</string>
-  <string name="mostOfTheTimePromotingToAQueenIsBest">โดยส่วนมากการเลื่อนขั้นเป็นควีนจะถือว่าดีที่สุด
-แต่บางครั้งอัศวินก็สามารถมาได้ตามสะดวก!</string>
-  <string name="pawnsMoveForward">เบี้ยเดินไปหน้า
-แต่จับกินตามแนวทแยง!</string>
-  <string name="captureThenPromote">จับกิน, แล้วเลื่อนขั้น!</string>
-  <string name="useAllThePawns">ใช้เบี้ยทั้งหมด!
-ไม่จำเป็นต้องเลื่อนขั้น</string>
-  <string name="aPawnOnTheSecondRank">เบี้ยในแรงค์ที่สองสามารถเดิน 2 ช่องได้ในครั้งเดียว!</string>
-  <string name="grabAllTheStarsNoNeedToPromote">คว้าดาวทั้งหมด!
-ไม่จำเป็นต้องเลื่อนขั้น</string>
-  <string name="pawnComplete">ยินดีด้วย! เบี้ยไม่มีความลับใดต่อคุณแล้ว</string>
-  <string name="pawnPromotion">การเลื่อนขั้นเบี้ย</string>
-  <string name="yourPawnReachedTheEndOfTheBoard">เบี้ยของคุณไปถึงจุดสิ้นสุดของกระดาน!</string>
-  <string name="itNowPromotesToAStrongerPiece">ตอนนี้มันได้เลื่อนขั้นเป็นหมากที่แข็งแกร่งขึ้น</string>
-  <string name="selectThePieceYouWant">เลือกหมากที่คุณต้องการ!</string>
-  <string name="fundamentals">ความรู้พื้นฐาน</string>
-  <string name="capture">การจับกิน</string>
-  <string name="takeTheEnemyPieces">ยึดหมากของศัตรู</string>
-  <string name="captureIntro">ระบุหมากที่คู่แข่งไม่ได้ปกป้องไว้ แล้วจับกินหมากนั้น!</string>
-  <string name="takeTheBlackPieces">ยึดหมากของดำ!</string>
-  <string name="takeTheBlackPiecesAndDontLoseYours">ยึดหมากของดำ!
-และอย่าเสียหมากของคุณเอง</string>
-  <string name="captureComplete">ยินดีด้วย! คุณรู้วิธีสู้ด้วยตัวหมากรุกแล้ว!</string>
-  <string name="protection">การปกป้อง</string>
-  <string name="keepYourPiecesSafe">รักษาหมากของคุณให้ปลอดภัย</string>
-  <string name="protectionIntro">ระบุหมากที่ถูกคู่แข่งของคุณโจมตี แล้วปกป้องพวกมัน!</string>
-  <string name="protectionComplete">ยินดีด้วย! หมากที่คุณไม่เสียคือหมากที่คุณชนะ!</string>
-  <string name="escape">คุณกำลังถูกโจมตี!
+	<string name="pawnPromotion">การเลื่อนขั้นเบี้ย</string>
+	<string name="pawnComplete">ยินดีด้วย! เบี้ยไม่มีความลับใดต่อคุณแล้ว</string>
+	<string name="pawnSummary">The pawn is a rather straightforward piece to understand.</string>
+	<string name="tokinSummary">You should already be familiar with this pattern by now.</string>
+	<string name="theLance">The lance</string>
+	<string name="itMovesStraightForward">It can go only forward.</string>
+	<string name="lanceIntro">Use it wisely.</string>
+	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
+	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
+	<string name="lanceSummary">Moves forward, this is really easy.</string>
+	<string name="planceSummary">It\'s the same as the gold general.</string>
+	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
+	<string name="lanceComplete">Great job!</string>
+	<string name="theGold">The gold general</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack">The gold general moves in any direction EXCEPT diagonally back.</string>
+	<string name="goldIntro">The gold general movements might be a bit harder to remember at first, but you can surely do it.</string>
+	<string name="goldDoesntPromote">The gold general together with the king is the only piece you CAN\'T promote.</string>
+	<string name="goldSummary">Try to remember these moves, many pieces move the same after they are promoted.</string>
+	<string name="goldComplete">Congratulations! You got this.</string>
+	<string name="theSilver">The silver general</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack">The silver general moves either forward or diagonally back.</string>
+	<string name="silverIntro">Another piece with unusual movements, but this is the last one. Promise!</string>
+	<string name="silverPromotion">When you promote the silver general his movements are the same as the gold general.</string>
+	<string name="silverSummary">You will surely remember these moves with some practice.</string>
+	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
+	<string name="silverComplete">Congratulations! You are on a roll.</string>
+	<string name="promotion">This piece can be promoted.</string>
+	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
+	<string name="itNowPromotesToAStrongerPiece">ตอนนี้มันได้เลื่อนขั้นเป็นหมากที่แข็งแกร่งขึ้น</string>
+	<string name="selectThePieceYouWant">เลือกหมากที่คุณต้องการ!</string>
+	<string name="fundamentals">ความรู้พื้นฐาน</string>
+	<string name="capture">การจับกิน</string>
+	<string name="takeTheEnemyPieces">ยึดหมากของศัตรู</string>
+	<string name="captureIntro">ระบุหมากที่คู่แข่งไม่ได้ปกป้องไว้ แล้วจับกินหมากนั้น!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours">Take the enemy pieces!
+And don\'t lose yours.</string>
+	<string name="captureComplete">ยินดีด้วย! คุณรู้วิธีสู้ด้วยตัวหมากรุกแล้ว!</string>
+	<string name="pieceDrops">Piece drops</string>
+	<string name="reuseCapturedPieces">Reuse captured pieces!</string>
+	<string name="dropIntro">Once again, capture all the opponent\'s pieces, without losing yours!</string>
+	<string name="capturedPiecesCanBeDropped">Captured pieces can be dropped back on the board on your turn!</string>
+	<string name="dropLimitations">You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.
+Take the enemy pieces!</string>
+	<string name="youCannotHaveTwoUnpromotedPawns">You cannot have two unpromoted pawns in the same file.</string>
+	<string name="protection">การปกป้อง</string>
+	<string name="keepYourPiecesSafe">รักษาหมากของคุณให้ปลอดภัย</string>
+	<string name="protectionIntro">ระบุหมากที่ถูกคู่แข่งของคุณโจมตี แล้วปกป้องพวกมัน!</string>
+	<string name="protectionComplete">ยินดีด้วย! หมากที่คุณไม่เสียคือหมากที่คุณชนะ!</string>
+	<string name="escape">คุณกำลังถูกโจมตี!
 จงหลีกหนีจากภัยคุกคาม!</string>
-  <string name="noEscape">ไม่มีทางหลีกหนี
+	<string name="noEscape">ไม่มีทางหลีกหนี
 แต่คุณสามารถปกป้องได้!</string>
-  <string name="dontLetThemTakeAnyUndefendedPiece">อย่าให้พวกเขา
+	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
+	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece">อย่าให้พวกเขา
 ยึดหมากที่ไม่ได้ปกป้องไป!</string>
-  <string name="combat">การต่อสู้</string>
-  <string name="captureAndDefendPieces">จับกินและปกป้องหมาก</string>
-  <string name="combatIntro">นักรบที่ดีย่อมรู้ทั้งการโจมตีและปกป้อง!</string>
-  <string name="combatComplete">ยินดีด้วย! คุณรู้วิธีสู้ด้วยตัวหมากรุกแล้ว!</string>
-  <string name="checkInOne">รุกในหนึ่งครั้ง</string>
-  <string name="attackTheOpponentsKing">โจมตีคิงของคู่แข่ง</string>
-  <string name="checkInOneIntro">เพื่อรุกคู่แข่งของคุณ ให้โจมตีคิงของพวกเขา พวกเขาจะต้องปกป้องมัน!</string>
-  <string name="checkInOneGoal">พุ่งเป้าไปที่คิงของคู่แข่ง
+	<string name="combat">การต่อสู้</string>
+	<string name="captureAndDefendPieces">จับกินและปกป้องหมาก</string>
+	<string name="combatIntro">นักรบที่ดีย่อมรู้ทั้งการโจมตีและปกป้อง!</string>
+	<string name="combatComplete">ยินดีด้วย! คุณรู้วิธีสู้ด้วยตัวหมากรุกแล้ว!</string>
+	<string name="checkInOne">รุกในหนึ่งครั้ง</string>
+	<string name="attackTheOpponentsKing">โจมตีคิงของคู่แข่ง</string>
+	<string name="checkInOneIntro">เพื่อรุกคู่แข่งของคุณ ให้โจมตีคิงของพวกเขา พวกเขาจะต้องปกป้องมัน!</string>
+	<string name="checkInOneGoal">พุ่งเป้าไปที่คิงของคู่แข่ง
 โดยเดินครั้งเดียว!</string>
-  <string name="checkInOneComplete">ยินดีด้วย! คุณได้รุกคู่แข่งของคุณ บังคับให้พวกเขาต้องปกป้องคิง!</string>
-  <string name="outOfCheck">พ้นการถูกรุก</string>
-  <string name="defendYourKing">ปกป้องคิงของคุณ</string>
-  <string name="outOfCheckIntro">คุณกำลังถูกรุก! คุณต้องหลีกหนี หรือกีดกันการโจมตี</string>
-  <string name="escapeWithTheKing">หลีกหนีด้วยคิง!</string>
-  <string name="theKingCannotEscapeButBlock">คิงไม่สามารถหลีกหนีได้
+	<string name="checkInOneComplete">ยินดีด้วย! คุณได้รุกคู่แข่งของคุณ บังคับให้พวกเขาต้องปกป้องคิง!</string>
+	<string name="outOfCheck">พ้นการถูกรุก</string>
+	<string name="defendYourKing">ปกป้องคิงของคุณ</string>
+	<string name="outOfCheckIntro">คุณกำลังถูกรุก! คุณต้องหลีกหนี หรือกีดกันการโจมตี</string>
+	<string name="ifYourKingIsAttacked">If your king is attacked, you must deal with the attack.</string>
+	<string name="escapeWithTheKing">หลีกหนีด้วยคิง!</string>
+	<string name="theKingCannotEscapeButBlock">คิงไม่สามารถหลีกหนีได้
 แต่คุณสามารถกีดกันการโจมตี!</string>
-  <string name="youCanGetOutOfCheckByTaking">คุณสามารถพ้นจากการถูกรุก
+	<string name="youCanGetOutOfCheckByTaking">คุณสามารถพ้นจากการถูกรุก
 โดยการยึดหมากที่กำลังโจมตี</string>
-  <string name="thisKnightIsCheckingThroughYourDefenses">อัศวินนี้กำลังรุก
+	<string name="thisKnightIsCheckingThroughYourDefenses">อัศวินนี้กำลังรุก
 ผ่านการป้องกันของคุณ!</string>
-  <string name="escapeOrBlock">จงหลีกหนีด้วยคิง
+	<string name="getOutOfCheck">Get out of check!</string>
+	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
+	<string name="escapeOrBlock">จงหลีกหนีด้วยคิง
 หรือกีดกันการโจมตี!</string>
-  <string name="outOfCheckComplete">ยินดีด้วย! คิงของคุณไม่ถูกยึด มั่นใจว่าคุณสามารถป้องกันการรุกได้!</string>
-  <string name="mateInOne">จนในหนึ่งครั้ง</string>
-  <string name="defeatTheOpponentsKing">ปราบคิงของคู่แข่ง</string>
-  <string name="mateInOneIntro">คุณจะชนะเมื่อคู่แข่งไม่สามารถปกป้องการรุกได้</string>
-  <string name="attackYourOpponentsKing">โจมตีคิงของคู่แข่ง
+	<string name="outOfCheckComplete">ยินดีด้วย! คิงของคุณไม่ถูกยึด มั่นใจว่าคุณสามารถป้องกันการรุกได้!</string>
+	<string name="mateInOne">จนในหนึ่งครั้ง</string>
+	<string name="defeatTheOpponentsKing">ปราบคิงของคู่แข่ง</string>
+	<string name="mateInOneIntro">คุณจะชนะเมื่อคู่แข่งไม่สามารถปกป้องการรุกได้</string>
+	<string name="toWinInShogi">To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.</string>
+	<string name="dropsCommonDeliverMate">Drops are a very common way to deliver mate.</string>
+	<string name="attackYourOpponentsKing">โจมตีคิงของคู่แข่ง
 โดยที่เขาไม่สามารถจะปกป้องได้!</string>
-  <string name="mateInOneComplete">ยินดีด้วย! นั่นคือวิธีที่คุณจะชนะเกมหมากรุก!</string>
-  <string name="intermediate">ระดับปานกลาง</string>
-  <string name="boardSetup">การจัดกระดาน</string>
-  <string name="howTheGameStarts">วิธีเริ่มต้นเกม</string>
-  <string name="boardSetupIntro">สองกองทัพเผชิญหน้ากัน พร้อมที่จะต่อสู้</string>
-  <string name="thisIsTheInitialPosition">นี่คือตำแหน่งตั้งต้น
+	<string name="chooseYourPieceCarefully">Choose your piece carefully!</string>
+	<string name="mateWithADroppedPawnIs">Mate with a dropped pawn is illegal - in a real game you would be forfeited!</string>
+	<string name="mateWithAPushedPawnIs">Mate with a pushed pawn is fine.</string>
+	<string name="mateInOneComplete">ยินดีด้วย! นั่นคือวิธีที่คุณจะชนะเกมหมากรุก!</string>
+	<string name="intermediate">ระดับปานกลาง</string>
+	<string name="boardSetup">การจัดกระดาน</string>
+	<string name="howTheGameStarts">วิธีเริ่มต้นเกม</string>
+	<string name="boardSetupIntro">สองกองทัพเผชิญหน้ากัน พร้อมที่จะต่อสู้</string>
+	<string name="thisIsTheInitialPosition">นี่คือตำแหน่งตั้งต้น
 ของทุกๆเกมหมากรุก!
 จงทำการเดิน เพื่อดำเนินการต่อ</string>
-  <string name="firstPlaceTheRooks">อย่างแรก วางเรือ!
-ให้พวกมันไปอยู่ที่มุม</string>
-  <string name="thenPlaceTheKnights">จากนั้นวางอัศวิน!
-พวกเขาอยู่ติดกับเรือ</string>
-  <string name="placeTheBishops">วางบิชอป!
-พวกเขาอยู่ถัดจากอัศวิน</string>
-  <string name="placeTheQueen">วางควีน!
-นางจะอยู่บนสีของฝ่ายนาง</string>
-  <string name="placeTheKing">วางคิง!
-ถัดจากควีนของเขา</string>
-  <string name="pawnsFormTheFrontLine">เบี้ยตั้งอยู่แถวแนวหน้า
-จงทำการเดิน เพื่อดำเนินต่อ</string>
-  <string name="boardSetupComplete">ยินดีด้วย! คุณรู้วิธีจัดกระดานหมากรุกแล้ว</string>
-  <string name="castling">การเข้าป้อม</string>
-  <string name="enPassant">การกินผ่าน</string>
-  <string name="theSpecialKingMove">การเดินคิงแบบพิเศษ</string>
-  <string name="castlingIntro">นำคิงของคุณไปที่ปลอดภัย และเคลื่อนเรือของคุณเพื่อการโจมตี!</string>
-  <string name="castleKingSide">เดินคิงของคุณสองช่อง
-เพื่อเข้าป้อมด้านคิง!</string>
-  <string name="castleQueenSide">เดินคิงของคุณสองช่อง
-เพื่อเข้าป้อมด้านควีน!</string>
-  <string name="theKnightIsInTheWay">อัศวินขวางทางอยู่!
-เดินมันออก แล้วเข้าป้อมด้านคิง</string>
-  <string name="castleKingSideMovePiecesFirst">เข้าป้อมด้านคิง!
-คุณต้องเดินหมากออกไปก่อน</string>
-  <string name="castleQueenSideMovePiecesFirst">เข้าป้อมด้านควีน!
-คุณต้องเดินหมากออกไปก่อน</string>
-  <string name="youCannotCastleIfMoved">คุณจะเข้าป้อมไม่ได้
-ถ้าคิงเคยเดินมาแล้ว
-หรือเรือเคยเดินมาแล้ว</string>
-  <string name="youCannotCastleIfAttacked">คุณจะเข้าป้อมไม่ได้
-ถ้าคิงกำลังถูกโจมตี
-จงขัดขวางการรุกนั้น แล้วเข้าป้อม!</string>
-  <string name="findAWayToCastleKingSide">จงหาทาง
-เพื่อเข้าป้อมด้านคิง!</string>
-  <string name="findAWayToCastleQueenSide">จงหาทาง
-เพื่อเข้าป้อมด้านควีน!</string>
-  <string name="castlingComplete">ยินดีด้วย! โดยส่วนใหญ่คุณควรเข้าป้อมในเกมเสมอ</string>
-  <string name="theSpecialPawnMove">การเดินเบี้ยแบบพิเศษ</string>
-  <string name="enPassantIntro">เมื่อเบี้ยฝ่ายตรงข้ามเดินครั้งนั้นสองช่อง คุณสามารถปฏิบัติต่อมันเหมือนดั่งมันเดินเพียงช่องเดียว</string>
-  <string name="blackJustMovedThePawnByTwoSquares">ดำเพิ่งเดินเบี้ยสองช่อง!
-จงใช้การกินผ่านกับมัน</string>
-  <string name="enPassantOnlyWorksImmediately">การกินผ่านจะใช้ได้ทันที
-หลังจากคู่แข่งเดินเบี้ยครั้งนั้นเท่านั้น</string>
-  <string name="enPassantOnlyWorksOnFifthRank">การกินผ่านจะใช้ได้
-ถ้าเบี้ยของคุณอยู่บนแรงค์ที่ 5</string>
-  <string name="takeAllThePawnsEnPassant">จงใช้การกินผ่านกับเบี้ยทั้งหมด!</string>
-  <string name="enPassantComplete">ยินดีด้วย! คุณสามารถใช้การกินผ่านได้แล้ว</string>
-  <string name="stalemate">อับ</string>
-  <string name="theGameIsADraw">เกมเสมอกัน</string>
-  <string name="stalemateIntro">เมื่อผู้เล่นฝ่ายหนึ่งไม่ได้ถูกรุกและไม่อาจเดินต่อได้ตามกฎ มันคือการอับ ถือว่าเกมเสมอกัน: ไม่มีใครชนะ ไม่มีใครแพ้</string>
-  <string name="stalemateGoal">เพื่ออับดำ:
-- ดำไม่สามารถเดินต่อไปไหนได้
-- ไม่มีการรุก</string>
-  <string name="stalemateComplete">ยินดีด้วย! ถูกอับดีกว่าถูกรุกจน!</string>
-  <string name="advanced">ขั้นสูง</string>
-  <string name="pieceValue">ค่าของตัวหมาก</string>
-  <string name="evaluatePieceStrength">ประเมินความแกร่งของหมาก</string>
-  <string name="pieceValueIntro">หมากที่มีความคล่องตัวในการเดินสูงจะมีค่าสูงกว่า!
-ควีน = 9
-เรือ = 5
-บิชอป = 3
-อัศวิน = 3
-เบี้ย = 1
-คิงประเมินค่ามิได้! สูญเสียมันคือพ่ายแพ้เกม</string>
-  <string name="queenOverBishop">จงกินหมาก
+	<string name="firstPlaceTheKing">There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank’s center square.
+</string>
+	<string name="dropAGold">Drop a gold on the left side of the king, then place another gold on the right.</string>
+	<string name="thenPlaceASilver">Then place the silver next to the left-side gold, and a silver beside the right gold.</string>
+	<string name="dropTheKnights">Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.</string>
+	<string name="dropTheLances">Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.</string>
+	<string name="placeTheBishopThenRook">Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.</string>
+	<string name="placeThePawns">Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.</string>
+	<string name="pushingThe3rdPawn">Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.</string>
+	<string name="boardSetupComplete">ยินดีด้วย! คุณรู้วิธีจัดกระดานหมากรุกแล้ว</string>
+	<string name="repetition">Repetition</string>
+	<string name="fourfoldRepetitionIsADrawExcept">Fourfold repetition is a draw, EXCEPT...</string>
+	<string name="repetitionIntro">Fourfold repetition is a draw Perpetual check is a loss.</string>
+	<string name="ifTheSamePositionOccurs">If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.</string>
+	<string name="perpetualCheckIsALoss">But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.</string>
+	<string name="boardFlippedFindBestMove">The board was just flipped. What is the best move here?</string>
+	<string name="repetitionComplete">The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.</string>
+	<string name="advanced">ขั้นสูง</string>
+	<string name="pieceValue">ค่าของตัวหมาก</string>
+	<string name="evaluatePieceStrength">ประเมินความแกร่งของหมาก</string>
+	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
+The king is priceless! Losing it means losing the game.</string>
+	<string name="queenOverBishop">จงกินหมาก
 ที่มีค่าสูงสุด!
 ควีน &gt; บิชอป</string>
-  <string name="pieceValueExchange">กินหมากที่มีค่ามากที่สุด
- ห้ามแลกหมาก
- หมากที่มีค่ามากกว่าสำหรับตัวที่ค่าน้อยกว่า</string>
-  <string name="pieceValueLegal">กินหมาก
-ที่มีค่าสูงสุด
-ดูให้แน่ใจว่าตาเดินคุฌถูกกฎ</string>
-  <string name="takeThePieceWithTheHighestValue">จงกินหมาก
+	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
+Take the most valuable piece.</string>
+	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
+Take the most valuable piece without losing your own.</string>
+	<string name="goldBishopRook">Gold &lt; Bishop &lt; Rook
+Take the most valuable piece.</string>
+	<string name="takeAllThePiecesStartingFromTheMost">Take all the pieces in order, starting from the most valuable until the least valuable!</string>
+	<string name="anExchangeIs">An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?</string>
+	<string name="theOpponentJustGaveAway">The opponent just gave away his valuable rook for free! Do you take it?</string>
+	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
+	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
+	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
+	<string name="takeThePieceWithTheHighestValue">จงกินหมาก
 ที่มีค่าสูงสุด!</string>
-  <string name="pieceValueComplete">ยินดีด้วย! คุณรู้ค่าของวัสดุแล้ว!
-ควีน = 9
-เรือ = 5
-บิชอป = 3
-อัศวิน = 3
-เบี้ย = 1</string>
-  <string name="checkInTwo">รุกในสองครั้ง</string>
-  <string name="twoMovesToGiveCheck">เดินสองครั้งเพื่อรุก</string>
-  <string name="checkInTwoIntro">หาวิธีผสมผสานที่ถูกต้องในการเดินสองครั้ง เพื่อรุกคิงของคู่แข่ง</string>
-  <string name="checkInTwoGoal">คุกคามคิงของคู่แข่ง
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
+	<string name="checkInTwo">รุกในสองครั้ง</string>
+	<string name="twoMovesToGiveCheck">เดินสองครั้งเพื่อรุก</string>
+	<string name="checkInTwoIntro">หาวิธีผสมผสานที่ถูกต้องในการเดินสองครั้ง เพื่อรุกคิงของคู่แข่ง</string>
+	<string name="checkInTwoGoal">คุกคามคิงของคู่แข่ง
 โดยเดินสองครั้ง!</string>
-  <string name="checkInTwoComplete">ยินดีด้วย! คุณได้รุกคู่แข่งของคุณ บังคับให้พวกเขาปกป้องคิงของพวกเขา!</string>
-  <string name="whatNext">มีอะไรต่อ?</string>
-  <string name="youKnowHowToPlayChess">คุณรู้วิธีการเล่นหมากรุกแล้ว, ยินดีด้วย! คุณต้องการเป็นผู้เล่นที่แข็งแกร่งขึ้นหรือไม่?</string>
-  <string name="register">ลงทะเบียน</string>
-  <string name="getAFreeLichessAccount">รับบัญชี Lichess ฟรี</string>
-  <string name="practice">ฝึกหัด</string>
-  <string name="learnCommonChessPositions">เรียนรู้ตำแหน่งหมากรุกทั่วไป</string>
-  <string name="puzzles">ปริศนา</string>
-  <string name="exerciseYourTacticalSkills">ฝึกทักษะกลยุทธ์ของคุณ</string>
-  <string name="videos">วิดีโอ</string>
-  <string name="watchInstructiveChessVideos">ชมวิดีโอคำแนะนำหมากรุก</string>
-  <string name="playPeople">เล่นกับผู้คน</string>
-  <string name="opponentsFromAroundTheWorld">คู่แข่งจากทั่วโลก</string>
-  <string name="playMachine">เล่นกับจักรกล</string>
-  <string name="testYourSkillsWithTheComputer">ทดสอบทักษะของคุณกับคอมพิวเตอร์</string>
-  <string name="letsGo">ไปกันเลย!</string>
-  <string name="stageX">ขั้นที่ %s</string>
-  <string name="awesome">ดีเลิศ!</string>
-  <string name="excellent">ยอดเยี่ยม!</string>
-  <string name="greatJob">ดีมาก!</string>
-  <string name="perfect">สมบูรณ์แบบ!</string>
-  <string name="outstanding">สุดยอด!</string>
-  <string name="wayToGo">ลุยต่อ!</string>
-  <string name="yesYesYes">ใช่เลย!</string>
-  <string name="youreGoodAtThis">คุณเก่งเรื่องนี้นะ!</string>
-  <string name="nailedIt">เป๊ะเลย</string>
-  <string name="rightOn">ถูกต้องเลย!</string>
-  <string name="stageXComplete">ขั้นที่ %s สมบูรณ์</string>
-  <string name="next">ถัดไป</string>
-  <string name="nextX">ต่อไป: %s</string>
-  <string name="backToMenu">กลับสู่เมนู</string>
-  <string name="puzzleFailed">แก้ปริศนาล้มเหลว!</string>
-  <string name="retry">ลองใหม่</string>
+	<string name="checkInTwoComplete">ยินดีด้วย! คุณได้รุกคู่แข่งของคุณ บังคับให้พวกเขาปกป้องคิงของพวกเขา!</string>
+	<string name="whatNext">มีอะไรต่อ?</string>
+	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
+	<string name="register">ลงทะเบียน</string>
+	<string name="getAFreeLishogiAccount">รับบัญชี Lishogi ฟรี</string>
+	<string name="practice">ฝึกหัด</string>
+	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
+	<string name="exerciseYourTacticalSkills">ฝึกทักษะกลยุทธ์ของคุณ</string>
+	<string name="shogiResources">Shogi resources</string>
+	<string name="curatedShogiResources">See our curated list of shogi resources</string>
+	<string name="videos">วิดีโอ</string>
+	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
+	<string name="playPeople">เล่นกับผู้คน</string>
+	<string name="opponentsFromAroundTheWorld">คู่แข่งจากทั่วโลก</string>
+	<string name="playMachine">เล่นกับจักรกล</string>
+	<string name="testYourSkillsWithTheComputer">ทดสอบทักษะของคุณกับคอมพิวเตอร์</string>
+	<string name="letsGo">ไปกันเลย!</string>
+	<string name="stageX">ขั้นที่ %s</string>
+	<string name="awesome">ดีเลิศ!</string>
+	<string name="excellent">ยอดเยี่ยม!</string>
+	<string name="greatJob">ดีมาก!</string>
+	<string name="perfect">สมบูรณ์แบบ!</string>
+	<string name="outstanding">สุดยอด!</string>
+	<string name="wayToGo">ลุยต่อ!</string>
+	<string name="yesYesYes">ใช่เลย!</string>
+	<string name="youreGoodAtThis">คุณเก่งเรื่องนี้นะ!</string>
+	<string name="nailedIt">เป๊ะเลย</string>
+	<string name="rightOn">ถูกต้องเลย!</string>
+	<string name="stageXComplete">ขั้นที่ %s สมบูรณ์</string>
+	<string name="yourScore">Your score</string>
+	<string name="next">ถัดไป</string>
+	<string name="backToMenu">กลับสู่เมนู</string>
+	<string name="puzzleFailed">แก้ปริศนาล้มเหลว!</string>
+	<string name="retry">ลองใหม่</string>
 </resources>

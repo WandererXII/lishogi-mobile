@@ -9,13 +9,13 @@
   <string name="whatAreStudies">Kas yra studijos?</string>
   <string name="allStudies">Visos studijos</string>
   <string name="studiesCreatedByX">Studijos, sukurtos %s</string>
+  <string name="studyByX" comment="By username">A shogi study by %s</string>
   <string name="noneYet">Dar nėra.</string>
   <string name="hot">Populiaru dabar</string>
   <string name="dateAddedNewest">Sukūrimo data (naujausios)</string>
   <string name="dateAddedOldest">Sukūrimo data (seniausios)</string>
   <string name="recentlyUpdated">Neseniai atnaujintos</string>
   <string name="mostPopular">Populiariausios</string>
-  <string name="alphabetical">Abėcėlės tvarka</string>
   <string name="addNewChapter">Pridėti naują skyrių</string>
   <plurals name="nbChapters">
     <item quantity="one">%s skyrius</item>
@@ -41,10 +41,11 @@
   <string name="searchByUsername">Ieškoti pagal naudotojo vardą</string>
   <string name="spectator">Žiūrovas</string>
   <string name="contributor">Talkininkas</string>
+  <string name="kick">Išmesti</string>
   <string name="leaveTheStudy">Palikti studiją</string>
   <string name="youAreNowAContributor">Dabar esate talkininkas</string>
   <string name="youAreNowASpectator">Dabar esate žiūrovas</string>
-  <string name="pgnTags">PGN žymos</string>
+  <string name="tags">Tags</string>
   <string name="like">Mėgti</string>
   <string name="newTag">Nauja žyma</string>
   <string name="commentThisPosition">Komentuoti šią poziciją</string>
@@ -52,20 +53,27 @@
   <string name="annotateWithGlyphs">Komentuoti su glifais</string>
   <string name="theChapterIsTooShortToBeAnalysed">Skyrius yra per trumpas analizei.</string>
   <string name="onlyContributorsCanRequestAnalysis">Tik studijos talkininkai gali prašyti kompiuterio analizės.</string>
+  <string name="getAFullComputerAnalysis">Gaukite pilną pagrindinės linijos kompiuterio analizę.</string>
   <string name="makeSureTheChapterIsComplete">Įsitikinkite, kad skyrius užbaigtas. Analizės galite prašyti tik kartą.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Visi SYNC nariai lieka toje pačioje pozicijoje</string>
   <string name="shareChanges">Dalinkitės pakeitimais su žiūrovais ir saugokite juos serveryje</string>
   <string name="playing">Žaidžiama</string>
-  <string name="showEvalBar">Vertinimo skalė</string>
+  <string name="first">Pirmas</string>
+  <string name="previous">Ankstesnis</string>
   <string name="next">Kitas</string>
+  <string name="last">Paskutinis</string>
   <string name="shareAndExport">Dalintis ir eksportuoti</string>
   <string name="cloneStudy">Klonuoti</string>
-  <string name="studyPgn">Studijos PGN</string>
-  <string name="chapterPgn">Skyriaus PGN</string>
-  <string name="copyChapterPgn">Kopijuoti PGN</string>
+  <string name="downloadAllGames">Atsisiųsti visus žaidimus</string>
   <string name="downloadGame">Atsisiųsti žaidimą</string>
+  <string name="studyKif">Study KIF</string>
+  <string name="chapterKif">Chapter KIF</string>
+  <string name="chapterCsa">Chapter CSA</string>
   <string name="studyUrl">Studijos URL</string>
+  <string name="broadcastUrl">Broadcast URL</string>
   <string name="currentChapterUrl">Dabartinio skyriaus URL</string>
+  <string name="currentGameUrl">Current game URL</string>
+  <string name="youCanPasteThisInTheForumToEmbed">Galite įklijuoti šį forume norėdami įterpti</string>
   <string name="startAtInitialPosition">Pradėti pradinėje pozicijoje</string>
   <string name="startAtX">Pradėti nuo %s</string>
   <string name="embedInYourWebsite">Įterpti savo svetainėje ar tinklaraštyje</string>
@@ -76,13 +84,11 @@
   <string name="studyNotFound">Studija nerasta</string>
   <string name="editChapter">Redaguoti skyrių</string>
   <string name="newChapter">Naujas skyrius</string>
-  <string name="importFromChapterX">Importuoti iš %s</string>
   <string name="orientation">Kryptis</string>
   <string name="analysisMode">Analizės režimas</string>
   <string name="pinnedChapterComment">Prisegtas skyriaus komentaras</string>
   <string name="saveChapter">Išsaugoti skyrių</string>
   <string name="clearAnnotations">Pašalinti anotacijas</string>
-  <string name="clearVariations">Išvalyti variacijas</string>
   <string name="deleteChapter">Ištrinti skyrių</string>
   <string name="deleteThisChapter">Ištrinti šį skyrių? Nėra kelio atgal!</string>
   <string name="clearAllCommentsInThisChapter">Išvalyti visus komentarus, ženklus ir figūras šiame skyriuje?</string>
@@ -97,11 +103,12 @@
   <string name="editor">Redaktorius</string>
   <string name="startFromCustomPosition">Pradėti nuo tinkintos pozicijos</string>
   <string name="loadAGameByUrl">Pakrauti partijas iš adresų</string>
-  <string name="loadAPositionFromFen">Pakrauti poziciją iš FEN</string>
-  <string name="loadAGameFromPgn">Pakrauti partijas iš PGN</string>
+  <string name="loadAPositionFromSfen">Load a position from SFEN</string>
   <string name="automatic">Automatinis</string>
   <string name="urlOfTheGame">Partijų adresai, vienas per eilutę</string>
+  <string name="loadAGameFromX">Load games from %1$s</string>
   <string name="createChapter">Sukurti skyrių</string>
+  <string name="configureLiveBroadcast">Tinkinti gyvą transliaciją</string>
   <string name="createStudy">Sukurti studiją</string>
   <string name="editStudy">Redaguoti studiją</string>
   <string name="visibility">Matomumas</string>
@@ -119,43 +126,46 @@
   <string name="noLetPeopleBrowseFreely">Ne: leisti žmonėms naršyti laisvai</string>
   <string name="pinnedStudyComment">Prisegtas studijos komentaras</string>
   <string name="start">Pradėti</string>
+  <string name="save">Išsaugoti</string>
   <string name="clearChat">Išvalyti pokalbį</string>
   <string name="deleteTheStudyChatHistory">Ištrinti studijos pokalbių istoriją? Nėra kelio atgal!</string>
   <string name="deleteStudy">Ištrinti studiją</string>
-  <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Ištrinti visą studiją? Ištrynimas negrįžtamas. Norėdami tęsti įrašykite studijos pavadinimą: %s</string>
+  <string name="deleteTheEntireStudy">Delete the entire study? There is no going back!</string>
   <string name="whereDoYouWantToStudyThat">Kur norite tai studijuoti?</string>
-  <string name="goodMove">Geras ėjimas</string>
-  <string name="brilliantMove">Puikus ėjimas</string>
-  <string name="interestingMove">Įdomus ėjimas</string>
-  <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Abejotinas ėjimas</string>
-  <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Vienintelis ėjimas</string>
-  <string name="zugzwang" comment="zugzwang&#10;What zugzwang is: https://lichess.org/practice/intermediate-tactics/zugzwang/9cKgYrHb/ybYJ9gNa&#10;&#10;This specific string is a label that can be applied to a position in a study, to indicate one side is in zugzwang.">Cugcvangas</string>
-  <string name="equalPosition">Lygi pozicija</string>
-  <string name="unclearPosition" comment="unclearPosition&#10;It is unclear who is winning or losing.">Neaiški pozicija</string>
-  <string name="whiteIsSlightlyBetter">Šiek tiek geriau baltiesiems</string>
-  <string name="blackIsSlightlyBetter">Šiek tiek geriau juodiesiems</string>
-  <string name="whiteIsBetter">Geriau baltiesiems</string>
-  <string name="blackIsBetter">Geriau juodiesiems</string>
-  <string name="whiteIsWinning">Laimi baltieji</string>
-  <string name="blackIsWinning">Laimi juodieji</string>
-  <string name="novelty" comment="novelty&#10;&#10;A move in the opening that has not been played before.&#10;https://en.wikipedia.org/wiki/Glossary_of_chess#theoretical_novelty">Naujovė</string>
-  <string name="development" comment="development&#10;Used in studies - shows that the player made a developing move (e.g. pushing pawns to open their bishops in the opening).">Plėtojimas</string>
-  <string name="initiative">Iniciatyva</string>
-  <string name="attack" comment="attack&#10;A label that can be applied to a position in a Lichess study. Noun.">Ataka</string>
-  <string name="counterplay" comment="counterplay&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Generally describes a defending player who is under attack, and makes an attacking move elsewhere.">Kontraėjimas</string>
-  <string name="timeTrouble" comment="timeTrouble&#10;A label that can be applied to a position in a Lichess study. Noun. Indicates that a player had little time to think and make this move (clock was running low).">Laiko problemos</string>
-  <string name="withCompensation" comment="withCompensation&#10;&#10;Compensation is the short-term positional advantage a player has in exchange for typically material disadvantage. Short term advantages involve initiative and attack.&#10;https://en.wikipedia.org/wiki/Compensation_(chess)">Su kompensacija</string>
-  <string name="withTheIdea" comment="withTheIdea&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Shows that the player was following the theory around an opening, even after the initial opening moves.">Su mintimi</string>
-  <string name="nextChapter">Kitas skyrius</string>
-  <string name="prevChapter">Ankstenis skyrius</string>
-  <string name="studyActions">Studijos veiksmai</string>
-  <string name="topics">Temos</string>
-  <string name="myTopics">Mano temos</string>
-  <string name="popularTopics">Populiarios temos</string>
-  <string name="manageTopics">Valdyti temas</string>
-  <string name="back">Atgal</string>
-  <string name="playAgain">Žaisti dar kartą</string>
-  <string name="whatWouldYouPlay">Ar norėtumėte žaisti nuo šios pozicijos?</string>
-  <string name="youCompletedThisLesson">Sveikiname! Jūs pabaigėte šią pamoką.</string>
-  <string name="perPage">%s puslapyje</string>
+  <string name="studyTopics">Study topics</string>
+  <string name="topicsDescription">Topics to organize your studies with</string>
+  <string name="myTopics">My topics</string>
+  <string name="popularTopics">Popular topics</string>
+  <string name="manageTopics">Manage topics</string>
+  <string name="startTag" comment="Tags for kif and csa">Start</string>
+  <string name="endTag" comment="Tags for kif and csa">End</string>
+  <string name="siteTag" comment="Tags for kif and csa">Site</string>
+  <string name="eventTag" comment="Tags for kif and csa">Event</string>
+  <string name="timeControlTag" comment="Tags for kif and csa">Time control</string>
+  <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Elo</string>
+  <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s title</string>
+  <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s team</string>
+  <string name="openingTag" comment="Tags for kif and csa">Opening</string>
+  <string name="resultTag" comment="Tags for kif and csa">Result</string>
+  <string name="problemNameTag" comment="Tags for kif and csa">Problem name</string>
+  <string name="problemIdTag" comment="Tags for kif and csa">Problem Id</string>
+  <string name="dateOfPublicationTag" comment="Tags for kif and csa">Date of publication</string>
+  <string name="composerTag" comment="Tags for kif and csa">Composer</string>
+  <string name="publicationTag" comment="Tags for kif and csa">Publication</string>
+  <string name="collectionTag" comment="Tags for kif and csa">Collection</string>
+  <string name="lengthTag" comment="Tags for kif and csa">Length</string>
+  <string name="prizeTag" comment="Tags for kif and csa">Prize</string>
+  <string name="initHelp" comment="Interactive study lesson">Help the player find the initial move, with a comment.</string>
+  <string name="introGamebook" comment="Interactive study lesson">Introduce the gamebook with a comment</string>
+  <string name="putFirstMove" comment="Interactive study lesson">Put the opponent\'s first move on the board.</string>
+  <string name="explainMove" comment="Interactive study lesson">Explain the opponent move, and help the player find the next move, with a comment.</string>
+  <string name="reflectOnMove" comment="Interactive study lesson">You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.</string>
+  <string name="variationMoves" comment="Interactive study lesson">Add variation moves to explain why specific other moves are wrong.</string>
+  <string name="explainWrongMove" comment="Interactive study lesson">Explain why this move is wrong in a comment</string>
+  <string name="orPromote" comment="Interactive study lesson">Or promote it as the mainline if it is the right move.</string>
+  <string name="otherMove" comment="Interactive study lesson">When any other wrong move is played:</string>
+  <string name="explainAllWrong" comment="Interactive study lesson">Explain why all other moves are wrong</string>
+  <string name="hintOnDemand" comment="Interactive study lesson">Optional, on-demand hint for the player:</string>
+  <string name="playerTip" comment="Interactive study lesson">Give the player a tip so they can find the right move</string>
+  <string name="playQuestion" comment="Interactive study lesson">What would you play in this position?</string>
 </resources>

@@ -1,22 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">Acceptera remi?</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">Om Lishogi</string>
   <string name="account" comment="The account screen title.">Konto</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Kontoinställningar</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">De här preferenserna tillämpas på ditt Lichess-konto och kommer användas på alla enheter.</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">De här preferenserna tillämpas på ditt Lishogi-konto och kommer användas på alla enheter.</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Alla spel</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Är du säker?</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">Brädinställningar</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">I blindo</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Återställ färger till standard</string>
+  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Brädinställningar</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Beräknar drag...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Kan inaktiveras under ett spel med forummenyn</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Dra tillbaka förfrågan om returmatch</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Neka att ta tillbaka drag</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Vänligen skicka en orankad utmaning istället.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">Jag accepterar inte utmaningar för tillfället.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">Detta är inte rätt tid för mig, vänligen fråga igen senare.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">Jag antar inte utmaningar från bottar.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">Jag antar endast utmaningar från bottar.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Vänligen skicka en rankad utmaning istället.</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">Jag antar inte utmaningar med varianter för tillfället.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">Jag antar inte utmaningar med denna tidskontroll.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">Denna tidskontroll är för snabb för mig, vänligen utmana igen med ett långsammare parti.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">Denna tidskontroll är för långsam för mig, vänligen utmana igen med ett snabbare parti.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">Jag vill inte spela denna variant för tillfället.</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">Utmana %s</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Rensa</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">Kod</string>
-  <string name="codeLengthMessage" comment="Validation error when the entered login code has the wrong length. %s is the expected length, e.g. 6.">Koden är %s tecken för lång.</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Dölj varianter</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Datoranalys avstängd</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Hitta ruta</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Namnge ruta</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Du har 30 sekunder på dig att korrekt namnge så många rutor som möjligt!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Kopierat.</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">Kopiera till urklipp</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Rensa sparade drag</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Korrespondensspelsuppdateringar</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">Anpassa</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">Avfärda</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">Detaljerad</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">Återkoppling</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Hämta med noter</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Hämta avskalad</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Gräns för remi</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Aktivera</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Återkoppling</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Spara som GIF</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Goddag %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Goddag</string>
   <string name="goodEvening" comment="A greeting that is shown on the app's home page, e.g. 'Good evening, GM Magnus' (%s is substituted with the user's name). This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">God kväll, %s</string>
@@ -24,36 +51,58 @@
   <string name="goodMoveButThereIsBetter" comment="Verdict shown in the offline computer game when the player's move is good but not the best move available.">Bra drag, men det finns bättre</string>
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">Hej</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Hem</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Visa notation</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Barnsäkert läge är aktiverat.</string>
+  <string name="less" comment="Button that shows fewer lines.">Mindre</string>
+  <string name="loadPosition" comment="Button of the board editor.">Ladda ställning</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Ditt konto hanteras och kan inte stängas.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">Du måste vara inloggad för att se denna sida.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s vän inloggad</item>
+    <item quantity="other">%s vänner inloggade</item>
+  </plurals>
   <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">Offline pussel</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">Nytt parti</string>
+  <string name="nextChapter" comment="Button of a study.">Nästa kapitel</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">Inga resultat</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">Du följer inte några användare.</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">Här finns ingenting att se för tillfället.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">OK</string>
-  <string name="orImportPgnFile" comment="Button text to import a PGN file from the device">Eller importera en PGN-fil</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Pågående</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Endast befintliga konversationer</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Eller låt din motståndare skanna denna QR-kod</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">Spela 2 på samma enhet</string>
   <string name="pasteFromClipboard" comment="Tooltip of the paste button in study chapter creation.">Klistra in från urklippet</string>
-  <string name="perfShortAntichess" comment="Short label for the Antichess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Antischack</string>
-  <string name="perfShortBlitz" comment="Short label for the Blitz chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Blixt</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">960</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Pussel</string>
-  <string name="perfShortThreeCheck" comment="Short label for the Three-check performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">3schack</string>
-  <string name="pgnCopied" comment="Snackbar shown after copying a PGN line to the clipboard.">PNG kopierad.</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">Spelare med \"%s\"</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Vänster</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Höger</string>
   <string name="practiceMode" comment="Offline computer game setting that enables practice mode.">Övningsläge</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Förstora flyttad pjäs</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Föregående</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Rösta ner pussel</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s spelad</item>
+    <item quantity="other">%s spelade</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s att spela om</item>
+    <item quantity="other">%s att spela om</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Ingenting att visa, gå och lös några problem först!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Pussel</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Vill du avsluta den här omgången?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Inget att visa, vänligen ändra filtren</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">Inget att visa. Spela några omgångar av Puzzle Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">Lös så många pussel som möjligt på 3 minuter.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Spela pussel från dina favoritöppningar, eller välj ett tema.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Pussel</string>
-  <string name="rateThisApp" comment="Settings screen entry that opens the app store listing.">Betygsätt appen</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Inget att visa. Spela några omgångar av Tsume Storm.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Lös så många pussel som möjligt på 3 minuter.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Rösta upp pussel</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Snabbparning</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Senaste partier</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Senaste sökningar</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Ta bort bokmärke</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Ge upp partiet</string>
+  <string name="resume" comment="Button of the shogi clock.">Fortsätt</string>
+  <string name="searchTime" comment="Engine setting: how long it looks at a position.">Söktid</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">Serveranalys</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Klockans position</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">Förval</string>
@@ -64,18 +113,71 @@
   <string name="settingsPickAnImageHideBoard" comment="Displayed in theme background choice screen, to hide the board when viewing chosen image.">Dölj bräde</string>
   <string name="settingsPickAnImageShowBoard" comment="Displayed in theme background choice screen, to show the board when viewing chosen image.">Visa bräde</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Antingen tryck eller dra</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Dela PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Dela parti-URL</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">Dela position som FEN</string>
-  <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">Dela detta schackproblem</string>
   <string name="showComments" comment="Shown in the analysis screen.">Visa kommentarer</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Visa resultat</string>
-  <string name="signInWithBrowser" comment="Sign in option that starts the OAuth browser flow.">Logga in med webbläsaren</string>
-  <string name="signInWithEmail" comment="Sign in option and screen title for the email login code flow.">Logga in med e-post</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Visa variantpilar</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Något gick fel.</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Startar om</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Sluta visa hot</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">Denna månad</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">Denna vecka</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Grattis! Du har slutfört denna lektionen.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Systemets färger</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Gör om drag</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Tema</string>
+  <string name="threads" comment="Engine setting: number of threads.">Trådar</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">om %s dag</item>
+    <item quantity="other">om %s dagar</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">om %s timme</item>
+    <item quantity="other">om %s timmar</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">om %s minut</item>
+    <item quantity="other">om %s minuter</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">om %s månad</item>
+    <item quantity="other">om %s månader</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">om %s sekund</item>
+    <item quantity="other">om %s sekunder</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">om %s vecka</item>
+    <item quantity="other">om %s veckor</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s dag sedan</item>
+    <item quantity="other">%s dagar sedan</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s timme sedan</item>
+    <item quantity="other">%s timmar sedan</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s minut sedan</item>
+    <item quantity="other">%s minuter sedan</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">%s minut återstår</item>
+    <item quantity="other">%s minuter återstår</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s månad sedan</item>
+    <item quantity="other">%s månader sedan</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s vecka sedan</item>
+    <item quantity="other">%s veckor sedan</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">just nu</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Växla glyph-anteckningar</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Turnering: Vanliga frågor</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Varianten %s är inte stödd i denna version.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Visa spel</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Visa licenser</string>

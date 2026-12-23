@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="activity">Aktivitet</string>
-  <string name="hostedALiveStream">Var värd för en direktsänd videosändning</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">Har stött lichess.org i %1$s månad som en %2$s</item>
-    <item quantity="other">Har stött lichess.org i %1$s månader som en %2$s</item>
+  <string name="hostedALiveStream">Värd för en direktsänd videosändning</string>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">Har stött lishogi.org i %1$s månad som en %2$s</item>
+    <item quantity="other">Har stött lishogi.org i %1$s månader som en %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Tränade %1$s ställning på %2$s</item>
@@ -34,10 +34,6 @@
     <item quantity="one">Avslutade %s korrespondensparti</item>
     <item quantity="other">Avslutade %s korrespondenspartier</item>
   </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="one">Avslutade %1$s %2$s korrespondensparti</item>
-    <item quantity="other">Avslutade %1$s %2$s korrespondenspartier</item>
-  </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">Började följa %s spelare</item>
     <item quantity="other">Började följa %s spelare</item>
@@ -66,12 +62,7 @@
     <item quantity="one">Rankad #%1$s (topp %2$s%%) med %3$s partier i %4$s</item>
     <item quantity="other">Rankad #%1$s (topp %2$s%%) med %3$s partier i %4$s</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">Tävlade i %s swissturnering</item>
-    <item quantity="other">Tävlade i %s swissturneringar</item>
-  </plurals>
-  <string name="rankedInSwissTournament">Rankad #%1$s i %2$s</string>
-  <string name="signedUp">Registrerade sig på lichess.org</string>
+  <string name="signedUp">Registrerade sig på lishogi.org</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Gick med i %s lag</item>
     <item quantity="other">Gick med i %s lag</item>

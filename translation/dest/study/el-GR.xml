@@ -1,195 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="private">Ιδιωτικό</string>
-  <string name="myStudies">Οι μελέτες μου</string>
-  <string name="studiesIContributeTo">Μελέτες που συνεισφέρω</string>
-  <string name="myPublicStudies">Οι δημόσιες μελέτες μου</string>
-  <string name="myPrivateStudies">Οι ιδιωτικές μελέτες μου</string>
-  <string name="myFavoriteStudies">Οι αγαπημένες μελέτες μου</string>
-  <string name="whatAreStudies">Τι είναι οι μελέτες;</string>
-  <string name="allStudies">Όλες οι μελέτες</string>
-  <string name="studiesCreatedByX">Μελέτες που δημιουργήθηκαν από τον χρήστη %s</string>
-  <string name="noneYet">Δε βρέθηκε καμία μελέτη.</string>
-  <string name="hot">Δημοφιλείς (hot)</string>
-  <string name="dateAddedNewest">Ημερομηνία προσθήκης (νεότερες)</string>
+  <string name="myStudies">Οι σπουδές μου</string>
+  <string name="studiesIContributeTo">Σπουδές που συνεισφέρω</string>
+  <string name="myPublicStudies">Οι δημόσιες σπουδές μου</string>
+  <string name="myPrivateStudies">Οι ιδιωτικές σπουδές μου</string>
+  <string name="myFavoriteStudies">Οι αγαπημένες σπουδές μου</string>
+  <string name="whatAreStudies">Τι είναι οι σπουδές;</string>
+  <string name="allStudies">Όλες οι σπουδές</string>
+  <string name="studiesCreatedByX">Σπουδές που δημιουργήθηκαν απο %s</string>
+  <string name="studyByX" comment="By username">A shogi study by %s</string>
+  <string name="noneYet">Τίποτα ακόμη εδώ.</string>
+  <string name="hot">Δημοφιλείς</string>
+  <string name="dateAddedNewest">Ημερομηνία προσθήκης (νεώτερες)</string>
   <string name="dateAddedOldest">Ημερομηνία προσθήκης (παλαιότερες)</string>
   <string name="recentlyUpdated">Πρόσφατα ενημερωμένες</string>
   <string name="mostPopular">Οι πιο δημοφιλείς</string>
-  <string name="alphabetical">Αλφαβητικά</string>
-  <string name="relevant">Συναφή</string>
   <string name="addNewChapter">Προσθήκη νέου κεφαλαίου</string>
   <plurals name="nbChapters">
     <item quantity="one">%s Κεφάλαιο</item>
     <item quantity="other">%s Κεφάλαια</item>
   </plurals>
   <plurals name="nbGames">
-    <item quantity="one">%s παρτίδα</item>
+    <item quantity="one">%s [Παρτίδα] [Παρτίδες]</item>
     <item quantity="other">%s Παρτίδες</item>
   </plurals>
   <string name="addMembers">Προσθήκη μελών</string>
   <plurals name="nbMembers">
-    <item quantity="one">%s Μέλος</item>
+    <item quantity="one">%s [Μέλος] [Μέλη]</item>
     <item quantity="other">%s Μέλη</item>
   </plurals>
-  <string name="inviteToTheStudy">Πρόσκληση χρηστών στη μελέτη</string>
-  <string name="pleaseOnlyInvitePeopleYouKnow">Προσκαλέστε μόνο άτομα που γνωρίζετε και τα οποία επιθυμούν να συμμετέχουν ενεργά σε αυτήν την μελέτη.</string>
+  <string name="inviteToTheStudy">Προσκάλεσε στην σπουδή</string>
+  <string name="pleaseOnlyInvitePeopleYouKnow">Παρακαλώ, προσκαλέστε μόνο άτομα που γνωρίζετε και που θέλουν να συμμετέχουν ενεργά σε αυτήν την σπουδή.</string>
   <string name="searchByUsername">Αναζήτηση με όνομα χρήστη</string>
   <string name="spectator">Θεατής</string>
   <string name="contributor">Συνεισφέρων</string>
-  <string name="leaveTheStudy">Αποχώρηση από αυτή τη μελέτη</string>
-  <string name="youAreNowAContributor">Μπορείτε τώρα να συνεισφέρετε στη μελέτη</string>
+  <string name="kick">Διώξε</string>
+  <string name="leaveTheStudy">Αποχώρησε απο αυτήν την σπουδή</string>
+  <string name="youAreNowAContributor">Είστε πλέον συνδημιουργός</string>
   <string name="youAreNowASpectator">Είστε πλέον θεατής</string>
-  <string name="pgnTags">Ετικέτες PGN</string>
+  <string name="tags">Tags</string>
   <string name="like">Μου αρέσει</string>
   <string name="newTag">Νέα ετικέτα</string>
-  <string name="commentThisPosition">Νέο σχόλιο σε αυτήν τη θέση</string>
-  <string name="commentThisMove">Νέο σχόλιο σε αυτήν την κίνηση</string>
+  <string name="commentThisPosition">Σχολίασε την υπάρχουσα θέση</string>
+  <string name="commentThisMove">Σχολίασε αυτήν την κίνηση</string>
   <string name="annotateWithGlyphs">Σχολιασμός με σύμβολα</string>
   <string name="theChapterIsTooShortToBeAnalysed">Το κεφάλαιο είναι πολύ μικρό για να αναλυθεί.</string>
-  <string name="onlyContributorsCanRequestAnalysis">Μόνο όσοι συνεισφέρουν στη μελέτη μπορούν να ζητήσουν ανάλυση από υπολογιστή.</string>
-  <string name="makeSureTheChapterIsComplete">Βεβαιωθείτε πως το κεφάλαιο είναι ολοκληρωμένο. Μπορείτε να ζητήσετε ανάλυση υπολογιστή μόνο μία φορά.</string>
-  <string name="allSyncMembersRemainOnTheSamePosition">Όλα τα μέλη SYNC θα μεταφερθούν στην ίδια θέση</string>
-  <string name="shareChanges">Κοινοποίηση των αλλαγών στους θεατές και αποθήκευσή τους στον διακομιστή</string>
-  <string name="playing">Σε εξέλιξη</string>
-  <string name="showResults">Αποτελέσματα</string>
-  <string name="showEvalBar">Μπάρες αξιολόγησης</string>
-  <string name="next">Επόμενο</string>
-  <string name="shareAndExport">Κοινοποίηση &amp; εξαγωγή</string>
-  <string name="cloneStudy">Δημιουργία αντιγράφου</string>
-  <string name="studyPgn">Αρχείο PGN μελέτης</string>
-  <string name="chapterPgn">Αρχείο PGN κεφαλαίου</string>
-  <string name="copyChapterPgn">Αντιγραφή PGN</string>
-  <string name="copyRawChapterPgn">Αντιγραφή κύριας γραμμής ως PGN</string>
-  <string name="downloadGame">Λήψη παρτίδας</string>
-  <string name="studyUrl">Διεύθυνση URL μελέτης</string>
-  <string name="currentChapterUrl">Διεύθυνση URL τρέχοντος κεφαλαίου</string>
-  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Επικολλώντας τον σύνδεσμο στο φόρουμ ή σε κάποιο ιστολόγιο, το κεφάλαιο ενσωματώνεται εκεί.</string>
-  <string name="startAtInitialPosition">Εκκίνηση από την αρχική θέση του κεφαλαίου</string>
-  <string name="startAtX">Έναρξη από την κίνηση %s</string>
-  <string name="embedInYourWebsite">Ενσωμάτωση στην ιστοσελίδα σας ή το ιστολόγιό σας</string>
-  <string name="readMoreAboutEmbedding">Διαβάστε περισσότερα για την ενσωμάτωση</string>
-  <string name="onlyPublicStudiesCanBeEmbedded">Μόνο οι δημόσιες μελέτες μπορούν να ενσωματωθούν!</string>
-  <string name="open">Άνοιγμα</string>
+  <string name="onlyContributorsCanRequestAnalysis">Μόνο αυτοί που συνεισφέρουν στην σπουδή μπορούν να ζητήσουν ανάλυση από υπολογιστή.</string>
+  <string name="getAFullComputerAnalysis">Αίτηση πλήρης ανάλυσης της κύριας γραμμής παρτίδας από μηχανή του σέρβερ.</string>
+  <string name="makeSureTheChapterIsComplete">Σιγουρευτείτε ότι το κεφάλαιο είναι ολοκληρωμένο. Μπορείτε να ζητήσετε ανάλυση μόνο μια φορά.</string>
+  <string name="allSyncMembersRemainOnTheSamePosition">Όλα τα συγχρονισμένα μέλη παραμένουν στην ίδια θέση</string>
+  <string name="shareChanges">Διαμοιρασμός στους θεατές των αλλαγών και αποθήκευση τους στο σέρβερ</string>
+  <string name="playing">Παίζονται</string>
+  <string name="first">Πρώτη</string>
+  <string name="previous">Προηγούμενη</string>
+  <string name="next">Επόμενη</string>
+  <string name="last">Τελευταία</string>
+  <string name="shareAndExport">Διαμοιρασμός &amp; εξαγωγή</string>
+  <string name="cloneStudy">Κλωνοποίησε</string>
+  <string name="downloadAllGames">Download all games</string>
+  <string name="downloadGame">Download game</string>
+  <string name="studyKif">Study KIF</string>
+  <string name="chapterKif">Chapter KIF</string>
+  <string name="chapterCsa">Chapter CSA</string>
+  <string name="studyUrl">URL μελέτης</string>
+  <string name="broadcastUrl">Broadcast URL</string>
+  <string name="currentChapterUrl">Τρέχον κεφάλαιο URL</string>
+  <string name="currentGameUrl">Current game URL</string>
+  <string name="youCanPasteThisInTheForumToEmbed">You can paste this in the forum to embed</string>
+  <string name="startAtInitialPosition">Ξεκινάει από αρχική θέση</string>
+  <string name="startAtX">Ξεκινάει με %s</string>
+  <string name="embedInYourWebsite">Embed in your website or blog</string>
+  <string name="readMoreAboutEmbedding">Read more about embedding</string>
+  <string name="onlyPublicStudiesCanBeEmbedded">Only public studies can be embedded!</string>
+  <string name="open">Άνοιξε</string>
   <string name="xBroughtToYouByY">%1$s, δημιουργήθηκε από %2$s</string>
-  <string name="studyNotFound">Η μελέτη δε βρέθηκε</string>
-  <string name="editChapter">Επεξεργασία κεφαλαίου</string>
+  <string name="studyNotFound">Η σπουδή δεν βρέθηκε</string>
+  <string name="editChapter">Επεξεργάσου το κεφάλαιο</string>
   <string name="newChapter">Νέο κεφάλαιο</string>
-  <string name="importFromChapterX">Εισαγωγή από %s</string>
   <string name="orientation">Προσανατολισμός</string>
   <string name="analysisMode">Τύπος ανάλυσης</string>
   <string name="pinnedChapterComment">Καρφιτσωμένο σχόλιο κεφαλαίου</string>
   <string name="saveChapter">Αποθήκευση κεφαλαίου</string>
   <string name="clearAnnotations">Διαγραφή σχολιασμών</string>
-  <string name="clearVariations">Εκκαθάριση βαριάντων</string>
   <string name="deleteChapter">Διαγραφή κεφαλαίου</string>
-  <string name="deleteThisChapter">Θέλετε σίγουρα να διαγράψετε αυτό το κεφάλαιο; Η ενέργεια αυτή δεν αναιρείται!</string>
-  <string name="clearAllCommentsInThisChapter">Εκκαθάριση όλων των σχολίων, των συμβόλων και των σχεδίων στο τρέχον κεφάλαιο</string>
+  <string name="deleteThisChapter">Διαγραφή κεφαλαίου; Μη αναιρέσιμη ενέργεια!</string>
+  <string name="clearAllCommentsInThisChapter">Καθαρισμός όλων των σχολίων, συμβόλων και σχεδίων στο τρέχον κεφάλαιο;</string>
   <string name="rightUnderTheBoard">Κάτω από την σκακιέρα</string>
-  <string name="noPinnedComment">Κανένα</string>
+  <string name="noPinnedComment">Καμία</string>
   <string name="normalAnalysis">Απλή ανάλυση</string>
   <string name="hideNextMoves">Απόκρυψη επόμενων κινήσεων</string>
   <string name="interactiveLesson">Διαδραστικό μάθημα</string>
   <string name="chapterX">Κεφάλαιο %s</string>
-  <string name="empty">Αρχική</string>
-  <string name="startFromInitialPosition">Έναρξη από την αρχική θέση</string>
+  <string name="empty">Κενή</string>
+  <string name="startFromInitialPosition">Έναρξη από τρέχουσα θέση</string>
   <string name="editor">Επεξεργαστής</string>
-  <string name="startFromCustomPosition">Έναρξη από μια προσαρμοσμένη θέση</string>
-  <string name="loadAGameByUrl">Φόρτωση παρτίδας από μια διεύθυνση URL</string>
-  <string name="loadAPositionFromFen">Φόρτωση θέσης από FEN</string>
-  <string name="loadAGameFromPgn">Φόρτωση μιας παρτίδας από ένα αρχείο PGN</string>
-  <string name="automatic">Να οριστεί αυτόματα</string>
-  <string name="urlOfTheGame">Διεύθύνσεις URL παρτίδων (μία σε κάθε γραμμή)</string>
+  <string name="startFromCustomPosition">Έναρξη από τρέχουσα θέση</string>
+  <string name="loadAGameByUrl">Φόρτωση παρτίδας με URL</string>
+  <string name="loadAPositionFromSfen">Load a position from SFEN</string>
+  <string name="automatic">Αυτόματο</string>
+  <string name="urlOfTheGame">URL παρτίδας</string>
+  <string name="loadAGameFromX">Load games from %1$s</string>
   <string name="createChapter">Δημιουργία κεφαλαίου</string>
+  <string name="configureLiveBroadcast">Ρύθμιση αναμετάδοσης</string>
   <string name="createStudy">Δημιουργία μελέτης</string>
   <string name="editStudy">Επεξεργασία μελέτης</string>
   <string name="visibility">Ορατότητα</string>
   <string name="public">Δημόσια</string>
-  <string name="unlisted">Μη καταχωρισμένη</string>
+  <string name="unlisted">Ακαταχώρητη</string>
   <string name="inviteOnly">Με πρόσκληση</string>
-  <string name="allowCloning">Δημιουργία αντιγράφου</string>
+  <string name="allowCloning">Επέτρεψε αντιγραφή</string>
   <string name="nobody">Κανένας</string>
   <string name="onlyMe">Μόνο εγώ</string>
-  <string name="contributors">Συνεισφέροντες</string>
+  <string name="contributors">Συνδημιουργοί</string>
   <string name="members">Μέλη</string>
   <string name="everyone">Οποιοσδήποτε</string>
-  <string name="enableSync">Ενεργοποίηση συγχρονισμού</string>
+  <string name="enableSync">Ενεργ. συγχρονισμού</string>
   <string name="yesKeepEveryoneOnTheSamePosition">Ναι: όλοι βλέπουν την ίδια θέση</string>
   <string name="noLetPeopleBrowseFreely">Όχι: ελεύθερη επιλογή θέσης</string>
   <string name="pinnedStudyComment">Καρφιτσωμένο σχόλιο μελέτης</string>
   <string name="start">Δημιουργία</string>
+  <string name="save">Αποθήκευση</string>
   <string name="clearChat">Εκκαθάριση συνομιλίας</string>
-  <string name="deleteTheStudyChatHistory">Θέλετε σίγουρα να διαγράψετε το ιστορικό συνομιλίας της μελέτης; Η ενέργεια αυτή δεν μπορεί να αναιρεθεί!</string>
+  <string name="deleteTheStudyChatHistory">Διαγραφή συνομιλίας μελέτης; Μη αναιρέσιμη ενέργεια!</string>
   <string name="deleteStudy">Διαγραφή μελέτης</string>
-  <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Θέλετε σίγουρα να διαγραφεί όλη η μελέτη; Η ενέργεια αυτή δεν μπορεί να αναιρεθεί! Πληκτρολογήστε το όνομα της μελέτης για επιβεβαίωση: %s</string>
-  <string name="whereDoYouWantToStudyThat">Πού θέλετε να μελετήσετε αυτή τη θέση;</string>
-  <string name="goodMove">Καλή κίνηση</string>
-  <string name="brilliantMove">Εξαιρετική κίνηση</string>
-  <string name="interestingMove">Ενδιαφέρουσα κίνηση</string>
-  <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Κίνηση αμφίβολης αξίας</string>
-  <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Μοναδική κίνηση</string>
-  <string name="zugzwang" comment="zugzwang&#10;What zugzwang is: https://lichess.org/practice/intermediate-tactics/zugzwang/9cKgYrHb/ybYJ9gNa&#10;&#10;This specific string is a label that can be applied to a position in a study, to indicate one side is in zugzwang.">Τσούγκσβανγκ</string>
-  <string name="equalPosition">Ισόπαλη θέση</string>
-  <string name="unclearPosition" comment="unclearPosition&#10;It is unclear who is winning or losing.">Ασαφής θέση</string>
-  <string name="whiteIsSlightlyBetter">Το λευκά είναι ελαφρώς καλύτερα</string>
-  <string name="blackIsSlightlyBetter">Το μαύρα είναι ελαφρώς καλύτερα</string>
-  <string name="whiteIsBetter">Τα λευκά είναι καλύτερα</string>
-  <string name="blackIsBetter">Τα μαύρα είναι καλύτερα</string>
-  <string name="whiteIsWinning">Τα λευκά κερδίζουν</string>
-  <string name="blackIsWinning">Τα μαύρα κερδίζουν</string>
-  <string name="novelty" comment="novelty&#10;&#10;A move in the opening that has not been played before.&#10;https://en.wikipedia.org/wiki/Glossary_of_chess#theoretical_novelty">Novelty</string>
-  <string name="development" comment="development&#10;Used in studies - shows that the player made a developing move (e.g. pushing pawns to open their bishops in the opening).">Ανάπτυξη</string>
-  <string name="initiative">Πρωτοβουλία</string>
-  <string name="attack" comment="attack&#10;A label that can be applied to a position in a Lichess study. Noun.">Επίθεση</string>
-  <string name="counterplay" comment="counterplay&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Generally describes a defending player who is under attack, and makes an attacking move elsewhere.">Αντεπίθεση</string>
-  <string name="timeTrouble" comment="timeTrouble&#10;A label that can be applied to a position in a Lichess study. Noun. Indicates that a player had little time to think and make this move (clock was running low).">Πίεση χρόνου</string>
-  <string name="withCompensation" comment="withCompensation&#10;&#10;Compensation is the short-term positional advantage a player has in exchange for typically material disadvantage. Short term advantages involve initiative and attack.&#10;https://en.wikipedia.org/wiki/Compensation_(chess)">Με αντάλλαγμα</string>
-  <string name="withTheIdea" comment="withTheIdea&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Shows that the player was following the theory around an opening, even after the initial opening moves.">Με ιδέα</string>
-  <string name="nextChapter">Επόμενο κεφάλαιο</string>
-  <string name="prevChapter">Προηγούμενο κεφάλαιο</string>
-  <string name="studyActions">Ρυθμίσεις μελέτης</string>
-  <string name="topics">Θέματα</string>
-  <string name="myTopics">Τα θέματά μου</string>
-  <string name="popularTopics">Δημοφιλή θέματα</string>
-  <string name="manageTopics">Διαχείριση θεμάτων</string>
-  <string name="back">Πίσω</string>
-  <string name="playAgain">Παίξτε ξανά</string>
-  <string name="whatWouldYouPlay">Τι θα παίζατε σε αυτή τη θέση;</string>
-  <string name="youCompletedThisLesson">Συγχαρητήρια! Ολοκληρώσατε αυτό το μάθημα.</string>
-  <string name="perPage">%s ανά σελίδα</string>
-  <string name="getTheTour">Χρειάζεστε βοήθεια; Ξεναγηθείτε!</string>
-  <string name="welcomeToLichessStudyTitle">Καλώς ήρθατε στις μελέτες του Lichess!</string>
-  <string name="welcomeToLichessStudyText">Αυτή είναι η κοινή σκακιέρα ανάλυσης.&lt;br&gt;&lt;br&gt;Χρησιμοποιήστε την για να αναλύσετε και να σχολιάσετε παρτίδες,&lt;br&gt;για να συζητήσετε συγκεκριμένες θέσεις με φίλους&lt;br&gt;και φυσικά για να δημιουργήσετε σκακιστικά μαθήματα!&lt;br&gt;&lt;br&gt;Η σκακιέρα ανάλυσης είναι πολύ ισχυρό εργαλείο — ας δούμε, λοιπόν, πώς λειτουργεί.</string>
-  <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Κοινοποιήθηκε και αποθηκεύτηκε</string>
-  <string name="sharedAndSavedText">Τα άλλα μέλη της μελέτης μπορούν να δουν τις κινήσεις που κάνετε σε πραγματικό χρόνο!&lt;br&gt;Και βέβαια, οτιδήποτε εισάγετε αποθηκεύεται για πάντα.</string>
-  <string name="studyMembersTitle">Μέλη μελέτης</string>
-  <string name="studyMembersText" comment="%1$s and %2$s are icons that will added at runtime">Οι %1$s θεατές μπορούν να προβάλλουν τη μελέτη και να συνομιλήσουν στο chat.&lt;br&gt;&lt;br&gt;Οι %2$s συνεισφέροντες μπορούν να εισάγουν κινήσεις και να ενημερώσουν τη μελέτη.</string>
-  <string name="addMembersText" comment="%s is an icon that will added at runtime">Κάντε κλικ στο κουμπί %s&lt;br&gt;για να επεξεργαστείτε τη λίστα με τους συνεισφέροντες.</string>
-  <string name="studyChaptersTitle">Κεφάλαια μελέτης</string>
-  <string name="studyChaptersText">Μια μελέτη μπορεί να περιέχει παραπάνω από ένα κεφάλαια.&lt;br&gt;Κάθε κεφάλαιο έχει τη δική του αρχική θέση και το δικό του δέντρο κινήσεων.</string>
-  <string name="commentPositionTitle">Δημιουργία σχολίου σε μια θέση</string>
-  <string name="commentPositionText" comment="%s is an icon that will added at runtime">Κάντε κλικ στο κουμπί %s ή δεξί κλικ στη λίστα των κινήσεων δεξιά.&lt;br&gt;Τα σχόλια κοινοποιούνται και αποθηκεύονται.</string>
-  <string name="annotatePositionTitle">Δημιουργία σχολίου με σύμβολα σε μία θέση</string>
-  <string name="annotatePositionText">Κάντε κλικ στο κουμπί !? ή δεξί κλικ στη λίστα των κινήσεων δεξιά.&lt;br&gt;Τα σχόλια με σύμβολα κοινοποιούνται και αποθηκεύονται.</string>
-  <string name="conclusionTitle">Σας ευχαριστούμε για τον χρόνο σας</string>
-  <string name="conclusionText">Μπορείτε να βρείτε τις&lt;a href=\'/study/mine/hot\'&gt;προηγούμενες μελέτες σας&lt;/a&gt; στη σελίδα προφίλ σας.&lt;br&gt;Έχουμε επίσης δημοσιεύσει μια &lt;a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;ανάρτηση για τις μελέτες στο ιστολόγιό μας&lt;/a&gt;.&lt;br&gt;Οι έμπειροι χρήστες μπορούν να πατήσουν το πλήκτρο «?» για να δουν τους διαθέσιμους συνδυασμούς πλήκτρων.&lt;br&gt;Καλή διασκέδαση!</string>
-  <string name="createChapterTitle">Ας δημιουργήσουμε μαζί ένα νέο κεφάλαιο</string>
-  <string name="createChapterText">Μια μελέτη μπορεί να περιέχει παραπάνω από ένα κεφάλαια.&lt;br&gt;Κάθε κεφάλαιο έχει το δικό του δέντρο κινήσεων&lt;br&gt;και μπορεί να δημιουργηθεί με πολλούς τρόπους.</string>
-  <string name="fromInitialPositionTitle">Αρχική θέση</string>
-  <string name="fromInitialPositionText">Η αρχική διάταξη των κομματιών της σκακιέρας.&lt;br&gt;Ιδανική επιλογή για την εξερεύνηση και τη μελέτη ανοιγμάτων.</string>
-  <string name="customPositionTitle">Προσαρμοσμένη θέση</string>
-  <string name="customPositionText">Στήστε τη σκακιέρα όπως εσείς θέλετε.&lt;br&gt;
-Ιδανική επιλογή για την εξερεύνηση και τη μελέτη φινάλε.</string>
-  <string name="loadGameFromTheWebTitle">Φορτώστε παρτίδα από το διαδίκτυο</string>
-  <string name="fromFenStringTitle">Θέση από FEN</string>
-  <string name="fromFenStringText">Φορτώστε μία θέση επικολλώντας το αντίστοιχο FEN&lt;br&gt;&lt;i&gt;(π.χ. 4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w)&lt;/i&gt;&lt;br&gt;αν θέλετε το κεφάλαιο της μελέτης να ξεκινά από αυτή τη θέση.</string>
-  <string name="fromPgnGameTitle">Παρτίδα από αρχείο PGN</string>
-  <string name="fromPgnGameText">Φορτώστε μια παρτίδα επικολλώντας το αντίστοιχο&lt;br&gt;αρχείο PGN για να φορτώσετε τις κινήσεις, τα σχόλια και τις βαριάντες στο κεφάλαιο.</string>
-  <string name="variantsAreSupportedTitle">Οι μελέτες υποστηρίζουν τις παραλλαγές</string>
-  <string name="variantsAreSupportedText">Μπορείτε να δημιουργήσετε μία μελέτη Crazyhouse&lt;br&gt;η μία μελέτη με οποιαδήποτε άλλη παραλλαγή υποστηρίζει το Lichess!</string>
-  <string name="chapterConclusionText">Τα κεφάλαια αποθηκεύονται για πάντα&lt;br&gt;Ευχόμαστε καλή διασκέδαση και καλή επιτυχία στην οργάνωση του σκακιστικού σας περιεχομένου!</string>
-  <string name="doubleDefeat">Διπλή ήττα</string>
-  <string name="blackDefeatWhiteCanNotWin">Τα μαύρα χάνουν, αλλά τα λευκά δεν μπορούν να κερδίσουν</string>
-  <string name="whiteDefeatBlackCanNotWin">Τα λευκά χάνουν, αλλά τα μαύρα δεν μπορούν να κερδίσουν</string>
-  <string name="searchChapters">Αναζήτηση κεφαλαίων</string>
-  <string name="searchGames">Αναζήτηση παρτίδων</string>
+  <string name="deleteTheEntireStudy">Διαγραφή ολόκληρης μελέτης; Μη αναιρέσιμη ενέργεια!</string>
+  <string name="whereDoYouWantToStudyThat">Που θέλετε να δημιουργήσω την μελέτη;</string>
+  <string name="studyTopics">Study topics</string>
+  <string name="topicsDescription">Topics to organize your studies with</string>
+  <string name="myTopics">My topics</string>
+  <string name="popularTopics">Popular topics</string>
+  <string name="manageTopics">Manage topics</string>
+  <string name="startTag" comment="Tags for kif and csa">Start</string>
+  <string name="endTag" comment="Tags for kif and csa">End</string>
+  <string name="siteTag" comment="Tags for kif and csa">Site</string>
+  <string name="eventTag" comment="Tags for kif and csa">Event</string>
+  <string name="timeControlTag" comment="Tags for kif and csa">Time control</string>
+  <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Elo</string>
+  <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s title</string>
+  <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s team</string>
+  <string name="openingTag" comment="Tags for kif and csa">Opening</string>
+  <string name="resultTag" comment="Tags for kif and csa">Result</string>
+  <string name="problemNameTag" comment="Tags for kif and csa">Problem name</string>
+  <string name="problemIdTag" comment="Tags for kif and csa">Problem Id</string>
+  <string name="dateOfPublicationTag" comment="Tags for kif and csa">Date of publication</string>
+  <string name="composerTag" comment="Tags for kif and csa">Composer</string>
+  <string name="publicationTag" comment="Tags for kif and csa">Publication</string>
+  <string name="collectionTag" comment="Tags for kif and csa">Collection</string>
+  <string name="lengthTag" comment="Tags for kif and csa">Length</string>
+  <string name="prizeTag" comment="Tags for kif and csa">Prize</string>
+  <string name="initHelp" comment="Interactive study lesson">Help the player find the initial move, with a comment.</string>
+  <string name="introGamebook" comment="Interactive study lesson">Introduce the gamebook with a comment</string>
+  <string name="putFirstMove" comment="Interactive study lesson">Put the opponent\'s first move on the board.</string>
+  <string name="explainMove" comment="Interactive study lesson">Explain the opponent move, and help the player find the next move, with a comment.</string>
+  <string name="reflectOnMove" comment="Interactive study lesson">You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.</string>
+  <string name="variationMoves" comment="Interactive study lesson">Add variation moves to explain why specific other moves are wrong.</string>
+  <string name="explainWrongMove" comment="Interactive study lesson">Explain why this move is wrong in a comment</string>
+  <string name="orPromote" comment="Interactive study lesson">Or promote it as the mainline if it is the right move.</string>
+  <string name="otherMove" comment="Interactive study lesson">When any other wrong move is played:</string>
+  <string name="explainAllWrong" comment="Interactive study lesson">Explain why all other moves are wrong</string>
+  <string name="hintOnDemand" comment="Interactive study lesson">Optional, on-demand hint for the player:</string>
+  <string name="playerTip" comment="Interactive study lesson">Give the player a tip so they can find the right move</string>
+  <string name="playQuestion" comment="Interactive study lesson">What would you play in this position?</string>
 </resources>

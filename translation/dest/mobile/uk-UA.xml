@@ -1,51 +1,82 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">Погодитися на  нічию?</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">Про сайт</string>
   <string name="account" comment="The account screen title.">Обліковий запис</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Налаштування облікового запису</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Ці налаштування застосовуються до вашого облікового запису Lichess і будуть використовуватися на всіх пристроях.</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Ці налаштування застосовуються до вашого облікового запису Lishogi і будуть використовуватися на всіх пристроях.</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Додати до дослідження</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Усі ігри</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Дозволяти повернення ходів та підказки</string>
-  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Журнали застосунку</string>
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">Темна aMOLED</string>
+  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Журнали застосунку</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Ви впевнені?</string>
-  <string name="areYouSureDownloadNnue" comment="Confirmation dialog before downloading the Stockfish NNUE file. %s is the download size, e.g. '40MB'.">Ви справді хочете завантажити файл NNUE (%s)?</string>
-  <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Позиція шахівниці в альбомному режимі</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">Налаштування дошки</string>
-  <string name="bronsteinDelay" comment="Name of the Bronstein delay chess clock time control type.">Затримка Бронштейна (або просто:Затримка за Бронштейном)</string>
+  <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Фонове зображення</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">Наосліп</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Підсвітлення кольором (останнього ходу та шаху)</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Застосувати кольори за замовчуванням</string>
+  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Налаштування дошки</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Розрахунок ходів...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Можна вимкнути під час гри в меню дошки</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Скасувати запит на повторну гру</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Скасувати пропозицію повернення ходу</string>
+  <string name="cannotFilterByUnstableRating" comment="Explains why the rating range of the opponents cannot be set.">Ми не можемо фільтрувати за рейтингом, тому що ваш рейтинг нестабільний.
+Грайте в рейтингові ігри, аби покращити його стабільність.</string>
   <string name="challengeCreated" comment="Shown as a bottom banner when another player has been challenged.">Виклик створено: Ви отримаєте повідомлення, коли почнеться гра.\nВи можете перейти до неї з головної сторінки.</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Будь ласка, замість цього відправте мені товариський виклик.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">Зараз я не приймаю викликів.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">Зараз не найкращий час для мене, будь ласка, напишіть пізніше.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">Я не приймаю виклики від ботів.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">Я приймаю виклики лише від ботів.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Будь ласка, замість цього відправте мені рейтинговий виклик.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">Я не приймаю виклики з таким контролем часу.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">Цей контроль часу занадто швидкий для мене, будь ласка, киньте виклик з більш повільною грою.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">Цей контроль часу занадто повільний для мене, будь ласка, киньте виклик з більш швидкою грою.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">Я не бажаю наразі грати цей варіант.</string>
   <string name="challengeFromPosition" comment="Menu action in the board editor to challenge a friend from the edited position.">• 
 Виклик із позиції</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">Кинути виклик %s</string>
   <string name="chapterName" comment="Label of the text field to name a new study chapter.">Назва розділу</string>
-  <string name="chessEngine" comment="Chess engine settings screen title.">Шаховий рушій</string>
   <string name="chooseCustomBackground" comment="Theme settings entry that opens the custom background picker.">Вибрати власний фон або Вибрати власне тло</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Очистити</string>
   <string name="clearMoves" comment="Menu action that removes all moves and variations from the standalone analysis board.">Очистити ходи</string>
-  <string name="codeExpiresMessage" comment="Shown below the login code field in the email sign in flow.">Код діє протягом 5 хвилин і може бути використаний лише один раз.</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">Код</string>
-  <string name="codeLengthMessage" comment="Validation error when the entered login code has the wrong length. %s is the expected length, e.g. 6.">Довжина коду становить %s символів.</string>
+  <string name="closeAccountForeverLabel" comment="Checkbox of the form that closes the account.">Закрити назавжди: його неможливо буде відкрити</string>
+  <string name="closeAccountForeverWarning" comment="Explains the checkbox that closes the account forever.">Не дозволяти відкриття облікового запису. Якщо ви оберете цю опцію, навіть адміністратори не зможуть відкрити ваш обліковий запис за вашим запитом.</string>
+  <string name="closeYourAccount" comment="Link in the text: Would you like to close your account instead?">закрити обліковий запис</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Згорнути варіанти</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Комп\'ютерний аналіз вимкнено</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Знайти поле</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Назва поля</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Ви маєте 30 секунд для того, щоб відмітити якнайбільше полів!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Скопійовано.</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">Скопіювати до буферу обміну</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Очистити збережений хід</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Оновлення заочних партій</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">Змінити</string>
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">Порада: Можна додавати більше віджетів на головний екран або прибирати непотрібні!</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">Прибрати</string>
-  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Очистити журнал?</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">Небезпечна зона</string>
+  <string name="deleteAccountConfirmText" comment="Checkbox of the form that deletes the account.">Я розумію, що видалені облікові записи неможливо відновити</string>
+  <string name="deleteAccountWarning" comment="Text of the form that deletes the account.">Коли ви видалите обліковий запис, він видалиться з Lishogi, і навіть адміністратори не зможуть його відновити.</string>
+  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Очистити журнал?</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">Видалити свій обліковий запис</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">Стислий</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">Детальний</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Завантажити з коментарями</string>
+  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament.">
+Завантажити мої партії</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Завантажити без коментарів</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">
 Ви приймаєте виклик?</string>
-  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament as a PGN.">
-Завантажити мої партії</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">Відгук</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Шанс нічиєї</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Увімкнути</string>
+  <string name="engineSettings" comment="Title of a section of the analysis settings.">Налаштування рушія</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Відгук</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">
 Фільтри</string>
-  <string name="flipClock" comment="Tooltip of the button that flips the chess clock orientation.">Перевернути годинник</string>
+  <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Перевернути годинник</string>
   <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">
 Перевертати фігури та інформацію про суперника після ходу</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Зберегти як GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Отримуйте відгуки про свої ходи</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Добрий день, %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Добрий день</string>
@@ -56,41 +87,37 @@
 Привіт</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Головна</string>
   <string name="httpLogs" comment="Settings entry and screen title showing the network request logs stored on the device.">Журнал мережі</string>
-  <string name="ifAccountMatchesCodeSent" comment="Shown after requesting an email login code. %1$s is the email address, %2$s is the code length.">Якщо обліковий запис збігається з %1\(s, на нього було надіслано код із \%2\)s символів. Перевірте свою поштову скриньку та введіть код нижче.</string>
-  <string name="invalidOrExpiredLoginCode" comment="Error shown when an email login code is wrong or expired.">Цей код недійсний або його термін дії закінчився.</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Вбудована нотація</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Дитячий режим активовано.</string>
+  <string name="less" comment="Button that shows fewer lines.">Менше</string>
+  <string name="loadPosition" comment="Button of the board editor.">Завантажити позицію</string>
   <string name="localDatabaseSize" comment="Settings screen entry showing the size of the local database.">Розмір локальної бази даних</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Вашим обліковим записом керує інший користувач, тож його не можна видалити.</string>
   <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">Хід після відпускання</string>
   <string name="moveOnReleaseSubtitle" comment="Explanation of the 'Move on release' board setting.">Якщо ви переміщуєте фігуру дотиком, хід робиться тоді, коли ви підіймати палець. Це дозволяє ковзати пальцем, щоб змінити кінцеве поле.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">Ви повинні ввійти, аби переглянути цю сторінку.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s друг у мережі</item>
+    <item quantity="few">%s друга у мережі</item>
+    <item quantity="many">%s друзів у мережі</item>
+    <item quantity="other">%s друзів у мережі</item>
+  </plurals>
   <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">Офлайн задачі</string>
+  <string name="newDirectMessage" comment="Name of a category of notifications in the system settings.">Нові особисті повідомлення</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">Нова гра</string>
+  <string name="nextChapter" comment="Button of a study.">Наступний розділ</string>
   <string name="nextMistake" comment="Bottom bar button in the retro (mistake finder) analysis mode.">Наступна помилка</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">Немає результатів</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">Ви не слідкуєте за користувачами.</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">Поки тут нічого немає.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">Гаразд</string>
-  <string name="openingExplorerNotAvailableOffline" comment="Shown in the opening explorer when the device is offline.">Довідник дебютів недоступний в режимі офлайн.</string>
-  <string name="orImportPgnFile" comment="Button text to import a PGN file from the device">Чи завантажте файл PGN</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Поточні</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Тільки існуючі бесіди</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Або дайте вашому супернику просканувати цей QR-код</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">За дошкою</string>
   <string name="pasteFromClipboard" comment="Tooltip of the paste button in study chapter creation.">Вставити з буфера обміну</string>
-  <string name="perfShortAntichess" comment="Short label for the Antichess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Антишахи</string>
-  <string name="perfShortAtomic" comment="Short label for the Atomic performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Атомічні</string>
-  <string name="perfShortBlitz" comment="Short label for the Blitz chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Бліц</string>
-  <string name="perfShortBullet" comment="Short label for the Bullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Куля</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">960</string>
-  <string name="perfShortClassical" comment="Short label for the Classical chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Класичні</string>
-  <string name="perfShortCorrespondence" comment="Short label for the Correspondence chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Заочні</string>
-  <string name="perfShortCrazyhouse" comment="Short label for the Crazyhouse performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Шалені</string>
-  <string name="perfShortFromPosition" comment="Short label for the From Position chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">З позиції</string>
-  <string name="perfShortHorde" comment="Short label for the Horde performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Орда</string>
-  <string name="perfShortKingOfTheHill" comment="Short label for the King of the Hill performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">К-ль гори</string>
+  <string name="perfShortCorrespondence" comment="Short label for the Correspondence performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Заочні</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Задачі</string>
-  <string name="perfShortRacingKings" comment="Short label for the Racing Kings performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Перегони</string>
-  <string name="perfShortRapid" comment="Short label for the Rapid chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Швидкі</string>
-  <string name="perfShortThreeCheck" comment="Short label for the Three-check performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">3 шахи</string>
-  <string name="perfShortUltraBullet" comment="Short label for the UltraBullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Ультра</string>
-  <string name="pgnCopied" comment="Snackbar shown after copying a PGN line to the clipboard.">• 
-PGN скопійовано.
-</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">Гравці з «%s»</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Ліворуч</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Праворуч</string>
@@ -99,22 +126,36 @@ PGN скопійовано.
 </string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Збільшувати розмір фігури при перетягуванні</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Попередня</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Не вподобати задачу</string>
   <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Перегляньте свої минулі спроби розв’язання задач.</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s зіграно</item>
+    <item quantity="few">%s зіграно</item>
+    <item quantity="many">%s зіграно</item>
+    <item quantity="other">%s зіграно</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s повторити</item>
+    <item quantity="few">%s повторити</item>
+    <item quantity="many">%s повторити</item>
+    <item quantity="other">%s повторити</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Немає що показати, спочатку вирішіть кілька задач!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Задачі</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Ви хочете закінчити цю серію?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Нічого не знайдено, будь ласка, змініть фільтри</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">Нічого показати. Зіграйте в гру Puzzle Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">Розв\'яжіть якомога більше задач за 3 хвилини.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Розв\'язуйте задачі з улюбленими дебютами або обирайте тему.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Задачі</string>
-  <string name="rateThisApp" comment="Settings screen entry that opens the app store listing.">• 
-Оцінити цей додаток
-</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Нічого показати. Зіграйте в гру Tsume Storm.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Розв\'яжіть якомога більше задач за 3 хвилини.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Вподобати задачу</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Швидкий старт</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Останні ігри</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Недавні пошуки</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Видалити закладку</string>
-  <string name="selectAStudy" comment="Screen title when choosing a study to add a PGN to.">Вибір дослідження</string>
-  <string name="sendMeACode" comment="Button that requests an email login code on the email sign in screen.">• 
-Надіслати мені код
-</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Здатися</string>
+  <string name="resume" comment="Button of the shogi clock.">Відновити</string>
+  <string name="searchTime" comment="Engine setting: how long it looks at a position.">Час пошуку</string>
+  <string name="searchTimeDescription" comment="Explains the search time of the engine.">Установити час для оцінки нових позицій</string>
+  <string name="selectAStudy" comment="Screen title when choosing a study to add a game to.">Вибір дослідження</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">Аналіз на сервері</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Розташування годинника</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">Шаблони</string>
@@ -126,7 +167,6 @@ PGN скопійовано.
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Домашні віджети</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Повноекранний режим</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Приховати інтерфейс системи під час гри. Використовуйте, якщо вас турбують навігаційні жести системи по краях екрану. Застосовується до екранів гри та задач.</string>
-  <string name="settingsMaterialDifferenceCapturedPieces" comment="A value of the material difference settings choice (to show all captured pieces instead of material difference).">Взяті фігури</string>
   <string name="settingsPickAnImage" comment="Displayed in theme background choice screen, to allow user to pick an image from the image library as app custom background.">Вибрати зображення</string>
   <string name="settingsPickAnImageBlur" comment="Displayed in theme background choice screen, to blur the chosen image.">Розмити зображення</string>
   <string name="settingsPickAnImageHelp" comment="Displayed in theme background choice screen, to help user pick an image.">Користувацький фон активний лише в темному режимі. Рекомендується темне зображення.</string>
@@ -135,8 +175,8 @@ PGN скопійовано.
   <string name="settingsPickAnImageSwipeToDisplay" comment="Displayed in theme background choice screen, when viewing colors presets to display other colors backgrounds.">Проведіть для показу інших фонів</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Натисніть або перенесіть</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Натиснути на два поля</string>
-  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lichess account.">• 
-Ваші налаштування збережено у вашому обліковому записі Lichess. Вони будуть синхронізовані на всіх ваших пристроях.
+  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">• 
+Ваші налаштування збережено у вашому обліковому записі Lishogi. Вони будуть синхронізовані на всіх ваших пристроях.
 </string>
   <string name="settingsShapeDrawing" comment="Entry in the settings.">Малювання фігур</string>
   <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Намалюйте фігури за допомогою двох пальців: прикладіть палець до порожнього квадрата та перетягніть інший палець, щоб намалювати форму.</string>
@@ -147,41 +187,112 @@ PGN скопійовано.
   <string name="shareChallengeUrl" comment="Bottom bar button that shares the open challenge URL.">• 
 Поділитися посиланням на виклик
 </string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Поділитися PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Поділитися посиланням на гру</string>
-  <string name="shareLocalAnalysisPgn" comment="Menu action that shares the local analysis PGN from the analysis screen.">• 
-Поділитися PGN локального аналізу
-</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">Поділитися FEN</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">Поділитися задачею</string>
   <string name="showComments" comment="Shown in the analysis screen.">Показати коментарі</string>
   <string name="showEngineLines" comment="Analysis/broadcast/study settings switch that toggles engine lines.">Показувати лінії рушія</string>
   <string name="showEvaluationGauge" comment="Analysis/broadcast settings switch that toggles the evaluation gauge.">Показувати шкалу оцінки</string>
+  <string name="showPassword" comment="Label of the button of a password field.">Показати пароль</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Показати результат</string>
-  <string name="signInWithBrowser" comment="Sign in option that starts the OAuth browser flow.">Увійти через браузер</string>
-  <string name="signInWithEmail" comment="Sign in option and screen title for the email login code flow.">Увійти через пошту  (або: Увійти за допомогою електронної пошти)</string>
-  <string name="simpleDelay" comment="Name of the simple delay chess clock time control type.">Проста затримка</string>
-  <string name="smallBoard" comment="Analysis/broadcast/study settings switch that uses a smaller board.">Мала шахівниця</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Показувати варіанти стрілками</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Щось пішло не так.</string>
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Сортувати друзів</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Початок через</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Не показувати загрози</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">Цього місяця</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">Цього тижня</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Вітаємо! Ви завершили цей урок.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Системні кольори</string>
-  <string name="tablebaseOffline" comment="Message shown when the endgame tablebase is not available offline.">Ендшпільні таблиці недоступні офлайн.</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Повернення ходу</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Тема</string>
-  <string name="toBeAnnounced" comment="Label for a broadcast calendar section when the broadcast date has not been announced.">Бути проголошеним</string>
+  <string name="threads" comment="Engine setting: number of threads.">Потоки</string>
+  <string name="threadsDescription" comment="Explains the number of threads of the engine.">Більше потоків буде споживати більше заряду акумулятора, але надаватиме кращий аналіз</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">за %s день</item>
+    <item quantity="few">за %s дні</item>
+    <item quantity="many">за %s днів</item>
+    <item quantity="other">за %s дня</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">за %s годину</item>
+    <item quantity="few">за %s години</item>
+    <item quantity="many">за %s годин</item>
+    <item quantity="other">за %s години</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">за %s хвилину</item>
+    <item quantity="few">за %s хвилини</item>
+    <item quantity="many">за %s хвилин</item>
+    <item quantity="other">за %s хвилини</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">за %s місяць</item>
+    <item quantity="few">за %s місяці</item>
+    <item quantity="many">за %s місяців</item>
+    <item quantity="other">за %s місяця</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">за %s секунду</item>
+    <item quantity="few">за %s секунди</item>
+    <item quantity="many">за %s секунд</item>
+    <item quantity="other">за %s секунди</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">за %s тиждень</item>
+    <item quantity="few">за %s тижні</item>
+    <item quantity="many">за %s тижнів</item>
+    <item quantity="other">за %s тижня</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s день тому</item>
+    <item quantity="few">%s дні тому</item>
+    <item quantity="many">%s днів тому</item>
+    <item quantity="other">%s дня тому</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s годину тому</item>
+    <item quantity="few">%s години тому</item>
+    <item quantity="many">%s годин тому</item>
+    <item quantity="other">%s години тому</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s хвилину тому</item>
+    <item quantity="few">%s хвилини тому</item>
+    <item quantity="many">%s хвилин тому</item>
+    <item quantity="other">%s хвилини тому</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">залишилася %s хвилина</item>
+    <item quantity="few">залишилося %s хвилини</item>
+    <item quantity="many">залишилося %s хвилин</item>
+    <item quantity="other">залишилося %s хвилини</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s місяць тому</item>
+    <item quantity="few">%s місяці тому</item>
+    <item quantity="many">%s місяців тому</item>
+    <item quantity="other">%s місяця тому</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s тиждень тому</item>
+    <item quantity="few">%s тижні тому</item>
+    <item quantity="many">%s тижнів тому</item>
+    <item quantity="other">%s тижня тому</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">зараз</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Перемкнути анотації ходів</string>
   <string name="tooManyLoginAttempts" comment="Error shown when too many email login code requests were made.">• 
 Забагато спроб. Будь ласка, спробуйте пізніше.
 </string>
   <string name="tournamentCompleted" comment="Title of a tab in the tournament screen, showing tournaments that are already completed. Translation should be short ideally one word" maxLength="10">Завершені</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">ЧаПи про турнір Арена</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">До моєї сторінки</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Варіант %s не підтримується у цій версії.</string>
-  <string name="useSymmetricPieces" comment="Over the board display setting: use the same piece shape for both sides.">• 
-Використовувати симетричні фігури
-</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Переглянути гру</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Переглянути ліцензії</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Очікування на суперника...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Дивитися</string>
-  <string name="weWillEmailYouCode" comment="Shown on the email sign in screen before requesting a login code.">Ми надішлемо вам код для входу на електронну пошту.</string>
+  <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Нам шкода, що ви йдете.</string>
+  <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Бажаєте натомість %s?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Не можна кидати виклик собі</string>
 </resources>

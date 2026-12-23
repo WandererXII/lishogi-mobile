@@ -1,46 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">Přijmout remízu?</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">O aplikaci</string>
   <string name="account" comment="The account screen title.">Účet</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Předvolby účtu</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Tyto předvolby jsou aplikovány na váš Lichess účet a budou použity napříč všemi zařízeními.</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Tyto předvolby jsou aplikovány na váš Lishogi účet a budou použity napříč všemi zařízeními.</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Přidat do studie</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Všechny hry</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Povolit vrácení tahů a nápovědy</string>
-  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Záznamy aplikace</string>
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">Černé (Amoled)</string>
+  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Záznamy aplikace</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Jste si jistí?</string>
-  <string name="areYouSureDownloadNnue" comment="Confirmation dialog before downloading the Stockfish NNUE file. %s is the download size, e.g. '40MB'.">Jste si jisti, že chcete stáhnout NNUE soubor (%s)?</string>
-  <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Poloha šachovnice v režimu na šířku</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">Nastavení šachovnice</string>
-  <string name="bronsteinDelay" comment="Name of the Bronstein delay chess clock time control type.">Bronsteinovo zpoždění</string>
+  <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Obrázek na pozadí</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">Páska přes oči</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Vrátit barvy na původní nastavení</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Výpočet tahů...</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Zrušit nabídku odvety</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Zrušit nabídku vrácení tahu</string>
+  <string name="cannotFilterByUnstableRating" comment="Explains why the rating range of the opponents cannot be set.">Filtrování podle hodnocení není možné, protože vaše hodnocení není stabilní. Hraním hodnocených partií se stabilita zvýší.</string>
   <string name="challengeCreated" comment="Shown as a bottom banner when another player has been challenged.">Byla vytvořena výzva: Budete upozorněni, až hra začne.\nMůžete se k ní dostat z domovské obrazovky.</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Vyzvěte mě raději k nehodnocené partii.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">V tuto chvíli nepřijímám výzvy.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">Teď nemohu, požádejte mne prosím později.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">Nepřijímám výzvy od botů.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">Přijímám výzvy pouze od botů.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Vyzvěte mě raději k hodnocené partii.</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">Nyní nepřijímám výzvy variant.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">V tuto chvíli nepřijímám výzvy s tímto časovým tempem.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">Toto časové tempo je na mne příliš rychlé, vyzvi mně prosím na pomalejší.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">Vyzvi mne prosím k delší partii, toto časové tempo je na mne moc rychlé.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">Tuto variantu momentálně nechci hrát.</string>
   <string name="challengeFromPosition" comment="Menu action in the board editor to challenge a friend from the edited position.">Vyzvat z pozice</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">Vyzvat %s</string>
   <string name="chapterName" comment="Label of the text field to name a new study chapter.">Název kapitoly</string>
-  <string name="chessEngine" comment="Chess engine settings screen title.">Šachový engine</string>
   <string name="chooseCustomBackground" comment="Theme settings entry that opens the custom background picker.">Vybrat vlastní pozadí</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Vymazat</string>
   <string name="clearMoves" comment="Menu action that removes all moves and variations from the standalone analysis board.">Vymazat tahy</string>
-  <string name="codeExpiresMessage" comment="Shown below the login code field in the email sign in flow.">Kód vyprší za 5 minut a lze ho použít pouze jednou.</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">Kód</string>
-  <string name="codeLengthMessage" comment="Validation error when the entered login code has the wrong length. %s is the expected length, e.g. 6.">Kód má %s znaků.</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Schovat variace</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Analýza počítačem je vypnutá</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Najděte pole</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Pojmenujte pole</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Máte 30 vteřin, abyste správně určili co nejvíce polí!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Zkopírováno.</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">Zkopíruj do schránky</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Vymazat uložené tahy</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Aktualizace korespondenční hry</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">Přizpůsobit</string>
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">Tip: Můžete přidat další widgety na domovskou obrazovku nebo odebrat ty, které nepotřebujete!</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">Zavřít</string>
-  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Chcete odstranit všechny záznamy?</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">Nebezpečná zóna</string>
+  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Chcete odstranit všechny záznamy?</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">Smazat svůj účet</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">Kompaktní</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">Podrobné</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Stáhnout s poznámkami</string>
+  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament.">Stáhnout mé hry</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Stáhnout jako text</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">Přijímáte výzvu?</string>
-  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament as a PGN.">Stáhnout mé hry</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">Zpětná vazba</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Poměr remíz</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Povolit analýzu</string>
+  <string name="engineSettings" comment="Title of a section of the analysis settings.">Nastavení enginu</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Zpětná vazba</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Filtry</string>
-  <string name="flipClock" comment="Tooltip of the button that flips the chess clock orientation.">Otočit hodiny</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Otočit šachovnici po zahrání tahu</string>
+  <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Otočit hodiny</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Uložit jako GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Dostávat hodnocení tahů</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Dobrý den, %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Dobrý den</string>
@@ -50,57 +72,72 @@
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">Ahoj</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Domů</string>
   <string name="httpLogs" comment="Settings entry and screen title showing the network request logs stored on the device.">Síťové záznamy</string>
-  <string name="ifAccountMatchesCodeSent" comment="Shown after requesting an email login code. %1$s is the email address, %2$s is the code length.">Pokud účtu odpovídá adresa %1$s, byl na ni odeslán kód o délce %2$s znaků. Zkontrolujte doručenou poštu a zadejte kód níže.</string>
-  <string name="invalidOrExpiredLoginCode" comment="Error shown when an email login code is wrong or expired.">Tento kód je neplatný nebo vypršela jeho platnost.</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Notace v řádcích</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Dětský režim je povolen.</string>
+  <string name="less" comment="Button that shows fewer lines.">Méně</string>
+  <string name="loadPosition" comment="Button of the board editor.">Nahrát pozici</string>
   <string name="localDatabaseSize" comment="Settings screen entry showing the size of the local database.">Velikost místní databáze</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Váš účet je spravován a nemůže být zrušen.</string>
   <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">Táhnout po zvednutí prstu</string>
   <string name="moveOnReleaseSubtitle" comment="Explanation of the 'Move on release' board setting.">Při tahu klepnutím se tah provede až po zvednutí prstu, takže můžete posunutím změnit cílové pole.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">Pro zobrazení této stránky musíte být přihlášeni.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s kamarád online</item>
+    <item quantity="few">%s kamarádi online</item>
+    <item quantity="many">%s kamarádů online</item>
+    <item quantity="other">%s kamarádů online</item>
+  </plurals>
   <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">Offline úlohy</string>
+  <string name="newDirectMessage" comment="Name of a category of notifications in the system settings.">Nová zpráva</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">Nová hra</string>
+  <string name="nextChapter" comment="Button of a study.">Další kapitola</string>
   <string name="nextMistake" comment="Bottom bar button in the retro (mistake finder) analysis mode.">Další chyba</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">Žádné výsledky</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">Nesledujete žádného uživatele.</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">Momentálně zde není nic k vidění.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">OK</string>
-  <string name="openingExplorerNotAvailableOffline" comment="Shown in the opening explorer when the device is offline.">Průzkumník otevření není dostupný offline.</string>
-  <string name="orImportPgnFile" comment="Button text to import a PGN file from the device">Nebo nahrajte soubor PGN</string>
-  <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">Jako na šachovnici</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Probíhající</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Pouze existující konverzace</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Nebo nechte soupeře naskenovat tento QR kód</string>
   <string name="pasteFromClipboard" comment="Tooltip of the paste button in study chapter creation.">Vložit ze schránky</string>
-  <string name="perfShortAntichess" comment="Short label for the Antichess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Antichess</string>
-  <string name="perfShortAtomic" comment="Short label for the Atomic performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Atomové</string>
-  <string name="perfShortBlitz" comment="Short label for the Blitz chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Blitz</string>
-  <string name="perfShortBullet" comment="Short label for the Bullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Bullet</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">960</string>
-  <string name="perfShortClassical" comment="Short label for the Classical chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Klasické</string>
-  <string name="perfShortCorrespondence" comment="Short label for the Correspondence chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Koresp.</string>
-  <string name="perfShortCrazyhouse" comment="Short label for the Crazyhouse performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Crazy</string>
-  <string name="perfShortFromPosition" comment="Short label for the From Position chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Z pozice.</string>
-  <string name="perfShortHorde" comment="Short label for the Horde performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Horde</string>
-  <string name="perfShortKingOfTheHill" comment="Short label for the King of the Hill performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">KotH</string>
+  <string name="perfShortCorrespondence" comment="Short label for the Correspondence performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Koresp.</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Úlohy</string>
-  <string name="perfShortRacingKings" comment="Short label for the Racing Kings performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Závodní</string>
-  <string name="perfShortRapid" comment="Short label for the Rapid chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Rapid</string>
-  <string name="perfShortThreeCheck" comment="Short label for the Three-check performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">3šachy</string>
-  <string name="perfShortUltraBullet" comment="Short label for the UltraBullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Ultra</string>
-  <string name="pgnCopied" comment="Snackbar shown after copying a PGN line to the clipboard.">PGN zkopírováno.</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">Hráči s „%s“</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Vlevo</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Vpravo</string>
   <string name="practiceMode" comment="Offline computer game setting that enables practice mode.">Režim tréninku</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Zvětšit taženou figuru</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Předchozí</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Špatná úloha</string>
   <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Zkontrolujte své předchozí pokusy o řešení úloh.</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s zahána</item>
+    <item quantity="few">%s zahrány</item>
+    <item quantity="many">%s zahráno</item>
+    <item quantity="other">%s zahráno</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s k opakování</item>
+    <item quantity="few">%s k opakování</item>
+    <item quantity="many">%s k opakování</item>
+    <item quantity="other">%s k opakování</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Nic k zobrazení, jděte nejdříve zkusit nějaké úlohy!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Úlohy</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Chceš ukončit tento běh?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Nic k zobrazení, prosím změn filtry</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">Nic k zobrazení. Zahrajte si nějaké běhy Puzzle Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">Vyřešte co nejvíce úloh za 3 minuty.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Hrajte úlohy ze svých oblíbených zahájení, nebo si zvolte téma.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Úlohy</string>
-  <string name="rateThisApp" comment="Settings screen entry that opens the app store listing.">Ohodnotit aplikaci</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Nic k zobrazení. Zahrajte si nějaké běhy Tsume Storm.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Vyřešte co nejvíce úloh za 3 minuty.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Dobrá úloha</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Rychlá hra</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Nedávné hry</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Nedávná vyhledávání</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Odebrat záložku</string>
-  <string name="selectAStudy" comment="Screen title when choosing a study to add a PGN to.">Vybrat studii</string>
-  <string name="sendMeACode" comment="Button that requests an email login code on the email sign in screen.">Pošlete mi kód</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Vzdát hru</string>
+  <string name="resume" comment="Button of the shogi clock.">Pokračovat</string>
+  <string name="searchTime" comment="Engine setting: how long it looks at a position.">Čas hledání</string>
+  <string name="searchTimeDescription" comment="Explains the search time of the engine.">Nastavit čas pro vyhodnocení čerstvých pozic</string>
+  <string name="selectAStudy" comment="Screen title when choosing a study to add a game to.">Vybrat studii</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">Analýza na serveru</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Pozice hodin</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">Šablony</string>
@@ -112,16 +149,13 @@
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Widgety na domovské obrazovce</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Režim bez rušení</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Skrýt uživatelské rozhraní během hraní. Použij toto nastavení, pokud tě rozptylují navigační gesta systému na okraji obrazovky. Aplikuje se pro obrazovky partií a úloh.</string>
-  <string name="settingsMaterialDifferenceCapturedPieces" comment="A value of the material difference settings choice (to show all captured pieces instead of material difference).">Sebrané figury</string>
   <string name="settingsPickAnImage" comment="Displayed in theme background choice screen, to allow user to pick an image from the image library as app custom background.">Vybrat obrázek</string>
   <string name="settingsPickAnImageBlur" comment="Displayed in theme background choice screen, to blur the chosen image.">Rozmazat obrázek</string>
   <string name="settingsPickAnImageHelp" comment="Displayed in theme background choice screen, to help user pick an image.">Vlastní pozadí funguje pomůže ve tmavém režimu. Doporučuje se tmavý obrázek.</string>
-  <string name="settingsPickAnImageHideBoard" comment="Displayed in theme background choice screen, to hide the board when viewing chosen image.">Skrýt šachovnici</string>
-  <string name="settingsPickAnImageShowBoard" comment="Displayed in theme background choice screen, to show the board when viewing chosen image.">Zobrazit šachovnici</string>
   <string name="settingsPickAnImageSwipeToDisplay" comment="Displayed in theme background choice screen, when viewing colors presets to display other colors backgrounds.">Přejetím zobrazíš další pozadí</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Klikni nebo přetáhni</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Kliknout na dva pole</string>
-  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lichess account.">Vaše předvolby byly uloženy ve vašem Lichess účtu. Budou synchronizovány napříč všemi zařízeními.</string>
+  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Vaše předvolby byly uloženy ve vašem Lishogi účtu. Budou synchronizovány napříč všemi zařízeními.</string>
   <string name="settingsShapeDrawing" comment="Entry in the settings.">Kreslení tvarů</string>
   <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Pomocí dvou prstů kreslete tvary: podržte jeden prst na prázdném poli a tahem druhého prstu nakreslete tvar.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Zobrazit okraj</string>
@@ -129,35 +163,108 @@
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Je-li zapnuto, zařízení po tahu nebo braní figury krátce zavibruje.</string>
   <string name="share" comment="Generic label of a button or menu action that shares something (a game, a position, a link...).">Sdílet</string>
   <string name="shareChallengeUrl" comment="Bottom bar button that shares the open challenge URL.">Sdílet odkaz na výzvu</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Sdílet PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Sdílet URL hry</string>
-  <string name="shareLocalAnalysisPgn" comment="Menu action that shares the local analysis PGN from the analysis screen.">Sdílet místní analýzu PGN</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">Sdílet pozici jako FEN</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">Sdílet tuto úlohu</string>
   <string name="showComments" comment="Shown in the analysis screen.">Zobrazit komentáře</string>
   <string name="showEngineLines" comment="Analysis/broadcast/study settings switch that toggles engine lines.">Zobrazit varianty enginu</string>
   <string name="showEvaluationGauge" comment="Analysis/broadcast settings switch that toggles the evaluation gauge.">Zobrazit měřítko hodnocení</string>
+  <string name="showPassword" comment="Label of the button of a password field.">Zobrazit heslo</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Zobrazit výsledky</string>
-  <string name="signInWithBrowser" comment="Sign in option that starts the OAuth browser flow.">Přihlásit se přes prohlížeč</string>
-  <string name="signInWithEmail" comment="Sign in option and screen title for the email login code flow.">Přihlásit se přes e-mail</string>
-  <string name="simpleDelay" comment="Name of the simple delay chess clock time control type.">Jednoduché zpoždění</string>
-  <string name="smallBoard" comment="Analysis/broadcast/study settings switch that uses a smaller board.">Malá šachovnice</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Zobrazit šipky variant</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Něco se pokazilo.</string>
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Seřadit přátele</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Začíná za</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Skrýt zobrazování hrozby</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">Tento měsíc</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">Tento týden</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Blahopřejeme! Dokončili jste tuto lekci.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Systémové barvy</string>
-  <string name="tablebaseOffline" comment="Message shown when the endgame tablebase is not available offline.">Databáze koncovek (tablebase) není dostupná offline.</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Vrátit tah</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Téma</string>
-  <string name="toBeAnnounced" comment="Label for a broadcast calendar section when the broadcast date has not been announced.">Bude oznámeno</string>
+  <string name="threads" comment="Engine setting: number of threads.">Vlákna</string>
+  <string name="threadsDescription" comment="Explains the number of threads of the engine.">Více vláken bude používat více baterie pro lepší analýzu</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">za %s den</item>
+    <item quantity="few">za %s dny</item>
+    <item quantity="many">za %s dnů</item>
+    <item quantity="other">za %s dnů</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">za %s hodinu</item>
+    <item quantity="few">za %s hodiny</item>
+    <item quantity="many">za %s hodin</item>
+    <item quantity="other">za %s hodin</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">za %s minutu</item>
+    <item quantity="few">za %s minuty</item>
+    <item quantity="many">za %s minut</item>
+    <item quantity="other">za %s minut</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">za %s měsíc</item>
+    <item quantity="few">za %s měsíce</item>
+    <item quantity="many">za %s měsíců</item>
+    <item quantity="other">za %s měsíců</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">za %s sekundu</item>
+    <item quantity="few">za %s sekundy</item>
+    <item quantity="many">za %s sekund</item>
+    <item quantity="other">za %s sekund</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">za %s týden</item>
+    <item quantity="few">za %s týdny</item>
+    <item quantity="many">za %s týdnů</item>
+    <item quantity="other">za %s týdnů</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">před %s dnem</item>
+    <item quantity="few">před %s dny</item>
+    <item quantity="many">před %s dny</item>
+    <item quantity="other">před %s dny</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">před %s hodinou</item>
+    <item quantity="few">před %s hodinami</item>
+    <item quantity="many">před %s hodinami</item>
+    <item quantity="other">před %s hodinami</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">před %s minutou</item>
+    <item quantity="few">před %s minutami</item>
+    <item quantity="many">před %s minutami</item>
+    <item quantity="other">před %s minutami</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">Zbývá %s minuta</item>
+    <item quantity="few">Zbývají %s minuty</item>
+    <item quantity="many">Zbývá %s minut</item>
+    <item quantity="other">Zbývá %s minut</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">před %s měsícem</item>
+    <item quantity="few">před %s měsíci</item>
+    <item quantity="many">před %s měsíci</item>
+    <item quantity="other">před %s měsíci</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">před %s týdnem</item>
+    <item quantity="few">před %s týdny</item>
+    <item quantity="many">před %s týdny</item>
+    <item quantity="other">před %s týdny</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">právě teď</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Přepnout poznámky glyfů</string>
   <string name="tooManyLoginAttempts" comment="Error shown when too many email login code requests were made.">Příliš mnoho pokusů. Zkuste to později.</string>
   <string name="tournamentCompleted" comment="Title of a tab in the tournament screen, showing tournaments that are already completed. Translation should be short ideally one word" maxLength="10">Dokončené</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Arena turnaj - často kladené otázky</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">Přejít na moji stránku</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Varianta %s není v této verzi aplikace podporována.</string>
-  <string name="useSymmetricPieces" comment="Over the board display setting: use the same piece shape for both sides.">Použít oboustranné figury</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Zobrazit hru</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Zobrazit licence</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Čeká se na připojení protihráče...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Sledovat</string>
-  <string name="weWillEmailYouCode" comment="Shown on the email sign in screen before requesting a login code.">Zašleme vám kód e-mailem, se kterým se můžete přihlásit.</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Nemůžete vyzvat sám sebe</string>
 </resources>

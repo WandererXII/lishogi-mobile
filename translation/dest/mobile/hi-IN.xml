@@ -1,49 +1,88 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">ड्रॉ स्वीकार करें?</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">के बारे में</string>
   <string name="account" comment="The account screen title.">खाता</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">खाता प्राथमिकताएं</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">ये प्राथमिकताएं आपके लीचेस खाते पर लागू होती हैं और सभी डिवाइसों पर उपयोग की जाएंगी।</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">ये प्राथमिकताएं आपके Lishogi खाते पर लागू होती हैं और सभी डिवाइसों पर उपयोग की जाएंगी।</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">सारे गेम्स</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">पक्का?</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">बोर्ड सेटिंग्स</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">बोर्ड का हाइलाइट (आख़िरी चाल और शह)</string>
+  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">बोर्ड सेटिंग्स</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">चालों की गणना की जा रही है...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">बोर्ड मेनू के साथ गेम के दौरान अक्षम किया जा सकता है</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">फिर से खेलने का प्रस्ताव रद्द करें</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">टेकबैक ऑफर कैंसल करें</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">इसके बजाय कृपया मुझे एक आकस्मिक चुनौती भेजें</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">मैं इस समय चुनौतियों को स्वीकार नहीं कर रहा हूं।</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">मैं अभी चुनौतियों को स्वीकार नहीं कर रहा हूं, कृपया बाद में फिर से पूछें।</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">मैं कंप्यूटर से चुनौतियों को स्वीकार नहीं कर रहा हूँ</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">मैं केवल कंप्यूटर से चुनौतियों को स्वीकार कर रहा हूं</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">इसके बजाय कृपया मुझे एक रेटेड चुनौती भेजें</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">मैं अभी वैरिएंट चुनौतियों को स्वीकार नहीं कर रहा हूं।</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">मैं अभी इस समय-प्रारूप के साथ चुनौतियों को स्वीकार नहीं कर रहा हूं</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">मेरे लिए समय नियंत्रण बहुत तेज़ है, कृपया मुझे धीमे खेल में चुनौती दें</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">मेरे लिए समय नियंत्रण बहुत धीमे है, कृपया मुझे तेज़ खेल में चुनौती दें</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">मैं अभी इस संस्करण को नहीं खेलना चाहता हूं।</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">सब हटाएं</string>
-  <string name="codeExpiresMessage" comment="Shown below the login code field in the email sign in flow.">कोड 5 मिनट बाद अमान्य हो जायेगा, और केवल एक बार इस्तेमाल हो सकता है।</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">कोड</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">वैकल्पिक चालक्रम समेटें</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">कंप्यूटर विश्लेषण निष्क्रिय है</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">वर्ग को ढूंढिए</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">नाम वर्ग</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">आपके पास यथासंभव अधिक से अधिक वर्गों को सही ढंग से मैप करने के लिए 30 सेकंड का समय है!</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">सेव की गई चाल हटाएं</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">एनोटेट नीचे लादें</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">कच्चा नीचे लादें</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">क्या आप चुनौती स्वीकार करना चाहते हैं?</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">फीडबैक</string>
-  <string name="flipClock" comment="Tooltip of the button that flips the chess clock orientation.">घड़ी को पलट दें</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">सक्षम करें</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">फीडबैक</string>
+  <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">घड़ी को पलट दें</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">GIF के रूप में सेव करें</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">शुभ दिन, %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">शुभ दिन</string>
   <string name="goodEvening" comment="A greeting that is shown on the app's home page, e.g. 'Good evening, GM Magnus' (%s is substituted with the user's name). This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">शुभ संध्या, %s</string>
   <string name="goodEveningWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">शुभ संध्या</string>
   <string name="goodMoveButThereIsBetter" comment="Verdict shown in the offline computer game when the player's move is good but not the best move available.">चाल अच्छी है, और बेहतर हो सकती है</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">होम</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">इनलाइन नोटेशन</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">किड मोड सक्षम है</string>
+  <string name="loadPosition" comment="Button of the board editor.">इस स्थिति से चालू करें</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">आपका खाता प्रबंधित है, और बंद नहीं किया जा सकता|</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">इस पेज को देखने के लिए आपको लॉगिन करना होगा।</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s मित्र ऑनलाइन</item>
+    <item quantity="other">%s दोस्त ऑनलाइन</item>
+  </plurals>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">नया खेल </string>
+  <string name="nextChapter" comment="Button of a study.">अगला अध्याय।</string>
   <string name="nextMistake" comment="Bottom bar button in the retro (mistake finder) analysis mode.">अगली गलती</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">कोई रिजल्ट नहीं मिला</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">आप किसी उपभोक्ता को अनुसरण नहीं कर रहे हैं।</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">इस समय यहां देखने को कुछ भी नहीं है।</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">ठीक है</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">चल रही है</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">केवल मौजूदा वार्तालाप</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">या अपने प्रतिद्वंद्वी को इस QR कोड को स्कैन करने दें</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">बोर्ड पर</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">पहेलियाँ</string>
-  <string name="perfShortThreeCheck" comment="Short label for the Three-check performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">3 चेक</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">\"%s\" नाम वाले खिलाड़ी</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">बाएँ</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">दाएँ</string>
   <string name="practiceMode" comment="Offline computer game setting that enables practice mode.">अभ्यास क्षेत्र</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">घसीटते वक्त पीस बड़ा दिखाएं</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">पिछला</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">पहेली को डाउनवोट करिये</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">पहेलियाँ</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">क्या आप इस रन को खत्म करना चाहते है?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">दिखाने के लिए कुछ नहीं है, कृपया फिल्टर बदलें</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">दिखाने के लिए कुछ नहीं है। पजल स्टॉर्म के कुछ रन खेलें।</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">3 मिनट में ज्यादा से ज्यादा पजल सॉल्व करें।</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">अपने मनपसंद ओपनिंग्स से पजल सॉल्व करें, या एक थीम चुनें।</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">पहेलियाँ</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">दिखाने के लिए कुछ नहीं है। पजल स्टॉर्म के कुछ रन खेलें।</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">3 मिनट में ज्यादा से ज्यादा पजल सॉल्व करें।</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">पहेली को उपवोट करिये</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">त्वरित युग्मन</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">हाल के खेल</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">हाल के सर्च</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">बुकमार्क हटाएँ</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">हार मान ले</string>
+  <string name="resume" comment="Button of the shogi clock.">फिर से शुरू करें</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">सर्वर विश्लेषण</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">घड़ी के लिए स्थान</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">प्रीसेट</string>
@@ -53,7 +92,6 @@
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">होम विजेट</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">इमर्सिव मोड</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">खेलते समय सिस्टम UI छिपाएँ। अगर आपको स्क्रीन के किनारों पर सिस्टम के नेविगेशन जेस्चर से परेशानी हो रही है, तो इसका इस्तेमाल करें। यह गेम और पज़ल स्क्रीन पर लागू होता है।</string>
-  <string name="settingsMaterialDifferenceCapturedPieces" comment="A value of the material difference settings choice (to show all captured pieces instead of material difference).">पकड़े गए मोहरे</string>
   <string name="settingsPickAnImage" comment="Displayed in theme background choice screen, to allow user to pick an image from the image library as app custom background.">एक छवि चुनें</string>
   <string name="settingsPickAnImageBlur" comment="Displayed in theme background choice screen, to blur the chosen image.">छवि को धुंधला करें</string>
   <string name="settingsPickAnImageHelp" comment="Displayed in theme background choice screen, to help user pick an image.">कस्टम बैकग्राउंड केवल डार्क मोड में ही काम करता है। डार्क इमेज की सलाह दी जाती है।</string>
@@ -67,16 +105,69 @@
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">सीमा दिखाएं</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">स्पर्श पर प्रतिक्रिया</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">सक्षम होने पर, जब आप कोई मोहरा हटाएंगे या लेंगे तो डिवाइस शीघ्र ही कंपन करेगा।</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">पीजीएन शेयर करें</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">गेम यूआरएल शेयर करें</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">पोजीशन एफईएन के तरह शेयर करें</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">ये पजल शेयर करें</string>
   <string name="showComments" comment="Shown in the analysis screen.">कमेंट्स देखें</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">रिजल्ट दिखाएं</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">विविधता वाले तीर दिखाएँ</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">कुछ गड़बड़ हो गई।</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">इस महीने</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">इस सप्ताह</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">बधाई हो! आपने यह सबक पूरा कर लिया है।</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">सिस्टम कलर्स</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">चाल को वापस लें</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">थीम</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">%s दिन में</item>
+    <item quantity="other">%s दिनो में</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">%s घंटों में</item>
+    <item quantity="other">%s घंटों में</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">%s मिनट में</item>
+    <item quantity="other">%s मिनट में</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">%s महीने बाद​</item>
+    <item quantity="other">%s महीनो में</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">%s सेकेंड में</item>
+    <item quantity="other">%s सेकंड में</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">%s हफ़्ते में</item>
+    <item quantity="other">%s हफ़्तों में</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s दिन पहले</item>
+    <item quantity="other">%s दिनों पहले</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s घंटे पहले</item>
+    <item quantity="other">%s घंटे पहले</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s मिनट पहले</item>
+    <item quantity="other">%s मिनटों पहले</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">%s मिनट बचा है</item>
+    <item quantity="other">%s मिनट बचे हैं</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s महीने पहले</item>
+    <item quantity="other">%s महीने पहले</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s सप्ताह पहले</item>
+    <item quantity="other">%s सप्ताह पहले</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">अभी</string>
   <string name="tooManyLoginAttempts" comment="Error shown when too many email login code requests were made.">अधिक लौगिन प्रयास, कृपया बाद में पुन: प्रयास करें।</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">अखाडा प्रतियोगिता के बारे में कई बार पूछे गए  सवाल</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">इस संस्करण में %s वेरिएंट समर्थित नहीं है।</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">ऑप्पोनेंट का इंतजार कर रहे है...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">टीवी</string>

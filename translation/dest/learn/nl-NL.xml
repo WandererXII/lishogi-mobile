@@ -1,236 +1,240 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="learnChess">Leer schaken</string>
-  <string name="byPlaying">door te spelen!</string>
-  <string name="menu">Menu</string>
-  <string name="progressX">Voortgang: %s</string>
-  <string name="resetMyProgress">Voortgang verwijderen</string>
-  <string name="youWillLoseAllYourProgress">Je zult al je voortgang verliezen!</string>
-  <string name="play">speel!</string>
-  <string name="chessPieces">Schaakstukken</string>
-  <string name="theRook">De toren</string>
-  <string name="itMovesInStraightLines">Hij beweegt in rechte lijnen</string>
-  <string name="rookIntro">De toren is een krachtig stuk. Ben je klaar om hem aan te voeren?</string>
-  <string name="rookGoal">Klik op de toren
-om hem naar de ster te verplaatsen!</string>
-  <string name="grabAllTheStars">Grijp alle sterren!</string>
-  <string name="theFewerMoves">Hoe minder zetten je doet,
-hoe meer punten je wint!</string>
-  <string name="useTwoRooks">Gebruik twee torens
-om sneller klaar te zijn!</string>
-  <string name="rookComplete">Gefeliciteerd! Je beheerst nu officieel de toren.</string>
-  <string name="theBishop">De loper</string>
-  <string name="itMovesDiagonally">Hij beweegt diagonaal</string>
-  <string name="bishopIntro">Nu zullen we leren hoe je een loper gebruikt!</string>
-  <string name="youNeedBothBishops">Een loper op de witte velden,
-een loper op de zwarte velden.
-Je hebt ze allebei nodig!</string>
-  <string name="bishopComplete">Gefeliciteerd! Je kunt een loper aanvoeren.</string>
-  <string name="theQueen">De dame</string>
-  <string name="queenCombinesRookAndBishop">Dame = toren + loper</string>
-  <string name="queenIntro">Het machtigste schaakstuk komt binnen. De dame!</string>
-  <string name="queenComplete">Gefeliciteerd! De dame heeft geen geheimen meer voor jou.</string>
-  <string name="theKing">De koning</string>
-  <string name="theMostImportantPiece">Het belangrijkste stuk</string>
-  <string name="kingIntro">Jij bent de koning. Als je sneuvelt in de strijd is de partij verloren.</string>
-  <string name="theKingIsSlow">De koning is traag.</string>
-  <string name="lastOne">De laatste!</string>
-  <string name="kingComplete">Je kunt nu de aanvoerder aanvoeren!</string>
-  <string name="theKnight">Het paard</string>
-  <string name="itMovesInAnLShape">Het beweegt in een L-vorm</string>
-  <string name="knightIntro">Hier is een uitdaging voor jou. Het paard is... een lastig stuk.</string>
-  <string name="knightsHaveAFancyWay">Paarden hebben een mooie manier
-om rond de springen!</string>
-  <string name="knightsCanJumpOverObstacles">Paarden kunnen over andere stukken springen!
-Ontsnap en doof de sterren!</string>
-  <string name="knightComplete">Gefeliciteerd! Je hebt het paard onder de knie.</string>
-  <string name="thePawn">De pion</string>
-  <string name="itMovesForwardOnly">Hij kan alleen vooruit bewegen</string>
-  <string name="pawnIntro">Pionnen zijn zwak, maar hebben veel potentieel.</string>
-  <string name="pawnsMoveOneSquareOnly">Pionnen bewegen slechts één veld vooruit.
-Maar als ze de andere kant van het bord bereiken, veranderen ze in een sterker stuk!</string>
-  <string name="mostOfTheTimePromotingToAQueenIsBest">Meestal is promoveren tot dame het beste.
-Maar soms kan een paard handig zijn!</string>
-  <string name="pawnsMoveForward">Pionnen bewegen voorwaarts,
-maar slaan schuin!</string>
-  <string name="captureThenPromote">Sla en promoveer meteen!</string>
-  <string name="useAllThePawns">Gebruik alle pionnen!
-Promoveren is niet nodig.</string>
-  <string name="aPawnOnTheSecondRank">Een pion op de tweede rij kan 2 vakjes in één keer bewegen!</string>
-  <string name="grabAllTheStarsNoNeedToPromote">Grijp alle sterren!
-Promoveren is niet nodig.</string>
-  <string name="pawnComplete">Gefeliciteerd! Pionnen hebben geen geheimen meer voor jou.</string>
-  <string name="pawnPromotion">Pionpromotie</string>
-  <string name="yourPawnReachedTheEndOfTheBoard">Je pion heeft het einde van het bord bereikt!</string>
-  <string name="itNowPromotesToAStrongerPiece">Nu promoveert hij tot een sterker stuk.</string>
-  <string name="selectThePieceYouWant">Selecteer het stuk dat je wilt!</string>
-  <string name="fundamentals">Basisprincipes</string>
-  <string name="capture">Slaan</string>
-  <string name="takeTheEnemyPieces">Sla de vijandelijke stukken</string>
-  <string name="captureIntro">Identificeer de ongedekte stukken van de tegenstander en sla ze!</string>
-  <string name="takeTheBlackPieces">Sla de zwarte stukken!</string>
-  <string name="takeTheBlackPiecesAndDontLoseYours">Sla de zwarte stukken!
-En verlies je eigen stukken niet.</string>
-  <string name="captureComplete">Gefeliciteerd! Je weet nu hoe je moet vechten met schaakstukken!</string>
-  <string name="protection">Dekken</string>
-  <string name="keepYourPiecesSafe">Houd je stukken veilig</string>
-  <string name="protectionIntro">Kijk welke stukken door je tegenstander worden aangevallen, en verdedig ze!</string>
-  <string name="protectionComplete">Gefeliciteerd! Een stuk dat je niet verliest is een stuk dat je wint!</string>
-  <string name="escape">Je wordt aangevallen!
+	<string name="learnShogi">Learn shogi</string>
+	<string name="byPlaying">door te spelen!</string>
+	<string name="menu">Menu</string>
+	<string name="progressX">Voortgang: %s</string>
+	<string name="resetMyProgress">Voortgang verwijderen</string>
+	<string name="youWillLoseAllYourProgress">Je zult al je voortgang verliezen!</string>
+	<string name="play">speel!</string>
+	<string name="shogiPieces">Shogi pieces</string>
+	<string name="theIntroduction">Introduction</string>
+	<string name="introBasics">Let\'s learn some basics.</string>
+	<string name="introIntro">Your journey begins here.</string>
+	<string name="clickHereAfterYouveChosen">Click here or make a move after you\'ve chosen the piece design you like.</string>
+	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
+	<string name="howToSelectPieceSet">How to select your piece set?</string>
+	<string name="choosePieceDesign">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.
+To do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.</string>
+	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
+	<string name="promotionZone">When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.</string>
+	<string name="senteGoesFirst">In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.</string>
+	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
+	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
+	<string name="theRook">De toren</string>
+	<string name="itMovesInStraightLines">Hij beweegt in rechte lijnen</string>
+	<string name="rookIntro">De toren is een krachtig stuk. Ben je klaar om hem aan te voeren?</string>
+	<string name="rookGoal">Click on the rook to bring it to the star!</string>
+	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
+	<string name="rookPromotion">The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.</string>
+	<string name="rookSummary">The rook can go up, down, left or right as much as it wants.</string>
+	<string name="dragonSummary">It can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
+	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
+	<string name="grabAllTheStars">Grijp alle sterren!</string>
+	<string name="theFewerMoves">The fewer moves you make, the more points you win!</string>
+	<string name="rookComplete">Gefeliciteerd! Je beheerst nu officieel de toren.</string>
+	<string name="theBishop">De loper</string>
+	<string name="itMovesDiagonally">Hij beweegt diagonaal</string>
+	<string name="bishopIntro">Nu zullen we leren hoe je een loper gebruikt!</string>
+	<string name="ehThereIsNoPiece">Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.</string>
+	<string name="bishopPromotion">Promoting your bishop will make it stronger, it will turn into a piece called \"the horse\".</string>
+	<string name="bishopSummary">The bishop moves in any diagonal direction.</string>
+	<string name="horseSummary">The promoted bishop moves also diagonally, but it can also go one square up, down, left or right as well.</string>
+	<string name="bishopComplete">Gefeliciteerd! Je kunt een loper aanvoeren.</string>
+	<string name="theKing">De koning</string>
+	<string name="theMostImportantPiece">Het belangrijkste stuk</string>
+	<string name="kingIntro">Jij bent de koning. Als je sneuvelt in de strijd is de partij verloren.</string>
+	<string name="theKingIsSlow">The king is rather slow.</string>
+	<string name="kingSummary">King can move in any direction, but only by one sqaure.</string>
+	<string name="kingComplete">Je kunt nu de aanvoerder aanvoeren!</string>
+	<string name="theKnight">Het paard</string>
+	<string name="itMovesInAnLShape">It moves in an L shape, but only FORWARD!</string>
+	<string name="knightIntro">Here\'s another challenge for you. The knight is... a tricky piece.</string>
+	<string name="knightsHaveAFancyWay">Knights have a fancy way of jumping around!</string>
+	<string name="knightsCanJumpOverObstacles">Knights can jump over obstacles!</string>
+	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
+	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
+	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
+	<string name="knightComplete">Gefeliciteerd! Je hebt het paard onder de knie.</string>
+	<string name="thePawn">De pion</string>
+	<string name="itMovesForwardOnly">March forward!</string>
+	<string name="pawnIntro">Pionnen zijn zwak, maar hebben veel potentieel.</string>
+	<string name="pawnsMoveOneSquareOnly">Pawns can move to the square directly in front of them, they capture the same way.</string>
+	<string name="pawnPromotion">The pawn can also be promoted, the moves are once again the same as the gold general.</string>
+	<string name="pawnComplete">Gefeliciteerd! Pionnen hebben geen geheimen meer voor jou.</string>
+	<string name="pawnSummary">The pawn is a rather straightforward piece to understand.</string>
+	<string name="tokinSummary">You should already be familiar with this pattern by now.</string>
+	<string name="theLance">The lance</string>
+	<string name="itMovesStraightForward">It can go only forward.</string>
+	<string name="lanceIntro">Use it wisely.</string>
+	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
+	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
+	<string name="lanceSummary">Moves forward, this is really easy.</string>
+	<string name="planceSummary">It\'s the same as the gold general.</string>
+	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
+	<string name="lanceComplete">Great job!</string>
+	<string name="theGold">The gold general</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack">The gold general moves in any direction EXCEPT diagonally back.</string>
+	<string name="goldIntro">The gold general movements might be a bit harder to remember at first, but you can surely do it.</string>
+	<string name="goldDoesntPromote">The gold general together with the king is the only piece you CAN\'T promote.</string>
+	<string name="goldSummary">Try to remember these moves, many pieces move the same after they are promoted.</string>
+	<string name="goldComplete">Congratulations! You got this.</string>
+	<string name="theSilver">The silver general</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack">The silver general moves either forward or diagonally back.</string>
+	<string name="silverIntro">Another piece with unusual movements, but this is the last one. Promise!</string>
+	<string name="silverPromotion">When you promote the silver general his movements are the same as the gold general.</string>
+	<string name="silverSummary">You will surely remember these moves with some practice.</string>
+	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
+	<string name="silverComplete">Congratulations! You are on a roll.</string>
+	<string name="promotion">This piece can be promoted.</string>
+	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
+	<string name="itNowPromotesToAStrongerPiece">It can now be promoted to a stronger piece.</string>
+	<string name="selectThePieceYouWant">Selecteer het stuk dat je wilt!</string>
+	<string name="fundamentals">Basisprincipes</string>
+	<string name="capture">Slaan</string>
+	<string name="takeTheEnemyPieces">Sla de vijandelijke stukken</string>
+	<string name="captureIntro">Identificeer de ongedekte stukken van de tegenstander en sla ze!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours">Take the enemy pieces!
+And don\'t lose yours.</string>
+	<string name="captureComplete">Congratulations! You know how to fight with shogi pieces!</string>
+	<string name="pieceDrops">Piece drops</string>
+	<string name="reuseCapturedPieces">Reuse captured pieces!</string>
+	<string name="dropIntro">Once again, capture all the opponent\'s pieces, without losing yours!</string>
+	<string name="capturedPiecesCanBeDropped">Captured pieces can be dropped back on the board on your turn!</string>
+	<string name="dropLimitations">You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.
+Take the enemy pieces!</string>
+	<string name="youCannotHaveTwoUnpromotedPawns">You cannot have two unpromoted pawns in the same file.</string>
+	<string name="protection">Dekken</string>
+	<string name="keepYourPiecesSafe">Houd je stukken veilig</string>
+	<string name="protectionIntro">Kijk welke stukken door je tegenstander worden aangevallen, en verdedig ze!</string>
+	<string name="protectionComplete">Gefeliciteerd! Een stuk dat je niet verliest is een stuk dat je wint!</string>
+	<string name="escape">Je wordt aangevallen!
 Ontsnap aan de dreiging!</string>
-  <string name="noEscape">Er is geen ontsnapping mogelijk,
+	<string name="noEscape">Er is geen ontsnapping mogelijk,
 maar je kunt verdedigen!</string>
-  <string name="dontLetThemTakeAnyUndefendedPiece">Laat hen geen enkel
+	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
+	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece">Laat hen geen enkel
 ongedekt stuk slaan!</string>
-  <string name="combat">De strijd</string>
-  <string name="captureAndDefendPieces">Sla en verdedig stukken</string>
-  <string name="combatIntro">Een goede krijger kan zowel aanvallen als verdedigen!</string>
-  <string name="combatComplete">Gefeliciteerd! Nu weet je hoe je met de schaakstukken moet vechten!</string>
-  <string name="checkInOne">Schaak in 1 zet</string>
-  <string name="attackTheOpponentsKing">Val de vijandelijke koning aan</string>
-  <string name="checkInOneIntro">Om je tegenstander schaak te zetten, moet je hun koning aanvallen. Zij móéten hem verdedigen!</string>
-  <string name="checkInOneGoal">Mik op de vijandelijke koning
+	<string name="combat">De strijd</string>
+	<string name="captureAndDefendPieces">Sla en verdedig stukken</string>
+	<string name="combatIntro">Een goede krijger kan zowel aanvallen als verdedigen!</string>
+	<string name="combatComplete">Congratulations! You know how to fight with shogi pieces!</string>
+	<string name="checkInOne">Schaak in 1 zet</string>
+	<string name="attackTheOpponentsKing">Val de vijandelijke koning aan</string>
+	<string name="checkInOneIntro">Om je tegenstander schaak te zetten, moet je hun koning aanvallen. Zij móéten hem verdedigen!</string>
+	<string name="checkInOneGoal">Mik op de vijandelijke koning
 in 1 zet!</string>
-  <string name="checkInOneComplete">Gefeliciteerd! Je hebt je tegenstander schaak gezet, hem dwingend zijn koning te verdedigen!</string>
-  <string name="outOfCheck">Schaak opheffen</string>
-  <string name="defendYourKing">Verdedig je koning</string>
-  <string name="outOfCheckIntro">Je staat schaak! Je moet ontsnappen of de aanval blokkeren.</string>
-  <string name="escapeWithTheKing">Ontsnap met de koning!</string>
-  <string name="theKingCannotEscapeButBlock">De koning kan niet ontsnappen,
+	<string name="checkInOneComplete">Gefeliciteerd! Je hebt je tegenstander schaak gezet, hem dwingend zijn koning te verdedigen!</string>
+	<string name="outOfCheck">Schaak opheffen</string>
+	<string name="defendYourKing">Verdedig je koning</string>
+	<string name="outOfCheckIntro">Je staat schaak! Je moet ontsnappen of de aanval blokkeren.</string>
+	<string name="ifYourKingIsAttacked">If your king is attacked, you must deal with the attack.</string>
+	<string name="escapeWithTheKing">Ontsnap met de koning!</string>
+	<string name="theKingCannotEscapeButBlock">De koning kan niet ontsnappen,
 maar je kunt de aanval blokkeren!</string>
-  <string name="youCanGetOutOfCheckByTaking">Je kunt ontsnappen uit de aanval
+	<string name="youCanGetOutOfCheckByTaking">Je kunt ontsnappen uit de aanval
 door het aanvallende stuk te slaan.</string>
-  <string name="thisKnightIsCheckingThroughYourDefenses">Het paard zet je schaak
+	<string name="thisKnightIsCheckingThroughYourDefenses">Het paard zet je schaak
 door je verdediging heen!</string>
-  <string name="escapeOrBlock">Ontsnap met de koning of blokkeer de aanval!</string>
-  <string name="outOfCheckComplete">Gefeliciteerd! Je koning kan nooit geslagen worden, zorg ervoor dat je je kunt verdedigen als je schaak staat!</string>
-  <string name="mateInOne">Mat in één</string>
-  <string name="defeatTheOpponentsKing">Versla de koning van de tegenstander</string>
-  <string name="mateInOneIntro">Je wint wanneer je tegenstander zich niet tegen schaak kan verdedigen.</string>
-  <string name="attackYourOpponentsKing">Val de vijandelijke koning aan
+	<string name="getOutOfCheck">Get out of check!</string>
+	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
+	<string name="escapeOrBlock">Ontsnap met de koning of blokkeer de aanval!</string>
+	<string name="outOfCheckComplete">Gefeliciteerd! Je koning kan nooit geslagen worden, zorg ervoor dat je je kunt verdedigen als je schaak staat!</string>
+	<string name="mateInOne">Mat in één</string>
+	<string name="defeatTheOpponentsKing">Versla de koning van de tegenstander</string>
+	<string name="mateInOneIntro">Je wint wanneer je tegenstander zich niet tegen schaak kan verdedigen.</string>
+	<string name="toWinInShogi">To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.</string>
+	<string name="dropsCommonDeliverMate">Drops are a very common way to deliver mate.</string>
+	<string name="attackYourOpponentsKing">Val de vijandelijke koning aan
 op een manier die niet kan worden verdedigd!</string>
-  <string name="mateInOneComplete">Gefeliciteerd! Dit is hoe je schaakpartijen wint!</string>
-  <string name="intermediate">Voor gevorderden</string>
-  <string name="boardSetup">Beginstelling</string>
-  <string name="howTheGameStarts">Hoe de partij begint</string>
-  <string name="boardSetupIntro">De 2 legers staan tegenover elkaar, klaar voor de strijd.</string>
-  <string name="thisIsTheInitialPosition">Dit is de beginstelling
-van iedere schaakpartij!
-Doe een willekeurige zet om door te gaan.</string>
-  <string name="firstPlaceTheRooks">Plaats eerst de torens!
-Zij staan in de hoeken.</string>
-  <string name="thenPlaceTheKnights">Plaats dan de paarden! Zij staan naast de torens.</string>
-  <string name="placeTheBishops">Plaats de lopers! Zij staan naast de paarden.</string>
-  <string name="placeTheQueen">Plaats de dame! Zij staat op haar eigen kleur.</string>
-  <string name="placeTheKing">Plaats de koning! Aan de zijde van zijn dame.</string>
-  <string name="pawnsFormTheFrontLine">Pionnen vormen de frontlinie. 
-Doe een willekeurige welke zet om door te gaan.</string>
-  <string name="boardSetupComplete">Gefeliciteerd! Nu weet je hoe je het schaakbord moet klaarzetten.</string>
-  <string name="castling">Rokeren</string>
-  <string name="enPassant">En passant</string>
-  <string name="theSpecialKingMove">De speciale koningszet</string>
-  <string name="castlingIntro">Breng je koning naar een veilige plaats, en zet je toren in voor de aanval!</string>
-  <string name="castleKingSide">Beweeg je koning twee vakjes
-om aan de koningszijde te rokeren!</string>
-  <string name="castleQueenSide">Beweeg je koning twee vakjes
-om aan de dameszijde te rokeren!</string>
-  <string name="theKnightIsInTheWay">Het paard staat in de weg!
-Verplaats het en rokeer dan naar de koningszijde.</string>
-  <string name="castleKingSideMovePiecesFirst">Rokeer naar de koningszijde!
-Je moet eerst nog stukken uit de weg zetten.</string>
-  <string name="castleQueenSideMovePiecesFirst">Rokeer naar de dameszijde!
-Je moet eerst nog stukken uit de weg zetten.</string>
-  <string name="youCannotCastleIfMoved">Je kunt niet rokeren als
-de koning al heeft bewogen
-of de toren al heeft bewogen.</string>
-  <string name="youCannotCastleIfAttacked">Je kunt niet rokeren als
-de koning onderweg wordt aangevallen.
-Blokkeer het stuk dat je schaak zou zetten en rokeer dan!</string>
-  <string name="findAWayToCastleKingSide">Vind een manier om
-naar de koningszijde te rokeren!</string>
-  <string name="findAWayToCastleQueenSide">Vind een manier om
-naar de dameszijde te rokeren!</string>
-  <string name="castlingComplete">Gefeliciteerd! Rokeren is bijna iedere partij een goed idee.</string>
-  <string name="theSpecialPawnMove">De speciale pionzet</string>
-  <string name="enPassantIntro">Als de vijandige pion twee vakjes tegelijk beweegt, kunt je hem slaan alsof hij maar één vakje heeft bewogen.</string>
-  <string name="blackJustMovedThePawnByTwoSquares">Zwart verplaatste zijn pion net
-twee vakjes vooruit!
-Sla hem en passant.</string>
-  <string name="enPassantOnlyWorksImmediately">En passant werkt alleen
-onmiddellijk nadat de tegenstander
-de pion heeft verplaatst.</string>
-  <string name="enPassantOnlyWorksOnFifthRank">En passant werkt alleen
-wanneer jouw pion op de vijfde rij staat.</string>
-  <string name="takeAllThePawnsEnPassant">Sla alle pionnen en passant!</string>
-  <string name="enPassantComplete">Gefeliciteerd! U kunt nu en passant slaan.</string>
-  <string name="stalemate">Patstelling</string>
-  <string name="theGameIsADraw">De partij eindigt in remise</string>
-  <string name="stalemateIntro">Als een speler niet schaak staat, maar ook geen enkele zet meer kan doen, is het pat. De partij eindigt in remise: niemand wint of verliest.</string>
-  <string name="stalemateGoal">Zet zwart pat door:
-- Zwart geen legale zetten meer te geven
-- Zwart niet schaak te zetten.</string>
-  <string name="stalemateComplete">Gefeliciteerd! Beter pat staan dan mat staan!</string>
-  <string name="advanced">Meer voor gevorderden</string>
-  <string name="pieceValue">Waarde van stukken</string>
-  <string name="evaluatePieceStrength">Evalueer de kracht van stukken</string>
-  <string name="pieceValueIntro">Stukken die meer kunnen hebben een hogere waarde!
-Dame = 9
-Toren = 5
-Loper = 3
-Paard = 3
-Pion = 1
-De koning is onbetaalbaar! Als je hem verliest, verlies je de partij.</string>
-  <string name="queenOverBishop">Sla het stuk
+	<string name="chooseYourPieceCarefully">Choose your piece carefully!</string>
+	<string name="mateWithADroppedPawnIs">Mate with a dropped pawn is illegal - in a real game you would be forfeited!</string>
+	<string name="mateWithAPushedPawnIs">Mate with a pushed pawn is fine.</string>
+	<string name="mateInOneComplete">Congratulations! That is how you win shogi games!</string>
+	<string name="intermediate">Voor gevorderden</string>
+	<string name="boardSetup">Beginstelling</string>
+	<string name="howTheGameStarts">Hoe de partij begint</string>
+	<string name="boardSetupIntro">De 2 legers staan tegenover elkaar, klaar voor de strijd.</string>
+	<string name="thisIsTheInitialPosition">This is the initial position
+of every game of shogi!
+Make any move to continue.</string>
+	<string name="firstPlaceTheKing">There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank’s center square.
+</string>
+	<string name="dropAGold">Drop a gold on the left side of the king, then place another gold on the right.</string>
+	<string name="thenPlaceASilver">Then place the silver next to the left-side gold, and a silver beside the right gold.</string>
+	<string name="dropTheKnights">Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.</string>
+	<string name="dropTheLances">Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.</string>
+	<string name="placeTheBishopThenRook">Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.</string>
+	<string name="placeThePawns">Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.</string>
+	<string name="pushingThe3rdPawn">Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.</string>
+	<string name="boardSetupComplete">Congratulations! You know how to set up the shogi board.</string>
+	<string name="repetition">Repetition</string>
+	<string name="fourfoldRepetitionIsADrawExcept">Fourfold repetition is a draw, EXCEPT...</string>
+	<string name="repetitionIntro">Fourfold repetition is a draw Perpetual check is a loss.</string>
+	<string name="ifTheSamePositionOccurs">If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.</string>
+	<string name="perpetualCheckIsALoss">But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.</string>
+	<string name="boardFlippedFindBestMove">The board was just flipped. What is the best move here?</string>
+	<string name="repetitionComplete">The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.</string>
+	<string name="advanced">Voor geavanceerden</string>
+	<string name="pieceValue">Waarde van stukken</string>
+	<string name="evaluatePieceStrength">Evalueer de kracht van stukken</string>
+	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
+The king is priceless! Losing it means losing the game.</string>
+	<string name="queenOverBishop">Sla het stuk
 met de hoogste waarde!
-Dame &gt; Loper</string>
-  <string name="pieceValueExchange">Neem het stuk met de hoogste waarde!
- Ruil niet een hoger gewaardeerd stuk in voor een minder waardevol.</string>
-  <string name="pieceValueLegal">Neem het stuk
-met de hoogste waarde!
-Zorg ervoor dat je zet geldig is!</string>
-  <string name="takeThePieceWithTheHighestValue">Sla het stuk
+Koningin &gt; Loper</string>
+	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
+Take the most valuable piece.</string>
+	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
+Take the most valuable piece without losing your own.</string>
+	<string name="goldBishopRook">Gold &lt; Bishop &lt; Rook
+Take the most valuable piece.</string>
+	<string name="takeAllThePiecesStartingFromTheMost">Take all the pieces in order, starting from the most valuable until the least valuable!</string>
+	<string name="anExchangeIs">An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?</string>
+	<string name="theOpponentJustGaveAway">The opponent just gave away his valuable rook for free! Do you take it?</string>
+	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
+	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
+	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
+	<string name="takeThePieceWithTheHighestValue">Sla het stuk
 met de hoogste waarde!</string>
-  <string name="pieceValueComplete">Gefeliciteerd! Je kent nu de waarde van materiaal! 
-Koningin = 9 
-Toren = 5 
-Loper = 3 
-Paard = 3 
-Pion = 1</string>
-  <string name="checkInTwo">Schaak in twee zetten</string>
-  <string name="twoMovesToGiveCheck">Twee zetten om hem schaak te zetten</string>
-  <string name="checkInTwoIntro">Vind de juiste twee zetten om de vijandige koning schaak te zetten!</string>
-  <string name="checkInTwoGoal">Bedreig de vijandige koning in 2 zetten!</string>
-  <string name="checkInTwoComplete">Gefeliciteerd! Je hebt je tegenstander schaak gezet, hem dwingend zijn koning te verdedigen!</string>
-  <string name="whatNext">Wat nu?</string>
-  <string name="youKnowHowToPlayChess">Je weet hoe je moet schaken, gefeliciteerd! Wil je een sterkere speler worden?</string>
-  <string name="register">Registreren</string>
-  <string name="getAFreeLichessAccount">Ontvang een gratis Lichess account</string>
-  <string name="practice">Oefenen</string>
-  <string name="learnCommonChessPositions">Leer veelvoorkomende schaakposities</string>
-  <string name="puzzles">Puzzels</string>
-  <string name="exerciseYourTacticalSkills">Train je tactische vaardigheden</string>
-  <string name="videos">Video\'s</string>
-  <string name="watchInstructiveChessVideos">Bekijk leerzame schaakvideo\'s</string>
-  <string name="playPeople">Speel tegen mensen</string>
-  <string name="opponentsFromAroundTheWorld">Tegenstanders van over de hele wereld</string>
-  <string name="playMachine">Speel tegen de computer</string>
-  <string name="testYourSkillsWithTheComputer">Test je vaardigheden tegen de computer</string>
-  <string name="letsGo">Daar gaan we!</string>
-  <string name="stageX">Niveau %s</string>
-  <string name="awesome">Geweldig!</string>
-  <string name="excellent">Uitstekend!</string>
-  <string name="greatJob">Goed gedaan!</string>
-  <string name="perfect">Perfect!</string>
-  <string name="outstanding">Uitstekend!</string>
-  <string name="wayToGo">Super, goed gedaan!</string>
-  <string name="yesYesYes">Yes, yes, yes!</string>
-  <string name="youreGoodAtThis">Je bent hier goed in!</string>
-  <string name="nailedIt">De spijker op de kop.</string>
-  <string name="rightOn">Juist!</string>
-  <string name="stageXComplete">Niveau %s voltooid</string>
-  <string name="next">Volgende</string>
-  <string name="nextX">Volgende: %s</string>
-  <string name="backToMenu">Terug naar het menu</string>
-  <string name="puzzleFailed">Puzzel mislukt!</string>
-  <string name="retry">Opnieuw</string>
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
+	<string name="checkInTwo">Schaak in twee zetten</string>
+	<string name="twoMovesToGiveCheck">Twee zetten om hem schaak te zetten</string>
+	<string name="checkInTwoIntro">Vind de juiste twee zetten om de vijandige koning schaak te zetten!</string>
+	<string name="checkInTwoGoal">Bedreig de vijandige koning in 2 zetten!</string>
+	<string name="checkInTwoComplete">Gefeliciteerd! Je hebt je tegenstander schaak gezet, hem dwingend zijn koning te verdedigen!</string>
+	<string name="whatNext">Wat nu?</string>
+	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
+	<string name="register">Registreren</string>
+	<string name="getAFreeLishogiAccount">Get a free Lishogi account</string>
+	<string name="practice">Oefenen</string>
+	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
+	<string name="exerciseYourTacticalSkills">Train je tactische vaardigheden</string>
+	<string name="shogiResources">Shogi resources</string>
+	<string name="curatedShogiResources">See our curated list of shogi resources</string>
+	<string name="videos">Video\'s</string>
+	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
+	<string name="playPeople">Speel tegen mensen</string>
+	<string name="opponentsFromAroundTheWorld">Tegenstanders van over de hele wereld</string>
+	<string name="playMachine">Speel tegen de computer</string>
+	<string name="testYourSkillsWithTheComputer">Test je vaardigheden tegen de computer</string>
+	<string name="letsGo">Daar gaan we!</string>
+	<string name="stageX">Niveau %s</string>
+	<string name="awesome">Geweldig!</string>
+	<string name="excellent">Uitstekend!</string>
+	<string name="greatJob">Goed gedaan!</string>
+	<string name="perfect">Perfect!</string>
+	<string name="outstanding">Uitstekend!</string>
+	<string name="wayToGo">Super, goed gedaan!</string>
+	<string name="yesYesYes">Yes, yes, yes!</string>
+	<string name="youreGoodAtThis">Je bent hier goed in!</string>
+	<string name="nailedIt">De spijker op de kop.</string>
+	<string name="rightOn">Juist!</string>
+	<string name="stageXComplete">Niveau %s voltooid</string>
+	<string name="yourScore">Jouw score</string>
+	<string name="next">Volgende</string>
+	<string name="backToMenu">Terug naar het menu</string>
+	<string name="puzzleFailed">Puzzel mislukt!</string>
+	<string name="retry">Opnieuw</string>
 </resources>

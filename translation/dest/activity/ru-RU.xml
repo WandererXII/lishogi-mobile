@@ -2,11 +2,11 @@
 <resources>
   <string name="activity">Активность</string>
   <string name="hostedALiveStream">Проведён стрим</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">Поддерживает lichess.org %1$s месяц (%2$s)</item>
-    <item quantity="few">Поддерживает lichess.org %1$s месяца (%2$s)</item>
-    <item quantity="many">Поддерживает lichess.org %1$s месяцев (%2$s)</item>
-    <item quantity="other">Поддерживает lichess.org %1$s месяцев (%2$s)</item>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">Продлена поддержка (%2$s) lishogi.org на %1$s месяц</item>
+    <item quantity="few">Продлена поддержка (%2$s) lishogi.org на %1$s месяца</item>
+    <item quantity="many">Продлена поддержка (%2$s) lishogi.org на %1$s месяцев</item>
+    <item quantity="other">Продлена поддержка (%2$s) lishogi.org на %1$s месяцев</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Выполнено %1$s упражнение в %2$s</item>
@@ -50,12 +50,6 @@
     <item quantity="many">Завершены %s игр по переписке</item>
     <item quantity="other">Завершены %s игр по переписке</item>
   </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="one">Завершена %1$s %2$s игра по переписке</item>
-    <item quantity="few">Завершены %1$s %2$s игры по переписке</item>
-    <item quantity="many">Завершены %1$s %2$s игр по переписке</item>
-    <item quantity="other">Завершены %1$s %2$s игр по переписке</item>
-  </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">%s игрок добавлен в подписку</item>
     <item quantity="few">%s игрока добавлены в подписку</item>
@@ -75,10 +69,10 @@
     <item quantity="other">Проведены %s сеансов одновременной игры</item>
   </plurals>
   <plurals name="joinedNbSimuls">
-    <item quantity="one">Участие в %s сеансе одновременной игры</item>
-    <item quantity="few">Участие в %s сеансах одновременной игры</item>
-    <item quantity="many">Участие в %s сеансах одновременной игры</item>
-    <item quantity="other">Участие в %s сеансах одновременной игры</item>
+    <item quantity="one">Принято участие в %s сеансе одновременной игры</item>
+    <item quantity="few">Принято участие в %s сеансах одновременной игры</item>
+    <item quantity="many">Принято участие в %s сеансах одновременной игры</item>
+    <item quantity="other">Принято участие в %s сеансах одновременной игры</item>
   </plurals>
   <plurals name="createdNbStudies">
     <item quantity="one">Создана %s новая студия</item>
@@ -98,14 +92,7 @@
     <item quantity="many">%1$s место (%2$s %% лучших), по результатам %3$s игр в турнире %4$s</item>
     <item quantity="other">%1$s место (%2$s %% лучших), по результатам %3$s игр в турнире %4$s</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">Завершён %s турнир по швейцарской системе</item>
-    <item quantity="few">Завершено %s турнира по швейцарской системе</item>
-    <item quantity="many">Завершено %s турниров по швейцарской системе</item>
-    <item quantity="other">Завершено %s турниров по швейцарской системе</item>
-  </plurals>
-  <string name="rankedInSwissTournament">Занято %1$s место в %2$s</string>
-  <string name="signedUp">Регистрация на lichess.org</string>
+  <string name="signedUp">Регистрация на lishogi.org</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Принят в %s клуб</item>
     <item quantity="few">Принят в %s клуба</item>

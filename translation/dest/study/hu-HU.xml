@@ -1,191 +1,165 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="private">Privát</string>
-  <string name="myStudies">Tanulmányaim</string>
-  <string name="studiesIContributeTo">Tanulmányaim szerkesztőként</string>
-  <string name="myPublicStudies">Nyilvános tanulmányaim</string>
-  <string name="myPrivateStudies">Saját tanulmányaim</string>
-  <string name="myFavoriteStudies">Kedvenc tanulmányaim</string>
-  <string name="whatAreStudies">Mik azok a tanulmányok?</string>
-  <string name="allStudies">Összes tanulmány</string>
-  <string name="studiesCreatedByX">%s tanulmányai</string>
-  <string name="noneYet">Nincs még ilyen tanulmány.</string>
-  <string name="hot">Felkapott</string>
-  <string name="dateAddedNewest">Adatok hozzáadva (újabbak elöl)</string>
-  <string name="dateAddedOldest">Hozzáadva (legrégebbi)</string>
-  <string name="recentlyUpdated">Legutóbb frissítve</string>
-  <string name="mostPopular">Legnépszerűbb</string>
-  <string name="alphabetical">Betűrendben</string>
-  <string name="relevant">Releváns</string>
-  <string name="addNewChapter">Új fejezet hozzáadása</string>
+  <string name="private">Private</string>
+  <string name="myStudies">My studies</string>
+  <string name="studiesIContributeTo">Studies I contribute to</string>
+  <string name="myPublicStudies">My public studies</string>
+  <string name="myPrivateStudies">My private studies</string>
+  <string name="myFavoriteStudies">My favourite studies</string>
+  <string name="whatAreStudies">What are studies?</string>
+  <string name="allStudies">All studies</string>
+  <string name="studiesCreatedByX">Studies created by %s</string>
+  <string name="studyByX" comment="By username">A shogi study by %s</string>
+  <string name="noneYet">None yet.</string>
+  <string name="hot">Hot</string>
+  <string name="dateAddedNewest">Date added (newest)</string>
+  <string name="dateAddedOldest">Date added (oldest)</string>
+  <string name="recentlyUpdated">Recently updated</string>
+  <string name="mostPopular">Most popular</string>
+  <string name="addNewChapter">Add a new chapter</string>
   <plurals name="nbChapters">
-    <item quantity="one">%s Fejezet</item>
-    <item quantity="other">%s Fejezet</item>
+    <item quantity="one">%s Chapter</item>
+    <item quantity="other">%s Chapters</item>
   </plurals>
   <plurals name="nbGames">
-    <item quantity="one">%s Játszma</item>
-    <item quantity="other">%s Játszma</item>
+    <item quantity="one">%s Game</item>
+    <item quantity="other">%s Games</item>
   </plurals>
-  <string name="addMembers">Tagok hozzáadása</string>
+  <string name="addMembers">Add members</string>
   <plurals name="nbMembers">
-    <item quantity="one">%s Tag</item>
-    <item quantity="other">%s Tag</item>
+    <item quantity="one">%s Member</item>
+    <item quantity="other">%s Members</item>
   </plurals>
-  <string name="inviteToTheStudy">Meghívás a tanulmányba</string>
-  <string name="pleaseOnlyInvitePeopleYouKnow">Csak olyan ismerőst hívj meg, aki szeretne részt venni a tanulmány készítésében.</string>
-  <string name="searchByUsername">Keresés felhasználónév alapján</string>
-  <string name="spectator">Néző</string>
-  <string name="contributor">Szerkesztő</string>
-  <string name="leaveTheStudy">Tanulmány elhagyása</string>
-  <string name="youAreNowAContributor">Szerkesztő lettél</string>
-  <string name="youAreNowASpectator">Néző lettél</string>
-  <string name="pgnTags">PGN címkék</string>
-  <string name="like">Tetszik</string>
-  <string name="newTag">Új címke</string>
-  <string name="commentThisPosition">Megjegyzés ehhez az álláshoz</string>
-  <string name="commentThisMove">Megjegyzés ehhez a lépéshez</string>
-  <string name="annotateWithGlyphs">Lépések megjelölése</string>
-  <string name="theChapterIsTooShortToBeAnalysed">A fejezet túl rövid számítógépes elemzéshez.</string>
-  <string name="onlyContributorsCanRequestAnalysis">Csak a tanulmány szerkesztői kérhetnek számítógépes elemzést.</string>
-  <string name="makeSureTheChapterIsComplete">Ellenőrizd, hogy a fejezet elkészült-e. Csak egyszer kérhető számítógépes elemzés.</string>
-  <string name="allSyncMembersRemainOnTheSamePosition">Minden szinkronizált tag ugyanazt az állást látja</string>
-  <string name="shareChanges">A módosítások láthatóak a nézők számára, és mentésre kerülnek a szerveren</string>
-  <string name="playing">Folyamatban</string>
-  <string name="showResults">Eredmények</string>
-  <string name="showEvalBar">Állásértékelő oldaljelzés</string>
-  <string name="next">Következő</string>
-  <string name="shareAndExport">Megosztás és exportálás</string>
-  <string name="cloneStudy">Klónozás</string>
-  <string name="studyPgn">PGN a tanulmányról</string>
-  <string name="chapterPgn">Fejezet PGN</string>
-  <string name="copyChapterPgn">PGN másolása</string>
-  <string name="copyRawChapterPgn">Eredeti PGN másolása</string>
-  <string name="downloadGame">Játszma letöltése</string>
-  <string name="studyUrl">Tanulmány URL</string>
-  <string name="currentChapterUrl">URL erre a fejezetre</string>
-  <string name="startAtInitialPosition">Kezdés a kiinduló állásból</string>
-  <string name="startAtX">Kezdés innen: %s</string>
-  <string name="embedInYourWebsite">Beágyazás saját weboldalba</string>
-  <string name="readMoreAboutEmbedding">A beágyazásról bővebben</string>
-  <string name="onlyPublicStudiesCanBeEmbedded">Csak nyilvános tanulmányokat lehet beágyazni!</string>
-  <string name="open">Megnyitás</string>
-  <string name="xBroughtToYouByY">%1$s, a %2$s jóvoltából</string>
-  <string name="studyNotFound">Tanulmány nem található</string>
-  <string name="editChapter">Fejezet szerkesztése</string>
-  <string name="newChapter">Új fejezet</string>
-  <string name="importFromChapterX">Importálás innen: %s</string>
-  <string name="orientation">Szemszög</string>
-  <string name="analysisMode">Elemzés típusa</string>
-  <string name="pinnedChapterComment">Rögzített megjegyzés a fejezethez</string>
-  <string name="saveChapter">Fejezet mentése</string>
-  <string name="clearAnnotations">Megjegyzések törlése</string>
-  <string name="clearVariations">Változatok törlése</string>
-  <string name="deleteChapter">Fejezet törlése</string>
-  <string name="deleteThisChapter">Törlöd a fejezetet? Ezt nem lehet visszavonni!</string>
-  <string name="clearAllCommentsInThisChapter">Minden megjegyzés, lépésjelölés és rajz törlése a fejezetből</string>
-  <string name="rightUnderTheBoard">Közvetlenül a tábla alatt</string>
-  <string name="noPinnedComment">Nincs</string>
-  <string name="normalAnalysis">Normál elemzés</string>
-  <string name="hideNextMoves">Következő lépések elrejtése</string>
-  <string name="interactiveLesson">Interaktív lecke</string>
-  <string name="chapterX">%s. fejezet</string>
-  <string name="empty">Üres</string>
-  <string name="startFromInitialPosition">Kezdés az alapállásból</string>
-  <string name="editor">Szerkesztő</string>
-  <string name="startFromCustomPosition">Kezdés tetszőleges állásból</string>
-  <string name="loadAGameByUrl">Játszmák betöltése linkkel</string>
-  <string name="loadAPositionFromFen">Állás betöltése FEN-ből</string>
-  <string name="loadAGameFromPgn">Játszmák betöltése PGN-ből</string>
-  <string name="automatic">Automatikus</string>
-  <string name="urlOfTheGame">Játszmák linkje, soronként egy</string>
-  <string name="createChapter">Fejezet létrehozása</string>
-  <string name="createStudy">Tanulmány létrehozása</string>
-  <string name="editStudy">Tanulmány szerkesztése</string>
-  <string name="visibility">Láthatóság</string>
-  <string name="public">Nyilvános</string>
-  <string name="unlisted">Nincs listázva</string>
-  <string name="inviteOnly">Csak meghívással</string>
-  <string name="allowCloning">Klónozható</string>
-  <string name="nobody">Senki</string>
-  <string name="onlyMe">Csak én</string>
-  <string name="contributors">Szerkesztők</string>
-  <string name="members">Tagok</string>
-  <string name="everyone">Mindenki</string>
-  <string name="enableSync">Sync engedélyezése</string>
-  <string name="yesKeepEveryoneOnTheSamePosition">Igen: mindenki ugyanazt az állást látja</string>
-  <string name="noLetPeopleBrowseFreely">Nem: szabadon böngészhető</string>
-  <string name="pinnedStudyComment">Rögzített megjegyzés a tanulmányhoz</string>
-  <string name="start">Mehet</string>
-  <string name="clearChat">Chat törlése</string>
-  <string name="deleteTheStudyChatHistory">Biztosan törlöd a chat előzményeket a tanulmányból? Ezt nem lehet visszavonni!</string>
-  <string name="deleteStudy">Tanulmány törlése</string>
-  <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Törlöd a teljes tanulmányt? Ezt nem lehet visszavonni! Gépeld be a tanulmány nevét a megerősítéshez: %s</string>
-  <string name="whereDoYouWantToStudyThat">Melyik tanulmányba kerüljön?</string>
-  <string name="goodMove">Jó lépés</string>
-  <string name="brilliantMove">Kiváló lépés</string>
-  <string name="interestingMove">Érdekes lépés</string>
-  <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Szokatlan lépés</string>
-  <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Egyetlen lépés</string>
-  <string name="zugzwang" comment="zugzwang&#10;What zugzwang is: https://lichess.org/practice/intermediate-tactics/zugzwang/9cKgYrHb/ybYJ9gNa&#10;&#10;This specific string is a label that can be applied to a position in a study, to indicate one side is in zugzwang.">Lépéskényszer</string>
-  <string name="equalPosition">Egyenlő állás</string>
-  <string name="unclearPosition" comment="unclearPosition&#10;It is unclear who is winning or losing.">Zavaros állás</string>
-  <string name="whiteIsSlightlyBetter">Világos kicsit jobban áll</string>
-  <string name="blackIsSlightlyBetter">Sötét kicsit jobban áll</string>
-  <string name="whiteIsBetter">Világos jobban áll</string>
-  <string name="blackIsBetter">Sötét jobban áll</string>
-  <string name="whiteIsWinning">Világos nyerésre áll</string>
-  <string name="blackIsWinning">Sötét nyerésre áll</string>
-  <string name="novelty" comment="novelty&#10;&#10;A move in the opening that has not been played before.&#10;https://en.wikipedia.org/wiki/Glossary_of_chess#theoretical_novelty">Újítás</string>
-  <string name="development" comment="development&#10;Used in studies - shows that the player made a developing move (e.g. pushing pawns to open their bishops in the opening).">Fejlődés</string>
-  <string name="initiative">Kezdeményezés</string>
-  <string name="attack" comment="attack&#10;A label that can be applied to a position in a Lichess study. Noun.">Támadás</string>
-  <string name="counterplay" comment="counterplay&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Generally describes a defending player who is under attack, and makes an attacking move elsewhere.">Ellenjáték</string>
-  <string name="timeTrouble" comment="timeTrouble&#10;A label that can be applied to a position in a Lichess study. Noun. Indicates that a player had little time to think and make this move (clock was running low).">Időzavar</string>
-  <string name="withCompensation" comment="withCompensation&#10;&#10;Compensation is the short-term positional advantage a player has in exchange for typically material disadvantage. Short term advantages involve initiative and attack.&#10;https://en.wikipedia.org/wiki/Compensation_(chess)">Kompenzáció</string>
-  <string name="withTheIdea" comment="withTheIdea&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Shows that the player was following the theory around an opening, even after the initial opening moves.">Elképzelés</string>
-  <string name="nextChapter">Következő fejezet</string>
-  <string name="prevChapter">Előző fejezet</string>
-  <string name="studyActions">Műveletek a tanulmányban</string>
-  <string name="topics">Témakörök</string>
-  <string name="myTopics">Témaköreim</string>
-  <string name="popularTopics">Népszerű témakörök</string>
-  <string name="manageTopics">Témakörök kezelése</string>
-  <string name="back">Vissza</string>
-  <string name="playAgain">Újra</string>
-  <string name="whatWouldYouPlay">Mit lépnél ebben az állásban?</string>
-  <string name="youCompletedThisLesson">Gratulálok! A fejezet végére értél.</string>
-  <string name="perPage">Oldalanként %s</string>
-  <string name="getTheTour">Segítség kell? Indítsd el a bemutatót!</string>
-  <string name="welcomeToLichessStudyTitle">Üdvözöl a Lichess Tanulmányok!</string>
-  <string name="welcomeToLichessStudyText">Ez egy megosztott elemző tábla.&lt;br&gt;&lt;br&gt;
-Használd játszmák elemzésére és jegyzetek készítésére,&lt;br&gt;beszélgess állásokról barátaiddal,&lt;br&gt;és természetesen sakkleckékhez is jó!&lt;br&gt;&lt;br&gt;Ez egy erőteljes eszköz, szánjunk rá időt, hogy lássuk, hogy működik.</string>
-  <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Megosztva és elmentve</string>
-  <string name="sharedAndSavedText">Más tagok valós időben láthatják a lépéseidet!&lt;br&gt;Ráadásul minden örökre elmentődik.</string>
-  <string name="studyMembersTitle">Tanulmányszerzők</string>
-  <string name="studyMembersText" comment="%1$s and %2$s are icons that will added at runtime">%1$s A nézők megtekinthetik a tanulmányt, és beszélgethetnek a csevegésben.&lt;br&gt;&lt;br&gt;%2$s A közreműködők lépéseket tehetnek, és frissíthetik a tanulmányt.</string>
-  <string name="addMembersText" comment="%s is an icon that will added at runtime">Kattints a %s parancsra!&lt;br&gt;Majd döntsd el, ki lehet közreműködő.</string>
-  <string name="studyChaptersTitle">Tanulmány fejezetek</string>
-  <string name="studyChaptersText">Egy tanulmány több fejezetet is tartalmazhat.&lt;br&gt;Minden fejezetnek saját kezdőállása és külön lépésváltozata van.</string>
-  <string name="commentPositionTitle">Kommentáld az állást</string>
-  <string name="commentPositionText" comment="%s is an icon that will added at runtime">Kattints a %s parancsra, vagy jobb klikk a jobb oldali lépéslistára.&lt;br&gt;A megjegyzéseket megosztod és elmented.</string>
-  <string name="annotatePositionTitle">Jegyezd le az állást</string>
-  <string name="annotatePositionText">Kattints a !? gombra, vagy jobb klikk a jobb oldali lépéslistára.&lt;br&gt;Így a jelöléseket megosztod és elmented.</string>
-  <string name="conclusionTitle">Köszönjük az idődet</string>
-  <string name="conclusionText">Megtalálod&lt;a href=\'/study/mine/hot\'&gt;korábbi tanulmányaidat&lt;/a&gt;a profilod oldalán.&lt;br&gt;Van egy &lt;ahref=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;blog poszt is a tanulmányokról&lt;/a&gt;.&lt;br&gt;A haladó felhasználók a \"?\" megnyomásával megnézhetik a billentyűparancsokat.&lt;br&gt;Jó szórakozást!</string>
-  <string name="createChapterTitle">Hozzunk létre egy tanulmány fejezetet</string>
-  <string name="createChapterText">Egy tanulmány több fejezetet is tartalmazhat.&lt;br&gt;Minden fejezetnek különböző lépésváltozatai vannak,&lt;br&gt;és számos módon hozhatók létre.</string>
-  <string name="fromInitialPositionTitle">Kezdőállásból</string>
-  <string name="fromInitialPositionText">Csak egy táblaelrendezés egy új játékhoz.&lt;br&gt;Ideális megnyitások tanulmányozásához.</string>
-  <string name="customPositionTitle">Saját állás</string>
-  <string name="customPositionText">Állítsd be a táblát neked megfelelően!&lt;br&gt;Ideális mattvégjátékok felfedezéséhez.</string>
-  <string name="fromFenStringTitle">Egy FEN karakterláncból</string>
-  <string name="fromFenStringText">Illessz be egy állást FET formátumban&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w&lt;/i&gt;&lt;br&gt;,hogy egy állásból kezdd a fejezetet.</string>
-  <string name="fromPgnGameTitle">Egy PGN játszmából</string>
-  <string name="fromPgnGameText">Illessz be egy partit PGN formátumban!&lt;br&gt;,hogy betölthess a lépéseket, megjegyzéseket és változatokat a fejezetbe.</string>
-  <string name="variantsAreSupportedTitle">Tanulmányok támasztják alá a változatokat</string>
-  <string name="variantsAreSupportedText">Igen, tanulhatsz crazyhouse-t&lt;br&gt;és minden Lichess játéktípust!</string>
-  <string name="chapterConclusionText">A fejezeteket örökre elmentjük.&lt;br&gt;Jó szórakozást a sakktartalom rendszerezéséhez!</string>
-  <string name="doubleDefeat">Kettős vereség</string>
-  <string name="blackDefeatWhiteCanNotWin">Sötét vesztésre áll, de világos nem tud nyerni</string>
-  <string name="whiteDefeatBlackCanNotWin">Világos vesztésre áll, de sötét nem tud nyerni</string>
+  <string name="inviteToTheStudy">Invite to the study</string>
+  <string name="pleaseOnlyInvitePeopleYouKnow">Please only invite people you know, and who actively want to join this study.</string>
+  <string name="searchByUsername">Search by username</string>
+  <string name="spectator">Spectator</string>
+  <string name="contributor">Contributor</string>
+  <string name="kick">Kick</string>
+  <string name="leaveTheStudy">Leave the study</string>
+  <string name="youAreNowAContributor">You are now a contributor</string>
+  <string name="youAreNowASpectator">You are now a spectator</string>
+  <string name="tags">Tags</string>
+  <string name="like">Like</string>
+  <string name="newTag">New tag</string>
+  <string name="commentThisPosition">Comment on this position</string>
+  <string name="commentThisMove">Comment on this move</string>
+  <string name="annotateWithGlyphs">Annotate with glyphs</string>
+  <string name="theChapterIsTooShortToBeAnalysed">The chapter is too short to be analysed.</string>
+  <string name="onlyContributorsCanRequestAnalysis">Only the study contributors can request a computer analysis.</string>
+  <string name="getAFullComputerAnalysis">Get a full server-side computer analysis of the mainline.</string>
+  <string name="makeSureTheChapterIsComplete">Make sure the chapter is complete. You can only request analysis once.</string>
+  <string name="allSyncMembersRemainOnTheSamePosition">All SYNC members remain on the same position</string>
+  <string name="shareChanges">Share changes with spectators and save them on the server</string>
+  <string name="playing">Playing</string>
+  <string name="first">First</string>
+  <string name="previous">Previous</string>
+  <string name="next">Next</string>
+  <string name="last">Last</string>
+  <string name="shareAndExport">Share &amp; export</string>
+  <string name="cloneStudy">Clone</string>
+  <string name="downloadAllGames">Download all games</string>
+  <string name="downloadGame">Download game</string>
+  <string name="studyKif">Study KIF</string>
+  <string name="chapterKif">Chapter KIF</string>
+  <string name="chapterCsa">Chapter CSA</string>
+  <string name="studyUrl">Study URL</string>
+  <string name="broadcastUrl">Broadcast URL</string>
+  <string name="currentChapterUrl">Current chapter URL</string>
+  <string name="currentGameUrl">Current game URL</string>
+  <string name="youCanPasteThisInTheForumToEmbed">You can paste this in the forum to embed</string>
+  <string name="startAtInitialPosition">Start at initial position</string>
+  <string name="startAtX">Start at %s</string>
+  <string name="embedInYourWebsite">Embed in your website or blog</string>
+  <string name="readMoreAboutEmbedding">Read more about embedding</string>
+  <string name="onlyPublicStudiesCanBeEmbedded">Only public studies can be embedded!</string>
+  <string name="open">Open</string>
+  <string name="xBroughtToYouByY">%1$s, brought to you by %2$s</string>
+  <string name="studyNotFound">Study not found</string>
+  <string name="editChapter">Edit chapter</string>
+  <string name="newChapter">New chapter</string>
+  <string name="orientation">Orientation</string>
+  <string name="analysisMode">Analysis mode</string>
+  <string name="pinnedChapterComment">Pinned chapter comment</string>
+  <string name="saveChapter">Save chapter</string>
+  <string name="clearAnnotations">Clear annotations</string>
+  <string name="deleteChapter">Delete chapter</string>
+  <string name="deleteThisChapter">Delete this chapter? There is no going back!</string>
+  <string name="clearAllCommentsInThisChapter">Clear all comments, glyphs and drawn shapes in this chapter?</string>
+  <string name="rightUnderTheBoard">Right under the board</string>
+  <string name="noPinnedComment">None</string>
+  <string name="normalAnalysis">Normal analysis</string>
+  <string name="hideNextMoves">Hide next moves</string>
+  <string name="interactiveLesson">Interactive lesson</string>
+  <string name="chapterX">Chapter %s</string>
+  <string name="empty">Empty</string>
+  <string name="startFromInitialPosition">Start from initial position</string>
+  <string name="editor">Editor</string>
+  <string name="startFromCustomPosition">Start from custom position</string>
+  <string name="loadAGameByUrl">Load games by URLs</string>
+  <string name="loadAPositionFromSfen">Load a position from SFEN</string>
+  <string name="automatic">Automatic</string>
+  <string name="urlOfTheGame">URL of the games, one per line</string>
+  <string name="loadAGameFromX">Load games from %1$s</string>
+  <string name="createChapter">Create chapter</string>
+  <string name="configureLiveBroadcast">Configure live broadcast</string>
+  <string name="createStudy">Create study</string>
+  <string name="editStudy">Edit study</string>
+  <string name="visibility">Visibility</string>
+  <string name="public">Public</string>
+  <string name="unlisted">Unlisted</string>
+  <string name="inviteOnly">Invite only</string>
+  <string name="allowCloning">Allow cloning</string>
+  <string name="nobody">Nobody</string>
+  <string name="onlyMe">Only me</string>
+  <string name="contributors">Contributors</string>
+  <string name="members">Members</string>
+  <string name="everyone">Everyone</string>
+  <string name="enableSync">Enable sync</string>
+  <string name="yesKeepEveryoneOnTheSamePosition">Yes: keep everyone on the same position</string>
+  <string name="noLetPeopleBrowseFreely">No: let people browse freely</string>
+  <string name="pinnedStudyComment">Pinned study comment</string>
+  <string name="start">Start</string>
+  <string name="save">Save</string>
+  <string name="clearChat">Clear chat</string>
+  <string name="deleteTheStudyChatHistory">Delete the study chat history? There is no going back!</string>
+  <string name="deleteStudy">Delete study</string>
+  <string name="deleteTheEntireStudy">Delete the entire study? There is no going back!</string>
+  <string name="whereDoYouWantToStudyThat">Where do you want to study that?</string>
+  <string name="studyTopics">Study topics</string>
+  <string name="topicsDescription">Topics to organize your studies with</string>
+  <string name="myTopics">My topics</string>
+  <string name="popularTopics">Popular topics</string>
+  <string name="manageTopics">Manage topics</string>
+  <string name="startTag" comment="Tags for kif and csa">Start</string>
+  <string name="endTag" comment="Tags for kif and csa">End</string>
+  <string name="siteTag" comment="Tags for kif and csa">Site</string>
+  <string name="eventTag" comment="Tags for kif and csa">Event</string>
+  <string name="timeControlTag" comment="Tags for kif and csa">Time control</string>
+  <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s Elo</string>
+  <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s title</string>
+  <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s team</string>
+  <string name="openingTag" comment="Tags for kif and csa">Opening</string>
+  <string name="resultTag" comment="Tags for kif and csa">Result</string>
+  <string name="problemNameTag" comment="Tags for kif and csa">Problem name</string>
+  <string name="problemIdTag" comment="Tags for kif and csa">Problem Id</string>
+  <string name="dateOfPublicationTag" comment="Tags for kif and csa">Date of publication</string>
+  <string name="composerTag" comment="Tags for kif and csa">Composer</string>
+  <string name="publicationTag" comment="Tags for kif and csa">Publication</string>
+  <string name="collectionTag" comment="Tags for kif and csa">Collection</string>
+  <string name="lengthTag" comment="Tags for kif and csa">Length</string>
+  <string name="prizeTag" comment="Tags for kif and csa">Prize</string>
+  <string name="initHelp" comment="Interactive study lesson">Help the player find the initial move, with a comment.</string>
+  <string name="introGamebook" comment="Interactive study lesson">Introduce the gamebook with a comment</string>
+  <string name="putFirstMove" comment="Interactive study lesson">Put the opponent\'s first move on the board.</string>
+  <string name="explainMove" comment="Interactive study lesson">Explain the opponent move, and help the player find the next move, with a comment.</string>
+  <string name="reflectOnMove" comment="Interactive study lesson">You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.</string>
+  <string name="variationMoves" comment="Interactive study lesson">Add variation moves to explain why specific other moves are wrong.</string>
+  <string name="explainWrongMove" comment="Interactive study lesson">Explain why this move is wrong in a comment</string>
+  <string name="orPromote" comment="Interactive study lesson">Or promote it as the mainline if it is the right move.</string>
+  <string name="otherMove" comment="Interactive study lesson">When any other wrong move is played:</string>
+  <string name="explainAllWrong" comment="Interactive study lesson">Explain why all other moves are wrong</string>
+  <string name="hintOnDemand" comment="Interactive study lesson">Optional, on-demand hint for the player:</string>
+  <string name="playerTip" comment="Interactive study lesson">Give the player a tip so they can find the right move</string>
+  <string name="playQuestion" comment="Interactive study lesson">What would you play in this position?</string>
 </resources>

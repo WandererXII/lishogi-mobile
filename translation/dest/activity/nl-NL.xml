@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="activity">Activiteit</string>
-  <string name="hostedALiveStream">Heeft een live stream gehost</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">Steunde lichess.org voor %1$s maand als %2$s</item>
-    <item quantity="other">Steunde lichess.org voor %1$s maanden als %2$s</item>
+  <string name="hostedALiveStream">Organiseerde een live stream</string>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">Steunde lishogi.org voor %1$s maand als %2$s</item>
+    <item quantity="other">Steunde lishogi.org voor %1$s maanden als %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
-    <item quantity="one">Oefende %1$s positie van %2$s</item>
-    <item quantity="other">Oefende %1$s posities van %2$s</item>
+    <item quantity="one">Beoefende %1$s positie van %2$s</item>
+    <item quantity="other">Beoefende %1$s posities van %2$s</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
     <item quantity="one">%s tactische puzzel opgelost</item>
@@ -24,7 +24,7 @@
   </plurals>
   <plurals name="playedNbMoves">
     <item quantity="one">Speelde %1$s zet</item>
-    <item quantity="other">Speelde %1$s zetten</item>
+    <item quantity="other">Speelde %1$s zet</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
     <item quantity="one">in %1$s correspondentiepartij</item>
@@ -33,10 +33,6 @@
   <plurals name="completedNbGames">
     <item quantity="one">Voltooide %s correspondentiepartijen</item>
     <item quantity="other">Voltooide %s correspondentiepartijen</item>
-  </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="one">Voltooide %1$s %2$s correspondentiepartijen</item>
-    <item quantity="other">Voltooide %1$s %2$s correspondentiepartijen</item>
   </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">Begon %s speler te volgen</item>
@@ -66,12 +62,7 @@
     <item quantity="one">Eindigde #%1$s (top %2$s%%) met %3$s partij in %4$s</item>
     <item quantity="other">Eindigde #%1$s (top %2$s%%) met %3$s partijen in %4$s</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">Nam deel aan %s Zwitsers toernooi</item>
-    <item quantity="other">Nam deel aan %s Zwitserse toernooien</item>
-  </plurals>
-  <string name="rankedInSwissTournament">Eindigde #%1$s in %2$s</string>
-  <string name="signedUp">Geregistreerd op lichess.org</string>
+  <string name="signedUp">Geregistreerd op lishogi.org</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Sloot zich aan bij %s team</item>
     <item quantity="other">Sloot zich aan bij %s teams</item>

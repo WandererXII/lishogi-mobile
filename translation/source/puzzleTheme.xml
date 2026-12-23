@@ -1,154 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <resources>
-  <string name="advancedPawn">Advanced pawn</string>
-  <string name="advancedPawnDescription">One of your pawns is deep into the opponent position, maybe threatening to promote.</string>
-  <string name="advantage">Advantage</string>
-  <string name="advantageDescription">Seize your chance to get a decisive advantage. (200cp ≤ eval ≤ 600cp)</string>
-  <string name="anastasiaMate">Anastasia's mate</string>
-  <string name="anastasiaMateDescription">A knight and rook or queen team up to trap the opposing king between the side of the board and a friendly piece.</string>
-  <string name="arabianMate">Arabian mate</string>
-  <string name="arabianMateDescription">A knight and a rook team up to trap the opposing king on a corner of the board.</string>
-  <string name="attackingF2F7">Attacking f2 or f7</string>
-  <string name="attackingF2F7Description">An attack focusing on the f2 or f7 pawn, such as in the fried liver opening.</string>
-  <string name="attraction">Attraction</string>
-  <string name="attractionDescription">An exchange or sacrifice encouraging or forcing an opponent piece to a square that allows a follow-up tactic.</string>
-  <string name="backRankMate">Back rank mate</string>
-  <string name="backRankMateDescription">Checkmate the king on the home rank, when it is trapped there by its own pieces.</string>
-  <string name="balestraMate">Balestra mate</string>
-  <string name="balestraMateDescription">A bishop delivers the checkmate, while a queen blocks the remaining escape squares</string>
-  <string name="blindSwineMate">Blind Swine mate</string>
-  <string name="blindSwineMateDescription">Two rooks team up to mate the king in an area of 2 by 2 squares.</string>
-  <string name="bishopEndgame">Bishop endgame</string>
-  <string name="bishopEndgameDescription">An endgame with only bishops and pawns.</string>
-  <string name="bodenMate">Boden's mate</string>
-  <string name="bodenMateDescription">Two attacking bishops on criss-crossing diagonals deliver mate to a king obstructed by friendly pieces.</string>
-  <string name="castling">Castling</string>
-  <string name="castlingDescription">Bring the king to safety, and deploy the rook for attack.</string>
-  <string name="capturingDefender">Capture the defender</string>
-  <string name="capturingDefenderDescription">Removing a piece that is critical to defence of another piece, allowing the now undefended piece to be captured on a following move.</string>
-  <string name="collinearMove">Collinear move</string>
-  <string name="collinearMoveDescription">Two opposing pieces face each other, and one slides along the line of attack without capturing the enemy piece.</string>
-  <string name="cornerMate">Corner mate</string>
-  <string name="cornerMateKnightDeliversDescription" comment="Description for the &quot;Corner mate&quot; puzzle theme.">Confine the king to the corner using a rook or queen, and use a knight to deliver the checkmate.</string>
-  <string name="crushing">Crushing</string>
-  <string name="crushingDescription">Spot the opponent blunder to obtain a crushing advantage. (eval ≥ 600cp)</string>
-  <string name="discoveredCheck">Discovered check</string>
-  <string name="discoveredCheckDescription">Move a piece to reveal a check from a hidden attacking piece, which often leads to a decisive advantage.</string>
-  <string name="doubleBishopMate">Double bishop mate</string>
-  <string name="doubleBishopMateDescription">Two attacking bishops on adjacent diagonals deliver mate to a king obstructed by friendly pieces.</string>
-  <string name="dovetailMate">Dovetail mate</string>
-  <string name="dovetailMateDescription">A queen delivers mate to an adjacent king, whose only two escape squares are obstructed by friendly pieces.</string>
-  <string name="equality">Equality</string>
-  <string name="equalityDescription">Come back from a losing position, and secure a draw or a balanced position. (eval ≤ 200cp)</string>
-  <string name="kingsideAttack">Kingside attack</string>
-  <string name="kingsideAttackDescription">An attack of the opponent's king, after they castled on the king side.</string>
-  <string name="clearance">Clearance</string>
-  <string name="clearanceDescription">A move, often with tempo, that clears a square, file or diagonal for a follow-up tactical idea.</string>
-  <string name="defensiveMove">Defensive move</string>
-  <string name="defensiveMoveDescription">A precise move or sequence of moves that is needed to avoid losing material or another advantage.</string>
-  <string name="deflection">Deflection</string>
-  <string name="deflectionDescription">A move that distracts an opposing piece from another duty that it performs, such as guarding a key square. Sometimes also called "overloading".</string>
-  <string name="discoveredAttack">Discovered attack</string>
-  <string name="discoveredAttackDescription">Moving a piece (such as a knight), that previously blocked an attack by a long range piece (such as a rook), out of the way of that piece.</string>
-  <string name="doubleCheck">Double check</string>
-  <string name="doubleCheckDescription">Checking with two pieces at once, as a result of a discovered attack where both the moving piece and the unveiled piece attack the opponent's king.</string>
-  <string name="endgame">Endgame</string>
-  <string name="endgameDescription">A tactic during the last phase of the game.</string>
-  <string name="enPassant">En passant</string>
-  <string name="enPassantAdjacentCaptureDescription">A tactic involving the en passant rule, where a pawn can capture an opposing pawn that has just moved next to it with its initial two-square move.</string>
-  <string name="epauletteMate">Epaulette mate</string>
-  <string name="epauletteMateDescription">Two adjacent escape squares for a checked king are occupied by other pieces.</string>
-  <string name="exposedKing">Exposed king</string>
-  <string name="exposedKingDescription">A tactic involving a king with few defenders around it, often leading to checkmate.</string>
-  <string name="fork">Fork</string>
-  <string name="forkOpposingPiecesDescription">A move where a piece attacks two or more opposing pieces simultaneously.</string>
-  <string name="hangingPiece">Hanging piece</string>
-  <string name="hangingPieceDescription">A tactic involving an opponent piece being undefended or insufficiently defended and free to capture.</string>
-  <string name="hookMate">Hook mate</string>
-  <string name="hookMateOpposingPawnDescription">Checkmate using a rook, knight, and pawn, where an opposing pawn blocks the king's escape.</string>
-  <string name="interference">Interference</string>
-  <string name="interferenceDescription">Moving a piece between two opponent pieces to leave one or both opponent pieces undefended, such as a knight on a defended square between two rooks.</string>
-  <string name="intermezzo">Intermezzo</string>
-  <string name="intermezzoDescription">Instead of playing the expected move, first interpose another move posing an immediate threat that the opponent must answer. Also known as "Zwischenzug" or "In between".</string>
-  <string name="killBoxMate">Kill box mate</string>
-  <string name="killBoxMateDescription">A rook is next to the enemy king and supported by a queen that also blocks the king's escape squares. The rook and the queen catch the enemy king in a 3 by 3 "kill box".</string>
-  <string name="pillsburysMate">Pillsbury's mate</string>
-  <string name="pillsburyMateRookAndBishopDescription">A rook delivers checkmate to the king, while a bishop helps confine it.</string>
-  <string name="morphysMate">Morphy's mate</string>
-  <string name="morphyMateBishopAndRookDescription">A bishop delivers checkmate to the king, while a rook helps confine it.</string>
-  <string name="swallowstailMate">Swallow's tail mate</string>
-  <string name="swallowstailMateDescription">A checkmate pattern that visually resembles the appearance of a swallow’s tail, similar to a V shape.</string>
-  <string name="triangleMate">Triangle mate</string>
-  <string name="triangleMateDescription">The queen and rook, one square away from the enemy king, are on the same rank or file, separated by one square, forming a triangle.</string>
-  <string name="vukovicMate">Vuković mate</string>
-  <string name="vukovicMateDescription">A rook and knight team up to mate the king. The rook delivers mate while supported by a third piece, and the knight is used to block the king's escape squares.</string>
-  <string name="knightEndgame">Knight endgame</string>
-  <string name="knightEndgameDescription">An endgame with only knights and pawns.</string>
-  <string name="long">Long puzzle</string>
-  <string name="longDescription">Three moves to win.</string>
-  <string name="master">Master games</string>
-  <string name="masterDescription">Puzzles from games played by titled players.</string>
-  <string name="masterVsMaster">Master vs Master games</string>
-  <string name="masterVsMasterDescription">Puzzles from games between two titled players.</string>
-  <string name="mate">Checkmate</string>
-  <string name="mateDescription">Win the game with style.</string>
-  <string name="mateIn1">Mate in 1</string>
-  <string name="mateIn1Description">Deliver checkmate in one move.</string>
-  <string name="mateIn2">Mate in 2</string>
-  <string name="mateIn2Description">Deliver checkmate in two moves.</string>
-  <string name="mateIn3">Mate in 3</string>
-  <string name="mateIn3Description">Deliver checkmate in three moves.</string>
-  <string name="mateIn4">Mate in 4</string>
-  <string name="mateIn4Description">Deliver checkmate in four moves.</string>
-  <string name="mateIn5">Mate in 5 or more</string>
-  <string name="mateIn5Description">Figure out a long mating sequence.</string>
-  <string name="middlegame">Middlegame</string>
-  <string name="middlegameDescription">A tactic during the second phase of the game.</string>
-  <string name="oneMove">One-move puzzle</string>
-  <string name="oneMoveDescription">A puzzle that is only one move long.</string>
-  <string name="opening">Opening</string>
-  <string name="openingDescription">A tactic during the first phase of the game.</string>
-  <string name="operaMate">Opera mate</string>
-  <string name="operaMateDescription">Check the king with a rook and use a bishop to defend the rook.</string>
-  <string name="pawnEndgame">Pawn endgame</string>
-  <string name="pawnEndgameDescription">An endgame with only pawns.</string>
-  <string name="pin">Pin</string>
-  <string name="pinDescription">A tactic involving pins, where a piece is unable to move without revealing an attack on a higher value piece.</string>
-  <string name="promotion">Promotion</string>
-  <string name="promotePawnToQueenRookOrMinor">Promote one of your pawns to a queen, rook or minor piece.</string>
-  <string name="queenEndgame">Queen endgame</string>
-  <string name="queenEndgameDescription">An endgame with only queens and pawns.</string>
-  <string name="queenRookEndgame">Queen and Rook</string>
-  <string name="queenRookEndgameDescription">An endgame with only queens, rooks and pawns.</string>
-  <string name="queensideAttack">Queenside attack</string>
-  <string name="queensideAttackDescription">An attack of the opponent's king, after they castled on the queen side.</string>
-  <string name="quietMove">Quiet move</string>
-  <string name="quietMoveDescription">A move that does not check, capture, or create an immediate threat to capture. Instead, it prepares a hidden and unavoidable threat for a later move.</string>
-  <string name="rookEndgame">Rook endgame</string>
-  <string name="rookEndgameDescription">An endgame with only rooks and pawns.</string>
-  <string name="sacrifice">Sacrifice</string>
-  <string name="sacrificeDescription">A tactic involving giving up material in the short-term, to gain an advantage again after a forced sequence of moves.</string>
-  <string name="short">Short puzzle</string>
-  <string name="shortDescription">Two moves to win.</string>
-  <string name="skewer">Skewer</string>
-  <string name="skewerDescription">A motif involving a high value piece being attacked, moving out the way, and allowing a lower value piece behind it to be captured or attacked, the inverse of a pin.</string>
-  <string name="smotheredMate">Smothered mate</string>
-  <string name="smotheredMateDescription">A checkmate delivered by a knight in which the mated king is unable to move because it is surrounded (or smothered) by its own pieces.</string>
-  <string name="superGM">Super GM games</string>
-  <string name="superGMDescription">Puzzles from games played by the best players in the world.</string>
-  <string name="trappedPiece">Trapped piece</string>
-  <string name="trappedPieceDescription">A piece is unable to escape capture as it has limited moves.</string>
-  <string name="underPromotion">Underpromotion</string>
-  <string name="underPromotionDescription">Promotion to a knight, bishop, or rook.</string>
-  <string name="veryLong">Very long puzzle</string>
-  <string name="veryLongDescription">Four moves or more to win.</string>
-  <string name="xRayAttack">X-Ray attack</string>
-  <string name="xRayAttackDescription">A piece attacks or defends a square, through an enemy piece.</string>
-  <string name="zugzwang">Zugzwang</string>
-  <string name="zugzwangDescription">The opponent is limited in the moves they can make, and all moves worsen their position.</string>
-  <string name="mix">Healthy mix</string>
-  <string name="mixDescription">A bit of everything. You don't know what to expect, so be ready for anything! Just like in real games.</string>
-  <string name="playerGames">Player games</string>
-  <string name="playerGamesDescription">View puzzles generated from your games, or from another player's games</string>
-  <string name="puzzleDownloadInformation">These puzzles are in the public domain, and can be downloaded from %s.</string>
+  <string name="advantage" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: a clear but not winning-outright edge the solver reaches.">Advantage</string>
+  <string name="advantageDescription" comment="Description of the puzzle theme Advantage, addressed to the solver. A sentence telling them to take the chance to get a decisive advantage.">Seize your chance to get a decisive advantage.</string>
+  <string name="crushing" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category for puzzles that gain an overwhelming advantage; adjective-like, use a short noun or adjective such as overwhelming (Japanese: 圧倒).">Crushing</string>
+  <string name="crushingDescription" comment="Description of the puzzle theme Crushing: find the opponent blunder (bad move) and win a huge advantage.">Spot the opponent blunder to obtain a crushing advantage.</string>
+  <string name="equality" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: puzzles where a losing position is saved to a level one (Japanese: 互角).">Equality</string>
+  <string name="equalityDescription" comment="Description of the puzzle theme Equality. Draw means a drawn game (repetition or impasse in shogi); a balanced position is an even one.">Come back from a losing position, and secure a draw or a balanced position.</string>
+  <string name="endgame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: last phase of a shogi game (Japanese: 終盤). Use the shogi or board game term.">Endgame</string>
+  <string name="endgameDescription" comment="Description of the puzzle theme Endgame. Tactic means a shogi tactical combination (tesuji).">A tactic during the last phase of the game.</string>
+  <string name="fork" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic of attacking two pieces at once (Japanese: 両取り). Not the eating utensil.">Fork</string>
+  <string name="forkDescription" comment="Description of the puzzle theme Fork: the piece just moved or dropped attacks two enemy pieces.">A move where the moved piece attacks two opponent pieces at once.</string>
+  <string name="long" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: long puzzles.">Long puzzle</string>
+  <string name="longDescription" comment="Description of the puzzle theme Long puzzle: the win takes five moves, counted with both sides moves included (5-te).">Five moves to win.</string>
+  <string name="mate" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: checkmate puzzles of any length (Japanese: 詰み). Not the noun for a friend or partner.">Mate</string>
+  <string name="mateDescription" comment="Description of the puzzle theme Mate: an encouraging phrase, win by checkmating elegantly.">Win the game with style.</string>
+  <string name="mateIn1" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 1手詰). Keep short; use the usual tsume term.">Mate in 1</string>
+  <string name="mateIn1Description" comment="Description of the puzzle theme Mate in 1: the solver checkmates in one move in total, counting the opponent replies.">Deliver checkmate in one move.</string>
+  <string name="mateIn3" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 3手詰). Keep short; use the usual tsume term.">Mate in 3</string>
+  <string name="mateIn3Description" comment="Description of the puzzle theme Mate in 3: the solver checkmates in three moves in total, counting the opponent replies.">Deliver checkmate in three moves.</string>
+  <string name="mateIn5" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 5手詰). Keep short; use the usual tsume term.">Mate in 5</string>
+  <string name="mateIn5Description" comment="Description of the puzzle theme Mate in 5: the solver checkmates in five moves in total, counting the opponent replies.">Deliver checkmate in five moves.</string>
+  <string name="mateIn7" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of this length, counted the shogi way with both sides moves (Japanese: 7手詰). Keep short; use the usual tsume term.">Mate in 7</string>
+  <string name="mateIn7Description" comment="Description of the puzzle theme Mate in 7: the solver checkmates in seven moves in total, counting the opponent replies.">Deliver checkmate in seven moves.</string>
+  <string name="mateIn9" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Theme name for checkmate puzzles of nine moves or longer, both sides moves counted (Japanese: 9手詰以上). Keep short.">Mate in 9 or more</string>
+  <string name="mateIn9Description" comment="Description of the puzzle theme Mate in 9 or more: asks the solver to work out a long checkmate sequence.">Figure out a long mating sequence.</string>
+  <string name="middlegame" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: middle phase of a shogi game (Japanese: 中盤).">Middlegame</string>
+  <string name="middlegameDescription" comment="Description of the puzzle theme Middlegame. Tactic means a shogi tactical combination.">A tactic during the second phase of the game.</string>
+  <string name="oneMove" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. A puzzle solved with a single move. Plural-neutral category label.">One-move puzzle</string>
+  <string name="oneMoveDescription" comment="Description of the puzzle theme One-move puzzle.">A puzzle that is only one move long.</string>
+  <string name="opening" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: first phase of a shogi game (Japanese: 序盤), not the verb to open and not a named opening.">Opening</string>
+  <string name="openingDescription" comment="Description of the puzzle theme Opening (first phase of the game). Tactic means a shogi tactical combination.">A tactic during the first phase of the game.</string>
+  <string name="pin" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun, shogi tactic where a piece cannot move without exposing a more valuable one (Japanese: ピン). Not a needle or PIN code.">Pin</string>
+  <string name="pinDescription" comment="Description of the puzzle theme Pin. Higher value piece means a more important piece behind the pinned one.">A tactic involving pins, where a piece is unable to move without revealing an attack on a higher value piece.</string>
+  <string name="sacrifice" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: deliberately giving up a piece for a later gain (Japanese: 捨て駒).">Sacrifice</string>
+  <string name="sacrificeDescription" comment="Description of the puzzle theme Sacrifice. Material means pieces; a forced sequence is one the opponent cannot deviate from.">A tactic involving giving up material in the short-term, to gain an advantage again after a forced sequence of moves.</string>
+  <string name="short" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: short puzzles.">Short puzzle</string>
+  <string name="shortDescription" comment="Description of the puzzle theme Short puzzle: the win takes three moves, counted as in shogi with both sides moves included (3-te).">Three moves to win.</string>
+  <string name="healthyMix" comment="Name of the default puzzle theme that mixes all kinds of puzzles. Healthy means well-balanced, as in a varied diet, not medical health.">Healthy mix</string>
+  <string name="healthyMixDescription" comment="Description of the puzzle theme Healthy mix, addressed to the solver; shown on the themes page and puzzle sidebar.">A bit of everything. You don't know what to expect, so you remain ready for anything! Just like in real games.</string>
+  <string name="tsume" comment="Tsume (shogi checkmate problems where every move is check, Japanese: 詰将棋). Theme name, also a link in the top menu and puzzle side menu. Keep the loanword tsume where shogi players use it.">Tsume</string>
+  <string name="tsumeDescription" comment="Description of the puzzle theme Tsume, explaining the rules to the solver: checkmate the opponent and give check with every single move.">Your goal is to checkmate your opponent. Every move you make has to be a check.</string>
+  <string name="strikingPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji of dropping a pawn right in front of an enemy piece (Japanese: 叩きの歩, tataki no fu). Use the established shogi term.">Striking pawn</string>
+  <string name="strikingPawnDescription" comment="Description of the puzzle theme Striking pawn: a pawn is dropped (from hand) directly in front of an enemy piece to attack it.">A tactitc involving dropping a pawn in front of opponent's piece and attacking it.</string>
+  <string name="joiningPawn" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Shogi tesuji where follow-up pawns are dropped on the same file after a pawn sacrifice (Japanese: 継ぎ歩, tsugi-fu). Use the established shogi term.">Joining pawn</string>
+  <string name="joiningPawnDescription" comment="Description of the puzzle theme Joining pawn: a pawn is dropped in front of an enemy piece as a sacrifice.">A tactic in which a pawn is sacrificially dropped in front of opponent's piece.</string>
+  <string name="edgeAttack" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Noun: attacking along the edge files (Japanese: 端攻め).">Edge attack</string>
+  <string name="edgeAttackDescription" comment="Description of the puzzle theme Edge attack: attacking on the first or ninth file of the shogi board, on the opponent side.">A tactic involving attacking opponent's first or ninth file.</string>
+  <string name="veryLong" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category by solution length: very long puzzles.">Very long puzzle</string>
+  <string name="veryLongDescription" comment="Description of the puzzle theme Very long puzzle: the win takes seven or more moves, counted with both sides moves included.">Seven moves or more to win.</string>
+  <string name="lishogiGames" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles taken from games played on Lishogi (site name, keep as is).">From Lishogi games</string>
+  <string name="lishogiGamesDescription" comment="Description of the puzzle theme From Lishogi games.">Puzzles generated from games played on Lishogi.</string>
+  <string name="otherSources" comment="Puzzle theme name, shown on the puzzle themes page, puzzle sidebar, history and dashboard. Category label for puzzles not taken from Lishogi games, e.g. submitted by people.">From other sources</string>
+  <string name="otherSourcesDescription" comment="Description of the puzzle theme From other sources: thanks to the people who submitted puzzles or permitted their use.">Many thanks to everyone who submitted or allowed Lishogi to use these puzzles!</string>
 </resources>

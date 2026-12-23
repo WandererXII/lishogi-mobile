@@ -1,21 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="activity">Hoạt động</string>
-  <string name="hostedALiveStream">Đã phát trực tiếp</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="other">Đã ủng hộ lichess.org %1$s tháng với tư cách là một %2$s</item>
+  <string name="hostedALiveStream">Chủ trì một luồng trực tuyến</string>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="other">Đã hỗ trợ lishogi.org %1$s tháng với tư cách là một %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="other">Đã luyện tập %1$s thế cờ ở %2$s</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
-    <item quantity="other">Đã giải %s câu đố</item>
+    <item quantity="other">Đã giải %s câu đố chiến thuật</item>
   </plurals>
   <plurals name="playedNbGames">
     <item quantity="other">Đã chơi %1$s ván %2$s</item>
   </plurals>
   <plurals name="postedNbMessages">
-    <item quantity="other">Đã đăng %1$s bình luận trong diễn đàn %2$s</item>
+    <item quantity="other">Đã gửi %1$s tin nhắn tại %2$s</item>
   </plurals>
   <plurals name="playedNbMoves">
     <item quantity="other">Đã đi %1$s nước</item>
@@ -24,38 +24,31 @@
     <item quantity="other">trong %1$s ván cờ qua thư</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="other">Đã hoàn thành %s ván cờ qua thư</item>
-  </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="other">Đã hoàn thành %1$s ván %2$s qua thư</item>
+    <item quantity="other">Hoàn tất %s ván cờ qua thư</item>
   </plurals>
   <plurals name="followedNbPlayers">
-    <item quantity="other">Bắt đầu theo dõi %s kì thủ</item>
+    <item quantity="other">Đã theo dõi %s người chơi</item>
   </plurals>
   <plurals name="gainedNbFollowers">
-    <item quantity="other">Được thêm %s người theo dõi mới</item>
+    <item quantity="other">Có %s người theo dõi mới</item>
   </plurals>
   <plurals name="hostedNbSimuls">
-    <item quantity="other">Đã chủ trì %s sự kiện cờ đồng loạt</item>
+    <item quantity="other">Chủ trì %s sự kiện cờ đồng loạt</item>
   </plurals>
   <plurals name="joinedNbSimuls">
-    <item quantity="other">Đã tham gia %s sự kiện cờ đồng loạt</item>
+    <item quantity="other">Tham gia %s sự kiện cờ đồng loạt</item>
   </plurals>
   <plurals name="createdNbStudies">
     <item quantity="other">Đã tạo %s nghiên cứu mới</item>
   </plurals>
   <plurals name="competedInNbTournaments">
-    <item quantity="other">Đã hoàn thành %s giải Đấu trường</item>
+    <item quantity="other">Hoàn thành %s giải đấu</item>
   </plurals>
   <plurals name="rankedInTournament">
-    <item quantity="other">Đạt hạng #%1$s (tốp %2$s%%) với %3$s ván trong giải %4$s</item>
+    <item quantity="other">Hạng #%1$s (top %2$s%%) với %3$s ván ở %4$s</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="other">Đã hoàn thành %s giải đấu hệ Thụy Sĩ</item>
-  </plurals>
-  <string name="rankedInSwissTournament">Đứng thứ %1$s trong giải %2$s</string>
-  <string name="signedUp">Đã ghi danh tại lichess.org</string>
+  <string name="signedUp">Đã ghi danh ở lishogi.org</string>
   <plurals name="joinedNbTeams">
-    <item quantity="other">Đã tham gia %s đội</item>
+    <item quantity="other">Đã gia nhập %s đội</item>
   </plurals>
 </resources>

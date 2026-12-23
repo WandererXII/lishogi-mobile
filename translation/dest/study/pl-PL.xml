@@ -2,21 +2,20 @@
 <resources>
   <string name="private">Prywatne</string>
   <string name="myStudies">Moje opracowania</string>
-  <string name="studiesIContributeTo">Opracowania, które współtworzę</string>
+  <string name="studiesIContributeTo">Opracowania które współtworzę</string>
   <string name="myPublicStudies">Moje publiczne opracowania</string>
   <string name="myPrivateStudies">Moje prywatne opracowania</string>
   <string name="myFavoriteStudies">Moje ulubione opracowania</string>
   <string name="whatAreStudies">Czym są opracowania?</string>
   <string name="allStudies">Wszystkie opracowania</string>
   <string name="studiesCreatedByX">Opracowanie stworzone przez %s</string>
+  <string name="studyByX" comment="By username">Opracowanie autorstwa %s</string>
   <string name="noneYet">Jeszcze brak.</string>
   <string name="hot">Hity</string>
   <string name="dateAddedNewest">Data dodania (od najnowszych)</string>
   <string name="dateAddedOldest">Data dodania (od najstarszych)</string>
   <string name="recentlyUpdated">Ostatnio aktualizowane</string>
-  <string name="mostPopular">Najpopularniejsze</string>
-  <string name="alphabetical">Alfabetycznie</string>
-  <string name="relevant">Powiązane</string>
+  <string name="mostPopular">Najbardziej popularne</string>
   <string name="addNewChapter">Dodaj nowy rozdział</string>
   <plurals name="nbChapters">
     <item quantity="one">%s rozdział</item>
@@ -42,35 +41,39 @@
   <string name="searchByUsername">Szukaj wg nazwy użytkownika</string>
   <string name="spectator">Obserwator</string>
   <string name="contributor">Współautor</string>
-  <string name="remove">Usuń</string>
+  <string name="kick">Wyrzuć</string>
   <string name="leaveTheStudy">Opuść opracowanie</string>
   <string name="youAreNowAContributor">Jesteś teraz współautorem</string>
   <string name="youAreNowASpectator">Jesteś teraz obserwatorem</string>
-  <string name="pgnTags">Znaczniki PGN</string>
+  <string name="tags">Tagi</string>
   <string name="like">Lubię to</string>
   <string name="newTag">Nowy znacznik</string>
   <string name="commentThisPosition">Skomentuj tę pozycję</string>
   <string name="commentThisMove">Skomentuj ten ruch</string>
-  <string name="annotateWithGlyphs">Oceń ruch symbolem</string>
+  <string name="annotateWithGlyphs">Objaśnij za pomocą znaków</string>
   <string name="theChapterIsTooShortToBeAnalysed">Rozdział jest zbyt krótki do analizy.</string>
   <string name="onlyContributorsCanRequestAnalysis">Tylko współautorzy opracowania mogą prosić o analizę komputerową.</string>
+  <string name="getAFullComputerAnalysis">Uzyskaj pełną, zdalną analizę komputerową głównego wariantu.</string>
   <string name="makeSureTheChapterIsComplete">Upewnij się, że rozdział jest kompletny. O jego analizę możesz poprosić tylko raz.</string>
   <string name="allSyncMembersRemainOnTheSamePosition">Wszyscy zsynchronizowani uczestnicy pozostają na tej samej pozycji</string>
   <string name="shareChanges">Współdzielenie zmian z obserwatorami i ich zapis na serwerze</string>
   <string name="playing">W toku</string>
-  <string name="showResults">Wyniki</string>
-  <string name="showEvalBar">Paski ewaluacji</string>
+  <string name="first">Pierwszy</string>
+  <string name="previous">Poprzedni</string>
   <string name="next">Następny</string>
+  <string name="last">Ostatni</string>
   <string name="shareAndExport">Udostępnianie i eksport</string>
   <string name="cloneStudy">Powiel</string>
-  <string name="studyPgn">PGN opracowania</string>
-  <string name="chapterPgn">PGN rozdziału</string>
-  <string name="copyChapterPgn">Kopiuj PGN</string>
-  <string name="copyRawChapterPgn">Skopiuj PGN</string>
+  <string name="downloadAllGames">Pobierz wszystkie partie</string>
   <string name="downloadGame">Pobierz partię</string>
+  <string name="studyKif">KIF z opracowaniem</string>
+  <string name="chapterKif">KIF z rozdziałem</string>
+  <string name="chapterCsa">CSA z rozdziałem</string>
   <string name="studyUrl">Link do opracowania</string>
+  <string name="broadcastUrl">Adres URL transmisji</string>
   <string name="currentChapterUrl">URL bieżącego rozdziału</string>
-  <string name="pasteToEmbedChapterInForumOrBlog" comment="youCanPasteThisInTheForumToEmbed&#10;&#10;The thing you are pasting is a link to a study. This will make it appear in the correct section as well.&#10;&#10;Please note this used to say &quot;in the forum to embed&quot;. It was then changed to include &quot;or a Lichess Blog&quot;. A further update was made to say &quot;or your Lichess blog&quot;, since you can only create blog posts as an individual.">Możesz wkleić to na forum lub na blogu Lichess, aby osadzić ten rozdział.</string>
+  <string name="currentGameUrl">Adres URL bieżącej partii</string>
+  <string name="youCanPasteThisInTheForumToEmbed">Możesz wkleić to, aby osadzić na forum</string>
   <string name="startAtInitialPosition">Rozpocznij z pozycji początkowej</string>
   <string name="startAtX">Rozpocznij od %s</string>
   <string name="embedInYourWebsite">Udostępnij na swojej stronie lub na blogu</string>
@@ -81,13 +84,11 @@
   <string name="studyNotFound">Nie znaleziono opracowania</string>
   <string name="editChapter">Edytuj rozdział</string>
   <string name="newChapter">Nowy rozdział</string>
-  <string name="importFromChapterX">Zaimportuj z %s</string>
   <string name="orientation">Orientacja</string>
   <string name="analysisMode">Rodzaj analizy</string>
   <string name="pinnedChapterComment">Przypięty komentarz</string>
   <string name="saveChapter">Zapisz rozdział</string>
   <string name="clearAnnotations">Usuń adnotacje</string>
-  <string name="clearVariations">Wyczyść warianty</string>
   <string name="deleteChapter">Usuń rozdział</string>
   <string name="deleteThisChapter">Usunąć ten rozdział? Nie będzie można tego cofnąć!</string>
   <string name="clearAllCommentsInThisChapter">Usunąć wszystkie komentarze i oznaczenia w tym rozdziale?</string>
@@ -102,17 +103,12 @@
   <string name="editor">Edytor</string>
   <string name="startFromCustomPosition">Rozpocznij z ustawionej pozycji</string>
   <string name="loadAGameByUrl">Zaimportuj partię z linku</string>
-  <string name="loadAPositionFromFen">Zaimportuj partię z FEN</string>
-  <string name="loadAGameFromPgn">Zaimportuj partię z PGN</string>
+  <string name="loadAPositionFromSfen">Zaimportuj pozycję z SFEN</string>
   <string name="automatic">Automatycznie</string>
-  <plurals name="pasteYourPgnTextHereUpToNbGames" comment="It is possible to create multiple chapters in one go. Please try to convey this using a short translation.">
-    <item quantity="one">Wklej tutaj swój PGN, max %s partię.</item>
-    <item quantity="few">Wklej tutaj gry w formacie PGN. Dla każdej gry zostanie stworzony nowy rozdział. Opracowanie może mieć do %s rozdziałów.</item>
-    <item quantity="many">Wklej tutaj gry w formacie PGN. Dla każdej gry zostanie stworzony nowy rozdział. Opracowanie może mieć do %s rozdziałów.</item>
-    <item quantity="other">Wklej tutaj gry w formacie PGN. Dla każdej gry zostanie stworzony nowy rozdział. Opracowanie może mieć do %s rozdziałów.</item>
-  </plurals>
   <string name="urlOfTheGame">Link do partii</string>
+  <string name="loadAGameFromX">Zaimportuj partię z %1$s</string>
   <string name="createChapter">Stwórz rozdział</string>
+  <string name="configureLiveBroadcast">Skonfiguruj przekaz na żywo</string>
   <string name="createStudy">Stwórz opracowanie</string>
   <string name="editStudy">Edytuj opracowanie</string>
   <string name="visibility">Widoczność</string>
@@ -130,84 +126,46 @@
   <string name="noLetPeopleBrowseFreely">Nie: pozwól oglądać wszystkim</string>
   <string name="pinnedStudyComment">Przypięte komentarze</string>
   <string name="start">Rozpocznij</string>
+  <string name="save">Zapisz</string>
   <string name="clearChat">Wyczyść czat</string>
   <string name="deleteTheStudyChatHistory">Usunąć historię czatu opracowania? Nie będzie można tego cofnąć!</string>
   <string name="deleteStudy">Usuń opracowanie</string>
-  <string name="confirmDeleteStudy" comment="%s is replaced with the name of the study">Usunąć opracowanie? Nie będzie można go odzyskać! Wpisz nazwę opracowania, aby potwierdzić operację: %s</string>
+  <string name="deleteTheEntireStudy">Usunąć całe opracowanie? Nie będzie można tego cofnąć!</string>
   <string name="whereDoYouWantToStudyThat">Gdzie chcesz się tego uczyć?</string>
-  <string name="goodMove">Dobry ruch</string>
-  <string name="brilliantMove">Świetny ruch</string>
-  <string name="interestingMove">Interesujący ruch</string>
-  <string name="dubiousMove" comment="dubiousMove&#10;A questionable move.">Wątpliwy ruch</string>
-  <string name="onlyMove" comment="onlyMove&#10;The only possible move. This is a label that can be placed in a study of a past game. It may not technically be the only move, but the only feasible one.">Jedyny ruch</string>
-  <string name="zugzwang" comment="zugzwang&#10;What zugzwang is: https://lichess.org/practice/intermediate-tactics/zugzwang/9cKgYrHb/ybYJ9gNa&#10;&#10;This specific string is a label that can be applied to a position in a study, to indicate one side is in zugzwang.">Zugzwang</string>
-  <string name="equalPosition">Równa pozycja</string>
-  <string name="unclearPosition" comment="unclearPosition&#10;It is unclear who is winning or losing.">Niejasna pozycja</string>
-  <string name="whiteIsSlightlyBetter">Białe stoją nieznacznie lepiej</string>
-  <string name="blackIsSlightlyBetter">Czarne stoją nieznacznie lepiej</string>
-  <string name="whiteIsBetter">Białe stoją lepiej</string>
-  <string name="blackIsBetter">Czarne stoją lepiej</string>
-  <string name="whiteIsWinning">Białe wygrywają</string>
-  <string name="blackIsWinning">Czarne wygrywają</string>
-  <string name="novelty" comment="novelty&#10;&#10;A move in the opening that has not been played before.&#10;https://en.wikipedia.org/wiki/Glossary_of_chess#theoretical_novelty">Nowość</string>
-  <string name="development" comment="development&#10;Used in studies - shows that the player made a developing move (e.g. pushing pawns to open their bishops in the opening).">Rozwój</string>
-  <string name="initiative">Inicjatywa</string>
-  <string name="attack" comment="attack&#10;A label that can be applied to a position in a Lichess study. Noun.">Atak</string>
-  <string name="counterplay" comment="counterplay&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Generally describes a defending player who is under attack, and makes an attacking move elsewhere.">Przeciwdziałanie</string>
-  <string name="timeTrouble" comment="timeTrouble&#10;A label that can be applied to a position in a Lichess study. Noun. Indicates that a player had little time to think and make this move (clock was running low).">Problem z czasem</string>
-  <string name="withCompensation" comment="withCompensation&#10;&#10;Compensation is the short-term positional advantage a player has in exchange for typically material disadvantage. Short term advantages involve initiative and attack.&#10;https://en.wikipedia.org/wiki/Compensation_(chess)">Z rekompensatą</string>
-  <string name="withTheIdea" comment="withTheIdea&#10;A label that can be applied to a position in a Lichess study. Noun.&#10;&#10;Shows that the player was following the theory around an opening, even after the initial opening moves.">Z pomysłem</string>
-  <string name="nextChapter">Następny rozdział</string>
-  <string name="prevChapter">Poprzedni rozdział</string>
-  <string name="studyActions">Opcje opracowań</string>
-  <string name="topics">Tematy</string>
+  <string name="studyTopics">Tematy opracowań</string>
+  <string name="topicsDescription">Tematy do organizowania Twoich opracowań</string>
   <string name="myTopics">Moje tematy</string>
   <string name="popularTopics">Popularne tematy</string>
   <string name="manageTopics">Zarządzaj tematami</string>
-  <string name="back">Powrót</string>
-  <string name="playAgain">Odtwórz ponownie</string>
-  <string name="whatWouldYouPlay">Co byś zagrał w tej pozycji?</string>
-  <string name="youCompletedThisLesson">Gratulacje! Ukończono tę lekcję.</string>
-  <string name="perPage">%s na stronie</string>
-  <string name="getTheTour">Potrzebujesz pomocy? Zapoznaj się z przewodnikiem!</string>
-  <string name="welcomeToLichessStudyTitle">Witaj w opracowaniach Lichess!</string>
-  <string name="welcomeToLichessStudyText">To jest wspólna tablica analizy.&lt;br&gt;&lt;br&gt;Używaj jej do analizowania i opisywania partii,&lt;br&gt;omawiania pozycji ze znajomymi, &lt;br&gt; a także oczywiście do lekcji szachów!&lt;br&gt;&lt;br&gt;To potężne narzędzie — poświęćmy więc chwilę, aby zobaczyć, jak działa.</string>
-  <string name="sharedAndSaveTitle" comment="As in: shared with other members and saved to database">Udostępnione i zapisane</string>
-  <string name="sharedAndSavedText">Inni uczestnicy mogą widzieć Twoje ruchy w czasie rzeczywistym!&lt;br&gt;Co więcej, wszystko jest zapisywane na zawsze.</string>
-  <string name="studyMembersTitle">Twórcy opracowania</string>
-  <string name="studyMembersText" comment="%1$s and %2$s are icons that will added at runtime">%1$s Obserwatorzy mogą oglądać opracowanie i rozmawiać na czacie.&lt;br&gt;&lt;br&gt;%2$s Współautorzy mogą wykonywać ruchy i aktualizować opracowanie.</string>
-  <string name="addMembersText" comment="%s is an icon that will added at runtime">Kliknij przycisk %s.&lt;br&gt;Następnie zdecyduj, kto może współtworzyć, a kto nie.</string>
-  <string name="studyChaptersTitle">Rozdziały opracowania</string>
-  <string name="studyChaptersText">Opracowanie może zawierać kilka rozdziałów.&lt;br&gt;Każdy rozdział ma swoją unikalną pozycję początkową i drzewo posunięć.</string>
-  <string name="commentPositionTitle">Komentarz do pozycji</string>
-  <string name="commentPositionText" comment="%s is an icon that will added at runtime">Kliknij przycisk %s lub kliknij prawym przyciskiem myszy na liście ruchów po prawej stronie.&lt;br&gt;Komentarze są udostępniane i zapisywane.</string>
-  <string name="annotatePositionTitle">Dodaj adnotację do pozycji</string>
-  <string name="annotatePositionText">Kliknij przycisk !? lub kliknij prawym przyciskiem myszy na liście ruchów po prawej stronie.&lt;br&gt;Symbole adnotacji są udostepniane i zapisywane.</string>
-  <string name="conclusionTitle">Dziękujemy za poświęcony czas</string>
-  <string name="conclusionText">Swoje &lt;a href=\'/study/mine/hot\'&gt;poprzednie opracowania&lt;/a&gt; możesz znaleźć na stronie swojego profilu.&lt;br&gt;Dostępny jest również &lt;a href=\'//lichess.org/blog/V0KrLSkAAMo3hsi4/study-chess-the-lichess-way\'&gt;wpis na blogu o opracowaniach&lt;/a&gt;.&lt;br&gt;Zaawansowani użytkownicy mogą nacisnąć „?”, aby zobaczyć skróty klawiszowe.&lt;br&gt;Miłej zabawy!</string>
-  <string name="createChapterTitle">Stwórzmy rozdział opracowania</string>
-  <string name="createChapterText">Opracowanie może mieć kilka rozdziałów.&lt;br&gt;Każdy rozdział ma odrębne drzewo posunięć,&lt;br&gt;i może być tworzony na różne sposoby.</string>
-  <string name="fromInitialPositionTitle">Z pozycji początkowej</string>
-  <string name="fromInitialPositionText">Układ szachownicy dla nowej partii.&lt;br&gt;Dobry do eksploracji debiutów.</string>
-  <string name="customPositionTitle">Z własnej niestandardowej pozycji</string>
-  <string name="customPositionText">Ustaw szachownicę po swojemu.&lt;br&gt;Dobre do eksploracji końcówek.</string>
-  <string name="loadGameFromTheWebTitle">Zaimportuj partię z sieci</string>
-  <string name="loadGameFromTheWebText" comment="The special text tags must be retained in exact order, for example &amp;lt;br&amp;gt; must stay exactly as-is. You do not need to add spaces or new lines before or after them.&#10;&#10;Note that &quot;br&quot; in particular means &quot;line break&quot;. In other words, it will start a new line in the final text.">Wklej adres URL partii&lt;br&gt;(jak lichess.org/game/7fHIU0XI)&lt;br&gt;, aby umieścić posunięcia partii w rozdziale.</string>
-  <string name="fromFenStringTitle">Z zapisu FEN pozycji</string>
-  <string name="fromFenStringText">Wklej pozycję w formacie FEN&lt;br&gt;&lt;i&gt;4k3/4rb2/8/7p/8/5Q2/1PP5/1K6 w, &lt;/i&gt;&lt;br&gt;aby rozpocząć rozdział od tej pozycji.</string>
-  <string name="fromPgnGameTitle">Z zapisu PGN partii</string>
-  <string name="fromPgnGameText">Wklej partię w formacie PGN, &lt;br&gt;aby załadować ruchy, komentarze i warianty do rozdziału.</string>
-  <string name="variantsAreSupportedTitle">Opracowania wspierają warianty</string>
-  <string name="variantsAreSupportedText">Tak, możesz studiować crazyhouse&lt;br&gt;i wszystkie inne warianty dostępne na Lichess!</string>
-  <string name="chapterConclusionText">Rozdziały są zapisywane na zawsze.&lt;br&gt;Miłej zabawy przy organizowaniu swojej szachowej zawartości!</string>
-  <string name="doubleDefeat">Podwójna przegrana</string>
-  <string name="blackDefeatWhiteCanNotWin">Przegrana czarnych, ale białe nie mogą wygrać</string>
-  <string name="whiteDefeatBlackCanNotWin">Przegrana białych, ale czarne nie mogą wygrać</string>
-  <string name="analysisEditor">Edytor analiz</string>
-  <string name="clearLocal">Wyczyścić analizę lokalną?</string>
-  <string name="clearPublished">Wyczyścić opublikowaną analizę?</string>
-  <string name="requestAServerAnalysis">Poproś o analizę na serwerze</string>
-  <string name="analyzeOnYourDevice">Analizuj na swoim urządzeniu</string>
-  <string name="searchChapters">Szukaj rozdziałów</string>
-  <string name="searchGames">Szukaj partii</string>
+  <string name="startTag" comment="Tags for kif and csa">Rozpoczęcie</string>
+  <string name="endTag" comment="Tags for kif and csa">Zakończenie</string>
+  <string name="siteTag" comment="Tags for kif and csa">Miejsce</string>
+  <string name="eventTag" comment="Tags for kif and csa">Wydarzenie</string>
+  <string name="timeControlTag" comment="Tags for kif and csa">Tempo gry</string>
+  <string name="xEloTag" comment="Tags for kif and csa; Sente/Gote">%s – Elo</string>
+  <string name="xTitleTag" comment="Tags for kif and csa; Sente/Gote">%s – tytuł</string>
+  <string name="xTeamTag" comment="Tags for kif and csa; Sente/Gote">%s – zespół</string>
+  <string name="openingTag" comment="Tags for kif and csa">Otwarcie</string>
+  <string name="resultTag" comment="Tags for kif and csa">Wynik</string>
+  <string name="problemNameTag" comment="Tags for kif and csa">Nazwa problemu</string>
+  <string name="problemIdTag" comment="Tags for kif and csa">Identyfikator problemu</string>
+  <string name="dateOfPublicationTag" comment="Tags for kif and csa">Data publikacji</string>
+  <string name="composerTag" comment="Tags for kif and csa">Twórca</string>
+  <string name="publicationTag" comment="Tags for kif and csa">Publikacja</string>
+  <string name="collectionTag" comment="Tags for kif and csa">Kolekcja</string>
+  <string name="lengthTag" comment="Tags for kif and csa">Długość</string>
+  <string name="prizeTag" comment="Tags for kif and csa">Nagroda</string>
+  <string name="initHelp" comment="Interactive study lesson">Help the player find the initial move, with a comment.</string>
+  <string name="introGamebook" comment="Interactive study lesson">Introduce the gamebook with a comment</string>
+  <string name="putFirstMove" comment="Interactive study lesson">Put the opponent\'s first move on the board.</string>
+  <string name="explainMove" comment="Interactive study lesson">Explain the opponent move, and help the player find the next move, with a comment.</string>
+  <string name="reflectOnMove" comment="Interactive study lesson">You may reflect on the player\'s correct move, with a comment; or leave empty to jump immediately to the next move.</string>
+  <string name="variationMoves" comment="Interactive study lesson">Add variation moves to explain why specific other moves are wrong.</string>
+  <string name="explainWrongMove" comment="Interactive study lesson">Explain why this move is wrong in a comment</string>
+  <string name="orPromote" comment="Interactive study lesson">Or promote it as the mainline if it is the right move.</string>
+  <string name="otherMove" comment="Interactive study lesson">When any other wrong move is played:</string>
+  <string name="explainAllWrong" comment="Interactive study lesson">Wyjaśnij, dlaczego wszystkie inne ruchy są niewłaściwe</string>
+  <string name="hintOnDemand" comment="Interactive study lesson">Optional, on-demand hint for the player:</string>
+  <string name="playerTip" comment="Interactive study lesson">Udziel graczowi wskazówki, aby mógł znaleźć właściwy ruch</string>
+  <string name="playQuestion" comment="Interactive study lesson">Co byś zagrał w tej pozycji?</string>
 </resources>

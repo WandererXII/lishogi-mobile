@@ -2,9 +2,9 @@
 <resources>
   <string name="activity">Aktiwiteite</string>
   <string name="hostedALiveStream">Het \'n lewendige uitsending aangebied</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">Het lichess.org vir %1$s maand ondersteun as \'n %2$s</item>
-    <item quantity="other">Het lichess.org vir %1$s maande ondersteun as \'n %2$s</item>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">Het lishogi.org vir %1$s maand ondersteun as \'n %2$s</item>
+    <item quantity="other">Het lishogi.org vir %1$s maande ondersteun as \'n %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Het %1$s posisie op %2$s geoefen</item>
@@ -12,7 +12,7 @@
   </plurals>
   <plurals name="solvedNbPuzzles">
     <item quantity="one">Het %s taktiese kopkrapper opgelos</item>
-    <item quantity="other">%s oefen raaisels opgelos</item>
+    <item quantity="other">Het %s taktiese kopkrappers opgelos</item>
   </plurals>
   <plurals name="playedNbGames">
     <item quantity="one">Het %1$s %2$s spel gespeel</item>
@@ -62,12 +62,7 @@
     <item quantity="one">Het rang van #%1$s(top %2$s%%) met %3$s spel in %4$s</item>
     <item quantity="other">Het rang van #%1$s(top %2$s%%) met %3$s spelle in %4$s</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">Het aan %s swiss toernooi deelgeneem</item>
-    <item quantity="other">Het aan %s swiss toernooie deelgeneem</item>
-  </plurals>
-  <string name="rankedInSwissTournament">Rang van #%1$s uit %2$s</string>
-  <string name="signedUp">Geregistreer op lichess.org</string>
+  <string name="signedUp">Geregistreer op lishogi.org</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Het aangesluit by %s span</item>
     <item quantity="other">Het aangesluit by %s spanne</item>

@@ -1,107 +1,192 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">Accept draw?</string>
+  <string name="abortTraining" comment="Button that stops the running coordinate training.">Abort training</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">About</string>
+  <string name="acceptRematch" comment="Menu action of a finished game, when the opponent offers a rematch.">Accept rematch</string>
   <string name="account" comment="The account screen title.">Account</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Account preferences</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">These preferences are applied to your Lichess account and will be used across all devices.</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">These preferences are applied to your Lishogi account and will be used across all devices.</string>
+  <string name="addAccount" comment="Menu entry to sign in to another account.">Add account</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Add to study</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">All games</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Allow takebacks and hints</string>
-  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">App logs</string>
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">Amoled black</string>
+  <string name="analyseImport" comment="Button of the import screen.">Open on the analysis board</string>
+  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">App logs</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Are you sure?</string>
-  <string name="areYouSureDownloadNnue" comment="Confirmation dialog before downloading the Stockfish NNUE file. %s is the download size, e.g. '40MB'.">Are you sure you want to download the NNUE file (%s)?</string>
+  <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Background image</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">Blindfold</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Board highlights (last move and check)</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Board position in landscape mode</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">Board settings</string>
-  <string name="bronsteinDelay" comment="Name of the Bronstein delay chess clock time control type.">Bronstein delay</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Reset colours to default</string>
+  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Board settings</string>
+  <string name="botCannotChat" comment="Hint in the text field of a conversation with a bot.">Bot accounts cannot send nor receive messages.</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Calculating moves...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Can be disabled during a game with the board menu</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Cancel rematch offer</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Cancel takeback offer</string>
+  <string name="cannotFilterByUnstableRating" comment="Explains why the rating range of the opponents cannot be set.">It is not possible to filter by rating because your rating is not stable.
+Playing rated games will increase stability.</string>
   <string name="challengeCreated" comment="Shown as a bottom banner when another player has been challenged.">Challenge created: You will be notified when the game starts.\nYou can access it from the home tab.</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Please send me a casual challenge instead.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">I'm not accepting challenges at the moment.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">This is not the right time for me, please ask again later.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">I'm not accepting challenges from bots.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">I'm only accepting challenges from bots.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Please send me a rated challenge instead.</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">I'm not accepting variant challenges right now.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">I'm not accepting challenges with this time control.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">This time control is too fast for me, please challenge again with a slower game.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">This time control is too slow for me, please challenge again with a faster game.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">I'm not willing to play this variant right now.</string>
   <string name="challengeFromPosition" comment="Menu action in the board editor to challenge a friend from the edited position.">Challenge from position</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">Challenge %s</string>
+  <string name="chapterMoves" comment="Menu of a study: share the moves of the chapter.">Chapter moves (USI)</string>
   <string name="chapterName" comment="Label of the text field to name a new study chapter.">Chapter Name</string>
-  <string name="chessEngine" comment="Chess engine settings screen title.">Chess engine</string>
   <string name="chooseCustomBackground" comment="Theme settings entry that opens the custom background picker.">Choose a custom background</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Clear</string>
   <string name="clearMoves" comment="Menu action that removes all moves and variations from the standalone analysis board.">Clear moves</string>
-  <string name="codeExpiresMessage" comment="Shown below the login code field in the email sign in flow.">The code expires after 5 minutes and can only be used once.</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">Code</string>
-  <string name="codeLengthMessage" comment="Validation error when the entered login code has the wrong length. %s is the expected length, e.g. 6.">The code is %s characters long.</string>
+  <string name="closeAccountForeverLabel" comment="Checkbox of the form that closes the account.">Close forever: make it impossible to reopen</string>
+  <string name="closeAccountForeverWarning" comment="Explains the checkbox that closes the account forever.">Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.</string>
+  <string name="closeYourAccount" comment="Link in the text: Would you like to close your account instead?">close your account</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Collapse variations</string>
+  <string name="colorBlue" comment="Name of the color of the shapes drawn on the board, in the settings.">Blue</string>
+  <string name="colorGreen" comment="Name of the color of the shapes drawn on the board, in the settings.">Green</string>
+  <string name="colorRed" comment="Name of the color of the shapes drawn on the board, in the settings.">Red</string>
+  <string name="colorYellow" comment="Name of the color of the shapes drawn on the board, in the settings.">Yellow</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Computer analysis disabled</string>
+  <string name="conversationBlocked" comment="Hint in the text field of a conversation when one of the players has blocked the other.">This conversation is blocked.</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Find square</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Name square</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">You have 30 seconds to correctly map as many squares as possible!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Copied.</string>
+  <string name="copyMainLine" comment="Menu of a move in the analysis tree.">Copy main line (USI)</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">Copy to clipboard</string>
+  <string name="copyVariation" comment="Menu of a move in the analysis tree.">Copy variation (USI)</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Clear saved move</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Correspondence game updates</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">Customize</string>
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">Tip: You can add more widgets to the Home Screen or remove those you don't need!</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">Dismiss</string>
-  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Do you want to delete all logs?</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">Danger zone</string>
+  <string name="declineRematch" comment="Menu action of a finished game, when the opponent offers a rematch.">Decline rematch</string>
+  <string name="deleteAccountConfirmText" comment="Checkbox of the form that deletes the account.">I understand that deleted accounts aren't recoverable</string>
+  <string name="deleteAccountWarning" comment="Text of the form that deletes the account.">Once you delete your account, it's removed from Lishogi and our administrators won't be able to bring it back for you.</string>
+  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Do you want to delete all logs?</string>
+  <string name="deleteConversation" comment="Button that deletes a conversation with another player.">Delete conversation</string>
+  <string name="deleteConversationConfirm" comment="Question of the dialog shown before a conversation is deleted.">Are you sure you want to delete this conversation?</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">Delete your account</string>
+  <string name="dimBoard" comment="Setting that makes the board darker when the app uses the dark mode.">Dim board in dark mode</string>
+  <string name="dimBoardHint" comment="Explains why the brightness of the board cannot be set. %s is the name of the setting that dims the board.">Not available while “%s” is on</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">Compact</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">Detailed</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Download annotated</string>
+  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament.">Download my games</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Download raw</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">Do you accept the challenge?</string>
-  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament as a PGN.">Download my games</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">Feedback</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Draw rate</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Enable</string>
+  <string name="engineDescription" comment="Description of the engine that the user plays against.">Free and open source engine for shogi and many other board games.</string>
+  <string name="engineSettings" comment="Title of a section of the analysis settings.">Engine settings</string>
+  <string name="evenGame" comment="Initial position without handicap.">Even game</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Feedback</string>
+  <string name="fetchPuzzles" comment="Shown on the puzzle card when no puzzle is stored on the device.">Tap to fetch new puzzles.</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Filters</string>
-  <string name="flipClock" comment="Tooltip of the button that flips the chess clock orientation.">Flip clock</string>
+  <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Flip clock</string>
   <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Flip pieces and opponent info after move</string>
+  <string name="followUs" comment="Shown under the message about an outage of the server, above links to social media.">To get updates, follow us on social media.</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Game as GIF</string>
+  <string name="gameInformation" comment="Tab of the analysis with the players, the date and the result.">Game information</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Get feedback on your moves</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good day, %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good day</string>
   <string name="goodEvening" comment="A greeting that is shown on the app's home page, e.g. 'Good evening, GM Magnus' (%s is substituted with the user's name). This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good evening, %s</string>
   <string name="goodEveningWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good evening</string>
   <string name="goodMoveButThereIsBetter" comment="Verdict shown in the offline computer game when the player's move is good but not the best move available.">Good move, but there's better</string>
+  <string name="goOnlineForPuzzles" comment="Shown when no puzzle is stored on the device and there is no connection.">No more puzzles. Go online to get more.</string>
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">Hello</string>
+  <string name="hideEvaluation" comment="Setting of a practice game against the computer.">Hide evaluation</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Home</string>
   <string name="httpLogs" comment="Settings entry and screen title showing the network request logs stored on the device.">Network logs</string>
-  <string name="ifAccountMatchesCodeSent" comment="Shown after requesting an email login code. %1$s is the email address, %2$s is the code length.">If an account matches %1$s, a %2$s character code was sent to it. Check your inbox and enter the code below.</string>
-  <string name="invalidOrExpiredLoginCode" comment="Error shown when an email login code is wrong or expired.">This code is invalid or has expired.</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Inline notation</string>
+  <string name="invalidGame" comment="Error of the import screen.">This is not a valid position or game.</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Kid mode is enabled.</string>
+  <string name="less" comment="Button that shows fewer lines.">Less</string>
+  <string name="loadPosition" comment="Button of the board editor.">Load position</string>
   <string name="localDatabaseSize" comment="Settings screen entry showing the size of the local database.">Local database size</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Your account is managed, and cannot be closed.</string>
   <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">Move on release</string>
   <string name="moveOnReleaseSubtitle" comment="Explanation of the 'Move on release' board setting.">When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.</string>
+  <string name="movesCopied" comment="Shown after a line was copied.">Moves copied.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">You must be logged in to view this page.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s friend online</item>
+    <item quantity="other">%s friends online</item>
+  </plurals>
   <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">Offline puzzles</string>
+  <string name="newDirectMessage" comment="Name of a category of notifications in the system settings.">New direct message</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">New game</string>
+  <string name="nextChapter" comment="Button of a study.">Next chapter</string>
+  <string name="nextGame" comment="Button that opens the next game where it is your turn.">Go to the next game</string>
   <string name="nextMistake" comment="Bottom bar button in the retro (mistake finder) analysis mode.">Next mistake</string>
+  <string name="noInternet" comment="Shown when there is no connection.">No internet connection.</string>
+  <string name="noMessagesFromX" comment="Hint in the text field of a conversation. %s is a player who does not accept messages.">%s doesn’t accept new messages.</string>
+  <string name="noPracticeClock" comment="Explains why no time control can be chosen.">Practice mode is played without a clock.</string>
+  <string name="noPuzzlesToReplay" comment="Shown when all the failed puzzles have been played again.">No more puzzles to replay.</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">No results</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">You are not following any users.</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">Nothing to see here at the moment.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">OK</string>
-  <string name="openingExplorerNotAvailableOffline" comment="Shown in the opening explorer when the device is offline.">Opening Explorer is not available offline.</string>
-  <string name="orImportPgnFile" comment="Button text to import a PGN file from the device">Or import a PGN file</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Ongoing</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Only existing conversations</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Or let your opponent scan this QR code</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">Over the board</string>
   <string name="pasteFromClipboard" comment="Tooltip of the paste button in study chapter creation.">Paste from clipboard</string>
-  <string name="perfShortAntichess" comment="Short label for the Antichess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Antichess</string>
-  <string name="perfShortAtomic" comment="Short label for the Atomic performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Atomic</string>
-  <string name="perfShortBlitz" comment="Short label for the Blitz chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Blitz</string>
-  <string name="perfShortBullet" comment="Short label for the Bullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Bullet</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">960</string>
-  <string name="perfShortClassical" comment="Short label for the Classical chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Classical</string>
-  <string name="perfShortCorrespondence" comment="Short label for the Correspondence chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Corresp.</string>
-  <string name="perfShortCrazyhouse" comment="Short label for the Crazyhouse performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Crazy</string>
-  <string name="perfShortFromPosition" comment="Short label for the From Position chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">From Pos.</string>
-  <string name="perfShortHorde" comment="Short label for the Horde performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Horde</string>
-  <string name="perfShortKingOfTheHill" comment="Short label for the King of the Hill performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">KotH</string>
+  <string name="pasteGameHere" comment="Hint of the text field of the import screen. A list of examples follows.">Paste a position (SFEN) or moves (USI), for example:</string>
+  <string name="pasteSfenHere" comment="Hint of a text field.">Paste the SFEN text here</string>
+  <string name="perfShortCorrespondence" comment="Short label for the Correspondence performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Corresp.</string>
   <string name="perfShortPuzzle" comment="Short label for puzzle performance. Used in compact UI such as perf cards, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Puzzle</string>
-  <string name="perfShortRacingKings" comment="Short label for the Racing Kings performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Racing</string>
-  <string name="perfShortRapid" comment="Short label for the Rapid chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Rapid</string>
-  <string name="perfShortThreeCheck" comment="Short label for the Three-check performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">3check</string>
-  <string name="perfShortUltraBullet" comment="Short label for the UltraBullet chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Ultra</string>
-  <string name="pgnCopied" comment="Snackbar shown after copying a PGN line to the clipboard.">PGN copied.</string>
+  <string name="playerJoined" comment="Tooltip: the player is on the page of the game.">Joined the game</string>
+  <string name="playerLeft" comment="Tooltip: the player is not on the page of the game.">Left the game</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">Players with "%s"</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Left</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Right</string>
   <string name="practiceMode" comment="Offline computer game setting that enables practice mode.">Practice mode</string>
+  <string name="practiceSettings" comment="Title of the settings of a practice game against the computer.">Practice settings</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Magnify dragged piece</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Previous</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Bad puzzle!</string>
   <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Review your past puzzle attempts.</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="other">%s played</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="other">%s to replay</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Nothing to show, go play some puzzles first!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Puzzles</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Do you want to end this run?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Nothing to show, please change the filters</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">Nothing to show. Play some runs of Puzzle Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">Solve as many puzzles as possible in 3 minutes.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Play puzzles from your favorite openings, or choose a theme.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Puzzles</string>
-  <string name="rateThisApp" comment="Settings screen entry that opens the app store listing.">Rate this app</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Nothing to show. Play some runs of Tsume Storm.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Solve as many puzzles as possible in 3 minutes.</string>
+  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Choose the theme of your puzzles.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Great puzzle!</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Quick pairing</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Recent games</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Recent searches</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Remove bookmark</string>
-  <string name="selectAStudy" comment="Screen title when choosing a study to add a PGN to.">Select a study</string>
-  <string name="sendMeACode" comment="Button that requests an email login code on the email sign in screen.">Send me a code</string>
+  <string name="report" comment="Button that opens a form to report a player to the moderators.">Report</string>
+  <string name="resignAsX" comment="Question of the dialog shown before resigning a game played by two players on one device. %s is sente, gote, shitate or uwate.">Are you sure you want to resign as %s?</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Resign the game</string>
+  <string name="result" comment="Button that shows the result of a Tsume Storm run.">Result</string>
+  <string name="resume" comment="Button of the shogi clock.">Resume</string>
+  <string name="searchTime" comment="Engine setting: how long it looks at a position.">Search time</string>
+  <string name="searchTimeDescription" comment="Explains the search time of the engine.">Set time to evaluate fresh positions</string>
+  <string name="selectAStudy" comment="Screen title when choosing a study to add a game to.">Select a study</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">Server analysis</string>
+  <string name="serverDown" comment="Shown when the server does not respond.">Lishogi is down. We expect to be back very soon. Thanks for your patience.</string>
+  <string name="serverMaintenance" comment="Shown when the server is under maintenance.">Lishogi is undergoing scheduled maintenance. We expect to be back very soon.</string>
+  <string name="sessionExpired" comment="Shown when switching to an account whose session has expired.">Your session has expired, please sign in again.</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Clock position</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">Presets</string>
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Dragged piece target</string>
@@ -112,7 +197,6 @@
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Home widgets</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Immersive mode</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Hide system UI while playing. Use this if you are bothered by the system's navigation gestures at the edges of the screen. Applies to game and puzzle screens.</string>
-  <string name="settingsMaterialDifferenceCapturedPieces" comment="A value of the material difference settings choice (to show all captured pieces instead of material difference).">Captured pieces</string>
   <string name="settingsPickAnImage" comment="Displayed in theme background choice screen, to allow user to pick an image from the image library as app custom background.">Pick an image</string>
   <string name="settingsPickAnImageBlur" comment="Displayed in theme background choice screen, to blur the chosen image.">Blur the image</string>
   <string name="settingsPickAnImageHelp" comment="Displayed in theme background choice screen, to help user pick an image.">Custom background works only in dark mode. A dark image is recommended.</string>
@@ -121,7 +205,7 @@
   <string name="settingsPickAnImageSwipeToDisplay" comment="Displayed in theme background choice screen, when viewing colors presets to display other colors backgrounds.">Swipe to display other backgrounds</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Either tap or drag</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Tap two squares</string>
-  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lichess account.">Your preferences have been saved in your Lichess account. They will be synchronized across all your devices.</string>
+  <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.</string>
   <string name="settingsShapeDrawing" comment="Entry in the settings.">Shape drawing</string>
   <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Show border</string>
@@ -129,35 +213,105 @@
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">When enabled, the device will vibrate shortly when you move or capture a piece.</string>
   <string name="share" comment="Generic label of a button or menu action that shares something (a game, a position, a link...).">Share</string>
   <string name="shareChallengeUrl" comment="Bottom bar button that shares the open challenge URL.">Share challenge URL</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Share PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Share game URL</string>
-  <string name="shareLocalAnalysisPgn" comment="Menu action that shares the local analysis PGN from the analysis screen.">Share local analysis PGN</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">Share position as FEN</string>
+  <string name="shareMoves" comment="Menu of the analysis.">Share moves (USI)</string>
+  <string name="sharePositionAsSfen" comment="Menu of the analysis and of the board editor.">Share position as SFEN</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">Share this puzzle</string>
+  <string name="shogiEngine" comment="Title of the engine settings.">Shogi engine</string>
   <string name="showComments" comment="Shown in the analysis screen.">Show comments</string>
-  <string name="showEngineLines" comment="Analysis/broadcast/study settings switch that toggles engine lines.">Show engine lines</string>
-  <string name="showEvaluationGauge" comment="Analysis/broadcast settings switch that toggles the evaluation gauge.">Show evaluation gauge</string>
+  <string name="showEngineLines" comment="Analysis/study settings switch that toggles engine lines.">Show engine lines</string>
+  <string name="showEvaluationGauge" comment="Analysis settings switch that toggles the evaluation gauge.">Show evaluation gauge</string>
+  <string name="showPassword" comment="Label of the button of a password field.">Show password</string>
+  <string name="showPieces" comment="Setting of the coordinate training.">Show pieces</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Show result</string>
-  <string name="signInWithBrowser" comment="Sign in option that starts the OAuth browser flow.">Sign in with the browser</string>
-  <string name="signInWithEmail" comment="Sign in option and screen title for the email login code flow.">Sign in with an email</string>
-  <string name="simpleDelay" comment="Name of the simple delay chess clock time control type.">Simple delay</string>
-  <string name="smallBoard" comment="Analysis/broadcast/study settings switch that uses a smaller board.">Small board</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Show variation arrows</string>
+  <string name="smallBoard" comment="Analysis/study settings switch that uses a smaller board.">Small board</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Something went wrong.</string>
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Sort friends</string>
+  <string name="spectatorsX" comment="The number of people watching a game. %s is a number.">Spectators (%s)</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Starting in</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Stop showing threat</string>
+  <string name="stormBonusAfter" comment="Part of the rules of Tsume Storm. Last item of the list of bonuses.">Then +10s every 10 other moves.</string>
+  <string name="stormBonusItem" comment="Part of the rules of Tsume Storm. Item of the list of bonuses: %1$s correct moves in a row give %2$s more seconds.">%1$s moves: +%2$ss</string>
+  <string name="stormBonusTitle" comment="Part of the rules of Tsume Storm. Title of the list of bonuses.">Bonus values:</string>
+  <string name="stormComboBar" comment="Part of the rules of Tsume Storm. Title. The combo bar grows with each correct move.">Combo bar</string>
+  <string name="stormComboRule" comment="Part of the rules of Tsume Storm.">Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.</string>
+  <string name="stormGoal" comment="Part of the rules of Tsume Storm.">Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">This month</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">This week</string>
+  <string name="stormWrongMove" comment="Part of the rules of Tsume Storm.">When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.</string>
+  <string name="studiesOffline" comment="Shown instead of the studies when there is no connection.">Studies are not available offline.</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Congratulations! You completed this lesson.</string>
+  <string name="switchAccount" comment="Title of the list of the other accounts one is signed in to.">Switch account</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">System colors</string>
-  <string name="tablebaseOffline" comment="Message shown when the endgame tablebase is not available offline.">Tablebase is not available offline.</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Takeback</string>
+  <string name="teamStandings" comment="Title of the ranking of the teams in a team battle.">Team standings</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Theme</string>
-  <string name="toBeAnnounced" comment="Label for a broadcast calendar section when the broadcast date has not been announced.">To be announced</string>
+  <string name="threads" comment="Engine setting: number of threads.">Threads</string>
+  <string name="threadsDescription" comment="Explains the number of threads of the engine.">More threads will use more battery for better analysis</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">in %s day</item>
+    <item quantity="other">in %s days</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">in %s hour</item>
+    <item quantity="other">in %s hours</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">in %s minute</item>
+    <item quantity="other">in %s minutes</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">in %s month</item>
+    <item quantity="other">in %s months</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">in %s second</item>
+    <item quantity="other">in %s seconds</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">in %s week</item>
+    <item quantity="other">in %s weeks</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s day ago</item>
+    <item quantity="other">%s days ago</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s hour ago</item>
+    <item quantity="other">%s hours ago</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s minute ago</item>
+    <item quantity="other">%s minutes ago</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">%s minute remaining</item>
+    <item quantity="other">%s minutes remaining</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s month ago</item>
+    <item quantity="other">%s months ago</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s week ago</item>
+    <item quantity="other">%s weeks ago</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">right now</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Toggle move annotations</string>
   <string name="tooManyLoginAttempts" comment="Error shown when too many email login code requests were made.">Too many attempts. Please try again later.</string>
   <string name="tournamentCompleted" comment="Title of a tab in the tournament screen, showing tournaments that are already completed. Translation should be short ideally one word" maxLength="10">Completed</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Arena tournament FAQ</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">Jump to my page</string>
+  <string name="unlike" comment="Menu action: the user no longer likes a study.">Stop liking</string>
+  <string name="unsavedChanges" comment="Shown in the dialog when leaving a form without saving.">Your changes will be lost.</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Variant %s is not supported in this version.</string>
-  <string name="useSymmetricPieces" comment="Over the board display setting: use the same piece shape for both sides.">Use symmetric pieces</string>
+  <string name="variantNotSupported" comment="Shown when opening a game of a variant that the app cannot show.">This variant is not supported yet.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">View Game</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">View licences</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Waiting for opponent to join...</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Watch</string>
-  <string name="weWillEmailYouCode" comment="Shown on the email sign in screen before requesting a login code.">We will email you a code to sign in with.</string>
+  <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">We're sorry to see you go.</string>
+  <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Would you like to %s instead?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">You cannot challenge yourself</string>
 </resources>

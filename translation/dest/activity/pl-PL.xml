@@ -2,29 +2,29 @@
 <resources>
   <string name="activity">Aktywność</string>
   <string name="hostedALiveStream">Udostępnił stream na żywo</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">Wspomógł/-ogła lichess.org na miesiąc jako %2$s</item>
-    <item quantity="few">Wspiera lichess.org przez %1$s miesiące jako %2$s</item>
-    <item quantity="many">Wspiera lichess.org przez %1$s miesięcy jako %2$s</item>
-    <item quantity="other">Wspiera lichess.org przez %1$s miesięcy jako %2$s</item>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">Wsparcie lishogi.org przez %1$s miesiąc jako %2$s</item>
+    <item quantity="few">Wsparcie lishogi.org przez %1$s miesiące jako %2$s</item>
+    <item quantity="many">Wsparcie lishogi.org przez %1$s miesięcy jako %2$s</item>
+    <item quantity="other">Wsparcie lishogi.org przez %1$s miesięcy jako %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
-    <item quantity="one">Przerobiono %1$s ćwiczenie w %2$s</item>
-    <item quantity="few">Przerobiono %1$s ćwiczenia w %2$s</item>
-    <item quantity="many">Przerobiono %1$s ćwiczeń w %2$s</item>
-    <item quantity="other">Przerobiono %1$s ćwiczeń w %2$s</item>
+    <item quantity="one">Przerobione ćwiczenie w %2$s</item>
+    <item quantity="few">Przerobione %1$s ćwiczenia w %2$s</item>
+    <item quantity="many">Przerobione %1$s ćwiczeń w %2$s</item>
+    <item quantity="other">Przerobione %1$s ćwiczeń w %2$s</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
-    <item quantity="one">Rozwiązano %s zadanie szachowe</item>
-    <item quantity="few">Rozwiązano %s zadania szachowe</item>
-    <item quantity="many">Rozwiązano %s zadań szachowych</item>
-    <item quantity="other">Rozwiązano %s zadań szachowych</item>
+    <item quantity="one">Rozwiązanie %s zadania shogi</item>
+    <item quantity="few">Rozwiązanie %s zadań shogi</item>
+    <item quantity="many">Rozwiązanie %s zadań shogi</item>
+    <item quantity="other">Rozwiązanie %s zadań shogi</item>
   </plurals>
   <plurals name="playedNbGames">
-    <item quantity="one">Rozegrana %1$s partia %2$s</item>
-    <item quantity="few">Rozegrane %1$s partie %2$s</item>
-    <item quantity="many">Rozegrane %1$s partii %2$s</item>
-    <item quantity="other">Rozegrane %1$s partii %2$s</item>
+    <item quantity="one">Rozegranie partii (%2$s)</item>
+    <item quantity="few">Rozegranie %1$s partii (%2$s)</item>
+    <item quantity="many">Rozegranie %1$s partii (%2$s)</item>
+    <item quantity="other">Rozegranie %1$s partii (%2$s)</item>
   </plurals>
   <plurals name="postedNbMessages">
     <item quantity="one">Opublikowanie wpisu w %2$s</item>
@@ -33,13 +33,13 @@
     <item quantity="other">Opublikowanie %1$s wpisów w %2$s</item>
   </plurals>
   <plurals name="playedNbMoves">
-    <item quantity="one">Wykonany %1$s ruch</item>
-    <item quantity="few">Wykonane %1$s ruchy</item>
-    <item quantity="many">Wykonane %1$s ruchów</item>
-    <item quantity="other">Wykonane %1$s ruchów</item>
+    <item quantity="one">Wykonanie ruchu</item>
+    <item quantity="few">Wykonanie %1$s ruchów</item>
+    <item quantity="many">Wykonanie %1$s ruchów</item>
+    <item quantity="other">Wykonanie %1$s ruchów</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
-    <item quantity="one">w %1$s partii korespondencyjnej</item>
+    <item quantity="one">w partii korespondencyjnej</item>
     <item quantity="few">w %1$s partiach korespondencyjnych</item>
     <item quantity="many">w %1$s partiach korespondencyjnych</item>
     <item quantity="other">w %1$s partiach korespondencyjnych</item>
@@ -50,23 +50,17 @@
     <item quantity="many">Zakończenie %s partii korespondencyjnych</item>
     <item quantity="other">Zakończenie %s partii korespondencyjnych</item>
   </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="one">Zakończona %1$s %2$s partia korespondencyjna</item>
-    <item quantity="few">Zakończone %1$s %2$s partie korespondencyjne</item>
-    <item quantity="many">Zakończone %1$s %2$s partii korespondencyjnych</item>
-    <item quantity="other">Zakończone %1$s %2$s partii korespondencyjnych</item>
-  </plurals>
   <plurals name="followedNbPlayers">
-    <item quantity="one">Rozpoczęcie obserwowania gracza</item>
+    <item quantity="one">Rozpoczęcie obserwowania %s gracza</item>
     <item quantity="few">Rozpoczęcie obserwowania %s graczy</item>
     <item quantity="many">Rozpoczęcie obserwowania %s graczy</item>
     <item quantity="other">Rozpoczęcie obserwowania %s graczy</item>
   </plurals>
   <plurals name="gainedNbFollowers">
-    <item quantity="one">Zyskano %s nowego obserwującego/-ą</item>
-    <item quantity="few">Zyskano %s nowych obserwujących</item>
-    <item quantity="many">Zyskano %s nowych obserwujących</item>
-    <item quantity="other">Zyskano %s nowych obserwujących</item>
+    <item quantity="one">Zyskanie nowego obserwującego</item>
+    <item quantity="few">Zyskanie %s nowych obserwujących</item>
+    <item quantity="many">Zyskanie %s nowych obserwujących</item>
+    <item quantity="other">Zyskanie %s nowych obserwujących</item>
   </plurals>
   <plurals name="hostedNbSimuls">
     <item quantity="one">Rozegranie symultany</item>
@@ -98,18 +92,11 @@
     <item quantity="many">%1$s miejsce w klasyfikacji (top %2$s%%) z %3$s partiami w %4$s</item>
     <item quantity="other">%1$s miejsce w klasyfikacji (top %2$s%%) z %3$s partiami w %4$s</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">Uczestniczył(a) w %s turnieju szwajcarskim</item>
-    <item quantity="few">Uczestniczył(a) w %s turniejach szwajcarskich</item>
-    <item quantity="many">Uczestniczył(a) w %s turniejach szwajcarskich</item>
-    <item quantity="other">Uczestniczył(a) w %s turniejach szwajcarskich</item>
-  </plurals>
-  <string name="rankedInSwissTournament">%1$s miejsce w %2$s</string>
-  <string name="signedUp">Rejestracja na lichess.org</string>
+  <string name="signedUp">Rejestracja na lishogi.org</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Dołączenie do klubu</item>
     <item quantity="few">Dołączenie do %s klubów</item>
     <item quantity="many">Dołączenie do %s klubów</item>
-    <item quantity="other">Dołączono do %s zespołów</item>
+    <item quantity="other">Dołączenie do %s klubów</item>
   </plurals>
 </resources>

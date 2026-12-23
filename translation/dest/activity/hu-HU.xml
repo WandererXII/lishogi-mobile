@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <string name="activity">Aktivitás</string>
-  <string name="hostedALiveStream">Élőben közvetített</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">A lichess.org támogatója %1$s hónapja %2$s-ként</item>
-    <item quantity="other">A lichess.org támogatója %1$s hónapja %2$s-ként</item>
+  <string name="hostedALiveStream">Élő közvetítést adott</string>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">A lishogi.org támogatója %1$s hónapja %2$s-ként</item>
+    <item quantity="other">A lishogi.org támogatója %1$s hónapja %2$s-ként</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">%1$s %2$s állást gyakorolt</item>
@@ -12,7 +12,7 @@
   </plurals>
   <plurals name="solvedNbPuzzles">
     <item quantity="one">Megoldott %s taktikai feladványt</item>
-    <item quantity="other">Befejezett %s taktikai feladványt</item>
+    <item quantity="other">Megoldott %s taktikai feladványt</item>
   </plurals>
   <plurals name="playedNbGames">
     <item quantity="one">%1$s %2$s partit játszott</item>
@@ -31,12 +31,8 @@
     <item quantity="other">%1$s levelező játszmában</item>
   </plurals>
   <plurals name="completedNbGames">
-    <item quantity="one">Befejezett %s levelező sakkjátszmát</item>
-    <item quantity="other">Befejezett %s levelező sakkjátszmát</item>
-  </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="one">Befejezett %1$s %2$s levelezési játszma</item>
-    <item quantity="other">Befejezett %1$s %2$s levelezési játszmák</item>
+    <item quantity="one">Befejezett %s levelező sakk játszmát</item>
+    <item quantity="other">Befejezett %s levelező sakk játszmát</item>
   </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">%s játékost kezdett követni</item>
@@ -55,23 +51,18 @@
     <item quantity="other">%s szimultán bemutatón vett részt</item>
   </plurals>
   <plurals name="createdNbStudies">
-    <item quantity="one">%s új tanulmányt készített</item>
+    <item quantity="one">%s új tanulmány</item>
     <item quantity="other">%s új tanulmány</item>
   </plurals>
   <plurals name="competedInNbTournaments">
-    <item quantity="one">%s aréna versenyen vett részt</item>
-    <item quantity="other">%s aréna versenyen vett részt</item>
+    <item quantity="one">%s versenyen vett részt</item>
+    <item quantity="other">%s versenyen vett részt</item>
   </plurals>
   <plurals name="rankedInTournament">
     <item quantity="one">%4$s #%1$s. helyezés (felső %2$s%%) %3$s játszmából</item>
     <item quantity="other">%4$s #%1$s. helyezés (felső %2$s%%) %3$s játszmából</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">%s svájci rendszerű versenyen vett részt</item>
-    <item quantity="other">%s svájci rendszerű versenyen vett részt</item>
-  </plurals>
-  <string name="rankedInSwissTournament">Helyezés: %1$s / %2$s</string>
-  <string name="signedUp">Regisztrált a lichess.org-ra</string>
+  <string name="signedUp">Regisztrált a lishogi.org-ra</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">%s csapathoz csatlakozott</item>
     <item quantity="other">%s csapathoz csatlakozott</item>

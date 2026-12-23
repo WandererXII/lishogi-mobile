@@ -1,45 +1,65 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">Пагадзіцца на нічыю?</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">Пра сайт</string>
   <string name="account" comment="The account screen title.">Уліковы запіс</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Налады ўліковага запісу</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Гэтыя налады звязаны з уліковым запісам Lichess і будуць выкарыстаны на ўсіх дэвайсах.</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Гэтыя налады звязаны з уліковым запісам Lishogi і будуць выкарыстаны на ўсіх дэвайсах.</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Дадаць у разбор</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Усе гульні</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Дазволіць вяртанне хадоў і падказкі</string>
-  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Журналы працы праграмы</string>
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">Абсалютна чорны</string>
+  <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Журналы працы праграмы</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Вы ўпэўнены?</string>
-  <string name="areYouSureDownloadNnue" comment="Confirmation dialog before downloading the Stockfish NNUE file. %s is the download size, e.g. '40MB'.">Вы ўпэўненыя, што хочаце спампаваць файл NNUE (%s)?</string>
+  <string name="blindfold" comment="Switch that hides the pieces of the board.">У сляпую</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Падсвечваць апошні ход і шах</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Размяшчэнне дошкі ў альбомным рэжыме</string>
-  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to chess board settings.">Наладкі дошкі</string>
-  <string name="bronsteinDelay" comment="Name of the Bronstein delay chess clock time control type.">Затрыманне Бранштэйна</string>
+  <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Наладкі дошкі</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Пралічваем хады...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Можа быць адключана падчас гульні з дапамогай меню дошкі</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Скасаваць прапанову рэваншу</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Скасаваць прапанову аб вяртанні хода</string>
   <string name="challengeCreated" comment="Shown as a bottom banner when another player has been challenged.">Выклік створаны: Вы атрымаеце паведамленне калі гульня пачнецца. \n Вы можаце перайсці да яе з галоўнай старонкі.</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Калі ласка, замест дашліце таварыскі выклік.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">Не прымаю выклікі на дадзены момант.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">Гэта ня зрычны час для мяне, калі ласка, спытайцеся пазней.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">Я не прымаю выклікі ад ботаў.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">Я прымаю выклікі толькі ад ботаў.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Калі ласка, прышлі рэйтынгавы выклік замест гэтага.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">Не прымаю выклікі з гэтым кантролем часу.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">Гэты кантроль часу занадта хуткі для мяне, калі ласка, выклічце зноў на больш павольную гульню.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">Гэты кантроль часу занадта павольны для мяне, калі ласка, выклічце зноў на больш хуткую гульню.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">Я ня хочу граць гэты варыянт зараз.</string>
   <string name="challengeFromPosition" comment="Menu action in the board editor to challenge a friend from the edited position.">Выклікаць на партыю з гэтай пазіцыі</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">Выклікаць %s</string>
   <string name="chapterName" comment="Label of the text field to name a new study chapter.">Назва раздзела</string>
-  <string name="chessEngine" comment="Chess engine settings screen title.">Шахматны рухавік</string>
   <string name="chooseCustomBackground" comment="Theme settings entry that opens the custom background picker.">Выбраць уласны фон</string>
   <string name="clearButton" comment="Buttons that clear things, e.g. recent searches. Should be short." maxLength="10">Ачысціць</string>
-  <string name="codeExpiresMessage" comment="Shown below the login code field in the email sign in flow.">Тэрмін дзеяння кода — 5 хвілін. Код можна выкарыстаць толькі адзін раз.</string>
-  <string name="codeFieldLabel" comment="Label of the text field where the user enters their email login code.">Код</string>
-  <string name="codeLengthMessage" comment="Validation error when the entered login code has the wrong length. %s is the expected length, e.g. 6.">Код складаецца з %s сімвалаў.</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Ачысціць варыянты</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Кампутарны аналіз забаронены</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Знайдзіце клетку</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Назавіце клетку</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">У вас ёсць 30 секунд, каб правільна суаднесці як мага больш клетак!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Скапіравана.</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">Капіяваць у буфер абмену</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Ачысціць захаваны ход</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Абнаўленне ў гульні па перапісцы</string>
   <string name="customizeButton" comment="Text of a button, so translation should be short." maxLength="10">Наладзіць</string>
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">Падказка: вы можаце дабавіць больш віджэтаў на галоўны экран або выдаліць непатрэбныя!</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">Адхіліць</string>
-  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Ці хочаш ты выдаліць усе логі?</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">Небяспечная зона</string>
+  <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Ці хочаш ты выдаліць усе логі?</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">Выдаліць свой акаунт</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">Скарочана</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">Дэталёва</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Спампаваць з анатацыямі</string>
+  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament.">Спампаваць мае гульні</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Спампаваць без анатацый</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">Ты зацвярджаеш спаборніцтва?</string>
-  <string name="downloadMyGames" comment="Tournament menu action that downloads the user's games from that tournament as a PGN.">Спампаваць мае гульні</string>
-  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lichess contact site.">Водгук</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Уключыць</string>
+  <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Водгук</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Фільтры</string>
-  <string name="flipClock" comment="Tooltip of the button that flips the chess clock orientation.">Перавярнуць шахматны гадзіннік</string>
   <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Пераварочваць фігуры і інфармацыю пра саперніка пасля кожнага ходу</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Партыя ў фармаце GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Атрымліваць водгукі пра свае хады</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Добры дзень, %s</string>
   <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Добры дзень</string>
@@ -49,43 +69,63 @@
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">Вітанкі</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Галоўная</string>
   <string name="httpLogs" comment="Settings entry and screen title showing the network request logs stored on the device.">Журналы сеткавых злучэнняў</string>
-  <string name="ifAccountMatchesCodeSent" comment="Shown after requesting an email login code. %1$s is the email address, %2$s is the code length.">Калі ўліковы запіс з такімі данымі, як %1$s, існуе, на яго быў адпраўлены код з %2$s сімвалаў. Праверце ўваходныя паведамленні і ўвядзіце код ніжэй.</string>
-  <string name="invalidOrExpiredLoginCode" comment="Error shown when an email login code is wrong or expired.">Гэты код няправільны або тэрмін яго дзеяння скончыўся.</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Убудаваная натацыя</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Дзіцячы рэжым уключаны.</string>
+  <string name="loadPosition" comment="Button of the board editor.">Загрузіць пазіцыю</string>
   <string name="localDatabaseSize" comment="Settings screen entry showing the size of the local database.">Памер лакальнай базы даных</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Ваш уліковы запіс кіруецца на дадзены момант і не можа быць выдален.</string>
   <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">Рабіць ход пры адрыве пальца ад экрана</string>
   <string name="moveOnReleaseSubtitle" comment="Explanation of the 'Move on release' board setting.">Пры перамяшчэнні фігуры дотыкам ход робіцца, калі вы адрываеце палец ад экрана. Гэта дазваляе змяніць поле прызначэння, перасунуўшы палец.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">Вам патрэбна ўвайсці ў уліковы запіс каб паглядзець гэтую старонку.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s сябар у сетцы</item>
+    <item quantity="few">%s сябра ў сетцы</item>
+    <item quantity="many">%s сяброў у сетцы</item>
+    <item quantity="other">%s сяброў у сетцы</item>
+  </plurals>
   <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">Задачы для рашэння без інтэрнэту</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">Новая гульня</string>
+  <string name="nextChapter" comment="Button of a study.">Наступны раздзел</string>
   <string name="nextMistake" comment="Bottom bar button in the retro (mistake finder) analysis mode.">Наступная памылка</string>
   <string name="noSearchResults" comment="This is shown when the search did not return any results.">Няма вынікаў</string>
   <string name="notFollowingAnyUser" comment="This is shown in the list that contains user followed by the user. Displayed if the user does not follow any users.">Вы не адсочваеце ні за якім карыстальнікам.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">Добра</string>
-  <string name="openingExplorerNotAvailableOffline" comment="Shown in the opening explorer when the device is offline.">Каталог дэбютаў недаступны ў афлайн рэжыме.</string>
-  <string name="orImportPgnFile" comment="Button text to import a PGN file from the device">Або імпартаваць PGN файл</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Бягучыя</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Толькі існыя размовы</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Або дазвольце апаненту адсканаваць гэты QR-код</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">За дошкай</string>
-  <string name="perfShortAntichess" comment="Short label for the Antichess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Паддаўкі</string>
-  <string name="perfShortBlitz" comment="Short label for the Blitz chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Бліц</string>
-  <string name="perfShortChess960" comment="Short label for the Chess960 performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">960</string>
-  <string name="perfShortClassical" comment="Short label for the Classical chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Клясічныя</string>
-  <string name="perfShortCorrespondence" comment="Short label for the Correspondence chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Г. па пер.</string>
-  <string name="perfShortCrazyhouse" comment="Short label for the Crazyhouse performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Вар\'яцкі</string>
-  <string name="perfShortFromPosition" comment="Short label for the From Position chess performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">З пазіцыі</string>
-  <string name="perfShortHorde" comment="Short label for the Horde performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Арда</string>
-  <string name="perfShortKingOfTheHill" comment="Short label for the King of the Hill performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Цар гары</string>
+  <string name="perfShortCorrespondence" comment="Short label for the Correspondence performance. Used in compact UI such as perf cards and game filters, where visual width is limited. Use a short abbreviation rather than the full name. The max length is only a rough cross-language limit; for CJK languages, prefer 2-4 characters if possible." maxLength="10">Г. па пер.</string>
   <string name="playersMatchingSearchTerm" comment="This is shown when searching for a player. %s is the string that user entered in the search bar">Гульцы з «%s»</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Злева</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Справа</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Павялічваць фігуру пры перацягванні</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Папярэдняя</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Задача не спадабалася</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s вырашана</item>
+    <item quantity="few">%s вырашаны</item>
+    <item quantity="many">%s вырашана</item>
+    <item quantity="other">%s вырашана</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s перарашаць</item>
+    <item quantity="few">%s перарашаць</item>
+    <item quantity="many">%s перарашаць</item>
+    <item quantity="other">%s перарашаць</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Нічога няма, вырашыце некалькі задач спачатку!</string>
+  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Задачы</string>
   <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Жадаеце скончыць гэтую серыю?</string>
   <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Няма што паказаць, калі ласка змяніце фільтры</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Puzzle Storm.">Няма што паказаць. Сыграйце ў Puzzle Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Puzzle Storm' mode">Вырашыце як мага больш задач за 3 хвіліны.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Рашайце задачу з вашага любімага дэбюта, або выберыце тэму.</string>
-  <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Задачы</string>
+  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Няма што паказаць. Сыграйце ў Tsume Storm.</string>
+  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Вырашыце як мага больш задач за 3 хвіліны.</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Задача спадабалася</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Хуткі старт</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Нядаўнія гульні</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Нядаўнія пошукі</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Выдаліць закладку</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Здацца</string>
+  <string name="resume" comment="Button of the shogi clock.">Працягнуць</string>
   <string name="serverAnalysis" comment="Title of a switch in analysis settings, used to toggle the server analysis display.">Аналіз серверам</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Размяшчэнне гадзінніка</string>
   <string name="settingsCustomBackgroundPresets" comment="Displayed on the custom background theme screen.">Шаблоны</string>
@@ -95,7 +135,6 @@
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Дамашнія віджеты</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Поўнаэкранны рэжым</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Хавае сістэмны UI пад час гульні. Карыстайцеся гэтым калі вас турбуюць жэсты навігацыі сістэмы па краях экрана. Прымяняецца да экранаў гульні і задач.</string>
-  <string name="settingsMaterialDifferenceCapturedPieces" comment="A value of the material difference settings choice (to show all captured pieces instead of material difference).">Збітыя фігуры</string>
   <string name="settingsPickAnImage" comment="Displayed in theme background choice screen, to allow user to pick an image from the image library as app custom background.">Выбраць малюнак</string>
   <string name="settingsPickAnImageBlur" comment="Displayed in theme background choice screen, to blur the chosen image.">Размыць малюнак</string>
   <string name="settingsPickAnImageHelp" comment="Displayed in theme background choice screen, to help user pick an image.">Карыстацкі фон працуе выключна ў цёмным рэжыме. Рэкамендуецца цёмны малюнак.</string>
@@ -109,17 +148,93 @@
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Паказаць мяжу</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Кранальны водгук</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Калі актыўна, ваш дэвайс будзе крыху вібраваць калі вы паходзіце або пры ўзяцці фігуры.</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Падзяліцца PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Падзяліцца спасылкай на гульню</string>
-  <string name="sharePositionAsFEN" comment="Menu action that shares the current position as a FEN string">Падзяліцца пазіцыяй як FEN</string>
   <string name="sharePuzzle" comment="This is shown in the puzzle screen. When pressed, the user can share the puzzle.">Падзяліцца гэтай задачай</string>
   <string name="showComments" comment="Shown in the analysis screen.">Паказаць каментары</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Паказаць вынік</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Нешта пайшло не так.</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Не паказваць пагроз</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">У гэтым месяцы</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">На гэтым тыдні</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Віншуем! Вы прайшлі гэты ўрок.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Сістэмныя колеры</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Скасаваць ход</string>
   <string name="theme" comment="Graphic theme section in the global app settings.">Дошка</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">праз %s дзень</item>
+    <item quantity="few">праз %s дні</item>
+    <item quantity="many">праз %s дзён</item>
+    <item quantity="other">праз %s дзён</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">праз %s гадзіну</item>
+    <item quantity="few">праз %s гадзіны</item>
+    <item quantity="many">праз %s гадзін</item>
+    <item quantity="other">праз %s гадзін</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">праз %s хвіліну</item>
+    <item quantity="few">праз %s хвіліны</item>
+    <item quantity="many">праз %s хвілін</item>
+    <item quantity="other">праз %s хвілін</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">праз %s месяц</item>
+    <item quantity="few">праз %s месяцы</item>
+    <item quantity="many">праз %s месяцаў</item>
+    <item quantity="other">праз %s месяцаў</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">праз %s секунду</item>
+    <item quantity="few">праз %s секунды</item>
+    <item quantity="many">праз %s секунд</item>
+    <item quantity="other">праз %s секунд</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">праз %s тыдзень</item>
+    <item quantity="few">праз %s тыдні</item>
+    <item quantity="many">праз %s тыдняў</item>
+    <item quantity="other">праз %s тыдняў</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s дзень таму</item>
+    <item quantity="few">%s дні таму</item>
+    <item quantity="many">%s дзён таму</item>
+    <item quantity="other">%s дзён таму</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s гадзіну таму</item>
+    <item quantity="few">%s гадзіны таму</item>
+    <item quantity="many">%s гадзін таму</item>
+    <item quantity="other">%s гадзін таму</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s хвіліну таму</item>
+    <item quantity="few">%s хвіліны таму</item>
+    <item quantity="many">%s хвілін таму</item>
+    <item quantity="other">%s хвілін таму</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">Засталася %s хвіліна</item>
+    <item quantity="few">Засталося %s хвіліны</item>
+    <item quantity="many">Засталося %s хвілін</item>
+    <item quantity="other">Засталося %s хвіліны</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s месяц таму</item>
+    <item quantity="few">%s месяцы таму</item>
+    <item quantity="many">%s месяцаў таму</item>
+    <item quantity="other">%s месяцаў таму</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">%s тыдзень таму</item>
+    <item quantity="few">%s тыдні таму</item>
+    <item quantity="many">%s тыдняў таму</item>
+    <item quantity="other">%s тыдняў таму</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">прама зараз</string>
   <string name="tournamentCompleted" comment="Title of a tab in the tournament screen, showing tournaments that are already completed. Translation should be short ideally one word" maxLength="10">Завершана</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Частыя пытанні пра турніры арэны</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">Да маёй старонкі</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Варыянт %s не падтрымліваецца гэтай версіяй.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Паглядзець гульню</string>

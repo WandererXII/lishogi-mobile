@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="lichessStreamers">Streamer Lichess</string>
-  <string name="lichessStreamer">Streamer Lichess</string>
+  <string name="xStreamsShogi">%s streams shogi</string>
+  <string name="lishogiStreamers">Lishogi streamers</string>
+  <string name="lishogiStreamer">Lishogi streamer</string>
   <string name="live">LANGSUNG!</string>
   <string name="offline">OFFLINE</string>
   <string name="currentlyStreaming">Streaming saat ini: %s</string>
   <string name="lastStream">Terakhir stream %s</string>
-  <string name="becomeStreamer">Menjadi streamer Lichess</string>
+  <string name="becomeStreamer">Menjadi streamer Lishogi</string>
   <string name="doYouHaveStream">Apakah Anda memiliki Twitch atau Kanal YouTube?</string>
   <string name="hereWeGo">Kita mulai sekarang!</string>
   <string name="allStreamers">Semua streamer</string>
@@ -15,20 +16,26 @@
   <string name="downloadKit">Unduh streamer kit</string>
   <string name="xIsStreaming">%s sedang streaming</string>
   <string name="rules">Aturan streaming</string>
-  <string name="rule1">Sertakan kata kunci \"lichess.org\" dalam judul stream Anda saat Anda streaming di Lichess.</string>
-  <string name="rule2">Hapus kata kunci saat Anda streaming hal-hal yang bukan Lichess.</string>
-  <string name="rule3">Lichess akan mendeteksi stream Anda secara otomatis dan mengaktifkan fasilitas berikut:</string>
-  <string name="rule4" comment="the resulting message is: Read our streaming Fairplay FAQ to ensure a fair play for everyone in your stream">Baca %s untuk menjaga sportivitas untuk semua orang saat anda streaming.</string>
-  <string name="streamingFairplayFAQ">pertanyaan umum streaming fairplay</string>
+  <string name="rule1">Sertakan kata kunci \"lishogi.org\" dalam judul stream Anda saat Anda streaming di Lishogi.</string>
+  <string name="rule2">Hapus kata kunci saat Anda streaming hal-hal yang bukan Lishogi.</string>
+  <string name="rule3">Lishogi akan mendeteksi stream Anda secara otomatis dan mengaktifkan fasilitas berikut:</string>
   <string name="perks">Manfaat streaming dengan kata kunci</string>
-  <string name="perk1">Dapatkan ikon api streamer di profil Lichess Anda.</string>
+  <string name="perk1">Dapatkan ikon api streamer di profil Lishogi Anda.</string>
   <string name="perk2">Masuk ke dalam list top streamer.</string>
-  <string name="perk3">Beri tahu pengikut Lichess Anda.</string>
+  <string name="perk3">Beri tahu pengikut Lishogi Anda.</string>
   <string name="perk4">Tunjukkan streaming Anda di game, turnamen, dan studi Anda.</string>
+  <string name="youHaveBeenSelectedFrontpage">You have been selected for frontpage featuring!</string>
+  <string name="noteThatOnlyLimited">Note that we can only show a limited number of streams on the homepage, </string>
+  <string name="soYoursMayNotAlwaysAppear">so yours may not always appear.</string>
   <string name="approved">Stream Anda telah disetujui.</string>
   <string name="pendingReview">Stream Anda telah ditinjau oleh moderator.</string>
   <string name="pleaseFillIn">Silakan isi informasi streamer Anda, dan unggah gambar.</string>
-  <string name="streamerName">Nama streamer Anda di Lichess</string>
+  <string name="whenReady">Kapan Anda siap terdaftar sebagai streamer Lishogi, %s</string>
+  <string name="requestReview">meminta tinjauan moderator</string>
+  <string name="twitchUsername">Nama pengguna Twitch Anda atau URL</string>
+  <string name="optionalOrEmpty">Opsional. Biarkan kosong jika tidak ada</string>
+  <string name="youtubeChannelId">Your YouTube channel ID</string>
+  <string name="streamerName">Nama streamer Anda di Lishogi</string>
   <plurals name="keepItShort">
     <item quantity="other">Usahakan pendek: maksimal %s karakter</item>
   </plurals>
@@ -37,8 +44,10 @@
   <string name="headline">Berita utama</string>
   <string name="tellUsAboutTheStream">Dalam satu kalimat, beri tahu kami tentang stream Anda</string>
   <string name="longDescription">Deskripsi panjang</string>
-  <string name="xStreamerPicture">%s foto streamer</string>
-  <string name="changePicture">Ubah/hapus foto Anda</string>
-  <string name="uploadPicture">Unggah foto</string>
   <string name="maxSize">Ukuran maksimal: %s</string>
+  <string name="installBlocker">Install a malware blocker!</string>
+  <string name="beSafe">Be safe from ads and trackers
+infesting Twitch and YouTube.
+Lishogi recommends uBlock Origin
+which is free and open-source.</string>
 </resources>

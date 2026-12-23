@@ -1,929 +1,1097 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Hamunin ang kaibigan</string>
-  <string name="playAgainstComputer">Makipaglaro sa kompyuter</string>
-  <string name="gameMode">Mode ng laro</string>
-  <string name="createLobbyGame">Gumawa ng laro sa lobby</string>
-  <string name="toInviteSomeoneToPlayGiveThisUrl">Para mag-anyaya ng iba, ibigay itong URL</string>
-  <string name="gameOver">Tapos</string>
-  <string name="waitingForOpponent">Hinihintay ang Kalaban</string>
-  <string name="orLetYourOpponentScanQrCode">O ipa-scan ang QR code na ito sa kalaban</string>
-  <string name="waiting">Naghihintay</string>
-  <string name="yourTurn">Tira mo</string>
-  <string name="aiNameLevelAiLevel">%1$s antas %2$s</string>
-  <string name="level">Antas</string>
-  <string name="strength">Lakas</string>
-  <string name="toggleTheChat">Paganahin ang chat</string>
-  <string name="chat">Makipag-usap</string>
-  <string name="resign">Magbitiw</string>
-  <string name="checkmate">Checkmate</string>
-  <string name="stalemate">Tabla</string>
-  <string name="white">Puti</string>
-  <string name="black">Itim</string>
-  <string name="asWhite">bilang puti</string>
-  <string name="asBlack">bilang itim</string>
-  <string name="randomColor">Ibat-ibang panig</string>
-  <string name="createAGame">Gumawa ng laro</string>
-  <string name="createTheGame">Gumawa ang laro</string>
-  <string name="whiteIsVictorious">Nanalo ang Puti</string>
-  <string name="blackIsVictorious">Nanalo ang Itim</string>
-  <string name="youPlayTheWhitePieces">Nilalaro mo ang mga puting piyesa</string>
-  <string name="youPlayTheBlackPieces">Nilalaro mo ang mga itim na piyesa</string>
-  <string name="itsYourTurn">Turno mo na!</string>
-  <string name="cheatDetected">Natuklasan na Mandaraya</string>
-  <string name="kingInTheCenter">Hari sa gitna</string>
-  <string name="threeChecks">Tatlong pagkacheck</string>
-  <string name="raceFinished">Tapos na ang Laro</string>
-  <string name="variantEnding">Ibat-ibang pagkatapos</string>
-  <string name="newOpponent">Bagong Kalaban</string>
-  <string name="yourOpponentWantsToPlayANewGameWithYou">Gusto muling makipaglaro ng iyong katunggali</string>
-  <string name="joinTheGame">Sumali ka sa laro</string>
-  <string name="whitePlays">Galaw ng Puti</string>
-  <string name="blackPlays">Galaw ng itim</string>
-  <plurals name="opponentLeftCounter">
-    <item quantity="one">Umalis ang kalaban mo sa laro. Puwede mo ikuha yung wagi sa %s segundo.</item>
-    <item quantity="other">Umalis ang kalaban mo sa laro. Puwede mo ikuha yung wagi sa %s segundo.</item>
-  </plurals>
-  <string name="opponentLeftChoices">Maaaring umalis na ang kalaban sa laro. Puwede mo nang angkinin ang panalo, tawagin itong draw, o maghintay.</string>
-  <string name="forceResignation">Angkinin ang tagumpay</string>
-  <string name="forceDraw">Tumawag ng tabla</string>
-  <string name="talkInChat">Maging magalang sa kachat!</string>
-  <string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Ang unang taong pupunta sa link nito ay makakalaro mo.</string>
-  <string name="whiteResigned">Nagpatalo ang Puti</string>
-  <string name="blackResigned">Nagpatalo ang Itim</string>
-  <string name="whiteLeftTheGame">Umalis sa laro ang puti</string>
-  <string name="blackLeftTheGame">Umalis sa laro ang Itim</string>
-  <string name="whiteDidntMove">Hindi gumalaw ang Puti</string>
-  <string name="blackDidntMove">Hindi gumalaw ang Itim</string>
-  <string name="whiteAborted">Itinigil ng Puti ang laro</string>
-  <string name="blackAborted">Itinigil ang Itim ang laro</string>
-  <string name="requestAComputerAnalysis">Humingi ng pagsusuri ng kompyuter</string>
-  <string name="computerAnalysis">Pagsusuri ng kompyuter</string>
-  <string name="computerAnalysisAvailable">Magagamit na ang pagsusuri ng Kompyuter</string>
-  <string name="computerAnalysisDisabled">Kompyuter pagsusuri baldado</string>
-  <string name="analysis">Board ng Pagsusuri</string>
-  <string name="depthX">Lalim %s</string>
-  <string name="usingServerAnalysis">Gamit ang pagsusuri ng server</string>
-  <string name="loadingEngine">Nagloload pa ang makina...</string>
-  <string name="calculatingMoves">Nagkakalkula ng mga tira...</string>
-  <string name="engineFailed">Nag-error sa pag-load ng engine</string>
-  <string name="cloudAnalysis">Pagsusuri ng Cloud</string>
-  <string name="goDeeper">Pumuntas sa mas malalim</string>
-  <string name="showThreat">Magpakita ng pagbabanta</string>
-  <string name="inLocalBrowser">sa lokal na browser</string>
-  <string name="toggleLocalEvaluation">Paganahin ang lokal na pagsusuri</string>
-  <string name="promoteVariation">Itaguyod ang pagkakaiba</string>
-  <string name="makeMainLine">Gawing pangunahing linya</string>
-  <string name="deleteFromHere">Buharin mula dito</string>
-  <string name="collapseVariations">Itaga ang mga baryasyon</string>
-  <string name="expandVariations">Ipakita ang mga baryasyon</string>
-  <string name="forceVariation">Itaguyod ang pagkakaiba</string>
-  <string name="copyVariationPgn">Kopyahin ang PGN ng baryasyon</string>
-  <string name="copyMainLinePgn">Kopyahin ang pangunahing linya ng PGN</string>
-  <string name="move">Galaw</string>
-  <string name="variantLoss">Pagkakaiba ng pagkatalo</string>
-  <string name="variantWin">Kakaibang pagkapanalo</string>
-  <string name="insufficientMaterial">Hindi sapat na materyal</string>
-  <string name="pawnMove">Galaw ng pawn</string>
-  <string name="capture">Nadakip</string>
-  <string name="close">Isara</string>
-  <string name="winning">Nananalo</string>
-  <string name="losing">Natatalo</string>
-  <string name="drawn">Natabla</string>
-  <string name="unknown">Hindi kilala</string>
-  <string name="database">Database</string>
-  <string name="whiteDrawBlack">Puti / Tabla / Itim</string>
-  <string name="averageRatingX">Pangkaraniwang marka: %s</string>
-  <string name="recentGames">Bagong mga laro</string>
-  <string name="topGames">Nangungunang mga laro</string>
-  <string name="masterDbExplanation">Dalawang milyong mga laro ng OTB na %1$s + namarkahan na FIDE na mga manlalaro galing sa %2$s patungo sa %3$s</string>
-  <plurals name="mateInXHalfMoves">
-    <item quantity="one">Namate sa %s kalahating galaw</item>
-    <item quantity="other">Namate sa %s kalahating mga galaw</item>
-  </plurals>
-  <string name="dtzWithRounding">DTZ50\'\' na may pag-ikot, batay sa bilang ng mga kalahating ilipat hanggang sa susunod na pagkuha o paglipat ng pawn</string>
-  <string name="noGameFound">Walang nakitang laro</string>
-  <string name="maxDepthReached">Naabot na ang pinakamaatas na lalim!</string>
-  <string name="maybeIncludeMoreGamesFromThePreferencesMenu">Maaring magsama ng maraming laro mula sa ginustong menu?</string>
-  <string name="openings">Mga Pagbubukas</string>
-  <string name="openingExplorer">Pagbubukas ng tagalakbay</string>
-  <string name="openingEndgameExplorer">Pagbubukas/endgame explorer</string>
-  <string name="xOpeningExplorer">%s pagbubukas ng tagalakbay</string>
-  <string name="playFirstOpeningEndgameExplorerMove">I-play ang unang pagbubukas/tirang endgame-explorer</string>
-  <string name="winPreventedBy50MoveRule">Nanalo na pinigilan ng 50-alituntunin ng galaw</string>
-  <string name="lossSavedBy50MoveRule">Natalo naisave sa 50-alituntunin ng galaw</string>
-  <string name="winOr50MovesByPriorMistake">Manalo o 50 gumagalaw sa pamamagitan ng dating pagkakamali</string>
-  <string name="lossOr50MovesByPriorMistake">Pagkawala o 50 paggalaw sa pamamagitan ng dating pagkakamali</string>
-  <string name="unknownDueToRounding">Ginagarantiyahan lamang ang panalo/pagkawala kung ang inirekumendang linya ng baseng talahanayan ay sinundan mula pa noong huling pag-capture o pawn na paglipat, dahil sa posibleng pag-ikot ng mga halaga ng DTZ sa mga tableya ng Syzygy.</string>
-  <string name="allSet">Lahat ay natakda na!</string>
-  <string name="importPgn">Magluwas ng PGN</string>
-  <string name="delete">Burahin</string>
-  <string name="deleteThisImportedGame">Burahin ang naluwas na mga laro?</string>
-  <string name="replayMode">Mode ng pagbalik-balik</string>
-  <string name="realtimeReplay">Totoong oras</string>
-  <string name="byCPL">Sa pamamagitan ng CPL</string>
-  <string name="enable">Paganahin</string>
-  <string name="bestMoveArrow">Pinakamahusay na galaw na arrow</string>
-  <string name="showVariationArrows">Tignan ang ibat ibang linya</string>
-  <string name="multipleLines">Maraming linya</string>
-  <string name="cpus">CPUs</string>
-  <string name="memory">Memorya</string>
-  <string name="infiniteAnalysis">Walang katapusang pagsusuri</string>
-  <string name="removesTheDepthLimit">Tanggalin ang lalim, at panatilihin na mainit ang iyong kompyuter</string>
-  <string name="blunder">Pagkakamali</string>
-  <string name="mistake">Pagkakamali</string>
-  <string name="inaccuracy">Hindi tama</string>
-  <plurals name="numberBlunders">
-    <item quantity="one">%s Malaking pagkakamali</item>
-    <item quantity="other">%s Malaking pagkakamali</item>
-  </plurals>
-  <plurals name="numberMistakes">
-    <item quantity="one">%s Pagkakamali</item>
-    <item quantity="other">%s Pagkakamali</item>
-  </plurals>
-  <plurals name="numberInaccuracies">
-    <item quantity="one">%s Di-pagkakatama</item>
-    <item quantity="other">%s Di-pagkakatama</item>
-  </plurals>
-  <string name="moveTimes">Mga bilang ng galaw</string>
-  <string name="flipBoard">Baligtarin ang board</string>
-  <string name="toggleLocalEngine">I-toggle ang lokal na makina</string>
-  <string name="engineSettings">Mga setting ng makina</string>
-  <string name="engine">Makina</string>
-  <string name="threefoldRepetition">Tatlong pag-uulit</string>
-  <string name="claimADraw">Magdeklara ng tabla</string>
-  <string name="drawClaimed">Nag-claim ng tabla</string>
-  <string name="offerDraw">Mag-alok ng tabla</string>
-  <string name="draw">Tabla</string>
-  <plurals name="nbPlayers">
-    <item quantity="one">%s na manlalaro</item>
-    <item quantity="other">%s na mga manlalaro</item>
-  </plurals>
-  <string name="drawByMutualAgreement">Iguhit sa pamamagitan ng kasunduan sa isa\'t isa</string>
-  <string name="fiftyMovesWithoutProgress">Limampu\'t gumagalaw nang walang pag-unlad</string>
-  <string name="currentGames">Mga laro ngayon</string>
-  <string name="joinedX">Sumali %s</string>
-  <plurals name="nbGames">
-    <item quantity="one">%s na laro</item>
-    <item quantity="other">%s na mga laro</item>
-  </plurals>
-  <plurals name="ratingXOverYGames">
-    <item quantity="one">%1$s marka sa %2$s laro</item>
-    <item quantity="other">%1$s marka sa %2$s (na) laro</item>
-  </plurals>
-  <plurals name="nbBookmarks">
-    <item quantity="one">%s minarkahan sa libro</item>
-    <item quantity="other">%s mga minarkahan sa libro</item>
-  </plurals>
-  <string name="viewInFullSize">Tingnan sa buong sukat</string>
-  <string name="logOut">Lumabas</string>
-  <string name="signIn">Mag-sign in</string>
-  <string name="rememberMe">Panatilihin akong naka-log in</string>
-  <string name="youNeedAnAccountToDoThat">Kailangan mo ng account para magawa ito</string>
-  <string name="signUp">Magparehistro</string>
-  <string name="computersAreNotAllowedToPlay">Mga kompyuter at tinulungan ng kompyuter na mga manlalaro ay hindi pwedeng maglaro. Huwag ng humingi ng tulong sa mga makina ng chess, mga database, at galing sa ibang manlalaro habang naglalaro. Pakitandaan din na ang paggawa ng maraming akawnt ay hindi pinapayagan na maaring magresulta sa pagbabawal na pumasok muli.</string>
-  <string name="games">Mga Laro</string>
-  <string name="forum">Forum</string>
-  <string name="xPostedInForumY">%1$s naipaskil sa paksa %2$s</string>
-  <string name="latestForumPosts">Pinakabagong mga naipaskil sa forum</string>
-  <string name="players">Mga Manlalaro</string>
-  <string name="friends">Mga Kaibigan</string>
-  <string name="otherPlayers">ibang mga manlalaro</string>
-  <string name="discussions">Mga Usapan</string>
-  <string name="today">Ngayong araw</string>
-  <string name="yesterday">Kahapon</string>
-  <string name="minutesPerSide">Minuto sa kada parte</string>
-  <string name="variant">Pagkakaiba-iba</string>
-  <string name="variants">Mga pagkakaiba-iba</string>
-  <string name="timeControl">Kontrol sa Oras</string>
-  <string name="realTime">Totoong oras</string>
-  <string name="correspondence">Pagsusulatan</string>
-  <string name="daysPerTurn">Araw kada paggalaw</string>
-  <string name="oneDay">Isang Araw</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s araw</item>
-    <item quantity="other">%s mga araw</item>
-  </plurals>
-  <plurals name="nbHours">
-    <item quantity="one">%s oras</item>
-    <item quantity="other">%s mga oras</item>
-  </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuto</item>
-    <item quantity="other">%s minuto</item>
-  </plurals>
-  <string name="time">Oras</string>
-  <string name="rating">Marka</string>
-  <string name="ratingStats">Istats ng marka</string>
-  <string name="username">Pangalan ng gumamit</string>
-  <string name="usernameOrEmail">Pangalan ng gumamit o email</string>
-  <string name="changeUsername">Palitan ang iyong pangalan</string>
-  <string name="changeUsernameNotSame">Ang laki o liit lang ng mga letra ang pwedeng baguhin. Halimbawa, pwedeng gawing \"JohnDoe\" ang \"johndoe\".</string>
-  <string name="changeUsernameDescription">Palitan ang iyong pangalan. Maaari mo lang itong gawin ng isang beses at maaari mo lang baguhin ang laki o liit ng mga letra sa pangalan mo.</string>
-  <string name="signupUsernameHint">Tiyaking pumili ng pampamilyang username. Hindi mo ito mababago sa ibang pagkakataon at ang anumang mga account na may hindi naaangkop na mga username ay isasara!</string>
-  <string name="password">Password</string>
-  <string name="changePassword">Palitan ang password</string>
-  <string name="changeEmail">Palitan ang email</string>
-  <string name="email">Email</string>
-  <string name="passwordReset">Ibalik ang password</string>
-  <string name="forgotPassword">Nakalimutan mo ba ang iyong password?</string>
-  <string name="error.weakPassword">Ang password na ito ay sobrang karaniwan, at napakadaling hulaan.</string>
-  <string name="error.namePassword">Mangyaring huwag gamitin ang iyong username bilang iyong password.</string>
-  <string name="youAreLeavingLichess">Aalis ka sa Lichess</string>
-  <string name="neverTypeYourPassword">Wag mong ilagay ang iyong Lichess password sa ibang website!</string>
-  <string name="proceedToX">Magpatuloy sa %s</string>
-  <string name="passwordSuggestion">Wag mo gamitin ang password na galing sa iba. Gagamitin nila ito sa pagnanakaw ng iyong account.</string>
-  <string name="emailSuggestion">Wag mo ilagay ang email na galing sa iba. Gagamitin nila iyon para nakawin ang iyong account.</string>
-  <string name="emailConfirmHelp">Tulong sa pagkumpirma ng email</string>
-  <string name="whatSignupUsername">Anong username ang ginamit mo para mag-sign up?</string>
-  <string name="rank">Ranggo</string>
-  <string name="rankX">Ranggo: %s</string>
-  <plurals name="rankIsUpdatedEveryNbMinutes">
-    <item quantity="one">Umiiba ang ranggo mo bawat minuto</item>
-    <item quantity="other">Umiiba ang ranggo mo bawat %s minuto</item>
-  </plurals>
-  <plurals name="nbPuzzles">
-    <item quantity="one">%s palaisipan</item>
-    <item quantity="other">%s mga palaisipan</item>
-  </plurals>
-  <string name="gamesPlayed">Mga Laro na nalaro</string>
-  <plurals name="nbGamesWithYou">
-    <item quantity="one">%s laro ko</item>
-    <item quantity="other">%s mga laro ko</item>
-  </plurals>
-  <string name="ok">OK</string>
-  <string name="cancel">Ikansela</string>
-  <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">Naubusan na ng oras ang Puti</string>
-  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Naubusan na ng oras ang Itim</string>
-  <string name="drawOfferSent">Naipadala na ang alok na tabla</string>
-  <string name="drawOfferAccepted">Tinanggap ang alok na tabla</string>
-  <string name="whiteOffersDraw">Ang puti ay nag-alok ng tabla</string>
-  <string name="blackOffersDraw">Ang itim ay nag-alok ng tabla</string>
-  <string name="whiteDeclinesDraw">Tinanggihan ng puti ang alok</string>
-  <string name="blackDeclinesDraw">Tinanggihan ng itim ang tabla</string>
-  <string name="yourOpponentOffersADraw">Ang iyong kalaban ay nag-alok ng tabla</string>
-  <string name="accept">Tanggapin</string>
-  <string name="decline">Tanggihan</string>
-  <string name="playingRightNow">Maglalaro ngayon</string>
-  <string name="eventInProgress">Naglalaro ngayon</string>
-  <string name="finished">Tapos na</string>
-  <string name="abortGame">Itigil ang laro</string>
-  <string name="gameAborted">Ang laro ay natigil</string>
-  <string name="standard">Pamantayan</string>
-  <string name="customPosition">Pasadyang posisyon</string>
-  <string name="unlimited">Walang katapusan</string>
-  <string name="mode">Mode</string>
-  <string name="casual">Kaswal</string>
-  <string name="rated">Namarkahan</string>
-  <string name="casualTournament">Kaswal</string>
-  <string name="ratedTournament">Namarkahan</string>
-  <string name="thisGameIsRated">Ang laro ay namarkahan</string>
-  <string name="rematch">Mag-laro muli</string>
-  <string name="rematchOfferSent">Naipadala na ang alok na makipaglabang muli</string>
-  <string name="rematchOfferAccepted">Tinanggap ang alok na pakikibaglaban muli</string>
-  <string name="rematchOfferCanceled">Nakansela ang alok ng pakikipaglabang muli</string>
-  <string name="rematchOfferDeclined">Tinanggihan ang alok ng paglalabang muli</string>
-  <string name="cancelRematchOffer">Kansel ang alok ng paglalabang muli</string>
-  <string name="viewRematch">Tingnan ang paglalabang muli</string>
-  <string name="confirmMove">Kumpirmahin ang kilos</string>
-  <string name="play">Mag-laro</string>
-  <string name="inbox">Inbox</string>
-  <string name="chatRoom">Silid ng Pakikipagchat</string>
-  <string name="loginToChat">Maglog-in upang makipagchat</string>
-  <string name="youHaveBeenTimedOut">Ikaw ay naubusan ng oras.</string>
-  <string name="spectatorRoom">Silid ng tumitingin</string>
-  <string name="composeMessage">Gumawa ng Mensahe</string>
-  <string name="subject">Paksa</string>
-  <string name="send">Ipadala</string>
-  <string name="incrementInSeconds">Nadadagdagn ng segundos</string>
-  <string name="freeOnlineChess">Libreng Online Chess</string>
-  <plurals name="nbRated">
-    <item quantity="one">%s namarkahan</item>
-    <item quantity="other">%s namarkahan</item>
-  </plurals>
-  <plurals name="nbWins">
-    <item quantity="one">%s panalo</item>
-    <item quantity="other">%s mga panalo</item>
-  </plurals>
-  <plurals name="nbLosses">
-    <item quantity="one">%s talo</item>
-    <item quantity="other">%s mga talo</item>
-  </plurals>
-  <plurals name="nbDraws">
-    <item quantity="one">%s tabla</item>
-    <item quantity="other">%s mga tabla</item>
-  </plurals>
-  <plurals name="nbPlaying">
-    <item quantity="one">%s naglalaro</item>
-    <item quantity="other">%s naglalaro</item>
-  </plurals>
-  <string name="exportGames">I-export ang mga laro</string>
-  <string name="ratingFilter">Filter ng rating</string>
-  <plurals name="giveNbSeconds">
-    <item quantity="one">Magbigay ng %s segundo</item>
-    <item quantity="other">Magbigay ng %s mga segundo</item>
-  </plurals>
-  <string name="thisAccountViolatedTos">Ang account na ito ay lumabag sa Mga Palatuntunan ng Lichess</string>
-  <string name="openingExplorerAndTablebase">Bubukas tagalakbay &amp; base ng talahanayan</string>
-  <string name="takeback">Kunin muli</string>
-  <string name="proposeATakeback">Magmungkahi ng pagkuha muli</string>
-  <string name="takebackPropositionSent">Pagkuha muli ay naipadala na</string>
-  <string name="yourOpponentProposesATakeback">An iyong kalaban ay nagmungkahi ng isang pagkuha muli</string>
-  <string name="bookmarkThisGame">Namarkahan na ng laro</string>
-  <string name="tournament">Paligsahan</string>
-  <string name="tournaments">Mga Paligsahan</string>
-  <string name="tournamentPoints">Mga Puntos ng Paligsahan</string>
-  <plurals name="nbTournamentPoints">
-    <item quantity="one">%s puntos ng paligsahan</item>
-    <item quantity="other">%s mga puntos ng paligsahan</item>
-  </plurals>
-  <plurals name="nbStudies">
-    <item quantity="one">%s pag-aaral</item>
-    <item quantity="other">%s (na) pag-aaral</item>
-  </plurals>
-  <plurals name="nbSimuls">
-    <item quantity="one">%s simul</item>
-    <item quantity="other">%s simul</item>
-  </plurals>
-  <string name="viewTournament">Tingnan ang paligsahan</string>
-  <string name="backToTournament">Bumalik sa paligsahan</string>
-  <string name="thematic">Pangpakay</string>
-  <plurals name="moreThanNbRatedGames">
-    <item quantity="one">≥ %s narate na laro</item>
-    <item quantity="other">≥ %s narate na mga laro</item>
-  </plurals>
-  <plurals name="moreThanNbPerfRatedGames">
-    <item quantity="one">≥ %1$s %2$s narate na laro</item>
-    <item quantity="other">≥ %1$s %2$s narate na mga laro</item>
-  </plurals>
-  <plurals name="needNbMorePerfGames">
-    <item quantity="one">Kailangan mo maglaro %1$s na maraming %2$s narate na laro</item>
-    <item quantity="other">Kailangan mo maglaro %1$s na maraming %2$s narate na mga laro</item>
-  </plurals>
-  <plurals name="needNbMoreGames">
-    <item quantity="one">Kailangan mo maglaro ng %s na maraming narate na laro</item>
-    <item quantity="other">Kailangan mo maglaro ng %s na maraming narate na mga laro</item>
-  </plurals>
-  <string name="yourPerfRatingIsProvisional">Ang iyong %s marka ay probisyonal</string>
-  <string name="yourPerfRatingIsTooHigh">Ang iyong %1$s marka (%2$s) ay masyadong mataas</string>
-  <string name="yourTopWeeklyPerfRatingIsTooHigh">Ang iyong linggong pinakamataas na %1$s marka (%2$s) ay masyadong mataas</string>
-  <string name="yourPerfRatingIsTooLow">Ang iyong %1$s marka (%2$s) ay masyadong mababa</string>
-  <string name="ratedMoreThanInPerf">Namarka ≥ %1$s sa %2$s</string>
-  <string name="ratedLessThanInPerf">Namarka ≤ %1$s sa %2$s</string>
-  <string name="mustBeInTeam">Kailangang miyembro ng %s na team</string>
-  <string name="youAreNotInTeam">Ikaw ay hindi miyembro ng %s na team</string>
-  <string name="backToGame">Bumalik sa laro</string>
-  <string name="siteDescription">Libreng online na server ng chess. Maglaro ng Chess ngayon sa isang malinis na interface. Walang rehistrasyon, walang mga ad, walang plugin na kailangan. Maglaro ng Chess kasama ang kompyuter, mga kaibigan, o kahit sinong mga kalaban.</string>
-  <string name="xJoinedTeamY">%1$s sumali sa koponan %2$s</string>
-  <string name="xCreatedTeamY">%1$s nagawa na koponan %2$s</string>
-  <string name="startedStreaming">nagsimulang mag-stream</string>
-  <string name="xStartedStreaming">Nagsimulang mag-stream si %s</string>
-  <string name="averageElo">Karaniwang marka</string>
-  <string name="location">Lokasyon</string>
-  <string name="filterGames">Salain ang mga laro</string>
-  <string name="reset">Ibalik</string>
-  <string name="apply">Isumite</string>
-  <string name="save">I-save</string>
-  <string name="leaderboard">Board ng Pinuno</string>
-  <string name="gameAsGIF">Laro bilang GIF</string>
-  <string name="pasteTheFenStringHere">I-paste ang FEN na sulat dito</string>
-  <string name="pasteThePgnStringHere">I-paste ang PGN na sulat dito</string>
-  <string name="orUploadPgnFile">O mag upload ng PGN file</string>
-  <string name="continueFromHere">Magpatuloy mula dito</string>
-  <string name="toStudy">Pagaralan</string>
-  <string name="importGame">Magluwas ng laro</string>
-  <string name="importGameExplanation">Kapag nagpaste ng isang PGN na laro makakakuha ng isang nabrobrowse na pag-ulit, isang pagsusuri ng kompyuter, isang chat ng laro at isang napapasa na URL.</string>
-  <plurals name="nbImportedGames">
-    <item quantity="one">%s naluwas na laro</item>
-    <item quantity="other">%s naluwas na mga laro</item>
-  </plurals>
-  <string name="thisIsAChessCaptcha">Ito ay isang CAPTCHA ng chess.</string>
-  <string name="clickOnTheBoardToMakeYourMove">I-click sa board para makagawa ng iyong galaw, at patunayan na ikaw ay tao.</string>
-  <string name="captcha.fail">Pakilutas ang captcha ng chess.</string>
-  <string name="notACheckmate">Hindi ito checkmate</string>
-  <string name="whiteCheckmatesInOneMove">Magmamate ang Puti sa isang tira</string>
-  <string name="blackCheckmatesInOneMove">Magmamate ang Itim sa isang tira</string>
-  <string name="retry">Subukan muli</string>
-  <string name="reconnecting">Muling Kumukonekta</string>
-  <string name="noNetwork">Offline</string>
-  <plurals name="nbFriendsOnline">
-    <item quantity="one">%s kaibigan online</item>
-    <item quantity="other">%s (na) kaibigan online</item>
-  </plurals>
-  <string name="favoriteOpponents">Paboritong mga kalaban</string>
-  <string name="follow">Sundan</string>
-  <string name="following">Sinusundan</string>
-  <string name="unfollow">Wag sundan</string>
-  <string name="followX">Sundin mo siya %s</string>
-  <string name="unfollowX">I-unfollow siya %s</string>
-  <string name="block">Harangan</string>
-  <string name="blocked">Naharangan</string>
-  <string name="unblock">Huwag harangan</string>
-  <string name="xStartedFollowingY">%1$s sinumulang sumunod sa iyo %2$s</string>
-  <plurals name="nbFollowers">
-    <item quantity="one">%s tagasunod</item>
-    <item quantity="other">%s mga tagasunod</item>
-  </plurals>
-  <plurals name="nbFollowing">
-    <item quantity="one">%s sumusunod</item>
-    <item quantity="other">%s sumusunod</item>
-  </plurals>
-  <string name="more">Higit pa</string>
-  <string name="memberSince">Miyembro mula pa noong</string>
-  <string name="lastSeenActive">Aktibo %s</string>
-  <string name="player">Manlalaro</string>
-  <string name="list">Listahan</string>
-  <string name="graph">Graph</string>
-  <string name="required">Kinakailangan.</string>
-  <string name="openTournaments">Bukas na mga paligsahan</string>
-  <string name="duration">Tagal</string>
-  <string name="winner">Nanalo</string>
-  <string name="standings">Mga Standing</string>
-  <string name="createANewTournament">Gumawa ng baong torneo</string>
-  <string name="tournamentCalendar">Kalendaryo ng mga paligsahan</string>
-  <string name="conditionOfEntry">Kondisyon para makapasok:</string>
-  <string name="advancedSettings">Masulong na mga setting</string>
-  <string name="safeTournamentName">Pumili ka ng angkop na pangalan ng paligsahan.</string>
-  <string name="inappropriateNameWarning">Maaaring masara ang iyong account kapag naglagay ka ng kahit anong hindi naaangkop na bagay.</string>
-  <string name="emptyTournamentName">Pabayaang walang laman upang pangalanan ang paligsahang ito sa isang Grandmaster.</string>
-  <string name="makePrivateTournament">Gawing pribado ang paligsahan, at higpitan ang access sa pamamagitan ng isang password</string>
-  <string name="join">Sumali</string>
-  <string name="withdraw">Umalis</string>
-  <string name="points">Punto</string>
-  <string name="wins">Mga Panalo</string>
-  <string name="losses">Mga Talo</string>
-  <string name="startingIn" comment="Displayed above a timer">Magsisimula sa</string>
-  <string name="standByX">Tumayo sa %s, pagpares-pares ng mga manlalaro, humanda!</string>
-  <string name="pause">I-hinto</string>
-  <string name="resume">Ipatuloy</string>
-  <string name="youArePlaying">Ikaw ay naglalaro!</string>
-  <string name="winRate">Porsyento na manalo</string>
-  <string name="performance">Pagganap</string>
-  <string name="tournamentComplete">Ang paligsahan ay kompleto na</string>
-  <string name="movesPlayed">Mga Galaw na nagawa</string>
-  <string name="whiteWins">Nanalo ang puti</string>
-  <string name="blackWins">Nanalo ang itim</string>
-  <string name="drawRate">Porsiyento ng tabla</string>
-  <string name="draws">Mga tabla</string>
-  <string name="averageOpponent">Karaniwang kalaban</string>
-  <string name="boardEditor">Taga-edit ng board</string>
-  <string name="setTheBoard">Tingnan ang board</string>
-  <string name="popularOpenings">Sikat na mga bukasan</string>
-  <string name="endgamePositions">Posisyon ng Endgame</string>
-  <string name="chess960StartPosition">Posisyon ng pagsisimula ng Chess960: %s</string>
-  <string name="startPosition">Simulang posisyon</string>
-  <string name="clearBoard">Linisin ang board</string>
-  <string name="loadPosition">I-load ang posisyon</string>
-  <string name="isPrivate">Pribado</string>
-  <string name="reportXToModerators">I-report %s sa mga moderator</string>
-  <string name="profileCompletion">Pagkakompleto ng profile: %s</string>
-  <string name="xRating">%s marka</string>
-  <string name="ifNoneLeaveEmpty">Kung wala, iwang walang laman</string>
-  <string name="profile">Profile</string>
-  <string name="editProfile">I-edit ang profile</string>
-  <string name="realName">Totoong pangalan</string>
-  <string name="setFlair">Itakda ang iyong flair</string>
-  <string name="flair">Flair</string>
-  <string name="youCanHideFlair">Mayroong isang setting para itago ang lahat ng mga user flairs sa buong site.</string>
-  <string name="biography">Talambuhay</string>
-  <string name="countryRegion" comment="flag&#10;Appears when you edit your profile. Lets a player add a country/flag (not all flags are for countries) to their profile">Bansa o rehiyon</string>
-  <string name="thankYou">Salamat!</string>
-  <string name="socialMediaLinks">Mga link ng social media</string>
-  <string name="oneUrlPerLine">Isang URL kada linya.</string>
-  <string name="inlineNotation">Nakalinyang notasyon</string>
-  <string name="makeAStudy">Para sa pag iingat at pagbabahagi, pag isipang gumawa ng pag-aaral.</string>
-  <string name="previouslyOnLichessTV">Ang Nakaraan sa Lichess TV</string>
-  <string name="onlinePlayers">Mga online na manlalaro</string>
-  <string name="activePlayers">Aktibong manlalaro</string>
-  <string name="bewareTheGameIsRatedButHasNoClock">Mag-ingat, ay laro ay namarkahan pero walang orasan!</string>
-  <string name="success">Tagumpay</string>
-  <plurals name="nbGamesInPlay">
-    <item quantity="one">%s laro na nilalaro</item>
-    <item quantity="other">%s mga  laro na nilalaro</item>
-  </plurals>
-  <string name="automaticallyProceedToNextGameAfterMoving">Awtomatikong pumupunta sa sunod na laro pagkatapos ng paggalaw</string>
-  <string name="autoSwitch">Awtomatikong paglipat</string>
-  <string name="puzzles">Mga palaisipan</string>
-  <string name="onlineBots">Mga online na bot</string>
-  <string name="name">Pangalan</string>
-  <string name="description">Paglalarawan</string>
-  <string name="descPrivate">Pribadong deskripsyon</string>
-  <string name="descPrivateHelp">Text na makikita lang ng mga team members mo. Pag na-set na, mapapalitan yung publikong deskripsyon para sa mga team members.</string>
-  <string name="no">Hindi</string>
-  <string name="yes">Oo</string>
-  <string name="website">Website</string>
-  <string name="mobile">Mobile</string>
-  <string name="help">Tulong:</string>
-  <string name="createANewTopic">Gumawa ng bagong paksa</string>
-  <string name="topics">Mga paksa</string>
-  <string name="posts">Mga post</string>
-  <string name="lastPost">Huling post</string>
-  <string name="views">Mga tanawin</string>
-  <string name="replies">Mga sagot</string>
-  <string name="replyToThisTopic">Sumagot sa paksang ito</string>
-  <string name="reply">Sumagot</string>
-  <string name="message">Mensahe</string>
-  <string name="createTheTopic">Gumawa ng paksa</string>
-  <string name="reportAUser">I-report ang gumagamit</string>
-  <string name="user">Gumagamit</string>
-  <string name="reason">Dahilan</string>
-  <string name="cheat">Pandaraya</string>
-  <string name="troll">Awitin</string>
-  <string name="other">Iba pa</string>
-  <string name="by">sa pamamagitan ng %s</string>
-  <string name="importedByX">Inimport ni %s</string>
-  <string name="thisTopicIsNowClosed">Ang paksang itp ay sarado na.</string>
-  <string name="blog">Blog</string>
-  <string name="notes">Mga Talaan</string>
-  <string name="typePrivateNotesHere">I-type ang mga pribadong talaan dito</string>
-  <string name="noNoteYet">Wala pang tala</string>
-  <string name="invalidUsernameOrPassword">Maling username o password</string>
-  <string name="incorrectPassword">Maling password</string>
-  <string name="invalidAuthenticationCode">Ang pagpapatunay ng code ay imbalido</string>
-  <string name="emailMeALink">I-email mo sa akin ang link</string>
-  <string name="currentPassword">Kasalukuyang password</string>
-  <string name="newPassword">Bagong password</string>
-  <string name="newPasswordAgain">Bagong password (muli)</string>
-  <string name="newPasswordsDontMatch">Hindi tumutugma ang mga bagong password</string>
-  <string name="newPasswordStrength">Lakas ng password</string>
-  <string name="clockInitialTime">Panimulang oras ng Orasan</string>
-  <string name="clockIncrement">Dagdag sa orasan</string>
-  <string name="privacy">Pagiging Pribado</string>
-  <string name="privacyPolicy">Patakaran sa Privacy</string>
-  <string name="letOtherPlayersFollowYou">Hayaan ang ibang manlalaro na sundan ka</string>
-  <string name="letOtherPlayersChallengeYou">Hayaan ang ibang manlalaro na hamunin ka</string>
-  <string name="letOtherPlayersInviteYouToStudy">Hayaan ang ibang mga manlalaro na imbitahan ka a pag-aralan</string>
-  <string name="sound">Tunog</string>
-  <string name="none">Wala</string>
-  <string name="fast">Mabilis</string>
-  <string name="normal">Karaniwan</string>
-  <string name="slow">Mabagal</string>
-  <string name="insideTheBoard">Sa loob ng lupon</string>
-  <string name="outsideTheBoard">Sa labas ng lupon</string>
-  <string name="allSquaresOfTheBoard">Lahat ng mga parisukat ng board</string>
-  <string name="onSlowGames">Sa mabagal na mga laro</string>
-  <string name="always">Lagi</string>
-  <string name="never">Hindi Kailanman</string>
-  <string name="xCompetesInY">%1$s nakikipagkumpitensya sa %2$s</string>
-  <string name="victory">Tagumpay</string>
-  <string name="defeat">Natalo</string>
-  <string name="victoryVsYInZ">%1$s vs %2$s sa %3$s</string>
-  <string name="defeatVsYInZ">%1$s vs %2$s sa %3$s</string>
-  <string name="drawVsYInZ">%1$s vs %2$s sa %3$s</string>
-  <string name="timeline">Timeline</string>
-  <string name="starting">Nagsisimula:</string>
-  <string name="allInformationIsPublicAndOptional">Ang lahat ng impormasyon ay nasa publiko at opsyonal.</string>
-  <string name="biographyDescription">Sabihin mo ako tungkol sa iyo, ano ang gusto mo sa chess, paboritong mga pagbukas, mga laro, mga manlalaro…</string>
-  <plurals name="maximumNbCharacters">
-    <item quantity="one">Pinakamarami: %s karakter.</item>
-    <item quantity="other">Pinakamarami: %s mga karakter.</item>
-  </plurals>
-  <plurals name="blocks">
-    <item quantity="one">%s pagharang</item>
-    <item quantity="other">%s mga pagharang</item>
-  </plurals>
-  <string name="listBlockedPlayers">Listahan ng mga manlalaro na iyong hinarangan</string>
-  <string name="human">Tao</string>
-  <string name="computer">Makina</string>
-  <string name="side">Panig</string>
-  <string name="clock">Orasan</string>
-  <string name="opponent">Kalaban</string>
-  <string name="learnMenu">Matuto</string>
-  <string name="studyMenu">Pagaralan</string>
-  <string name="practice">Magensayo</string>
-  <string name="community">Komunidad</string>
-  <string name="tools">Mga Kagamitan</string>
-  <string name="increment">Pagdagdag</string>
-  <string name="error.unknown">Di-wastong kahalaga</string>
-  <string name="error.required">Ang patlang na ito ay kailangan</string>
-  <string name="error.email">Ang email address na ito ay hindi wasto</string>
-  <string name="error.email_acceptable">Hindi katanggap-tanggap ang email address na ito. Mangyaring i-double check ito, at subukang muli.</string>
-  <string name="error.email_unique">Ito na ang iyong email address</string>
-  <string name="error.email_different">Ito na ang iyong email address</string>
-  <string name="error.minLength">Dapat na hindi bababa sa %s mga character ang haba</string>
-  <string name="error.maxLength">Dapat na hindi hihigit sa %s mga character ang haba</string>
-  <string name="error.min">Dapat ay hindi bababa sa %s</string>
-  <string name="error.max">Dapat nasa mos %s</string>
-  <string name="ifRatingIsPlusMinusX">Kung ang marka ay ± %s</string>
-  <string name="ifRegistered">Kung nakarehistro</string>
-  <string name="onlyExistingConversations">Mga nabubuhay na pagsasalitaan lamang</string>
-  <string name="onlyFriends">Mga kaibigan lamang</string>
-  <string name="menu">Menu</string>
-  <string name="castling">Pag-enrock</string>
-  <string name="whiteCastlingKingside">Puti O-O</string>
-  <string name="blackCastlingKingside">Itim O-O</string>
-  <plurals name="nbForumPosts">
-    <item quantity="one">%s post ng forum</item>
-    <item quantity="other">%s mga post ng forum</item>
-  </plurals>
-  <string name="tpTimeSpentPlaying">Oras na nagugol sa paglalaro: %s</string>
-  <string name="watchGames">Manood ng mga laro</string>
-  <string name="tpTimeSpentOnTV">Oras sa TV: %s</string>
-  <string name="watch">Manood</string>
-  <string name="videoLibrary">Lalagyan ng mga Video</string>
-  <string name="streamersMenu">Mga streamer</string>
-  <string name="mobileApp">Aplikasyon sa Mobile</string>
-  <string name="webmasters">Webmasters</string>
-  <string name="about">Patungkol</string>
-  <string name="aboutX">Tungkol sa %s</string>
-  <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s ay isang malaya (%2$s), libre, walang ads, open source chess server.</string>
-  <string name="really">talaga</string>
-  <string name="contribute">Mag-ambag</string>
-  <string name="termsOfService">Termino ng Serbisyo</string>
-  <string name="titleVerification">Mapatunayan ng Titulo</string>
-  <string name="sourceCode">Pinagkukunan ng Code</string>
-  <string name="simultaneousExhibitions">Magkasabay na mga eksibisyon</string>
-  <string name="host">Host</string>
-  <string name="hostColorX">Kulay ng Host: %s</string>
-  <string name="createdSimuls">Bagong ginawang mga simul</string>
-  <string name="hostANewSimul">Maghost ng bagong simul</string>
-  <string name="noSimulFound">Hindi makita ang simul</string>
-  <string name="noSimulExplanation">Ang pagsasabay na eksibisyong ito ay hindi umiiral.</string>
-  <string name="returnToSimulHomepage">Bumalik sa pahina ng home ng simul</string>
-  <string name="aboutSimul">Ang mga simul ay kasangkot ang isang solong manlalaro na nakaharap sa ilang manlalaro nang sabay-sabay.</string>
-  <string name="aboutSimulImage">Sa lahat ng 50 opponents, si Fischer ay nanalo ng 47 na mga laro, 2 drew at 1 talo.</string>
-  <string name="aboutSimulRealLife">Ang konsepto ay kinuha mula sa mga pangyayri sa tunay na mundo. Sa tunay na buhay, ito ay nagsasangkot ng simul na host na lumilipat mula sa talahanayan hanggang sa talahanayan upang maglaro ng isang solong galaw.</string>
-  <string name="aboutSimulRules">Kapag ang isang simul ay nagsimula, bawat manlalaro ay nagsisimula maglaro ng isang laro kasama ang host, kung sino ang makakalaro sa puting mga piraso. Ang simuls ay natatapos kapag ang lahat ng mga laro ay nakompleto.</string>
-  <string name="aboutSimulSettings">Ang simuls ay palaging kaswal, Pagtutugma muli, pagbawi at \'maraming oras\" ay hindi pinagana.</string>
-  <string name="create">Gumawa</string>
-  <string name="simulVariantsHint">Kapag ikaw ay pumili ng maraming mga magkakaiba, bawat manlalaro ay pwedeng pumili kung sino ang kanyang makakalaro.</string>
-  <string name="simulClockHint">Fischer na Orasan ng pagaayos. Mas maraming manlalaro na iyong nilaro, mas maraming oras ang iyong maaring kailanganin.</string>
-  <string name="simulAddExtraTime">Maaring magdadag ng sobrang oras sa iyong orasan upang tumulong na makaya ang simul.</string>
-  <string name="lichessTournaments">Mga Paligsahan ng Lichess</string>
-  <string name="tournamentFAQ">Lugar ng paligsahan na FAQ</string>
-  <string name="timeBeforeTournamentStarts">Oras bago magsimula ang paligsahan</string>
-  <string name="averageCentipawnLoss">Karaniwang nawawalang centipawn</string>
-  <string name="accuracy">Accuracy</string>
-  <string name="keyboardShortcuts">Shortcut sa Keyboard</string>
-  <string name="keyMoveBackwardOrForward">gumalaw pabalik/pasulong</string>
-  <string name="keyGoToStartOrEnd">pumunta sa simula/huli</string>
-  <string name="keyShowOrHideComments">ipakita/itago ang mga komento</string>
-  <string name="keyEnterOrExitVariation">pumasok/lumabas na pagkakaiba-iba</string>
-  <string name="keyPreviousBranch">Nakaraang sangay</string>
-  <string name="keyNextBranch">Susunod na sangay</string>
-  <string name="playSelectedMove">laruin ang napiling galaw</string>
-  <string name="newTournament">Bagong torneo</string>
-  <string name="tournamentHomeTitle">Paligsahan ng Chess tampok ang ibat-ibang pagkontrol sa oras at mga pagkakaiba-iba</string>
-  <string name="tournamentHomeDescription">Maglaro ng mabilis sa mga paligsahn ng chess! Sumali sa opisyal na nakaiskedyul na mga paligsahan, o gumawa na iyong sarili. Bullet, Blitz, Classical, Chess960, King of the Hill, Threecheck, at marami pang magagamit para sa walang katapusang kasayahan ng chess.</string>
-  <string name="tournamentNotFound">Hindi mahanap ang torneo</string>
-  <string name="tournamentDoesNotExist">Itong torneo nato ay hindi nag-eexist</string>
-  <string name="tournamentMayHaveBeenCanceled">Ito ay maaring makansela, kung lahat ng mga manlalaro ay umalis bago magsimula ang paligsahan.</string>
-  <string name="returnToTournamentsHomepage">Bumalik sa pahina ng home ng paligsahan</string>
-  <string name="weeklyPerfTypeRatingDistribution">Linggohang %s pagbabahagi ng marka</string>
-  <plurals name="nbPerfTypePlayersThisWeek">
-    <item quantity="one">%1$s%2$s manlalaro sa linggo.</item>
-    <item quantity="other">%1$s%2$s mga manlalaro sa linggo.</item>
-  </plurals>
-  <string name="yourPerfTypeRatingIsRating">Ang iyong %1$s marka ay %2$s.</string>
-  <string name="youAreBetterThanPercentOfPerfTypePlayers">Ikaw ay mas magaling kaysa sa %1$s ng %2$s mga manlalaro.</string>
-  <string name="userIsBetterThanPercentOfPerfTypePlayers">%1$s ay mas magaling sa %2$s ng %3$s manlalaro.</string>
-  <string name="betterThanPercentPlayers">Mas magaling kaysa sa %1$s ng mga manlalaro sa %2$s</string>
-  <string name="youDoNotHaveAnEstablishedPerfTypeRating">Ikaw ay walang naitatag %s na marka.</string>
-  <string name="yourRating">Ang iyong grado</string>
-  <string name="cumulative">Naiipon</string>
-  <string name="glicko2Rating">Grado ng Glicko-2</string>
-  <string name="checkYourEmail">Suriin ang iyong Email</string>
-  <string name="weHaveSentYouAnEmailClickTheLink">Kami ay nagpadala ng email sa iyo. I-click ang link sa email upang paganahin ang iyong akawnt.</string>
-  <string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Kung wala kang nakikitang email, suriin ang ibang lugar kagaya ng junk, spam, mga sosyal, o ibang mga folder.</string>
-  <string name="weHaveSentYouAnEmailTo">Kami ay nagpadala ng email kay %s. I-click ang link sa email upang ibalik ang iyong password.</string>
-  <string name="byRegisteringYouAgreeToBeBoundByOur">Sa pagrerehistro, ikaw ay pumayag na madikit sa aming %s.</string>
-  <string name="readAboutOur">Basahin ang aming %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Network lag sa pagitan mo at ng lichess</string>
-  <string name="timeToProcessAMoveOnLichessServer">Oras upang maproseso ang isang galaw sa server ng lichess</string>
-  <string name="downloadAnnotated">I-download ang na-annotate</string>
-  <string name="downloadRaw">I-download ang raw</string>
-  <string name="downloadImported">Naluwas na mga nadownload</string>
-  <string name="downloadAllGames">I-download lahat ng mga laro</string>
-  <string name="crosstable">Crosstable</string>
-  <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Pwede kang magscroll sa ibabaw ng board upang gumalaw sa laro.</string>
-  <string name="scrollOverComputerVariationsToPreviewThem">Mag-scroll sa mga pagkakaiba-iba ng computer upang i-preview ang mga ito.</string>
-  <string name="analysisShapesHowTo">Pindutin ang shift+click o pindutin ang kanan ng mouse upang gumawa ngcmga bilog at mga arrow sa board.</string>
-  <string name="letOtherPlayersMessageYou">Hayaan ang ibang mga manlalaro na magmensahe sayo</string>
-  <string name="receiveForumNotifications">Makatanggap ng mga abiso kapag nabanggit sa forum</string>
-  <string name="shareYourInsightsData">Ibahagi ang iyong mga data ng pananaw</string>
-  <string name="withNobody">Walang kasama</string>
-  <string name="withFriends">Kasama ang mga kaibigan</string>
-  <string name="withEverybody">Kasama ang lahat</string>
-  <string name="kidMode">Batang mode</string>
-  <string name="kidModeIsEnabled">Naka-enable ang batang mode.</string>
-  <string name="kidModeExplanation">Ito ay tungkol sa kaligtasan. Sa batang mode, lahat ng site pangkomunikasyon ay hindi pinagana. Paganahin ito para sa iyong mga bata at mga studyante, upang maprotektahan sa ibang gumagamit ng internet.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Sa batang mode, ang logo ng lichess ay nakakuha ng %s icon, dapat malaman na ligtas ang iyong bata.</string>
-  <string name="askYourChessTeacherAboutLiftingKidMode">Ang iyong account ay pinamamahalaan. Tanungin ang iyong guro sa chess tungkol sa pag-angat ng batang mode.</string>
-  <string name="enableKidMode">Paganahin ang Batang mode</string>
-  <string name="disableKidMode">Huwag paganahin ang batang mode</string>
-  <string name="security">Seguridad</string>
-  <string name="sessions">Mga Session</string>
-  <string name="revokeAllSessions">bawiin ang lahat ng sesyon</string>
-  <string name="playChessEverywhere">Maglaro ng chess kahit saan</string>
-  <string name="everybodyGetsAllFeaturesForFree">Ang lahat ay nakakuha ng lahat ng tampok ng libre</string>
-  <string name="viewTheSolution">Tingnan ang solusyon</string>
-  <string name="noChallenges">Walang hamon.</string>
-  <plurals name="availableInNbLanguages">
-    <item quantity="one">Magagamit sa %s wika!</item>
-    <item quantity="other">Magagamit sa %s mga wika!</item>
-  </plurals>
-  <string name="xHostsY">%1$s mga host %2$s</string>
-  <string name="xJoinsY">%1$s mga sumali %2$s</string>
-  <string name="xLikesY">%1$s mga gusto %2$s</string>
-  <string name="quickPairing">Mabilis na pagpares</string>
-  <string name="lobby">Lobby</string>
-  <string name="anonymous">Hindi kilala</string>
-  <string name="yourScore">Ang iyong marka: %s</string>
-  <string name="language">Wika</string>
-  <string name="allLanguages">Lahat ng wika</string>
-  <string name="background">Likuran</string>
-  <string name="light">Liwanag</string>
-  <string name="dark">Madilim</string>
-  <string name="deviceTheme">Tema ng Device</string>
-  <string name="backgroundImageUrl">URL ng Likurang imahe:</string>
-  <string name="board">Board</string>
-  <string name="size">Laki</string>
-  <string name="opacity">Opacity</string>
-  <string name="brightness">Liwanag</string>
-  <string name="pieceSet">Itakda ang piraso</string>
-  <string name="embedInYourWebsite">Idikit sa iyong website</string>
-  <string name="usernameAlreadyUsed">Ang uername na ito ay nagamit na, pakisubukan ang iba.</string>
-  <string name="usernamePrefixInvalid">Kailangang magsimula ang iyong pangalan gamit ang kahit anong letra.</string>
-  <string name="usernameSuffixInvalid">Kailangang tapusin ang iyong pangalan gamit ang kahit anong letra o numero.</string>
-  <string name="usernameCharsInvalid">Maaari lang maglaman ang iyong pangalan ng mga letra, numero, salungguhit, at gitling.</string>
-  <string name="usernameUnacceptable">Ang username na ito ay hindi matatanggap.</string>
-  <string name="playChessInStyle">Maglaro ng chess na may istilo</string>
-  <string name="chessBasics">Mga pangunahing kaalaman ng Chess</string>
-  <string name="coaches">Mga Tagapagsanay</string>
-  <string name="invalidPgn">Maling PGN</string>
-  <string name="invalidFen">Maling FEN</string>
-  <string name="custom">Pinasadya</string>
-  <string name="notifications">Mga Notipikasyon</string>
-  <string name="notificationsX">Mga Notification: %1$s</string>
-  <plurals name="nbSecondsToPlayTheFirstMove">
-    <item quantity="one">%s segundo na gawin ang unang galaw</item>
-    <item quantity="other">%s segundos na gawin ang unang galaw</item>
-  </plurals>
-  <string name="practiceWithComputer">Magsanay kasama ang kompyuter</string>
-  <string name="anotherWasX">Ang iba ay %s</string>
-  <string name="bestWasX">Pinakamahusay ay %s</string>
-  <string name="youBrowsedAway">Ikaw nabrowse palayo</string>
-  <string name="resumePractice">Ipagpatulog ang pagsasanay</string>
-  <string name="theGameIsADraw">Ang laro ay tabla.</string>
-  <string name="computerThinking">Nag-iisip ang kompyuter...</string>
-  <string name="seeBestMove">Tingnan ang pinakamahusay na galaw</string>
-  <string name="hideBestMove">Itago ang pinakamahusay na galaw</string>
-  <string name="getAHint">Kumuha ng pahiwatig</string>
-  <string name="evaluatingYourMove">Sinusuri ang iyong galaw...</string>
-  <string name="whiteWinsGame">Nanalo ang puti</string>
-  <string name="blackWinsGame">Nanalo ang itim</string>
-  <string name="learnFromYourMistakes">Matuto sa iyong pagkakamali</string>
-  <string name="learnFromThisMistake">Matuto sa iyong pagkakamali</string>
-  <string name="skipThisMove">Laktawan ang galaw na ito</string>
-  <string name="next">Sunod</string>
-  <string name="xWasPlayed">%s nalaro</string>
-  <string name="findBetterMoveForWhite">Humanap ng mas mahusay na galaw para sa puti</string>
-  <string name="findBetterMoveForBlack">Humanap ng mas mahusay na galaw para sa itim</string>
-  <string name="resumeLearning">Ipagpatuloy ang pag-aaral</string>
-  <string name="youCanDoBetter">Ikaw ay makakagawa pa ng mas mahusay</string>
-  <string name="tryAnotherMoveForWhite">Subukan ang ibang galaw para sa puti</string>
-  <string name="tryAnotherMoveForBlack">Subukan ang ibang galaw para sa itim</string>
-  <string name="solution">Solusyon</string>
-  <string name="waitingForAnalysis">Naghihintay sa pagsusuri</string>
-  <string name="noMistakesFoundForWhite">Walang nakitang mga mali sa puti</string>
-  <string name="noMistakesFoundForBlack">Walang nakitang mali sa itim</string>
-  <string name="doneReviewingWhiteMistakes">Tapos ng tingnan muli ang mga pagkakamali ng puti</string>
-  <string name="doneReviewingBlackMistakes">Tapos ng tingnan muli ang mga pagkakamali ng itim</string>
-  <string name="doItAgain">Gawin muli ito</string>
-  <string name="reviewWhiteMistakes">Tingnan muli ang mga pagkakamali ng puti</string>
-  <string name="reviewBlackMistakes">Tingnan muli ang mga pagkakamali ng itim</string>
-  <string name="advantage">Kalamangan</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s segundo</item>
-    <item quantity="other">%s mga segundo</item>
-  </plurals>
-  <string name="opening">Bukasan</string>
-  <string name="middlegame">Sa gitna ng laro</string>
-  <string name="endgame">Taposin ang laro</string>
-  <string name="conditionalPremoves">Kondisyonal na mga bago gumalaw</string>
-  <string name="addCurrentVariation">Magdagdag ng kasalukuyang pagkakaiba</string>
-  <string name="playVariationToCreateConditionalPremoves">Maglaro ng pagkakaiba upang makagawa ng kondisyonal na mga paggalaw</string>
-  <string name="noConditionalPremoves">Walang kondisyonal na mga bago gumalaw</string>
-  <string name="playX">Maglaro %s</string>
-  <plurals name="andSaveNbPremoveLines">
-    <item quantity="one">at i-save %s bago gumalaw na linya</item>
-    <item quantity="other">at i-save %s bago gumalaw na mga linya</item>
-  </plurals>
-  <string name="showUnreadLichessMessage">Nakatanggap ka ng pribadong mensahe mula kay Lichess.</string>
-  <string name="sorry">Pasensya na :(</string>
-  <string name="weHadToTimeYouOutForAWhile">Kinailangan naming tapusin ang oras mo pansamantala.</string>
-  <string name="why">Bakit?</string>
-  <string name="pleasantChessExperience">Nilalayon naming makapagbigay ng isang nakalulugod na karanasan sa ahedres para sa lahat.</string>
-  <string name="goodPractice">Sa ganoong kahulugan, kailangan naming siguruhin na ang lahat ng mga manlalaro ay susunod sa mabuting gawi.</string>
-  <string name="potentialProblem">Kapag ang isang potensyal na problema ay natuklasan, ipinapakita namin ang mensaheng ito.</string>
-  <string name="howToAvoidThis">Papaano ito maiiwasan?</string>
-  <string name="playEveryGame">Laruin ang bawat larong sisimulan mo.</string>
-  <string name="tryToWin">Subukan mong maipanalo (o maitabla man lamang) ang bawat larong nilalaro mo.</string>
-  <string name="resignLostGames">Magbitiw sa mga talong laro (huwag hayaang maubos ang oras).</string>
-  <string name="temporaryInconvenience">Humihingi kami ng paumanhin sa pansamantalang abala,</string>
-  <string name="wishYouGreatGames">at hiling ko para sa iyo na magkaroon ka ng mga dakilang laro sa lichess.org.</string>
-  <string name="thankYouForReading">Salamat sa pagbasa!</string>
-  <string name="lifetimeScore">Panghabambuhay na iskor</string>
-  <string name="currentMatchScore">Kasalukuyang iskor ng labanan</string>
-  <string name="agreementAssistance">Sumasang-ayon ako na hindi ako kailanman tatanggap ng ayuda sa panahon ng aking mga laro (mula sa isang kompyuter ng ahedres, aklat, database o sa ibang tao).</string>
-  <string name="agreementNice">Sumasang-ayon ako na lagi akong magiging magalang sa ibang mga manlalaro.</string>
-  <string name="agreementMultipleAccounts" comment="%s will be replaced with the translation of 'termsOfService'">Sumasang-ayon ako na hindi ako gagawa ng maraming account (maliban sa dahilan na nakalagay sa %s).</string>
-  <string name="searchOrStartNewDiscussion">Mag-search o mag-start ng bagong pag-uusap</string>
-  <string name="edit">I-edit</string>
-  <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
-  <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Blitz</string>
-  <string name="rapid">Mabilisan</string>
-  <string name="classical">Klasikal</string>
-  <string name="ultraBulletDesc">Napakabilis na mga laro: mas mababa sa 30 segundo</string>
-  <string name="bulletDesc">Sobrang bilis na mga laro: mas mababa sa 3 minuto</string>
-  <string name="blitzDesc">Mabibilis na mga laro: tatlo hanggang walong minuto</string>
-  <string name="rapidDesc">Mabilisang mga laro: walo hanggang dalawmpu\'t limang minuto</string>
-  <string name="classicalDesc">Klasikong mga laro: dalawampu\'t limang minuto at higit pa</string>
-  <string name="correspondenceDesc">Correspondence na laro: isa o maramihang araw bawat tira</string>
-  <string name="puzzleDesc">Tagahasa ng mga taktika sa chess</string>
-  <string name="important">Mahalaga</string>
-  <string name="yourQuestionMayHaveBeenAnswered">Ang iyong katanungan ay maaaring mayroon ng kasagutan %1$s</string>
-  <string name="inTheFAQ">sa F.A.Q.</string>
-  <string name="toReportSomeoneForCheatingOrBadBehavior">Para isumbong ang isang manlalaro sa pandaraya o kasamaan ng ugali, %1$s</string>
-  <string name="useTheReportForm">gamitin ang form na pang-sumbong</string>
-  <string name="toRequestSupport">Para humiling ng suporta, %1$s</string>
-  <string name="tryTheContactPage">subukan ang pahina ng kontak</string>
-  <string name="makeSureToRead">Siguraduhing basahin ang %1$s</string>
-  <string name="thisTopicIsArchived">Ang topic na ito ay naisa-baol na at hindi na maaaring sagutin.</string>
-  <string name="joinTheTeamXToPost">Sumali sa %1$s, para maka-paskil sa forum na ito</string>
-  <string name="teamNamedX">%1$s na koponan</string>
-  <string name="youCannotPostYetPlaySomeGames">Hindi ka pa maaaring magpaskil sa mga forum. Maglaro ng ilang mga laro!</string>
-  <string name="subscribe">Mag-subscribe</string>
-  <string name="unsubscribe">Mag-unsubscribe</string>
-  <string name="mentionedYouInX">ay nabanggit ka sa \"%1$s\".</string>
-  <string name="xMentionedYouInY">Nabanggit ka ni %1$s sa \"%2$s\".</string>
-  <string name="invitedYouToX">ay inanyayahan ka sa \"%1$s\".</string>
-  <string name="xInvitedYouToY">Inanyayahan ka ni %1$s sa \"%2$s\".</string>
-  <string name="youAreNowPartOfTeam">Ikaw ay miyembro na ng team.</string>
-  <string name="youHaveJoinedTeamX">Sumali ka sa \"%1$s\".</string>
-  <string name="congratsYouWon">Tagumpay!</string>
-  <string name="gameVsX">Laro laban kay %1$s</string>
-  <string name="resVsX">%1$s vs %2$s</string>
-  <string name="lostAgainstTOSViolator">Katatalo mo lang sa isang tao na lumabag sa Lichess TOS</string>
-  <string name="refundXpointsTimeControlY">Refund: %1$s %2$s  na rating points.</string>
-  <string name="timeAlmostUp">Yung oras mo ay malapit na matapos!</string>
-  <string name="clickToRevealEmailAddress">[Mag-click upang ipakita ang email address]</string>
-  <string name="download">Download</string>
-  <string name="coachManager">Tagapamahala ng coach</string>
-  <string name="streamerManager">Tagapamahala ng streamer</string>
-  <string name="cancelTournament">Kanselahin ang paligsahan</string>
-  <string name="tournDescription">Paglalarawan ng paligsahan</string>
-  <string name="tournDescriptionHelp">Anumang espesyal na nais mong sabihin sa mga kalahok? Sikaping gawing maikli ito. Magagamit ang mga link sa markdown: [name](https://url)</string>
-  <string name="ratedFormHelp">Na-rate ang mga laro
-at epekto sa mga rating ng mga manlalaro</string>
-  <string name="onlyMembersOfTeam">Mga miyembro lamang ng koponan</string>
-  <string name="noRestriction">Wala restriksyon</string>
-  <string name="minimumRatedGames">Minimum na na-rate na mga laro</string>
-  <string name="minimumRating">Minimum na rating</string>
-  <string name="maximumWeeklyRating">Maximum na lingguhang rating</string>
-  <string name="positionInputHelp">I-paste ang isang wastong FEN upang simulan ang bawat laro mula sa isang naibigay na posisyon.
-Gumagawa lamang ito para sa karaniwang mga laro, hindi sa mga iba-iba.
-Maaari mong gamitin ang %s upang makabuo ng isang posisyon ng FEN, pagkatapos ay i-paste ito dito.
-Mag-iwan ng walang laman upang magsimula ng mga laro mula sa normal na paunang posisyon.</string>
-  <string name="cancelSimul">Kanselahin ang simul</string>
-  <string name="simulHostcolor">Kulay ng host para sa bawat laro</string>
-  <string name="estimatedStart">Tinantyang oras ng pagsisimula</string>
-  <string name="simulFeatured">Tampok sa %s</string>
-  <string name="simulFeaturedHelp">Ipakita ang iyong simul sa lahat sa %s. Huwag paganahin para sa mga pribadong simul.</string>
-  <string name="simulDescription">Simul Paglalarawan</string>
-  <string name="simulDescriptionHelp">Anumang nais mong sabihin sa mga kalahok?</string>
-  <string name="embedsAvailable">I-paste ang isang URL ng laro o isang URL ng kabanata ng pag-aaral upang mai-embed ito.</string>
-  <string name="inYourLocalTimezone">Sa iyong sariling lokal na timezone</string>
-  <string name="tournChat">Chat sa paligsahan</string>
-  <string name="noChat">Walang chat</string>
-  <string name="onlyTeamLeaders">Mga namumuno lamang sa koponan</string>
-  <string name="onlyTeamMembers">Mga miyembro lamang ng koponan</string>
-  <string name="mouseTricks">Mga trick sa mouse</string>
-  <string name="toggleLocalAnalysis">I-toggle ang lokal na pagtatasa ng computer</string>
-  <string name="toggleAllAnalysis">I-toggle ang lahat ng pagtatasa ng computer</string>
-  <string name="playComputerMove">Maglaro ng pinakamahusay na paglipat ng computer</string>
-  <string name="analysisOptions">Mga pagpipilian sa pagtatasa</string>
-  <string name="focusChat">Pusa ng pokus</string>
-  <string name="showHelpDialog">Ipakita ang dayalogo sa tulong na ito</string>
-  <string name="reopenYourAccount">Muling buksan ang iyong account</string>
-  <string name="emailAssociatedToaccount">Ang email address na nauugnay sa account</string>
-  <string name="sentEmailWithLink">Nagpadala kami sa iyo ng isang email na may isang link.</string>
-  <string name="tournamentEntryCode">Code ng Entry ng Tournament</string>
-  <string name="hangOn">Tambay ka na!</string>
-  <string name="gameInProgress">Mayroon kang laro na isinasagawa %s.</string>
-  <string name="abortTheGame">I-abort ang laro</string>
-  <string name="resignTheGame">Resign ang laro</string>
-  <string name="since">Mula noon</string>
-  <string name="until">Hanggang</string>
-  <string name="lichessDbExplanation">Na-rate na mga laro na pinakita mula sa lahat ng manlalaro ng Lichess</string>
-  <string name="switchSides">Lumipat ng sides</string>
-  <string name="closingAccountWithdrawAppeal">Ang pagsasara ng iyong account ay babawiin ang iyong apela</string>
-  <string name="instructions">Mga Tagubilin</string>
-  <string name="showMeEverything">Ipakita ang lahat sa akin</string>
-  <string name="enableBlindMode">Paganahin ang bulag mode</string>
-  <string name="disableBlindMode">Huwag paganahin ang bulag mode</string>
-  <string name="online" comment="status of a user">online</string>
-  <string name="offline" comment="status of a user">offline</string>
-  <string name="settings">Mga setting</string>
-  <string name="boards">Mga Board</string>
+	<string name="shogi">Shogi</string>
+	<string name="playWithAFriend">Makipaglaro sa Kaibigan</string>
+	<string name="playWithTheMachine">Makipaglaro sa Makina</string>
+	<string name="playOtherPlayers">Play other players</string>
+	<string name="toInviteSomeoneToPlayGiveThisUrl">Para mag-anyaya ng iba, ibigay itong URL</string>
+	<string name="gameOver">Tapos</string>
+	<string name="waitingForOpponent">Naghihintay ng Kalaban</string>
+	<string name="waiting">Naghihintay</string>
+	<string name="yourTurn">Your turn</string>
+	<string name="defeatedAiNameAiLevel" comment="Example: Defeated Stockfish level 3">Defeated %1$s level %2$s</string>
+	<string name="level">Lebel</string>
+	<string name="levelX" comment="Engine difficulty level">Level %s</string>
+	<string name="strength">Strength</string>
+	<string name="toggleTheChat">Toggle the chat</string>
+	<string name="toggleSound">Toggle sound</string>
+	<string name="chat">Chat</string>
+	<string name="page" comment="Used for numbering; Example: Page 10">Page</string>
+	<string name="resign">Sumuko</string>
+	<string name="checkmate">Checkmate</string>
+	<string name="stalemate">Tabla</string>
+	<string name="resignation" comment="Status of game that was resigned by one of the players">Resignation</string>
+	<string name="check">Check</string>
+	<string name="impasse">Impasse</string>
+	<string name="repetition" comment="Status of a game ending due to repeated positions">Repetition</string>
+	<string name="perpetualCheck">Perpetual check</string>
+	<string name="royalsLost" comment="Used in chushogi">All royal pieces lost</string>
+	<string name="bareKing" comment="Used in chushogi">Bare king</string>
+	<string name="lionCaptured" comment="Used in dobutsu shogi">The lion was captured</string>
+	<string name="tryRule" comment="Used in dobutsu shogi">Try rule</string>
+	<string name="illegalMove" comment="Status name - shown after a game when an illegal move was played - pro mode">Illegal move</string>
+	<string name="xPlayedY" comment="Played in the past, game is now over. User1 played [against] user2.">%1$s played %2$s</string>
+	<string name="xIsPlayingY" comment="Playing right now, game is still being played">%1$s is playing %2$s</string>
+	<string name="xWon" comment="Example: Player won!">%s won!</string>
+	<string name="xLost" comment="Example: Player lost!">%s lost!</string>
+	<string name="gameWasDraw">Game was a draw!</string>
+	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
+	<string name="gote" comment="Should be 'Gote', unless equivalent written differently exists (ex. 後手 in JP; し - ši in CZ instead of shi)">Gote</string>
+	<string name="white" comment="Alternative to gote">White</string>
+	<string name="sente" comment="Should be 'Sente', unless equivalent written differently exists (ex. 先手 in JP; し - ši in CZ instead of shi)">Sente</string>
+	<string name="black" comment="Alternative to sente">Black</string>
+	<string name="shitate" comment="Should be 'Shitate', unless equivalent written differently exists (ex. 下手 in JP; し - ši in CZ instead of shi) - https://en.wikipedia.org/wiki/Handicap_(shogi)">Shitate</string>
+	<string name="uwate" comment="Should be 'Uwate', unless equivalent written differently exists (ex. 上手 in JP; し - ši in CZ instead of shi) - https://en.wikipedia.org/wiki/Handicap_(shogi)">Uwate</string>
+	<string name="randomColor" comment="Side - sente/gote">Random side</string>
+	<string name="createAGame">Gumawa ng laro</string>
+	<string name="xIsVictorious" comment="%s - sente(black)/gote(white)">%s ay nagwagi</string>
+	<string name="youPlayAsX" comment="%s - sente(black)/gote(white)">You play as %s</string>
+	<string name="itsYourTurn">It\'s your turn!</string>
+	<string name="cheatDetected">Nahuling Mandaraya</string>
+	<string name="variantEnding">Variant ending</string>
+	<string name="newOpponent">Bagong Kalaban</string>
+	<string name="yourOpponentWantsToPlayANewGameWithYou">Gusto muling makipaglaro ng iyong katunggali</string>
+	<string name="joinTheGame">Sumali sa laro</string>
+	<string name="registeredJoinTheGame">Only registered users can join games from other registered users</string>
+	<string name="outsideYourRating">Your rating is outside the allowed range for this game</string>
+	<string name="gamesOutsideYourRatingRange">Show games outside your rating range</string>
+	<string name="xPlays" comment="%s - sente(black)/gote(white)">%s to play</string>
+	<plurals name="opponentLeftCounter">
+		<item quantity="one">Your opponent left the game. You can claim victory in %s second.</item>
+		<item quantity="other">Your opponent left the game. You can claim victory in %s seconds.</item>
+	</plurals>
+	<string name="opponentLeftChoices">Your opponent left the game. You can claim victory, call the game a draw, or wait.</string>
+	<string name="makeYourOpponentResign">Pagbitiwin ang iyong kalaban</string>
+	<string name="forceResignation">Angkinin ang tagumpay</string>
+	<string name="forceDraw">Tumawag ng tabla</string>
+	<string name="talkInChat">Maging magalang sa paggamit ng chat!</string>
+	<string name="playersCannotSeeMessagesDuringGame">Players cannot see your messages during the game!</string>
+	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Ang unang taong pupunta sa link nito ay iyong makakalaro.</string>
+	<string name="xResigned" comment="%s - sente(black)/gote(white)">%s resigned</string>
+	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s left the game</string>
+	<string name="xDidntMove" comment="%s - sente(black)/gote(white)">%s didn\'t move</string>
+	<string name="xPlayedIllegalMove" comment="%s - sente(black)/gote(white)">%s played an illegal move</string>
+	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Share this URL to let spectators see the game</string>
+	<string name="theComputerAnalysisHasFailed">The computer analysis has failed</string>
+	<string name="viewTheComputerAnalysis">View the computer analysis</string>
+	<string name="requestAComputerAnalysis">Request a computer analysis</string>
+	<string name="computerAnalysis">Pagsusuri ng kompyuter</string>
+	<string name="computerAnalysisAvailable">Magagamit na ang pagsusuri ng Kompyuter</string>
+	<string name="analysis">Board ng Pagsusuri</string>
+	<string name="analysisDescription">Analyse shogi positions and variations on an interactive shogi board</string>
+	<string name="depthX">Lalim %s</string>
+	<string name="serverAnalysis">Server analysis</string>
+	<string name="usingServerAnalysis">Gamit ang pagsusuri ng server</string>
+	<string name="loadingEngine">Nagloload pa ang makina...</string>
+	<string name="cloudAnalysis">Pagsusuri ng Cloud</string>
+	<string name="localAnalysis">Local analysis</string>
+	<string name="goDeeper" comment="Engine depth">Laliman</string>
+	<string name="showThreat">Show threat</string>
+	<string name="inLocalBrowser">sa lokal na browser</string>
+	<string name="toggleLocalEvaluation">Paganahin ang lokal na pagsusuri</string>
+	<string name="promoteVariation">Promote variation</string>
+	<string name="makeMainLine">Gawing pangunahing linya</string>
+	<string name="deleteFromHere">Buharin mula dito</string>
+	<string name="forceVariation">Force variation</string>
+	<string name="move">Galaw</string>
+	<plurals name="nbMoves">
+		<item quantity="one">%s move</item>
+		<item quantity="other">%s moves</item>
+	</plurals>
+	<string name="variantLoss">Variant loss</string>
+	<string name="variantWin">Variant win</string>
+	<string name="insufficientMaterial">Hindi sapat na materyal</string>
+	<string name="pawnMove">Galaw ng pawn</string>
+	<string name="capture">Dakpin</string>
+	<string name="close">Isara</string>
+	<string name="winning">Nananalo</string>
+	<string name="losing">Natatalo</string>
+	<string name="drawn">Tumatabla</string>
+	<string name="unknown">Hindi alam</string>
+	<string name="database">Database</string>
+	<string name="averageRatingX">Pangkaraniwang marka: %s</string>
+	<string name="recentGames">Bagong mga laro</string>
+	<string name="topGames">Pinakamagaling na mga laro</string>
+	<string name="noGameFound">Walang nakitang laro</string>
+	<string name="pageNotFound">Page not found</string>
+	<string name="returnToHomepage">Return to homepage</string>
+	<string name="maybeIncludeMoreGamesFromThePreferencesMenu">Maaring magsama ng maraming laro mula sa ginustong menu?</string>
+	<string name="openingExplorer">Pagbubukas ng tagalakbay</string>
+	<string name="xOpeningExplorer">%s pagbubukas ng tagalakbay</string>
+	<string name="allSet">Handa na!</string>
+	<string name="kif" comment="KIF notation, most likely language specific translation doesn't exist">KIF</string>
+	<string name="csa" comment="CSA notation, most likely language specific translation doesn't exist">CSA</string>
+	<string name="importKif">Import KIF</string>
+	<string name="importCsa">Import CSA</string>
+	<string name="delete">Burahin</string>
+	<string name="deleteThisImportedGame">Burahin ang naluwas na mga laro?</string>
+	<string name="replayMode">Replay mode</string>
+	<string name="realtimeReplay">Totoong oras</string>
+	<string name="byCPL">Sa pamamagitan ng CPL</string>
+	<string name="openStudy">Bukas na pag-aaral</string>
+	<string name="enable">Paganahin</string>
+	<string name="bestMoveArrow">Pinakamahusay na galaw na arrow</string>
+	<string name="evaluationGauge">Panukat ng pagsusuri</string>
+	<string name="multipleLines">Maraming linya</string>
+	<string name="cpus">CPUs</string>
+	<string name="memory">Memorya</string>
+	<string name="infiniteAnalysis">Walang katapusang pagsusuri</string>
+	<string name="removesTheDepthLimit">Removes the depth limit, and keeps your computer warm</string>
+	<string name="blunder">Blunder</string>
+	<string name="blunders">Blunders</string>
+	<string name="mistake">Mistake</string>
+	<string name="mistakes">Mistakes</string>
+	<string name="inaccuracy">Inaccuracy</string>
+	<string name="inaccuracies">Inaccuracies</string>
+	<string name="moveTimes">Move times</string>
+	<string name="flipBoard">Flip board</string>
+	<string name="claimADraw">Claim a draw</string>
+	<string name="offerDraw">Mag-alok ng tabla</string>
+	<string name="offerAdjournment">Offer adjournment</string>
+	<string name="offerResumption">Offer resumption</string>
+	<string name="acceptResumption">Accept resumption</string>
+	<string name="draw">Tabla</string>
+	<string name="gameAdjourned">Game was adjourned</string>
+	<string name="gameResumed">Game was resumed</string>
+	<plurals name="nbPlayers">
+		<item quantity="one">%s na manlalaro</item>
+		<item quantity="other">%s na mga manlalaro</item>
+	</plurals>
+	<string name="currentGames">Mga laro ngayon</string>
+	<plurals name="nbGames">
+		<item quantity="one">%s na laro</item>
+		<item quantity="other">%s na mga laro</item>
+	</plurals>
+	<plurals name="nbBookmarks">
+		<item quantity="one">%s bookmark</item>
+		<item quantity="other">%s bookmarks</item>
+	</plurals>
+	<string name="viewInFullSize">View in full size</string>
+	<string name="logOut">Sign out</string>
+	<string name="signIn">Sign in</string>
+	<string name="youNeedAnAccountToDoThat">You need an account to do that</string>
+	<string name="signUp">I-rehistro</string>
+	<string name="computersAreNotAllowedToPlay">Computers and computer-assisted players are not allowed to play. Please do not get assistance from engines, databases, or from other players while playing. Also note that making multiple accounts is strongly discouraged and excessive multi-accounting will lead to being banned.</string>
+	<string name="games">Mga laro</string>
+	<string name="forum">Forum</string>
+	<string name="forumDescription">Shogi discussions and feedback about Lishogi development</string>
+	<string name="xPostedInForumY">%1$s posted in topic %2$s</string>
+	<string name="latestForumPosts">Latest forum posts</string>
+	<string name="players">Mga Manlalaro</string>
+	<string name="friends">Mga Kaibigan</string>
+	<string name="discussions">Mga Usapan</string>
+	<string name="today">Ngayong araw</string>
+	<string name="yesterday">Kahapon</string>
+	<string name="minutesPerSide">Minutes per side</string>
+	<string name="variant">Variant</string>
+	<string name="variants">Variants</string>
+	<string name="timeControl">Time control</string>
+	<string name="realTime">Real time</string>
+	<string name="correspondence">Correspondence</string>
+	<string name="daysPerTurn">Days per turn</string>
+	<string name="oneDay">Isang Araw</string>
+	<plurals name="nbDays">
+		<item quantity="one">%s araw</item>
+		<item quantity="other">%s mga araw</item>
+	</plurals>
+	<plurals name="nbHours">
+		<item quantity="one">%s oras</item>
+		<item quantity="other">%s mga oras</item>
+	</plurals>
+	<string name="time">Oras</string>
+	<string name="rating">Marka</string>
+	<string name="ratingStats">Istats ng rating</string>
+	<string name="username">Pangalan ng user</string>
+	<string name="usernameOrEmail">Pangalan ng gumamit o email</string>
+	<string name="changeUsername">Palitan ang iyong pangalan</string>
+	<string name="changeUsernameNotSame">Only the case of the letters can change. For example \"johndoe\" to \"JohnDoe\".</string>
+	<string name="changeUsernameDescription">Change your username. This can only be done once and you are only allowed to change the case of the letters in your username.</string>
+	<string name="password">Password</string>
+	<string name="changePassword">Palitan ang password</string>
+	<string name="changeEmail">Palitan ang email</string>
+	<string name="email">Email</string>
+	<string name="passwordReset">Password reset</string>
+	<string name="loginByEmail">Log in by email</string>
+	<string name="forgotPassword">Forgot password?</string>
+	<string name="rank">Ranggo</string>
+	<string name="rankX">Ranggo: %s</string>
+	<plurals name="rankIsUpdatedEveryNbMinutes">
+		<item quantity="one">Rank is updated every minute</item>
+		<item quantity="other">Rank is updated every %s minutes</item>
+	</plurals>
+	<plurals name="nbPuzzles">
+		<item quantity="one">%s puzzle</item>
+		<item quantity="other">%s puzzles</item>
+	</plurals>
+	<string name="gamesPlayed">Games played</string>
+	<plurals name="nbGamesWithYou">
+		<item quantity="one">%s game with you</item>
+		<item quantity="other">%s games with you</item>
+	</plurals>
+	<string name="confirm">Confirm</string>
+	<string name="cancel">Kanselahin</string>
+	<string name="start" comment="Used in buttons to mean 'Start tournament' or 'Start simul'">Start</string>
+	<string name="timeOut">Time out</string>
+	<string name="drawOfferSent">Draw offer sent</string>
+	<string name="drawOfferDeclined">Draw offer declined</string>
+	<string name="drawOfferAccepted">Draw offer accepted</string>
+	<string name="drawOfferCanceled">Draw offer cancelled</string>
+	<string name="adjournmentOfferSent">Adjournment offer sent</string>
+	<string name="adjournmentOfferCanceled">Adjournment offer cancelled</string>
+	<string name="adjournmentOfferAccepted">Adjournment offer accepted</string>
+	<string name="resumptionOfferSent">Resumption offer sent</string>
+	<string name="resumptionOfferCanceled">Resumption offer cancelled</string>
+	<string name="xOffersDraw" comment="%s - sente(black)/gote(white)">%s offers draw</string>
+	<string name="xDeclinesDraw" comment="%s - sente(black)/gote(white)">%s declines draw</string>
+	<string name="yourOpponentOffersADraw">Your opponent offers a draw</string>
+	<string name="xOffersAdjournment" comment="%s - sente(black)/gote(white)">%s offers adjournment</string>
+	<string name="xDeclinesAdjournment" comment="%s - sente(black)/gote(white)">%s declines adjournment</string>
+	<string name="yourOpponentOffersAnAdjournment">Your opponent offers an adjournment</string>
+	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s proposes resumption</string>
+	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s declines resumption</string>
+	<string name="yourOpponentProposesResumption">Your opponent proposes resumption</string>
+	<string name="makeASealedMove">Make a move, that will be played after the game is resumed</string>
+	<string name="waitingForASealedMove">Waiting for the opponent to make a sealed move</string>
+	<string name="accept">Tanggapin</string>
+	<string name="decline">Tanggihan</string>
+	<string name="playingRightNow">Naglalaro ngayon</string>
+	<string name="eventInProgress">Naglalaro ngayon</string>
+	<string name="finished">Tapos na</string>
+	<string name="finishesX">matatapos ng %s</string>
+	<string name="abortGame">Itigil ang laro</string>
+	<string name="gameAborted">Itinigal ang laro</string>
+	<string name="rules" comment="As in what you can and can't do">Rules</string>
+	<string name="standard" comment="Variant - meaning standard shogi">Karaniwan</string>
+	<string name="minishogi">Minishogi</string>
+	<string name="chushogi">Chushogi</string>
+	<string name="annanshogi">Annanshogi</string>
+	<string name="kyotoshogi">Kyotoshogi</string>
+	<string name="checkshogi">Checkshogi</string>
+	<string name="dobutsu">Dobutsu</string>
+	<string name="standardDescription" comment="No need to translate it literally, serves as short description of the variant">Standard rules of shogi</string>
+	<string name="minishogiDescription" comment="No need to translate it literally, serves as short description of the variant">Same rules as standard shogi, but played on a smaller 5x5 board</string>
+	<string name="chushogiDescription" comment="No need to translate it literally, serves as short description of the variant">The most popular historical variant of shogi played on a 12x12 board</string>
+	<string name="kyotoshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Modern variant of shogi with alternating unique promotions on a 5x5 board</string>
+	<string name="annanshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Variant similar to standard shogi, where pieces move like friendly pieces behind them</string>
+	<string name="checkshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Just like standard shogi, but first to check opponent\'s king wins</string>
+	<string name="dobutsuDescription" comment="No need to translate it literally, serves as short description of the variant">A beginner-friendly shogi variant on a very small board</string>
+	<string name="unlimited">Walang katapusan</string>
+	<string name="mode">Mode</string>
+	<string name="casual">Kaswal</string>
+	<string name="rated">Rated</string>
+	<string name="casualTournament">Kaswal</string>
+	<string name="ratedTournament">Rated</string>
+	<string name="thisGameIsRated">Ang larong ito ay rated</string>
+	<string name="rematch">Makipaglaro Ulit</string>
+	<string name="rematchOfferSent">Rematch offer sent</string>
+	<string name="rematchOfferSentX" comment="%s - sente(black)/gote(white)">%s offers rematch</string>
+	<string name="rematchOfferAccepted">Rematch offer accepted</string>
+	<string name="rematchOfferCanceled">Rematch offer cancelled</string>
+	<string name="rematchOfferDeclined">Rematch offer declined</string>
+	<string name="cancelRematchOffer">Cancel rematch offer</string>
+	<string name="viewRematch">View rematch</string>
+	<string name="confirmMove">Confirm move</string>
+	<string name="play">Mag-laro</string>
+	<string name="inbox">Inbox</string>
+	<string name="streamerManager">Streamer manager</string>
+	<string name="coachManager">Coach manager</string>
+	<string name="chatRoom">Chat room</string>
+	<string name="loginToChat">Sign in to chat</string>
+	<string name="youHaveBeenTimedOut">You have been timed out.</string>
+	<string name="spectatorRoom">Spectator room</string>
+	<string name="composeMessage">Gumawa ng Mensahe</string>
+	<string name="noNewMessages">Walang bagong mga mensahe</string>
+	<string name="subject">Paksa</string>
+	<string name="recipient">Tatanggap</string>
+	<string name="send">Ipadala</string>
+	<string name="incrementInSeconds">Increment in seconds</string>
+	<string name="byoyomiInSeconds">Byoyomi in seconds</string>
+	<string name="numberOfPeriods">Number of periods</string>
+	<string name="freeOnlineShogi">Free Online Shogi</string>
+	<string name="spectators">Mga Manonood:</string>
+	<plurals name="nbRated">
+		<item quantity="one">%s rated</item>
+		<item quantity="other">%s rated</item>
+	</plurals>
+	<plurals name="nbWins">
+		<item quantity="one">%s panalo</item>
+		<item quantity="other">%s mga panalo</item>
+	</plurals>
+	<plurals name="nbLosses">
+		<item quantity="one">%s talo</item>
+		<item quantity="other">%s mga talo</item>
+	</plurals>
+	<plurals name="nbDraws">
+		<item quantity="one">%s tabla</item>
+		<item quantity="other">%s mga tabla</item>
+	</plurals>
+	<plurals name="nbPlaying">
+		<item quantity="one">%s naglalaro</item>
+		<item quantity="other">%s naglalaro</item>
+	</plurals>
+	<plurals name="nbAdjourned" comment="Paused games">
+		<item quantity="one">%s adjourned</item>
+		<item quantity="other">%s adjourned</item>
+	</plurals>
+	<string name="exportGames">I-export ang mga laro</string>
+	<string name="export">Export</string>
+	<string name="ratingRange">Rating range</string>
+	<plurals name="giveNbSeconds">
+		<item quantity="one">Give %s second</item>
+		<item quantity="other">Give %s seconds</item>
+	</plurals>
+	<string name="thisAccountViolatedTos">This account violated the Lishogi Terms of Service</string>
+	<string name="openingExplorerAndTablebase">Opening explorer &amp; tablebase</string>
+	<string name="takeback">Takeback</string>
+	<string name="proposeATakeback">Propose a takeback</string>
+	<string name="takebackPropositionSent">Takeback sent</string>
+	<string name="takebackPropositionDeclined">Takeback declined</string>
+	<string name="takebackPropositionAccepted">Takeback accepted</string>
+	<string name="takebackPropositionCanceled">Takeback cancelled</string>
+	<string name="yourOpponentProposesATakeback">Your opponent proposes a takeback</string>
+	<string name="bookmarkThisGame">Bookmark this game</string>
+	<string name="tournament">Torneo</string>
+	<string name="tournamentLeaderboard">Tournament leaderboard</string>
+	<string name="tournaments">Mga Torneo</string>
+	<string name="myTournaments">My tournaments</string>
+	<string name="tournamentPoints">Mga Puntos sa torneo</string>
+	<plurals name="nbTournamentPoints">
+		<item quantity="one">%s puntos ng torneo</item>
+		<item quantity="other">%s mga puntos ng torneo</item>
+	</plurals>
+	<plurals name="nbStudies">
+		<item quantity="one">%s pag-aaral</item>
+		<item quantity="other">%s mga pag-aaral</item>
+	</plurals>
+	<string name="viewTournament">Tingnan ang torneo</string>
+	<string name="backToTournament">Bumalik sa torneo</string>
+	<string name="thematic">Tematiko</string>
+	<plurals name="moreThanNbRatedGames">
+		<item quantity="one">≥ %s rated game</item>
+		<item quantity="other">≥ %s rated games</item>
+	</plurals>
+	<plurals name="moreThanNbPerfRatedGames">
+		<item quantity="one">≥ %1$s %2$s rated game</item>
+		<item quantity="other">≥ %1$s %2$s rated games</item>
+	</plurals>
+	<plurals name="needNbMorePerfGames">
+		<item quantity="one">You need to play %1$s more %2$s rated game</item>
+		<item quantity="other">You need to play %1$s more %2$s rated games</item>
+	</plurals>
+	<plurals name="needNbMoreGames">
+		<item quantity="one">You need to play %s more rated game</item>
+		<item quantity="other">You need to play %s more rated games</item>
+	</plurals>
+	<string name="yourPerfRatingIsProvisional">Your %s rating is provisional</string>
+	<string name="yourPerfRatingIsTooHigh">Your %1$s rating (%2$s) is too high</string>
+	<string name="yourTopWeeklyPerfRatingIsTooHigh">Your top weekly %1$s rating (%2$s) is too high</string>
+	<string name="yourPerfRatingIsTooLow">Your %1$s rating (%2$s) is too low</string>
+	<string name="ratedMoreThanInPerf">Rated ≥ %1$s in %2$s</string>
+	<string name="ratedLessThanInPerf">Rated ≤ %1$s in %2$s this week</string>
+	<string name="mustBeInTeam">Must be in team %s</string>
+	<string name="youAreNotInTeam">You are not in the team %s</string>
+	<string name="backToGame">Back to game</string>
+	<string name="siteDescription">Free online shogi server. Play shogi in a clean interface. No registration, no ads, no plugin required. Play shogi with the computer, friends or random opponents.</string>
+	<string name="shogiDescription" comment="Feel free to tweak it">Shogi, also known as \"将棋\" in Japanese, is a two-player strategy board game that has been played in Japan for centuries. It is often referred to as \"Japanese chess\" due to its similarities to the Western game of chess, but has unique features that make it a distinct game in its own right.</string>
+	<string name="learnShogiHereX">If you are not familiar with the rules of shogi, check out - %s.</string>
+	<string name="xJoinedTeamY">%1$s joined team %2$s</string>
+	<string name="xCreatedTeamY">%1$s created team %2$s</string>
+	<string name="xStartedStreaming">%s started streaming</string>
+	<string name="averageElo">Average rating</string>
+	<string name="location">Location</string>
+	<string name="filterGames">Filter games</string>
+	<string name="reset">Reset</string>
+	<string name="apply">Submit</string>
+	<string name="save">Save</string>
+	<string name="leaderboard">Leaderboard</string>
+	<string name="leaderboards">Leaderboards</string>
+	<string name="bestPlayersInVariousCategories">Best players in various categories</string>
+	<string name="topXPlayersInY" comment="Example: Top 200 best players in chushogi, sorted by rating">Top %1$s best players in %2$s, sorted by rating</string>
+	<string name="selectHandicap">Select handicap</string>
+	<string name="pasteTheSfenStringHere">Paste the SFEN text here</string>
+	<string name="pasteTheKifCsaStringHere">Paste the KIF or CSA text here</string>
+	<string name="fromPosition">From position</string>
+	<string name="default" comment="Default starting position as opposed to custom starting position">Default</string>
+	<string name="continueFromHere">Continue from here</string>
+	<string name="toStudy">Pag-aaral</string>
+	<string name="importGame">I-import ang mga laro</string>
+	<string name="importCategory" comment="Category name for games that were imported">Import</string>
+	<string name="importedGame">Game was imported.</string>
+	<string name="importedByX">Imported by %s</string>
+	<string name="importGameKifCsaExplanation">Paste a game KIF or CSA to get a browsable replay, computer analysis, game chat and shareable URL.</string>
+	<plurals name="nbImportedGames">
+		<item quantity="one">%s imported game</item>
+		<item quantity="other">%s imported games</item>
+	</plurals>
+	<string name="thisIsAShogiCaptcha">This is a shogi CAPTCHA.</string>
+	<string name="clickOnTheBoardToMakeYourMove">Click on the board to make your move, and prove you are human.</string>
+	<string name="captcha.fail">Please solve the shogi captcha.</string>
+	<string name="notACheckmate">Not a checkmate</string>
+	<string name="xCheckmatesInOneMove" comment="%s - sente(black)/gote(white)">%s to checkmate in one move</string>
+	<string name="retry">Retry</string>
+	<string name="reconnecting">Reconnecting</string>
+	<plurals name="nbFriendsOnline">
+		<item quantity="one">%s friend online</item>
+		<item quantity="other">%s friends online</item>
+	</plurals>
+	<string name="noFriendsOnline">No friends online</string>
+	<string name="findFriends">Find friends</string>
+	<string name="favoriteOpponents">Favourite opponents</string>
+	<string name="follow">Follow</string>
+	<string name="following">Following</string>
+	<string name="followers">Followers</string>
+	<string name="allYouFollow">All players you follow</string>
+	<string name="unfollow">Unfollow</string>
+	<string name="block">Block</string>
+	<string name="blocked">Blocked</string>
+	<string name="unblock">Unblock</string>
+	<string name="thanksForReport">Thanks for the report</string>
+	<string name="reportedSomeoneBanned">Someone you reported was banned</string>
+	<string name="moderatorsReportReview">The moderators will review it very soon, and take appropriate action.</string>
+	<string name="blockSuggestions">In the meantime, you can block this user:</string>
+	<string name="followsYou">Follows you</string>
+	<string name="xStartedFollowingY">%1$s started following %2$s</string>
+	<plurals name="nbFollowers">
+		<item quantity="one">%s follower</item>
+		<item quantity="other">%s followers</item>
+	</plurals>
+	<plurals name="nbFollowing">
+		<item quantity="one">%s following</item>
+		<item quantity="other">%s following</item>
+	</plurals>
+	<string name="more">More</string>
+	<string name="memberSince">Member since</string>
+	<string name="lastSeenActive">Active %s</string>
+	<string name="challengeToPlay">Challenge to a game</string>
+	<string name="viewChallenge">View challenge</string>
+	<string name="noChallenges">No challenges</string>
+	<string name="player">Manlalaro</string>
+	<string name="list">Listahan</string>
+	<string name="graph">Grap</string>
+	<plurals name="lessThanNbMinutes">
+		<item quantity="one">Mas maliit sa %s minuto</item>
+		<item quantity="other">Mas maliit sa %s mga minuto</item>
+	</plurals>
+	<string name="required">Kinakailangan.</string>
+	<string name="openTournaments">Bukas na mga torneo</string>
+	<string name="duration">Tagal</string>
+	<string name="winner">Panalo</string>
+	<string name="standing">Katayuan</string>
+	<string name="createANewTournament">Gumawa ng baong torneo</string>
+	<string name="tournamentCalendar">Kalendaryo ng mga torneo</string>
+	<string name="conditionOfEntry">Entry requirements:</string>
+	<string name="advancedSettings">Advanced settings</string>
+	<string name="safeTournamentName">Pick a very safe name for the tournament.</string>
+	<string name="inappropriateNameWarning">Anything even slightly inappropriate could get your account closed.</string>
+	<string name="emptyTournamentAnimalName">Leave empty to name the tournament after a random animal.</string>
+	<string name="showAdvancedSettings">Show advanced settings</string>
+	<string name="makePrivateTournament">Make the tournament private, and restrict access with a password</string>
+	<string name="join">Join</string>
+	<string name="askToJoin" comment="Tournament join request">Ask to join</string>
+	<string name="waitingForApproval" comment="Awaiting join request approval">Waiting for approval</string>
+	<string name="pause">Pause</string>
+	<string name="denied" comment="Was rejected from joining tournament/simul...">Denied</string>
+	<string name="withdraw">Withdraw</string>
+	<string name="points">Points</string>
+	<string name="wins">Mga Panalo</string>
+	<string name="losses">Mga Talo</string>
+	<string name="winStreak">Win streak</string>
+	<string name="createdBy">Created by</string>
+	<string name="tournamentIsStarting">The tournament is starting</string>
+	<string name="tournamentPairingsAreNowClosed">The tournament pairings are now closed.</string>
+	<string name="standByX">Stand by %s, pairing players, get ready!</string>
+	<string name="waitingForPlayersToPair">Waiting for more players to start pairing...</string>
+	<string name="youArePlaying">You are playing!</string>
+	<string name="winRate">Win rate</string>
+	<string name="berserkRate">Berserk rate</string>
+	<string name="performance">Performance</string>
+	<string name="tournamentComplete">Tournament complete</string>
+	<string name="movesPlayed">Moves played</string>
+	<string name="xWins" comment="Stats in tournament (ex. Sente wins: 51%)">%s wins</string>
+	<string name="draws">Draws</string>
+	<string name="nextXTournament">Next %s tournament:</string>
+	<string name="averageOpponent">Average opponent</string>
+	<string name="membersOnly">Members only</string>
+	<string name="boardEditor">Board editor</string>
+	<string name="editorDescription">Load shogi positions or create your own shogi position on a shogi board editor</string>
+	<string name="setTheBoard">Set the board</string>
+	<string name="popularOpenings">Popular openings</string>
+	<string name="handicaps">Handicaps</string>
+	<string name="handicap">Handicap</string>
+	<string name="startPosition">Starting position</string>
+	<string name="clearBoard">Clear board</string>
+	<string name="fillXHand">Fill hand of %s</string>
+	<string name="savePosition">Save position</string>
+	<string name="loadPosition">Load position</string>
+	<string name="isPrivate">Pribado</string>
+	<string name="reportXToModerators">Ireport %s sa mga moderator</string>
+	<string name="profileCompletion">Pagkakompleto ng profile: %s</string>
+	<string name="thisIsProfilePage">This is your profile page.</string>
+	<string name="xRating">%s rating</string>
+	<string name="ifNoneLeaveEmpty">If none, leave empty</string>
+	<string name="gameCompletionRate">Game completion rate: %s</string>
+	<string name="profile">Profile</string>
+	<string name="editProfile">Edit profile</string>
+	<string name="firstName">Given name</string>
+	<string name="lastName">Surname</string>
+	<string name="biography">Biography</string>
+	<string name="country">Country</string>
+	<string name="socialMediaLinks">Social media links</string>
+	<string name="inlineNotation">Inline notation</string>
+	<string name="watchLishogiTV">Watch Lishogi TV</string>
+	<string name="watchLishogiTVDescription">Sit back, relax, and watch the best Lishogi players compete on Lishogi TV</string>
+	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
+	<string name="onlinePlayers">Online players</string>
+	<string name="onlineBots">Online bots</string>
+	<string name="activeToday">Active today</string>
+	<string name="activePlayers">Active players</string>
+	<string name="bewareTheGameIsRatedButHasNoClock">Beware, the game is rated but has no clock!</string>
+	<string name="toTrackYourProgress">To track your progress:</string>
+	<string name="goodMove">Good move</string>
+	<string name="brilliantMove">Brilliant move</string>
+	<string name="bestMove">Best move!</string>
+	<string name="success">Success</string>
+	<string name="thankYou">Thank you!</string>
+	<string name="ratingX">Rating: %s</string>
+	<string name="hidden">hidden</string>
+	<plurals name="playedXTimes">
+		<item quantity="one">Played %s time</item>
+		<item quantity="other">Played %s times</item>
+	</plurals>
+	<string name="fromGameLink">From game %s</string>
+	<plurals name="nbGamesInPlay">
+		<item quantity="one">%s game in play</item>
+		<item quantity="other">%s games in play</item>
+	</plurals>
+	<string name="automaticallyProceedToNextGameAfterMoving">Automatically proceed to next game after moving</string>
+	<string name="autoSwitch">Auto switch</string>
+	<string name="puzzles">Puzzles</string>
+	<string name="puzzleStorm" comment="Try to keep short - puzzle minigame">Puzzle storm</string>
+	<string name="reportPuzzle">Report puzzle</string>
+	<string name="reportPuzzleReason">Why should the puzzle be removed?</string>
+	<string name="latestUpdates">Latest updates</string>
+	<string name="tournamentWinners">Mga nanalo sa torneo</string>
+	<string name="name">Name</string>
+	<string name="description">Description</string>
+	<string name="no">Hindi</string>
+	<string name="yes">Oo</string>
+	<string name="help">Tulong:</string>
+	<string name="createANewTopic">Create a new topic</string>
+	<string name="yourTeamBoards" comment="In forum, listing team discussions">Your team boards</string>
+	<string name="topics">Topics</string>
+	<string name="posts">Posts</string>
+	<string name="lastPost">Last post</string>
+	<string name="views">Views</string>
+	<string name="replies">Replies</string>
+	<string name="replyToThisTopic">Reply to this topic</string>
+	<string name="reply">Reply</string>
+	<string name="message">Message</string>
+	<string name="xIsTyping" comment="Username is typing...">%s is typing...</string>
+	<string name="createTheTopic">Create the topic</string>
+	<string name="reportAUser">Ireport ang isang user</string>
+	<string name="user">User</string>
+	<string name="reason">Reason</string>
+	<string name="whatIsIheMatter">What\'s the matter?</string>
+	<string name="cheat">Pandaraya</string>
+	<string name="insult">Insulto</string>
+	<string name="troll">Troll</string>
+	<string name="other">Iba pa</string>
+	<string name="reportDescriptionHelp">Paste the link to the game(s) and explain what is wrong about this user\'s behaviour. Don\'t just say \"they cheat\", but tell us how you came to this conclusion. Your report will be processed faster if written in English.</string>
+	<string name="error.provideOneCheatedGameLink">Please provide at least one link to a cheated game.</string>
+	<string name="by">by %s</string>
+	<string name="thisTopicIsNowClosed">This topic is now closed.</string>
+	<string name="theming">Theming</string>
+	<string name="questionsAndAnswers">Questions &amp; Answers</string>
+	<string name="notes">Notes</string>
+	<string name="typePrivateNotesHere">Type private notes here</string>
+	<string name="writeAPrivateNoteAboutThisUser">Write a private note about this user</string>
+	<string name="noNoteYet">No note yet</string>
+	<string name="invalidUsernameOrPassword">Invalid username or password</string>
+	<string name="incorrectPassword">Incorrect password</string>
+	<string name="invalidAuthenticationCode">Invalid authentication code</string>
+	<string name="emailMeALink">Email me a link</string>
+	<string name="currentPassword">Kasalukuyang password</string>
+	<string name="newPassword">Bagong password</string>
+	<string name="newPasswordAgain">New password (again)</string>
+	<string name="clockInitialTime">Clock initial time</string>
+	<string name="clockIncrement">Clock increment</string>
+	<string name="clockByoyomi">Clock byoyomi</string>
+	<string name="privacy">Privacy</string>
+	<string name="letOtherPlayersFollowYou">Let other players follow you</string>
+	<string name="letOtherPlayersChallengeYou">Let other players challenge you</string>
+	<string name="letOtherPlayersInviteYouToStudy">Hayaan ang ibang mga manlalaro na imbitahan ka sa pag-aaral</string>
+	<string name="sound">Sound</string>
+	<string name="none">Wala</string>
+	<string name="fast">Mabilis</string>
+	<string name="normal">Pangkaraniwan</string>
+	<string name="slow">Mabagal</string>
+	<string name="compact">Compact</string>
+	<string name="insideTheBoard">Inside the board</string>
+	<string name="outsideTheBoard">Outside the board</string>
+	<string name="edgeOfTheBoard">Edge of the board</string>
+	<string name="onSlowGames">On slow games</string>
+	<string name="always">Palagi</string>
+	<string name="never">Never</string>
+	<string name="difficultyEasy">Madali</string>
+	<string name="difficultyNormal">Pangkaraniwan</string>
+	<string name="difficultyHard">Mahirap</string>
+	<string name="xCompetesInY">%1$s competes in %2$s</string>
+	<string name="xAskedY">%1$s asked %2$s</string>
+	<string name="xAnsweredY">%1$s answered %2$s</string>
+	<string name="xCommentedY">%1$s commented %2$s</string>
+	<string name="victory">Victory</string>
+	<string name="youWon">You won</string>
+	<string name="defeat">Defeat</string>
+	<string name="youLost">You lost</string>
+	<string name="xVsY" comment="Meaning: Player A versus Player B">%1$s vs %2$s</string>
+	<string name="victoryVsYInZ">%1$s vs %2$s in %3$s</string>
+	<string name="defeatVsYInZ">%1$s vs %2$s in %3$s</string>
+	<string name="drawVsYInZ">%1$s vs %2$s in %3$s</string>
+	<string name="timeline">Timeline</string>
+	<string name="starting" comment="Ex.: Starting: 50 minutes">Starting:</string>
+	<string name="ending" comment="Ex.: Ending: 4th of July">Ending:</string>
+	<string name="allInformationIsPublicAndOptional">All information is public and optional.</string>
+	<string name="yourCityRegionOrDepartment">Your city, region, or province.</string>
+	<string name="biographyDescription">Talk about yourself, your interests, what you like in shogi, your favourite openings, players, ...</string>
+	<plurals name="maximumNbCharacters">
+		<item quantity="one">Maximum: %s character.</item>
+		<item quantity="other">Maximum: %s characters.</item>
+	</plurals>
+	<plurals name="blocks">
+		<item quantity="one">%s block</item>
+		<item quantity="other">%s blocks</item>
+	</plurals>
+	<string name="listBlockedPlayers">List players you have blocked</string>
+	<string name="human">Human</string>
+	<string name="bots">Bots</string>
+	<string name="computer">Computer</string>
+	<string name="side">Side</string>
+	<string name="clock">Clock</string>
+	<string name="unauthorizedError">Access is unauthorised.</string>
+	<string name="noInternetConnection">No internet connection. You can still play offline from the menu.</string>
+	<string name="connectedToLishogi">You are now connected to lishogi.org</string>
+	<string name="signedOut">You have been signed out</string>
+	<string name="loginSuccessful">You are now signed in</string>
+	<string name="playOnTheBoardOffline">Over the board</string>
+	<string name="playOfflineComputer">Computer</string>
+	<string name="opponent">Opponent</string>
+	<string name="learnMenu">Learn</string>
+	<string name="studyMenu">Pag-aaral</string>
+	<string name="practice">Practice</string>
+	<string name="community">Community</string>
+	<string name="tools">Tools</string>
+	<string name="increment">Increment</string>
+	<string name="byoyomi">Byoyomi</string>
+	<string name="periods">Periods</string>
+	<string name="playOnline">Play online</string>
+	<string name="playOffline">Play offline</string>
+	<string name="allowAnalytics">Allow anonymous statistics</string>
+	<string name="shareGameURL">Share game URL</string>
+	<string name="error.required">This field is required</string>
+	<string name="error.email">This email address is invalid</string>
+	<string name="error.email_acceptable">This email address is not acceptable. Please double-check it, and try again.</string>
+	<string name="error.email_unique">This email address is already taken</string>
+	<string name="error.email_different">This is already your email address</string>
+	<string name="ifRatingIsPlusMinusX">If rating is ± %s</string>
+	<string name="onlyFriends">Only friends</string>
+	<string name="menu">Menu</string>
+	<string name="castling">Castling</string>
+	<plurals name="nbForumPosts">
+		<item quantity="one">%s forum post</item>
+		<item quantity="other">%s forum posts</item>
+	</plurals>
+	<string name="tpTimeSpentPlaying">Time spent playing: %s</string>
+	<string name="watchGames">Watch games</string>
+	<string name="tpTimeSpentOnTV">Time on TV: %s</string>
+	<string name="watch">Watch</string>
+	<string name="videoLibrary">Video library</string>
+	<string name="streamersMenu">Streamers</string>
+	<string name="mobileApp">Mobile App</string>
+	<string name="webmasters">Webmasters</string>
+	<string name="about">About</string>
+	<string name="aboutX">About %s</string>
+	<string name="xIsAFreeYLibreOpenSourceShogiServer">%1$s is a free (%2$s), libre, no-ads, open source shogi server.</string>
+	<string name="really">really</string>
+	<string name="contribute">Contribute</string>
+	<string name="termsOfService">Terms of Service</string>
+	<string name="sourceCode">Source Code</string>
+	<string name="simultaneousExhibitions">Simultaneous exhibitions</string>
+	<string name="xSimul" comment="Name simul">%s simul</string>
+	<string name="simulComplete">Simul complete</string>
+	<string name="backToSimul">Back to simul</string>
+	<string name="host">Host</string>
+	<string name="hostColorX">Host colour: %s</string>
+	<string name="createdSimuls">Newly created simuls</string>
+	<string name="hostANewSimul">Maghost ng bagong simul</string>
+	<string name="yourPendingSimuls">Your pending simuls</string>
+	<string name="noSimulFound">Simul not found</string>
+	<string name="noSimulExplanation">This simultaneous exhibition does not exist.</string>
+	<string name="returnToSimulHomepage">Return to simul homepage</string>
+	<string name="aboutSimul">Simuls involve a single player facing several players at once.</string>
+	<string name="aboutSimulImage">Out of 50 opponents, Fischer won 47 games, drew 2 and lost 1.</string>
+	<string name="aboutSimulRealLife">The concept is taken from real world events. In real life, this involves the simul host moving from table to table to play a single move.</string>
+	<string name="aboutSimulRules">When the simul starts, every player starts a game with the host, who starts as sente. The simul ends when all games are complete.</string>
+	<string name="aboutSimulSettings">Simuls are always casual. Rematches, takebacks and adding time are disabled.</string>
+	<string name="create">Create</string>
+	<string name="whenCreateSimul">Kapag ikaw ay gumawa ng isang Simul, ikaw ay makakapaglaro sa maraming mga manlalaro ng sabay-sabay.</string>
+	<string name="simulVariantsHint">Kapag ikaw ay pumili ng maraming mga magkakaiba na variant, bawat manlalaro ay pwedeng pumili kung sino ang kanyang makakalaro.</string>
+	<string name="simulClockHint">Fischer na Orasan ng pagaayos. Mas maraming manlalaro na iyong nilaro, mas maraming oras ang iyong maaring kailanganin.</string>
+	<string name="simulAddExtraTime">Maaring magdadag ng sobrang oras sa iyong orasan upang mapadali ang simul.</string>
+	<string name="simulHostExtraTime">Maghost ng sobrang oras sa orasan</string>
+	<string name="numberOfByoyomiPeriods">Number of byoyomi periods</string>
+	<string name="hostColorForEachGame">Host colour for each game</string>
+	<string name="onlyMembersOfTeam">Only members of team</string>
+	<string name="noRestriction">No Restriction</string>
+	<string name="estimatedStart">Estimated start time</string>
+	<string name="simulDescription">Simul description</string>
+	<string name="anythingTellParticipants">Anything you want to tell the participants?</string>
+	<string name="lishogiTournaments">Mga torneo sa Lishogi</string>
+	<string name="tournamentShields">Tournament shields</string>
+	<string name="tournamentOfficial">Official</string>
+	<string name="timeBeforeTournamentStarts">Time before tournament starts</string>
+	<string name="averageCentipawnLoss">Average centipawn loss</string>
+	<string name="keyboardShortcuts">Keyboard shortcuts</string>
+	<string name="keyMoveBackwardOrForward">move backward/forward</string>
+	<string name="keyGoToStartOrEnd">go to start/end</string>
+	<string name="keyShowOrHideComments">show/hide comments</string>
+	<string name="keyEnterOrExitVariation">enter/exit variation</string>
+	<string name="newTournament">New tournament</string>
+	<string name="tournamentHomeTitle">Shogi tournaments featuring various time controls and variants</string>
+	<string name="tournamentHomeDescription">Play fast-paced shogi tournaments! Join an official scheduled tournament, or create your own. Bullet, Blitz, Classical and more options available for endless shogi fun.</string>
+	<string name="tournamentNotFound">Tournament not found</string>
+	<string name="tournamentDoesNotExist">This tournament does not exist.</string>
+	<string name="tournamentMayHaveBeenCanceled">The tournament may have been cancelled if all players left before it started.</string>
+	<string name="returnToTournamentsHomepage">Return to tournaments homepage</string>
+	<string name="weeklyPerfTypeRatingDistribution">Weekly %s rating distribution</string>
+	<string name="monthlyPerfTypeRatingDistribution">Monthly %s rating distribution</string>
+	<plurals name="nbPerfTypePlayersThisWeek">
+		<item quantity="one">%1$s %2$s player this week.</item>
+		<item quantity="other">%1$s %2$s players this week.</item>
+	</plurals>
+	<plurals name="nbPerfTypePlayersThisMonth">
+		<item quantity="one">%1$s %2$s player this month.</item>
+		<item quantity="other">%1$s %2$s players this month.</item>
+	</plurals>
+	<string name="yourPerfTypeRatingIsRating">Your %1$s rating is %2$s.</string>
+	<string name="youAreBetterThanPercentOfPerfTypePlayers">You are better than %1$s of %2$s players.</string>
+	<string name="userIsBetterThanPercentOfPerfTypePlayers">%1$s is better than %2$s of %3$s players.</string>
+	<string name="youDoNotHaveAnEstablishedPerfTypeRating">You do not have an established %s rating.</string>
+	<string name="yourRating">Your rating</string>
+	<string name="cumulative">Cumulative</string>
+	<string name="glicko2Rating">Glicko-2 rating</string>
+	<string name="checkYourEmail">Check your Email</string>
+	<string name="weHaveSentYouAnEmailClickTheLink">We\'ve sent you an email. Click the link in the email to activate your account.</string>
+	<string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">If you don\'t see the email, check other places it might be, like your junk, spam, social, or other folders.</string>
+	<string name="weHaveSentYouAnEmailTo">We\'ve sent an email to %s. Click the link in the email to reset your password.</string>
+	<string name="byRegisteringYouAgreeToBeBoundByOur">Sa pagrerehistro, ikaw ay pumapayag sa aming %s.</string>
+	<string name="networkLagBetweenYouAndLishogi">Network lag between you and Lishogi</string>
+	<string name="timeToProcessAMoveOnLishogiServer">Time to process a move on Lishogi\'s server</string>
+	<string name="downloadAnnotated">Download annotated</string>
+	<string name="downloadRaw">Download raw</string>
+	<string name="downloadImported">Download imported</string>
+	<string name="printFriendlyPDF">Print-friendly PDF</string>
+	<string name="crosstable">Crosstable</string>
+	<string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">You can also scroll over the board to move in the game.</string>
+	<string name="analysisShapesHowTo">Press shift+click or right-click to draw circles and arrows on the board.</string>
+	<string name="letOtherPlayersMessageYou">Let other players message you</string>
+	<string name="shareYourInsightsData">Share your shogi insights data</string>
+	<string name="withNobody">With nobody</string>
+	<string name="withFriends">With friends</string>
+	<string name="withEverybody">With everybody</string>
+	<string name="youHaveAlreadyRegisteredTheEmail">Ikaw ay nakarehistro na sa email na ito: %s</string>
+	<string name="kidMode">Mode ng pambata</string>
+	<string name="kidModeExplanation">Ito ay tungkol sa kaligtasan. Sa mode ng pambata, lahat ng site pangkomunikasyon ay hindi pinagana. Paganahin ito para sa iyong mga bata at mga studyante, upang maprotektahan sa ibang gumagamit ng internet.</string>
+	<string name="inKidModeTheLishogiLogoGetsIconX">Sa mode ng pambata, ang logo ng Lishogi ay nakakuha ng %s icon, dapat malaman na ligtas ang iyong bata.</string>
+	<string name="enableKidMode">Paganahin ang mode ng Pambata</string>
+	<string name="disableKidMode">Huwag paganahin ang mode ng Pambata</string>
+	<string name="security">Seguridad</string>
+	<string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">Ito ay isang listahan ng mga gadget na nakalog-in sa iyong akawnt. Bawiin ang kahit anong sesyon na hindi mo kilala.</string>
+	<string name="alternativelyYouCanX">Ang isang alternatibong paraan ay %s.</string>
+	<string name="sessions">Sessions</string>
+	<string name="revokeAllSessions">bawiin ang lahat ng mga sesyon</string>
+	<string name="playShogiEverywhere">Play shogi everywhere</string>
+	<string name="features">Features</string>
+	<string name="asFreeAsLishogi">Kasinglibre ng Lishogi</string>
+	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
+	<string name="everybodyGetsAllFeaturesForFree">Everybody gets all features for free</string>
+	<string name="zeroAdvertisement">Walang advertisement</string>
+	<string name="fullFeatured">Full featured</string>
+	<string name="phoneAndTablet">Telepono at tablet</string>
+	<string name="bulletBlitzClassical">Bullet, blitz, klasikal</string>
+	<string name="correspondenceShogi">Correspondence shogi</string>
+	<string name="onlineAndOfflinePlay">Online at offline na paglalaro</string>
+	<string name="viewTheSolution">Tingnan ang solusyon</string>
+	<string name="followAndChallengeFriends">Sundan at hamunin ang mga kaibigan</string>
+	<plurals name="availableInNbLanguages">
+		<item quantity="one">Magagamit sa %s wika!</item>
+		<item quantity="other">Magagamit sa %s mga wika!</item>
+	</plurals>
+	<string name="gameAnalysis">Pagsusuri ng laro</string>
+	<string name="xHostsY">%1$s mga host %2$s</string>
+	<string name="xJoinsY">%1$s sumali %2$s</string>
+	<string name="xLikesY">%1$s likes %2$s</string>
+	<string name="xCreatesStudyY">%1$s gumawa ng pag-aaral %2$s</string>
+	<string name="quickPairing">Quick pairing</string>
+	<string name="lobby">Lobby</string>
+	<string name="presets" comment="Tab in lobby, try to keep it short">Presets</string>
+	<string name="anonymous">Anonymous</string>
+	<string name="anonymousUser" comment="A player without account (ex. Playing a game against Anonymous)">Anonymous</string>
+	<string name="yourScore">Your score: %s</string>
+	<string name="language">Lengwahe</string>
+	<string name="background">Background</string>
+	<string name="light">Maliwanag</string>
+	<string name="dark">Madilim</string>
+	<string name="systemBackground" comment="Background theme based on system preferences dark/light">System</string>
+	<string name="transparent">Transparent</string>
+	<string name="customTheme">Custom theme</string>
+	<string name="backgroundImageUrl">Background image URL:</string>
+	<string name="backgroundColor">Background colour:</string>
+	<string name="gridColor">Grid colour:</string>
+	<string name="gridWidth">Grid width:</string>
+	<string name="board">Board</string>
+	<string name="grid">Grid</string>
+	<string name="gridSlim">Slim</string>
+	<string name="gridThick">Thick</string>
+	<string name="gridVeryThick">Very thick</string>
+	<string name="hands" comment="Title in custom board theme editor">Hands</string>
+	<string name="boardTheme">Board theme</string>
+	<string name="boardSize">Board size</string>
+	<string name="pieceSet">Piece set</string>
+	<string name="embedInYourWebsite">Embed in your website</string>
+	<string name="usernameAlreadyUsed">This username is already in use, please try another one.</string>
+	<string name="usernamePrefixInvalid">The username must start with a letter.</string>
+	<string name="usernameSuffixInvalid">The username must end with a letter or a number.</string>
+	<string name="usernameCharsInvalid">The username must only contain letters, numbers, underscores, and hyphens.</string>
+	<string name="usernameUnacceptable">This username is not acceptable.</string>
+	<string name="directlySupportLishogi">Directly support Lishogi</string>
+	<string name="playShogiInStyle">Play shogi in style</string>
+	<string name="shogiBasics">Shogi basics</string>
+	<string name="shogiResources">Shogi resources</string>
+	<string name="coaches">Coaches</string>
+	<string name="invalidNotation">Invalid notation</string>
+	<string name="invalidSfen">Invalid SFEN</string>
+	<string name="error.minLength">Minimum length is %s</string>
+	<string name="error.maxLength">Maximum length is %s</string>
+	<string name="error.min">Must be greater or equal to %s</string>
+	<string name="error.max">Must be less or equal to %s</string>
+	<string name="error.unknown">Error</string>
+	<string name="custom">Custom</string>
+	<string name="notifications">Notifications</string>
+	<string name="challenges">Challenges</string>
+	<string name="perfRatingX">Rating: %s</string>
+	<plurals name="nbSecondsToPlayTheFirstMove">
+		<item quantity="one">%s second to play the first move</item>
+		<item quantity="other">%s seconds to play the first move</item>
+	</plurals>
+	<string name="practiceWithComputer">Practice with computer</string>
+	<string name="anotherWasX">Another was %s</string>
+	<string name="bestWasX">Best was %s</string>
+	<string name="youBrowsedAway">You browsed away</string>
+	<string name="resumePractice">Resume practice</string>
+	<string name="theGameIsADraw">The game is a draw.</string>
+	<string name="computerThinking">Computer thinking ...</string>
+	<string name="seeBestMove">See best move</string>
+	<string name="hideBestMove">Hide best move</string>
+	<string name="getAHint">Get a hint</string>
+	<string name="evaluatingYourMove">Evaluating your move ...</string>
+	<string name="xWinsGame" comment="%s - sente(black)/gote(white)">%s wins</string>
+	<string name="learnFromYourMistakes">Learn from your mistakes</string>
+	<string name="learnFromThisMistake">Learn from this mistake</string>
+	<string name="skipThisMove">Skip this move</string>
+	<string name="next">Next</string>
+	<string name="prev">Previous</string>
+	<string name="xWasPlayed">%s was played</string>
+	<string name="findBetterMoveForX" comment="%s - sente(black)/gote(white)">Find a better move for %s</string>
+	<string name="resumeLearning">Resume learning</string>
+	<string name="youCanDoBetter">You can do better</string>
+	<string name="tryAnotherMoveForX" comment="%s - sente(black)/gote(white)">Try another move for %s</string>
+	<string name="solution">Solution</string>
+	<string name="waitingForAnalysis">Waiting for analysis</string>
+	<string name="noMistakesFoundForX" comment="%s - sente(black)/gote(white)">No mistakes found for %s</string>
+	<string name="doneReviewingXMistakes" comment="%s - sente(black)/gote(white)">Done reviewing %s mistakes</string>
+	<string name="doItAgain">Do it again</string>
+	<string name="reviewXMistakes" comment="%s - sente(black)/gote(white)">Review %s mistakes</string>
+	<string name="advantage">Advantage</string>
+	<plurals name="nbSeconds">
+		<item quantity="one">%s second</item>
+		<item quantity="other">%s seconds</item>
+	</plurals>
+	<plurals name="nbMinutes">
+		<item quantity="one">%s minute</item>
+		<item quantity="other">%s minutes</item>
+	</plurals>
+	<string name="opening">Opening</string>
+	<string name="middlegame">Middlegame</string>
+	<string name="endgame">Endgame</string>
+	<string name="registerToSendChallenges">Magrehistro upang magpadala ng mga hamon.</string>
+	<string name="youCannotChallengeX">You cannot challenge %s.</string>
+	<string name="xDoesNotAcceptChallenges">%s does not accept challenges.</string>
+	<string name="yourXRatingIsTooFarFromY">Your %1$s rating is too far from %2$s.</string>
+	<string name="cannotChallengeDueToProvisionalXRating">Cannot challenge due to provisional %s rating.</string>
+	<string name="xOnlyAcceptsChallengesFromFriends">%s only accepts challenges from friends.</string>
+	<string name="conditionalPremoves">Conditional premoves</string>
+	<string name="addCurrentVariation">Add current variation</string>
+	<string name="playVariationToCreateConditionalPremoves">Play a variation to create conditional premoves</string>
+	<string name="noConditionalPremoves">No conditional premoves</string>
+	<string name="playX">Play %s</string>
+	<plurals name="andSaveNbPremoveLines">
+		<item quantity="one">and save %s premove line</item>
+		<item quantity="other">and save %s premove lines</item>
+	</plurals>
+	<string name="sorry">Sorry :(</string>
+	<string name="weHadToTimeYouOutForAWhile">We had to time you out for a while.</string>
+	<string name="timeoutExpires">The timeout expires %s.</string>
+	<string name="why">Why?</string>
+	<string name="pleasantShogiExperience">We aim to provide a pleasant shogi experience for everyone.</string>
+	<string name="goodPractice">To that effect, we must ensure that all players follow good practice.</string>
+	<string name="potentialProblem">When a potential problem is detected, we display this message.</string>
+	<string name="howToAvoidThis">How to avoid this?</string>
+	<string name="playEveryGame">Play every game you start.</string>
+	<string name="tryToWin">Try to win (or at least draw) every game you play.</string>
+	<string name="resignLostGames">Resign lost games (don\'t let the clock run down).</string>
+	<string name="temporaryInconvenience">We apologise for the temporary inconvenience,</string>
+	<string name="wishYouGreatGames">and wish you great games on lishogi.org.</string>
+	<string name="thankYouForReading">Thank you for reading!</string>
+	<string name="lifetimeScore">Lifetime score</string>
+	<string name="currentMatchScore">Current match score</string>
+	<string name="agreementAssistance">I agree that I will at no time receive assistance during my games (from a shogi computer, book, database or another person).</string>
+	<string name="agreementNice">I agree that I will always be respectful to other players.</string>
+	<string name="agreementAccount">I agree that I will not create multiple accounts.</string>
+	<string name="agreementPolicy">I agree that I will follow all Lishogi policies.</string>
+	<string name="agreeWithX">I agree with: %s</string>
+	<string name="searchOrStartNewDiscussion">Search or start new conversation</string>
+	<string name="edit">Edit</string>
+	<string name="ultrabullet" comment="Translate only if it sounds good in your language, otherwise we can just keep the english name">UltraBullet</string>
+	<string name="bullet" comment="Translate only if it sounds good in your language, otherwise we can just keep the english name">Bullet</string>
+	<string name="blitz" comment="Translate only if it sounds good in your language, otherwise we can just keep the english name">Blitz</string>
+	<string name="veryFastShogi">Very fast shogi</string>
+	<string name="fastShogi">Fast shogi</string>
+	<string name="rapid">Rapid</string>
+	<string name="classical">Classical</string>
+	<string name="ultraBulletDesc">Insanely fast games: less than 1 minute</string>
+	<string name="bulletDesc">Very fast games: less than 5 minutes</string>
+	<string name="blitzDesc">Fast games: 5 to 10 minutes</string>
+	<string name="rapidDesc">Rapid games: 10 to 25 minutes</string>
+	<string name="classicalDesc">Classical games: at least 25 minutes</string>
+	<string name="correspondenceDesc">Correspondence games: one or several days per move</string>
+	<string name="puzzleDesc">Shogi tactics trainer</string>
+	<string name="important">Important</string>
+	<string name="yourQuestionMayHaveBeenAnswered">Your question may already have an answer %1$s</string>
+	<string name="inTheFAQ">in the F.A.Q.</string>
+	<string name="toReportSomeoneForCheatingOrBadBehavior">To report a user for cheating or bad behaviour, %1$s</string>
+	<string name="useTheReportForm">use the report form</string>
+	<string name="toRequestSupport">To request support, %1$s</string>
+	<string name="tryTheContactPage">try the contact page</string>
+	<string name="thisTopicIsArchived">This topic has been archived and can no longer be replied to.</string>
+	<string name="joinTheTeamXToPost">Join the %1$s, to post in this forum</string>
+	<string name="teamNamedX">%1$s team</string>
+	<string name="youCannotPostYetPlaySomeGames">You can\'t post in the forums yet. Play some games!</string>
+	<string name="subscribe">Subscribe</string>
+	<string name="unsubscribe">Unsubscribe</string>
+	<string name="notationSystem">Notation</string>
+	<string name="invadingPieces" comment="Related to impasse (https://lishogi.org/explanation/impasse)">Invading pieces</string>
+	<string name="enteringKing" comment="Related to impasse (https://lishogi.org/explanation/impasse)">Entering king</string>
+	<string name="totalImpasseValue" comment="Related to impasse (https://lishogi.org/explanation/impasse)">Total value</string>
+	<string name="postGameStudy">Post-game study</string>
+	<string name="postGameStudies">Post-game studies</string>
+	<string name="postGameStudyExplanation">Post-game studies are listed in their own category and allow directly offering rematch or seeking a new game.</string>
+	<string name="postGameStudiesOfGame">Post-game studies of this game</string>
+	<string name="studyWithOpponent">Study with opponent</string>
+	<string name="studyOfPlayers">Study of players</string>
+	<string name="studyWith">Study with:</string>
+	<string name="optional" comment="Used in forms to indicate the field is optional">Optional</string>
+	<string name="standardStudy">Standard study</string>
+	<string name="welcomeToX">Welcome to %s!</string>
+	<string name="whatNow">What now?</string>
+	<string name="hereAreSuggestions">Here are a few suggestions:</string>
+	<string name="hangOn" comment="Meaning: wait!">Hang on!</string>
+	<string name="gameInProgressWithX">You have a game in progress with %s.</string>
+	<string name="or" comment="links alternatives: Do X or do Y">or</string>
+	<string name="gameInProgressDescription">You can\'t start a new game until this one is finished.</string>
+	<string name="challengeDeclined">Challenge declined</string>
+	<string name="challengeAccepted">Challenge accepted</string>
+	<string name="challengeCanceled">Challenge canceled</string>
+	<string name="challengeCorrespondenceDescription">Correspondence challenges stay active, even when you leave this page.</string>
+	<string name="openChallenge" comment="A challenge that any 2 players can join">Open challenge</string>
+	<string name="challengeDescription">Join the challenge or watch the game</string>
+	<string name="challengeFromX" comment="From username">Challenge from %s</string>
+	<string name="xChallengesY" comment="PlayerA challenges PlayerB">%1$s challenges %2$s</string>
+	<string name="pressXtoFocus" comment="Focus meaning to have a text box with blinking cursor. Example: Press Enter to focus">Press %s to focus</string>
+	<string name="pressXtoSubmit" comment="Example: Press Enter to submit">Press %s to submit</string>
+	<string name="clickGame">Click to replay, analyse, and discuss the game!</string>
+	<string name="analyse" comment="Verb; After clicking on button saying this, we expect to analyse the position">Analyse</string>
+	<string name="back" comment="As in: go back">Back</string>
+	<string name="preview">Preview</string>
+	<string name="variantNotSupported" comment="Used in engine evaluation for variants like chushogi, annanshogi, etc.">Variant not supported</string>
+	<string name="readyToPlay" comment="Used as a help on a game that can be immediately started without waiting (ai games for example, or timecontrol where another player is already waiting)">Ready to play</string>
+	<string name="generalShogiDiscussionForum" comment="Forum category title">General Shogi Discussion</string>
+	<string name="gameAnalysisForum" comment="Forum category title">Game Analysis</string>
+	<string name="lishogiFeedbackForum" comment="Forum category title">Lishogi Feedback</string>
+	<string name="offTopicDiscussionForum" comment="Forum category title">Off-Topic Discussion</string>
+	<string name="teamXForum" comment="Forum category title">Forum of the team %s</string>
+	<string name="kickPlayer">Kick player</string>
+	<string name="managePlayers" comment="Manage players in tournaments - for tournament organizers">Manage players</string>
+	<string name="notReversible" comment="Attached to action (deleting study for example) that cannot be reversed">Not reversible</string>
+	<string name="shareMainlineUrl" comment="Mainline means moves without variations (branches)">Share mainline URL</string>
+	<string name="tourCreated" comment="title - tournaments created by user">Created</string>
+	<string name="tourRecent">Recently played</string>
+	<string name="tourFormat" comment="Tournament format - arena, round-robin, organized...">Format</string>
+	<string name="tourUpcoming" comment="Upcoming tournaments">Upcoming</string>
+	<string name="bestResults" comment="Best tournament/simul results achieved">Best results</string>
+	<string name="stats" comment="Game, tournament or simul stats">Stats</string>
+	<string name="dateStartedNewest">Date started (newest)</string>
+	<string name="timeAlmostUp" comment="Notification for correspondence games">Time is almost up!</string>
+	<string name="gameAgainstX" comment="Your game against playerX">Game vs %s</string>
+	<string name="pageReload" comment="Confirmation warning">Page needs to be reloaded</string>
+	<plurals name="nbCandidatePlayers" comment="Used in simuls - players request to join, host can accept them">
+		<item quantity="one">%s candidate player</item>
+		<item quantity="other">%s candidate players</item>
+	</plurals>
+	<plurals name="nbAcceptedPlayers" comment="Used in simuls - players request to join, host can accept them">
+		<item quantity="one">%s accepted player</item>
+		<item quantity="other">%s accepted players</item>
+	</plurals>
+	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
+	<string name="acceptRandomCandidate">Accept random candidate</string>
+	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
+	<string name="hakoiriMusumeExplanation" comment="Mini game on 404 pages">Help the king escape through the bottom opening of the board by sliding the pieces.</string>
+	<string name="startDate">Start date</string>
+	<string name="endDate">End date</string>
+	<string name="xJoinedTheGame">%s joined the game</string>
+	<string name="connectingToTheGame">Connecting to the game</string>
+	<string name="bestMoveWasX">Best move was %s</string>
+	<string name="mateCreatedDescription">Checkmate is now unavoidable</string>
+	<string name="mateDelayedDescription" comment="Sequence of moves">Not the best checkmate sequence</string>
+	<string name="mateLostDescription" comment="Sequence of moves">Lost forced checkmate sequence</string>
+	<string name="dotSymbol" comment="If your language uses different symbol (jp: 。), sentence ender.">.</string>
+	<string name="colonSymbol" comment="If your language uses different symbol (jp: ：), example is 'Username: test'">:</string>
+	<string name="tournamentCandidates">Tournament candidates</string>
+	<string name="kickedAndDeniedPlayers">Kicked and denied players</string>
+	<string name="noPlayersJoinedYet">No players joined yet</string>
+	<string name="tourClosed" comment="Tournament cannot be joined anymore, joining was closed">Closed</string>
+	<string name="proMode" comment="Mode where making illegal move loses the game">Professional mode</string>
+	<string name="proModeDescription" comment="Mode where making illegal move loses the game">Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed</string>
+	<string name="icon">Icon</string>
+	<string name="online">Online</string>
+	<string name="offline">Offline</string>
+	<string name="ranks" comment="Ranks like 1-kyu etc.">Ranks</string>
+	<string name="youRankedUp" comment="Shown when going for example from 2-kyu to 1-kyu">You ranked up!</string>
+	<string name="ranksAfterStable" comment="Ranks like 1-kyu etc.">Ranks are awarded only after stable rating is reached.</string>
+	<string name="leavingLobbyAlert">Leaving this page removes your real time game requests.</string>
+	<string name="oneUrlPerLine">One URL per line.</string>
+	<string name="translate" comment="Button text used to translate forum posts for example">Translate</string>
+	<string name="newPlayerIntro">Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.</string>
+	<string name="newPlayerRegisterCta">Create an account to unlock all features</string>
+	<string name="newPlayerPreferences">Customize the look and feel of the site - piece sets, boards, notation, sounds and more.</string>
+	<string name="newPlayerLearn">Learn how each piece moves, understand the basic rules, and practice with guided lessons.</string>
+	<string name="newPlayerPlayPeople">Play rated or casual games against other players, or challenge your friends.</string>
+	<string name="newPlayerPlayAi">Practice against the computer and choose a difficulty that matches your level.</string>
+	<string name="newPlayerTournaments">Play in shogi tournaments against other players or organize your own tournaments.</string>
+	<string name="newPlayerPuzzles">Improve your skills by solving shogi puzzles.</string>
+	<string name="newPlayerStudies">Studies and lessons created by the community - or create and share your own.</string>
+	<string name="allLanguages" comment="Name for 'Show all languages' option">All languages</string>
+	<string name="begForDonations">Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.</string>
+	<string name="chooseFileOrDrag" comment="Instructions for uploading an image">Choose a file or drag it here</string>
+	<string name="profilePicture" comment="For streamers and coaches">Picture</string>
+	<string name="documentation" comment="Shown in top menu as a link">Documentation</string>
 </resources>

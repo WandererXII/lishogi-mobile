@@ -1,220 +1,239 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="learnChess">Matuto ng chess</string>
-  <string name="byPlaying">sa paglalaro!</string>
-  <string name="menu">Menu</string>
-  <string name="progressX">Pag-unlad: %s</string>
-  <string name="resetMyProgress">Ibalik ang aking pag-unlad</string>
-  <string name="youWillLoseAllYourProgress">Mawawala ang lahat ng iyong pag-unlad!</string>
-  <string name="play">maglaro!</string>
-  <string name="chessPieces">Mga piraso ng chess</string>
-  <string name="theRook">Ang rook</string>
-  <string name="itMovesInStraightLines">Ito ay gumagalaw sa tuwid na mga linya</string>
-  <string name="rookIntro">Ang rook ay makapngyarihang piraso. Handa ka na bang utosan ito?</string>
-  <string name="rookGoal">Pindutin sa rook
-para dalhin ito sa bituin!</string>
-  <string name="grabAllTheStars">Kunin lahat ng bituin!</string>
-  <string name="theFewerMoves">Mas maliit na galaw, 
-mas maraming puntos ang mapapanalonan!</string>
-  <string name="useTwoRooks">Gamitin ang dalawang rook
-para padaliin ang mga bagay!</string>
-  <string name="rookComplete">Binabati kita! Ikaw ay matagumpay na nasanay sa rook.</string>
-  <string name="theBishop">Ang bishop</string>
-  <string name="itMovesDiagonally">Ito ay gumagalaw ng pahalang</string>
-  <string name="bishopIntro">Sunod tayo ay matuto kung paano pagalawin ang bishop!</string>
-  <string name="youNeedBothBishops">Isang maliwanag-kwadradong bishop,
-isang maitim-kwadradong bishop,
-Pareho mong kailangan!</string>
-  <string name="bishopComplete">Binabati kita! Pwede mong utosan ang bishop.</string>
-  <string name="theQueen">Ang reyna</string>
-  <string name="queenCombinesRookAndBishop">Reyna = rook + bishop</string>
-  <string name="queenIntro">Ang pinakamakapangyarihan na piraso ng chess ay pumasok. Ang kamahalang reyna!</string>
-  <string name="queenComplete">Binabati kita! Ang mga reyna ay walang mga sekreto para sayo.</string>
-  <string name="theKing">Ang hari</string>
-  <string name="theMostImportantPiece">Ang pinakaimportanteng piraso</string>
-  <string name="kingIntro">Ikaw ang hari. Kapag ikaw ay natumba sa laban, talo na ang laro.</string>
-  <string name="theKingIsSlow">Ang hari ay mabagal.</string>
-  <string name="lastOne">Huling isa!</string>
-  <string name="kingComplete">Pwede mo nang utosan ang taga-utos!</string>
-  <string name="theKnight">Ang kabayo</string>
-  <string name="itMovesInAnLShape">Ito ay gumagalaw gaya ng hugis ng L</string>
-  <string name="knightIntro">Ito ang hamon para sa iyo. Ang kabayo ay... isang nakakalitong piraso.</string>
-  <string name="knightsHaveAFancyWay">Ang kabayo ay may kakaibang paraan ng pagtalon!</string>
-  <string name="knightsCanJumpOverObstacles">Ang mg kabayo ay pwedeng tumalon sa mga hadlang!
-Tumakas at mawala ang mga bituin!</string>
-  <string name="knightComplete">Binabati kita! Ikaw ay dalubhasa na sa kabayo.</string>
-  <string name="thePawn">Ang pawn</string>
-  <string name="itMovesForwardOnly">Ito ay gumagalaw ng pasulong lamang</string>
-  <string name="pawnIntro">Ang mga pawn ay mahina, pero sila puno ng potensyal.</string>
-  <string name="pawnsMoveOneSquareOnly">Ang mga pawn ay gagalaw lang ng isang kwadrado lamang. Pero pag sila ay umabot sa kabilang panig ng board ay nagiging malakaw sila!</string>
-  <string name="mostOfTheTimePromotingToAQueenIsBest">Sa lahat ng pagkakataon, ang pagpili ng reyna ang pinakamabuti. Pero minsan ang kabayo ay magagamit rin!</string>
-  <string name="pawnsMoveForward">Ang mga pawn ay gumagalaw pasulong,
-kumakain ng pahalaang!</string>
-  <string name="captureThenPromote">Dakpin, pagkatapos palitan nga mas malakas!</string>
-  <string name="useAllThePawns">Gamiti lahat ng mg pawn!
-Hindi na kailangan na palitan ng malakas.</string>
-  <string name="aPawnOnTheSecondRank">Ang pawn na nasa ikalawang antas ay pwede ng gumalaw ng dalawang kwadrado!</string>
-  <string name="grabAllTheStarsNoNeedToPromote">Kunin lahat ng mga bituin!
-Hindibna kailangan pa mapromote.</string>
-  <string name="pawnComplete">Binabati kita! Ang mga pawn ay walang mga sekreto para sayo.</string>
-  <string name="pawnPromotion">Pagpromote sa pawn</string>
-  <string name="yourPawnReachedTheEndOfTheBoard">Ang iyong pawn ay umabot na sa hangganan ng board!</string>
-  <string name="itNowPromotesToAStrongerPiece">Ito ay pwede ng palitan ng mas malakas na piraso.</string>
-  <string name="selectThePieceYouWant">Pumili ng pirasong gusto mo!</string>
-  <string name="fundamentals">Mga pangunahin</string>
-  <string name="capture">Dakpin</string>
-  <string name="takeTheEnemyPieces">Kunin ang mga piraso ng kalaban</string>
-  <string name="captureIntro">Kilalanin ang mga piraso na hindi nadepensahan ng kalaban, at dakpin sila!</string>
-  <string name="takeTheBlackPieces">Kunin ang itim na mga piraso!</string>
-  <string name="takeTheBlackPiecesAndDontLoseYours">Kunin ang ito na mga piraso!
-At mong iwala ang sayo.</string>
-  <string name="captureComplete">Binabati kita! Alam mo ngayon kung paano labanan ang mga piraso sa chess!</string>
-  <string name="protection">Proteksyon</string>
-  <string name="keepYourPiecesSafe">Panatilihing ligtas ang iyong mga piraso</string>
-  <string name="protectionIntro">Kilalanin ang mga piraso na umaatake sa iyo, at depensahan sila!</string>
-  <string name="protectionComplete">Binabati kita! Ang piraso na hindi nawala sayo ay ang piraso na mapapanalonan mo!</string>
-  <string name="escape">Ikaw ay inaatake!
-Takasan ang banta!</string>
-  <string name="noEscape">Hindi na makakatakas,
-pero pwedeng kang dumepensa!</string>
-  <string name="dontLetThemTakeAnyUndefendedPiece">Huwag ming hayaan na kunin nila ang kahit anong hindi nadepensahan na piraso!</string>
-  <string name="combat">Pakikipaglaban</string>
-  <string name="captureAndDefendPieces">Dakpin at depensahan ang mga piraso</string>
-  <string name="combatIntro">Ang mahusay na mandirigma ay alam kung paano lumaban at magdepensa!</string>
-  <string name="combatComplete">Binabati kita! Marunong ka ng labanan ang mga piraso sa chess!</string>
-  <string name="checkInOne">Nacheck sa isa</string>
-  <string name="attackTheOpponentsKing">Umatake sa kalabang hari</string>
-  <string name="checkInOneIntro">Upang macheck ang iyong kalaban, atakihin ang hari nila. Dapat nilang depensahan ito!</string>
-  <string name="checkInOneGoal">Hangarin ang hari ng kalaban sa isang galaw!</string>
-  <string name="checkInOneComplete">Binabati kita! Nacheck mo ang iyong kalaban, pagpilit sa kanila na depensahan ang kanilang hari!</string>
-  <string name="outOfCheck">Hindi na check</string>
-  <string name="defendYourKing">Depensahan ang iyong hari</string>
-  <string name="outOfCheckIntro">Ikaw ay na check! Kailangan nating tumakas o harangan ang atake.</string>
-  <string name="escapeWithTheKing">Tumakas kasama ang hari!</string>
-  <string name="theKingCannotEscapeButBlock">Ang hari ay hindi makakatakas,
+	<string name="learnShogi">Matuto maglaro ng shogi</string>
+	<string name="byPlaying">sa paglalaro!</string>
+	<string name="menu">Menu</string>
+	<string name="progressX">Progreso %s</string>
+	<string name="resetMyProgress">I-reset ang pagtutuloy</string>
+	<string name="youWillLoseAllYourProgress">Mawawala ang lahat ng iyong pagtutuloy!</string>
+	<string name="play">laro!</string>
+	<string name="shogiPieces">Piyesa ng Shogi</string>
+	<string name="theIntroduction">Introduction</string>
+	<string name="introBasics">Let\'s learn some basics.</string>
+	<string name="introIntro">Your journey begins here.</string>
+	<string name="clickHereAfterYouveChosen">Click here or make a move after you\'ve chosen the piece design you like.</string>
+	<string name="tellYourPiecesApart">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
+	<string name="howToSelectPieceSet">How to select your piece set?</string>
+	<string name="choosePieceDesign">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.
+To do that click on the cog wheel or your username (top right corner) and then click on \'piece set\'.</string>
+	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
+	<string name="promotionZone">When some of your pieces reach or leave the first three ranks in your opponent\'s territory you can choose to promote your piece and make it stronger.</string>
+	<string name="senteGoesFirst">In shogi the player who goes first is called sente and the player who goes second is called gote. Sente is sometimes represented by black color and gote by white. Make any move as sente to continue.</string>
+	<string name="introComplete">You now know some basics, but this part of tutorial is still under construction. For now learn how individual pieces move.</string>
+	<string name="introCompleteTwo">You now know some basics! Now learn how individual pieces move.</string>
+	<string name="theRook">Ang rook</string>
+	<string name="itMovesInStraightLines">Ito ay gumagalaw sa mga diretsong mga linya</string>
+	<string name="rookIntro">Ang rook ay makapngyarihang piraso. Handa ka na bang gamitin ito?</string>
+	<string name="rookGoal">Pindutin ang rook para ipunta ito sa bituin!</string>
+	<string name="grabAllTheStarsRemember">Grab all the stars! Remember, look outside of the board.</string>
+	<string name="rookPromotion">The rook promotes to the powerful dragon. Don\'t forget that you can also promote your piece when you leave the promotion zone.</string>
+	<string name="rookSummary">The rook can go up, down, left or right as much as it wants.</string>
+	<string name="dragonSummary">It can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
+	<string name="dragonSummaryTwo">The dragon can move just like the unpromoted rook, but also one square in any diagonal direction, making it much stronger.</string>
+	<string name="grabAllTheStars">Kunin lahat ng bituin!</string>
+	<string name="theFewerMoves">The fewer moves you make, the more points you win!</string>
+	<string name="rookComplete">Congratulations! You have successfully mastered the rook.</string>
+	<string name="theBishop">Ang bishop</string>
+	<string name="itMovesDiagonally">Ito ay gumagalaw ng pahalang</string>
+	<string name="bishopIntro">Next we will learn how to manoeuvre a bishop!</string>
+	<string name="ehThereIsNoPiece">Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.</string>
+	<string name="bishopPromotion">Promoting your bishop will make it stronger, it will turn into a piece called \"the horse\".</string>
+	<string name="bishopSummary">The bishop moves in any diagonal direction.</string>
+	<string name="horseSummary">The promoted bishop moves also diagonally, but it can also go one square up, down, left or right as well.</string>
+	<string name="bishopComplete">Congratulations! You can command a bishop.</string>
+	<string name="theKing">Ang king</string>
+	<string name="theMostImportantPiece">Ang pinakaimportanteng piyesa</string>
+	<string name="kingIntro">Ikaw ang king. Kapag ikaw ay natumba sa laban, talo na ang laro.</string>
+	<string name="theKingIsSlow">Ang king ay medyo mabagal.</string>
+	<string name="kingSummary">King can move in any direction, but only by one sqaure.</string>
+	<string name="kingComplete">Pwede mo nang utusan ang taga-utos!</string>
+	<string name="theKnight">Ang knight</string>
+	<string name="itMovesInAnLShape">Gumagalaw siya pahugis L, ngunit PAHARAP lamang!</string>
+	<string name="knightIntro">Ito ang hamon para sa iyo. Ang kabayo ay... isang nakakalitong piraso.</string>
+	<string name="knightsHaveAFancyWay">Ang kabayo ay may kakaibang paraan ng pagtalon!</string>
+	<string name="knightsCanJumpOverObstacles">Knights can jump over obstacles!</string>
+	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
+	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
+	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
+	<string name="knightComplete">Binabati kita! Ikaw ay dalubhasa na sa knight</string>
+	<string name="thePawn">Ang pawn</string>
+	<string name="itMovesForwardOnly">March forward!</string>
+	<string name="pawnIntro">Ang mga pawn ay mahina, pero sila puno ng potensyal.</string>
+	<string name="pawnsMoveOneSquareOnly">Pawns can move to the square directly in front of them, they capture the same way.</string>
+	<string name="pawnPromotion">The pawn can also be promoted, the moves are once again the same as the gold general.</string>
+	<string name="pawnComplete">Congratulations! Pawns have no secrets for you.</string>
+	<string name="pawnSummary">The pawn is a rather straightforward piece to understand.</string>
+	<string name="tokinSummary">You should already be familiar with this pattern by now.</string>
+	<string name="theLance">The lance</string>
+	<string name="itMovesStraightForward">It can go only forward.</string>
+	<string name="lanceIntro">Gamitin ito nang mabuti.</string>
+	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
+	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
+	<string name="lanceSummary">Moves forward, this is really easy.</string>
+	<string name="planceSummary">It\'s the same as the gold general.</string>
+	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
+	<string name="lanceComplete">Napakahusay!</string>
+	<string name="theGold">The gold general</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack">The gold general moves in any direction EXCEPT diagonally back.</string>
+	<string name="goldIntro">The gold general movements might be a bit harder to remember at first, but you can surely do it.</string>
+	<string name="goldDoesntPromote">The gold general together with the king is the only piece you CAN\'T promote.</string>
+	<string name="goldSummary">Try to remember these moves, many pieces move the same after they are promoted.</string>
+	<string name="goldComplete">Congratulations! You got this.</string>
+	<string name="theSilver">The silver general</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack">The silver general moves either forward or diagonally back.</string>
+	<string name="silverIntro">Another piece with unusual movements, but this is the last one. Promise!</string>
+	<string name="silverPromotion">When you promote the silver general his movements are the same as the gold general.</string>
+	<string name="silverSummary">You will surely remember these moves with some practice.</string>
+	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
+	<string name="silverComplete">Congratulations! You are on a roll.</string>
+	<string name="promotion">This piece can be promoted.</string>
+	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
+	<string name="itNowPromotesToAStrongerPiece">It can now be promoted to a stronger piece.</string>
+	<string name="selectThePieceYouWant">Select the piece you want!</string>
+	<string name="fundamentals">Fundamentals</string>
+	<string name="capture">Capture</string>
+	<string name="takeTheEnemyPieces">Take the enemy pieces</string>
+	<string name="captureIntro">Alamin ang mga piyesa na hindi nadepensahan ng kalaban, at dakpin sila!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours">Take the enemy pieces!
+And don\'t lose yours.</string>
+	<string name="captureComplete">Binabati kita! Marunong ka na lumaban gamit ng mga piyesa sa shogi!</string>
+	<string name="pieceDrops">Piece drops</string>
+	<string name="reuseCapturedPieces">Reuse captured pieces!</string>
+	<string name="dropIntro">Once again, capture all the opponent\'s pieces, without losing yours!</string>
+	<string name="capturedPiecesCanBeDropped">Captured pieces can be dropped back on the board on your turn!</string>
+	<string name="dropLimitations">You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.
+Take the enemy pieces!</string>
+	<string name="youCannotHaveTwoUnpromotedPawns">You cannot have two unpromoted pawns in the same file.</string>
+	<string name="protection">Proteksyon</string>
+	<string name="keepYourPiecesSafe">Panatilihing ligtas ang iyong mga piyesa</string>
+	<string name="protectionIntro">Alamin ang mga piyesa na umaatake sa iyo, at depensahan sila!</string>
+	<string name="protectionComplete">Binabati kita! Ang piyesa na hindi nawala sayo ay ang piyesa na napanalunan mo!</string>
+	<string name="escape">You\'re under attack!
+Escape the threat!</string>
+	<string name="noEscape">There is no escape,
+but you can defend!</string>
+	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
+	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece">Don\'t let them take
+any undefended piece!</string>
+	<string name="combat">Combat</string>
+	<string name="captureAndDefendPieces">Capture and defend pieces</string>
+	<string name="combatIntro">A good warrior knows both attack and defence!</string>
+	<string name="combatComplete">Congratulations! You know how to fight with shogi pieces!</string>
+	<string name="checkInOne">Check in one</string>
+	<string name="attackTheOpponentsKing">Attack the opponent\'s king</string>
+	<string name="checkInOneIntro">Upang macheck ang iyong kalaban, atakihin ang hari nila. Dapat nilang depensahan ito!</string>
+	<string name="checkInOneGoal">Aim at the opponent\'s king
+in one move!</string>
+	<string name="checkInOneComplete">Binabati kita! Na-check mo ang iyong kalaban, pagpilit sa kanila na depensahan ang kanilang hari!</string>
+	<string name="outOfCheck">Wala sa check</string>
+	<string name="defendYourKing">Depensahan ang iyong hari</string>
+	<string name="outOfCheckIntro">Ikaw ay nasa check! Kailangan nating tumakas o harangan ang atake.</string>
+	<string name="ifYourKingIsAttacked">If your king is attacked, you must deal with the attack.</string>
+	<string name="escapeWithTheKing">Itakas ang hari!</string>
+	<string name="theKingCannotEscapeButBlock">Ang hari ay hindi makakatakas,
 pero pwede mong harangan ang atake!</string>
-  <string name="youCanGetOutOfCheckByTaking">Pwede kang makawala sa pagkacheck sa pamamagitan ng pag-atake sa umatakeng piraso.</string>
-  <string name="thisKnightIsCheckingThroughYourDefenses">Ang kabayong ito ay sumusuri sa iyong depensa!</string>
-  <string name="escapeOrBlock">Itakas ang hari o harangan ang atake!</string>
-  <string name="outOfCheckComplete">Binabati kita! Ang iyong hari ay hindi kailanman makukuha, siguraduhin na ikaw ay makakadepensa sa check!</string>
-  <string name="mateInOne">Mag-abot sa isa</string>
-  <string name="defeatTheOpponentsKing">Talunin ang kalabang hari</string>
-  <string name="mateInOneIntro">Ikaw ay panalo kapag ang iyong kalaban ay hindi na makadepensa sa isang check.</string>
-  <string name="attackYourOpponentsKing">Atakihin ang kalabang hari sa paaran na hindi madedepensahan!</string>
-  <string name="mateInOneComplete">Binabati kita! Ito ang paraan kung paano manalo sa laro ng chess!</string>
-  <string name="intermediate">Medyo marunong</string>
-  <string name="boardSetup">Ayos ng Board</string>
-  <string name="howTheGameStarts">Paano magsimula ang laro</string>
-  <string name="boardSetupIntro">Ang dalawang hukbo ay maghaharap, maghanda para sa laban.</string>
-  <string name="thisIsTheInitialPosition">Ang simulang posisyon
-sa bawat laro ng chess!
-Gumaw ng galaw para magpatuloy.</string>
-  <string name="firstPlaceTheRooks">Una na ilagay ang rook!
-Silay papunta sa mga gilid.</string>
-  <string name="thenPlaceTheKnights">At pagkatapos amg mga kabayo!
-Sila ay sunod sa mga rook.</string>
-  <string name="placeTheBishops">Ilagay ang mga bishop!
-Sila ay sunod sa mga kabayo.</string>
-  <string name="placeTheQueen">Ilagay ang reyna!
-Ilagay kung anong kulay nya.</string>
-  <string name="placeTheKing">Ilagay ang hari!
-Sunod ng kanyang reyna.</string>
-  <string name="pawnsFormTheFrontLine">Ang pawn ay nasa unahan na linya.
-Gumawa ng kahit anong galaw para magpatuloy.</string>
-  <string name="boardSetupComplete">Binabati kita! Marunong ka ng mag-ayos ng chess board.</string>
-  <string name="castling">Pag-enrock</string>
-  <string name="enPassant">En passant</string>
-  <string name="theSpecialKingMove">Ang espesyal na galaw ng hari</string>
-  <string name="castlingIntro">Iligtas ang hari, at ilabas ang rook upang umatake!</string>
-  <string name="castleKingSide">Galawin ang iyong hari ng upang depensahan ang panig ng hari!</string>
-  <string name="castleQueenSide">Galawin ang inyong hari ng dalawang kwadrado upang protektahan ang panig ng reyna!</string>
-  <string name="theKnightIsInTheWay">Ang kabayo ay nasa daanan!
-Galawin ito, at protektahan ang panig ng hari.</string>
-  <string name="castleKingSideMovePiecesFirst">Protektahan ang panig ng hari!
-Kailangan mong muna maglabas ng mga piraso.</string>
-  <string name="castleQueenSideMovePiecesFirst">Protektahan ang panig ng reyna!
-Kailangan mo muna maglabas ng mga piraso.</string>
-  <string name="youCannotCastleIfMoved">Hindi ka makakapag-enrock kapag ang rook at hari ay nagalaw muna.</string>
-  <string name="youCannotCastleIfAttacked">Hindi ka makakpag-enrook kapag ang hari ay inatake na. Harangan ang pag-atake at mag-enrook!</string>
-  <string name="findAWayToCastleKingSide">Humanap ng paraan para maka-enrook sa panig ng hari!</string>
-  <string name="findAWayToCastleQueenSide">Humanap ng paraan para maka-enrook sa panig ng reyna!</string>
-  <string name="castlingComplete">Binabati kita! Ikaw ay palaging nag-enrook sa isang laro.</string>
-  <string name="theSpecialPawnMove">Ang espesyal na galaw ng pawn</string>
-  <string name="enPassantIntro">Kapag ang pawn nga iyong kalaban ay gumalaw ng dalawang kwadrado, pwede mo itong kunin gaya ng ito ay gumalaw ng isang kwadrado.</string>
-  <string name="blackJustMovedThePawnByTwoSquares">Ang itim na pawn ay gumalaw paibaba na dalawang kwadrado!
-Kunin ito bilang galw ng pagkain sa pawn.</string>
-  <string name="enPassantOnlyWorksImmediately">Ang pagdakip sa pawn ay gumagana lamang pagkatapos ang isang pawn ay gumalaw.</string>
-  <string name="enPassantOnlyWorksOnFifthRank">Ang pagdakip sa pawn ay gumagana lamang kung ang iyong pawn ay nasa ika-5 antas.</string>
-  <string name="takeAllThePawnsEnPassant">Kunin ang lahat ng pawn na dakpin ang unang pawn na gagalaw!</string>
-  <string name="enPassantComplete">Binabati kita! Pwede muna ngayong kunin ang pagdakip sa unang gagalaw na pawn.</string>
-  <string name="stalemate">Tabla</string>
-  <string name="theGameIsADraw">Ang laro ay tabla</string>
-  <string name="stalemateIntro">Kapag ang isang manlalaro ay hindi nacheck at wala ng maigagalaw, ito ay tabla. Ang laro ay tabla, walang nanalo, walang natalo.</string>
-  <string name="stalemateGoal">Upang tablahin ang itim:
--Ang itim ay hindi na makakagalaw
--Walang nacheck.</string>
-  <string name="stalemateComplete">Binabati kita! Mas mabuting matabla kaysa matalo!</string>
-  <string name="advanced">Nauna</string>
-  <string name="pieceValue">Halaga ng piraso</string>
-  <string name="evaluatePieceStrength">Suriin ang lakas ng piraso</string>
-  <string name="pieceValueIntro">Ang mga piraso na mabilis ay may mataas na halaga!
-Reyna = 9
-Rook = 5
-Bishop = 3
-Kabayo = 3
-Pawn = 1
-Ang hari ay napakahalaga! Kapag nawal to ay ibig sabihin talo kana sa laro.</string>
-  <string name="queenOverBishop">Kunin ang piraso na may pinakamataas na halaga!
+	<string name="youCanGetOutOfCheckByTaking">Pwede kang makawala sa pagkacheck sa pamamagitan ng pag-atake sa umataakeng piyesa</string>
+	<string name="thisKnightIsCheckingThroughYourDefenses">This knight is checking
+through your defences!</string>
+	<string name="getOutOfCheck">Get out of check!</string>
+	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
+	<string name="escapeOrBlock">Itakas ang hari o harangan ang atake!</string>
+	<string name="outOfCheckComplete">Binabati kita! Ang iyong hari ay hindi kailanman makukuha, siguraduhin na ikaw ay makakadepensa sa check!</string>
+	<string name="mateInOne">Mate in one</string>
+	<string name="defeatTheOpponentsKing">Defeat the opponent\'s king</string>
+	<string name="mateInOneIntro">You win when your opponent cannot defend against a check.</string>
+	<string name="toWinInShogi">To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.</string>
+	<string name="dropsCommonDeliverMate">Drops are a very common way to deliver mate.</string>
+	<string name="attackYourOpponentsKing">Attack your opponent\'s king
+in a way that cannot be defended!</string>
+	<string name="chooseYourPieceCarefully">Choose your piece carefully!</string>
+	<string name="mateWithADroppedPawnIs">Mate with a dropped pawn is illegal - in a real game you would be forfeited!</string>
+	<string name="mateWithAPushedPawnIs">Mate with a pushed pawn is fine.</string>
+	<string name="mateInOneComplete">Congratulations! That is how you win shogi games!</string>
+	<string name="intermediate">Intermediate</string>
+	<string name="boardSetup">Board setup</string>
+	<string name="howTheGameStarts">How the game starts</string>
+	<string name="boardSetupIntro">The two armies face each other, ready for the battle.</string>
+	<string name="thisIsTheInitialPosition">This is the initial position
+of every game of shogi!
+Make any move to continue.</string>
+	<string name="firstPlaceTheKing">There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank’s center square.
+</string>
+	<string name="dropAGold">Drop a gold on the left side of the king, then place another gold on the right.</string>
+	<string name="thenPlaceASilver">Then place the silver next to the left-side gold, and a silver beside the right gold.</string>
+	<string name="dropTheKnights">Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.</string>
+	<string name="dropTheLances">Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.</string>
+	<string name="placeTheBishopThenRook">Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.</string>
+	<string name="placeThePawns">Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.</string>
+	<string name="pushingThe3rdPawn">Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.</string>
+	<string name="boardSetupComplete">Congratulations! You know how to set up the shogi board.</string>
+	<string name="repetition">Repetition</string>
+	<string name="fourfoldRepetitionIsADrawExcept">Fourfold repetition is a draw, EXCEPT...</string>
+	<string name="repetitionIntro">Fourfold repetition is a draw Perpetual check is a loss.</string>
+	<string name="ifTheSamePositionOccurs">If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.</string>
+	<string name="perpetualCheckIsALoss">But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.</string>
+	<string name="boardFlippedFindBestMove">The board was just flipped. What is the best move here?</string>
+	<string name="repetitionComplete">The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.</string>
+	<string name="advanced">Advanced</string>
+	<string name="pieceValue">Halaga ng piyesa</string>
+	<string name="evaluatePieceStrength">Suriin ang lakas ng piyesa</string>
+	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
+The king is priceless! Losing it means losing the game.</string>
+	<string name="queenOverBishop">Kunin ang piraso na may pinakamataas na halaga!
 Reyna &gt; Bishop</string>
-  <string name="pieceValueExchange">Kuhanin ang pyesa na may pinakamataas na halaga!
-Huwag magpalit
-pyesang mas mataas ang halaga para sa mas maunti ang halaga.</string>
-  <string name="pieceValueLegal">Kuhanin ang pyesa
-na may pinakamataas na halaga!
-Siguraduhing legal ang iyong galaw!</string>
-  <string name="takeThePieceWithTheHighestValue">Kainin ang piece na
-may pinakamataas na halaga!</string>
-  <string name="pieceValueComplete">Binabati kita! Alam mo na ang halaga ng mga materyal!
-Reyna = 9
-Rook = 5
-Bishop = 3
-Kabayo = 3
-Pawn = 1</string>
-  <string name="checkInTwo">Nacheck sa dalawa</string>
-  <string name="twoMovesToGiveCheck">Dalawang galaw para magkaroon ng check</string>
-  <string name="checkInTwoIntro">Hanapin ang tamang kombinasyon ng dalawang galaw na magche-check sa hari ng kalaban!</string>
-  <string name="checkInTwoGoal">Hangarin ang hari ng kalaban sa isang galaw!</string>
-  <string name="checkInTwoComplete">Binabati Kita! Nacheck mo ang iyong kalaban, pinipilit sila na depensahan ang kanilang hari!</string>
-  <string name="whatNext">Anong sunod?</string>
-  <string name="youKnowHowToPlayChess">Marunong kang maglaro ng chess, binabati kita! Gusto mo bang maging isang mas malakas na manlalaro?</string>
-  <string name="register">Magrehistro</string>
-  <string name="getAFreeLichessAccount">Kumuha ng libreng Lichess account</string>
-  <string name="practice">Mag-ensayo</string>
-  <string name="learnCommonChessPositions">Pag-aralan ang karaniwang posisyon sa chess</string>
-  <string name="puzzles">Mga Palaisipan</string>
-  <string name="exerciseYourTacticalSkills">I-exercise ang iyong tactical skills</string>
-  <string name="videos">Mga Videos</string>
-  <string name="watchInstructiveChessVideos">Manood ng mga nakapagtuturong video sa chess</string>
-  <string name="playPeople">Maglaro ng tao</string>
-  <string name="opponentsFromAroundTheWorld">Mga kalaban sa buong mundo</string>
-  <string name="playMachine">Maglaro ng makina</string>
-  <string name="testYourSkillsWithTheComputer">Subukan ang iyong mga kasanayan sa computer</string>
-  <string name="letsGo">Tayo na!</string>
-  <string name="stageX">Stage %s</string>
-  <string name="awesome">Kahanga-hanga!</string>
-  <string name="excellent">Napakahusay!</string>
-  <string name="greatJob">Maayos!</string>
-  <string name="perfect">Perpekto!</string>
-  <string name="outstanding">Bukod tangi!</string>
-  <string name="wayToGo">Magaling!</string>
-  <string name="yesYesYes">Oo, oo, oo!</string>
-  <string name="youreGoodAtThis">Magaling ka dito!</string>
-  <string name="nailedIt">Nakuwa mo.</string>
-  <string name="rightOn">Tama!</string>
-  <string name="stageXComplete">Kumpleto ang stage %s</string>
-  <string name="next">Sunod</string>
-  <string name="nextX">Susunod %s</string>
-  <string name="backToMenu">Bumalik sa menu</string>
-  <string name="puzzleFailed">Nabigo ang palaisipan!</string>
-  <string name="retry">Subukang muli</string>
+	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
+Take the most valuable piece.</string>
+	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
+Take the most valuable piece without losing your own.</string>
+	<string name="goldBishopRook">Gold &lt; Bishop &lt; Rook
+Take the most valuable piece.</string>
+	<string name="takeAllThePiecesStartingFromTheMost">Take all the pieces in order, starting from the most valuable until the least valuable!</string>
+	<string name="anExchangeIs">An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?</string>
+	<string name="theOpponentJustGaveAway">The opponent just gave away his valuable rook for free! Do you take it?</string>
+	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
+	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
+	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
+	<string name="takeThePieceWithTheHighestValue">Take the piece
+with the highest value!</string>
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
+	<string name="checkInTwo">Check in two</string>
+	<string name="twoMovesToGiveCheck">Two moves to give a check</string>
+	<string name="checkInTwoIntro">Find the right combination of two moves that checks the opponent\'s king!</string>
+	<string name="checkInTwoGoal">Threaten the opponent\'s king
+in two moves!</string>
+	<string name="checkInTwoComplete">Congratulations! You checked your opponent, forcing them to defend their king!</string>
+	<string name="whatNext">What next?</string>
+	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
+	<string name="register">I-rehistro</string>
+	<string name="getAFreeLishogiAccount">Get a free Lishogi account</string>
+	<string name="practice">Practise</string>
+	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
+	<string name="exerciseYourTacticalSkills">Exercise your tactical skills</string>
+	<string name="shogiResources">Shogi resources</string>
+	<string name="curatedShogiResources">See our curated list of shogi resources</string>
+	<string name="videos">Videos</string>
+	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
+	<string name="playPeople">Play people</string>
+	<string name="opponentsFromAroundTheWorld">Opponents from around the world</string>
+	<string name="playMachine">Play machine</string>
+	<string name="testYourSkillsWithTheComputer">Test your skills with the computer</string>
+	<string name="letsGo">Let\'s go!</string>
+	<string name="stageX">Stage %s</string>
+	<string name="awesome">Awesome!</string>
+	<string name="excellent">Excellent!</string>
+	<string name="greatJob">Great job!</string>
+	<string name="perfect">Perfect!</string>
+	<string name="outstanding">Outstanding!</string>
+	<string name="wayToGo">Way to go!</string>
+	<string name="yesYesYes">Yes, yes, yes!</string>
+	<string name="youreGoodAtThis">You\'re good at this!</string>
+	<string name="nailedIt">Nailed it.</string>
+	<string name="rightOn">Right on!</string>
+	<string name="stageXComplete">Stage %s complete</string>
+	<string name="yourScore">Your score</string>
+	<string name="next">Next</string>
+	<string name="backToMenu">Back to menu</string>
+	<string name="puzzleFailed">Puzzle failed!</string>
+	<string name="retry">Retry</string>
 </resources>

@@ -1,1072 +1,1097 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="challengeAFriend" comment="be mindful how 'friend' translates in gendered languages. look for a more neutral term if there's an issue, or base your translation on a different phrase like 'invite to a game'. keep it short and convey the button's meaning without offense.">Haasta kaveri</string>
-  <string name="playAgainstComputer">Pelaa tietokonetta vastaan</string>
-  <string name="gameMode">Pelityyppi</string>
-  <string name="createLobbyGame">Luo peli</string>
-  <string name="toInviteSomeoneToPlayGiveThisUrl">Lähetä tämä linkki kaverillesi, jonka haluat kutsua pelaamaan</string>
-  <string name="gameOver">Peli ohi</string>
-  <string name="waitingForOpponent">Odotetaan vastustajaa</string>
-  <string name="orLetYourOpponentScanQrCode">Tai anna vastustajasi skannata tämä QR-koodi</string>
-  <string name="reusableChallengeUrl">Haasteen URL-osoite (uudestaan käytettävä)</string>
-  <string name="permanentLinkForAnyoneToChallengeYou">Pysyvä linkki, jonka kautta kuka tahansa voi haastaa sinut juuri näillä asetuksilla.</string>
-  <string name="waiting">Odotetaan</string>
-  <string name="yourTurn">Sinun vuorosi</string>
-  <string name="aiNameLevelAiLevel">%1$s taso %2$s</string>
-  <string name="level">Taso</string>
-  <string name="strength">Vahvuus</string>
-  <string name="toggleTheChat">Keskustelu päälle / pois</string>
-  <string name="chat">Keskustelu</string>
-  <string name="resign">Luovuta</string>
-  <string name="checkmate">Shakkimatti</string>
-  <string name="stalemate">Patti</string>
-  <string name="white">Valkea</string>
-  <string name="black">Musta</string>
-  <string name="asWhite">valkeilla</string>
-  <string name="asBlack">mustilla</string>
-  <string name="randomColor">Satunnainen</string>
-  <string name="createAGame">Luo uusi peli</string>
-  <string name="createTheGame">Luo peli</string>
-  <string name="whiteIsVictorious">Valkea voittaa</string>
-  <string name="blackIsVictorious">Musta voittaa</string>
-  <string name="youPlayTheWhitePieces">Sinä pelaat valkeilla</string>
-  <string name="youPlayTheBlackPieces">Sinä pelaat mustilla</string>
-  <string name="itsYourTurn">Sinun vuorosi!</string>
-  <string name="cheatDetected">Huijaus havaittu</string>
-  <string name="kingInTheCenter">Kuningas keskustassa</string>
-  <string name="threeChecks">Kolme shakkia</string>
-  <string name="raceFinished">Kilpa loppunut</string>
-  <string name="variantEnding">Lopetus varianttisääntöjen mukaan</string>
-  <string name="newOpponent">Uusi vastustaja</string>
-  <string name="yourOpponentWantsToPlayANewGameWithYou">Vastustajasi haluaa pelata uudelleen</string>
-  <string name="joinTheGame">Liity peliin</string>
-  <string name="whitePlays">Valkean vuoro</string>
-  <string name="blackPlays">Mustan vuoro</string>
-  <plurals name="opponentLeftCounter">
-    <item quantity="one">Vastustajasi on poistunut pelistä. Voit julistautua voittajaksi %s sekunnin kuluttua.</item>
-    <item quantity="other">Vastustajasi on poistunut pelistä. Voit julistautua voittajaksi %s sekunnin kuluttua.</item>
-  </plurals>
-  <string name="opponentLeftChoices">Vastustajasi on poistunut pelistä. Voit julistautua voittajaksi, sopia tasapelin tai odottaa häntä.</string>
-  <string name="forceResignation">Julistaudu voittajaksi</string>
-  <string name="forceDraw">Pakota tasapeli</string>
-  <string name="talkInChat">Kirjoita keskusteluun. Ole kohtelias!</string>
-  <string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Pelaat sen kaverin kanssa, joka ensimmäisenä avaa linkin.</string>
-  <string name="whiteResigned">Valkea luovutti</string>
-  <string name="blackResigned">Musta luovutti</string>
-  <string name="whiteLeftTheGame">Valkea lähti pelistä</string>
-  <string name="blackLeftTheGame">Musta lähti pelistä</string>
-  <string name="whiteDidntMove">Valkea ei siirtänyt</string>
-  <string name="blackDidntMove">Musta ei siirtänyt</string>
-  <string name="whiteAborted">Valkea keskeytti pelin</string>
-  <string name="blackAborted">Musta keskeytti pelin</string>
-  <string name="requestAComputerAnalysis">Pyydä tietokoneanalyysiä</string>
-  <string name="computerAnalysis">Tietokoneanalyysi</string>
-  <string name="computerAnalysisAvailable">Tietokoneanalyysi käytettävissä</string>
-  <string name="computerAnalysisDisabled">Tietokoneanalyysi poissa käytöstä</string>
-  <string name="analysis">Analyysilauta</string>
-  <string name="depthX">Syvyys %s</string>
-  <string name="usingServerAnalysis">Palvelimen analyysi</string>
-  <string name="loadingEngine">Tietokonetta ladataan ...</string>
-  <string name="calculatingMoves">Lasketaan siirtoja...</string>
-  <string name="engineFailed">Virhe tietokoneen lataamisessa</string>
-  <string name="cloudAnalysis">Pilvianalyysi</string>
-  <string name="goDeeper">Syvennä analyysiä</string>
-  <string name="showThreat">Näytä uhka</string>
-  <string name="inLocalBrowser">paikallisesta selaimesta</string>
-  <string name="toggleLocalEvaluation">Paikallinen analyysi päälle/pois</string>
-  <string name="promoteVariation">Nosta muunnelmaa</string>
-  <string name="makeMainLine">Päämuunnelmaksi</string>
-  <string name="deleteFromHere">Poista tästä alkaen</string>
-  <string name="collapseVariations">Taita kokoon muunnelmat</string>
-  <string name="expandVariations">Laajenna muunnelmat</string>
-  <string name="forceVariation">Pakota muunnelmaksi</string>
-  <string name="copyVariationPgn">Kopioi muunnelman PGN</string>
-  <string name="copyMainLinePgn">Kopioi päämuunnelma PGN:nä</string>
-  <string name="move">Siirto</string>
-  <string name="variantLoss">Variantin tappio</string>
-  <string name="variantWin">Variantin voitto</string>
-  <string name="insufficientMaterial">Riittämätön materiaali</string>
-  <string name="pawnMove">Sotilaan siirto</string>
-  <string name="capture">Lyönti</string>
-  <string name="close">Sulje</string>
-  <string name="winning">Voittaa</string>
-  <string name="losing">Häviää</string>
-  <string name="drawn">Tasapeli</string>
-  <string name="unknown">Tuntematon</string>
-  <string name="database">Tietokanta</string>
-  <string name="whiteDrawBlack">Valkea / Tasapeli / Musta</string>
-  <string name="averageRatingX">Vahvuuslukukeskiarvo %s</string>
-  <string name="minRatingX">Vahvuusluvun alaraja %s</string>
-  <string name="maxRatingX">Vahvuusluvun yläraja %s</string>
-  <string name="recentGames">Viimeaikaiset pelit</string>
-  <string name="topGames">Kärkipelit</string>
-  <string name="masterDbExplanation">2 miljoonaa %1$s+ FIDE-rankattujen pelaajien vuosina %2$s-%3$s laudalla pelaamaa peliä</string>
-  <plurals name="mateInXHalfMoves">
-    <item quantity="one">Matti %s puolisiirrolla</item>
-    <item quantity="other">Matti %s puolisiirrolla</item>
-  </plurals>
-  <string name="dtzWithRounding">DTZ50\'\' pyöristettynä, puolisiirtojen määrä seuraavaan lyöntiin tai sotilaan siirtoon</string>
-  <string name="noGameFound">Pelejä ei löytynyt</string>
-  <string name="maxDepthReached">Maksimisyvyys saavutettu!</string>
-  <string name="maybeIncludeMoreGamesFromThePreferencesMenu">Ehkä voisit tuoda tähän asetusvalikon kautta lisää pelejä näkyville?</string>
-  <string name="openings">Avaukset</string>
-  <string name="openingExplorer">Avausselain</string>
-  <string name="openingEndgameExplorer">Avaus- ja loppupeliselain</string>
-  <string name="xOpeningExplorer">%s -avausselain</string>
-  <string name="playFirstOpeningEndgameExplorerMove">Pelaa ensimmäinen avaus-/loppupeliselaimen siirto</string>
-  <string name="winPreventedBy50MoveRule">50 siirron sääntö estää voiton</string>
-  <string name="lossSavedBy50MoveRule">50 siirron sääntö estää tappion</string>
-  <string name="winOr50MovesByPriorMistake">Voitto tai 50 siirtoa edeltävän virheen seurauksena</string>
-  <string name="lossOr50MovesByPriorMistake">Tappio tai 50 siirtoa edeltävän virheen seurauksena</string>
-  <string name="unknownDueToRounding">Voitto tai tappio on varma vain, jos tietokannan suosittamaa jatkoa on noudatettu viimeisestä nappulan lyönnistä tai sotilaan siirrosta lähtien. Tämä johtuu DTZ-arvojen mahdollisesta pyöristymisestä Syzygy-tietokannoissa.</string>
-  <string name="allSet">Valmis!</string>
-  <string name="importPgn">Tuo PGN</string>
-  <string name="delete">Poista</string>
-  <string name="deleteThisImportedGame">Poista tuotu peli?</string>
-  <string name="replayMode">Toistotapa</string>
-  <string name="realtimeReplay">Reaaliaik.</string>
-  <string name="byCPL">Virheet</string>
-  <string name="enable">Käytössä</string>
-  <string name="bestMoveArrow">Parhaan siirron nuoli</string>
-  <string name="showVariationArrows">Näytä muunnelman nuolet</string>
-  <string name="visualMotifs">Visuaaliset motiivit</string>
-  <string name="undefendedPieces">Suojaamattomat nappulat</string>
-  <string name="pinnedPieces">Kiinnitetyt nappulat</string>
-  <string name="checkableKing">Kuningas, jota voi shakata</string>
-  <string name="multipleLines">Muunnelmien määrä</string>
-  <string name="multipleLinesDescription">Aseta analyysirivien sekä laudalla näytettävien siirtonuolien määrä</string>
-  <string name="searchTime">Hakuaika</string>
-  <string name="searchTimeDescription">Aseta uusien asemien arvioimisaika</string>
-  <string name="threads">Säikeitä</string>
-  <string name="threadsDescription">Aseta tähän prosessorisi säikeiden määrää pienempi luku, rastit osoittavat hyvän ja turvallisen valinnan</string>
-  <string name="threadsDescriptionMobile">Mitä enemmän säikeitä, sitä enemmän akku kuluu analyysin parantamiseksi</string>
-  <string name="cpus">Suorittimia</string>
-  <string name="memory">Muistia</string>
-  <string name="memoryDescription">Korkeammat arvot saattavat parantaa suorituskykyä</string>
-  <string name="infiniteAnalysis">Loputon analyysi</string>
-  <string name="removesTheDepthLimit">Poistaa syvyysrajoituksen ja pitää koneesi lämpöisenä</string>
-  <string name="blunder">Vakava virhe</string>
-  <string name="mistake">Virhe</string>
-  <string name="inaccuracy">Epätarkkuus</string>
-  <plurals name="numberBlunders">
-    <item quantity="one">%s Vakava virhe</item>
-    <item quantity="other">%s Vakavaa virhettä</item>
-  </plurals>
-  <plurals name="numberMistakes">
-    <item quantity="one">%s Virhe</item>
-    <item quantity="other">%s Virhettä</item>
-  </plurals>
-  <plurals name="numberInaccuracies">
-    <item quantity="one">%s Epätarkkuus</item>
-    <item quantity="other">%s Epätarkkuutta</item>
-  </plurals>
-  <string name="moveTimes">Siirtoihin käytetty aika</string>
-  <string name="flipBoard">Käännä lauta</string>
-  <string name="toggleLocalEngine">Paikallinen tietokone päälle/pois</string>
-  <string name="engineSettings">Tietokoneasetukset</string>
-  <string name="engine">Kone</string>
-  <string name="enginesFromStrongestToWeakest">Tietokoneet vahvimmasta heikoimpaan</string>
-  <string name="illegalPosition">Laiton asema</string>
-  <string name="threefoldRepetition">Aseman toisto kolmesti</string>
-  <string name="claimADraw">Vaadi tasapeli</string>
-  <string name="drawClaimed">Tasapeli vaadittu</string>
-  <string name="offerDraw">Ehdota tasapeliä</string>
-  <string name="draw">Tasapeli</string>
-  <plurals name="nbPlayers">
-    <item quantity="one">%s pelaaja</item>
-    <item quantity="other">%s pelaajaa</item>
-  </plurals>
-  <string name="drawByMutualAgreement">Ehdotettu ja hyväksytty tasapeli</string>
-  <string name="fiftyMovesWithoutProgress">Viidenkymmenen siirron sääntö</string>
-  <string name="currentGames">Meneillään olevat pelit</string>
-  <string name="joinedX">Liittyi %s</string>
-  <plurals name="nbGames">
-    <item quantity="one">%s peliä pelattu</item>
-    <item quantity="other">%s peliä pelattu</item>
-  </plurals>
-  <plurals name="ratingXOverYGames">
-    <item quantity="one">%1$s-vahvuusluku %2$s pelistä</item>
-    <item quantity="other">%1$s-vahvuusluku %2$s pelistä</item>
-  </plurals>
-  <plurals name="nbBookmarks">
-    <item quantity="one">%s oma kirjanmerkki</item>
-    <item quantity="other">%s omaa kirjanmerkkiä</item>
-  </plurals>
-  <string name="viewInFullSize">Näytä täysikokoisena</string>
-  <string name="logOut">Kirjaudu ulos</string>
-  <string name="signIn">Kirjaudu sisään</string>
-  <string name="rememberMe">Pysy sisäänkirjautuneena</string>
-  <string name="youNeedAnAccountToDoThat">Tämä toiminto vaatii käyttäjätunnuksen</string>
-  <string name="signUp">Rekisteröidy</string>
-  <string name="computersAreNotAllowedToPlay">Tietokoneet ja tietokoneen avustamat pelaajat eivät saa pelata täällä. Kun pelaat, älä käytä apunasi shakkiohjelmia tai -tietokantoja äläkä toisten pelaajien neuvoja. Ota myös huomioon, että useiden käyttäjätunnuksien luomista ei katsota lainkaan hyvällä, ja liiallisuuksiin mennessään se johtaa porttikieltoon.</string>
-  <string name="games">Pelit</string>
-  <string name="forum">Foorumi</string>
-  <string name="xPostedInForumY">%1$s lähetti viestin ketjuun %2$s</string>
-  <string name="latestForumPosts">Uusimmat foorumiviestit</string>
-  <string name="players">Pelaajat</string>
-  <string name="friends">Kaverit</string>
-  <string name="otherPlayers">muiden pelaajien</string>
-  <string name="discussions">Keskustelut</string>
-  <string name="today">Tänään</string>
-  <string name="yesterday">Eilen</string>
-  <string name="minutesPerSide">Minuuttia per pelaaja</string>
-  <string name="variant">Variantti</string>
-  <string name="variants">Variantit</string>
-  <string name="variantsDescription">Lisää pelitapoja</string>
-  <string name="timeControl">Aikajärjestelmä</string>
-  <string name="realTime">Reaaliaikainen</string>
-  <string name="correspondence">Kirjeshakki</string>
-  <string name="daysPerTurn">Päivää per vuoro</string>
-  <string name="oneDay">Yksi päivä</string>
-  <plurals name="nbDays">
-    <item quantity="one">%s päivä</item>
-    <item quantity="other">%s päivää</item>
-  </plurals>
-  <plurals name="nbHours">
-    <item quantity="one">%s tunti</item>
-    <item quantity="other">%s tuntia</item>
-  </plurals>
-  <plurals name="nbMinutes">
-    <item quantity="one">%s minuutti</item>
-    <item quantity="other">%s minuuttia</item>
-  </plurals>
-  <string name="time">Aika</string>
-  <string name="rating">Vahvuusluku</string>
-  <string name="ratingStats">Vahvuuslukutilastot</string>
-  <string name="username">Käyttäjänimi</string>
-  <string name="usernameOrEmail">Käyttäjätunnus tai sähköpostiosoite</string>
-  <string name="changeUsername">Muuta käyttäjänimeä</string>
-  <string name="changeUsernameNotSame">Voit muuttaa vain pieniä kirjaimia isoiksi tai toisinpäin. Esimerkiksi \"mattimeikäläinen\" voidaan muuttaa muotoon \"MattiMeikäläinen\".</string>
-  <string name="changeUsernameDescription">Muuta käyttäjänimeä. Tämän voi tehdä vain kerran. Voit muuttaa vain pieniä kirjaimia isoiksi kirjaimiksi ja toisinpäin.</string>
-  <string name="signupUsernameHint">Nimeä käyttäjätunnuksesi niin, että se sopii kaikenikäisten nähtäväksi. Et voi muuttaa tunnusta myöhemmin. Kaikki epäasiallisesti nimetyt käyttäjätunnukset suljetaan!</string>
-  <string name="signupEmailPromise">Lähetämme sinulle vain käyttäjätunnustasi koskevia sähköposteja emmekä koskaan jaa sähköpostiosoitettasi muille.</string>
-  <string name="password">Salasana</string>
-  <string name="showPassword">Näytä salasana</string>
-  <string name="changePassword">Vaihda salasana</string>
-  <string name="changeEmail">Vaihda sähköpostiosoitetta</string>
-  <string name="email">Sähköpostiosoite</string>
-  <string name="passwordReset">Salasanan uusiminen</string>
-  <string name="forgotPassword">Unohditko salasanasi?</string>
-  <string name="error.weakPassword">Tämä salasana on erittäin yleinen ja liian helppo arvata.</string>
-  <string name="error.namePassword">Älä laita salasanaksesi käyttäjänimeäsi.</string>
-  <string name="blankedPassword">Olet käyttänyt samaa salasanaa toisella sivustolla, ja kyseinen sivusto on vaarantunut. Sinun on asetettava uusi salasana Lichess-tunnuksesi turvallisuuden varmistamiseksi. Kiitokset ymmärtäväisyydestäsi.</string>
-  <string name="youAreLeavingLichess">Olet poistumassa Lichessistä</string>
-  <string name="neverTypeYourPassword">Älä koskaan kirjoita Lichess-salasanaasi toiselle sivustolle!</string>
-  <string name="proceedToX">Siirry %s</string>
-  <string name="passwordSuggestion">Älä ota käyttöön jonkun toisen ehdottamaa salasanaa. Hän voi varastaa sen avulla käyttäjätunnuksesi.</string>
-  <string name="emailSuggestion">Älä ota käyttöön jonkun toisen ehdottamaa sähköpostiosoitetta. Hän voi varastaa sen avulla käyttäjätunnuksesi.</string>
-  <string name="emailConfirmHelp">Apua sähköpostin vahvistamiseen</string>
-  <string name="emailConfirmNotReceived">Etkö saanut vahvistussähköpostiasi rekisteröitymisen jälkeen?</string>
-  <string name="whatSignupUsername">Millä nimellä rekisteröidyit käyttäjäksi?</string>
-  <string name="usernameNotFound">Nimellä %s ei löytynyt käyttäjää.</string>
-  <string name="usernameCanBeUsedForNewAccount">Voit luoda uuden tunnuksen sillä käyttäjänimellä</string>
-  <string name="emailSent">Olemme lähettäneet sähköpostin osoitteeseen %s.</string>
-  <string name="emailCanTakeSomeTime">Sähköpostin saapuminen voi kestää jonkin aikaa.</string>
-  <string name="refreshInboxAfterFiveMinutes">Odota 5 minuuttia ja päivitä sähköpostin saapuneet-kansio.</string>
-  <string name="checkSpamOrJunkFolder" comment="checkSpamFolder&#10;It = The confirmation email">Jos et saa vahvistussähköpostia, tarkista roskapostikansiosi. Muista luokitella lichess.org-osoitteesta tulevat viestit turvallisiksi ja \"ei roskapostiksi\", jotta voit pysyä ajan tasalla tärkeistä viesteistä.</string>
-  <string name="sendEmailForAccountVerification">Jos et löydä vahvistussähköpostia, lähetä meille sähköposti osoitteeseen %s, niin me vahvistamme käyttäjätunnuksesi.</string>
-  <string name="accountConfirmed">Käyttäjän %s vahvistaminen onnistui.</string>
-  <string name="accountCanLogin">Voit nyt kirjautua sisään tunnuksella %s.</string>
-  <string name="accountConfirmationEmailNotNeeded">Et tarvitse vahvistussähköpostia.</string>
-  <string name="accountClosed">Käyttäjätunnus %s on suljettu.</string>
-  <string name="accountRegisteredWithoutEmail">Käyttäjätunnus %s rekisteröitiin ilman sähköpostia.</string>
-  <string name="rank">Sijoitus</string>
-  <string name="rankX">Sijoitus: %s</string>
-  <plurals name="rankIsUpdatedEveryNbMinutes">
-    <item quantity="one">Sijoitus päivitetään joka minuutti</item>
-    <item quantity="other">Sijoitus päivitetään %s minuutin välein</item>
-  </plurals>
-  <plurals name="nbPuzzles">
-    <item quantity="one">%s tehtävä</item>
-    <item quantity="other">%s tehtävää</item>
-  </plurals>
-  <string name="gamesPlayed">Pelattuja pelejä</string>
-  <plurals name="nbGamesWithYou">
-    <item quantity="one">%s pelejä kanssasi</item>
-    <item quantity="other">%s pelejä kanssasi</item>
-  </plurals>
-  <string name="ok">OK</string>
-  <string name="cancel">Peruuta</string>
-  <string name="whiteRanOutOfTime" comment="whiteTimeOut&#10;&#10;Shows when White's time has run out. Is followed by the end condition, for example&#10;'White ran out of time · Draw'">Valkealta loppui aika</string>
-  <string name="blackRanOutOfTime" comment="blackTimeOut&#10;&#10;Shows when Black's time has run out. Is followed by the end condition, for example&#10;'Black ran out of time · Draw'">Mustalta loppui aika</string>
-  <string name="drawOfferSent">Tasapeliehdotus lähetetty</string>
-  <string name="drawOfferAccepted">Tasapeliehdotus hyväksytty</string>
-  <string name="whiteOffersDraw">Valkea ehdottaa tasapeliä</string>
-  <string name="blackOffersDraw">Musta ehdottaa tasapeliä</string>
-  <string name="whiteDeclinesDraw">Valkea kieltäytyy tasapelistä</string>
-  <string name="blackDeclinesDraw">Musta kieltäytyy tasapelistä</string>
-  <string name="yourOpponentOffersADraw">Vastustajasi ehdottaa tasapeliä</string>
-  <string name="accept">Hyväksy</string>
-  <string name="decline">Hylkää</string>
-  <string name="playingRightNow">Pelaamassa juuri nyt</string>
-  <string name="eventInProgress">Parhaillaan menossa</string>
-  <string name="finished">Päättynyt</string>
-  <string name="abortGame">Keskeytä peli</string>
-  <string name="gameAborted">Peli keskeytetty</string>
-  <string name="standard">Tavallinen</string>
-  <string name="customPosition">Itse määritetty asema</string>
-  <string name="unlimited">Rajaton</string>
-  <string name="unlimitedDescription">Käytä niin paljon aikaa kuin tarvitset</string>
-  <string name="mode">Tyyppi</string>
-  <string name="casual">Rento</string>
-  <string name="rated">Pisteytetty</string>
-  <string name="casualTournament">Rento</string>
-  <string name="ratedTournament">Pisteytetty</string>
-  <string name="thisGameIsRated">Tämä peli on pisteytetty</string>
-  <string name="rematch">Revanssi</string>
-  <string name="rematchOfferSent">Revanssipyyntö lähetetty</string>
-  <string name="rematchOfferAccepted">Revanssipyyntö hyväksytty</string>
-  <string name="rematchOfferCanceled">Revanssipyyntö peruttu</string>
-  <string name="rematchOfferDeclined">Revanssipyyntö hylätty</string>
-  <string name="cancelRematchOffer">Hylkää revanssipyyntö</string>
-  <string name="viewRematch">Katso revanssi</string>
-  <string name="confirmMove">Vahvista siirto</string>
-  <string name="play">Pelaa</string>
-  <string name="inbox">Postilaatikko</string>
-  <string name="chatRoom">Keskusteluhuone</string>
-  <string name="loginToChat">Kirjaudu osallistuaksesi keskusteluun</string>
-  <string name="youHaveBeenTimedOut">Olet jäähyllä.</string>
-  <string name="spectatorRoom">Katsojienhuone</string>
-  <string name="composeMessage">Luo viesti</string>
-  <string name="subject">Aihe</string>
-  <string name="send">Lähetä</string>
-  <string name="incrementInSeconds">Lisäaika sekunteina</string>
-  <string name="freeOnlineChess">Maksutonta shakkia verkossa</string>
-  <plurals name="nbRated">
-    <item quantity="one">%s pisteytetty</item>
-    <item quantity="other">%s pisteytettyä</item>
-  </plurals>
-  <plurals name="nbWins">
-    <item quantity="one">%s voittoa</item>
-    <item quantity="other">%s voittoa</item>
-  </plurals>
-  <plurals name="nbLosses">
-    <item quantity="one">%s häviötä</item>
-    <item quantity="other">%s häviötä</item>
-  </plurals>
-  <plurals name="nbDraws">
-    <item quantity="one">%s tasapeliä</item>
-    <item quantity="other">%s tasapeliä</item>
-  </plurals>
-  <plurals name="nbPlaying">
-    <item quantity="one">%s meneillään</item>
-    <item quantity="other">%s meneillään</item>
-  </plurals>
-  <string name="exportGames">Vie pelejä</string>
-  <string name="ratingFilter">Vahvuuslukusuodatin</string>
-  <plurals name="giveNbSeconds">
-    <item quantity="one">Anna %s sekuntia</item>
-    <item quantity="other">Anna %s sekuntia</item>
-  </plurals>
-  <string name="thisAccountViolatedTos">Tämä käyttäjätunnus rikkoi Lichessin käyttöehtoja</string>
-  <string name="openingExplorerAndTablebase">Avausselain ja loppupelitietokanta</string>
-  <string name="takeback">Peruuta siirto</string>
-  <string name="proposeATakeback">Pyydä siirron peruutusta</string>
-  <string name="whiteProposesTakeback">Valkea ehdottaa siirron perumista</string>
-  <string name="blackProposesTakeback">Musta ehdottaa siirron perumista</string>
-  <string name="takebackPropositionSent">Siirron peruutusta pyydetty</string>
-  <string name="whiteDeclinesTakeback">Valkea ei hyväksy siirron perumista</string>
-  <string name="blackDeclinesTakeback">Musta ei hyväksy siirron perumista</string>
-  <string name="whiteAcceptsTakeback">Valkea hyväksyy siirron perumisen</string>
-  <string name="blackAcceptsTakeback">Musta hyväksyy siirron perumisen</string>
-  <string name="whiteCancelsTakeback">Valkea peruuttaa perumisehdotuksensa</string>
-  <string name="blackCancelsTakeback">Musta peruuttaa perumisehdotuksensa</string>
-  <string name="yourOpponentProposesATakeback">Vastustajasi ehdottaa siirron peruutusta</string>
-  <string name="bookmarkThisGame">Jätä kirjanmerkki tähän peliin</string>
-  <string name="tournament">Turnaus</string>
-  <string name="tournaments">Turnaukset</string>
-  <string name="tournamentPoints">Turnauspisteet</string>
-  <plurals name="nbTournamentPoints">
-    <item quantity="one">%s turnauspiste</item>
-    <item quantity="other">%s turnauspistettä</item>
-  </plurals>
-  <plurals name="nbStudies">
-    <item quantity="one">%s tutkielma</item>
-    <item quantity="other">­%s tutkielmaa</item>
-  </plurals>
-  <plurals name="nbSimuls">
-    <item quantity="one">%s simultaani</item>
-    <item quantity="other">%s simultaania</item>
-  </plurals>
-  <string name="viewTournament">Katso turnausta</string>
-  <string name="backToTournament">Takaisin turnaukseen</string>
-  <string name="noDrawBeforeSwissLimit">Sveitsiläisessä turnauksessa tasapeliä ei voi sopia ennen kuin 30 siirtoa on pelattu.</string>
-  <string name="thematic">Teemallinen</string>
-  <plurals name="moreThanNbRatedGames">
-    <item quantity="one">≥ %s pisteytetty peli</item>
-    <item quantity="other">≥ %s pisteytettyä peliä</item>
-  </plurals>
-  <plurals name="moreThanNbPerfRatedGames">
-    <item quantity="one">≥ %1$s pisteytetty %2$s-peli</item>
-    <item quantity="other">≥ %1$s pisteytettyä %2$s-peliä</item>
-  </plurals>
-  <plurals name="needNbMorePerfGames">
-    <item quantity="one">Sinun pitää pelata vielä %1$s pisteytetty %2$s-peli</item>
-    <item quantity="other">Sinun pitää pelata vielä %1$s pisteytettyä %2$s-peliä</item>
-  </plurals>
-  <plurals name="needNbMoreGames">
-    <item quantity="one">Sinun täytyy pelata vielä %s pisteytetty peli</item>
-    <item quantity="other">Sinun täytyy pelata vielä %s pisteytettyä peliä</item>
-  </plurals>
-  <string name="yourPerfRatingIsProvisional">Vahvuuslukusi %s on tilapäinen</string>
-  <string name="cannotFilterByUnstableRating" comment="Tooltip to explain why the control for filtering by rating is disabled">Et voi tällä hetkellä suodattaa vahvuusluvun perusteella, sillä oma vahvuuslukusi ei ole vakaa. Voit vakauttaa sitä pelaamalla pisteytettyjä pelejä.</string>
-  <string name="yourPerfRatingIsTooHigh">%1$s-vahvuuslukusi (%2$s) on liian suuri</string>
-  <string name="yourTopWeeklyPerfRatingIsTooHigh">Viikon korkein %1$s-vahvuuslukusi (%2$s) on liian suuri</string>
-  <string name="yourPerfRatingIsTooLow">%1$s-vahvuuslukusi (%2$s) ei riitä</string>
-  <string name="ratedMoreThanInPerf">%2$s-vahvuusluku ≥ %1$s</string>
-  <string name="ratedLessThanInPerf">%2$s-vahvuusluku ≤ %1$s</string>
-  <string name="mustBeInTeam">Tulee olla joukkueessa %s</string>
-  <string name="youAreNotInTeam">Et ole joukkueessa %s</string>
-  <string name="backToGame">Takaisin peliin</string>
-  <string name="siteDescription">Ilmaista virtuaalishakkia. Pelaa shakkia selkeällä käyttöliittymällä. Ei rekisteröitymistä, ei mainoksia eikä selaimen lisäosia. Pelaa shakkia kavereita, satunnaisia vastustajia tai tekoälyä vastaan.</string>
-  <string name="xJoinedTeamY">%1$s liittyi joukkueeseen %2$s</string>
-  <string name="xCreatedTeamY">%1$s loi joukkueen %2$s</string>
-  <string name="startedStreaming">alkoi striimata</string>
-  <string name="xStartedStreaming">%s alkoi striimata</string>
-  <string name="averageElo">Vahvuuslukukeskiarvo</string>
-  <string name="location">Sijainti</string>
-  <string name="filterGames">Suodata pelejä</string>
-  <string name="reset">Nollaa</string>
-  <string name="apply">Ota käyttöön</string>
-  <string name="save">Tallenna</string>
-  <string name="leaderboard">Pistetaulukko</string>
-  <string name="positionAsImage" comment="screenshotCurrentPosition&#10;&#10;Screenshot is used as a verb here.&#10;Download/share a picture of the current position.">Asema kuvana</string>
-  <string name="gameAsGIF">Tallenna peli GIF:nä</string>
-  <string name="playerNames">Pelaajien nimet</string>
-  <string name="moveAnnotations">Siirtokommentit</string>
-  <string name="pasteTheFenStringHere">Liitä FEN-merkkijono tähän</string>
-  <string name="pasteThePgnStringHere">Liitä PGN-merkkijono tähän</string>
-  <string name="orUploadPgnFile">Tai lataa PGN-tiedosto</string>
-  <string name="selectImage">Valitse kuva</string>
-  <string name="continueFromHere">Jatka tästä</string>
-  <string name="toStudy">Tutki</string>
-  <string name="importGame">Tuo peli</string>
-  <string name="importGameExplanation">Liitä pelin PGN, niin voit selata peliä ja saat sille tietokoneanalyysin, keskusteluhuoneen sekä URL:n, jonka voit jakaa.</string>
-  <string name="importGameDataPrivacyWarning">Tähän PGN:ään on julkinen pääsy. Käytä tutkielmaa halutessasi tuoda pelin ja pitää sen yksityisenä.</string>
-  <plurals name="nbImportedGames">
-    <item quantity="one">%s Tuotua peliä</item>
-    <item quantity="other">%s Tuotua peliä</item>
-  </plurals>
-  <string name="thisIsAChessCaptcha">Tämä on shakkivarmistus.</string>
-  <string name="clickOnTheBoardToMakeYourMove">Tee siirtosi todistaaksesi olevasi ihminen.</string>
-  <string name="captcha.fail">Ratkaise shakki-captcha.</string>
-  <string name="notACheckmate">Siirto ei ole shakkimatti</string>
-  <string name="whiteCheckmatesInOneMove">Valkean yhden siirron matti</string>
-  <string name="blackCheckmatesInOneMove">Mustan yhden siirron matti</string>
-  <string name="retry">Yritä uudelleen</string>
-  <string name="reconnecting">Yhdistetään uudelleen</string>
-  <string name="noNetwork">Ei yhteyttä</string>
-  <plurals name="nbFriendsOnline">
-    <item quantity="one">%s kaveri paikalla</item>
-    <item quantity="other">%s kaveria paikalla</item>
-  </plurals>
-  <string name="friendsOnlineAndPlaying">Kavereita paikalla: %1$s
-Kavereita pelaamassa: %2$s</string>
-  <string name="favoriteOpponents">Suosikkivastustajat</string>
-  <string name="follow">Seuraa</string>
-  <string name="following">Seurataan</string>
-  <string name="unfollow">Älä seuraa</string>
-  <string name="followX">Seuraa %s</string>
-  <string name="unfollowX">Lopeta käyttäjän %s seuraaminen</string>
-  <string name="block">Estä</string>
-  <string name="blocked">Estetty</string>
-  <string name="unblock">Poista esto</string>
-  <string name="xStartedFollowingY">%1$s alkoi seurata %2$s</string>
-  <plurals name="nbFollowers">
-    <item quantity="one">%s seuraaja</item>
-    <item quantity="other">%s seuraajaa</item>
-  </plurals>
-  <plurals name="nbFollowing">
-    <item quantity="one">%s seurattua</item>
-    <item quantity="other">%s seurattua</item>
-  </plurals>
-  <string name="less">Vähemmän</string>
-  <string name="more">Lisää</string>
-  <string name="memberSince">Liittynyt</string>
-  <string name="lastSeenActive">Nähty viimeksi %s</string>
-  <string name="player">Pelaaja</string>
-  <string name="list">Lista</string>
-  <string name="graph">Kaavio</string>
-  <string name="required">Vaadittu.</string>
-  <string name="openTournaments">Avoimet turnaukset</string>
-  <string name="duration">Kesto</string>
-  <string name="winner">Voittaja</string>
-  <string name="standings">Tulostaulu</string>
-  <string name="createANewTournament">Luo uusi turnaus</string>
-  <string name="tournamentCalendar">Turnauskalenteri</string>
-  <string name="conditionOfEntry">Liittymisehto:</string>
-  <string name="advancedSettings">Lisäasetukset</string>
-  <string name="safeTournamentName">Valitse asiallinen nimi turnaukselle.</string>
-  <string name="inappropriateNameWarning">Hiemankin epäasiallinen nimi voi johtaa käyttäjätunnuksesi sulkemiseen.</string>
-  <string name="emptyTournamentName">Jos jätät tyhjäksi, turnaus nimetään jonkun suurmestarin mukaan.</string>
-  <string name="makePrivateTournament">Tee turnauksesta yksityinen ja aseta salasana, jolla siihen pääsee</string>
-  <string name="join">Liity</string>
-  <string name="withdraw">Peru osallistuminen</string>
-  <string name="points">Pisteet</string>
-  <string name="wins">Voitot</string>
-  <string name="losses">Tappiot</string>
-  <string name="startingIn" comment="Displayed above a timer">Aikaa alkuun:</string>
-  <string name="standByX">Ole valmiina %s, etsimme sinulle seuraavaa vastustajaa!</string>
-  <string name="pause">Pidä tauko</string>
-  <string name="resume">Jatka</string>
-  <string name="stop">Pysäytä</string>
-  <string name="youArePlaying">Sinä pelaat!</string>
-  <string name="winRate">Voittoprosentti</string>
-  <string name="performance">Suoritus</string>
-  <string name="tournamentComplete">Turnaus päättynyt</string>
-  <string name="movesPlayed">Siirtoja</string>
-  <string name="whiteWins">Valkean voittoja</string>
-  <string name="blackWins">Mustan voittoja</string>
-  <string name="drawRate">Tasapelien osuus</string>
-  <string name="draws">Tasapelejä</string>
-  <string name="averageOpponent">Keskimääräinen vastustaja</string>
-  <string name="boardEditor">Lautaeditori</string>
-  <string name="setTheBoard">Asettele lauta</string>
-  <string name="popularOpenings">Suosittuja avauksia</string>
-  <string name="endgamePositions">Loppupeliasemat</string>
-  <string name="chess960StartPosition">Shakki960-alkuasema: %s</string>
-  <string name="randomChess960Position">Satunnainen shakki960-asema</string>
-  <string name="startPosition">Alkuasema</string>
-  <string name="clearBoard">Tyhjennä lauta</string>
-  <string name="loadPosition">Lataa asema</string>
-  <string name="isPrivate">Yksityinen</string>
-  <string name="reportXToModerators">Tee %s:sta ilmoitus moderaattoreille</string>
-  <string name="profileCompletion">Profiilia täytetty: %s</string>
-  <string name="xRating">%s-vahvuusluku</string>
-  <string name="ifNoneLeaveEmpty">Jätä tyhjäksi jos ei ole</string>
-  <string name="profile">Profiili</string>
-  <string name="editProfile">Muokkaa profiilia</string>
-  <string name="realName">Oikea nimi</string>
-  <string name="setFlair">Valitse tyylisi</string>
-  <string name="flair">Tyyli</string>
-  <string name="youCanHideFlair">On olemassa asetus, jolla voit piilottaa kaikkien käyttäjien tyylit koko sivustolla.</string>
-  <string name="biography">Kuvaus</string>
-  <string name="countryRegion" comment="flag&#10;Appears when you edit your profile. Lets a player add a country/flag (not all flags are for countries) to their profile">Maa tai alue</string>
-  <string name="thankYou">Kiitos!</string>
-  <string name="socialMediaLinks">Sosiaalisen median linkit</string>
-  <string name="oneUrlPerLine">Yksi URL per rivi.</string>
-  <string name="inlineNotation">Rivinsisäinen kommentointi</string>
-  <string name="makeAStudy">Tallenna analyysisi tutkielmaksi, jos haluat säilyttää sen tai jakaa sen muiden kanssa.</string>
-  <string name="clearLocalData">Tyhjennä paikalliset tiedot</string>
-  <string name="previouslyOnLichessTV">Viimeksi Lichess TV:ssä</string>
-  <string name="onlinePlayers">Paikalla olevat pelaajat</string>
-  <string name="activePlayers">Aktiiviset pelaajat</string>
-  <string name="bewareTheGameIsRatedButHasNoClock">Huomaa, että peli on pisteytetty, vaikka siinä ei olekaan aikarajoitetta!</string>
-  <string name="success">Onnistuit</string>
-  <plurals name="nbGamesInPlay">
-    <item quantity="one">%s peliä meneillään</item>
-    <item quantity="other">%s peliä meneillään</item>
-  </plurals>
-  <string name="automaticallyProceedToNextGameAfterMoving">Avaa heti seuraavan pelisi tehtyäsi siirron</string>
-  <string name="autoSwitch">Automaattinen siirtyminen</string>
-  <string name="puzzles">Tehtävät</string>
-  <string name="onlineBots">Online-botit</string>
-  <string name="aboutBotsOnLichess">Tietoa boteista Lichessissä</string>
-  <string name="featuredBots">Botit näytteillä</string>
-  <string name="tryPlayingTheseInnovativeChessEngines">Kokeilepa pelata näitä innovatiivisia shakkitietokoneita vastaan! Ne ovat suosikkejamme.</string>
-  <string name="communityBots">Yhteisön botit</string>
-  <string name="moreChessEnginesCreatedByTheLichessCommunity">Lisää Lichess-yhteisön luomia shakkitietokoneita. Niiden luojat isännöivät niitä eivätkä ne välttämättä ole aina verkossa.</string>
-  <string name="name">Nimi</string>
-  <string name="description">Kuvaus</string>
-  <string name="descPrivate">Yksityinen kuvaus</string>
-  <string name="descPrivateHelp">Teksti, jonka vain joukkueen jäsenet näkevät. Tähän laadittu kuvaus korvaa joukkueen jäsenten kohdalla julkisen kuvauksen.</string>
-  <string name="no">Ei</string>
-  <string name="yes">Kyllä</string>
-  <string name="website">Verkkosivusto</string>
-  <string name="mobile">Mobiili</string>
-  <string name="help">Apu:</string>
-  <string name="createANewTopic">Luo uusi aihe</string>
-  <string name="topics">Aiheet</string>
-  <string name="posts">Viestit</string>
-  <string name="lastPost">Viimeisin viesti</string>
-  <string name="views">Katselukertoja</string>
-  <string name="replies">Vastaukset</string>
-  <string name="replyToThisTopic">Vastaa tähän aiheeseen</string>
-  <string name="reply">Vastaa</string>
-  <string name="reopen">Avaa uudelleen</string>
-  <string name="quote">Siteeraa</string>
-  <string name="postEdited">muokattu</string>
-  <string name="message">Viesti</string>
-  <string name="createTheTopic">Luo aihe</string>
-  <string name="reportAUser">Ilmoita käyttäjä</string>
-  <string name="user">Käyttäjä</string>
-  <string name="reason">Syy</string>
-  <string name="cheat">Huijaus</string>
-  <string name="troll">Trolli</string>
-  <string name="other">Muu</string>
-  <string name="reportCheatBoostHelp">Liitä linkki peliin/peleihin ja kerro, mikä tämän käyttäjän toiminnassa on pielessä. Älä vain sano hänen huijaavan, vaan kerro meille, miksi olet päätellyt niin.</string>
-  <string name="reportUsernameHelp">Selitä, mikä tässä käyttäjätunnuksessa on loukkaavaa. Älä vain sano sen olevan loukkaava tai sopimaton, vaan kerro meille, mihin näkemyksesi perustuu, varsinkin jos loukkaus on epäsuora, muun kuin englanninkielinen, slangia, tai jos siinä viitataan kulttuuriin tai historiaan.</string>
-  <string name="processReportFasterInEnglish" comment="Appears on the &quot;Report a user&quot; page https://lichess.org/report, to encourage users to write in English, so any Lichess moderator can process it.">Voimme käsitellä ilmoituksesi nopeammin, jos kirjoitat meille englanniksi.</string>
-  <string name="by">%s</string>
-  <string name="importedByX">Käyttäjän %s tuoma</string>
-  <string name="thisTopicIsNowClosed">Tämä aihe on nyt suljettu.</string>
-  <string name="blog">Blogi</string>
-  <string name="notes">Muistiinpanot</string>
-  <string name="typePrivateNotesHere">Kirjoita yksityisiä muistiinpanoja tähän</string>
-  <string name="writeAPrivateNoteAboutThisUser">Kirjoita tätä käyttäjää koskeva yksityinen muistiinpano</string>
-  <string name="noNoteYet">Ei vielä muistiinpanoja</string>
-  <string name="invalidUsernameOrPassword">Virheellinen käyttäjätunnus tai salasana</string>
-  <string name="incorrectPassword">Salasana ei kelpaa</string>
-  <string name="invalidAuthenticationCode">Tunnistautumiskoodi ei kelpaa</string>
-  <string name="clearField">Tyhjennä kenttä</string>
-  <string name="orSeparator">Tai</string>
-  <string name="logInByEmail">Kirjaudu sisään sähköpostilla</string>
-  <string name="emailLoginInstructions">Lähetämme sähköpostiisi linkin, jolla voit kirjautua sisään.</string>
-  <string name="emailMeALink">Lähetä minulle linkki</string>
-  <string name="currentPassword">Nykyinen salasana</string>
-  <string name="newPassword">Uusi salasana</string>
-  <string name="newPasswordAgain">Varmista uusi salasana</string>
-  <string name="newPasswordsDontMatch">Uudet salasanat eivät täsmää</string>
-  <string name="newPasswordStrength">Salasanan vahvuus</string>
-  <string name="clockInitialTime">Alkuaika</string>
-  <string name="clockIncrement">Lisäaika</string>
-  <string name="privacy">Yksityisyys</string>
-  <string name="privacyPolicy">tietosuojakäytännöstämme</string>
-  <string name="letOtherPlayersFollowYou">Anna muiden pelaajien seurata sinua</string>
-  <string name="letOtherPlayersChallengeYou">Anna muiden pelaajien haastaa sinut</string>
-  <string name="letOtherPlayersInviteYouToStudy">Salli muiden pelaajien kutsua sinut tutkielmiin</string>
-  <string name="sound">Äänet</string>
-  <string name="none">Ei ollenkaan</string>
-  <string name="fast">Nopea</string>
-  <string name="normal">Normaali</string>
-  <string name="slow">Hidas</string>
-  <string name="insideTheBoard">Laudan sisäpuolella</string>
-  <string name="outsideTheBoard">Laudan ulkopuolella</string>
-  <string name="allSquaresOfTheBoard">Kaikki laudan ruudut</string>
-  <string name="onSlowGames">Hitaissa peleissä</string>
-  <string name="always">Aina</string>
-  <string name="never">Ei koskaan</string>
-  <string name="defeatOnly">Vain hävitessä</string>
-  <string name="drawAndDefeat">Häviöstä tai tasapelistä</string>
-  <string name="xCompetesInY">%1$s kilpailee turnauksessa %2$s</string>
-  <string name="victory">Voitto</string>
-  <string name="defeat">Tappio</string>
-  <string name="victoryVsYInZ">%1$s %3$s-pelissä %2$s vastaan</string>
-  <string name="defeatVsYInZ">%1$s vastustajalta %2$s pelissä %3$s</string>
-  <string name="drawVsYInZ">%1$s vastustajaa %2$s vastaan pelissä %3$s</string>
-  <string name="timeline">Tapahtunutta aikajärjestyksessä</string>
-  <string name="starting">Alkamassa:</string>
-  <string name="allInformationIsPublicAndOptional">Kaikki informaatio on julkista ja vapaaehtoista.</string>
-  <string name="biographyDescription">Kerro itsestäsi, parhaista asioista shakissa tai suosikkiavauksistasi, -peleistäsi, -pelaajistasi…</string>
-  <plurals name="maximumNbCharacters">
-    <item quantity="one">Maksimi: %s merkkiä.</item>
-    <item quantity="other">Maksimi: %s merkkiä.</item>
-  </plurals>
-  <plurals name="blocks">
-    <item quantity="one">%s estettyä pelaajaa</item>
-    <item quantity="other">%s estettyä pelaajaa</item>
-  </plurals>
-  <string name="listBlockedPlayers">Torjutut pelaajat</string>
-  <string name="human">Ihminen</string>
-  <string name="computer">Tietokone</string>
-  <string name="side">Puoli</string>
-  <string name="clock">Kello</string>
-  <string name="opponent">Vastapelaaja</string>
-  <string name="learnMenu">Opi</string>
-  <string name="studyMenu">Tutki</string>
-  <string name="practice">Harjoittele</string>
-  <string name="community">Yhteisö</string>
-  <string name="tools">Työkalut</string>
-  <string name="increment">Lisäaika</string>
-  <string name="error.unknown">Virheellinen arvo</string>
-  <string name="error.required">Tämä kenttä vaaditaan</string>
-  <string name="error.email">Sähköpostiosoite on virheellinen</string>
-  <string name="error.email_acceptable">Sähköpostiosoite ei ole kelvollinen. Tarkista se, ja yritä uudelleen.</string>
-  <string name="error.email_unique">Sähköpostiosoite on virheellinen tai jo käytössä</string>
-  <string name="error.email_different">Tämä on jo nyt sähköpostiosoitteesi</string>
-  <string name="error.minLength">Vähimmäispituus on %s</string>
-  <string name="error.maxLength">Enimmäispituus on %s</string>
-  <string name="error.min">Luvun on oltava vähintään %s</string>
-  <string name="error.max">Luvun on oltava enintään %s</string>
-  <string name="ifRatingIsPlusMinusX">Jos vahvuusluku on ± %s</string>
-  <string name="ifRegistered">Vain rekisteröityneet</string>
-  <string name="onlyExistingConversations">Vain jo aloitettuihin keskusteluihin</string>
-  <string name="onlyFriends">Vain kaverit</string>
-  <string name="menu">Valikko</string>
-  <string name="castling">Linnoitus</string>
-  <string name="whiteCastlingKingside">Valkea O-O</string>
-  <string name="blackCastlingKingside">Musta O-O</string>
-  <plurals name="nbForumPosts">
-    <item quantity="one">%s foorumiviesti</item>
-    <item quantity="other">%s foorumiviestiä</item>
-  </plurals>
-  <string name="tpTimeSpentPlaying">Pelaamiseen käytetty aika: %s</string>
-  <string name="watchGames">Katso pelejä</string>
-  <string name="tpTimeSpentOnTV">Aika TV:ssä: %s</string>
-  <string name="watch">Katso</string>
-  <string name="videoLibrary">Videokirjasto</string>
-  <string name="streamersMenu">Striimaajat</string>
-  <string name="mobileApp">Mobiilisovellus</string>
-  <string name="webmasters">Ylläpitäjät</string>
-  <string name="about">Tietoa sivustosta</string>
-  <string name="aboutX">Tietoa %sistä</string>
-  <string name="xIsAFreeYLibreOpenSourceChessServer">%1$s on ilmainen (%2$s), vapaa ja mainokseton avoimen lähdekoodin shakkipalvelin.</string>
-  <string name="really">oikeasti</string>
-  <string name="lichessUpdates">Lichess-syöte</string>
-  <string name="contribute">Osallistu</string>
-  <string name="changelog">Muutosloki</string>
-  <string name="termsOfService">Käyttöehdot</string>
-  <string name="titleVerification">Arvonimen vahvistaminen</string>
-  <string name="sourceCode">Lähdekoodi</string>
-  <string name="blockAds">Mainostenesto</string>
-  <string name="simultaneousExhibitions">Simultaanit</string>
-  <string name="host">Isäntä</string>
-  <string name="hostColorX">Isännän väri: %s</string>
-  <string name="yourPendingSimuls">Odottavat simultaanisi</string>
-  <string name="createdSimuls">Äskettäin luodut simultaanit</string>
-  <string name="hostANewSimul">Pidä uusi simultaani</string>
-  <string name="signUpToHostOrJoinASimul">Kirjaudu sisään, jotta voit pitää simultaanin tai liittyä simultaaniin</string>
-  <string name="noSimulFound">Simultaania ei löydy</string>
-  <string name="noSimulExplanation">Tätä simultaania ei ole olemassa.</string>
-  <string name="returnToSimulHomepage">Palaa simultaanin kotisivulle</string>
-  <string name="aboutSimul">Simultaaneissa yksi pelaaja pelaa yhtä aikaa monta pelaajaa vastaan.</string>
-  <string name="aboutSimulImage">50 vastustajastaan Fischer voitti 47, pelasi kahdesti tasan ja hävisi yhden.</string>
-  <string name="aboutSimulRealLife">Simultaanien käsite on otettu netin ulkopuolisista tapahtumista; niissä simultaaninäytöksen antaja liikkuu pöydältä toiselle pelaten siirron kerrallaan.</string>
-  <string name="aboutSimulRules">Kun simultaani alkaa, jokainen pelaaja aloittaa pelin simultaanin pitäjää vastaan. Simultaanin pitäjä pelaa valkeilla nappuloilla. Simultaani loppuu, kun kaikki pelit ovat loppuneet.</string>
-  <string name="aboutSimulSettings">Simultaanit ovat aina rentoja. Revanssit, siirtojen perumiset ja ajan lisääminen ovat poissa käytöstä.</string>
-  <string name="create">Luo</string>
-  <string name="creatingASimul" comment="A basic description of what a simul is like, on the form that lets you create a new simul https://lichess.org/simul/new">Kun luot simultaanin, voit pelata samanaikaisesti useaa vastustajaa vastaan.</string>
-  <string name="simulVariantsHint">Jos valitset useita variantteja, jokainen pelaaja valitsee mihin osallistuu.</string>
-  <string name="simulClockHint">Fischer-kellon asetukset. Mitä enemmän pelaajia on, sitä enemmän aikaa saatat tarvita.</string>
-  <string name="simulAddExtraTime">Voit lisätä aikaa kelloosi selviytyäksesi simultaanista.</string>
-  <string name="extraClockTimeForHost" comment="Appears on: https://lichess.org/simul/new&#10;&#10;Allows a simul host to select extra time for the simul.&#10;&#10;Please note this string used to state &quot;Host extra clock time&quot;, without the word &quot;initial&quot;">Lisäaika isännän kellossa:</string>
-  <string name="simulAddExtraTimePerPlayer">Lisää alussa kelloosi aikaa jokaista simultaaniin liittyvää pelaajaa kohden.</string>
-  <string name="simulHostExtraTimePerPlayer">Lisää jokaista pelaajaa kohden isännän kelloon lisää aikaa</string>
-  <string name="lichessTournaments">Lichessin turnaukset</string>
-  <string name="tournamentFAQ">Areenaturnausten FAQ</string>
-  <string name="timeBeforeTournamentStarts">Aika ennen turnauksen alkua</string>
-  <string name="averageCentipawnLoss">Keskimääräinen sadasosasotilaan menetys</string>
-  <string name="accuracy">Tarkkuus</string>
-  <string name="keyboardShortcuts">Pikanäppäimet</string>
-  <string name="keyMoveBackwardOrForward">siirry eteenpäin/taaksepäin</string>
-  <string name="keyGoToStartOrEnd">siirry alkuun/loppuun</string>
-  <string name="keyGoToPreviousOrNextLine">siirry edelliseen/seuraavaan linjaan</string>
-  <string name="keyCycleSelectedVariation">Vaihda valittu muunnelma</string>
-  <string name="keyShowOrHideComments">näytä/piilota kommentit</string>
-  <string name="keyShowOrHideCurrentVariation">näytä/piilota nykyinen muunnelma</string>
-  <string name="keyEnterOrExitVariation">lisää/poista muunnelma</string>
-  <string name="keyPreviousBranch">Edellinen haara</string>
-  <string name="keyNextBranch">Seuraava haara</string>
-  <string name="toggleVariationArrows">Muunnelmanuolet päälle/pois</string>
-  <string name="cyclePreviousOrNextVariation">Siirry edelliseen/seuraavaan muunnelmaan</string>
-  <string name="toggleGlyphAnnotations">Siirtokommentit päälle/pois</string>
-  <string name="togglePositionAnnotations">Aseman kommentit päälle/pois</string>
-  <string name="toggleObservationAnnotations">Symbolimuotoiset kommentit päälle/pois</string>
-  <string name="variationArrowsInfo">Muunnelmanuolia napsauttamalla voit edetä muunnelmissa siirtolistaa käyttämättä.</string>
-  <string name="playSelectedMove">tee valittu siirto</string>
-  <string name="newTournament">Uusi turnaus</string>
-  <string name="tournamentHomeTitle">Shakkiturnaus, jossa on monia aikarajoja ja variantteja</string>
-  <string name="tournamentHomeDescription">Pelaa nopeita shakkiturnauksia! Osallistu aikataulutettuihin turnauksiin tai luo omasi. Tarjolla monia variantteja loputtomaan hauskanpitoon: Bullet, Pikapeli, Klassinen, Shakki960, King of the Hill, Threecheck ja paljon muuta.</string>
-  <string name="tournamentNotFound">Turnausta ei löydy</string>
-  <string name="tournamentDoesNotExist">Tätä turnausta ei ole olemassa.</string>
-  <string name="tournamentMayHaveBeenCanceled">Se on saatettua perua, jos kaikki pelaajat poistuivat turnauksesta ennen sen alkamista.</string>
-  <string name="returnToTournamentsHomepage">Palaa turnausten aloitussivulle</string>
-  <string name="weeklyPerfTypeRatingDistribution">Viikoittainen pelaajien vahvuuslukujakauma (%s)</string>
-  <plurals name="nbPerfTypePlayersThisWeek">
-    <item quantity="one">%1$s %2$s-pelaaja tällä viikolla.</item>
-    <item quantity="other">%1$s %2$s-pelaajaa tällä viikolla.</item>
-  </plurals>
-  <string name="yourPerfTypeRatingIsRating">Sinun %1$s-vahvuuslukusi on %2$s.</string>
-  <string name="youAreBetterThanPercentOfPerfTypePlayers">Olet parempi kuin %1$s %2$s-pelaajista.</string>
-  <string name="userIsBetterThanPercentOfPerfTypePlayers">%1$s on parempi kuin %2$s %3$s-pelaajista.</string>
-  <string name="betterThanPercentPlayers">Parempi kuin %1$s %2$s -pelaajista</string>
-  <string name="youDoNotHaveAnEstablishedPerfTypeRating">Sinulla ei ole luotettavaa %s-vahvuuslukua.</string>
-  <string name="yourRating">Vahvuuslukusi</string>
-  <string name="cumulative">Kumulatiivinen</string>
-  <string name="glicko2Rating">Glicko-2 -vahvuusluku</string>
-  <string name="checkYourEmail">Tarkista sähköpostisi</string>
-  <string name="weHaveSentYouAnEmailClickTheLink">Olemme lähettäneet sinulle sähköpostiviestin. Klikkaa viestissä olevaa linkkiä aktivoidaksesi käyttäjätunnuksesi.</string>
-  <string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Jos et näe viestiä, tarkista muut paikat joihin se voi olla joutunut (kuten roskaposti- ja spämmikansiot).</string>
-  <string name="ifYouDoNotGetTheEmail">Jos et saa sähköpostia 5 minuutin kuluessa:</string>
-  <string name="checkAllEmailFolders">Tarkista kaikki roskaposti-, spam- ja muut kansiot</string>
-  <string name="verifyYourAddress">Tarkista, että %s on sinun sähköpostiosoitteesi</string>
-  <string name="weHaveSentYouAnEmailTo">Olemme lähettäneet sähköpostiviestin osoitteeseen %s. Klikkaa viestissä olevaa linkkiä nollataksesi salasanasi.</string>
-  <string name="byRegisteringYouAgreeToBeBoundByOur">Rekisteröitymällä hyväksyt Lichessin %s ja sitoudut noudattamaan niitä.</string>
-  <string name="readAboutOur">Lue lisää %s.</string>
-  <string name="networkLagBetweenYouAndLichess">Verkkoviive sinun ja lichessin välillä</string>
-  <string name="timeToProcessAMoveOnLichessServer">Palvelimen siirtojen käsittelyyn vaatima aika</string>
-  <string name="downloadAnnotated">Lataa kommenttien kanssa</string>
-  <string name="downloadRaw">Lataa ilman kommentteja</string>
-  <string name="downloadImported">Imuroi tuotu PGN</string>
-  <string name="downloadMyGames">Lataa pelini</string>
-  <string name="downloadAllGames">Lataa kaikki pelit</string>
-  <string name="downloadResults">Lataa tulokset</string>
-  <string name="crosstable">Pistetaulukko</string>
-  <string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Voit kelata siirtoja myös hiiren vieritysrullalla.</string>
-  <string name="scrollOverComputerVariationsToPreviewThem">Esikatsele tietokoneen muunnelmia viemällä hiiren osoitin niiden päälle.</string>
-  <string name="analysisShapesHowTo">Käytä hiiren kakkospainiketta (tai shiftiä ja ykköspainiketta) piirtääksesi ympyröitä ja nuolia laudalle.</string>
-  <string name="primaryColorArrowsHowTo">Ctrl tai Shift = punainen; Command, Alt tai Meta = sininen; näppäinyhdistelmä (yksi näppäin kustakin ryhmästä edellä) = keltainen.</string>
-  <string name="letOtherPlayersMessageYou">Anna muiden käyttäjien lähettää sinulle viestejä</string>
-  <string name="receiveForumNotifications">Lähetä ilmoitus, kun minut mainitaan foorumissa</string>
-  <string name="shareYourInsightsData">Jaa Insights-tietosi</string>
-  <string name="withNobody">Ei kenellekään</string>
-  <string name="withFriends">Kavereille</string>
-  <string name="withEverybody">Kaikille</string>
-  <string name="kidMode">Lapsitila</string>
-  <string name="kidModeIsEnabled">Lapsitila on käytössä.</string>
-  <string name="kidModeExplanation">Turvallisuusasia. Lapsitilassa kaikki kommunikointi sivustolla on pois käytöstä. Käytä tätä suojaamaan lasta tai koululaista muilta internetin käyttäjiltä.</string>
-  <string name="inKidModeTheLichessLogoGetsIconX">Lapsitilassa Lichessin logoon liitetään %s-kuvake, josta tiedät lastesi olevan turvassa.</string>
-  <string name="askYourChessTeacherAboutLiftingKidMode">Käyttäjätunnuksesi on hallinnassa. Lapsitilan poistoa voit pyytää shakkiopettajaltasi.</string>
-  <string name="enableKidMode">Lapsitila käyttöön</string>
-  <string name="disableKidMode">Lapsitila käytöstä</string>
-  <string name="security">Turvallisuus</string>
-  <string name="activeSessionsDescription">Tämä on luettelo laitteista ja sovelluksista, jotka kytkeytyvät käyttäjätiliisi. Jos huomaat mitään epäilyttävää, varmista &lt;a href=\'%1$s\'&gt;palautussähköpostiosoitteesi oikeellisuus&lt;/a&gt; ja &lt;a href=\'%2$s\'&gt;vaihda salasanasi&lt;/a&gt;.</string>
-  <string name="sessions">Istunnot</string>
-  <string name="revokeAllSessions">katkaista kaikki sessiot</string>
-  <string name="playChessEverywhere">Pelaa shakkia kaikkialla</string>
-  <string name="everybodyGetsAllFeaturesForFree">Jokainen saa kaikki ominaisuudet ilmaiseksi</string>
-  <string name="viewTheSolution">Katso ratkaisu</string>
-  <string name="noChallenges">Ei haasteita.</string>
-  <string name="browserNotificationsDenied">Ilmoitusponnahdusikkunat poistettu käytöstä selaimen asetuksella</string>
-  <plurals name="availableInNbLanguages">
-    <item quantity="one">Saatavilla %s eri kielellä!</item>
-    <item quantity="other">Saatavilla %s eri kielellä!</item>
-  </plurals>
-  <string name="xHostsY">%1$s isännöi %2$s</string>
-  <string name="xJoinsY">%1$s liittyi %2$s</string>
-  <string name="xLikesY">%1$s tykkää %2$s</string>
-  <string name="like">Tykkää</string>
-  <string name="liked">Tykätty</string>
-  <string name="quickPairing">Nopeasti peliin</string>
-  <string name="lobby">Aula</string>
-  <string name="anonymous">Nimetön</string>
-  <string name="yourScore">Pisteesi: %s</string>
-  <string name="language">Kieli</string>
-  <string name="allLanguages">Kaikki kielet</string>
-  <string name="background">Tausta</string>
-  <string name="theme">Teema</string>
-  <string name="light">Vaalea</string>
-  <string name="dark">Tumma</string>
-  <string name="picture">Kuva</string>
-  <string name="deviceTheme">Laitteen teema</string>
-  <string name="roundness">Pyöreys</string>
-  <string name="backgroundImage">Taustakuva</string>
-  <string name="backgroundImageUrl">Taustakuvan URL:</string>
-  <string name="imageOpacity">Kuvan läpinäkyvyys</string>
-  <string name="board">Lauta</string>
-  <string name="size">Koko</string>
-  <string name="opacity">Peittävyys</string>
-  <string name="brightness">Kirkkaus</string>
-  <string name="contrast">Kontrasti</string>
-  <string name="hue">Värisävy</string>
-  <string name="boardReset">Palauta oletusvärit</string>
-  <string name="pieceSet">Nappuloiden tyyli</string>
-  <string name="showLess">Näytä vähemmän</string>
-  <string name="showMore">Näytä lisää</string>
-  <string name="embedInYourWebsite">Upota sivustollesi</string>
-  <string name="usernameAlreadyUsed">Käyttäjänimi varattu, kokeile jotain toista.</string>
-  <string name="usernamePrefixInvalid">Käyttäjänimen täytyy alkaa kirjaimella.</string>
-  <string name="usernameSuffixInvalid">Käyttäjänimen täytyy loppua kirjaimeen tai numeroon.</string>
-  <string name="usernameCharsInvalid">Käyttäjänimi voi sisältää vain kirjaimia, numeroita, alaviivoja ja väliviivoja.</string>
-  <string name="usernameUnacceptable">Käyttäjänimi ei kelpaa.</string>
-  <string name="playChessInStyle">Tyylikästä shakinpeluuta</string>
-  <string name="chessBasics">Shakin perusteet</string>
-  <string name="coaches">Valmentajat</string>
-  <string name="invalidPgn">PGN ei kelpaa</string>
-  <string name="invalidFen">FEN ei kelpaa</string>
-  <string name="custom">Mukautettu</string>
-  <string name="notifications">Ilmoitukset</string>
-  <string name="notificationsX">Ilmoitukset: %1$s</string>
-  <string name="perfRatingLabel">Vahvuusluku: %s.</string>
-  <string name="yourRatingIsX">Vahvuuslukusi on %s</string>
-  <plurals name="nbSecondsToPlayTheFirstMove">
-    <item quantity="one">%s sekuntia aikaa pelata ensimmäinen siirto</item>
-    <item quantity="other">%s sekuntia aikaa pelata ensimmäinen siirto</item>
-  </plurals>
-  <string name="practiceWithComputer">Harjoittele tietokonetta vastaan</string>
-  <string name="anotherWasX">Hyvä oli myös %s</string>
-  <string name="bestWasX">Paras oli %s</string>
-  <string name="youBrowsedAway">Selailit pois</string>
-  <string name="resumePractice">Jatka harjoitusta</string>
-  <string name="drawByFiftyMoves">Peli päättyi tasapeliin 50 siirron säännön perusteella.</string>
-  <string name="theGameIsADraw">Peli on tasapeli.</string>
-  <string name="computerThinking">Tietokone miettii...</string>
-  <string name="seeBestMove">Katso paras siirto</string>
-  <string name="hideBestMove">Piilota paras siirto</string>
-  <string name="getAHint">Haluan vihjeen</string>
-  <string name="evaluatingYourMove">Siirtoasi arvioidaan...</string>
-  <string name="whiteWinsGame">Valkea voittaa</string>
-  <string name="blackWinsGame">Musta voittaa</string>
-  <string name="learnFromYourMistakes">Opi virheistäsi</string>
-  <string name="learnFromThisMistake">Opi tästä virheestä</string>
-  <string name="skipThisMove">Ohita tämä siirto</string>
-  <string name="next">Seuraava</string>
-  <string name="xWasPlayed">%s pelattiin</string>
-  <string name="findBetterMoveForWhite">Keksi parempi valkean siirto</string>
-  <string name="findBetterMoveForBlack">Keksi parempi mustan siirto</string>
-  <string name="resumeLearning">Jatka oppimista</string>
-  <string name="youCanDoBetter">Parempikin löytyy</string>
-  <string name="tryAnotherMoveForWhite">Kokeile muuta valkean siirtoa</string>
-  <string name="tryAnotherMoveForBlack">Kokeile muuta mustan siirtoa</string>
-  <string name="solution">Ratkaisu</string>
-  <string name="waitingForAnalysis">Analyysi käynnissä</string>
-  <string name="noMistakesFoundForWhite">Ei löytynyt valkean virheitä</string>
-  <string name="noMistakesFoundForBlack">Ei löytynyt mustan virheitä</string>
-  <string name="doneReviewingWhiteMistakes">Olet käynyt läpi valkean virheet</string>
-  <string name="doneReviewingBlackMistakes">Olet käynyt läpi mustan virheet</string>
-  <string name="doItAgain">Sama uudelleen</string>
-  <string name="reviewWhiteMistakes">Tarkastele valkean virheitä</string>
-  <string name="reviewBlackMistakes">Tarkastele mustan virheitä</string>
-  <string name="advantage">Etu</string>
-  <plurals name="nbSeconds">
-    <item quantity="one">%s sekunti</item>
-    <item quantity="other">%s sekuntia</item>
-  </plurals>
-  <string name="opening">Avausvaihe</string>
-  <string name="middlegame">Keskipeli</string>
-  <string name="endgame">Loppupeli</string>
-  <string name="conditionalPremoves">Ehdolliset esisiirrot</string>
-  <string name="addCurrentVariation">Lisää nykyinen muunnelma</string>
-  <string name="playVariationToCreateConditionalPremoves">Luo ehdollisia esisiirtoja pelaamalla muunnelma</string>
-  <string name="noConditionalPremoves">Ei ehdollisia esisiirtoja</string>
-  <string name="playX">Siirrä %s</string>
-  <string name="challengeX">Haasta %s</string>
-  <plurals name="andSaveNbPremoveLines">
-    <item quantity="one">ja tallenna %s esisiirtolinja</item>
-    <item quantity="other">ja tallenna %s esisiirtolinjaa</item>
-  </plurals>
-  <string name="showUnreadLichessMessage">Olet saanut henkilökohtaisen viestin Lichessiltä.</string>
-  <string name="readTheMessage" comment="'It' refers to a private message. This text follows after a different string which advises players they have received a private message from Lichess. For users, this is appears as a regular private message from the Lichess account: https://lichess.org/@/Lichess">Lue viesti</string>
-  <string name="sorry">Pahoittelumme :(</string>
-  <string name="weHadToTimeYouOutForAWhile">Meidän täytyi komentaa sinut jäähylle hetkeksi.</string>
-  <string name="why">Miksi?</string>
-  <string name="pleasantChessExperience">Haluamme tarjota mukavan shakkielämyksen kaikille.</string>
-  <string name="goodPractice">Siksi meidän on huolehdittava siitä, että kaikki käyttäytyvät asiallisesti.</string>
-  <string name="potentialProblem">Kun mahdollinen ongelma havaitaan, näytämme tämän viestin.</string>
-  <string name="howToAvoidThis">Kuinka voit välttää tämän?</string>
-  <string name="playEveryGame">Pelaa loppuun jokainen aloittamasi peli.</string>
-  <string name="tryToWin">Yritä voittaa (tai edes pelata tasan) jokainen pelisi.</string>
-  <string name="resignLostGames">Luovuta hävityt pelit (äläkä anna ajan kulua loppuun).</string>
-  <string name="temporaryInconvenience">Pahoittelemme tilapäistä harmia,</string>
-  <string name="wishYouGreatGames">ja toivotamme hyviä pelejä lichess.org -sivustolla.</string>
-  <string name="thankYouForReading">Kiitos, että luit tämän!</string>
-  <string name="lifetimeScore">Kaikkien aikojen yhteistilanne</string>
-  <string name="currentMatchScore">Nykyisen ottelun tilanne</string>
-  <string name="agreementAssistance">Vakuutan etten ota vastaan ulkopuolista apua pelieni aikana (shakkitietokoneilta, kirjoilta, tietokannoilta enkä muilta ihmisiltä).</string>
-  <string name="agreementNice">Vakuutan että käyttäydyn aina muita pelaajia kunnioittaen.</string>
-  <string name="agreementMultipleAccounts" comment="%s will be replaced with the translation of 'termsOfService'">Hyväksyn, että en luo useampaa kuin yhtä käyttäjätunnusta (paitsi kohdassa %s mainituista syistä).</string>
-  <string name="searchOrStartNewDiscussion">Hae tai aloita uusi keskustelu</string>
-  <string name="edit">Muokkaa</string>
-  <string name="ultraBullet" comment="Probably best left untranslated. Leave it as 'UltraBullet' unless your language has a better word for it.">UltraBullet</string>
-  <string name="bullet" comment="Probably best left untranslated. Leave it as 'Bullet' unless your language has a better word for it.">Bullet</string>
-  <string name="blitz" comment="Probably best left untranslated. Leave it as 'Blitz' unless your language has a better word for it.">Pikapeli</string>
-  <string name="rapid">Nopea</string>
-  <string name="classical">Klassinen</string>
-  <string name="ultraBulletDesc">Järjettömän nopeat pelit: alle 30 sekuntia</string>
-  <string name="bulletDesc">Hyvin nopeat pelit: alle 3 minuuttia</string>
-  <string name="blitzDesc">Pikapelit: 3-8 minuuttia</string>
-  <string name="rapidDesc">Nopeat pelit: 8-25 minuuttia</string>
-  <string name="classicalDesc">Klassiset pelit: 25 minuuttia tai enemmän</string>
-  <string name="correspondenceDesc">Kirjeshakkipelit: yksi tai useampi päivä per siirto</string>
-  <string name="puzzleDesc">Taktiikkaharjoittelu</string>
-  <string name="important">Tärkeää</string>
-  <string name="yourQuestionMayHaveBeenAnswered">Kysymykseesi saattaa jo löytyä vastaus %1$s</string>
-  <string name="inTheFAQ">FAQ:sta</string>
-  <string name="toReportSomeoneForCheatingOrBadBehavior">Toisen käyttäjän huijauksesta tai huonosta käytöksestä voit ilmoittaa %1$s</string>
-  <string name="useTheReportForm">ilmoituslomakkeella</string>
-  <string name="toRequestSupport">Ongelmiin voit pyytää apua %1$s</string>
-  <string name="tryTheContactPage">yhteydenottosivulta</string>
-  <string name="makeSureToRead">Lue ensi töiksesi %1$s</string>
-  <string name="theForumEtiquette">foorumin etiketti</string>
-  <string name="pleaseBeNiceInTheForum">Olethan ystävällinen foorumilla.</string>
-  <string name="thisTopicIsArchived">Tämä aihe on arkistoitu, eikä siihen voi enää vastata.</string>
-  <string name="joinTheTeamXToPost">Kirjoittaaksesi tähän foorumiin sinun on liityttävä %1$s</string>
-  <string name="teamNamedX">%1$s -joukkueeseen</string>
-  <string name="youCannotPostYetPlaySomeGames">Et voi vielä lähettää viestejä foorumeihin. Pelaa ensin muutama peli!</string>
-  <string name="subscribe">Tilaa</string>
-  <string name="unsubscribe">Peruuta tilaus</string>
-  <string name="mentionedYouInX">mainitsi sinut \"%1$s\":ssa.</string>
-  <string name="xMentionedYouInY">%1$s mainitsi sinut viestissä \"%2$s\".</string>
-  <string name="invitedYouToX">kutsui sinut tutkielmaan \"%1$s\".</string>
-  <string name="xInvitedYouToY">%1$s kutsui sinut tutkielmaan \"%2$s\".</string>
-  <string name="youAreNowPartOfTeam">Olet nyt joukkueen jäsen.</string>
-  <string name="youHaveJoinedTeamX">Olet liittynyt joukkueeseen \"%1$s\".</string>
-  <string name="congratsYouWon">Onnittelut, sinä voitit!</string>
-  <string name="gameVsX">Peli käyttäjää %1$s vastaan</string>
-  <string name="resVsX">%1$s vastaan %2$s</string>
-  <string name="lostAgainstTOSViolator">Olet hävinnyt Lichessin käyttöehtoja rikkoneelle henkilölle</string>
-  <string name="refundXpointsTimeControlY">Hyvitys: %1$s %2$s vahvuuslukupistettä.</string>
-  <string name="timeAlmostUp">Aika on melkein lopussa!</string>
-  <string name="clickToRevealEmailAddress">[Paljasta sähköpostiosoite napsauttamalla tästä]</string>
-  <string name="download">Lataa</string>
-  <string name="coachManager">Valmentaja-asetukset</string>
-  <string name="streamerManager">Striimausasetukset</string>
-  <string name="cancelTournament">Peruuta turnaus</string>
-  <string name="tournDescription">Turnauksen kuvaus</string>
-  <string name="tournDescriptionHelp">Haluatko kertoa osallistujille jotain erityistä? Kerro se lyhyesti ja ytimekkäästi. Voit käyttää markdown-linkkejä: [name](https://url)</string>
-  <string name="ratedFormHelp">Pelit pisteytetään ja niillä on
-vaikutus pelaajien vahvuuslukuihin</string>
-  <string name="onlyMembersOfTeam">Vain joukkueen jäsenet</string>
-  <string name="noRestriction">Ei rajoituksia</string>
-  <string name="minimumRatedGames">Pisteytettyjä pelejä vähintään</string>
-  <string name="minimumAccountAge">Tunnuksen alaikäraja</string>
-  <string name="titledPlayersBypassRestriction">Tämä rajoitus ei koske pelaajia, joilla on arvonimi.</string>
-  <string name="minimumRating">Vahvuusluku vähintään</string>
-  <string name="maximumWeeklyRating">Viikoittainen vahvuusluku enintään</string>
-  <string name="positionInputHelp">Liitä tähän FEN-koodi, jos haluat jokaisen pelin alkavan tietystä asemasta.
-Se toimii vain tavallisissa peleissä, ei varianteissa.
-Voit luoda aseman %slla ja kopioida FEN-koodin sieltä tänne.
-Jätä kenttä tyhjäksi, jos haluat pelien alkavan normaalista alkuasemasta.</string>
-  <string name="cancelSimul">Peruuta simultaani</string>
-  <string name="simulHostcolor">Isännän väri joka pelissä</string>
-  <string name="estimatedStart">Arvioitu alkamisaika</string>
-  <string name="simulFeatured">Näytä sivulla %s</string>
-  <string name="simulFeaturedHelp">Näytä simultaanisi kaikille %slla. Poista valinta pitääksesi simultaanin yksityisenä.</string>
-  <string name="simulDescription">Simultaanin kuvaus</string>
-  <string name="simulDescriptionHelp">Haluatko kertoa osallistujille jotain?</string>
-  <string name="youCanFormatTextUsing" comment="%s is &quot;Markdown&quot;, a proper noun. As such, the word is intentionally kept as a variable.&#10;&#10;Markdown is a markup language - a type of code that lets you format text (e.g. to create bold text).&#10;&#10;The text links to a reference guide for using Markdown to format text.">Voit muotoilla tekstiä käyttämällä %s-merkintäkieltä.</string>
-  <string name="embedsAvailable">Voit upottaa pelin tai tutkielman kappaleen liittämällä sen URL-osoitteen.</string>
-  <string name="inYourLocalTimezone">Omalla aikavyöhykkeelläsi</string>
-  <string name="tournChat">Turnauksen keskusteluhuone</string>
-  <string name="noChat">Ei keskustelua</string>
-  <string name="onlyTeamLeaders">Vain joukkueenjohtajille</string>
-  <string name="onlyTeamMembers">Vain joukkueen jäsenille</string>
-  <string name="moveListNavigation" comment="navigateMoveTree&#10;&#10;Appears in the keyboard shortcuts/help screen. The 'move tree' is simply the list of moves.">Siirtolistalla liikkuminen</string>
-  <string name="mouseTricks">Hiiritoiminnot</string>
-  <string name="toggleLocalAnalysis">Paikallinen tietokoneanalyysi päälle/pois</string>
-  <string name="toggleAllAnalysis">Kaikki tietokoneanalyysi päälle/pois</string>
-  <string name="playComputerMove">Pelaa tietokoneen paras siirto</string>
-  <string name="analysisOptions">Analyysiasetukset</string>
-  <string name="focusChat">Kohdista keskusteluun</string>
-  <string name="showHelpDialog">Näytä tämä ohjevalintaikkuna</string>
-  <string name="reopenYourAccount">Avaa käyttäjätunnuksesi uudelleen</string>
-  <string name="reopenYourAccountDescription">Jos olet sulkenut käyttäjätunnuksesi mutta sen jälkeen muuttanut mieltäsi, saat mahdollisuuden palauttaa tunnuksesi.</string>
-  <string name="emailAssociatedToaccount">Tunnukseen kuuluva sähköpostiosoite</string>
-  <string name="sentEmailWithLink">Olemme lähettäneet sinulle sähköpostin, jossa on linkki.</string>
-  <string name="tournamentEntryCode">Turnauksen sisäänpääsykoodi</string>
-  <string name="hangOn">Hetkinen!</string>
-  <string name="gameInProgress">Sinulla on peli meneillään pelaajan %s kanssa.</string>
-  <string name="abortTheGame">Keskeytä peli</string>
-  <string name="resignTheGame">Luovuta peli</string>
-  <string name="youCantStartNewGame">Et voi aloittaa uutta peliä, kun olet siirtovuorossa.</string>
-  <string name="since">Alkaen</string>
-  <string name="until">Saakka</string>
-  <string name="lichessDbExplanation">Lichessin kaikkien pelaajien pisteytetyt pelit</string>
-  <string name="switchSides">Vaihda puolta</string>
-  <string name="closingAccountWithdrawAppeal">Jos suljet tunnuksesi, valituksesi raukeaa</string>
-  <string name="ourEventTips">Meidän vinkkimme tapahtumien järjestämiseen</string>
-  <string name="instructions">Ohjeet</string>
-  <string name="showMeEverything">Näytä kaikki</string>
-  <string name="lichessPatronInfo">Lichess on hyväntekeväisyysjärjestö sekä täysin vapaa ja avoimen lähdekoodin ohjelmisto. Riipumme käyttäjien lahjoituksista, joilla katamme käyttökustannukset, kehitystyön ja sivustosisällön. Ilman anteliasta yhteisöä sivusto ei pysyisi käynnissä. Kiitos kun liityt joukkoomme!</string>
-  <string name="nothingToSeeHere">Täällä ei ole tällä hetkellä mitään nähtävää.</string>
-  <string name="stats">Tilastot</string>
-  <string name="accessibility">Saavutettavuus</string>
-  <string name="enableBlindMode">Siirry sokean käyttäjän tilaan</string>
-  <string name="disableBlindMode">Poistu sokean käyttäjän tilasta</string>
-  <string name="copyToClipboard">Kopioi leikepöydälle</string>
-  <string name="online" comment="status of a user">online-tilassa</string>
-  <string name="offline" comment="status of a user">offline-tilassa</string>
-  <string name="search">Hae</string>
-  <string name="clearSearch">Tyhjennä haku</string>
-  <string name="searchInX">Hae kohteesta \"%s\"</string>
-  <string name="thereAreNoResultsForX">Ei tuloksia haulla \"%s\"</string>
-  <string name="tags">Tunnisteet</string>
-  <string name="enPassant">Ohestalyönti</string>
-  <string name="settings">Asetukset</string>
-  <string name="verifyingYourDevice">Vahvistetaan laitettasi...</string>
-  <string name="chessOpenings">Shakkiavaukset</string>
-  <string name="boards">Laudat</string>
-  <string name="write">Kirjoita</string>
-  <string name="preview">Esikatsele</string>
-  <string name="done">Tehty</string>
+	<string name="shogi">Shogi</string>
+	<string name="playWithAFriend">Pelaa ystävää vastaan</string>
+	<string name="playWithTheMachine">Pelaa tietokonetta vastaan</string>
+	<string name="playOtherPlayers">Play other players</string>
+	<string name="toInviteSomeoneToPlayGiveThisUrl">Anna tämä linkki hänelle, jonka kanssa haluat pelata</string>
+	<string name="gameOver">Peli ohi</string>
+	<string name="waitingForOpponent">Odotetaan vastustajaa</string>
+	<string name="waiting">Odotetaan</string>
+	<string name="yourTurn">Sinun vuorosi</string>
+	<string name="defeatedAiNameAiLevel" comment="Example: Defeated Stockfish level 3">Defeated %1$s level %2$s</string>
+	<string name="level">Taso</string>
+	<string name="levelX" comment="Engine difficulty level">Level %s</string>
+	<string name="strength">Strength</string>
+	<string name="toggleTheChat">Keskustelu päälle / pois</string>
+	<string name="toggleSound">Ääni päälle / pois</string>
+	<string name="chat">Keskustelu</string>
+	<string name="page" comment="Used for numbering; Example: Page 10">Page</string>
+	<string name="resign">Luovuta</string>
+	<string name="checkmate">Shakkimatti</string>
+	<string name="stalemate">Patti</string>
+	<string name="resignation" comment="Status of game that was resigned by one of the players">Resignation</string>
+	<string name="check">Check</string>
+	<string name="impasse">Impasse</string>
+	<string name="repetition" comment="Status of a game ending due to repeated positions">Repetition</string>
+	<string name="perpetualCheck">Perpetual check</string>
+	<string name="royalsLost" comment="Used in chushogi">All royal pieces lost</string>
+	<string name="bareKing" comment="Used in chushogi">Bare king</string>
+	<string name="lionCaptured" comment="Used in dobutsu shogi">The lion was captured</string>
+	<string name="tryRule" comment="Used in dobutsu shogi">Try rule</string>
+	<string name="illegalMove" comment="Status name - shown after a game when an illegal move was played - pro mode">Illegal move</string>
+	<string name="xPlayedY" comment="Played in the past, game is now over. User1 played [against] user2.">%1$s played %2$s</string>
+	<string name="xIsPlayingY" comment="Playing right now, game is still being played">%1$s is playing %2$s</string>
+	<string name="xWon" comment="Example: Player won!">%s won!</string>
+	<string name="xLost" comment="Example: Player lost!">%s lost!</string>
+	<string name="gameWasDraw">Game was a draw!</string>
+	<string name="winnerIsNotYetDecided">Winner is not yet decided.</string>
+	<string name="gote" comment="Should be 'Gote', unless equivalent written differently exists (ex. 後手 in JP; し - ši in CZ instead of shi)">Gote</string>
+	<string name="white" comment="Alternative to gote">Valkea</string>
+	<string name="sente" comment="Should be 'Sente', unless equivalent written differently exists (ex. 先手 in JP; し - ši in CZ instead of shi)">Sente</string>
+	<string name="black" comment="Alternative to sente">Musta</string>
+	<string name="shitate" comment="Should be 'Shitate', unless equivalent written differently exists (ex. 下手 in JP; し - ši in CZ instead of shi) - https://en.wikipedia.org/wiki/Handicap_(shogi)">Shitate</string>
+	<string name="uwate" comment="Should be 'Uwate', unless equivalent written differently exists (ex. 上手 in JP; し - ši in CZ instead of shi) - https://en.wikipedia.org/wiki/Handicap_(shogi)">Uwate</string>
+	<string name="randomColor" comment="Side - sente/gote">Satunnainen</string>
+	<string name="createAGame">Luo uusi peli</string>
+	<string name="xIsVictorious" comment="%s - sente(black)/gote(white)">%s is victorious</string>
+	<string name="youPlayAsX" comment="%s - sente(black)/gote(white)">You play as %s</string>
+	<string name="itsYourTurn">Sinun vuorosi!</string>
+	<string name="cheatDetected">Cheat Detected</string>
+	<string name="variantEnding">Lopetus varianttisääntöjen mukaan</string>
+	<string name="newOpponent">Uusi vastustaja</string>
+	<string name="yourOpponentWantsToPlayANewGameWithYou">Vastustajasi haluaa pelata uudelleen</string>
+	<string name="joinTheGame">Liity peliin</string>
+	<string name="registeredJoinTheGame">Only registered users can join games from other registered users</string>
+	<string name="outsideYourRating">Your rating is outside the allowed range for this game</string>
+	<string name="gamesOutsideYourRatingRange">Show games outside your rating range</string>
+	<string name="xPlays" comment="%s - sente(black)/gote(white)">%s to play</string>
+	<plurals name="opponentLeftCounter">
+		<item quantity="one">Vastustajasi poistui pelistä. Voit vaatia voiton %s sekunnin kuluttua.</item>
+		<item quantity="other">Vastustajasi poistui pelistä. Voit vaatia voiton %s sekunnin kuluttua.</item>
+	</plurals>
+	<string name="opponentLeftChoices">Toinen pelaaja saattoi lähteä pelistä. Voit ottaa luovutusvoiton, sopia tasapelin tai odottaa häntä.</string>
+	<string name="makeYourOpponentResign">Pakota luovutus</string>
+	<string name="forceResignation">Ota luovutusvoitto</string>
+	<string name="forceDraw">Pakota tasapeli</string>
+	<string name="talkInChat">Kirjoita keskusteluun. Ole kohtelias!</string>
+	<string name="playersCannotSeeMessagesDuringGame">Players cannot see your messages during the game!</string>
+	<string name="theFirstPersonToComeOnThisUrlWillPlayWithYou">Peli aukeaa henkilölle, joka avaa tämän linkin ensimmäiseksi.</string>
+	<string name="xResigned" comment="%s - sente(black)/gote(white)">%s resigned</string>
+	<string name="xLeftTheGame" comment="%s - sente(black)/gote(white)">%s left the game</string>
+	<string name="xDidntMove" comment="%s - sente(black)/gote(white)">%s didn\'t move</string>
+	<string name="xPlayedIllegalMove" comment="%s - sente(black)/gote(white)">%s played an illegal move</string>
+	<string name="shareThisUrlToLetSpectatorsSeeTheGame">Jaa tämä linkki pelin katsojille</string>
+	<string name="theComputerAnalysisHasFailed">Tietokoneanalyysi epäonnistui</string>
+	<string name="viewTheComputerAnalysis">Katso tietokoneanalyysi</string>
+	<string name="requestAComputerAnalysis">Pyydä tietokoneanalyysiä</string>
+	<string name="computerAnalysis">Tietokoneanalyysi</string>
+	<string name="computerAnalysisAvailable">Tietokoneanalyysi käytettävissä</string>
+	<string name="analysis">Analyysilauta</string>
+	<string name="analysisDescription">Analyse shogi positions and variations on an interactive shogi board</string>
+	<string name="depthX">Syvyys %s</string>
+	<string name="serverAnalysis">Server analysis</string>
+	<string name="usingServerAnalysis">Palvelimen analyysi</string>
+	<string name="loadingEngine">Tietokonetta ladataan ...</string>
+	<string name="cloudAnalysis">Pilvianalyysi</string>
+	<string name="localAnalysis">Local analysis</string>
+	<string name="goDeeper" comment="Engine depth">Syvennä analyysiä</string>
+	<string name="showThreat">Näytä uhka</string>
+	<string name="inLocalBrowser">paikallisesta selaimesta</string>
+	<string name="toggleLocalEvaluation">Paikallinen analyysi päälle/päältä</string>
+	<string name="promoteVariation">Nosta muunnelmaa</string>
+	<string name="makeMainLine">Päämuunnelmaksi</string>
+	<string name="deleteFromHere">Poista tästä alkaen</string>
+	<string name="forceVariation">Pakota muunnelmaksi</string>
+	<string name="move">Siirto</string>
+	<plurals name="nbMoves">
+		<item quantity="one">%s move</item>
+		<item quantity="other">%s moves</item>
+	</plurals>
+	<string name="variantLoss">Variantin tappio</string>
+	<string name="variantWin">Variantin voitto</string>
+	<string name="insufficientMaterial">Riittämätön materiaali</string>
+	<string name="pawnMove">Sotilaan siirto</string>
+	<string name="capture">Lyönti</string>
+	<string name="close">Sulje</string>
+	<string name="winning">Voittaa</string>
+	<string name="losing">Häviää</string>
+	<string name="drawn">Tasapeli</string>
+	<string name="unknown">Tuntematon</string>
+	<string name="database">Tietokanta</string>
+	<string name="averageRatingX">Vahvuuslukukeskiarvo %s</string>
+	<string name="recentGames">Viimeaikaiset pelit</string>
+	<string name="topGames">Kärkipelit</string>
+	<string name="noGameFound">Pelejä ei löytynyt</string>
+	<string name="pageNotFound">Page not found</string>
+	<string name="returnToHomepage">Return to homepage</string>
+	<string name="maybeIncludeMoreGamesFromThePreferencesMenu">Voisit sisällyttää lisää pelejä asetusvalikosta?</string>
+	<string name="openingExplorer">Avaustietokanta</string>
+	<string name="xOpeningExplorer">%s -avaustietokanta</string>
+	<string name="allSet">Valmis!</string>
+	<string name="kif" comment="KIF notation, most likely language specific translation doesn't exist">KIF</string>
+	<string name="csa" comment="CSA notation, most likely language specific translation doesn't exist">CSA</string>
+	<string name="importKif">Import KIF</string>
+	<string name="importCsa">Import CSA</string>
+	<string name="delete">Poista</string>
+	<string name="deleteThisImportedGame">Poista tuotu peli?</string>
+	<string name="replayMode">Toistotapa</string>
+	<string name="realtimeReplay">Reaaliaik.</string>
+	<string name="byCPL">Virheet</string>
+	<string name="openStudy">Avaa tutkielma</string>
+	<string name="enable">Käytössä</string>
+	<string name="bestMoveArrow">Parhaan siirron nuoli</string>
+	<string name="evaluationGauge">Arviomittari</string>
+	<string name="multipleLines">Muunnelmien määrä</string>
+	<string name="cpus">Suorittimia</string>
+	<string name="memory">Muistia</string>
+	<string name="infiniteAnalysis">Loputon analyysi</string>
+	<string name="removesTheDepthLimit">Poistaa syvyysrajoituksen ja pitää koneesi lämpöisenä</string>
+	<string name="blunder">Vakava virhe</string>
+	<string name="blunders">Vakavat virheet</string>
+	<string name="mistake">Virhe</string>
+	<string name="mistakes">Virheet</string>
+	<string name="inaccuracy">Epätarkkuus</string>
+	<string name="inaccuracies">Epätarkkuudet</string>
+	<string name="moveTimes">Siirtoihin käytetty aika</string>
+	<string name="flipBoard">Käännä lauta</string>
+	<string name="claimADraw">Vaadi tasapeli</string>
+	<string name="offerDraw">Ehdota tasapeliä</string>
+	<string name="offerAdjournment">Offer adjournment</string>
+	<string name="offerResumption">Offer resumption</string>
+	<string name="acceptResumption">Accept resumption</string>
+	<string name="draw">Tasapeli</string>
+	<string name="gameAdjourned">Game was adjourned</string>
+	<string name="gameResumed">Game was resumed</string>
+	<plurals name="nbPlayers">
+		<item quantity="one">%s pelaaja</item>
+		<item quantity="other">%s pelaajaa</item>
+	</plurals>
+	<string name="currentGames">Meneillään olevat pelit</string>
+	<plurals name="nbGames">
+		<item quantity="one">%s peliä pelattu</item>
+		<item quantity="other">%s peliä pelattu</item>
+	</plurals>
+	<plurals name="nbBookmarks">
+		<item quantity="one">%s oma kirjanmerkki</item>
+		<item quantity="other">%s omaa kirjanmerkkiä</item>
+	</plurals>
+	<string name="viewInFullSize">Näytä täysikokoisena</string>
+	<string name="logOut">Kirjaudu ulos</string>
+	<string name="signIn">Kirjaudu sisään</string>
+	<string name="youNeedAnAccountToDoThat">Tämä toiminto vaatii käyttäjätunnuksen</string>
+	<string name="signUp">Rekisteröidy</string>
+	<string name="computersAreNotAllowedToPlay">Tietokoneet ja tietokoneavusteiset pelaajat eivät ole tervetulleita. Kun pelaat, älä käytä apunasi shakkiohjelmia tai -tietokantoja äläkä toisten pelaajien vinkkejä. Ota myös huomioon, että useamman tilin luomista ei katsota yhtään hyvällä ja johtaa ääritapauksissa porttikieltoon.</string>
+	<string name="games">Pelit</string>
+	<string name="forum">Foorumi</string>
+	<string name="forumDescription">Shogi discussions and feedback about Lishogi development</string>
+	<string name="xPostedInForumY">%1$s lähetti viestin ketjuun %2$s</string>
+	<string name="latestForumPosts">Uusimmat foorumiviestit</string>
+	<string name="players">Pelaajat</string>
+	<string name="friends">Kaverit</string>
+	<string name="discussions">Keskustelut</string>
+	<string name="today">Tänään</string>
+	<string name="yesterday">Eilen</string>
+	<string name="minutesPerSide">Minuuttia per puoli</string>
+	<string name="variant">Variantti</string>
+	<string name="variants">Variantit</string>
+	<string name="timeControl">Aikajärjestelmä</string>
+	<string name="realTime">Pikapeli</string>
+	<string name="correspondence">Kirjeshakki</string>
+	<string name="daysPerTurn">Päivää per vuoro</string>
+	<string name="oneDay">Yksi päivä</string>
+	<plurals name="nbDays">
+		<item quantity="one">%s päivä</item>
+		<item quantity="other">%s päivää</item>
+	</plurals>
+	<plurals name="nbHours">
+		<item quantity="one">%s tunti</item>
+		<item quantity="other">%s tuntia</item>
+	</plurals>
+	<string name="time">Aika</string>
+	<string name="rating">Vahvuusluku</string>
+	<string name="ratingStats">Vahvuuslukutilastot</string>
+	<string name="username">Käyttäjänimi</string>
+	<string name="usernameOrEmail">Käyttäjätunnus tai sähköpostiosoite</string>
+	<string name="changeUsername">Muuta käyttäjänimeä</string>
+	<string name="changeUsernameNotSame">Vain se, onko kirjain iso vai pieni voi muuttua.</string>
+	<string name="changeUsernameDescription">Vaihda käyttäjänimi. Tämän voi tehdä vain kerran ja sen jälkeen voit vain muuttaa käyttäjänimesi kirjoitusasua.</string>
+	<string name="password">Salasana</string>
+	<string name="changePassword">Vaihda salasana</string>
+	<string name="changeEmail">Vaihda sähköpostiosoitetta</string>
+	<string name="email">Sähköpostiosoite</string>
+	<string name="passwordReset">Salasanan uusiminen</string>
+	<string name="loginByEmail">Log in by email</string>
+	<string name="forgotPassword">Unohditko salasanasi?</string>
+	<string name="rank">Sijoitus</string>
+	<string name="rankX">Sijoitus: %s</string>
+	<plurals name="rankIsUpdatedEveryNbMinutes">
+		<item quantity="one">Sijoitus päivitetään %s minuutin välein</item>
+		<item quantity="other">Sijoitus päivitetään %s minuutin välein</item>
+	</plurals>
+	<plurals name="nbPuzzles">
+		<item quantity="one">%s tehtävä</item>
+		<item quantity="other">%s tehtävää</item>
+	</plurals>
+	<string name="gamesPlayed">Pelattua peliä</string>
+	<plurals name="nbGamesWithYou">
+		<item quantity="one">%s pelejä kanssasi</item>
+		<item quantity="other">%s pelejä kanssasi</item>
+	</plurals>
+	<string name="confirm">Confirm</string>
+	<string name="cancel">Peruuta</string>
+	<string name="start" comment="Used in buttons to mean 'Start tournament' or 'Start simul'">Start</string>
+	<string name="timeOut">Aika loppui</string>
+	<string name="drawOfferSent">Tasapeliehdotus lähetetty</string>
+	<string name="drawOfferDeclined">Tasapeliehdotus hylätty</string>
+	<string name="drawOfferAccepted">Tasapeliehdotus hyväksytty</string>
+	<string name="drawOfferCanceled">Tasapeliehdotus peruttu</string>
+	<string name="adjournmentOfferSent">Adjournment offer sent</string>
+	<string name="adjournmentOfferCanceled">Adjournment offer cancelled</string>
+	<string name="adjournmentOfferAccepted">Adjournment offer accepted</string>
+	<string name="resumptionOfferSent">Resumption offer sent</string>
+	<string name="resumptionOfferCanceled">Resumption offer cancelled</string>
+	<string name="xOffersDraw" comment="%s - sente(black)/gote(white)">%s offers draw</string>
+	<string name="xDeclinesDraw" comment="%s - sente(black)/gote(white)">%s declines draw</string>
+	<string name="yourOpponentOffersADraw">Vastustajasi ehdottaa tasapeliä</string>
+	<string name="xOffersAdjournment" comment="%s - sente(black)/gote(white)">%s offers adjournment</string>
+	<string name="xDeclinesAdjournment" comment="%s - sente(black)/gote(white)">%s declines adjournment</string>
+	<string name="yourOpponentOffersAnAdjournment">Your opponent offers an adjournment</string>
+	<string name="xOffersResumption" comment="%s - sente(black)/gote(white)">%s proposes resumption</string>
+	<string name="xDeclinesResumption" comment="%s - sente(black)/gote(white)">%s declines resumption</string>
+	<string name="yourOpponentProposesResumption">Your opponent proposes resumption</string>
+	<string name="makeASealedMove">Make a move, that will be played after the game is resumed</string>
+	<string name="waitingForASealedMove">Waiting for the opponent to make a sealed move</string>
+	<string name="accept">Hyväksy</string>
+	<string name="decline">Hylkää</string>
+	<string name="playingRightNow">Pelaamassa juuri nyt</string>
+	<string name="eventInProgress">Pelataan paraikaa</string>
+	<string name="finished">Päättynyt</string>
+	<string name="finishesX">päättyy %s</string>
+	<string name="abortGame">Keskeytä peli</string>
+	<string name="gameAborted">Peli keskeytetty</string>
+	<string name="rules" comment="As in what you can and can't do">Rules</string>
+	<string name="standard" comment="Variant - meaning standard shogi">Tavallinen</string>
+	<string name="minishogi">Minishogi</string>
+	<string name="chushogi">Chushogi</string>
+	<string name="annanshogi">Annanshogi</string>
+	<string name="kyotoshogi">Kyotoshogi</string>
+	<string name="checkshogi">Checkshogi</string>
+	<string name="dobutsu">Dobutsu</string>
+	<string name="standardDescription" comment="No need to translate it literally, serves as short description of the variant">Standard rules of shogi</string>
+	<string name="minishogiDescription" comment="No need to translate it literally, serves as short description of the variant">Same rules as standard shogi, but played on a smaller 5x5 board</string>
+	<string name="chushogiDescription" comment="No need to translate it literally, serves as short description of the variant">The most popular historical variant of shogi played on a 12x12 board</string>
+	<string name="kyotoshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Modern variant of shogi with alternating unique promotions on a 5x5 board</string>
+	<string name="annanshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Variant similar to standard shogi, where pieces move like friendly pieces behind them</string>
+	<string name="checkshogiDescription" comment="No need to translate it literally, serves as short description of the variant">Just like standard shogi, but first to check opponent\'s king wins</string>
+	<string name="dobutsuDescription" comment="No need to translate it literally, serves as short description of the variant">A beginner-friendly shogi variant on a very small board</string>
+	<string name="unlimited">Rajaton</string>
+	<string name="mode">Tyyppi</string>
+	<string name="casual">Rento</string>
+	<string name="rated">Pisteytetty</string>
+	<string name="casualTournament">Rento</string>
+	<string name="ratedTournament">Pisteytetty</string>
+	<string name="thisGameIsRated">Tämä peli on pisteytetty</string>
+	<string name="rematch">Revanssi</string>
+	<string name="rematchOfferSent">Revanssipyyntö lähetetty</string>
+	<string name="rematchOfferSentX" comment="%s - sente(black)/gote(white)">%s offers rematch</string>
+	<string name="rematchOfferAccepted">Revanssipyyntö hyväksytty</string>
+	<string name="rematchOfferCanceled">Revanssipyyntö peruttu</string>
+	<string name="rematchOfferDeclined">Revanssipyyntö hylätty</string>
+	<string name="cancelRematchOffer">Hylkää revanssipyyntö</string>
+	<string name="viewRematch">Katso revanssi</string>
+	<string name="confirmMove">Vahvista siirto</string>
+	<string name="play">Pelaa</string>
+	<string name="inbox">Postilaatikko</string>
+	<string name="streamerManager">Streamer manager</string>
+	<string name="coachManager">Coach manager</string>
+	<string name="chatRoom">Keskusteluhuone</string>
+	<string name="loginToChat">Kirjaudu chattiin</string>
+	<string name="youHaveBeenTimedOut">Olet jäähyllä.</string>
+	<string name="spectatorRoom">Katsojienhuone</string>
+	<string name="composeMessage">Luo viesti</string>
+	<string name="noNewMessages">Ei uusia viestejä</string>
+	<string name="subject">Aihe</string>
+	<string name="recipient">Vastaanottaja</string>
+	<string name="send">Lähetä</string>
+	<string name="incrementInSeconds">Lisäaika sekunteina</string>
+	<string name="byoyomiInSeconds">Byoyomi in seconds</string>
+	<string name="numberOfPeriods">Number of periods</string>
+	<string name="freeOnlineShogi">Free Online Shogi</string>
+	<string name="spectators">Katsojat:</string>
+	<plurals name="nbRated">
+		<item quantity="one">%s pisteytetty</item>
+		<item quantity="other">%s pisteytettyä</item>
+	</plurals>
+	<plurals name="nbWins">
+		<item quantity="one">%s voittoa</item>
+		<item quantity="other">%s voittoa</item>
+	</plurals>
+	<plurals name="nbLosses">
+		<item quantity="one">%s häviötä</item>
+		<item quantity="other">%s häviötä</item>
+	</plurals>
+	<plurals name="nbDraws">
+		<item quantity="one">%s tasapeliä</item>
+		<item quantity="other">%s tasapeliä</item>
+	</plurals>
+	<plurals name="nbPlaying">
+		<item quantity="one">%s meneillään</item>
+		<item quantity="other">%s meneillään</item>
+	</plurals>
+	<plurals name="nbAdjourned" comment="Paused games">
+		<item quantity="one">%s adjourned</item>
+		<item quantity="other">%s adjourned</item>
+	</plurals>
+	<string name="exportGames">Vie pelejä</string>
+	<string name="export">Export</string>
+	<string name="ratingRange">Vahvuuslukualue</string>
+	<plurals name="giveNbSeconds">
+		<item quantity="one">Anna %s sekuntia</item>
+		<item quantity="other">Anna %s sekuntia</item>
+	</plurals>
+	<string name="thisAccountViolatedTos">This account violated the Lishogi Terms of Service</string>
+	<string name="openingExplorerAndTablebase">Avaus- ja loppupelitietokanta</string>
+	<string name="takeback">Peruuta siirto</string>
+	<string name="proposeATakeback">Ehdota siirron peruutusta</string>
+	<string name="takebackPropositionSent">Siirron peruutusta ehdotettu</string>
+	<string name="takebackPropositionDeclined">Siirron peruutuksen ehdotus hylätty</string>
+	<string name="takebackPropositionAccepted">Siirron peruutuksen ehdotus hyväksytty</string>
+	<string name="takebackPropositionCanceled">Siirron peruutuksen ehdotus peruttu</string>
+	<string name="yourOpponentProposesATakeback">Vastustajasi ehdottaa siirron peruutusta</string>
+	<string name="bookmarkThisGame">Jätä kirjanmerkki tähän peliin</string>
+	<string name="tournament">Turnaus</string>
+	<string name="tournamentLeaderboard">Tournament leaderboard</string>
+	<string name="tournaments">Turnaukset</string>
+	<string name="myTournaments">My tournaments</string>
+	<string name="tournamentPoints">Turnauspisteet</string>
+	<plurals name="nbTournamentPoints">
+		<item quantity="one">%s turnauspiste</item>
+		<item quantity="other">%s turnauspistettä</item>
+	</plurals>
+	<plurals name="nbStudies">
+		<item quantity="one">%s tutkielma</item>
+		<item quantity="other">­%s tutkielmaa</item>
+	</plurals>
+	<string name="viewTournament">Katso turnausta</string>
+	<string name="backToTournament">Takaisin turnaukseen</string>
+	<string name="thematic">Teemallinen</string>
+	<plurals name="moreThanNbRatedGames">
+		<item quantity="one">≥ %s pisteytetty peli</item>
+		<item quantity="other">≥ %s pisteytettyä peliä</item>
+	</plurals>
+	<plurals name="moreThanNbPerfRatedGames">
+		<item quantity="one">≥ %1$s pisteytetty %2$s-peli</item>
+		<item quantity="other">≥ %1$s pisteytettyä %2$s-peliä</item>
+	</plurals>
+	<plurals name="needNbMorePerfGames">
+		<item quantity="one">Sinun pitää pelata vielä %1$s pisteytetty %2$s-peli</item>
+		<item quantity="other">Sinun pitää pelata vielä %1$s pisteytettyä %2$s-peliä</item>
+	</plurals>
+	<plurals name="needNbMoreGames">
+		<item quantity="one">Sinun täytyy pelata vielä %s pisteytetty peli</item>
+		<item quantity="other">Sinun täytyy pelata vielä %s pisteytettyä peliä</item>
+	</plurals>
+	<string name="yourPerfRatingIsProvisional">Vahvuuslukusi %s on tilapäinen</string>
+	<string name="yourPerfRatingIsTooHigh">%1$s-vahvuuslukusi (%2$s) on liian suuri</string>
+	<string name="yourTopWeeklyPerfRatingIsTooHigh">Viikon korkein %1$s-vahvuuslukusi (%2$s) on liian suuri</string>
+	<string name="yourPerfRatingIsTooLow">%1$s-vahvuuslukusi (%2$s) ei riitä</string>
+	<string name="ratedMoreThanInPerf">%2$s-vahvuusluku ≥ %1$s</string>
+	<string name="ratedLessThanInPerf">%2$s-vahvuusluku ≤ %1$s</string>
+	<string name="mustBeInTeam">Tulee olla joukkueessa %s</string>
+	<string name="youAreNotInTeam">Et ole joukkueessa %s</string>
+	<string name="backToGame">Takaisin peliin</string>
+	<string name="siteDescription">Free online shogi server. Play shogi in a clean interface. No registration, no ads, no plugin required. Play shogi with the computer, friends or random opponents.</string>
+	<string name="shogiDescription" comment="Feel free to tweak it">Shogi, also known as \"将棋\" in Japanese, is a two-player strategy board game that has been played in Japan for centuries. It is often referred to as \"Japanese chess\" due to its similarities to the Western game of chess, but has unique features that make it a distinct game in its own right.</string>
+	<string name="learnShogiHereX">If you are not familiar with the rules of shogi, check out - %s.</string>
+	<string name="xJoinedTeamY">%1$s liittyi joukkueeseen %2$s</string>
+	<string name="xCreatedTeamY">%1$s loi joukkueen %2$s</string>
+	<string name="xStartedStreaming">%s alkoi striimata</string>
+	<string name="averageElo">Vahvuuslukukeskiarvo</string>
+	<string name="location">Sijainti</string>
+	<string name="filterGames">Suodata pelejä</string>
+	<string name="reset">Nollaa</string>
+	<string name="apply">Ota käyttöön</string>
+	<string name="save">Tallenna</string>
+	<string name="leaderboard">Pistetaulukko</string>
+	<string name="leaderboards">Leaderboards</string>
+	<string name="bestPlayersInVariousCategories">Best players in various categories</string>
+	<string name="topXPlayersInY" comment="Example: Top 200 best players in chushogi, sorted by rating">Top %1$s best players in %2$s, sorted by rating</string>
+	<string name="selectHandicap">Select handicap</string>
+	<string name="pasteTheSfenStringHere">Paste the SFEN text here</string>
+	<string name="pasteTheKifCsaStringHere">Paste the KIF or CSA text here</string>
+	<string name="fromPosition">Asemasta</string>
+	<string name="default" comment="Default starting position as opposed to custom starting position">Default</string>
+	<string name="continueFromHere">Jatka tästä</string>
+	<string name="toStudy">Tutki</string>
+	<string name="importGame">Tuo peli</string>
+	<string name="importCategory" comment="Category name for games that were imported">Import</string>
+	<string name="importedGame">Game was imported.</string>
+	<string name="importedByX">Imported by %s</string>
+	<string name="importGameKifCsaExplanation">Paste a game KIF or CSA to get a browsable replay, computer analysis, game chat and shareable URL.</string>
+	<plurals name="nbImportedGames">
+		<item quantity="one">%s Tuotua peliä</item>
+		<item quantity="other">%s Tuotua peliä</item>
+	</plurals>
+	<string name="thisIsAShogiCaptcha">This is a shogi CAPTCHA.</string>
+	<string name="clickOnTheBoardToMakeYourMove">Tee siirtosi todistaaksesi olevasi ihminen.</string>
+	<string name="captcha.fail">Please solve the shogi captcha.</string>
+	<string name="notACheckmate">Siirto ei ole shakkimatti</string>
+	<string name="xCheckmatesInOneMove" comment="%s - sente(black)/gote(white)">%s to checkmate in one move</string>
+	<string name="retry">Yritä uudelleen</string>
+	<string name="reconnecting">Yhdistetään uudelleen</string>
+	<plurals name="nbFriendsOnline">
+		<item quantity="one">%s kaveri paikalla</item>
+		<item quantity="other">%s kaveria paikalla</item>
+	</plurals>
+	<string name="noFriendsOnline">Ei kavereita paikalla</string>
+	<string name="findFriends">Etsi kavereita</string>
+	<string name="favoriteOpponents">Suosikkivastustajat</string>
+	<string name="follow">Seuraa</string>
+	<string name="following">Seurataan</string>
+	<string name="followers">Followers</string>
+	<string name="allYouFollow">All players you follow</string>
+	<string name="unfollow">Älä seuraa</string>
+	<string name="block">Estä</string>
+	<string name="blocked">Estetty</string>
+	<string name="unblock">Poista esto</string>
+	<string name="thanksForReport">Thanks for the report</string>
+	<string name="reportedSomeoneBanned">Someone you reported was banned</string>
+	<string name="moderatorsReportReview">The moderators will review it very soon, and take appropriate action.</string>
+	<string name="blockSuggestions">In the meantime, you can block this user:</string>
+	<string name="followsYou">Seuraa sinua</string>
+	<string name="xStartedFollowingY">%1$s alkoi seurata %2$s</string>
+	<plurals name="nbFollowers">
+		<item quantity="one">%s seuraajaa</item>
+		<item quantity="other">%s seuraajaa</item>
+	</plurals>
+	<plurals name="nbFollowing">
+		<item quantity="one">%s seurattua</item>
+		<item quantity="other">%s seurattua</item>
+	</plurals>
+	<string name="more">Lisää</string>
+	<string name="memberSince">Liittynyt</string>
+	<string name="lastSeenActive">Nähty viimeksi %s</string>
+	<string name="challengeToPlay">Haasta peliin</string>
+	<string name="viewChallenge">View challenge</string>
+	<string name="noChallenges">No challenges</string>
+	<string name="player">Pelaaja</string>
+	<string name="list">Lista</string>
+	<string name="graph">Kaavio</string>
+	<plurals name="lessThanNbMinutes">
+		<item quantity="one">Alle %s minuuttia</item>
+		<item quantity="other">Alle %s minuuttia</item>
+	</plurals>
+	<string name="required">Vaadittu.</string>
+	<string name="openTournaments">Avoimet turnaukset</string>
+	<string name="duration">Kesto</string>
+	<string name="winner">Voittaja</string>
+	<string name="standing">Sija</string>
+	<string name="createANewTournament">Luo uusi turnaus</string>
+	<string name="tournamentCalendar">Turnauskalenteri</string>
+	<string name="conditionOfEntry">Liittymisehto:</string>
+	<string name="advancedSettings">Lisäasetukset</string>
+	<string name="safeTournamentName">Valitse asiallinen nimi turnaukselle.</string>
+	<string name="inappropriateNameWarning">Hiemankin epäasiallinen voi aiheuttaa tunnuksesi sulkemisen.</string>
+	<string name="emptyTournamentAnimalName">Leave empty to name the tournament after a random animal.</string>
+	<string name="showAdvancedSettings">Näytä lisäasetukset</string>
+	<string name="makePrivateTournament">Tee turnauksesta yksityinen ja aseta salasana, jolla siihen pääsee</string>
+	<string name="join">Liity</string>
+	<string name="askToJoin" comment="Tournament join request">Ask to join</string>
+	<string name="waitingForApproval" comment="Awaiting join request approval">Waiting for approval</string>
+	<string name="pause">Pause</string>
+	<string name="denied" comment="Was rejected from joining tournament/simul...">Denied</string>
+	<string name="withdraw">Peru osallistuminen</string>
+	<string name="points">Pisteet</string>
+	<string name="wins">Voitot</string>
+	<string name="losses">Tappiot</string>
+	<string name="winStreak">Voittoputki</string>
+	<string name="createdBy">Tekijä:</string>
+	<string name="tournamentIsStarting">Turnaus alkaa</string>
+	<string name="tournamentPairingsAreNowClosed">Paritus turnauksessa on päättynyt.</string>
+	<string name="standByX">Valmistaudu %s, pelaajia paritetaan!</string>
+	<string name="waitingForPlayersToPair">Waiting for more players to start pairing...</string>
+	<string name="youArePlaying">Sinä pelaat!</string>
+	<string name="winRate">Voittoprosentti</string>
+	<string name="berserkRate">Berserkprosentti</string>
+	<string name="performance">Suoritus</string>
+	<string name="tournamentComplete">Turnaus päättynyt</string>
+	<string name="movesPlayed">Siirtoja</string>
+	<string name="xWins" comment="Stats in tournament (ex. Sente wins: 51%)">%s wins</string>
+	<string name="draws">Tasapelejä</string>
+	<string name="nextXTournament">Seuraava %s-turnaus:</string>
+	<string name="averageOpponent">Keskimääräinen vastustaja</string>
+	<string name="membersOnly">Vain jäsenet</string>
+	<string name="boardEditor">Lautaeditori</string>
+	<string name="editorDescription">Load shogi positions or create your own shogi position on a shogi board editor</string>
+	<string name="setTheBoard">Asettele lauta</string>
+	<string name="popularOpenings">Suosittuja avauksia</string>
+	<string name="handicaps">Handicaps</string>
+	<string name="handicap">Handicap</string>
+	<string name="startPosition">Alkuasema</string>
+	<string name="clearBoard">Tyhjennä lauta</string>
+	<string name="fillXHand">Fill hand of %s</string>
+	<string name="savePosition">Tallenna asema</string>
+	<string name="loadPosition">Lataa asema</string>
+	<string name="isPrivate">Yksityinen</string>
+	<string name="reportXToModerators">Ilmianna %s moderaattoreille</string>
+	<string name="profileCompletion">Profiilia täytetty: %s</string>
+	<string name="thisIsProfilePage">This is your profile page.</string>
+	<string name="xRating">%s-vahvuusluku</string>
+	<string name="ifNoneLeaveEmpty">Jätä tyhjäksi jos ei ole</string>
+	<string name="gameCompletionRate">Pelien loppuunvientiprosentti: %s</string>
+	<string name="profile">Profiili</string>
+	<string name="editProfile">Muokkaa profiilia</string>
+	<string name="firstName">Etunimi</string>
+	<string name="lastName">Sukunimi</string>
+	<string name="biography">Kuvaus</string>
+	<string name="country">Maa</string>
+	<string name="socialMediaLinks">Sosiaalisen median linkit</string>
+	<string name="inlineNotation">Rivinsisäinen kommentointi</string>
+	<string name="watchLishogiTV">Watch Lishogi TV</string>
+	<string name="watchLishogiTVDescription">Sit back, relax, and watch the best Lishogi players compete on Lishogi TV</string>
+	<string name="previouslyOnLishogiTV">Previously on Lishogi TV</string>
+	<string name="onlinePlayers">Paikalla olevat pelaajat</string>
+	<string name="onlineBots">Online bots</string>
+	<string name="activeToday">Aktiivisena tänään</string>
+	<string name="activePlayers">Aktiiviset pelaajat</string>
+	<string name="bewareTheGameIsRatedButHasNoClock">Huomaa, että peli on pisteytetty, vaikka siinä ei olekaan aikarajoitetta!</string>
+	<string name="toTrackYourProgress">Seurataksesi edistymistäsi:</string>
+	<string name="goodMove">Hyvä siirto</string>
+	<string name="brilliantMove">Brilliant move</string>
+	<string name="bestMove">Paras siirto!</string>
+	<string name="success">Onnistuit</string>
+	<string name="thankYou">Kiitos!</string>
+	<string name="ratingX">Vahvuusluku: %s</string>
+	<string name="hidden">piilotettu</string>
+	<plurals name="playedXTimes">
+		<item quantity="one">Pelattu %s kertaa</item>
+		<item quantity="other">Pelattu %s kertaa</item>
+	</plurals>
+	<string name="fromGameLink">Pelistä %s</string>
+	<plurals name="nbGamesInPlay">
+		<item quantity="one">%s peliä meneillään</item>
+		<item quantity="other">%s peliä meneillään</item>
+	</plurals>
+	<string name="automaticallyProceedToNextGameAfterMoving">Siirry automaattisesti seuraavaan peliin siirron jälkeen</string>
+	<string name="autoSwitch">Automaattinen siirtyminen</string>
+	<string name="puzzles">Tehtävät</string>
+	<string name="puzzleStorm" comment="Try to keep short - puzzle minigame">Puzzle storm</string>
+	<string name="reportPuzzle">Report puzzle</string>
+	<string name="reportPuzzleReason">Why should the puzzle be removed?</string>
+	<string name="latestUpdates">Viimeisimmät päivitykset</string>
+	<string name="tournamentWinners">Turnausvoittajat</string>
+	<string name="name">Nimi</string>
+	<string name="description">Kuvaus</string>
+	<string name="no">Ei</string>
+	<string name="yes">Kyllä</string>
+	<string name="help">Apu:</string>
+	<string name="createANewTopic">Luo uusi aihe</string>
+	<string name="yourTeamBoards" comment="In forum, listing team discussions">Your team boards</string>
+	<string name="topics">Aiheet</string>
+	<string name="posts">Viestit</string>
+	<string name="lastPost">Viimeisin viesti</string>
+	<string name="views">Katselukertoja</string>
+	<string name="replies">Vastaukset</string>
+	<string name="replyToThisTopic">Vastaa tähän aiheeseen</string>
+	<string name="reply">Vastaa</string>
+	<string name="message">Viesti</string>
+	<string name="xIsTyping" comment="Username is typing...">%s is typing...</string>
+	<string name="createTheTopic">Luo aihe</string>
+	<string name="reportAUser">Raportoi käyttäjä</string>
+	<string name="user">Käyttäjä</string>
+	<string name="reason">Syy</string>
+	<string name="whatIsIheMatter">Mikä hätänä?</string>
+	<string name="cheat">Huijaus</string>
+	<string name="insult">Loukkaus</string>
+	<string name="troll">Trolli</string>
+	<string name="other">Muu</string>
+	<string name="reportDescriptionHelp">Liitä linkki peliin/peleihin ja kerro, mikä on pielessä tämän käyttäjän käytöksessä. Älä vain sano että \"hän huijaa\", vaan kerro meille miksi ajattelet näin. Raporttisi käydään läpi nopeammin, jos se on kirjoitettu englanniksi.</string>
+	<string name="error.provideOneCheatedGameLink">Anna ainakin yksi linkki peliin, jossa epäilet huijaamista.</string>
+	<string name="by">%s</string>
+	<string name="thisTopicIsNowClosed">Tämä aihe on nyt suljettu.</string>
+	<string name="theming">Teemat</string>
+	<string name="questionsAndAnswers">Kysymykset ja vastaukset</string>
+	<string name="notes">Muistiinpanot</string>
+	<string name="typePrivateNotesHere">Kirjoita yksityisiä muistiinpanoja tähän</string>
+	<string name="writeAPrivateNoteAboutThisUser">Write a private note about this user</string>
+	<string name="noNoteYet">No note yet</string>
+	<string name="invalidUsernameOrPassword">Virheellinen käyttäjätunnus tai salasana</string>
+	<string name="incorrectPassword">Salasana ei kelpaa</string>
+	<string name="invalidAuthenticationCode">Todennuskoodi ei kelpaa</string>
+	<string name="emailMeALink">Lähetä minulle linkki</string>
+	<string name="currentPassword">Nykyinen salasana</string>
+	<string name="newPassword">Uusi salasana</string>
+	<string name="newPasswordAgain">Varmista uusi salasana</string>
+	<string name="clockInitialTime">Alkuaika</string>
+	<string name="clockIncrement">Lisäaika</string>
+	<string name="clockByoyomi">Clock byoyomi</string>
+	<string name="privacy">Yksityisyys</string>
+	<string name="letOtherPlayersFollowYou">Anna muiden pelaajien seurata sinua</string>
+	<string name="letOtherPlayersChallengeYou">Anna muiden pelaajien haastaa sinut</string>
+	<string name="letOtherPlayersInviteYouToStudy">Salli muiden pelaajien kutsua sinut tutkielmiin</string>
+	<string name="sound">Äänet</string>
+	<string name="none">Ei ollenkaan</string>
+	<string name="fast">Nopea</string>
+	<string name="normal">Normaali</string>
+	<string name="slow">Hidas</string>
+	<string name="compact">Compact</string>
+	<string name="insideTheBoard">Laudan sisäpuolella</string>
+	<string name="outsideTheBoard">Laudan ulkopuolella</string>
+	<string name="edgeOfTheBoard">Edge of the board</string>
+	<string name="onSlowGames">Hitaissa peleissä</string>
+	<string name="always">Aina</string>
+	<string name="never">Ei koskaan</string>
+	<string name="difficultyEasy">Helppo</string>
+	<string name="difficultyNormal">Keskitaso</string>
+	<string name="difficultyHard">Vaikea</string>
+	<string name="xCompetesInY">%1$s kilpailee turnauksessa %2$s</string>
+	<string name="xAskedY">%1$s kysyi %2$s</string>
+	<string name="xAnsweredY">%1$s vastasi %2$s</string>
+	<string name="xCommentedY">%1$s kommentoi %2$s</string>
+	<string name="victory">Voitit</string>
+	<string name="youWon">You won</string>
+	<string name="defeat">Tappio</string>
+	<string name="youLost">You lost</string>
+	<string name="xVsY" comment="Meaning: Player A versus Player B">%1$s vs %2$s</string>
+	<string name="victoryVsYInZ">%1$s vastustajasta %2$s pelissä %3$s</string>
+	<string name="defeatVsYInZ">%1$s vastustajalta %2$s pelissä %3$s</string>
+	<string name="drawVsYInZ">%1$s vastustajaa %2$s vastaan pelissä %3$s</string>
+	<string name="timeline">Tapahtunutta aikajärjestyksessä</string>
+	<string name="starting" comment="Ex.: Starting: 50 minutes">Alkamassa:</string>
+	<string name="ending" comment="Ex.: Ending: 4th of July">Ending:</string>
+	<string name="allInformationIsPublicAndOptional">Kaikki informaatio on julkista ja vapaaehtoista.</string>
+	<string name="yourCityRegionOrDepartment">Kaupunkisi, alueesi tai maakuntasi.</string>
+	<string name="biographyDescription">Talk about yourself, your interests, what you like in shogi, your favourite openings, players, ...</string>
+	<plurals name="maximumNbCharacters">
+		<item quantity="one">Maksimi: %s merkkiä.</item>
+		<item quantity="other">Maksimi: %s merkkiä.</item>
+	</plurals>
+	<plurals name="blocks">
+		<item quantity="one">%s estettyä pelaajaa</item>
+		<item quantity="other">%s estettyä pelaajaa</item>
+	</plurals>
+	<string name="listBlockedPlayers">Torjutut pelaajat</string>
+	<string name="human">Ihminen</string>
+	<string name="bots">Bots</string>
+	<string name="computer">Tietokone</string>
+	<string name="side">Puoli</string>
+	<string name="clock">Kello</string>
+	<string name="unauthorizedError">Pääsy evätty.</string>
+	<string name="noInternetConnection">Ei Internet-yhteyttä. Voit silti pelata offline-tilassa.</string>
+	<string name="connectedToLishogi">You are now connected to lishogi.org</string>
+	<string name="signedOut">Olet kirjautunut ulos</string>
+	<string name="loginSuccessful">Olet nyt kirjautuneena sisään</string>
+	<string name="playOnTheBoardOffline">Pelaa offline-tilassa kaveria vastaan</string>
+	<string name="playOfflineComputer">Pelaa tietokonetta vastaan</string>
+	<string name="opponent">Vastapelaaja</string>
+	<string name="learnMenu">Opi</string>
+	<string name="studyMenu">Tutki</string>
+	<string name="practice">Harjoittele</string>
+	<string name="community">Yhteisö</string>
+	<string name="tools">Työkalut</string>
+	<string name="increment">Lisäaika</string>
+	<string name="byoyomi">Byoyomi</string>
+	<string name="periods">Periods</string>
+	<string name="playOnline">Pelaa verkossa</string>
+	<string name="playOffline">Pelaa paikallisesti</string>
+	<string name="allowAnalytics">Salli anonyymit tilastot</string>
+	<string name="shareGameURL">Jaa pelin URL</string>
+	<string name="error.required">Tämä kenttä vaaditaan</string>
+	<string name="error.email">Tämä sähköpostiosoite on virheellinen</string>
+	<string name="error.email_acceptable">Tämä sähköpostiosoite ei ole hyväksyttävä</string>
+	<string name="error.email_unique">Tämä sähköpostiosoite on jo käytössä</string>
+	<string name="error.email_different">Tämä on jo nyt sähköpostiosoitteesi</string>
+	<string name="ifRatingIsPlusMinusX">Jos vahvuusluku on ± %s</string>
+	<string name="onlyFriends">Vain ystäville</string>
+	<string name="menu">Valikko</string>
+	<string name="castling">Linnoitus</string>
+	<plurals name="nbForumPosts">
+		<item quantity="one">%s foorumiviesti</item>
+		<item quantity="other">%s foorumiviestiä</item>
+	</plurals>
+	<string name="tpTimeSpentPlaying">Pelaamiseen käytetty aika: %s</string>
+	<string name="watchGames">Katso pelejä</string>
+	<string name="tpTimeSpentOnTV">Aika TV:ssä: %s</string>
+	<string name="watch">Katso</string>
+	<string name="videoLibrary">Videokirjasto</string>
+	<string name="streamersMenu">Striimaajat</string>
+	<string name="mobileApp">Mobiilisovellus</string>
+	<string name="webmasters">Ylläpitäjät</string>
+	<string name="about">Tietoa sivustosta</string>
+	<string name="aboutX">Tietoa %s</string>
+	<string name="xIsAFreeYLibreOpenSourceShogiServer">%1$s is a free (%2$s), libre, no-ads, open source shogi server.</string>
+	<string name="really">oikeasti</string>
+	<string name="contribute">Osallistu</string>
+	<string name="termsOfService">Käyttöehdot</string>
+	<string name="sourceCode">Lähdekoodi</string>
+	<string name="simultaneousExhibitions">Yhtäaikainen näytösottelu</string>
+	<string name="xSimul" comment="Name simul">%s simul</string>
+	<string name="simulComplete">Simul complete</string>
+	<string name="backToSimul">Back to simul</string>
+	<string name="host">Isäntä</string>
+	<string name="hostColorX">Isännän väri: %s</string>
+	<string name="createdSimuls">Äskettäin luodut simultaanit</string>
+	<string name="hostANewSimul">Isännöi uutta simultaania</string>
+	<string name="yourPendingSimuls">Your pending simuls</string>
+	<string name="noSimulFound">Simultaania ei löydy</string>
+	<string name="noSimulExplanation">Tätä simultaaninäytöstä ei ole olemassa.</string>
+	<string name="returnToSimulHomepage">Palaa simultaanin kotisivulle</string>
+	<string name="aboutSimul">Simultaaneissa yksi pelaaja pelaa useampaa pelaajaa vastaan samanaikaisesti.</string>
+	<string name="aboutSimulImage">50:stä vastustajastaan Fischer voitti 47, pelasi kahden kanssa tasan ja hävisi yhdelle.</string>
+	<string name="aboutSimulRealLife">Simultaanien käsite on otettu netin ulkopuolisista tapahtumista; niissä simultaaninäytöksen antaja liikkuu pöydältä toiselle pelaten siirron kerrallaan.</string>
+	<string name="aboutSimulRules">Kun simultaani alkaa, kaikki pelaajat aloittavat pelin isännän kanssa; isäntä pelaa valkeilla nappuloilla. Näytös loppuu kun kaikki pelit ovat loppuneet.</string>
+	<string name="aboutSimulSettings">Simultaanit ovat aina rentoja. Revanssit, siirtojen perumiset ja ajan lisääminen ovat pois käytöstä.</string>
+	<string name="create">Luo</string>
+	<string name="whenCreateSimul">Jos luot simultaanin, sinun täytyy pelata useita pelaajia vastaan kerralla.</string>
+	<string name="simulVariantsHint">Jos valitset useita variantteja, jokainen pelaaja valitsee mihin osallistuu.</string>
+	<string name="simulClockHint">Fischer-kellon asetukset. Mitä enemmän pelaajia on, sitä enemmän aikaa saatat tarvita.</string>
+	<string name="simulAddExtraTime">Voit lisätä aikaa kelloosi selviytyäksesi simultaanista.</string>
+	<string name="simulHostExtraTime">Isännän ylimääräinen aika</string>
+	<string name="numberOfByoyomiPeriods">Number of byoyomi periods</string>
+	<string name="hostColorForEachGame">Host colour for each game</string>
+	<string name="onlyMembersOfTeam">Only members of team</string>
+	<string name="noRestriction">No Restriction</string>
+	<string name="estimatedStart">Estimated start time</string>
+	<string name="simulDescription">Simul description</string>
+	<string name="anythingTellParticipants">Anything you want to tell the participants?</string>
+	<string name="lishogiTournaments">Lishogi tournaments</string>
+	<string name="tournamentShields">Tournament shields</string>
+	<string name="tournamentOfficial">Virallinen</string>
+	<string name="timeBeforeTournamentStarts">Aika ennen turnauksen alkua</string>
+	<string name="averageCentipawnLoss">Keskimääräinen sadasosasotilaan menetys</string>
+	<string name="keyboardShortcuts">Pikanäppäimet</string>
+	<string name="keyMoveBackwardOrForward">siirry eteenpäin/taaksepäin</string>
+	<string name="keyGoToStartOrEnd">siirry alkuun/loppuun</string>
+	<string name="keyShowOrHideComments">näytä/piilota kommentit</string>
+	<string name="keyEnterOrExitVariation">lisää/poista muunnelma</string>
+	<string name="newTournament">Uusi turnaus</string>
+	<string name="tournamentHomeTitle">Shogi tournaments featuring various time controls and variants</string>
+	<string name="tournamentHomeDescription">Play fast-paced shogi tournaments! Join an official scheduled tournament, or create your own. Bullet, Blitz, Classical and more options available for endless shogi fun.</string>
+	<string name="tournamentNotFound">Turnausta ei löydy</string>
+	<string name="tournamentDoesNotExist">Tätä turnausta ei ole olemassa.</string>
+	<string name="tournamentMayHaveBeenCanceled">Se on saatettua perua, jos kaikki pelaajat poistuivat turnauksesta ennen sen alkamista.</string>
+	<string name="returnToTournamentsHomepage">Palaa turnausten aloitussivulle</string>
+	<string name="weeklyPerfTypeRatingDistribution">Viikoittainen pelaajien vahvuuslukujakauma (%s)</string>
+	<string name="monthlyPerfTypeRatingDistribution">Monthly %s rating distribution</string>
+	<plurals name="nbPerfTypePlayersThisWeek">
+		<item quantity="one">%1$s %2$s-pelaaja tällä viikolla.</item>
+		<item quantity="other">%1$s %2$s-pelaajaa tällä viikolla.</item>
+	</plurals>
+	<plurals name="nbPerfTypePlayersThisMonth">
+		<item quantity="one">%1$s %2$s player this month.</item>
+		<item quantity="other">%1$s %2$s players this month.</item>
+	</plurals>
+	<string name="yourPerfTypeRatingIsRating">Sinun %1$s-vahvuuslukusi on %2$s.</string>
+	<string name="youAreBetterThanPercentOfPerfTypePlayers">Olet parempi kuin %1$s %2$s-pelaajista.</string>
+	<string name="userIsBetterThanPercentOfPerfTypePlayers">%1$s on parempi kuin %2$s %3$s-pelaajista.</string>
+	<string name="youDoNotHaveAnEstablishedPerfTypeRating">Sinulla ei ole luotettavaa %s-vahvuuslukua.</string>
+	<string name="yourRating">Vahvuuslukusi</string>
+	<string name="cumulative">Kumulatiivinen</string>
+	<string name="glicko2Rating">Glicko-2 -vahvuusluku</string>
+	<string name="checkYourEmail">Tarkista sähköpostisi</string>
+	<string name="weHaveSentYouAnEmailClickTheLink">Olemme lähettäneet sinulle sähköpostiviestin. Klikkaa viestissä olevaa linkkiä aktivoidaksesi tilisi.</string>
+	<string name="ifYouDoNotSeeTheEmailCheckOtherPlaces">Jos et näe viestiä, tarkista muut paikat joihin se voi olla joutunut (kuten roskaposti- ja spämmikansiot).</string>
+	<string name="weHaveSentYouAnEmailTo">Olemme lähettäneet sähköpostiviestin osoitteeseen %s. Klikkaa viestissä olevaa linkkiä nollataksesi salasanasi.</string>
+	<string name="byRegisteringYouAgreeToBeBoundByOur">Rekistöitymällä hyväksyt lishogiin %s ja sitoudut noudattamaan niitä.</string>
+	<string name="networkLagBetweenYouAndLishogi">Network lag between you and Lishogi</string>
+	<string name="timeToProcessAMoveOnLishogiServer">Time to process a move on Lishogi\'s server</string>
+	<string name="downloadAnnotated">Lataa kommenttien kanssa</string>
+	<string name="downloadRaw">Lataa ilman kommentteja</string>
+	<string name="downloadImported">Imuroi tuotu PGN</string>
+	<string name="printFriendlyPDF">Tulostusystävällinen PDF</string>
+	<string name="crosstable">Pistetaulukko</string>
+	<string name="youCanAlsoScrollOverTheBoardToMoveInTheGame">Voit kelata siirtoja myös hiiren vieritysrullalla.</string>
+	<string name="analysisShapesHowTo">Käytä hiiren kakkospainiketta (tai shiftiä ja ykköspainiketta) piirtääksesi ympyröitä ja nuolia laudalle.</string>
+	<string name="letOtherPlayersMessageYou">Anna muiden käyttäjien lähettää sinulle viestejä</string>
+	<string name="shareYourInsightsData">Share your shogi insights data</string>
+	<string name="withNobody">Ei kenellekään</string>
+	<string name="withFriends">Kavereille</string>
+	<string name="withEverybody">Kaikille</string>
+	<string name="youHaveAlreadyRegisteredTheEmail">Olet jo rekisteröinyt sähköpostiosoitteen: %s</string>
+	<string name="kidMode">Lapsitila</string>
+	<string name="kidModeExplanation">Turvallisuusasia. Lapsitilassa kaikki kommunikointi sivustolla on pois käytöstä. Käytä tätä suojaamaan lasta tai koululaista muilta internetin käyttäjiltä.</string>
+	<string name="inKidModeTheLishogiLogoGetsIconX">In kid mode, the Lishogi logo gets a %s icon, so you know your kids are safe.</string>
+	<string name="enableKidMode">Lapsitila käyttöön</string>
+	<string name="disableKidMode">Lapsitila käytöstä</string>
+	<string name="security">Turvallisuus</string>
+	<string name="thisIsAListOfDevicesThatHaveLoggedIntoYourAccount">Lista laitteista joihin olet kirjautunut tunnuksellasi. Katkaise sessiot, joita et tunnista.</string>
+	<string name="alternativelyYouCanX">Tai voit %s.</string>
+	<string name="sessions">Sessions</string>
+	<string name="revokeAllSessions">katkaista kaikki sessiot</string>
+	<string name="playShogiEverywhere">Play shogi everywhere</string>
+	<string name="features">Features</string>
+	<string name="asFreeAsLishogi">As free as Lishogi</string>
+	<string name="builtForTheLoveOfShogiNotMoney">Built for the love of shogi, not money</string>
+	<string name="everybodyGetsAllFeaturesForFree">Jokainen saa kaikki ominaisuudet ilmaiseksi</string>
+	<string name="zeroAdvertisement">Ei mainoksia</string>
+	<string name="fullFeatured">Kaikki ominaisuudet</string>
+	<string name="phoneAndTablet">Puhelin ja tabletti</string>
+	<string name="bulletBlitzClassical">Luoti, blitz, klassinen</string>
+	<string name="correspondenceShogi">Correspondence shogi</string>
+	<string name="onlineAndOfflinePlay">Online- ja offline-peli</string>
+	<string name="viewTheSolution">Katso ratkaisu</string>
+	<string name="followAndChallengeFriends">Seuraa ja haasta ystäviäsi</string>
+	<plurals name="availableInNbLanguages">
+		<item quantity="one">Saatavilla %s eri kielellä!</item>
+		<item quantity="other">Saatavilla %s eri kielellä!</item>
+	</plurals>
+	<string name="gameAnalysis">Pelianalyysi</string>
+	<string name="xHostsY">%1$s isännöi %2$s</string>
+	<string name="xJoinsY">%1$s liittyi %2$s</string>
+	<string name="xLikesY">%1$s tykkää %2$s</string>
+	<string name="xCreatesStudyY">%1$s loi tutkielman %2$s</string>
+	<string name="quickPairing">Nopea paritus</string>
+	<string name="lobby">Aula</string>
+	<string name="presets" comment="Tab in lobby, try to keep it short">Presets</string>
+	<string name="anonymous">Nimetön</string>
+	<string name="anonymousUser" comment="A player without account (ex. Playing a game against Anonymous)">Anonymous</string>
+	<string name="yourScore">Pisteesi: %s</string>
+	<string name="language">Kieli</string>
+	<string name="background">Tausta</string>
+	<string name="light">Vaalea</string>
+	<string name="dark">Tumma</string>
+	<string name="systemBackground" comment="Background theme based on system preferences dark/light">System</string>
+	<string name="transparent">Läpinäkyvä</string>
+	<string name="customTheme">Custom theme</string>
+	<string name="backgroundImageUrl">Taustakuvan URL:</string>
+	<string name="backgroundColor">Background colour:</string>
+	<string name="gridColor">Grid colour:</string>
+	<string name="gridWidth">Grid width:</string>
+	<string name="board">Board</string>
+	<string name="grid">Grid</string>
+	<string name="gridSlim">Slim</string>
+	<string name="gridThick">Thick</string>
+	<string name="gridVeryThick">Very thick</string>
+	<string name="hands" comment="Title in custom board theme editor">Hands</string>
+	<string name="boardTheme">Laudan tyyli</string>
+	<string name="boardSize">Laudan koko</string>
+	<string name="pieceSet">Nappuloiden tyyli</string>
+	<string name="embedInYourWebsite">Upota sivustollesi</string>
+	<string name="usernameAlreadyUsed">Käyttäjänimi varattu, kokeile jotain toista.</string>
+	<string name="usernamePrefixInvalid">Käyttäjänimen täytyy alkaa kirjaimella.</string>
+	<string name="usernameSuffixInvalid">Käyttäjänimen täytyy loppua kirjaimeen tai numeroon.</string>
+	<string name="usernameCharsInvalid">Käyttäjänimi voi sisältää vain kirjaimia, numeroita, alaviivoja ja väliviivoja.</string>
+	<string name="usernameUnacceptable">Käyttäjänimi ei kelpaa.</string>
+	<string name="directlySupportLishogi">Directly support Lishogi</string>
+	<string name="playShogiInStyle">Play shogi in style</string>
+	<string name="shogiBasics">Shogi basics</string>
+	<string name="shogiResources">Shogi resources</string>
+	<string name="coaches">Valmentajat</string>
+	<string name="invalidNotation">Invalid notation</string>
+	<string name="invalidSfen">Invalid SFEN</string>
+	<string name="error.minLength">Vähimmäispituus on %s</string>
+	<string name="error.maxLength">Enimmäispituus on %s</string>
+	<string name="error.min">Täytyy olla vähintään %s</string>
+	<string name="error.max">Saa olla enintään %s</string>
+	<string name="error.unknown">Virhe</string>
+	<string name="custom">Mukautettu</string>
+	<string name="notifications">Ilmoitukset</string>
+	<string name="challenges">Haasteet</string>
+	<string name="perfRatingX">Vahvuusluku: %s</string>
+	<plurals name="nbSecondsToPlayTheFirstMove">
+		<item quantity="one">%s sekuntia aikaa pelata ensimmäinen siirto</item>
+		<item quantity="other">%s sekuntia aikaa pelata ensimmäinen siirto</item>
+	</plurals>
+	<string name="practiceWithComputer">Harjoittele tietokonetta vastaan</string>
+	<string name="anotherWasX">Oli myös %s</string>
+	<string name="bestWasX">Paras oli %s</string>
+	<string name="youBrowsedAway">Selailit pois</string>
+	<string name="resumePractice">Jatka harjoitusta</string>
+	<string name="theGameIsADraw">Peli on tasapeli.</string>
+	<string name="computerThinking">Tietokone miettii...</string>
+	<string name="seeBestMove">Katso paras siirto</string>
+	<string name="hideBestMove">Piilota paras siirto</string>
+	<string name="getAHint">Haluan vihjeen</string>
+	<string name="evaluatingYourMove">Siirtoasi arvioidaan...</string>
+	<string name="xWinsGame" comment="%s - sente(black)/gote(white)">%s wins</string>
+	<string name="learnFromYourMistakes">Opi virheistäsi</string>
+	<string name="learnFromThisMistake">Opi tästä virheestä</string>
+	<string name="skipThisMove">Ohita tämä siirto</string>
+	<string name="next">Seuraava</string>
+	<string name="prev">Previous</string>
+	<string name="xWasPlayed">%s pelattiin</string>
+	<string name="findBetterMoveForX" comment="%s - sente(black)/gote(white)">Find a better move for %s</string>
+	<string name="resumeLearning">Jatka oppimista</string>
+	<string name="youCanDoBetter">Parempikin löytyy</string>
+	<string name="tryAnotherMoveForX" comment="%s - sente(black)/gote(white)">Try another move for %s</string>
+	<string name="solution">Ratkaisu</string>
+	<string name="waitingForAnalysis">Analyysi käynnissä</string>
+	<string name="noMistakesFoundForX" comment="%s - sente(black)/gote(white)">No mistakes found for %s</string>
+	<string name="doneReviewingXMistakes" comment="%s - sente(black)/gote(white)">Done reviewing %s mistakes</string>
+	<string name="doItAgain">Sama uudelleen</string>
+	<string name="reviewXMistakes" comment="%s - sente(black)/gote(white)">Review %s mistakes</string>
+	<string name="advantage">Etu</string>
+	<plurals name="nbSeconds">
+		<item quantity="one">%s sekunti</item>
+		<item quantity="other">%s sekuntia</item>
+	</plurals>
+	<plurals name="nbMinutes">
+		<item quantity="one">%s minute</item>
+		<item quantity="other">%s minutes</item>
+	</plurals>
+	<string name="opening">Avausvaihe</string>
+	<string name="middlegame">Keskipeli</string>
+	<string name="endgame">Loppupeli</string>
+	<string name="registerToSendChallenges">Rekisteröidy niin voit lähettää haasteita.</string>
+	<string name="youCannotChallengeX">Et voi haastaa pelaajaa %s.</string>
+	<string name="xDoesNotAcceptChallenges">%s ei ota haasteita vastaan.</string>
+	<string name="yourXRatingIsTooFarFromY">%1$s-vahvuuslukusi on liian kaukana pelaajan %2$s vahvuusluvusta.</string>
+	<string name="cannotChallengeDueToProvisionalXRating">Et voi haastaa, koska %s-vahvuuslukusi on tilapäinen.</string>
+	<string name="xOnlyAcceptsChallengesFromFriends">%s ottaa vastaan haasteita vain kavereiltaan.</string>
+	<string name="conditionalPremoves">Ehdolliset esisiirrot</string>
+	<string name="addCurrentVariation">Lisää nykyinen muunnelma</string>
+	<string name="playVariationToCreateConditionalPremoves">Luo ehdollisia esisiirtoja pelaamalla muunnelma</string>
+	<string name="noConditionalPremoves">Ei ehdollisia esisiirtoja</string>
+	<string name="playX">Siirrä %s</string>
+	<plurals name="andSaveNbPremoveLines">
+		<item quantity="one">ja tallenna %s esisiirtolinja</item>
+		<item quantity="other">ja tallenna %s esisiirtolinjaa</item>
+	</plurals>
+	<string name="sorry">Pahoittelumme :(</string>
+	<string name="weHadToTimeYouOutForAWhile">Meidän täytyi komentaa sinut jäähylle hetkeksi.</string>
+	<string name="timeoutExpires">Jäähy päättyy %s.</string>
+	<string name="why">Miksi?</string>
+	<string name="pleasantShogiExperience">We aim to provide a pleasant shogi experience for everyone.</string>
+	<string name="goodPractice">Siksi meidän tulee huolehtia siitä, että kaikki käyttäytyvät asiallisesti.</string>
+	<string name="potentialProblem">Kun mahdollinen ongelma havaitaan, näytämme tämän viestin.</string>
+	<string name="howToAvoidThis">Miten tämän välttää?</string>
+	<string name="playEveryGame">Pelaa pelit loppuun jotka aloitat.</string>
+	<string name="tryToWin">Yritä voittaa (tai edes pelata tasan) joka peli jonka pelaat.</string>
+	<string name="resignLostGames">Luovuta hävityt pelit (äläkä juoksuta kelloa loppuun).</string>
+	<string name="temporaryInconvenience">Pahoittelemme tilapäistä harmia,</string>
+	<string name="wishYouGreatGames">ja toivotamme hyviä pelejä lishogi.org -sivustolla.</string>
+	<string name="thankYouForReading">Kiitos kun luit!</string>
+	<string name="lifetimeScore">Kaikkien aikojen yhteistilanne</string>
+	<string name="currentMatchScore">Nykyisen ottelun tilanne</string>
+	<string name="agreementAssistance">I agree that I will at no time receive assistance during my games (from a shogi computer, book, database or another person).</string>
+	<string name="agreementNice">Vakuutan että käyttäydyn aina muita pelaajia kunnioittaen.</string>
+	<string name="agreementAccount">Vakuutan etten luo useita tunnuksia.</string>
+	<string name="agreementPolicy">Vakuutan että noudatan Lishogiin sääntöjä.</string>
+	<string name="agreeWithX">I agree with: %s</string>
+	<string name="searchOrStartNewDiscussion">Etsi tai aloita uusi keskustelu</string>
+	<string name="edit">Muokkaa</string>
+	<string name="ultrabullet" comment="Translate only if it sounds good in your language, otherwise we can just keep the english name">UltraBullet</string>
+	<string name="bullet" comment="Translate only if it sounds good in your language, otherwise we can just keep the english name">Bullet</string>
+	<string name="blitz" comment="Translate only if it sounds good in your language, otherwise we can just keep the english name">Blitz</string>
+	<string name="veryFastShogi">Very fast shogi</string>
+	<string name="fastShogi">Fast shogi</string>
+	<string name="rapid">Nopea</string>
+	<string name="classical">Klassinen</string>
+	<string name="ultraBulletDesc">Järjettömän nopeat pelit: alle 30 sekuntia</string>
+	<string name="bulletDesc">Hyvin nopeat pelit: alle 3 minuuttia</string>
+	<string name="blitzDesc">Nopeat pelit: 3-8 minuuttia</string>
+	<string name="rapidDesc">Pikapelit: 8-25 minuuttia</string>
+	<string name="classicalDesc">Klassiset pelit: 25 minuuttia tai enemmän</string>
+	<string name="correspondenceDesc">Kirjeshakkipelit: yksi tai useampi päivä per siirto</string>
+	<string name="puzzleDesc">Shogi tactics trainer</string>
+	<string name="important">Tärkeää</string>
+	<string name="yourQuestionMayHaveBeenAnswered">Kysymykseesi saattaa jo löytyä vastaus %1$s</string>
+	<string name="inTheFAQ">FAQ:sta</string>
+	<string name="toReportSomeoneForCheatingOrBadBehavior">Toisen käyttäjän huijauksesta tai huonosta käytöksestä voit ilmoittaa %1$s</string>
+	<string name="useTheReportForm">ilmoituslomakkeella</string>
+	<string name="toRequestSupport">Ongelmiin voit pyytää apua %1$s</string>
+	<string name="tryTheContactPage">yhteydenottosivulta</string>
+	<string name="thisTopicIsArchived">Tämä aihe on arkistoitu, eikä siihen voi enää vastata.</string>
+	<string name="joinTheTeamXToPost">Kirjoittaaksesi tähän foorumiin sinun on liityttävä %1$s</string>
+	<string name="teamNamedX">%1$s -joukkueeseen</string>
+	<string name="youCannotPostYetPlaySomeGames">Et voi vielä lähettää viestejä foorumeihin. Pelaa ensin muutama peli!</string>
+	<string name="subscribe">Tilaa</string>
+	<string name="unsubscribe">Peruuta tilaus</string>
+	<string name="notationSystem">Notation</string>
+	<string name="invadingPieces" comment="Related to impasse (https://lishogi.org/explanation/impasse)">Invading pieces</string>
+	<string name="enteringKing" comment="Related to impasse (https://lishogi.org/explanation/impasse)">Entering king</string>
+	<string name="totalImpasseValue" comment="Related to impasse (https://lishogi.org/explanation/impasse)">Total value</string>
+	<string name="postGameStudy">Post-game study</string>
+	<string name="postGameStudies">Post-game studies</string>
+	<string name="postGameStudyExplanation">Post-game studies are listed in their own category and allow directly offering rematch or seeking a new game.</string>
+	<string name="postGameStudiesOfGame">Post-game studies of this game</string>
+	<string name="studyWithOpponent">Study with opponent</string>
+	<string name="studyOfPlayers">Study of players</string>
+	<string name="studyWith">Study with:</string>
+	<string name="optional" comment="Used in forms to indicate the field is optional">Optional</string>
+	<string name="standardStudy">Standard study</string>
+	<string name="welcomeToX">Welcome to %s!</string>
+	<string name="whatNow">What now?</string>
+	<string name="hereAreSuggestions">Here are a few suggestions:</string>
+	<string name="hangOn" comment="Meaning: wait!">Hang on!</string>
+	<string name="gameInProgressWithX">You have a game in progress with %s.</string>
+	<string name="or" comment="links alternatives: Do X or do Y">or</string>
+	<string name="gameInProgressDescription">You can\'t start a new game until this one is finished.</string>
+	<string name="challengeDeclined">Challenge declined</string>
+	<string name="challengeAccepted">Challenge accepted</string>
+	<string name="challengeCanceled">Challenge canceled</string>
+	<string name="challengeCorrespondenceDescription">Correspondence challenges stay active, even when you leave this page.</string>
+	<string name="openChallenge" comment="A challenge that any 2 players can join">Open challenge</string>
+	<string name="challengeDescription">Join the challenge or watch the game</string>
+	<string name="challengeFromX" comment="From username">Challenge from %s</string>
+	<string name="xChallengesY" comment="PlayerA challenges PlayerB">%1$s challenges %2$s</string>
+	<string name="pressXtoFocus" comment="Focus meaning to have a text box with blinking cursor. Example: Press Enter to focus">Press %s to focus</string>
+	<string name="pressXtoSubmit" comment="Example: Press Enter to submit">Press %s to submit</string>
+	<string name="clickGame">Click to replay, analyse, and discuss the game!</string>
+	<string name="analyse" comment="Verb; After clicking on button saying this, we expect to analyse the position">Analyse</string>
+	<string name="back" comment="As in: go back">Back</string>
+	<string name="preview">Preview</string>
+	<string name="variantNotSupported" comment="Used in engine evaluation for variants like chushogi, annanshogi, etc.">Variant not supported</string>
+	<string name="readyToPlay" comment="Used as a help on a game that can be immediately started without waiting (ai games for example, or timecontrol where another player is already waiting)">Ready to play</string>
+	<string name="generalShogiDiscussionForum" comment="Forum category title">General Shogi Discussion</string>
+	<string name="gameAnalysisForum" comment="Forum category title">Game Analysis</string>
+	<string name="lishogiFeedbackForum" comment="Forum category title">Lishogi Feedback</string>
+	<string name="offTopicDiscussionForum" comment="Forum category title">Off-Topic Discussion</string>
+	<string name="teamXForum" comment="Forum category title">Forum of the team %s</string>
+	<string name="kickPlayer">Kick player</string>
+	<string name="managePlayers" comment="Manage players in tournaments - for tournament organizers">Manage players</string>
+	<string name="notReversible" comment="Attached to action (deleting study for example) that cannot be reversed">Not reversible</string>
+	<string name="shareMainlineUrl" comment="Mainline means moves without variations (branches)">Share mainline URL</string>
+	<string name="tourCreated" comment="title - tournaments created by user">Created</string>
+	<string name="tourRecent">Recently played</string>
+	<string name="tourFormat" comment="Tournament format - arena, round-robin, organized...">Format</string>
+	<string name="tourUpcoming" comment="Upcoming tournaments">Upcoming</string>
+	<string name="bestResults" comment="Best tournament/simul results achieved">Best results</string>
+	<string name="stats" comment="Game, tournament or simul stats">Stats</string>
+	<string name="dateStartedNewest">Date started (newest)</string>
+	<string name="timeAlmostUp" comment="Notification for correspondence games">Time is almost up!</string>
+	<string name="gameAgainstX" comment="Your game against playerX">Game vs %s</string>
+	<string name="pageReload" comment="Confirmation warning">Page needs to be reloaded</string>
+	<plurals name="nbCandidatePlayers" comment="Used in simuls - players request to join, host can accept them">
+		<item quantity="one">%s candidate player</item>
+		<item quantity="other">%s candidate players</item>
+	</plurals>
+	<plurals name="nbAcceptedPlayers" comment="Used in simuls - players request to join, host can accept them">
+		<item quantity="one">%s accepted player</item>
+		<item quantity="other">%s accepted players</item>
+	</plurals>
+	<string name="acceptPlayersStartSimul">Once you\'ve accepted two or more players, you can start the simul.</string>
+	<string name="acceptRandomCandidate">Accept random candidate</string>
+	<string name="exploreSiteAndHaveFun">Explore the site and have fun :)</string>
+	<string name="hakoiriMusumeExplanation" comment="Mini game on 404 pages">Help the king escape through the bottom opening of the board by sliding the pieces.</string>
+	<string name="startDate">Start date</string>
+	<string name="endDate">End date</string>
+	<string name="xJoinedTheGame">%s joined the game</string>
+	<string name="connectingToTheGame">Connecting to the game</string>
+	<string name="bestMoveWasX">Best move was %s</string>
+	<string name="mateCreatedDescription">Checkmate is now unavoidable</string>
+	<string name="mateDelayedDescription" comment="Sequence of moves">Not the best checkmate sequence</string>
+	<string name="mateLostDescription" comment="Sequence of moves">Lost forced checkmate sequence</string>
+	<string name="dotSymbol" comment="If your language uses different symbol (jp: 。), sentence ender.">.</string>
+	<string name="colonSymbol" comment="If your language uses different symbol (jp: ：), example is 'Username: test'">:</string>
+	<string name="tournamentCandidates">Tournament candidates</string>
+	<string name="kickedAndDeniedPlayers">Kicked and denied players</string>
+	<string name="noPlayersJoinedYet">No players joined yet</string>
+	<string name="tourClosed" comment="Tournament cannot be joined anymore, joining was closed">Closed</string>
+	<string name="proMode" comment="Mode where making illegal move loses the game">Professional mode</string>
+	<string name="proModeDescription" comment="Mode where making illegal move loses the game">Illegal moves result in a loss, premoves are disabled, checks are not highlighted and only certain piece sets are allowed</string>
+	<string name="icon">Icon</string>
+	<string name="online">Online</string>
+	<string name="offline">Offline</string>
+	<string name="ranks" comment="Ranks like 1-kyu etc.">Ranks</string>
+	<string name="youRankedUp" comment="Shown when going for example from 2-kyu to 1-kyu">You ranked up!</string>
+	<string name="ranksAfterStable" comment="Ranks like 1-kyu etc.">Ranks are awarded only after stable rating is reached.</string>
+	<string name="leavingLobbyAlert">Leaving this page removes your real time game requests.</string>
+	<string name="oneUrlPerLine">One URL per line.</string>
+	<string name="translate" comment="Button text used to translate forum posts for example">Translate</string>
+	<string name="newPlayerIntro">Welcome to lishogi. If you\'re new here, this quick overview will help you get started and discover what the site offers.</string>
+	<string name="newPlayerRegisterCta">Create an account to unlock all features</string>
+	<string name="newPlayerPreferences">Customize the look and feel of the site - piece sets, boards, notation, sounds and more.</string>
+	<string name="newPlayerLearn">Learn how each piece moves, understand the basic rules, and practice with guided lessons.</string>
+	<string name="newPlayerPlayPeople">Play rated or casual games against other players, or challenge your friends.</string>
+	<string name="newPlayerPlayAi">Practice against the computer and choose a difficulty that matches your level.</string>
+	<string name="newPlayerTournaments">Play in shogi tournaments against other players or organize your own tournaments.</string>
+	<string name="newPlayerPuzzles">Improve your skills by solving shogi puzzles.</string>
+	<string name="newPlayerStudies">Studies and lessons created by the community - or create and share your own.</string>
+	<string name="allLanguages" comment="Name for 'Show all languages' option">All languages</string>
+	<string name="begForDonations">Everything on Lishogi is free for everyone forever. If you can, please consider donating to help the project.</string>
+	<string name="chooseFileOrDrag" comment="Instructions for uploading an image">Choose a file or drag it here</string>
+	<string name="profilePicture" comment="For streamers and coaches">Picture</string>
+	<string name="documentation" comment="Shown in top menu as a link">Documentation</string>
 </resources>

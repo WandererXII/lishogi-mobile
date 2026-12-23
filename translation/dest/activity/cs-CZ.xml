@@ -2,11 +2,11 @@
 <resources>
   <string name="activity">Aktivita</string>
   <string name="hostedALiveStream">Hostoval živý stream</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">Podporuje lichess.org %1$s měsíc jako %2$s</item>
-    <item quantity="few">Podporuje lichess.org %1$s měsíce jako %2$s</item>
-    <item quantity="many">Podporuje lichess.org %1$s měsíců jako %2$s</item>
-    <item quantity="other">Podporuje lichess.org %1$s měsíců jako %2$s</item>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">Podporuje lishogi.org %1$s měsíc jako %2$s</item>
+    <item quantity="few">Podporuje lishogi.org %1$s měsíce jako %2$s</item>
+    <item quantity="many">Podporuje lishogi.org %1$s měsíců jako %2$s</item>
+    <item quantity="other">Podporuje lishogi.org %1$s měsíců jako %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Procvičena %1$s pozice v %2$s</item>
@@ -15,10 +15,10 @@
     <item quantity="other">Procvičeno %1$s pozic v %2$s</item>
   </plurals>
   <plurals name="solvedNbPuzzles">
-    <item quantity="one">Vyřešena %s taktická úloha</item>
-    <item quantity="few">Vyřešeny %s taktické úlohy</item>
-    <item quantity="many">Vyřešeno %s taktických úloh</item>
-    <item quantity="other">Vyřešeno %s taktických úloh</item>
+    <item quantity="one">Vyřešil %s taktické puzzle</item>
+    <item quantity="few">Vyřešil %s taktické puzzle</item>
+    <item quantity="many">Vyřešil %s taktických puzzle</item>
+    <item quantity="other">Vyřešil %s taktických puzzle</item>
   </plurals>
   <plurals name="playedNbGames">
     <item quantity="one">Odehrána %1$s %2$s hra</item>
@@ -34,9 +34,9 @@
   </plurals>
   <plurals name="playedNbMoves">
     <item quantity="one">Hrán %1$s tah</item>
-    <item quantity="few">Hrány %1$s tahy</item>
-    <item quantity="many">Hráno %1$s tahů</item>
-    <item quantity="other">Hráno %1$s tahů</item>
+    <item quantity="few">Hrán %1$s tahy</item>
+    <item quantity="many">Hrán %1$s tahů</item>
+    <item quantity="other">Hrán %1$s tahů</item>
   </plurals>
   <plurals name="inNbCorrespondenceGames">
     <item quantity="one">v %1$s korespondenční partii</item>
@@ -47,14 +47,8 @@
   <plurals name="completedNbGames">
     <item quantity="one">Dokončena %s korespondenční partie</item>
     <item quantity="few">Dokončeny %s korespondenční partie</item>
-    <item quantity="many">Dokončeno %s korespondenčních partií</item>
+    <item quantity="many">Dokončeno %s korespondenční partie</item>
     <item quantity="other">Dokončeno %s korespondenčních partií</item>
-  </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="one">Dokončena %1$s %2$s korespondenční partie</item>
-    <item quantity="few">Dokončeny %1$s %2$s korespondenční partie</item>
-    <item quantity="many">Dokončeno %1$s %2$s korespondenčních partii</item>
-    <item quantity="other">Dokončeno %1$s %2$s korespondenčních partii</item>
   </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">Začali jste sledovat %s hráče</item>
@@ -98,14 +92,7 @@
     <item quantity="many">Skončil #%1$s (top %2$s%%) s %3$s hrami v %4$s</item>
     <item quantity="other">Skončil #%1$s (top %2$s%%) s %3$s hrami v %4$s</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">Účast v %s švýcarském turnaji</item>
-    <item quantity="few">Účast ve %s švýcarských turnajích</item>
-    <item quantity="many">Účast v %s švýcarských turnajích</item>
-    <item quantity="other">Účast v %s švýcarských turnajích</item>
-  </plurals>
-  <string name="rankedInSwissTournament">%1$s. místo v turnaji %2$s</string>
-  <string name="signedUp">Vytvořen účet na lichess</string>
+  <string name="signedUp">Vytvořen účet na lishogi</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Přidal se k %s týmu</item>
     <item quantity="few">Přidal se k %s týmům</item>

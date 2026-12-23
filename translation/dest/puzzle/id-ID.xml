@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="puzzles">Teka-teki</string>
   <string name="puzzleThemes">Tema teka-teki</string>
   <string name="recommended">Direkomendasikan</string>
   <string name="phases">Tahapan</string>
@@ -12,12 +11,12 @@
   <string name="origin">Asal</string>
   <string name="specialMoves">Langkah spesial</string>
   <string name="didYouLikeThisPuzzle">Apakah anda menyukai teka-teki ini?</string>
-  <string name="findTheBestMoveForWhite">Temukan langkah terbaik putih.</string>
-  <string name="findTheBestMoveForBlack">Temukan langkah terbaik hitam.</string>
+  <string name="voteToLoadNextOne">Isi untuk memanggil yang satunya lagi!</string>
+  <string name="yourPuzzleRatingX">Your puzzle rating: %s</string>
+  <string name="findTheBestMoveForX" comment="%s - sente(black)/gote(white)">Find the best move for %s.</string>
   <string name="toGetPersonalizedPuzzles">Untuk mendapatkan teka-teki yang diatur:</string>
   <string name="puzzleId">Teka-teki %s</string>
   <string name="puzzleOfTheDay">Teka-teki hari ini</string>
-  <string name="dailyPuzzle">Teka-teki harian</string>
   <string name="clickToSolve">Klik untuk jawabannya</string>
   <string name="goodMove">Langkah bagus</string>
   <string name="bestMove">Langkah Baik!</string>
@@ -31,49 +30,34 @@
   <plurals name="playedXTimes">
     <item quantity="other">Dimainkan %s kali</item>
   </plurals>
-  <string name="fromGameLink">Dari game %s</string>
+  <plurals name="xMovesLeft">
+    <item quantity="other">%s moves left</item>
+  </plurals>
+  <string name="puzzleSource">Source: %s</string>
   <string name="continueTraining">Lanjutkan latihan</string>
   <string name="difficultyLevel">Level Sulit</string>
   <string name="normal">Normal</string>
   <string name="easier">Lebih mudah</string>
   <string name="easiest">Paling mudah</string>
-  <plurals name="nbPointsBelowYourPuzzleRating">
-    <item quantity="other">%s poin dibawah rating teka-teki Anda</item>
-  </plurals>
   <string name="harder">Lebih sulit</string>
   <string name="hardest">Paling sulit</string>
-  <plurals name="nbPointsAboveYourPuzzleRating">
-    <item quantity="other">%s poin diatas rating teka-teki Anda</item>
-  </plurals>
   <string name="example">Contoh</string>
   <string name="addAnotherTheme">Tambah tema lainnya</string>
-  <string name="nextPuzzle">Teka-teki selanjutnya</string>
   <string name="jumpToNextPuzzleImmediately">Lompat ke teka-teki berikutnya segera</string>
   <string name="puzzleDashboard">Beranda Teka-teki</string>
+  <string name="puzzleDashboardSubtitle">Train, analyse, improve</string>
   <string name="improvementAreas">Area Penyempurnaan</string>
+  <string name="improvementAreasSubtitle">Train these to optimize your progress!</string>
   <string name="strengths">Kekuatan</string>
+  <string name="strengthsSubtitle">You perform the best in these themes</string>
   <string name="history">Riwayat teka-teki</string>
   <string name="solved">diselesaikan</string>
   <string name="failed">gagal</string>
-  <string name="streakDescription">Pecahkan teka-teki yang semakin sulit dan bangun kemenangan beruntun. Tidak ada jam, jadi luangkan waktu Anda. Satu langkah salah, dan permainan berakir! Tapi Anda dapat melewati gerakan per sesi.</string>
-  <string name="yourStreakX">Garis Anda: %s</string>
-  <string name="streakSkipExplanation">Lewati gerakan ini untuk mempertahankan garis Anda! Hanya bekerja sekali per pertandingan.</string>
-  <string name="continueTheStreak">Lanjutkan garisnya</string>
-  <string name="newStreak">Garis baru</string>
-  <string name="fromMyGames">Dari permainan saya</string>
-  <string name="lookupOfPlayer">Cari teka-teki dari sebuah permainan pemain</string>
-  <string name="searchPuzzles">Cari teka-teki</string>
-  <string name="fromMyGamesNone">Anda tidak memiliki teka-teki dalam database, tetapi Lichess masih sangat mencintai Anda.
-Mainkan permainan cepat dan klasik untuk meningkatkan kesempatan Anda agar sebuah teka-teki dari Anda dapat ditambahkan!</string>
-  <string name="puzzleDashboardDescription">Latih, analisis, meningkat</string>
-  <plurals name="nbPlayed">
-    <item quantity="other">%s dimainkan</item>
-  </plurals>
-  <plurals name="nbToReplay">
-    <item quantity="other">%s dapat diulang</item>
-  </plurals>
-  <string name="percentSolved">%s selesai</string>
-  <string name="noPuzzlesToShow">Tidak ada apa apa, silahkan mainkan taktik terlebih dahulu!</string>
-  <string name="improvementAreasDescription">Latih ini untuk mengoptimisasi kemajuan anda!</string>
-  <string name="strengthDescription">Performa anda baik di tema-tema ini</string>
+  <string name="fromMyGames">From my games</string>
+  <string name="lookupOfPlayer">Lookup puzzles from a player\'s games</string>
+  <string name="fromXGames">Puzzles from %s\' games</string>
+  <string name="submissions">Puzzle submissions</string>
+  <string name="submittedByX">Puzzles submitted by %s</string>
+  <string name="searchPuzzles">Search puzzles</string>
+  <string name="fromXGamesFound">%1$s puzzles found in %2$s games</string>
 </resources>

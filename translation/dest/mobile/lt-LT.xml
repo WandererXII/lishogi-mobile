@@ -1,20 +1,163 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="acceptDraw" comment="Over the board dialog asking whether to accept a draw after threefold repetition.">Priimti lygiąsias?</string>
+  <string name="about" comment="Title of the menu and screen with information about the app and the server.">Apie</string>
   <string name="account" comment="The account screen title.">Paskyra</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Paskyros nuostatos</string>
-  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Šie nustatymai taikomi jūsų „Lichess“ paskyrai ir bus naudojami visuose įrenginiuose.</string>
+  <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Šie nustatymai taikomi jūsų „Lishogi“ paskyrai ir bus naudojami visuose įrenginiuose.</string>
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Pridėti prie studijų</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Leisti atšaukti ėjimus ir rodyti patarimus</string>
+  <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Lentos paryškinimai (paskutinis ėjimas ir šachas)</string>
+  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Atstatyti spalvas į pradines</string>
+  <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Apskaičiuojami ėjimai...</string>
+  <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Gali būti išjungta partijos metu per lentos meniu</string>
+  <string name="cancelRematchOffer" comment="Button of a finished game.">Atšaukti revanšo pasiūlymą</string>
+  <string name="challengeDeclineCasual" comment="Reason given for declining a challenge.">Vietoje šio iššūkio atsiųskite nevertinamą iššūkį.</string>
+  <string name="challengeDeclineGeneric" comment="Reason given for declining a challenge.">Šiuo metu iššūkių nepriimu.</string>
+  <string name="challengeDeclineLater" comment="Reason given for declining a challenge.">Šiuo metu nepriimu iššūkių, pabandykite dar kartą vėliau.</string>
+  <string name="challengeDeclineNoBot" comment="Reason given for declining a challenge.">Nepriimu iššūkių iš programų.</string>
+  <string name="challengeDeclineOnlyBot" comment="Reason given for declining a challenge.">Priimu iššūkius tik iš programų.</string>
+  <string name="challengeDeclineRated" comment="Reason given for declining a challenge.">Vietoje šio iššūkio atsiųskite vertinamą iššūkį.</string>
+  <string name="challengeDeclineStandard" comment="Reason given for declining a challenge.">Šiuo metu nepriimu variantų iššūkių.</string>
+  <string name="challengeDeclineTimeControl" comment="Reason given for declining a challenge.">Nepriimu iššūkių su šia laiko kontrole.</string>
+  <string name="challengeDeclineTooFast" comment="Reason given for declining a challenge.">Ši laiko kontrolė man per greita, kitame iššūkyje nurodykite lėtesnį žaidimą.</string>
+  <string name="challengeDeclineTooSlow" comment="Reason given for declining a challenge.">Ši laiko kontrolė man per lėta, kitame iššūkyje nurodykite greitesnį žaidimą.</string>
+  <string name="challengeDeclineVariant" comment="Reason given for declining a challenge.">Šiuo metu nenoriu žaisti šio varianto.</string>
+  <string name="challengeX" comment="Title of the form that challenges a player. %s is the user name.">Teikti iššūkį %s</string>
+  <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Slėpti variantus</string>
+  <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Kompiuterinė analizė išjungta</string>
+  <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Rasti langelį</string>
+  <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Pavadinti langelį</string>
+  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Turite 30 sekundžių pažymėti kiek galima daugiau langelių!</string>
+  <string name="copyToClipboard" comment="Menu of a chat message.">Kopijuoti į iškarpinę</string>
+  <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Korespondencinių partijų naujienos</string>
+  <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Siųstis anotuotą</string>
+  <string name="downloadRaw" comment="Downloads a game with its moves only.">Siųstis neapdorotą</string>
+  <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Lygiųjų dažnumas</string>
+  <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Įjungti</string>
+  <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Žaidimas kaip GIF animacija</string>
   <string name="homeTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Namai</string>
+  <string name="inlineNotation" comment="Analysis setting: write the moves one after the other, not in columns.">Įterptas žymėjimas</string>
+  <string name="kidModeIsEnabled" comment="Shown in the account menu.">Vaiko funkcija įjungta.</string>
+  <string name="loadPosition" comment="Button of the board editor.">Įkelti poziciją</string>
+  <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Jūsų paskyra yra valdoma ir negali būti uždaryta.</string>
+  <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
+    <item quantity="one">%s prisijungęs draugas</item>
+    <item quantity="few">%s prisijungę draugai</item>
+    <item quantity="many">%s prisijungusių draugų</item>
+    <item quantity="other">%s prisijungusių draugų</item>
+  </plurals>
+  <string name="nextChapter" comment="Button of a study.">Kitas skyrius</string>
+  <string name="nothingToSeeHere" comment="Shown instead of an empty list.">Nieko naujo.</string>
   <string name="okButton" comment="This is used in varius confirmations dialogs. Translation should be short." maxLength="10">OK</string>
+  <string name="ongoing" comment="Title of the list of running tournaments.">Vykstančios</string>
+  <string name="onlyExistingConversations" comment="Value of the setting for who can send messages to the user.">Tik esami pokalbiai</string>
+  <string name="orLetYourOpponentScanQrCode" comment="Shown on the screen of an open challenge.">Arba leiskite priešininkui nuskenuoti šį QR kodą</string>
   <string name="overTheBoard" comment="Used in the main play menu to launch the Over the board game mode.">Žaidimas lentoje</string>
   <string name="positionLeft" comment="Appears in the board settings screen to indicate clock position.">Kairė</string>
   <string name="positionRight" comment="Appears in the board settings screen to indicate clock position.">Dešinė</string>
+  <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Prabalsuoti prieš</string>
+  <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
+    <item quantity="one">%s sužaistas</item>
+    <item quantity="few">%s sužaisti</item>
+    <item quantity="many">%s sužaista</item>
+    <item quantity="other">%s sužaista</item>
+  </plurals>
+  <plurals name="puzzleNbToReplay" comment="Dashboard of the puzzles: button that replays the failed ones.">
+    <item quantity="one">%s sužaisti</item>
+    <item quantity="few">%s sužaisti</item>
+    <item quantity="many">%s sužaisti</item>
+    <item quantity="other">%s sužaisti</item>
+  </plurals>
+  <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Nėra ką rodyti, pirma išspręskite galvosūkių!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Užduotys</string>
+  <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Prabalsuoti už</string>
+  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Greitas suporavimas</string>
+  <string name="recentGames" comment="Title of the list of the last games of the user.">Paskiausios partijos</string>
+  <string name="resignTheGame" comment="Confirmation of the button that resigns.">Pasiduoti</string>
+  <string name="resume" comment="Button of the shogi clock.">Tęsti</string>
   <string name="settingsClockPosition" comment="Clock position entry in main settings screen.">Laikrodžio vieta</string>
-  <string name="shareGamePGN" comment="Menu action that shares the PGN of a game">Dalintis PGN</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Pasidalinti žaidimo adresu</string>
+  <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Rodyti variacijų rodykles</string>
+  <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Prasidės po</string>
+  <string name="stormThisMonth" comment="Highscore of the month.">Šį mėnesį</string>
+  <string name="stormThisWeek" comment="Highscore of the week.">Šią savaitę</string>
+  <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Sveikiname! Jūs pabaigėte šią pamoką.</string>
+  <string name="takeback" comment="Button that asks to take the last move back.">Atsiimti ėjimą</string>
+  <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
+    <item quantity="one">po %s dienos</item>
+    <item quantity="few">po %s dienų</item>
+    <item quantity="many">po %s dienos</item>
+    <item quantity="other">po %s dienų</item>
+  </plurals>
+  <plurals name="timeagoInNbHours" comment="How long ago, or in how long.">
+    <item quantity="one">po %s valandos</item>
+    <item quantity="few">po %s valandų</item>
+    <item quantity="many">po %s valandos</item>
+    <item quantity="other">po %s valandų</item>
+  </plurals>
+  <plurals name="timeagoInNbMinutes" comment="How long ago, or in how long.">
+    <item quantity="one">po %s minutės</item>
+    <item quantity="few">po %s minučių</item>
+    <item quantity="many">po %s minutės</item>
+    <item quantity="other">po %s minučių</item>
+  </plurals>
+  <plurals name="timeagoInNbMonths" comment="How long ago, or in how long.">
+    <item quantity="one">po %s mėnesio</item>
+    <item quantity="few">po %s mėnesių</item>
+    <item quantity="many">po %s mėnesio</item>
+    <item quantity="other">po %s mėnesių</item>
+  </plurals>
+  <plurals name="timeagoInNbSeconds" comment="How long ago, or in how long.">
+    <item quantity="one">po %s sekundės</item>
+    <item quantity="few">po %s sekundžių</item>
+    <item quantity="many">po %s sekundės</item>
+    <item quantity="other">po %s sekundžių</item>
+  </plurals>
+  <plurals name="timeagoInNbWeeks" comment="How long ago, or in how long.">
+    <item quantity="one">po %s savaitės</item>
+    <item quantity="few">po %s savaičių</item>
+    <item quantity="many">po %s savaitės</item>
+    <item quantity="other">po %s savaičių</item>
+  </plurals>
+  <plurals name="timeagoNbDaysAgo" comment="How long ago, or in how long.">
+    <item quantity="one">Prieš %s dieną</item>
+    <item quantity="few">Prieš %s dienas</item>
+    <item quantity="many">Prieš %s dienos</item>
+    <item quantity="other">Prieš %s dienų</item>
+  </plurals>
+  <plurals name="timeagoNbHoursAgo" comment="How long ago, or in how long.">
+    <item quantity="one">Prieš %s valandą</item>
+    <item quantity="few">Prieš %s valandas</item>
+    <item quantity="many">Prieš %s valandos</item>
+    <item quantity="other">Prieš %s valandų</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesAgo" comment="How long ago, or in how long.">
+    <item quantity="one">Prieš %s minutę</item>
+    <item quantity="few">Prieš %s minutes</item>
+    <item quantity="many">Prieš %s minutės</item>
+    <item quantity="other">Prieš %s minučių</item>
+  </plurals>
+  <plurals name="timeagoNbMinutesRemaining" comment="How long ago, or in how long.">
+    <item quantity="one">Liko %s minutė</item>
+    <item quantity="few">Liko %s minutės</item>
+    <item quantity="many">Liko %s minučių</item>
+    <item quantity="other">Liko %s minučių</item>
+  </plurals>
+  <plurals name="timeagoNbMonthsAgo" comment="How long ago, or in how long.">
+    <item quantity="one">Prieš %s mėnesį</item>
+    <item quantity="few">Prieš %s mėnesius</item>
+    <item quantity="many">Prieš %s mėnesio</item>
+    <item quantity="other">Prieš %s mėnesių</item>
+  </plurals>
+  <plurals name="timeagoNbWeeksAgo" comment="How long ago, or in how long.">
+    <item quantity="one">Prieš %s savaitę</item>
+    <item quantity="few">Prieš %s savaites</item>
+    <item quantity="many">Prieš %s savaitės</item>
+    <item quantity="other">Prieš %s savaičių</item>
+  </plurals>
+  <string name="timeagoRightNow" comment="How long ago, or in how long.">dabar</string>
+  <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Įjungti ėjimų komentarus</string>
+  <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Arenos turnyrų DUK</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Variantas %s nepalaikomas šioje versijoje.</string>
   <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Žiūrėk</string>
 </resources>

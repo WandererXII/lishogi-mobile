@@ -2,11 +2,11 @@
 <resources>
   <string name="activity">Актыўнасць</string>
   <string name="hostedALiveStream">Правялі прамую трансляцыю</string>
-  <plurals name="supportedNbMonths">
-    <item quantity="one">Падтрымаў lichess.org на %1$s месяц як %2$s</item>
-    <item quantity="few">Падтрымаў lichess.org на %1$s месяцы як %2$s</item>
-    <item quantity="many">Падтрымаў lichess.org на %1$s месяцаў як %2$s</item>
-    <item quantity="other">Падтрымаў lichess.org на %1$s месяцаў як %2$s</item>
+  <plurals name="supportedNbMonths" comment="supportedNbMonths [one] [other]&#10;&#10;Supported lishogi.org for 4 months as a Patron. The second one always says &quot;Patron&quot; but it's actually a link.">
+    <item quantity="one">Падтрымаў lishogi.org на %1$s месяц як %2$s</item>
+    <item quantity="few">Падтрымаў lishogi.org на %1$s месяцы як %2$s</item>
+    <item quantity="many">Падтрымаў lishogi.org на %1$s месяцаў як %2$s</item>
+    <item quantity="other">Падтрымаў lishogi.org на %1$s месяцаў як %2$s</item>
   </plurals>
   <plurals name="practicedNbPositions">
     <item quantity="one">Практыкавана пазіцыя %1$s у %2$s</item>
@@ -50,12 +50,6 @@
     <item quantity="many">Згуляна %s гульняў па ліставанні</item>
     <item quantity="other">Згуляна %s гульняў па ліставанні</item>
   </plurals>
-  <plurals name="completedNbVariantGames">
-    <item quantity="one">Згуляна %1$s %2$s гульня па ліставанні</item>
-    <item quantity="few">Згуляна %1$s %2$s гульні па ліставанні</item>
-    <item quantity="many">Згуляна %1$s %2$s гульняў па ліставанні</item>
-    <item quantity="other">Згуляна %1$s %2$s гульняў па ліставанні</item>
-  </plurals>
   <plurals name="followedNbPlayers">
     <item quantity="one">Падпісаўся на %s гульца</item>
     <item quantity="few">Падпісаўся на %s гульцоў</item>
@@ -98,14 +92,7 @@
     <item quantity="many">Заняў %1$s месца (лепшыя %2$s%%) турніру %4$s, узяўшы ўдзел у %3$s гульнях</item>
     <item quantity="other">Заняў %1$s месца (лепшыя %2$s%%) турніру %4$s, узяўшы ўдзел у %3$s гульнях</item>
   </plurals>
-  <plurals name="competedInNbSwissTournaments">
-    <item quantity="one">Паўдзельнічаў(-ла) у %s турніры па швейцарскай сістэме</item>
-    <item quantity="few">Паўдзельнічаў(-ла) у %s турнірах па швейцырскай сістэме</item>
-    <item quantity="many">Паўдзельнічаў(-ла) у %s турнірах па швейцырскай сістэме</item>
-    <item quantity="other">Паўдзельнічаў(-ла) у %s турнірах па швейцырскай сістэме</item>
-  </plurals>
-  <string name="rankedInSwissTournament">Скончыў на %1$s месцы ў %2$s</string>
-  <string name="signedUp">Зарэгістраваўся на lichess</string>
+  <string name="signedUp">Зарэгістраваўся на lishogi</string>
   <plurals name="joinedNbTeams">
     <item quantity="one">Далучыўся да %s каманды</item>
     <item quantity="few">Далучыўся да %s каманд</item>

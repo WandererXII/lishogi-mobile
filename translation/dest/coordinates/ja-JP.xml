@@ -1,24 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="coordinates">マスの位置</string>
-  <string name="coordinateTraining">座標を読むトレーニング</string>
-  <string name="averageScoreAsWhiteX">白番での平均スコア: %s</string>
-  <string name="averageScoreAsBlackX">黒番での平均スコア: %s</string>
-  <string name="knowingTheChessBoard">チェス盤の座標がすぐわかるのは非常にだいじなスキルです。</string>
-  <string name="mostChessCourses">チェスの講座、問題はほとんど「代数式」という記譜法を使っています。</string>
-  <string name="talkToYourChessFriends">またチェスの友人と話をするのも簡単になります。双方がいわば「チェス語」を理解しているからです。</string>
-  <string name="youCanAnalyseAGameMoreEffectively">このマスはどこか、いちいち探すことがなくなれば、ゲームの検討も効率よくできます。</string>
-  <string name="aCoordinateAppears">ボード上にマスの名前が表示されるので、そのマスをクリックしてください。</string>
-  <string name="aSquareIsHighlightedExplanation">ボード上にハイライト表示されるマスの座標（たとえば「e4」）を入力してください。</string>
-  <string name="youHaveThirtySeconds">30 秒の間にできるだけ多くのマスを正しくクリック！</string>
-  <string name="goAsLongAsYouWant">じっくりどうぞ、時間制限なしです！</string>
-  <string name="showCoordinates">座標を表示</string>
-  <string name="showCoordsOnAllSquares">すべてのマスに座標を表示</string>
-  <string name="showPieces">駒を表示</string>
-  <string name="startTraining">トレーニングを開始</string>
-  <string name="findSquare">マスを探す</string>
-  <string name="nameSquare">マスの名前を入力</string>
-  <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">一部のファイルとランクだけ練習</string>
-  <string name="enterTheCoordinate">座標を入力してください</string>
-  <string name="pressEnterToStart">%s を押してスタート</string>
+	<string name="coordinates">符号</string>
+	<string name="coordinateTraining">符号トレーニング</string>
+	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">%1$sでの平均スコア: %2$s</string>
+	<string name="knowingTheShogiBoard">将棋盤の符号を知ることは、とても重要なスキルです。</string>
+	<string name="mostShogiCourses">すべての将棋講座、問題では、何らかの表記法が用いられています。日本式と西洋式のいずれかを選ぶことができます。</string>
+	<string name="talkToYourShogiFriends">また将棋の友人と話をするのも簡単になります。双方がいわば「将棋語」を理解しているからです。</string>
+	<string name="youCanAnalyseAGameMoreEffectively">符号を素早く把握できれば、より効果的に対局を検討できます。</string>
+	<string name="aSquareNameAppears">盤上にマスの名前が表示されるので、そのマスをクリックしてください。30 秒間でできるだけ正しく多くのマスをクリックしてください！</string>
+	<string name="startTraining">トレーニングを開始</string>
 </resources>

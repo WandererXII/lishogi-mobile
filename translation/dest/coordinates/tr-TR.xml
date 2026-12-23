@@ -1,24 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="coordinates">Koordinatlar</string>
-  <string name="coordinateTraining">Koordinat Antrenmanı</string>
-  <string name="averageScoreAsWhiteX">Beyaz olarak ortalama skor: %s</string>
-  <string name="averageScoreAsBlackX">Siyah olarak ortalama skor: %s</string>
-  <string name="knowingTheChessBoard">Satranç tahtasının koordinatlarını bilmek çok önemli bir satranç becerisidir:</string>
-  <string name="mostChessCourses">Satranç derslerinin ve alıştırmalarının çoğunda cebirsel gösterim kullanılır.</string>
-  <string name="talkToYourChessFriends">\"Satranç dilini\" anlayabildiğin için satranç oynayan arkadaşlarınla anlaşman daha kolay bir hâl alır.</string>
-  <string name="youCanAnalyseAGameMoreEffectively">Karelerin adlarını iyice bilirsen oyunları daha etkili bir şekilde analiz edebilirsin.</string>
-  <string name="aCoordinateAppears">Tahta üzerinde sana verilecek koordinata karşılık gelen kareye tıklamalısın.</string>
-  <string name="aSquareIsHighlightedExplanation">Tahta üzerinde gösterilen karenin koordinatını yazmalısın (\"e4\" gibi).</string>
-  <string name="youHaveThirtySeconds">30 saniye içinde kaç tane kare bulabilirsen!</string>
-  <string name="goAsLongAsYouWant">İstediğin kadar oyna, süre sınırı yok!</string>
-  <string name="showCoordinates">Koordinatları göster</string>
-  <string name="showCoordsOnAllSquares">Her karede koordinatlar</string>
-  <string name="showPieces">Taşları göster</string>
-  <string name="startTraining">Antrenmana başla</string>
-  <string name="findSquare">Kareleri bul</string>
-  <string name="nameSquare">Kareleri yaz</string>
-  <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Sadece bazı dikeyleri &amp; yatayları çalış</string>
-  <string name="enterTheCoordinate">Koordinatı girin</string>
-  <string name="pressEnterToStart">Başlamak için %s tuşuna basın</string>
+	<string name="coordinates">Koordinatlar</string>
+	<string name="coordinateTraining">Koordinat Antrenmanı</string>
+	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">%1$s olarak ortalama skor: %2$s</string>
+	<string name="knowingTheShogiBoard">Shogi tahtasının koordinatlarını bilmek çok önemli bir Shogi becerisidir:</string>
+	<string name="mostShogiCourses">Tüm shogi kursları ve çalışmaları bir kaç çeşit shogi notasyonu kullanır. Japon ve batı notasyonları arasından istediğini seçebilirsin.</string>
+	<string name="talkToYourShogiFriends">İkiniz de \'shogi dilini\' anladığınız için, shogi arkadaşlarınızla konuşmayı kolaylaştırır.</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Eğer karelerin koordinatlarını hızlıca tespit edebilirseniz oyun analizi daha verimli olacaktır.</string>
+	<string name="aSquareNameAppears">Bu alıştırma için tahta üzerinde adı görünen karelere tıklaman gerekiyor. 30 saniye içinde mümkün olduğunca çok kareyi bulmaya çalış!</string>
+	<string name="startTraining">Antrenmana başla</string>
 </resources>

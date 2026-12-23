@@ -1,24 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="coordinates">Coordenadas</string>
-  <string name="coordinateTraining">Entrenar coordenadas</string>
-  <string name="averageScoreAsWhiteX">Puntuación media con blancas: %s</string>
-  <string name="averageScoreAsBlackX">Puntuación media con negras: %s</string>
-  <string name="knowingTheChessBoard">Conocer las coordenadas de los escaques es esencial en el ajedrez:</string>
-  <string name="mostChessCourses">La mayoría de los cursos y ejercicios de ajedrez usan la notación algebraica.</string>
-  <string name="talkToYourChessFriends">Facilita la comunicación con otros jugadores, que también hablan el \"lenguaje del ajedrez\".</string>
-  <string name="youCanAnalyseAGameMoreEffectively">Puedes analizar partidas de forma más eficiente si no tienes que andar buscando los nombres de los escaques.</string>
-  <string name="aCoordinateAppears">Una coordenada aparece en el tablero y debes hacer clic en la casilla correspondiente.</string>
-  <string name="aSquareIsHighlightedExplanation">Una casilla se resalta en el tablero y debes introducir su coordenada (por ejemplo, \"e4\").</string>
-  <string name="youHaveThirtySeconds">¡Tienes 30 segundos para marcar correctamente tantas casillas como sea posible!</string>
-  <string name="goAsLongAsYouWant">¡Tómate todo el tiempo que quieras, no hay límite de tiempo!</string>
-  <string name="showCoordinates">Mostrar coordenadas</string>
-  <string name="showCoordsOnAllSquares">Coordenadas en cada casilla</string>
-  <string name="showPieces">Mostrar piezas</string>
-  <string name="startTraining">Comenzar entrenamiento</string>
-  <string name="findSquare">Encontrar casilla</string>
-  <string name="nameSquare">Nombrar casilla</string>
-  <string name="practiceOnlySomeFilesAndRanks" comment="Label for a checkbox, keep it very short">Practicar sólo algunas filas &amp; columnas</string>
-  <string name="enterTheCoordinate">Introduce la coordenada</string>
-  <string name="pressEnterToStart">Pulsa %s para empezar</string>
+	<string name="coordinates">Coordenadas</string>
+	<string name="coordinateTraining">Entrenar coordenadas</string>
+	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Puntuación media con %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Conocer las coordenadas de los escaques es esencial en el shogi:</string>
+	<string name="mostShogiCourses">Todos los cursos y ejercicios de shogi emplegan algún tipo de notación. Puedes escoger entre la notación japonesa o la occidental.</string>
+	<string name="talkToYourShogiFriends">Facilita la comunicación con otros jugadores, que también hablan el \"lenguaje del shogi\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Puedes analizar partidas de forma más eficiente si no tienes que andar buscando los nombres de los escaques.</string>
+	<string name="aSquareNameAppears">El nombre de un escaque aparece en la pantalla y debes hacer clic en el escaque correcto. ¡Tienes 30 segundos para identificar tantos escaques como puedas!</string>
+	<string name="startTraining">Comenzar entrenamiento</string>
 </resources>

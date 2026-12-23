@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="coordinates">Координате</string>
-  <string name="coordinateTraining">Тренинг координата</string>
-  <string name="averageScoreAsWhiteX">Просечан скор као бели: %s</string>
-  <string name="averageScoreAsBlackX">Просечан скор као црни: %s</string>
-  <string name="knowingTheChessBoard">Знати координате шаховске табле је веома важна шаховска вештина из више разлога:</string>
-  <string name="mostChessCourses">Већина шаховских курсева и вежби опширно користе алгебарску нотацију.</string>
-  <string name="talkToYourChessFriends">Олакшава ти да причаш са твојим шаховским пријатељима, јер обоје разумете \'језик шаха\'.</string>
-  <string name="youCanAnalyseAGameMoreEffectively">Можеш ефективније анализирати партију ако можеш брзо препознати координате.</string>
-  <string name="showCoordinates">Прикажи координате</string>
-  <string name="showCoordsOnAllSquares">Координате на сваком пољу</string>
-  <string name="showPieces">Прикажи фигуре</string>
-  <string name="startTraining">Започни тренинг</string>
-  <string name="findSquare">Пронађи поље</string>
+	<string name="coordinates">Координате</string>
+	<string name="coordinateTraining">Тренинг координата</string>
+	<string name="averageScoreAsXY" comment="%1$s - sente(black)/gote(white)">Average score as %1$s: %2$s</string>
+	<string name="knowingTheShogiBoard">Познавање координата на шоги табли је врло важна вештина</string>
+	<string name="mostShogiCourses">Сви шоги курсеви и вежбе користе неку врсту шоги нотације. Можете бирати између јапанске и западњачке нотације.</string>
+	<string name="talkToYourShogiFriends">Олакшава вам разговор са вашим шоги пријатељима јер сви разумете \"шоги језик\".</string>
+	<string name="youCanAnalyseAGameMoreEffectively">Можете да анализирате игре ефикасније ако не морате тражити имена поља.</string>
+	<string name="aSquareNameAppears">Име поља се појави на табли и морате кликнути на исправан квадрат. Имате 30 секунди да препознате што више поља!</string>
+	<string name="startTraining">Почните тренинг</string>
 </resources>

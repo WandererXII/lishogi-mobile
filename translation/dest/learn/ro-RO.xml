@@ -1,239 +1,236 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-  <string name="learnChess">Învață șah</string>
-  <string name="byPlaying">jucând!</string>
-  <string name="menu">Meniu</string>
-  <string name="progressX">Progres: %s</string>
-  <string name="resetMyProgress">Reia învățarea de la inceput</string>
-  <string name="youWillLoseAllYourProgress">Vei pierde tot ce-ai făcut!</string>
-  <string name="play">joacă!</string>
-  <string name="chessPieces">Piese de șah</string>
-  <string name="theRook">Turnul</string>
-  <string name="itMovesInStraightLines">Se mișcă în linii drepte</string>
-  <string name="rookIntro">Turnul e o piesă puternică. Ești pregătit s-o mânuiești?</string>
-  <string name="rookGoal">Dă click pe turn ca să îl aduci pe stea!</string>
-  <string name="grabAllTheStars">Prinde toate stelele!</string>
-  <string name="theFewerMoves">Cu cât faci mai puține mutări,
-cu atât căștigi mai multe puncte!</string>
-  <string name="useTwoRooks">Folosește două turnuri
-ca să grăbești lucrurile!</string>
-  <string name="rookComplete">Felicitări! Ai învățat să stăpânești turnul.</string>
-  <string name="theBishop">Nebunul</string>
-  <string name="itMovesDiagonally">Se mișcă în diagonală</string>
-  <string name="bishopIntro">Următorul lucru pe care-l vom învăța este manevrarea nebunului!</string>
-  <string name="youNeedBothBishops">Un nebun alb,
-un nebun negru.
-Ai nevoie de ambii!</string>
-  <string name="bishopComplete">Felicitări! Poți mânui un nebun.</string>
-  <string name="theQueen">Regina</string>
-  <string name="queenCombinesRookAndBishop">Regina = Turn + Nebun</string>
-  <string name="queenIntro">Cea mai puternică piesă își face intrarea. Majestatea sa regina!</string>
-  <string name="queenComplete">Felicitări! Reginele nu au secrete față de tine.</string>
-  <string name="theKing">Regele</string>
-  <string name="theMostImportantPiece">Cea mai importantă piesă</string>
-  <string name="kingIntro">Tu ești regele. Când cazi în luptă, jocul e pierdut.</string>
-  <string name="theKingIsSlow">Regele este lent.</string>
-  <string name="lastOne">Ultimul!</string>
-  <string name="kingComplete">Acum poți comanda comandantul!</string>
-  <string name="theKnight">Calul</string>
-  <string name="itMovesInAnLShape">Se mișcă în formă de L</string>
-  <string name="knightIntro">Iată o provocare pentru tine. Calul este... o piesă complicată.</string>
-  <string name="knightsHaveAFancyWay">Caii au un mod elegant
-de a face salturi!</string>
-  <string name="knightsCanJumpOverObstacles">Caii pot sări peste obstacole!
-Evadează și elimină stelele!</string>
-  <string name="knightComplete">Felicitări! Ai învățat să stăpânești calul.</string>
-  <string name="thePawn">Pionul</string>
-  <string name="itMovesForwardOnly">Se mișcă doar înainte</string>
-  <string name="pawnIntro">Pionii sunt slabi, dar au un mare potențial.</string>
-  <string name="pawnsMoveOneSquareOnly">Pionii se mișcă doar o pătrățică.
-Dar atunci când ajung la celălalt capăt al tablei, ei devin piese mai puternice!</string>
-  <string name="mostOfTheTimePromotingToAQueenIsBest">De cele mai multe ori, promovând pionul într-o regină e cea mai bună alegere.
-Dar uneori, un cal poate fi util!</string>
-  <string name="pawnsMoveForward">Pionii se mișcă înainte,
-dar capturează pe diagonală!</string>
-  <string name="captureThenPromote">Capturează, apoi promovează!</string>
-  <string name="useAllThePawns">Folosește toți pionii!
-Nu trebuie să-i promovezi.</string>
-  <string name="aPawnOnTheSecondRank">Un pion de pe a doua linie se poate mișca două pătrățele deodată!</string>
-  <string name="grabAllTheStarsNoNeedToPromote">Capturează toate stelele!
-Nu e nevoie să promovezi pioni.</string>
-  <string name="pawnComplete">Felicitări! Pionii nu au secrete față de tine.</string>
-  <string name="pawnPromotion">Promovarea pionului</string>
-  <string name="yourPawnReachedTheEndOfTheBoard">Pionul tău a atins capătul tablei!</string>
-  <string name="itNowPromotesToAStrongerPiece">Acum este promovat într-o piesă mai puternică.</string>
-  <string name="selectThePieceYouWant">Alege piesa pe care o vrei!</string>
-  <string name="fundamentals">Principiile</string>
-  <string name="capture">Capturează</string>
-  <string name="takeTheEnemyPieces">Ia piesele inamice</string>
-  <string name="captureIntro">Identifică piesele neprotejate ale adversarului și capturează-le!</string>
-  <string name="takeTheBlackPieces">Capturează piesele negre!</string>
-  <string name="takeTheBlackPiecesAndDontLoseYours">Capturează piesele negre!
-Și nu le pierde pe ale tale.</string>
-  <string name="captureComplete">Felicitări! Știi cum să lupți cu piesele de șah!</string>
-  <string name="protection">Protecție</string>
-  <string name="keepYourPiecesSafe">Protejează-ți piesele</string>
-  <string name="protectionIntro">Identifică piesele pe care adversarul tău le atacă și protejează-le!</string>
-  <string name="protectionComplete">Felicitări! O piesă pe care nu o pierzi este o piesă câștigată!</string>
-  <string name="escape">Ești atacat!
-Scapă de amenințare!</string>
-  <string name="noEscape">Nu ai cum să fugi,
-dar te poți apăra!</string>
-  <string name="dontLetThemTakeAnyUndefendedPiece">Nu-i lăsa să captureze
-piese neprotejate!</string>
-  <string name="combat">Bătălie</string>
-  <string name="captureAndDefendPieces">Capturează și protejează piese</string>
-  <string name="combatIntro">Un războinic bun cunoaște și atacul și apărarea!</string>
-  <string name="combatComplete">Felicitări! Știi cum să lupți cu piesele de șah!</string>
-  <string name="checkInOne">Șah într-o mutare</string>
-  <string name="attackTheOpponentsKing">Atacă regele adversarului</string>
-  <string name="checkInOneIntro">Ca să dai șah adversarului, atacă-i regele. Va trebui să-l protejeze!</string>
-  <string name="checkInOneGoal">Țintește către regele inamic
-într-o mutare!</string>
-  <string name="checkInOneComplete">Felicitări! Ai dat șah inamicului, forțându-l să-și apere regele!</string>
-  <string name="outOfCheck">Ieșirea din șah</string>
-  <string name="defendYourKing">Apără-ți regele</string>
-  <string name="outOfCheckIntro">Ești în șah! Trebuie să evadezi sau să blochezi atacul.</string>
-  <string name="escapeWithTheKing">Scapă cu regele!</string>
-  <string name="theKingCannotEscapeButBlock">Regele nu poate scăpa, dar poți bloca atacul!</string>
-  <string name="youCanGetOutOfCheckByTaking">Poți ieși din șah capturând piesa care-ți atacă regele.</string>
-  <string name="thisKnightIsCheckingThroughYourDefenses">Calul dă șah
-prin apărarea ta!</string>
-  <string name="escapeOrBlock">Evadează cu regele
+	<string name="learnShogi">Învățați shogi</string>
+	<string name="byPlaying">jucând!</string>
+	<string name="menu">Meniu</string>
+	<string name="progressX">Progres: %s</string>
+	<string name="resetMyProgress">Resetează progresul meu</string>
+	<string name="youWillLoseAllYourProgress">Vei pierde tot progresul!</string>
+	<string name="play">joacă!</string>
+	<string name="shogiPieces">Piesele Shogi</string>
+	<string name="theIntroduction">Introducere</string>
+	<string name="introBasics">Haideți să învățăm câteva elemente de bază.</string>
+	<string name="introIntro">Călătoria ta începe aici.</string>
+	<string name="clickHereAfterYouveChosen">Faceți click aici sau faceți o mutare după ce ați ales setul pieselor care vă place.</string>
+	<string name="tellYourPiecesApart">Este important să vă puteți identifica piesele, astfel încât să vă asigurați că alegeți setul corect.</string>
+	<string name="howToSelectPieceSet">Cum să selectezi setul de piese?</string>
+	<string name="choosePieceDesign">Este important să vă puteți identifica piesele, astfel încât să vă asigurați că alegeți setul corect.
+Pentru a face asta, dați click pe numele dvs. (colțul din dreapta sus) și apăsați pe \"set de piese\".</string>
+	<string name="choosePieceDesignShort">It\'s important that you can tell your pieces apart, so make sure you choose the right piece set.</string>
+	<string name="promotionZone">Când unele dintre piesele tale ajung sau părăsesc primele trei ranguri de pe teritoriul oponentului tău, poți alege să îți promovezi piesa și să o faci mai puternică.</string>
+	<string name="senteGoesFirst">În shogi, jucătorul care merge mai întâi se numește sente și jucătorul care merge al doilea se numește gote. Sente este uneori reprezentat de culoare neagră și gote de alb. Fă orice mișcare ca sente pentru a continua.</string>
+	<string name="introComplete">Acum știi câteva elemente de bază, dar această parte a tutorialului este momentan neterminată. Deocamdată, învață cum se mișcă piesele individuale.</string>
+	<string name="introCompleteTwo">Acum știi câteva lucruri de bază! Acum învață cum se mișcă piesele individuale.</string>
+	<string name="theRook">Turn</string>
+	<string name="itMovesInStraightLines">Se mișcă în linii drepte</string>
+	<string name="rookIntro">Turnul e o piesă puternică. Ești pregătit s-o mânuiești?</string>
+	<string name="rookGoal">Dă click pe turn ca să îl aduci pe stea!</string>
+	<string name="grabAllTheStarsRemember">Prinde toate stelele! Ține minte, uită-te în afara tablei.</string>
+	<string name="rookPromotion">Turnul este promovat în puternicul dragon. Nu uita că poți să îți promovezi piesa și atunci când părăsești zona de promovare.</string>
+	<string name="rookSummary">Turnul poate urca sus, jos, stânga sau dreapta oricât de mult dorește.</string>
+	<string name="dragonSummary">El se poate mișca ca turnul nepromovat, dar și un pătrat în orice direcție pe diagonală, făcând-ul mult mai puternic.</string>
+	<string name="dragonSummaryTwo">Dragonul se poate mișca ca turnul nepromovat, dar și un pătrat în orice direcție pe diagonală, făcând-ul mult mai puternic.</string>
+	<string name="grabAllTheStars">Prinde toate stelele!</string>
+	<string name="theFewerMoves">Cu cât faci mai puține mutări, cu atât câștigi mai multe puncte!</string>
+	<string name="rookComplete">Felicitări! Ai reușit să stăpânești turnul.</string>
+	<string name="theBishop">Nebunul</string>
+	<string name="itMovesDiagonally">Se mișcă în diagonală</string>
+	<string name="bishopIntro">Următorul lucru pe care-l vom învăța este manevrarea nebunului!</string>
+	<string name="ehThereIsNoPiece">Eh? There is no piece on the board. But look outside the board, a bishop! This area is where the pieces you captured go. You can place the piece back on the board. As usual, grab all the stars.</string>
+	<string name="bishopPromotion">Promoting your bishop will make it stronger, it will turn into a piece called \"the horse\".</string>
+	<string name="bishopSummary">The bishop moves in any diagonal direction.</string>
+	<string name="horseSummary">The promoted bishop moves also diagonally, but it can also go one square up, down, left or right as well.</string>
+	<string name="bishopComplete">Felicitări! Poți mânui un nebun.</string>
+	<string name="theKing">Regele</string>
+	<string name="theMostImportantPiece">Cea mai importantă piesă</string>
+	<string name="kingIntro">Tu ești regele. Dacă cazi în luptă, jocul e pierdut.</string>
+	<string name="theKingIsSlow">The king is rather slow.</string>
+	<string name="kingSummary">King can move in any direction, but only by one sqaure.</string>
+	<string name="kingComplete">Acum poți comanda comandantul!</string>
+	<string name="theKnight">Calul</string>
+	<string name="itMovesInAnLShape">It moves in an L shape, but only FORWARD!</string>
+	<string name="knightIntro">Here\'s another challenge for you. The knight is... a tricky piece.</string>
+	<string name="knightsHaveAFancyWay">Knights have a fancy way of jumping around!</string>
+	<string name="knightsCanJumpOverObstacles">Knights can jump over obstacles!</string>
+	<string name="knightSummary">The knight can jump in an L shape forward, but only by two squares forward and one square sideways. Its movement also isn\'t restricted by other pieces - it will just jump over them.</string>
+	<string name="pknightSummary">Promoted knight moves are completely different from the unpromoted knight, but you can notice it moves the same as the gold general, so make sure to study that one thoroughly.</string>
+	<string name="knightPromotion">The knight can also be promoted. His movements change a lot after that, so pay attention.</string>
+	<string name="knightComplete">Felicitări! Ai învățat să folosești calul.</string>
+	<string name="thePawn">Pionul</string>
+	<string name="itMovesForwardOnly">March forward!</string>
+	<string name="pawnIntro">Pionii sunt slabi, dar au un mare potențial.</string>
+	<string name="pawnsMoveOneSquareOnly">Pawns can move to the square directly in front of them, they capture the same way.</string>
+	<string name="pawnPromotion">The pawn can also be promoted, the moves are once again the same as the gold general.</string>
+	<string name="pawnComplete">Felicitări! Ai învățat să controlezi pionul.</string>
+	<string name="pawnSummary">The pawn is a rather straightforward piece to understand.</string>
+	<string name="tokinSummary">You should already be familiar with this pattern by now.</string>
+	<string name="theLance">The lance</string>
+	<string name="itMovesStraightForward">It can go only forward.</string>
+	<string name="lanceIntro">Use it wisely.</string>
+	<string name="lancesAreStraighforward">Just move forward as much as you can, this should be easy for you.</string>
+	<string name="lancePromotion">After the lance is promoted, it moves differently, but you\'ve already seen this somewhere - same as the gold general.</string>
+	<string name="lanceSummary">Moves forward, this is really easy.</string>
+	<string name="planceSummary">It\'s the same as the gold general.</string>
+	<string name="planceSummaryTwo">The promoted lance moves the same as the gold general.</string>
+	<string name="lanceComplete">Great job!</string>
+	<string name="theGold">The gold general</string>
+	<string name="itMovesInAnyDirectionExceptDiagonallyBack">The gold general moves in any direction EXCEPT diagonally back.</string>
+	<string name="goldIntro">The gold general movements might be a bit harder to remember at first, but you can surely do it.</string>
+	<string name="goldDoesntPromote">The gold general together with the king is the only piece you CAN\'T promote.</string>
+	<string name="goldSummary">Try to remember these moves, many pieces move the same after they are promoted.</string>
+	<string name="goldComplete">Congratulations! You got this.</string>
+	<string name="theSilver">The silver general</string>
+	<string name="itMovesEitherForwardOrDiagonallyBack">The silver general moves either forward or diagonally back.</string>
+	<string name="silverIntro">Another piece with unusual movements, but this is the last one. Promise!</string>
+	<string name="silverPromotion">When you promote the silver general his movements are the same as the gold general.</string>
+	<string name="silverSummary">You will surely remember these moves with some practice.</string>
+	<string name="psilverSummary">Same as the gold general, you will see this a lot.</string>
+	<string name="silverComplete">Congratulations! You are on a roll.</string>
+	<string name="promotion">This piece can be promoted.</string>
+	<string name="yourPieceReachedThePromotionZone">Your piece reached the promotion zone!</string>
+	<string name="itNowPromotesToAStrongerPiece">It can now be promoted to a stronger piece.</string>
+	<string name="selectThePieceYouWant">Alege piesa pe care o vrei!</string>
+	<string name="fundamentals">Principiile</string>
+	<string name="capture">Capturează</string>
+	<string name="takeTheEnemyPieces">Ia piesele inamice</string>
+	<string name="captureIntro">Identifică piesele neprotejate ale oponentului și capturează-le!</string>
+	<string name="takeTheEnemyPiecesAndDontLoseYours">Take the enemy pieces!
+And don\'t lose yours.</string>
+	<string name="captureComplete">Congratulations! You know how to fight with shogi pieces!</string>
+	<string name="pieceDrops">Piece drops</string>
+	<string name="reuseCapturedPieces">Reuse captured pieces!</string>
+	<string name="dropIntro">Once again, capture all the opponent\'s pieces, without losing yours!</string>
+	<string name="capturedPiecesCanBeDropped">Captured pieces can be dropped back on the board on your turn!</string>
+	<string name="dropLimitations">You cannot drop a piece on another piece or drop it where it cannot have any legal moves. Dropping a piece in promotion zone doesn\'t result in promotion.
+Take the enemy pieces!</string>
+	<string name="youCannotHaveTwoUnpromotedPawns">You cannot have two unpromoted pawns in the same file.</string>
+	<string name="protection">Protecție</string>
+	<string name="keepYourPiecesSafe">Protejează-ţi piesele</string>
+	<string name="protectionIntro">Identifică piesele pe care oponentul tău le atacă și protejează-le!</string>
+	<string name="protectionComplete">Felicitări! O piesă care nu o pierde este o piesă câștigată!</string>
+	<string name="escape">Ești atacat! Scăpa de amenințare!</string>
+	<string name="noEscape">Nu este nicio scăpare,
+dar poți proteja!</string>
+	<string name="makeSureAllSafe">Make sure all your pieces are safe!</string>
+	<string name="dontForgetYouCanDropToDefend">Don’t forget you can drop pieces to defend!</string>
+	<string name="dontLetThemTakeAnyUndefendedPiece">Nu-i lăsa să ia vreo piesă neprotejată!</string>
+	<string name="combat">Luptă</string>
+	<string name="captureAndDefendPieces">Capturează şi protejează piese</string>
+	<string name="combatIntro">Un bun războinic știe despre atac și apărare!</string>
+	<string name="combatComplete">Congratulations! You know how to fight with shogi pieces!</string>
+	<string name="checkInOne">Șah într-o mutare</string>
+	<string name="attackTheOpponentsKing">Atacă regele adversarului</string>
+	<string name="checkInOneIntro">Ca să dai șah oponentului, atacă-i regele. Va trebui să-l protejeze!</string>
+	<string name="checkInOneGoal">Țintește către regele inamic într-o mutare!</string>
+	<string name="checkInOneComplete">Felicitări! Ai dat șah inamicului, forțându-l să-și apere regele!</string>
+	<string name="outOfCheck">În afara șahului</string>
+	<string name="defendYourKing">Apără regele</string>
+	<string name="outOfCheckIntro">Ești în șah! Trebuie să evadezi sau să blochezi atacul.</string>
+	<string name="ifYourKingIsAttacked">If your king is attacked, you must deal with the attack.</string>
+	<string name="escapeWithTheKing">Scăpa cu regele!</string>
+	<string name="theKingCannotEscapeButBlock">Regele nu poate scăpa, dar poți bloca atacul!</string>
+	<string name="youCanGetOutOfCheckByTaking">Poți ieși din șah capturând piesa care-ți atacă regele.</string>
+	<string name="thisKnightIsCheckingThroughYourDefenses">Calul dă şah prin apărările tale!</string>
+	<string name="getOutOfCheck">Get out of check!</string>
+	<string name="watchOutForYourOpponentsReply">Watch out for your opponent\'s reply!</string>
+	<string name="escapeOrBlock">Evadează cu regele
 sau blochează atacul!</string>
-  <string name="outOfCheckComplete">Felicitări! Regele tău nu trebuie capturat niciodată, așa că asigură-te că-l poți apăra de șah!</string>
-  <string name="mateInOne">Mat într-o mutare</string>
-  <string name="defeatTheOpponentsKing">Înfrânge regele adversarului</string>
-  <string name="mateInOneIntro">Câștigi când adversarul tău nu se poate apăra de șah.</string>
-  <string name="attackYourOpponentsKing">Atacă regele adversarului
+	<string name="outOfCheckComplete">Felicitări! Regele tău nu poate fi capturat, asigură-te că-l poți apăra de șah!</string>
+	<string name="mateInOne">Mat într-o mutare</string>
+	<string name="defeatTheOpponentsKing">Înfrânge regele oponentului</string>
+	<string name="mateInOneIntro">Câștigi când oponentul tău nu se poate apăra de șah.</string>
+	<string name="toWinInShogi">To win in shogi, check your opponent\'s king such that they cannot defend. This is mate, or tsume.</string>
+	<string name="dropsCommonDeliverMate">Drops are a very common way to deliver mate.</string>
+	<string name="attackYourOpponentsKing">Atacă regele oponentului
 într-un mod prin care nu poate fi apărat!</string>
-  <string name="mateInOneComplete">Felicitări! Așa câștigi jocurile de șah!</string>
-  <string name="intermediate">Intermediar</string>
-  <string name="boardSetup">Așezarea tablei</string>
-  <string name="howTheGameStarts">Cum începe jocul</string>
-  <string name="boardSetupIntro">Cele două armate sunt față în față, gata de bătălie.</string>
-  <string name="thisIsTheInitialPosition">Aceasta este poziția inițială
-a fiecărui joc de șah!
-Mută orice piesă pentru a continua.</string>
-  <string name="firstPlaceTheRooks">Prima dată, așează turnurile!
-Ele vor fi în colțuri.</string>
-  <string name="thenPlaceTheKnights">Apoi caii!
-Vor fi lângă turnuri.</string>
-  <string name="placeTheBishops">Așează nebunii!
-Vor fi lângă cai.</string>
-  <string name="placeTheQueen">Așează regina!
-Va fi pusă pe culoarea ei.</string>
-  <string name="placeTheKing">Așează regele!
-Fix lângă regina sa.</string>
-  <string name="pawnsFormTheFrontLine">Pionii formează prima linie.
-Mută oricare piesă pentru a continua.</string>
-  <string name="boardSetupComplete">Felicitări! Știi cum să pregătești tabla de șah.</string>
-  <string name="castling">Rocada</string>
-  <string name="enPassant">En passant</string>
-  <string name="theSpecialKingMove">Mutarea specială a regelui</string>
-  <string name="castlingIntro">Adu-ți regele la adăpost, și scoate-ți turnul pentru atac!</string>
-  <string name="castleKingSide">Mută-ți regele două pătrățele
-pentru a face rocada mică!</string>
-  <string name="castleQueenSide">Mută-ți regele două pătrățele
-pentru a face rocada mare!</string>
-  <string name="theKnightIsInTheWay">Calul stă în cale!
-Mută-l, apoi fă rocada mică.</string>
-  <string name="castleKingSideMovePiecesFirst">Fă rocada mică!
-Trebuie să-ți muți piesele din cale mai întâi.</string>
-  <string name="castleQueenSideMovePiecesFirst">Fă rocada mare!
-Trebuie să-ți muți piesele din cale mai întâi.</string>
-  <string name="youCannotCastleIfMoved">Nu poți face rocada dacă
-regele sau turnul au fost
-deja mutate.</string>
-  <string name="youCannotCastleIfAttacked">Nu poți face rocada dacă
-regele este atacat.
-Blochează atacul, iar apoi fă rocada!</string>
-  <string name="findAWayToCastleKingSide">Găsește o cale
-prin care să faci rocada mică!</string>
-  <string name="findAWayToCastleQueenSide">Găsește o cale prin care
-să faci rocada mare!</string>
-  <string name="castlingComplete">Felicitări! Ar trebui să faci rocada mai mereu.</string>
-  <string name="theSpecialPawnMove">Mutarea de pion specială</string>
-  <string name="enPassantIntro">Când pionul oponentului a fost mutat două pătrățele, îl poți captura ca și cum ar fi mutat doar o pătrățică.</string>
-  <string name="blackJustMovedThePawnByTwoSquares">Jucătorul cu piesele negre tocmai
-a mutat pionul două pătrățele!
-Ia-l prin mișcarea en passant.</string>
-  <string name="enPassantOnlyWorksImmediately">Mișcarea en passant funcționează doar
-o mutare după ce adversarul a mutat pionul.</string>
-  <string name="enPassantOnlyWorksOnFifthRank">Mișcarea en passant merge doar
-dacă pionul tău este pe al 5-lea rând.</string>
-  <string name="takeAllThePawnsEnPassant">Ia toți pionii prin mișcarea en passant!</string>
-  <string name="enPassantComplete">Felicitări! Ai învățat să capturezi prin mișcarea en passant.</string>
-  <string name="stalemate">Pat</string>
-  <string name="theGameIsADraw">Acest meci este o remiză</string>
-  <string name="stalemateIntro">Când un jucător nu este în șah și nu are nicio mutare validă, este pat. Meciul e o remiză: nimeni nu câștigă, nimeni nu pierde.</string>
-  <string name="stalemateGoal">Ca să dai pat jucătorului cu piesele negre, va trebui ca el:
-- Să nu poată muta vreo piesă.
-- Să nu fie în șah.</string>
-  <string name="stalemateComplete">Felicitări! Mai bine să fie pat decât să pierzi!</string>
-  <string name="advanced">Avansat</string>
-  <string name="pieceValue">Valoarea piesei</string>
-  <string name="evaluatePieceStrength">Evaluează puterea piesei</string>
-  <string name="pieceValueIntro">Piesele cu mobilitate mare au o valoare mai mare!
-Regina = 9
-Turnul = 5
-Nebunul = 3
-Calul = 3
-Pionul = 1
-Regele este de neprețuit! Pierzându-l, pierzi jocul.</string>
-  <string name="queenOverBishop">Capturează piesa
+	<string name="chooseYourPieceCarefully">Choose your piece carefully!</string>
+	<string name="mateWithADroppedPawnIs">Mate with a dropped pawn is illegal - in a real game you would be forfeited!</string>
+	<string name="mateWithAPushedPawnIs">Mate with a pushed pawn is fine.</string>
+	<string name="mateInOneComplete">Congratulations! That is how you win shogi games!</string>
+	<string name="intermediate">Intermediar</string>
+	<string name="boardSetup">Pregătirea tablei</string>
+	<string name="howTheGameStarts">Cum incepe jocul</string>
+	<string name="boardSetupIntro">Cele două armate sunt față în față, gata pentru bătălie.</string>
+	<string name="thisIsTheInitialPosition">This is the initial position
+of every game of shogi!
+Make any move to continue.</string>
+	<string name="firstPlaceTheKing">There are two traditional ways of setting up pieces before a game. We will be teaching the Oohashi (大橋) style, most commonly used by professionals. The king goes first. Move the king to the back rank’s center square.
+</string>
+	<string name="dropAGold">Drop a gold on the left side of the king, then place another gold on the right.</string>
+	<string name="thenPlaceASilver">Then place the silver next to the left-side gold, and a silver beside the right gold.</string>
+	<string name="dropTheKnights">Drop the knights the same way you placed the silvers. Your opponent will be doing the Itou (伊藤) style.</string>
+	<string name="dropTheLances">Drop the lances. Your opponent will start placing pawns left-to-right before the lances. This is the Itou style.</string>
+	<string name="placeTheBishopThenRook">Place the bishop above the left knight, then the rook above the right knight. Of course, in real games there is no need to be in sync with your opponent during setup.</string>
+	<string name="placeThePawns">Finally, on the 3rd rank, drop pawns the same way you placed the back rank pieces. The circle will be your guide.</string>
+	<string name="pushingThe3rdPawn">Pushing the 3rd pawn to open the bishop’s diagonal is the most common first move. Make this move to continue.</string>
+	<string name="boardSetupComplete">Congratulations! You know how to set up the shogi board.</string>
+	<string name="repetition">Repetition</string>
+	<string name="fourfoldRepetitionIsADrawExcept">Fourfold repetition is a draw, EXCEPT...</string>
+	<string name="repetitionIntro">Fourfold repetition is a draw Perpetual check is a loss.</string>
+	<string name="ifTheSamePositionOccurs">If the same position occurs 4 times in Shogi, it is an automatic draw. This situation is called sennichite (千日手). Make the only legal move.</string>
+	<string name="perpetualCheckIsALoss">But, perpetually checking the opponent’s king is a loss for the checking side. Unfortunately for your opponent, they don’t know! Make the only legal move.</string>
+	<string name="boardFlippedFindBestMove">The board was just flipped. What is the best move here?</string>
+	<string name="repetitionComplete">The idea behind perpetual check being a loss is to prevent anyone from forcing a draw.</string>
+	<string name="advanced">Avansat</string>
+	<string name="pieceValue">Valoarea piesei</string>
+	<string name="evaluatePieceStrength">Evaluează puterea piesei</string>
+	<string name="pieceValueIntroNew">Pieces with high mobility have a higher value.
+The king is priceless! Losing it means losing the game.</string>
+	<string name="queenOverBishop">Capturează piesa
 cu cea mai mare valoare!
 Regina &gt; Nebunul</string>
-  <string name="pieceValueExchange">Capturează piesa cu cea mai mare valoare!
- Nu schimba
- o piesă cu o valoare mai mare pentru una mai puțin valoroasă.</string>
-  <string name="pieceValueLegal">Capturează piesa
-cu cea mai mare valoare!
-Asigură-te că mutarea ta este permisă!</string>
-  <string name="takeThePieceWithTheHighestValue">Capturează piesa
+	<string name="pawnsAreTheLeastValuable">Pawns are the least valuable piece, followed by lances. Knights are slightly more valuable than lances.
+Take the most valuable piece.</string>
+	<string name="knightSilverGold">Knight &lt; Silver &lt; Gold
+Take the most valuable piece without losing your own.</string>
+	<string name="goldBishopRook">Gold &lt; Bishop &lt; Rook
+Take the most valuable piece.</string>
+	<string name="takeAllThePiecesStartingFromTheMost">Take all the pieces in order, starting from the most valuable until the least valuable!</string>
+	<string name="anExchangeIs">An exchange is when you capture a piece, and lose another. Which is a better exchange? Silver-for-rook, or gold-for-knight?</string>
+	<string name="theOpponentJustGaveAway">The opponent just gave away his valuable rook for free! Do you take it?</string>
+	<string name="yourKingsValueIsInfinite">The king\'s value is infinite, compared to a rook. What is the best move here?</string>
+	<string name="twoGeneralsAreBetter">Two generals can be worth more than one major piece. A knight and lance can be better than a general. Find a way to sacrifice the bishop and win two generals.</string>
+	<string name="rememberWhichPieceIsTheMostValuable">Do you remember which piece is the most valuable?</string>
+	<string name="takeThePieceWithTheHighestValue">Capturează piesa
 cu cea mai mare valoare!</string>
-  <string name="pieceValueComplete">Felicitări! Acum știi valoarea pieselor!
-Regina = 9
-Turnul = 5
-Nebunul = 3
-Calul = 3
-Pionul = 1</string>
-  <string name="checkInTwo">Șah mat în două mutări</string>
-  <string name="twoMovesToGiveCheck">Două mutări pentru a da șah</string>
-  <string name="checkInTwoIntro">Găsește combinația corectă de două mutări care dă șah regelui advers!</string>
-  <string name="checkInTwoGoal">Amenință regele adversarului
+	<string name="rememberTheKingIsMoreValuableThanEveryOtherPieceCombined">The king is more valuable than every other piece combined. It may be OK to sacrifice pieces to attack the opponent\'s king. Just don\'t forget your own king\'s safety as well!</string>
+	<string name="checkInTwo">Șah mat în două mutări</string>
+	<string name="twoMovesToGiveCheck">Două mutări pentru a da șah</string>
+	<string name="checkInTwoIntro">Găsește combinația corectă de două mutări care dă șah regelui oponentului!</string>
+	<string name="checkInTwoGoal">Amenință regele oponentului
 în două mutări!</string>
-  <string name="checkInTwoComplete">Felicitări! Ai dat șah adversarului tău, forțându-l să-și apere regele!</string>
-  <string name="whatNext">Ce urmează?</string>
-  <string name="youKnowHowToPlayChess">Știi cum să joci șah, felicitări! Vrei să devii un jucător mai puternic?</string>
-  <string name="register">Înregistrează-te</string>
-  <string name="getAFreeLichessAccount">Obține un cont Lichess gratuit</string>
-  <string name="practice">Antrenament</string>
-  <string name="learnCommonChessPositions">Învață poziții des întâlnite în șah</string>
-  <string name="puzzles">Probleme de șah</string>
-  <string name="exerciseYourTacticalSkills">Exersează-ți abilitățile tactice</string>
-  <string name="videos">Video-uri</string>
-  <string name="watchInstructiveChessVideos">Urmărește video-uri educative despre șah</string>
-  <string name="playPeople">Joacă cu oameni</string>
-  <string name="opponentsFromAroundTheWorld">Adversari din toată lumea</string>
-  <string name="playMachine">Joacă cu calculatorul</string>
-  <string name="testYourSkillsWithTheComputer">Testează-ți abilitățile cu calculatorul</string>
-  <string name="letsGo">Să începem!</string>
-  <string name="stageX">Etapa %s</string>
-  <string name="awesome">Minunat!</string>
-  <string name="excellent">Excelent!</string>
-  <string name="greatJob">Bună treabă!</string>
-  <string name="perfect">Perfect!</string>
-  <string name="outstanding">Remarcabil!</string>
-  <string name="wayToGo">Bravo!</string>
-  <string name="yesYesYes">Da, da, da!</string>
-  <string name="youreGoodAtThis">Ești bun la asta!</string>
-  <string name="nailedIt">Ai nimerit-o.</string>
-  <string name="rightOn">La fix!</string>
-  <string name="stageXComplete">Etapa %s completă</string>
-  <string name="next">Urmează</string>
-  <string name="nextX">Urmează: %s</string>
-  <string name="backToMenu">Înapoi la meniu</string>
-  <string name="puzzleFailed">Puzzle eșuat!</string>
-  <string name="retry">Încearcă din nou</string>
+	<string name="checkInTwoComplete">Felicitări! Ai dat șah oponentului tău, forțându-i să-și apere regele!</string>
+	<string name="whatNext">Ce urmează?</string>
+	<string name="youKnowHowToPlayShogi">You know how to play shogi, congratulations! Do you want to become a stronger player?</string>
+	<string name="register">Înregistrează-te</string>
+	<string name="getAFreeLishogiAccount">Get a free Lishogi account</string>
+	<string name="practice">Practică</string>
+	<string name="learnCommonShogiPositions">Learn common shogi positions</string>
+	<string name="exerciseYourTacticalSkills">Exersează-ți abilitățile tactice</string>
+	<string name="shogiResources">Shogi resources</string>
+	<string name="curatedShogiResources">See our curated list of shogi resources</string>
+	<string name="videos">Videoclipuri</string>
+	<string name="watchInstructiveShogiVideos">Watch instructive shogi videos</string>
+	<string name="playPeople">Joacă cu oameni</string>
+	<string name="opponentsFromAroundTheWorld">Oponenți din jurul lumii</string>
+	<string name="playMachine">Joacă cu cumputerul</string>
+	<string name="testYourSkillsWithTheComputer">Testează-ți abilitățile cu computerul</string>
+	<string name="letsGo">Să începem!</string>
+	<string name="stageX">Etapa %s</string>
+	<string name="awesome">Minunat!</string>
+	<string name="excellent">Excelent!</string>
+	<string name="greatJob">Bună treabă!</string>
+	<string name="perfect">Perfect!</string>
+	<string name="outstanding">Remarcabil!</string>
+	<string name="wayToGo">Bravo!</string>
+	<string name="yesYesYes">Da, da, da!</string>
+	<string name="youreGoodAtThis">Ești bun la asta!</string>
+	<string name="nailedIt">Ai nimerit-o.</string>
+	<string name="rightOn">Perfect!</string>
+	<string name="stageXComplete">Etapa %s completă</string>
+	<string name="yourScore">Scorul tău</string>
+	<string name="next">Urmează</string>
+	<string name="backToMenu">Înapoi la meniu</string>
+	<string name="puzzleFailed">Puzzle eșuat!</string>
+	<string name="retry">Reîncearcă</string>
 </resources>

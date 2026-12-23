@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="pawn">Pion</string>
+  <string name="lance">Lance</string>
+  <string name="knight">Cavalier</string>
+  <string name="silver">Argent</string>
+  <string name="gold">Or</string>
+  <string name="bishop">Fou</string>
+  <string name="rook">Tour</string>
+  <string name="king">Roi</string>
+  <string name="tokin">Tokin</string>
+  <string name="promotedlance">Lance promue</string>
+  <string name="promotedknight">Cavalier promu</string>
+  <string name="promotedsilver">Argent promu</string>
+  <string name="horse">Pégase</string>
+  <string name="dragon">Dragon</string>
+  <string comment="Chushogi piece - not tokin" name="promotedpawn">Pion promu</string>
+  <string comment="Chushogi piece, low priority for translation" name="leopard">Léopard</string>
+  <string comment="Chushogi piece, low priority for translation" name="copper">Bronze</string>
+  <string comment="Chushogi piece, low priority for translation" name="elephant">Éléphant</string>
+  <string comment="Chushogi piece, low priority for translation" name="chariot">Chariot</string>
+  <string comment="Chushogi piece, low priority for translation" name="tiger">Tigre</string>
+  <string comment="Chushogi piece, low priority for translation" name="kirin">Kirin</string>
+  <string comment="Chushogi piece, low priority for translation" name="phoenix">Phénix</string>
+  <string comment="Chushogi piece, low priority for translation" name="sidemover">Déplaceur horizontal</string>
+  <string comment="Chushogi piece, low priority for translation" name="verticalmover">Déplaceur vertical</string>
+  <string comment="Chushogi piece, low priority for translation" name="lion">Lion</string>
+  <string comment="Chushogi piece, low priority for translation" name="queen">Dame</string>
+  <string comment="Chushogi piece, low priority for translation" name="gobetween">Intermédiaire</string>
+  <string comment="Chushogi piece, low priority for translation" name="whitehorse">Cheval blanc</string>
+  <string comment="Chushogi piece, low priority for translation" name="lionpromoted">Lion promu</string>
+  <string comment="Chushogi piece, low priority for translation" name="queenpromoted">Dame promue</string>
+  <string comment="Chushogi piece, low priority for translation" name="bishoppromoted">Fou promu</string>
+  <string comment="Chushogi piece, low priority for translation" name="sidemoverpromoted">Déplaceur horizontal promu</string>
+  <string comment="Chushogi piece, low priority for translation" name="verticalmoverpromoted">Déplaceur vertical promu</string>
+  <string comment="Chushogi piece, low priority for translation" name="rookpromoted">Tour promue</string>
+  <string comment="Chushogi piece, low priority for translation" name="prince">Prince</string>
+  <string comment="Chushogi piece, low priority for translation" name="whale">Baleine</string>
+  <string comment="Chushogi piece, low priority for translation" name="horsepromoted">Pégase promu</string>
+  <string comment="Chushogi piece, low priority for translation" name="elephantpromoted">Éléphant promu</string>
+  <string comment="Chushogi piece, low priority for translation" name="stag">Cerf</string>
+  <string comment="Chushogi piece, low priority for translation" name="boar">Sanglier</string>
+  <string comment="Chushogi piece, low priority for translation" name="ox">Bœuf</string>
+  <string comment="Chushogi piece, low priority for translation" name="falcon">Faucon</string>
+  <string comment="Chushogi piece, low priority for translation" name="eagle">Aigle</string>
+  <string comment="Chushogi piece, low priority for translation" name="dragonpromoted">Dragon promu</string>
+</resources>
