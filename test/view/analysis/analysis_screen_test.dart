@@ -29,9 +29,9 @@ import 'package:lichess_mobile/src/view/analysis/tree_view.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
-import 'package:lichess_mobile/src/view/more/more_tab_screen.dart';
 import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
 import 'package:lichess_mobile/src/view/over_the_board/over_the_board_screen.dart';
+import 'package:lichess_mobile/src/view/tools/tools_tab_screen.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/move_times_chart.dart';
 import 'package:lichess_mobile/src/widgets/move_tree.dart';
@@ -1416,10 +1416,9 @@ void main() {
   });
 
   testWidgets('saves and restores root and path when navigating away and back', (tester) async {
-    // open from More tab and navigate to board analysis
     final app = await makeTestProviderScopeApp(
       tester,
-      home: const MoreTabScreen(),
+      home: const ToolsTabScreen(),
       defaultPreferences: {
         PrefCategory.engineEvaluation.storageKey: jsonEncode(
           EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
@@ -1429,7 +1428,6 @@ void main() {
 
     await tester.pumpWidget(app);
 
-    // Tap on "Analysis" button in More tab
     await tester.tap(find.text('Analysis board'));
     await tester.pumpAndSettle();
 
@@ -1473,10 +1471,9 @@ void main() {
     expect(boardHasPiece(tester, Square.parse('2f')!, sentePawn), isFalse);
   });
   testWidgets('Clear moves clears standalone analysis', (tester) async {
-    // Open from More tab and navigate to board analysis
     final app = await makeTestProviderScopeApp(
       tester,
-      home: const MoreTabScreen(),
+      home: const ToolsTabScreen(),
       defaultPreferences: {
         PrefCategory.engineEvaluation.storageKey: jsonEncode(
           EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
@@ -1529,10 +1526,9 @@ void main() {
   testWidgets('Opening a position from board editor overwrites saved standalone analysis', (
     tester,
   ) async {
-    // Open from More tab and navigate to board analysis
     final app = await makeTestProviderScopeApp(
       tester,
-      home: const MoreTabScreen(),
+      home: const ToolsTabScreen(),
       defaultPreferences: {
         PrefCategory.engineEvaluation.storageKey: jsonEncode(
           EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),

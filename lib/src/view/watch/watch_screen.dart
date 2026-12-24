@@ -14,8 +14,8 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
-import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/watch/live_tv_channels_screen.dart';
 import 'package:lichess_mobile/src/view/watch/streamer_screen.dart';
 import 'package:lichess_mobile/src/view/watch/tv_screen.dart';
@@ -51,12 +51,16 @@ final featuredChannelsProvider = FutureProvider.autoDispose<IList<TvGameSnapshot
       .toIList();
 });
 
-class const WatchTabScreen({super.key}) extends ConsumerStatefulWidget {
+class const WatchScreen({super.key}) extends ConsumerStatefulWidget {
+  static Route<dynamic> buildRoute() {
+    return buildScreenRoute(screen: const WatchScreen());
+  }
+
   @override
   _WatchScreenState createState() => _WatchScreenState();
 }
 
-class _WatchScreenState() extends ConsumerState<WatchTabScreen> {
+class _WatchScreenState() extends ConsumerState<WatchScreen> {
   final _androidRefreshKey = GlobalKey<RefreshIndicatorState>();
   DateTime? _focusLostAt;
 
@@ -76,55 +80,43 @@ class _WatchScreenState() extends ConsumerState<WatchTabScreen> {
           _refreshData();
         }
       },
-      child: PopScope(
-        canPop: false,
-        onPopInvokedWithResult: (bool didPop, _) {
-          if (!didPop) {
-            ref.read(currentBottomTabProvider.notifier).state = BottomTab.home;
-          }
-        },
-        child: PlatformScaffold(
-          appBar: PlatformAppBar(
-            title: Text(context.l10n.watch),
-            centerTitle: false,
-            actions: const [AccountMenuButton()],
+      child: PlatformScaffold(
+        appBar: PlatformAppBar(title: Text(context.l10n.watch)),
+        body: switch (connectionStatus) {
+          LichessConnectionStatus.online => HapticRefreshIndicator(
+            key: _androidRefreshKey,
+            onRefresh: _refreshData,
+            child: const _Body(),
           ),
-          body: switch (connectionStatus) {
-            LichessConnectionStatus.online => HapticRefreshIndicator(
-              key: _androidRefreshKey,
-              onRefresh: _refreshData,
-              child: const _Body(),
-            ),
-            // Pulling to refresh is not gated on the connectivity status: the device may be marked
-            // offline while its network is back, and the responses to these requests are what tell
-            // the connectivity check to run again.
-            LichessConnectionStatus.networkDown => HapticRefreshIndicator(
-              onRefresh: _refreshData,
-              child: CustomScrollView(
-                physics: const AlwaysScrollableScrollPhysics(),
-                slivers: [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: Center(
-                      child: Text(context.l10n.mobileNoInternet, style: Styles.noResultTextStyle),
-                    ),
+          // Pulling to refresh is not gated on the connectivity status: the device may be marked
+          // offline while its network is back, and the responses to these requests are what tell
+          // the connectivity check to run again.
+          LichessConnectionStatus.networkDown => HapticRefreshIndicator(
+            onRefresh: _refreshData,
+            child: CustomScrollView(
+              physics: const AlwaysScrollableScrollPhysics(),
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Center(
+                    child: Text(context.l10n.mobileNoInternet, style: Styles.noResultTextStyle),
                   ),
-                ],
-              ),
+                ),
+              ],
             ),
-            // Nothing on this tab works without the server, so the outage message
-            // takes the whole screen. Pulling to refresh is the way out of it:
-            // the requests it makes update the server status on their own.
-            LichessConnectionStatus.serverMaintenance ||
-            LichessConnectionStatus.serverDown => HapticRefreshIndicator(
-              onRefresh: _refreshData,
-              child: const CustomScrollView(
-                physics: AlwaysScrollableScrollPhysics(),
-                slivers: [SliverFillRemaining(hasScrollBody: false, child: ServerOutageDisplay())],
-              ),
+          ),
+          // Nothing on this screen works without the server, so the outage message
+          // takes the whole screen. Pulling to refresh is the way out of it:
+          // the requests it makes update the server status on their own.
+          LichessConnectionStatus.serverMaintenance ||
+          LichessConnectionStatus.serverDown => HapticRefreshIndicator(
+            onRefresh: _refreshData,
+            child: const CustomScrollView(
+              physics: AlwaysScrollableScrollPhysics(),
+              slivers: [SliverFillRemaining(hasScrollBody: false, child: ServerOutageDisplay())],
             ),
-          },
-        ),
+          ),
+        },
       ),
     );
   }
@@ -160,7 +152,7 @@ class const _Body() extends ConsumerWidget {
       ],
     ];
 
-    return ListView(controller: watchScrollController, children: content);
+    return ListView(children: content);
   }
 }
 

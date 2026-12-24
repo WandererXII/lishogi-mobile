@@ -6,7 +6,7 @@ import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
 import 'package:lichess_mobile/src/view/learn/learn_tab_screen.dart';
 import 'package:lichess_mobile/src/view/more/more_tab_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_tab_screen.dart';
-import 'package:lichess_mobile/src/view/watch/watch_tab_screen.dart';
+import 'package:lichess_mobile/src/view/tools/tools_tab_screen.dart';
 import 'package:lichess_mobile/src/widgets/background.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart'
     show BlurredBarBackground, ios27GlassSettings, useLiquidGlass, usePinnedNavBar;
@@ -24,12 +24,12 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
 
     final body = _TabSwitchingView(currentTab: currentTab, tabBuilder: _tabBuilder);
 
-    final tabBarVisibility = tabNavigatorObservers[currentTab]!.tabBarVisibility;
+    final tabNavigatorObserver = tabNavigatorObservers[currentTab]!;
 
     if (!isIOS) {
+      final padding = MediaQuery.paddingOf(context);
       final tabBarHeight =
-          (NavigationBarTheme.of(context).height ?? _kNavigationBarDefaultHeight) +
-          MediaQuery.paddingOf(context).bottom;
+          (NavigationBarTheme.of(context).height ?? _kNavigationBarDefaultHeight) + padding.bottom;
       final navigationBar = NavigationBar(
         selectedIndex: currentTab.index,
         destinations: [
@@ -37,9 +37,37 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
             NavigationDestination(
               icon: Icon(tab.icon, fill: tab == currentTab ? 1 : 0),
               label: tab.label(context.l10n),
+              // The tooltip would take a tap that is held for a moment, and only repeat the label.
+              tooltip: '',
             ),
         ],
         onDestinationSelected: (i) => _onItemTapped(ref, i),
+      );
+      final tabBar = Stack(
+        children: [
+          navigationBar,
+          // [NavigationBar] does not react over the bottom safe area, which it only paints: extend
+          // its cells to the bottom of the screen.
+          Positioned(
+            left: padding.left,
+            right: padding.right,
+            bottom: 0,
+            height: padding.bottom,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final tab in BottomTab.values)
+                  Expanded(
+                    child: GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      excludeFromSemantics: true,
+                      onTap: () => _onItemTapped(ref, tab.index),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+        ],
       );
       // The tab navigators cover the whole screen, below the navigation bar: the routes shown with
       // it are laid out above it ([TabRoutePage]), the routes hiding it cover the whole screen.
@@ -62,7 +90,7 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
                     child: MediaQuery.removePadding(
                       context: context,
                       removeTop: true,
-                      child: _TabBarTransition(visibility: tabBarVisibility, child: navigationBar),
+                      child: _TabBarTransition(observer: tabNavigatorObserver, child: tabBar),
                     ),
                   ),
                 ],
@@ -129,7 +157,7 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
           // Each tab screen resizes for the keyboard in its own Scaffold.
           resizeToAvoidBottomInset: false,
           bottomBar: _PreferredTabBarTransition(
-            visibility: tabBarVisibility,
+            observer: tabNavigatorObserver,
             tabBar: tabBar,
             builder: glass ? buildGlassTabBar : null,
           ),
@@ -178,8 +206,8 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
             puzzlesTabInteraction.notifyItemTapped();
           case BottomTab.learn:
             learnTabInteraction.notifyItemTapped();
-          case BottomTab.watch:
-            watchTabInteraction.notifyItemTapped();
+          case BottomTab.tools:
+            toolsTabInteraction.notifyItemTapped();
           case BottomTab.more:
             moreTabInteraction.notifyItemTapped();
         }
@@ -211,9 +239,9 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
         );
       case 3:
         return _MaterialTabView(
-          navigatorKey: watchNavigatorKey,
-          tab: BottomTab.watch,
-          builder: (context) => const WatchTabScreen(),
+          navigatorKey: toolsNavigatorKey,
+          tab: BottomTab.tools,
+          builder: (context) => const ToolsTabScreen(),
         );
       case 4:
         return _MaterialTabView(
@@ -530,13 +558,15 @@ class const _TabBarLayout({
   }
 }
 
-/// Fades the tab bar in and out with [visibility] (see [TabNavigatorObserver.tabBarVisibility]).
+/// Fades the tab bar in and out with the [TabNavigatorObserver.tabBarVisibility] of [observer].
 ///
 /// The tab bar is the [child], faded by a [FadeTransition], or is built by [builder] with the
-/// visibility, to fade itself (glass cannot be faded by an ancestor [Opacity]). It can only be used
-/// once fully visible.
+/// visibility, to fade itself (glass cannot be faded by an ancestor [Opacity]).
+///
+/// It can be used as soon as the last route hiding it starts being popped, without waiting for the
+/// end of the animation.
 class const _TabBarTransition({
-  required final Animation<double> visibility,
+  required final TabNavigatorObserver observer,
   final Widget? child,
   final Widget Function(double visibility)? builder,
 }) extends StatelessWidget {
@@ -544,13 +574,14 @@ class const _TabBarTransition({
 
   @override
   Widget build(BuildContext context) {
+    final visibility = observer.tabBarVisibility;
     return AnimatedBuilder(
-      animation: visibility,
+      animation: Listenable.merge([observer, visibility]),
       builder: (context, child) {
-        final visible = visibility.value == 1.0;
+        final hidden = observer.hasTabBarHidingRoute;
         return IgnorePointer(
-          ignoring: !visible,
-          child: ExcludeSemantics(excluding: !visible, child: child ?? builder!(visibility.value)),
+          ignoring: hidden,
+          child: ExcludeSemantics(excluding: hidden, child: child ?? builder!(visibility.value)),
         );
       },
       child: child != null ? FadeTransition(opacity: visibility, child: child) : null,
@@ -561,7 +592,7 @@ class const _TabBarTransition({
 /// A [_TabBarTransition] for the bottom bar of a [GlassScaffold], which reads the height of the
 /// [tabBar].
 class const _PreferredTabBarTransition({
-  required final Animation<double> visibility,
+  required final TabNavigatorObserver observer,
   required final PreferredSizeWidget tabBar,
 
   /// Builds the [tabBar] with the visibility, for a tab bar that fades itself.
@@ -573,8 +604,8 @@ class const _PreferredTabBarTransition({
   @override
   Widget build(BuildContext context) {
     return builder != null
-        ? _TabBarTransition(visibility: visibility, builder: builder)
-        : _TabBarTransition(visibility: visibility, child: tabBar);
+        ? _TabBarTransition(observer: observer, builder: builder)
+        : _TabBarTransition(observer: observer, child: tabBar);
   }
 }
 

@@ -3,14 +3,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/app.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/tab_navigation.dart';
+import 'package:lichess_mobile/src/view/watch/watch_screen.dart';
 import 'package:lichess_mobile/src/widgets/server_outage_display.dart';
 
 import '../../network/fake_http_client_factory.dart';
 import '../../network/server_down_client.dart';
 import '../../test_provider_scope.dart';
 
+void openWatchScreen() {
+  homeNavigatorKey.currentState!.push(WatchScreen.buildRoute());
+}
+
 void main() {
-  group('Watch tab', () {
+  group('Watch screen', () {
     testWidgets('shows the no internet message when the network is down', (tester) async {
       final app = await makeTestProviderScope(
         tester,
@@ -22,7 +28,7 @@ void main() {
       await tester.pump();
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Watch'));
+      openWatchScreen();
       await tester.pumpAndSettle();
 
       expect(find.text('No internet connection.'), findsOneWidget);
@@ -43,7 +49,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Watch'));
+      openWatchScreen();
       await tester.pumpAndSettle();
 
       expect(find.byType(ServerOutageDisplay), findsOneWidget);
@@ -63,7 +69,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Watch'));
+      openWatchScreen();
       await tester.pumpAndSettle();
 
       expect(find.byType(ServerOutageDisplay), findsOneWidget);
@@ -93,7 +99,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Watch'));
+      openWatchScreen();
       await tester.pumpAndSettle();
 
       expect(find.byType(ServerOutageDisplay), findsOneWidget);
@@ -121,7 +127,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Watch'));
+      openWatchScreen();
       await tester.pumpAndSettle();
 
       expect(find.byType(ServerOutageDisplay), findsOneWidget);
@@ -152,7 +158,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Watch'));
+      openWatchScreen();
       await tester.pumpAndSettle();
 
       expect(find.byType(ServerOutageDisplay), findsOneWidget);

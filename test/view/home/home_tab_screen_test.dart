@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/app.dart';
+import 'package:lichess_mobile/src/model/account/home_widgets.dart';
 import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_storage.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -9,9 +10,9 @@ import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_list_tile.dart';
 import 'package:lichess_mobile/src/view/home/games_carousel.dart';
+import 'package:lichess_mobile/src/view/home/home_shortcuts.dart';
 import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
 import 'package:lichess_mobile/src/view/play/quick_game_matrix.dart';
-import 'package:lichess_mobile/src/view/tournament/tournament_list_screen.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/server_outage_display.dart';
@@ -235,7 +236,7 @@ void main() {
     });
 
     group('home widgets edit mode', () {
-      testWidgets('featured tournaments checkbox is hidden when there are none to show', (
+      testWidgets('featured tournaments are listed with the reason when there are none to show', (
         tester,
       ) async {
         final mockClient = MockClient((request) {
@@ -263,7 +264,8 @@ void main() {
         await tester.pumpAndSettle(); // wait for settings screen to open
 
         expect(find.widgetWithText(PlatformAppBar, 'Home widgets'), findsOneWidget);
-        expect(find.byType(FeaturedTournamentsWidget), findsNothing);
+        expect(find.widgetWithText(CheckboxListTile, 'Open tournaments'), findsOneWidget);
+        expect(find.text('No open tournament right now'), findsOneWidget);
 
         await tester.tap(find.widgetWithText(TextButton, 'OK'));
         await tester.pumpAndSettle();
@@ -271,7 +273,7 @@ void main() {
         expect(find.widgetWithText(PlatformAppBar, 'Home widgets'), findsNothing);
       });
 
-      testWidgets('featured tournaments checkbox is shown when there are some to show', (
+      testWidgets('featured tournaments are listed without a reason when there are some to show', (
         tester,
       ) async {
         final mockClient = MockClient((request) {
@@ -299,13 +301,86 @@ void main() {
         await tester.pumpAndSettle(); // wait for settings screen to open
 
         expect(find.widgetWithText(PlatformAppBar, 'Home widgets'), findsOneWidget);
-        expect(find.byType(FeaturedTournamentsWidget), findsOneWidget);
-        expect(find.text('Open tournaments'), findsOneWidget);
+        expect(find.widgetWithText(CheckboxListTile, 'Open tournaments'), findsOneWidget);
+        expect(find.text('No open tournament right now'), findsNothing);
+      });
+
+      testWidgets('hides a widget from the home screen', (tester) async {
+        final app = await makeOfflineTestProviderScope(tester, child: const Application());
+        await tester.pumpWidget(app);
+        await tester.pumpAndSettle();
+        expect(find.byType(OfflinePlayShortcuts), findsOneWidget);
+
+        await tester.tap(find.text('Customize'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(CheckboxListTile, 'Play offline'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(TextButton, 'OK'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(OfflinePlayShortcuts), findsNothing);
+        expect(find.byType(TrainingShortcuts), findsOneWidget);
+      });
+
+      testWidgets('lists all the widgets offline', (tester) async {
+        final app = await makeOfflineTestProviderScope(
+          tester,
+          child: const Application(),
+          surfaceSize: const Size(390, 1200),
+        );
+        await tester.pumpWidget(app);
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Customize'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(CheckboxListTile), findsNWidgets(HomeEditableWidget.shown.length));
+        // The quick pairing and the tournaments.
+        expect(find.text('Needs an internet connection'), findsNWidgets(2));
+        // The ratings and the friends.
+        expect(find.text('Sign in to see it'), findsNWidgets(2));
       });
     });
   });
 
   group('Home offline', () {
+    testWidgets('welcome screen: shows what works offline, not the links to the site', (
+      tester,
+    ) async {
+      final app = await makeOfflineTestProviderScope(tester, child: const Application());
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Sign in'), findsNothing);
+      expect(find.text('About Lishogi...'), findsNothing);
+      expect(find.byType(OfflinePlayShortcuts), findsOneWidget);
+      expect(find.byType(TrainingShortcuts), findsOneWidget);
+      expect(find.text('None saved'), findsOneWidget);
+    });
+
+    testWidgets('shortcuts are one below the other with a large text', (tester) async {
+      for (final (textScale, isRow) in [(1.0, true), (2.0, false)]) {
+        final app = await makeTestProviderScopeApp(
+          tester,
+          surfaceSize: const Size(360, 1200),
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+              child: const Scaffold(
+                body: SingleChildScrollView(child: TrainingShortcuts(hasServer: true)),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpWidget(app);
+        await tester.pumpAndSettle();
+
+        final basics = tester.getRect(find.text('Shogi basics'));
+        final coordinates = tester.getRect(find.text('Coordinates'));
+        expect(coordinates.top, isRow ? basics.top : greaterThan(basics.bottom));
+      }
+    });
+
     testWidgets('shows offline subtitle', (tester) async {
       final app = await makeOfflineTestProviderScope(tester, child: const Application());
 

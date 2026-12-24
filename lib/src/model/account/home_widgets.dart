@@ -12,17 +12,31 @@ enum HomeEditableWidget(
   friends(false),
   ongoingGames(true),
   quickPairing(false),
+  offlinePlay(false),
+  training(false),
   featuredTournaments(false),
   recentGames(false);
 
+  /// The widgets that can be shown, in the order of the home screen.
+  static const shown = [
+    perfCards,
+    friends,
+    quickPairing,
+    ongoingGames,
+    offlinePlay,
+    training,
+    featuredTournaments,
+    recentGames,
+  ];
+
   String label(AppLocalizations l10n) => switch (this) {
-    // not shown in the UI, so no need to localize
-    HomeEditableWidget.ongoingGames => 'Ongoing Games',
+    HomeEditableWidget.ongoingGames => l10n.currentGames,
     HomeEditableWidget.hello => l10n.mobileHello,
-    // not shown in the UI, so no need to localize
-    HomeEditableWidget.perfCards => 'Performance Cards',
+    HomeEditableWidget.perfCards => l10n.yourRating,
     HomeEditableWidget.friends => l10n.friends,
     HomeEditableWidget.quickPairing => l10n.mobileQuickPairing,
+    HomeEditableWidget.offlinePlay => 'Play offline',
+    HomeEditableWidget.training => 'Training',
     HomeEditableWidget.featuredTournaments => l10n.openTournaments,
     HomeEditableWidget.recentGames => l10n.mobileRecentGames,
   };

@@ -35,13 +35,13 @@ void main() {
       await tester.tap(find.text('Learn'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Coordinate training'), findsOneWidget);
+      expect(find.text('Shogi basics'), findsOneWidget);
       expect(find.text('Study'), findsOneWidget);
       expect(find.text('A hot study'), findsOneWidget);
       expect(find.byType(ServerOutageDisplay), findsNothing);
     });
 
-    testWidgets('outage replaces the studies but keeps coordinate training', (tester) async {
+    testWidgets('outage replaces the studies but keeps shogi basics', (tester) async {
       final app = await makeTestProviderScope(
         tester,
         child: const Application(),
@@ -61,8 +61,8 @@ void main() {
       expect(find.byType(ServerOutageDisplay), findsOneWidget);
       // The study section is gone...
       expect(find.text('Study'), findsNothing);
-      // ...but coordinate training works offline and stays available.
-      expect(find.text('Coordinate training'), findsOneWidget);
+      // ...but shogi basics works offline and stays available.
+      expect(find.text('Shogi basics'), findsOneWidget);
     });
 
     testWidgets('offline, the studies show they are not available', (tester) async {
@@ -77,7 +77,7 @@ void main() {
       expect(find.text('Study'), findsOneWidget);
       expect(find.text('Studies are not available offline.'), findsOneWidget);
       expect(find.byType(ServerOutageDisplay), findsNothing);
-      expect(find.text('Coordinate training'), findsOneWidget);
+      expect(find.text('Shogi basics'), findsOneWidget);
     });
 
     testWidgets('pulling to refresh once the server is back restores the studies', (tester) async {
@@ -105,11 +105,11 @@ void main() {
       // The server comes back up.
       statusCode = 200;
 
-      await tester.fling(find.text('Coordinate training'), const Offset(0.0, 300.0), 1000.0);
+      await tester.fling(find.text('Shogi basics'), const Offset(0.0, 300.0), 1000.0);
       await tester.pumpAndSettle();
 
       expect(find.byType(ServerOutageDisplay), findsNothing);
-      expect(find.text('Coordinate training'), findsOneWidget);
+      expect(find.text('Shogi basics'), findsOneWidget);
     });
   });
 }

@@ -131,7 +131,8 @@ void main() {
     expect(find.text('Home'), labelMatcher);
     expect(find.text('Puzzles'), labelMatcher);
     expect(find.text('Learn'), labelMatcher);
-    expect(find.text('Watch'), labelMatcher);
+    expect(find.text('Tools'), labelMatcher);
+    expect(find.text('More'), labelMatcher);
   });
 
   testWidgets(

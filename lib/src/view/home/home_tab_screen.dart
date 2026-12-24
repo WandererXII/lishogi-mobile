@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
@@ -38,6 +37,7 @@ import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/game/offline_correspondence_games_screen.dart';
 import 'package:lichess_mobile/src/view/home/following_carousel.dart';
 import 'package:lichess_mobile/src/view/home/games_carousel.dart';
+import 'package:lichess_mobile/src/view/home/home_shortcuts.dart';
 import 'package:lichess_mobile/src/view/play/ongoing_games_screen.dart';
 import 'package:lichess_mobile/src/view/play/play_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/play/play_menu.dart';
@@ -70,24 +70,6 @@ class const HomeTabScreen({super.key, final bool editModeEnabled = false})
 
   @override
   ConsumerState<HomeTabScreen> createState() => _HomeScreenState();
-}
-
-class const _IsEditingHome({required super.child, required final bool isEditingWidgets})
-    extends InheritedWidget {
-  @override
-  bool updateShouldNotify(_IsEditingHome oldWidget) {
-    return isEditingWidgets != oldWidget.isEditingWidgets;
-  }
-
-  static _IsEditingHome? maybeOf(BuildContext context) {
-    return context.dependOnInheritedWidgetOfExactType<_IsEditingHome>();
-  }
-
-  @override
-  void debugFillProperties(DiagnosticPropertiesBuilder properties) {
-    super.debugFillProperties(properties);
-    properties.add(DiagnosticsProperty<bool>('isEditingWidgets', isEditingWidgets));
-  }
 }
 
 const String kHideHomeWidgetCustomizationTip = 'app_hide_home_widget_customization_tip';
@@ -140,7 +122,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                 .watch(lichessConnectionStatusProvider)
                 .isServerUnavailable;
             final hasServerContent = isOnline && !isServerUnavailable;
-            final showOutage = isServerUnavailable && !widget.editModeEnabled;
 
             final featuredTournaments = hasServerContent
                 ? ref.watch(featuredTournamentsProvider)
@@ -149,8 +130,6 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                 ? ref.watch(followingCarouselProvider)
                 : const AsyncValue.data(IListConst<FollowingUser>([]));
 
-            // Widgets whose content can be empty should not show a checkbox in
-            // edit mode when there is nothing to display next to it.
             final hasFeaturedTournaments = featuredTournaments.maybeWhen(
               data: (tournaments) => tournaments.any((t) => t.isSupportedInApp),
               orElse: () => true,
@@ -160,29 +139,73 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
               orElse: () => true,
             );
 
+            final hasOngoingGames =
+                (hasServerContent &&
+                    ongoingGames.maybeWhen(data: (data) => data.isNotEmpty, orElse: () => false)) ||
+                (!hasServerContent &&
+                    offlineCorresGames.maybeWhen(
+                      data: (data) => data.isNotEmpty,
+                      orElse: () => false,
+                    ));
+            final hasRecentGames = recentGames.maybeWhen(
+              data: (data) => data.isNotEmpty,
+              orElse: () => true,
+            );
+
             // Show the welcome screen if not logged in and there are no recent games and no stored games
             // (i.e. first installation, or the user has never played a game)
-            final shouldShowWelcomeScreen =
-                authUser == null &&
-                recentGames.maybeWhen(data: (data) => data.isEmpty, orElse: () => false);
+            final shouldShowWelcomeScreen = authUser == null && !hasRecentGames;
 
             List<Widget> widgets;
 
-            if (shouldShowWelcomeScreen) {
-              final welcomeWidgets = [
-                if (showOutage) const ServerOutageDisplay(),
-                if (!widget.editModeEnabled) ...[
-                  Padding(
-                    padding: Styles.bodySectionPadding,
-                    child: LichessMessage(style: TextTheme.of(context).bodyLarge),
-                  ),
-                  const SizedBox(height: 8.0),
-                  if (authUser == null) ...[
-                    const Center(child: _SignInWidget()),
-                    const SizedBox(height: 16.0),
+            if (widget.editModeEnabled) {
+              final serverReason = hasServerContent
+                  ? null
+                  : isServerUnavailable
+                  ? 'Needs the Lishogi server, which is down'
+                  : 'Needs an internet connection';
+              final accountReason = authUser == null ? 'Sign in to see it' : serverReason;
+
+              widgets = [
+                Padding(
+                  padding: Styles.bodyPadding.copyWith(bottom: 0.0),
+                  child: const Text('Choose what the home screen shows.'),
+                ),
+                ListSection(
+                  children: [
+                    for (final homeWidget in HomeEditableWidget.shown)
+                      _HomeWidgetTile(
+                        homeWidget,
+                        hiddenReason: switch (homeWidget) {
+                          .perfCards => accountReason,
+                          .friends =>
+                            accountReason ?? (hasFollowing ? null : 'You follow nobody yet'),
+                          .quickPairing => serverReason,
+                          .ongoingGames => hasOngoingGames ? null : 'No game in progress',
+                          .offlinePlay => isTablet ? 'Already in the play menu on tablets' : null,
+                          .featuredTournaments =>
+                            serverReason ??
+                                (hasFeaturedTournaments ? null : 'No open tournament right now'),
+                          .recentGames => hasRecentGames ? null : 'No game played yet',
+                          .training || .hello => null,
+                        },
+                      ),
                   ],
-                  if (Theme.of(context).platform != TargetPlatform.iOS &&
-                      (authUser == null || authUser.user.isPatron != true)) ...[
+                ),
+              ];
+            } else if (shouldShowWelcomeScreen) {
+              final welcomeWidgets = [
+                if (isServerUnavailable) const ServerOutageDisplay(),
+                Padding(
+                  padding: Styles.bodySectionPadding,
+                  child: LichessMessage(style: TextTheme.of(context).bodyLarge),
+                ),
+                // These buttons all open a page of the site.
+                if (hasServerContent) ...[
+                  const SizedBox(height: 8.0),
+                  const Center(child: _SignInWidget()),
+                  const SizedBox(height: 16.0),
+                  if (Theme.of(context).platform != TargetPlatform.iOS) ...[
                     Center(
                       child: FilledButton.tonal(
                         onPressed: () {
@@ -201,8 +224,8 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                       child: Text(context.l10n.aboutX('Lishogi...')),
                     ),
                   ),
-                  const _HomeCustomizationTip(),
                 ],
+                const _HomeCustomizationTip(),
               ];
 
               widgets = [
@@ -216,11 +239,26 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                           children: [
                             ...welcomeWidgets,
                             const SizedBox(height: 32.0),
-                            const _TabletCreateAGameSection(),
+                            _TabletCreateAGameSection(hasServer: hasServerContent),
                           ],
                         ),
                       ),
-                      Expanded(child: FeaturedTournamentsWidget(featured: featuredTournaments)),
+                      Expanded(
+                        child: Column(
+                          children: [
+                            _EditableWidget(
+                              widget: HomeEditableWidget.training,
+                              shouldShow: true,
+                              child: TrainingShortcuts(hasServer: hasServerContent),
+                            ),
+                            _EditableWidget(
+                              widget: HomeEditableWidget.featuredTournaments,
+                              shouldShow: hasServerContent && hasFeaturedTournaments,
+                              child: FeaturedTournamentsWidget(featured: featuredTournaments),
+                            ),
+                          ],
+                        ),
+                      ),
                     ],
                   )
                 else ...[
@@ -231,6 +269,16 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                       shouldShow: true,
                       child: Padding(padding: Styles.bodySectionPadding, child: QuickGameMatrix()),
                     ),
+                  const _EditableWidget(
+                    widget: HomeEditableWidget.offlinePlay,
+                    shouldShow: true,
+                    child: OfflinePlayShortcuts(),
+                  ),
+                  _EditableWidget(
+                    widget: HomeEditableWidget.training,
+                    shouldShow: true,
+                    child: TrainingShortcuts(hasServer: hasServerContent),
+                  ),
                   _EditableWidget(
                     widget: HomeEditableWidget.featuredTournaments,
                     shouldShow: hasServerContent && hasFeaturedTournaments,
@@ -240,8 +288,8 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
               ];
             } else if (isTablet) {
               widgets = [
-                if (!widget.editModeEnabled) ...[const _HomeCustomizationTip()],
-                if (showOutage) const ServerOutageDisplay(),
+                const _HomeCustomizationTip(),
+                if (isServerUnavailable) const ServerOutageDisplay(),
                 if (hasServerContent)
                   _EditableWidget(
                     widget: HomeEditableWidget.perfCards,
@@ -260,7 +308,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                       child: Column(
                         children: [
                           const SizedBox(height: 8.0),
-                          const _TabletCreateAGameSection(),
+                          _TabletCreateAGameSection(hasServer: hasServerContent),
                           if (hasServerContent)
                             _OngoingGamesPreview(ongoingGames, maxGamesToShow: 5)
                           else
@@ -274,11 +322,24 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
                           const SizedBox(height: 8.0),
-                          FeaturedTournamentsWidget(featured: featuredTournaments),
-                          RecentGamesWidget(
-                            recentGames: recentGames,
-                            nbOfGames: nbOfGames,
-                            user: null,
+                          _EditableWidget(
+                            widget: HomeEditableWidget.training,
+                            shouldShow: true,
+                            child: TrainingShortcuts(hasServer: hasServerContent),
+                          ),
+                          _EditableWidget(
+                            widget: HomeEditableWidget.featuredTournaments,
+                            shouldShow: hasServerContent && hasFeaturedTournaments,
+                            child: FeaturedTournamentsWidget(featured: featuredTournaments),
+                          ),
+                          _EditableWidget(
+                            widget: HomeEditableWidget.recentGames,
+                            shouldShow: true,
+                            child: RecentGamesWidget(
+                              recentGames: recentGames,
+                              nbOfGames: nbOfGames,
+                              user: null,
+                            ),
                           ),
                         ],
                       ),
@@ -287,20 +348,9 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                 ),
               ];
             } else {
-              final hasOngoingGames =
-                  (hasServerContent &&
-                      ongoingGames.maybeWhen(
-                        data: (data) => data.isNotEmpty,
-                        orElse: () => false,
-                      )) ||
-                  (!hasServerContent &&
-                      offlineCorresGames.maybeWhen(
-                        data: (data) => data.isNotEmpty,
-                        orElse: () => false,
-                      ));
               widgets = [
-                if (!widget.editModeEnabled) ...[const _HomeCustomizationTip()],
-                if (showOutage) const ServerOutageDisplay(),
+                const _HomeCustomizationTip(),
+                if (isServerUnavailable) const ServerOutageDisplay(),
                 _EditableWidget(
                   widget: HomeEditableWidget.perfCards,
                   shouldShow: authUser != null && hasServerContent,
@@ -325,6 +375,16 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                   child: hasServerContent
                       ? _OngoingGamesCarousel(ongoingGames, maxGamesToShow: 20)
                       : _OfflineCorrespondenceCarousel(offlineCorresGames, maxGamesToShow: 20),
+                ),
+                const _EditableWidget(
+                  widget: HomeEditableWidget.offlinePlay,
+                  shouldShow: true,
+                  child: OfflinePlayShortcuts(),
+                ),
+                _EditableWidget(
+                  widget: HomeEditableWidget.training,
+                  shouldShow: true,
+                  child: TrainingShortcuts(hasServer: hasServerContent),
                 ),
                 _EditableWidget(
                   widget: HomeEditableWidget.featuredTournaments,
@@ -362,39 +422,35 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                   _refreshData(isOnline: isOnline);
                 }
               },
-              child: _IsEditingHome(
-                isEditingWidgets: widget.editModeEnabled,
-                child: PlatformScaffold(
-                  appBar: widget.editModeEnabled
-                      ? PlatformAppBar(
-                          title: Text(context.l10n.mobileSettingsHomeWidgets),
-                          leading: TextButton(
-                            onPressed: () => Navigator.of(context).pop(),
-                            child: Text(context.l10n.mobileOkButton),
-                          ),
-                          leadingWidth: 80.0,
-                          automaticallyImplyLeading: false,
-                        )
-                      : PlatformAppBar(
-                          // A greeting without a name when logged out.
-                          title: _GreetingWidget(authUser?.user, isOnline: isOnline),
-                          centerTitle: false,
-                          actions: const [_ChallengeScreenButton(), AccountMenuButton()],
+              child: PlatformScaffold(
+                appBar: widget.editModeEnabled
+                    ? PlatformAppBar(
+                        title: Text(context.l10n.mobileSettingsHomeWidgets),
+                        leading: TextButton(
+                          onPressed: () => Navigator.of(context).pop(),
+                          child: Text(context.l10n.mobileOkButton),
                         ),
-                  body: widget.editModeEnabled
-                      ? content
-                      : HapticRefreshIndicator(
-                          key: _refreshKey,
-                          // Not gated on the connectivity status: the device may be marked
-                          // offline while its network is back, and the responses to these
-                          // requests are what tell the connectivity check to run again.
-                          onRefresh: () => _refreshData(isOnline: true),
-                          child: content,
-                        ),
-                  floatingActionButton: widget.editModeEnabled || isTablet
-                      ? null
-                      : const FloatingPlayButton(),
-                ),
+                        leadingWidth: 80.0,
+                        automaticallyImplyLeading: false,
+                      )
+                    : PlatformAppBar(
+                        title: _GreetingWidget(authUser?.user, isOnline: isOnline),
+                        centerTitle: false,
+                        actions: const [_ChallengeScreenButton(), AccountMenuButton()],
+                      ),
+                body: widget.editModeEnabled
+                    ? content
+                    : HapticRefreshIndicator(
+                        key: _refreshKey,
+                        // Not gated on the connectivity status: the device may be marked
+                        // offline while its network is back, and the responses to these
+                        // requests are what tell the connectivity check to run again.
+                        onRefresh: () => _refreshData(isOnline: true),
+                        child: content,
+                      ),
+                floatingActionButton: widget.editModeEnabled || isTablet
+                    ? null
+                    : const FloatingPlayButton(),
               ),
             );
           },
@@ -439,19 +495,10 @@ class const _SignInWidget() extends ConsumerWidget {
   }
 }
 
-/// A widget that can be enabled or disabled by the user.
+/// A section of the home screen that the user can hide (see [homePreferencesProvider]).
 ///
-/// This widget is used to show or hide certain sections of the home screen.
-///
-/// The [homePreferencesProvider] provides a list of enabled widgets.
-///
-/// * The [widget] parameter is the widget that can be enabled or disabled.
-///
-/// * The [shouldShow] parameter is useful when the widget should be shown only
-///   when certain conditions are met. For example, we only want to show the quick
-///   pairing matrix when the user is online.
-///   This parameter is only active when the user is not in edit mode, as we
-///   always want to display the widget in edit mode.
+/// [shouldShow] tells whether it has something to show: for example, the quick pairing needs the
+/// server.
 class const _EditableWidget({
   required final Widget child,
   required final HomeEditableWidget widget,
@@ -459,47 +506,42 @@ class const _EditableWidget({
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final disabledWidgets = ref.watch(homePreferencesProvider).disabledWidgets;
-    final isEditing = _IsEditingHome.maybeOf(context)?.isEditingWidgets ?? false;
-    final isEnabled = !disabledWidgets.contains(widget);
+    final isEnabled =
+        widget.alwaysEnabled ||
+        !ref.watch(homePreferencesProvider).disabledWidgets.contains(widget);
 
-    if (!shouldShow) {
-      return const SizedBox.shrink();
-    }
+    return shouldShow && isEnabled ? child : const SizedBox.shrink();
+  }
+}
 
-    return isEditing
-        ? Row(
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(left: 8.0),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Checkbox.adaptive(
-                      value: isEnabled,
-                      onChanged: widget.alwaysEnabled
-                          ? null
-                          : (_) {
-                              ref.read(homePreferencesProvider.notifier).toggleWidget(widget);
-                            },
-                    ),
-                  ],
-                ),
-              ),
-              Expanded(
-                child: IgnorePointer(ignoring: isEditing, child: child),
-              ),
-              if (widget == HomeEditableWidget.quickPairing)
-                IconButton(
-                  icon: const Icon(Icons.settings),
-                  onPressed: () => showTimeControlPicker(context, ref),
-                ),
-            ],
-          )
-        : widget.alwaysEnabled || isEnabled
-        ? child
-        : const SizedBox.shrink();
+class const _HomeWidgetTile(
+  final HomeEditableWidget widget, {
+
+  /// Why the home screen does not show the widget at the moment, even if it is enabled.
+  required final String? hiddenReason,
+}) extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isEnabled =
+        widget.alwaysEnabled ||
+        !ref.watch(homePreferencesProvider).disabledWidgets.contains(widget);
+
+    return CheckboxListTile.adaptive(
+      controlAffinity: .leading,
+      value: isEnabled,
+      onChanged: widget.alwaysEnabled
+          ? null
+          : (_) => ref.read(homePreferencesProvider.notifier).toggleWidget(widget),
+      title: Text(widget.label(context.l10n)),
+      subtitle: hiddenReason != null ? Text(hiddenReason!) : null,
+      secondary: widget == .quickPairing
+          ? IconButton(
+              icon: const Icon(Icons.settings),
+              tooltip: context.l10n.timeControl,
+              onPressed: () => showTimeControlPicker(context, ref),
+            )
+          : null,
+    );
   }
 }
 
@@ -579,18 +621,18 @@ class const _GreetingWidget(
   }
 }
 
-class const _TabletCreateAGameSection() extends StatelessWidget {
+class const _TabletCreateAGameSection({required final bool hasServer}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return const Column(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
         _EditableWidget(
           widget: HomeEditableWidget.quickPairing,
-          shouldShow: true,
-          child: Padding(padding: Styles.bodySectionPadding, child: QuickGameMatrix()),
+          shouldShow: hasServer,
+          child: const Padding(padding: Styles.bodySectionPadding, child: QuickGameMatrix()),
         ),
-        PlayMenu(),
+        const PlayMenu(),
       ],
     );
   }

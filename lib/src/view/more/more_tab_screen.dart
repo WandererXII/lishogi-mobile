@@ -1,24 +1,20 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
-import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
-import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/message/message_repository.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
+import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
-import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
-import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
-import 'package:lichess_mobile/src/view/clock/clock_tool_screen.dart';
 import 'package:lichess_mobile/src/view/message/contacts_screen.dart';
-import 'package:lichess_mobile/src/view/more/import_game_screen.dart';
 import 'package:lichess_mobile/src/view/relation/friend_screen.dart';
 import 'package:lichess_mobile/src/view/settings/settings_screen.dart';
 import 'package:lichess_mobile/src/view/user/player_screen.dart';
+import 'package:lichess_mobile/src/view/watch/watch_screen.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
@@ -59,6 +55,7 @@ class const _Body() extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isOnline = ref.watch(isDeviceOnlineProvider);
     final authUser = ref.watch(authControllerProvider);
+    final isKidMode = ref.watch(kidModeProvider).value ?? false;
 
     return ListTileTheme.merge(
       iconColor: Theme.of(context).colorScheme.primary,
@@ -66,59 +63,37 @@ class const _Body() extends ConsumerWidget {
         controller: moreScrollController,
         children: [
           ListSection(
-            header: SettingsSectionTitle(context.l10n.tools),
-            hasLeading: true,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.upload_file_outlined),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                title: Text(context.l10n.importGame),
-                onTap: () => Navigator.of(context).push(ImportGameScreen.buildRoute()),
-              ),
-              ListTile(
-                leading: const Icon(Icons.biotech_outlined),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                title: Text(context.l10n.analysis),
-                onTap: () => Navigator.of(context).pushHidingTabBar(
-                  AnalysisScreen.buildRoute(
-                    const AnalysisOptions.standalone(variant: Variant.standard),
-                  ),
-                ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.edit_outlined),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                title: Text(context.l10n.boardEditor),
-                onTap: () => Navigator.of(context).pushHidingTabBar(
-                  BoardEditorScreen.buildRoute((
-                    initialVariant: Variant.standard,
-                    initialSfen: null,
-                    initialOrientation: null,
-                  )),
-                ),
-              ),
-              ListTile(
-                leading: const Icon(Icons.alarm_outlined),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                title: Text(context.l10n.clock),
-                onTap: () {
-                  Navigator.of(context).pushHidingTabBar(ClockToolScreen.buildRoute());
-                },
-              ),
-            ],
-          ),
-          ListSection(
             header: SettingsSectionTitle(context.l10n.community),
             hasLeading: true,
             children: [
+              ListTile(
+                leading: const Icon(Icons.live_tv_outlined),
+                title: Text(context.l10n.watch),
+                enabled: isOnline,
+                trailing: Theme.of(context).platform == TargetPlatform.iOS
+                    ? const CupertinoListTileChevron()
+                    : null,
+                onTap: () {
+                  Navigator.of(context).push(WatchScreen.buildRoute());
+                },
+              ),
+              ListTile(
+                leading: const Icon(Icons.article_outlined),
+                title: const Text('Articles'),
+                enabled: isOnline,
+                onTap: () {
+                  launchUrl(lichessUri('/article'));
+                },
+              ),
+              if (!isKidMode)
+                ListTile(
+                  leading: const Icon(Icons.forum_outlined),
+                  title: Text(context.l10n.forum),
+                  enabled: isOnline,
+                  onTap: () {
+                    launchUrl(lichessUri('/forum'));
+                  },
+                ),
               ListTile(
                 leading: const Icon(Icons.groups_3_outlined),
                 title: Text(context.l10n.players),

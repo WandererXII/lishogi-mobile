@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
-import 'package:lichess_mobile/src/view/more/import_game_screen.dart';
+import 'package:lichess_mobile/src/view/tools/import_game_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../test_helpers.dart';

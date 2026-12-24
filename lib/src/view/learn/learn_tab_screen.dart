@@ -2,6 +2,7 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/learn/learn_progress.dart';
 import 'package:lichess_mobile/src/model/study/study.dart';
 import 'package:lichess_mobile/src/model/study/study_filter.dart';
 import 'package:lichess_mobile/src/model/study/study_repository.dart';
@@ -11,7 +12,6 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
-import 'package:lichess_mobile/src/view/coordinate_training/coordinate_training_screen.dart';
 import 'package:lichess_mobile/src/view/learn/learn_screen.dart';
 import 'package:lichess_mobile/src/view/study/study_list.dart';
 import 'package:lichess_mobile/src/view/study/study_list_screen.dart';
@@ -98,6 +98,7 @@ class const _Body() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final connectionStatus = ref.watch(lichessConnectionStatusProvider);
+    final basicsPercent = ref.watch(learnProgressProvider).value?.percent ?? 0;
     final authUser = ref.watch(authControllerProvider);
     final haveIStudies = authUser != null && (ref.watch(_myStudiesLengthProvider).value ?? 0) > 0;
     final haveIFavoriteStudies =
@@ -120,22 +121,25 @@ class const _Body() extends ConsumerWidget {
                   leading: const ShogiPieceIcon(),
                   trailing: Theme.of(context).platform == TargetPlatform.iOS
                       ? const CupertinoListTileChevron()
+                      : basicsPercent > 0
+                      ? Text('$basicsPercent%')
                       : null,
                   title: Text(context.l10n.shogiBasics, style: Styles.callout),
-                  onTap: () => Navigator.of(context).push(LearnScreen.buildRoute()),
-                ),
-                ListTile(
-                  leading: const Icon(Symbols.where_to_vote),
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
+                  subtitle: basicsPercent > 0
+                      ? Padding(
+                          padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+                          child: LinearProgressIndicator(
+                            value: basicsPercent / 100,
+                            borderRadius: const BorderRadius.all(Radius.circular(3.0)),
+                            minHeight: 6.0,
+                          ),
+                        )
                       : null,
-                  title: Text(context.l10n.coordinatesCoordinateTraining, style: Styles.callout),
-                  onTap: () =>
-                      Navigator.of(context).pushHidingTabBar(CoordinateTrainingScreen.buildRoute()),
+                  onTap: () => Navigator.of(context).push(LearnScreen.buildRoute()),
                 ),
               ],
             ),
-            // Learn and coordinate training work offline, so only the studies are
+            // Shogi basics works offline, so only the studies are
             // replaced by the outage message.
             if (connectionStatus.isServerUnavailable) const ServerOutageDisplay(),
             if (connectionStatus == LichessConnectionStatus.networkDown)
