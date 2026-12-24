@@ -24,18 +24,20 @@ Future<void> bootstrapApp(
   // See src/app.dart for splash screen removal
   FlutterNativeSplash.preserve(widgetsBinding: widgetsBinding);
 
+  // The first read sets up the encryption keys, which takes a while: do it while the preferences
+  // load, so that the read that the first frame waits for ([preloadedDataProvider]) is fast.
+  unawaited(warmUpSecureStorage());
+
   await Future.wait([
     lichessBinding.preloadSharedPreferences(),
     if (defaultTargetPlatform != TargetPlatform.linux) lichessBinding.initializeFirebase(),
     // Liquid glass is only used on iOS: pre-warm its shaders there.
     if (defaultTargetPlatform == TargetPlatform.iOS) LiquidGlassWidgets.initialize(),
+    // Must complete before [initializePreferences], which uses the system colors to pick the
+    // default board theme on first run.
+    if (defaultTargetPlatform == TargetPlatform.android)
+      androidDisplayInitialization(widgetsBinding),
   ]);
-
-  // Must run before [initializePreferences], which uses the system colors to pick the default board
-  // theme on first run.
-  if (defaultTargetPlatform == TargetPlatform.android) {
-    await androidDisplayInitialization(widgetsBinding);
-  }
 
   // Must complete before the app reads the preferences.
   final isFirstRun = await initializePreferences();
@@ -45,8 +47,10 @@ Future<void> bootstrapApp(
   // Background initialization tasks (non-blocking for first frame)
   unawaited(preloadPieceImages());
   unawaited(initializeApp(isFirstRun: isFirstRun));
-  unawaited(SoundService.initialize());
   unawaited(initializeLocalNotifications(locale));
+
+  // Not needed by the first frame, which it would compete with.
+  unawaited(widgetsBinding.waitUntilFirstFrameRasterized.then((_) => SoundService.initialize()));
 
   runApp(
     LiquidGlassWidgets.wrap(

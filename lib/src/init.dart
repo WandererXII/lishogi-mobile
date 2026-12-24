@@ -57,6 +57,17 @@ Future<bool> initializePreferences() async {
   return isFirstRun;
 }
 
+/// Makes the secure storage ready for the first actual read.
+///
+/// A failure is ignored: the actual reads handle theirs.
+Future<void> warmUpSecureStorage() async {
+  try {
+    await SecureStorage.instance.read(key: kSRIStorageKey);
+  } catch (e) {
+    _logger.fine('Could not warm up the secure storage:', e);
+  }
+}
+
 /// Run initialization tasks only once on first app launch or after an update.
 ///
 /// [isFirstRun] is the value returned by [initializePreferences].

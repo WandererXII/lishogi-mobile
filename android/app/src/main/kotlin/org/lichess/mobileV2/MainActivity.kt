@@ -14,6 +14,8 @@ import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
 import io.flutter.plugin.common.MethodChannel
+import org.chromium.net.CronetEngine
+import kotlin.concurrent.thread
 
 class MainActivity: FlutterActivity() {
   private val GESTURES_CHANNEL = "mobile.lichess.org/gestures_exclusion"
@@ -28,8 +30,26 @@ class MainActivity: FlutterActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     installSplashScreen()
+    preloadCronet()
     initialText = readTextFromIntent(intent)
     super.onCreate(savedInstanceState)
+  }
+
+  // The first Cronet engine of the process loads Cronet from the Play services, which takes about
+  // 200 ms. The http clients build theirs synchronously on the Dart main thread, where that would
+  // delay the first frame: load it here on another thread while the Flutter engine starts.
+  private fun preloadCronet() {
+    if (cronetPreloaded) return
+    cronetPreloaded = true
+    val appContext = applicationContext
+    thread(name = "cronet-preload") {
+      try {
+        CronetEngine.Builder(appContext).build().shutdown()
+      } catch (e: Throwable) {
+        // The http client factory has its own fallback.
+        Log.w("CronetPreload", "Could not preload Cronet", e)
+      }
+    }
   }
 
   // Deep links (study/puzzle/share/open-web, etc.) delivered while the app is already
@@ -176,5 +196,9 @@ private fun decodeExclusionRects(inputRects: List<Map<String, Int>>): List<Rect>
     } catch (e: Exception) {
       null
     }
+  }
+
+  companion object {
+    private var cronetPreloaded = false
   }
 }

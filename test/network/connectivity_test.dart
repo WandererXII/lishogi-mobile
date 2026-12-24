@@ -395,6 +395,44 @@ void main() {
       });
     });
 
+    test('a first check that hangs does not leave the status unknown', () async {
+      const checkDelay = Duration(seconds: 4);
+      var offline = false;
+      Future<ProviderContainer> makeSlowContainer() => makeContainer(
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+            (ref) => FakeHttpClientFactory(
+              () => MockClient((request) async {
+                await Future<void>.delayed(checkDelay);
+                if (offline) throw const SocketException('No internet');
+                return http.Response('', 200);
+              }),
+            ),
+          ),
+        },
+      );
+      final slowContainer = await makeSlowContainer();
+      final hangingContainer = await makeSlowContainer();
+
+      fakeAsync((async) {
+        slowContainer.read(connectivityChangesProvider);
+        async.elapse(const Duration(seconds: 1));
+        expect(slowContainer.read(connectivityChangesProvider).hasValue, isFalse);
+
+        async.elapse(const Duration(seconds: 1));
+        expect(slowContainer.read(connectivityChangesProvider).value?.isOnline, isFalse);
+
+        async.elapse(checkDelay);
+        expect(slowContainer.read(connectivityChangesProvider).value?.isOnline, isTrue);
+
+        offline = true;
+        hangingContainer.read(connectivityChangesProvider);
+        async.elapse(checkDelay * 2);
+        expect(hangingContainer.read(connectivityChangesProvider).value?.isOnline, isFalse);
+        async.flushTimers();
+      });
+    });
+
     test('assumes online while the check is still running', () async {
       final container = await makeContainer(
         overrides: {

@@ -89,4 +89,6 @@ dependencies {
     implementation("androidx.core:core-splashscreen:1.0.1")
     // WebSocket connections (lib/src/network/ok_http_web_socket.dart)
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    // Loading Cronet ahead of Dart (MainActivity). The cronet_http plugin brings the implementation.
+    compileOnly("org.chromium.net:cronet-api:143.7445.0")
 }

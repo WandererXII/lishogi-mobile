@@ -14,6 +14,11 @@ final _logger = Logger('Connectivity');
 
 const kConnectivityThrottleDelay = Duration(seconds: 5);
 
+/// How long the first check may leave the status unknown, which the home screen waits for.
+///
+/// Past that the device is taken for offline, until the check says otherwise.
+const kInitialConnectivityCheckDelay = Duration(milliseconds: 1500);
+
 /// A provider that exposes a [Connectivity] instance.
 final connectivityPluginProvider = Provider<Connectivity>((Ref _) => Connectivity());
 
@@ -160,7 +165,17 @@ class ConnectivityChangesNotifier() extends AsyncNotifier<ConnectivityStatus> {
 
     _appLifecycleListener = AppLifecycleListener(onStateChange: _onAppLifecycleChange);
 
-    return await _getConnectivityStatus(await _connectivity.checkConnectivity(), appState);
+    final revision = _claimRevision();
+    final check = _getConnectivityStatus(await _connectivity.checkConnectivity(), appState);
+    return await check.timeout(
+      kInitialConnectivityCheckDelay,
+      onTimeout: () {
+        check.then((status) {
+          if (status.isOnline && _isCurrent(revision)) _setOnlineStatus(true);
+        });
+        return (isOnline: false, appState: appState);
+      },
+    );
   }
 
   Future<void> _onAppLifecycleChange(AppLifecycleState appState) async {

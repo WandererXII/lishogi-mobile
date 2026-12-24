@@ -95,8 +95,14 @@ class _AppState() extends ConsumerState<Application> {
     ref.read(sharedGameServiceProvider).start();
 
     // The socket is how challenges and messages arrive while the app is open: it does not wait for
-    // the first screen that needs one.
-    ref.read(socketPoolProvider).currentClient.connect();
+    // the first screen that needs one. It only waits for the first frame, which creating the http
+    // client that looks up the socket host would delay.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      final client = ref.read(socketPoolProvider).currentClient;
+      // A screen shown in the first frame (e.g. from an app link) may have opened its own socket.
+      if (!client.isActive) client.connect();
+    });
 
     if (Platform.isIOS) {
       HomeWidget.setAppGroupId(_kIosAppGroupId);

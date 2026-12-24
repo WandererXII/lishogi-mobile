@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dynamic_system_colors/test_utils.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/init.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
@@ -28,6 +29,21 @@ void main() {
       DynamicColorTestingUtils.setMockDynamicColors();
       await loadSystemColors();
     });
+  });
+
+  test('a failure of the secure storage does not break its warm-up', () async {
+    const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
+    final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    var reads = 0;
+    messenger.setMockMethodCallHandler(channel, (_) {
+      reads++;
+      throw PlatformException(code: 'keystore');
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    await warmUpSecureStorage();
+
+    expect(reads, 1);
   });
 
   group('initializePreferences', () {
