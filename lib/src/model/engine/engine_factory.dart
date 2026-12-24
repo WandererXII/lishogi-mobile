@@ -6,6 +6,7 @@ import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_slot.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_transport.dart';
+import 'package:lichess_mobile/src/model/engine/yaneuraou_transport.dart';
 import 'package:logging/logging.dart';
 
 final _logger = Logger('EngineFactory');
@@ -197,6 +198,7 @@ class _Attempt() {
 
 Future<EngineTransport> _connectTransport(EngineSpec spec) => switch (spec) {
   final StockfishSpec stockfish => StockfishTransport.connect(stockfish),
+  YaneuraOuSpec() => YaneuraOuTransport.connect(),
 };
 
 /// The app's [EngineFactory].

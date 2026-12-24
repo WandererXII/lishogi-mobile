@@ -1,0 +1,23 @@
+name: yaneuraou
+description: YaneuraOu, a shogi engine, as a program that the app runs as a process of its own.
+publish_to: none
+version: 0.0.1
+
+environment:
+  sdk: ^3.14.2
+  flutter: ">=3.50.3"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  path: ^1.9.1
+  path_provider: ^2.1.6
+
+flutter:
+  assets:
+    - assets/eval/
+  plugin:
+    platforms:
+      android:
+        package: org.lishogi.yaneuraou
+        pluginClass: YaneuraOuPlugin

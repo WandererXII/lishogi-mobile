@@ -1,4 +1,4 @@
-import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/opponent_level.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 /// The opponent part of a new game form: what the engine is, and its level, followed by [children]
 /// in the same section.
 class const OpponentSettings({
+  required final EngineSpec engine,
   required final StockfishLevel level,
   required final ValueChanged<StockfishLevel> onChanged,
 
@@ -23,25 +24,13 @@ class const OpponentSettings({
       mainAxisSize: MainAxisSize.min,
       children: [
         Padding(
-          padding: Styles.bodySectionPadding,
+          padding: Styles.horizontalBodyPadding,
           child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Icon(Icons.memory, size: 40.0),
+              const Icon(Icons.memory, size: 32.0),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(kEngineDisplayName, style: Theme.of(context).textTheme.titleMedium),
-                    const SizedBox(height: 4),
-                    Text(
-                      context.l10n.mobileEngineDescription,
-                      style: TextStyle(color: textShade(context, Styles.subtitleOpacity)),
-                    ),
-                  ],
-                ),
+                child: Text(engine.displayName, style: Theme.of(context).textTheme.titleMedium),
               ),
             ],
           ),

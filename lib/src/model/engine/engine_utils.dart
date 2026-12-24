@@ -47,12 +47,6 @@ ClientEval? pickBestClientEval({
   return eval;
 }
 
-/// The engine name to show the user. Its version is not the app's to advertise.
-const kEngineDisplayName = 'Fairy-Stockfish';
-
-/// The short form of [kEngineDisplayName].
-const kEngineShortName = 'Fairy SF';
-
 /// The (fake) position to use in threat mode searches.
 Position threatModePosition(Position position) => position.copyWith(turn: position.turn.opposite);
 

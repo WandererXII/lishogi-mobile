@@ -11,10 +11,11 @@ import 'package:lichess_mobile/src/model/analysis/analysis_player.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
-import 'package:lichess_mobile/src/model/common/local_game_clock.dart';
+import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
-import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
+import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 import 'package:lichess_mobile/src/model/engine/practice_comment.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/game/offline_computer_game.dart';
@@ -30,7 +31,7 @@ import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
-import 'package:lichess_mobile/src/view/game/status_l10n.dart';
+import 'package:lichess_mobile/src/view/game/game_result_dialog_layout.dart';
 import 'package:lichess_mobile/src/view/offline_computer/opponent_settings.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -43,7 +44,6 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/local_game_clock_widget.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:lichess_mobile/src/widgets/start_position_setting.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
@@ -87,21 +87,7 @@ class const OfflineComputerGameScreen({
 
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
-      appBar: PlatformAppBar(
-        title: AppBarTitleText(title),
-        actions: [
-          SemanticIconButton(
-            icon: const Icon(Icons.settings),
-            semanticsLabel: context.l10n.settingsSettings,
-            onPressed: () {
-              showAdaptiveBottomSheet<void>(
-                context: context,
-                builder: (_) => const _OfflineComputerGameSettingsSheet(),
-              );
-            },
-          ),
-        ],
-      ),
+      appBar: PlatformAppBar(title: AppBarTitleText(title)),
       body: _Body(initialSfen: initialSfen),
     );
   }
@@ -114,6 +100,14 @@ class const _Body({final String? initialSfen}) extends ConsumerStatefulWidget {
 
 class _BodyState() extends ConsumerState<_Body> {
   final _boardKey = GlobalKey(debugLabel: 'boardOnOfflineComputerScreen');
+
+  /// The step shown while the user browses the moves, null on the position the game is at.
+  int? _replayedStep;
+
+  void _showStep(int step) {
+    final lastStep = ref.read(offlineComputerGameControllerProvider).game.steps.length - 1;
+    setState(() => _replayedStep = step < lastStep ? step : null);
+  }
 
   @override
   void initState() {
@@ -159,23 +153,14 @@ class _BodyState() extends ConsumerState<_Body> {
     final gameState = ref.watch(offlineComputerGameControllerProvider);
 
     ref.listen(offlineComputerGameControllerProvider, (previous, newGameState) {
+      // A move, a takeback or a new game goes back to the position the game is at.
+      if (_replayedStep != null && previous?.game.steps.length != newGameState.game.steps.length ||
+          previous?.game.id != newGameState.game.id) {
+        setState(() => _replayedStep = null);
+      }
       if (previous?.finished == false && newGameState.finished) {
         Timer(const Duration(milliseconds: 500), () {
-          if (context.mounted) {
-            showAdaptiveDialog<void>(
-              context: context,
-              builder: (context) => OfflineComputerGameResultDialog(
-                game: newGameState.game,
-                onNewGame: () {
-                  Navigator.pop(context);
-                  _showNewGameDialog();
-                },
-                onAnalysis: (options) =>
-                    Navigator.of(this.context).push(AnalysisScreen.buildRoute(options)),
-              ),
-              barrierDismissible: true,
-            );
-          }
+          if (context.mounted) _showResult();
         });
       }
     });
@@ -185,9 +170,8 @@ class _BodyState() extends ConsumerState<_Body> {
     final orientation = gameState.game.playerSide;
     final isPlayerTurn = gameState.turn == orientation && !gameState.isEngineThinking;
 
-    final blindfoldMode = ref.watch(
-      offlineComputerGamePreferencesProvider.select((p) => p.blindfoldMode),
-    );
+    final isReplaying = _replayedStep != null;
+    final stepCursor = _replayedStep ?? gameState.stepCursor;
 
     return WakelockWidget(
       child: PopScope(
@@ -216,32 +200,34 @@ class _BodyState() extends ConsumerState<_Body> {
                     topTableFlex: gameState.game.practiceMode ? 2 : 1,
                     bottomTableFlex: gameState.game.practiceMode ? 5 : 1,
                     orientation: isBoardFlipped ? orientation.opposite : orientation,
-                    shapes: _buildBoardShapes(gameState),
+                    shapes: isReplaying ? null : _buildBoardShapes(gameState),
                     handHighlights: {
-                      if (gameState.hintMove case DropMove(:final role))
+                      if (gameState.hintMove case DropMove(:final role) when !isReplaying)
                         Piece(side: gameState.game.playerSide, role: role): ShapeColor.green.color,
                     },
                     minBottomTableHeight: gameState.game.practiceMode ? 110.0 : null,
-                    boardSettingsOverrides: BoardSettingsOverrides(
-                      enablePremoves: false,
-                      blindfoldMode: blindfoldMode,
-                    ),
+                    boardSettingsOverrides: const BoardSettingsOverrides(enablePremoves: false),
                     boardParams: GameBoardParams.interactive(
-                      position: gameState.currentPosition,
-                      playerSide: gameState.game.finished
+                      position: gameState.game.stepAt(stepCursor).position,
+                      playerSide: gameState.game.finished || isReplaying
                           ? PlayerSide.none
                           : isPlayerTurn && !gameState.isEvaluatingMove
                           ? (orientation == Side.sente ? PlayerSide.sente : PlayerSide.gote)
                           : PlayerSide.none,
-                      lastMove: gameState.lastMove,
+                      lastMove: gameState.game.moveAt(stepCursor),
                       onMove: (move, {viaDragAndDrop}) {
                         ref.read(offlineComputerGameControllerProvider.notifier).makeMove(move);
                       },
                     ),
                     moves: gameState.game.movesText(ref.watch(moveNotationProvider)),
                     firstMoveNumber: gameState.game.steps.first.position.moveNumber,
-                    currentMoveIndex: gameState.stepCursor,
-                    userActionsBar: _BottomBar(onNewGame: () => _showNewGameDialog()),
+                    currentMoveIndex: stepCursor,
+                    userActionsBar: _BottomBar(
+                      stepCursor: stepCursor,
+                      onShowStep: _showStep,
+                      onShowResult: _showResult,
+                      onNewGame: _showNewGameDialog,
+                    ),
                   ),
                 ),
               ),
@@ -249,6 +235,18 @@ class _BodyState() extends ConsumerState<_Body> {
           ),
         ),
       ),
+    );
+  }
+
+  void _showResult() {
+    showAdaptiveDialog<void>(
+      context: context,
+      builder: (_) => OfflineComputerGameResultDialog(
+        game: ref.read(offlineComputerGameControllerProvider).game,
+        onNewGame: _showNewGameDialog,
+        onAnalysis: (options) => Navigator.of(context).push(AnalysisScreen.buildRoute(options)),
+      ),
+      barrierDismissible: true,
     );
   }
 
@@ -286,10 +284,18 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 }
 
-class const _BottomBar({required final VoidCallback onNewGame}) extends ConsumerWidget {
+class const _BottomBar({
+  /// The step shown on the board, which may be before the last one.
+  required final int stepCursor,
+  required final ValueChanged<int> onShowStep,
+  required final VoidCallback onShowResult,
+  required final VoidCallback onNewGame,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final gameState = ref.watch(offlineComputerGameControllerProvider);
+    final canGoBack = stepCursor > 0;
+    final canGoForward = stepCursor < gameState.game.steps.length - 1;
 
     return BottomBar(
       cupertinoGlass: true,
@@ -299,27 +305,81 @@ class const _BottomBar({required final VoidCallback onNewGame}) extends Consumer
           onTap: () => _showGameMenu(context, ref),
           icon: Icons.menu,
         ),
-        BottomBarButton(
-          label: context.l10n.resign,
-          onTap: gameState.game.resignable ? () => _showResignDialog(context, ref) : null,
-          icon: CupertinoIcons.flag,
-        ),
-        BottomBarButton(
-          label: context.l10n.mobileTakeback,
-          onTap: gameState.canTakeback && (gameState.game.casual || gameState.game.practiceMode)
-              ? () => ref.read(offlineComputerGameControllerProvider.notifier).takeback()
-              : null,
-          icon: CupertinoIcons.arrow_uturn_left,
-        ),
-        BottomBarButton(
-          label: context.l10n.getAHint,
-          onTap: _canGetHint(gameState)
-              ? () => ref.read(offlineComputerGameControllerProvider.notifier).hint()
-              : null,
-          icon: CupertinoIcons.lightbulb,
-          highlighted: gameState.hintMove != null,
+        if (gameState.finished) ...[
+          BottomBarButton(
+            label: context.l10n.mobileShowResult,
+            onTap: onShowResult,
+            icon: Icons.info_outline,
+          ),
+          BottomBarButton(
+            label: context.l10n.analysis,
+            onTap: () => _openAnalysis(context, ref),
+            icon: Icons.biotech,
+          ),
+        ] else ...[
+          BottomBarButton(
+            label: context.l10n.resign,
+            onTap: gameState.game.resignable ? () => _showResignDialog(context, ref) : null,
+            icon: Icons.flag_outlined,
+          ),
+          BottomBarButton(
+            label: context.l10n.mobileTakeback,
+            onTap: gameState.canTakeback && (gameState.game.casual || gameState.game.practiceMode)
+                ? () => ref.read(offlineComputerGameControllerProvider.notifier).takeback()
+                : null,
+            icon: CupertinoIcons.arrow_uturn_left,
+          ),
+          BottomBarButton(
+            label: context.l10n.getAHint,
+            onTap: _canGetHint(gameState)
+                ? () => ref.read(offlineComputerGameControllerProvider.notifier).hint()
+                : null,
+            icon: CupertinoIcons.lightbulb,
+            highlighted: gameState.hintMove != null,
+          ),
+        ],
+        BottomBarGroup(
+          navigation: true,
+          children: [
+            RepeatButton(
+              onLongPress: canGoBack ? () => onShowStep(stepCursor - 1) : null,
+              child: BottomBarButton(
+                label: context.l10n.prev,
+                onTap: canGoBack ? () => onShowStep(stepCursor - 1) : null,
+                icon: CupertinoIcons.chevron_back,
+                showTooltip: false,
+              ),
+            ),
+            RepeatButton(
+              onLongPress: canGoForward ? () => onShowStep(stepCursor + 1) : null,
+              child: BottomBarButton(
+                label: context.l10n.next,
+                onTap: canGoForward ? () => onShowStep(stepCursor + 1) : null,
+                icon: CupertinoIcons.chevron_forward,
+                showTooltip: false,
+                // The player may not see that it is their turn.
+                blink:
+                    canGoForward &&
+                    !gameState.finished &&
+                    gameState.turn == gameState.game.playerSide,
+              ),
+            ),
+          ],
         ),
       ],
+    );
+  }
+
+  void _openAnalysis(BuildContext context, WidgetRef ref) {
+    final game = ref.read(offlineComputerGameControllerProvider).game;
+    Navigator.of(context).push(
+      AnalysisScreen.buildRoute(
+        _analysisOptionsOf(
+          game,
+          ref.read(engineSpecProvider(game.evaluationContext)),
+          initialMoveCursor: stepCursor,
+        ),
+      ),
     );
   }
 
@@ -329,29 +389,30 @@ class const _BottomBar({required final VoidCallback onNewGame}) extends Consumer
       context: context,
       actions: [
         BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.flipBoard),
-          onPressed: () {
-            ref.read(_isBoardFlippedProvider.notifier).toggle();
-          },
-        ),
-        if (gameState.game.finished || gameState.game.casual || gameState.game.practiceMode)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.analysis),
-            onPressed: () => Navigator.of(context).push(
-              AnalysisScreen.buildRoute(
-                _analysisOptionsOf(gameState.game, initialMoveCursor: gameState.stepCursor),
-              ),
-            ),
-          ),
-        if (gameState.game.resignable)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.resign),
-            onPressed: () => _showResignDialog(context, ref),
-          ),
-        BottomSheetAction(
+          leading: const Icon(Icons.add),
           makeLabel: (context) => Text(context.l10n.mobileNewGame),
           onPressed: onNewGame,
         ),
+        BottomSheetAction(
+          leading: const Icon(Icons.swap_vert),
+          makeLabel: (context) => Text(context.l10n.flipBoard),
+          onPressed: () => ref.read(_isBoardFlippedProvider.notifier).toggle(),
+        ),
+        if (!gameState.finished && (gameState.game.casual || gameState.game.practiceMode))
+          BottomSheetAction(
+            leading: const Icon(Icons.biotech),
+            makeLabel: (context) => Text(context.l10n.analysis),
+            onPressed: () => _openAnalysis(context, ref),
+          ),
+        if (gameState.game.practiceMode)
+          BottomSheetAction(
+            leading: const Icon(Icons.tune),
+            makeLabel: (context) => Text(context.l10n.mobilePracticeSettings),
+            onPressed: () => showAdaptiveBottomSheet<void>(
+              context: context,
+              builder: (_) => const _PracticeSettingsSheet(),
+            ),
+          ),
       ],
     );
   }
@@ -377,6 +438,7 @@ class const _BottomBar({required final VoidCallback onNewGame}) extends Consumer
         !gameState.isEngineThinking &&
         !gameState.isLoadingHint &&
         !gameState.isEvaluatingMove &&
+        stepCursor == gameState.game.steps.length - 1 &&
         gameState.turn == gameState.game.playerSide;
   }
 }
@@ -415,7 +477,10 @@ class const _Player({required final Side side}) extends ConsumerWidget {
             child: Text(
               isCompact
                   ? '${context.l10n.level} ${game.stockfishLevel.level}'
-                  : context.l10n.engineName(kEngineShortName, game.stockfishLevel.level),
+                  : context.l10n.engineName(
+                      ref.watch(engineSpecProvider(game.evaluationContext)).shortName,
+                      game.stockfishLevel.level,
+                    ),
               style: const TextStyle(fontWeight: .w600),
               maxLines: 1,
               overflow: .ellipsis,
@@ -575,7 +640,7 @@ class _PracticeCommentCardState() extends ConsumerState<_PracticeCommentCard> {
             : labelText.substring(0, labelText.length - 1);
         final isShowing = showingSuggestedMove == suggestedMove;
 
-        suggestedMoveWidget = GestureDetector(
+        suggestedMoveWidget = TapRipple(
           onTap: () => ref
               .read(offlineComputerGameControllerProvider.notifier)
               .toggleSuggestedMove(suggestedMove),
@@ -664,9 +729,6 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
   late bool _casual;
   late bool _practiceMode;
   late ClockConfig _clockConfig;
-
-  /// The clock to go back to from a game without clock.
-  late ClockConfig _lastClockConfig;
   late String? _initialSfen = widget.initialSfen;
 
   @override
@@ -681,34 +743,16 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
       null => prefs.sideChoice,
       final sfen => tryPositionFromSfen(sfen)?.turn == Side.gote ? .gote : .sente,
     };
-    // Practice mode is played without a clock, so a game that starts in it starts untimed whatever
-    // the last one was played with.
-    _clockConfig = _practiceMode ? const ClockConfig.infinite() : prefs.clockConfig;
-    _lastClockConfig = prefs.clockConfig.isInfinite
-        ? const ClockConfig(600, byoyomi: 30)
-        : prefs.clockConfig;
+    _clockConfig = prefs.clockConfig;
   }
 
-  TimeControlType get _timeControlType => _clockConfig.isInfinite ? .unlimited : .clock;
-
-  Future<void> _setClockConfig(ClockConfig config) async {
-    setState(() {
-      _clockConfig = config;
-      if (!config.isInfinite) _lastClockConfig = config;
-    });
-    final preferences = ref.read(offlineComputerGamePreferencesProvider.notifier);
-    final timeControlType = _timeControlType;
-    await preferences.setClockConfig(config);
-    await preferences.setTimeControlType(timeControlType);
+  void _setClockConfig(ClockConfig config) {
+    setState(() => _clockConfig = config);
+    ref.read(offlineComputerGamePreferencesProvider.notifier).setClockConfig(config);
   }
 
-  /// Turning practice mode on takes the clock away: the feedback it gives is meant to be thought
-  /// about, which is not something to do against a running clock.
   void _setPracticeMode(bool value) {
-    setState(() {
-      _practiceMode = value;
-      if (value) _clockConfig = const ClockConfig.infinite();
-    });
+    setState(() => _practiceMode = value);
     ref.read(offlineComputerGamePreferencesProvider.notifier).setPracticeMode(value);
   }
 
@@ -726,7 +770,9 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
           casual: _practiceMode || _casual,
           practiceMode: _practiceMode,
           initialSfen: _initialSfen,
-          clockConfig: _clockConfig,
+          // The feedback of the practice mode is meant to be thought about, which is not something to
+          // do against a running clock.
+          clockConfig: _practiceMode ? const ClockConfig.infinite() : _clockConfig,
         );
     Navigator.pop(context);
   }
@@ -737,48 +783,30 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
 
     return BottomSheetScrollableContainer(
       scrollController: widget.scrollController,
+      padding: EdgeInsets.zero,
+      footer: FilledButton(
+        onPressed: isValidStartPosition(_initialSfen, againstEngine: true) ? _startGame : null,
+        child: Text(context.l10n.play),
+      ),
       children: [
         OpponentSettings(
+          engine: ref.watch(
+            engineSpecProvider(
+              EvaluationContext(
+                id: const StringId('new_game'),
+                variant: Variant.standard,
+                initialPosition:
+                    tryPositionFromSfen(_initialSfen ?? '') ?? Variant.standard.initialPosition,
+                opponentLevel: _level,
+              ),
+            ),
+          ),
           level: _level,
           onChanged: (level) {
             setState(() => _level = level);
             preferences.setStockfishLevel(level);
           },
           children: [
-            SettingsListTile(
-              settingsLabel: Text(context.l10n.timeControl),
-              settingsValue: _timeControlType.label(context.l10n),
-              enabled: !_practiceMode,
-              explanation: _practiceMode ? context.l10n.mobileNoPracticeClock : null,
-              onTap: _practiceMode
-                  ? null
-                  : () {
-                      showChoicePicker<TimeControlType>(
-                        context,
-                        title: Text(context.l10n.timeControl),
-                        choices: TimeControlType.values,
-                        selectedItem: _timeControlType,
-                        labelBuilder: (control) => Text(control.label(context.l10n)),
-                        onSelectedItemChanged: (control) => _setClockConfig(
-                          control == .unlimited ? const ClockConfig.infinite() : _lastClockConfig,
-                        ),
-                      );
-                    },
-            ),
-            AnimatedSize(
-              duration: const Duration(milliseconds: 150),
-              curve: Curves.easeOut,
-              alignment: Alignment.topCenter,
-              child: _clockConfig.isInfinite
-                  ? const SizedBox.shrink()
-                  : ClockConfigSetting(value: _clockConfig, onChanged: _setClockConfig),
-            ),
-            StartPositionSetting(
-              sfen: _initialSfen,
-              onChanged: (sfen) => setState(() => _initialSfen = sfen),
-              orientation: _sideChoice == .gote ? Side.gote : Side.sente,
-              againstEngine: true,
-            ),
             SettingsListTile(
               settingsLabel: Text(context.l10n.side),
               settingsValue: _sideChoiceLabel(context, _sideChoice),
@@ -795,9 +823,27 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
                 );
               },
             ),
+            AnimatedSize(
+              duration: const Duration(milliseconds: 150),
+              curve: Curves.easeOut,
+              alignment: Alignment.topCenter,
+              child: _practiceMode
+                  ? const SizedBox(width: double.infinity)
+                  : ClockConfigSetting(value: _clockConfig, onChanged: _setClockConfig),
+            ),
+            StartPositionSetting(
+              sfen: _initialSfen,
+              onChanged: (sfen) => setState(() => _initialSfen = sfen),
+              orientation: _sideChoice == .gote ? Side.gote : Side.sente,
+              againstEngine: true,
+            ),
             SwitchSettingTile(
               title: Text(context.l10n.mobilePracticeMode),
-              subtitle: Text(context.l10n.mobileGetFeedbackOnMoves),
+              subtitle: Text(
+                _practiceMode
+                    ? '${context.l10n.mobileGetFeedbackOnMoves}\n${context.l10n.mobileNoPracticeClock}'
+                    : context.l10n.mobileGetFeedbackOnMoves,
+              ),
               value: _practiceMode,
               onChanged: _setPracticeMode,
             ),
@@ -814,13 +860,6 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
             ),
           ],
         ),
-        Padding(
-          padding: Styles.horizontalBodyPadding,
-          child: FilledButton(
-            onPressed: isValidStartPosition(_initialSfen, againstEngine: true) ? _startGame : null,
-            child: Text(context.l10n.play),
-          ),
-        ),
       ],
     );
   }
@@ -835,46 +874,29 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
   }
 }
 
-class const _OfflineComputerGameSettingsSheet() extends ConsumerWidget {
+class const _PracticeSettingsSheet() extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final prefs = ref.watch(offlineComputerGamePreferencesProvider);
-    final practiceMode = ref.watch(
-      offlineComputerGameControllerProvider.select((s) => s.game.practiceMode),
-    );
 
     return BottomSheetScrollableContainer(
       children: [
-        if (practiceMode)
-          ListSection(
-            header: Text(context.l10n.mobilePracticeSettings),
-            materialFilledCard: true,
-            children: [
-              SwitchSettingTile(
-                title: Text(context.l10n.hideBestMove),
-                value: prefs.hideBestMove,
-                onChanged: (_) {
-                  ref.read(offlineComputerGamePreferencesProvider.notifier).toggleHideBestMove();
-                },
-              ),
-              SwitchSettingTile(
-                title: Text(context.l10n.mobileHideEvaluation),
-                value: prefs.hideEvaluation,
-                onChanged: (_) {
-                  ref.read(offlineComputerGamePreferencesProvider.notifier).toggleHideEvaluation();
-                },
-              ),
-            ],
-          ),
         ListSection(
-          header: Text(context.l10n.settingsSettings),
+          header: Text(context.l10n.mobilePracticeSettings),
           materialFilledCard: true,
           children: [
             SwitchSettingTile(
-              title: Text(context.l10n.mobileBlindfold),
-              value: prefs.blindfoldMode,
+              title: Text(context.l10n.hideBestMove),
+              value: prefs.hideBestMove,
               onChanged: (_) {
-                ref.read(offlineComputerGamePreferencesProvider.notifier).toggleBlindfoldMode();
+                ref.read(offlineComputerGamePreferencesProvider.notifier).toggleHideBestMove();
+              },
+            ),
+            SwitchSettingTile(
+              title: Text(context.l10n.mobileHideEvaluation),
+              value: prefs.hideEvaluation,
+              onChanged: (_) {
+                ref.read(offlineComputerGamePreferencesProvider.notifier).toggleHideEvaluation();
               },
             ),
           ],
@@ -894,55 +916,47 @@ class const OfflineComputerGameResultDialog({
   /// may be in a tab navigator.
   required final void Function(AnalysisOptions options) onAnalysis,
   super.key,
-}) extends StatelessWidget {
+}) extends ConsumerWidget {
   @override
-  Widget build(BuildContext context) {
-    final winner = game.winner;
-    final playerWon = winner == game.playerSide;
-    final isDraw = winner == null && game.finished;
-
-    final String title;
-    if (isDraw) {
-      title = context.l10n.draw;
-    } else if (playerWon) {
-      title = context.l10n.victory;
-    } else {
-      title = context.l10n.gameOver;
-    }
-
-    final subtitle = gameStatusL10n(
-      context,
-      status: game.status,
-      lastPosition: game.lastPosition,
-      winner: game.winner,
-      isHandicap: isHandicapSfen(game.initialSfen),
-    );
-
-    return PlatformAlertDialog(
-      opaque: true,
-      title: Text(title),
-      content: Text(subtitle),
+  Widget build(BuildContext context, WidgetRef ref) {
+    return GameResultDialogLayout(
+      result: GameResultData.ofGame(
+        context,
+        game,
+        pointOfView: game.playerSide,
+        facts: ['${context.l10n.level} ${game.stockfishLevel.level}'],
+      ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(context.l10n.close)),
-        TextButton(
+        GameResultAction(
+          label: context.l10n.mobileNewGame,
           onPressed: () {
             Navigator.pop(context);
-            onAnalysis(_analysisOptionsOf(game));
+            onNewGame();
           },
-          child: Text(context.l10n.analysis),
         ),
-        TextButton(onPressed: onNewGame, child: Text(context.l10n.mobileNewGame)),
+        GameResultAction(
+          label: context.l10n.analysis,
+          onPressed: () {
+            Navigator.pop(context);
+            onAnalysis(
+              _analysisOptionsOf(game, ref.read(engineSpecProvider(game.evaluationContext))),
+            );
+          },
+        ),
       ],
     );
   }
 }
 
-/// The options to analyse [game], played on this device, from [initialMoveCursor].
-AnalysisOptions _analysisOptionsOf(OfflineComputerGame game, {int? initialMoveCursor}) {
+AnalysisOptions _analysisOptionsOf(
+  OfflineComputerGame game,
+  EngineSpec engine, {
+  int? initialMoveCursor,
+}) {
   AnalysisPlayer? playerOf(Side side) {
     if (side != game.playerSide) {
       // Next to a hand, there is no room for its full name.
-      return AnalysisPlayer(name: '$kEngineShortName ${game.stockfishLevel.level}', side: side);
+      return AnalysisPlayer(name: '${engine.shortName} ${game.stockfishLevel.level}', side: side);
     }
     final user = game.playerOf(side).user;
     return user != null ? AnalysisPlayer(name: user.name, side: side, title: user.title) : null;

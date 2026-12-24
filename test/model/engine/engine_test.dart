@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 
 import 'fake_transport.dart';
 
@@ -522,6 +523,87 @@ void main() {
 
       final search = engine.search(makeRequest());
       expect(await search.bestMove, isNull);
+    });
+  });
+
+  group('YaneuraOu', () {
+    final position = 'position sfen ${Variant.standard.initialPosition.sfen}';
+    late FakeTransport transport;
+    late Engine engine;
+
+    setUp(() async {
+      transport = FakeTransport(
+        spec: const YaneuraOuSpec(),
+        optionDeclarations: kFakeYaneuraOuOptionDeclarations,
+        startOptions: const IMapConst({'EvalDir': '/eval', 'Threads': '1', 'USI_Hash': '16'}),
+      );
+      engine = Engine(transport, hashSizeInMb: 64);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+    });
+
+    test('has its table set before `isready`, and keeps its start options', () async {
+      engine.search(makeRequest(multiPv: 2));
+      expect(transport.takeCommands(), [
+        'setoption name USI_Hash value 64',
+        'setoption name MultiPV value 2',
+        'usinewgame',
+        'isready',
+      ]);
+
+      transport.emit('readyok');
+      await pumpEventQueue();
+      expect(transport.takeCommands(), [position, 'go movetime 1000']);
+    });
+
+    test('keeps its table from one search of a game to the next', () async {
+      await startSearch(engine, transport, makeRequest());
+      transport.emit('bestmove 7g7f ponder 3c3d');
+      await pumpEventQueue();
+      transport.takeCommands();
+
+      engine.search(makeRequest(moves: const IListConst(['7g7f'])));
+      expect(transport.takeCommands(), ['$position moves 7g7f', 'go movetime 1000']);
+    });
+
+    test('reloads for another game, once the running search has answered', () async {
+      final first = await startSearch(engine, transport, makeRequest());
+      transport.takeCommands();
+
+      engine.search(makeRequest(game: 'other-game'));
+      expect(transport.takeCommands(), ['stop']);
+
+      transport.emit('bestmove 7g7f');
+      expect(await first.bestMove, '7g7f');
+      await pumpEventQueue();
+      expect(transport.takeCommands(), ['usinewgame', 'isready']);
+
+      transport.emit('readyok');
+      await pumpEventQueue();
+      expect(transport.takeCommands(), [position, 'go movetime 1000']);
+    });
+
+    test('a search stopped while the engine reloads never starts', () async {
+      final stopped = engine.search(makeRequest());
+      stopped.stop();
+      expect(await stopped.bestMove, isNull);
+      final last = engine.search(makeRequest(moves: const IListConst(['7g7f'])));
+      transport.takeCommands();
+
+      transport.emit('readyok');
+      await pumpEventQueue();
+      expect(transport.takeCommands(), ['$position moves 7g7f', 'go movetime 1000']);
+      transport.emit('bestmove 3c3d');
+      expect(await last.bestMove, '3c3d');
+    });
+
+    test('has the words that end a line dropped', () async {
+      final search = await startSearch(engine, transport, makeRequest());
+      final infos = <UsiInfo>[];
+      search.infos.listen(infos.add);
+      transport.emit('info depth 8 score cp 10 nodes 5 time 1 pv 7g7f 3c3d rep_draw');
+      await pumpEventQueue();
+      expect(infos.single.pv, ['7g7f', '3c3d']);
     });
   });
 

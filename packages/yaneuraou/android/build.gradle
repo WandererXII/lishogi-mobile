@@ -1,0 +1,35 @@
+group = "org.lishogi.yaneuraou"
+version = "1.0"
+
+apply plugin: "com.android.library"
+
+android {
+    namespace = "org.lishogi.yaneuraou"
+    compileSdk = 36
+    ndkVersion = android.ndkVersion
+
+    externalNativeBuild {
+        cmake {
+            path = "CMakeLists.txt"
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_11
+        targetCompatibility = JavaVersion.VERSION_11
+    }
+
+    defaultConfig {
+        minSdk = 26
+        ndk {
+            // The engine has no optimized code for 32-bit ARM.
+            abiFilters "arm64-v8a", "x86_64"
+        }
+        externalNativeBuild {
+            cmake {
+                // Programs are only built when they are asked for.
+                targets "yaneuraou"
+            }
+        }
+    }
+}

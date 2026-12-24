@@ -29,11 +29,11 @@ void main() {
       final engine = FakeEngine();
       final factory = factoryFor(engine);
 
-      final started = await factory.create(kEngineSpec);
+      final started = await factory.create(const StockfishSpec.fairy());
       addTearDown(started.dispose);
       await pumpEventQueue();
 
-      expect(started.spec, kEngineSpec);
+      expect(started.spec, const StockfishSpec.fairy());
       expect(started.name.value, 'Fairy-Stockfish 14');
     });
 
@@ -41,12 +41,12 @@ void main() {
       final engine = FakeEngine(quitDelay: const Duration(milliseconds: 50));
       final factory = factoryFor(engine);
 
-      final first = await factory.create(kEngineSpec);
+      final first = await factory.create(const StockfishSpec.fairy());
 
       // Let go of it without waiting: this is what a provider being disposed looks like.
       unawaited(first.dispose());
 
-      final second = await factory.create(kEngineSpec);
+      final second = await factory.create(const StockfishSpec.fairy());
       addTearDown(second.dispose);
 
       // The native library only frees the slot once the engine has actually exited, so the second
@@ -60,11 +60,11 @@ void main() {
     test('two live engines on one slot are a programming error, not a restart', () async {
       final factory = factoryFor(FakeEngine());
 
-      final live = await factory.create(kEngineSpec);
+      final live = await factory.create(const StockfishSpec.fairy());
       addTearDown(live.dispose);
 
       await expectLater(
-        factory.create(kEngineSpec),
+        factory.create(const StockfishSpec.fairy()),
         throwsA(
           isA<EngineCreationException>().having(
             (e) => e.failure.error,
@@ -79,7 +79,7 @@ void main() {
       final factory = factoryFor(ThrowingStartEngine());
 
       await expectLater(
-        factory.create(kEngineSpec),
+        factory.create(const StockfishSpec.fairy()),
         throwsA(
           isA<EngineCreationException>().having(
             (e) => e.failure.kind,
@@ -94,7 +94,7 @@ void main() {
       final factory = factoryFor(ErrorEngine());
 
       await expectLater(
-        factory.create(kEngineSpec),
+        factory.create(const StockfishSpec.fairy()),
         throwsA(
           isA<EngineCreationException>().having(
             (e) => e.failure.kind,
@@ -110,7 +110,9 @@ void main() {
 
       fakeAsync((async) {
         Object? error;
-        factory.create(kEngineSpec).then<void>((_) {}, onError: (Object e) => error = e);
+        factory
+            .create(const StockfishSpec.fairy())
+            .then<void>((_) {}, onError: (Object e) => error = e);
 
         async.elapse(kEngineCreateTimeout - const Duration(seconds: 1));
         expect(error, isNull, reason: 'the engine is still starting, and may yet succeed');
@@ -130,7 +132,9 @@ void main() {
 
       fakeAsync((async) {
         Object? error;
-        factory.create(kEngineSpec).then<void>((_) {}, onError: (Object e) => error = e);
+        factory
+            .create(const StockfishSpec.fairy())
+            .then<void>((_) {}, onError: (Object e) => error = e);
 
         async.elapse(kEngineCreateTimeout + const Duration(seconds: 1));
         expect(error, isA<EngineCreationException>());
@@ -150,13 +154,13 @@ void main() {
       final engine = FakeEngine(startDelay: const Duration(milliseconds: 50));
       final factory = factoryFor(engine);
 
-      final firstRequest = factory.create(kEngineSpec);
+      final firstRequest = factory.create(const StockfishSpec.fairy());
 
       // Listened to straight away: this one is expected to fail, and an error nobody is waiting
       // for yet would surface as an unhandled async error instead.
       Object? secondError;
       final secondRequest = factory
-          .create(kEngineSpec)
+          .create(const StockfishSpec.fairy())
           .then<Engine?>(
             (engine) => engine,
             onError: (Object e) {
@@ -183,12 +187,12 @@ void main() {
       final engine = ThrottleTestEngine();
       final factory = factoryFor(engine);
 
-      final first = await factory.create(kEngineSpec);
+      final first = await factory.create(const StockfishSpec.fairy());
       final firstSearch = first.search(makeRequest());
       await first.dispose();
       expect(await firstSearch.bestMove, isNull);
 
-      final second = await factory.create(kEngineSpec);
+      final second = await factory.create(const StockfishSpec.fairy());
       addTearDown(second.dispose);
       final secondSearch = second.search(makeRequest());
       await pumpEventQueue();

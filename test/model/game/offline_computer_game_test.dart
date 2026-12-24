@@ -4,6 +4,7 @@ import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
 import 'package:lichess_mobile/src/model/game/offline_computer_game.dart';
 
@@ -44,9 +45,15 @@ void main() {
       expect(saved.clockConfig.periods, 3);
     });
 
-    test('names the engine player after its level', () {
-      expect(enginePlayerFor(StockfishLevel.level1).user?.name, StockfishLevel.level1.displayName);
-      expect(StockfishLevel.level1.displayName, contains('level 1'));
+    test('names the engine player after its engine and its level', () {
+      expect(
+        enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()).user?.name,
+        'Fairy-Stockfish level 1',
+      );
+      expect(
+        enginePlayerFor(StockfishLevel.level5, const YaneuraOuSpec()).user?.name,
+        'YaneuraOu level 5',
+      );
     });
 
     test('the human player sits on the chosen side', () {

@@ -116,7 +116,7 @@ void main() {
 
       expect(find.byType(AnalysisScreen), findsOneWidget);
       expect(getBoardPieces(tester), _boardOf(sfen));
-      expect(fakeEngine.spec, kEngineSpec);
+      expect(fakeEngine.spec, const StockfishSpec.fairy());
       expect(fakeEngine.position?.sfen, sfen);
     });
 

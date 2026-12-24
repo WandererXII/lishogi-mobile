@@ -17,7 +17,7 @@ void main() {
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(kEngineSpec),
+        engineProvider(const StockfishSpec.fairy()),
         (_, _) {},
       );
 
@@ -42,10 +42,10 @@ void main() {
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(kEngineSpec),
+        engineProvider(const StockfishSpec.fairy()),
         (_, _) {},
       );
-      await container.read(engineProvider(kEngineSpec).future);
+      await container.read(engineProvider(const StockfishSpec.fairy()).future);
       subscription.close();
 
       await pumpEventQueue();
@@ -63,10 +63,10 @@ void main() {
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(kEngineSpec),
+        engineProvider(const StockfishSpec.fairy()),
         (_, _) {},
       );
-      await container.read(engineProvider(kEngineSpec).future);
+      await container.read(engineProvider(const StockfishSpec.fairy()).future);
 
       // Watched for longer than the window: a timer started when the engine was built would have
       // fired by now, and the engine would be quit the moment its last watcher went away.
@@ -91,16 +91,22 @@ void main() {
       addTearDown(container.dispose);
 
       final subscription = container.listen<AsyncValue<Engine>>(
-        engineProvider(kEngineSpec),
+        engineProvider(const StockfishSpec.fairy()),
         (_, _) {},
       );
-      final engine = await container.read(engineProvider(kEngineSpec).future);
+      final engine = await container.read(engineProvider(const StockfishSpec.fairy()).future);
       subscription.close();
       await pumpEventQueue();
 
-      final other = container.listen<AsyncValue<Engine>>(engineProvider(kEngineSpec), (_, _) {});
+      final other = container.listen<AsyncValue<Engine>>(
+        engineProvider(const StockfishSpec.fairy()),
+        (_, _) {},
+      );
       addTearDown(other.close);
-      expect(await container.read(engineProvider(kEngineSpec).future), same(engine));
+      expect(
+        await container.read(engineProvider(const StockfishSpec.fairy()).future),
+        same(engine),
+      );
 
       // Watched again, it outlives the window of its first watcher.
       await Future<void>.delayed(kEngineDisposeDelay + const Duration(milliseconds: 50));

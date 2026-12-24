@@ -2,7 +2,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_mixin.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
-import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassPopover;
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
@@ -89,7 +88,7 @@ void main() {
     await tester.pump(kRequestEvalDebounceDelay + kEngineEvalEmissionThrottleDelay);
 
     await tester.longPress(
-      find.descendant(of: find.byType(EngineButton), matching: find.byType(SemanticIconButton)),
+      find.descendant(of: find.byType(EngineButton), matching: find.byType(InkWell)),
     );
     await tester.pumpAndSettle();
 

@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:lichess_mobile/src/model/engine/engine_diagnostics.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
@@ -14,6 +15,13 @@ const kFakeOptionDeclarations = [
   'option name USI_MultiPV type spin default 1 min 1 max 500',
   'option name Skill_Level type spin default 20 min -20 max 20',
   'option name USI_Variant type combo default shogi var chess var minishogi var shogi',
+];
+
+const kFakeYaneuraOuOptionDeclarations = [
+  'option name Threads type spin default 4 min 1 max 1024',
+  'option name USI_Hash type spin default 1024 min 1 max 33554432',
+  'option name MultiPV type spin default 1 min 1 max 600',
+  'option name EvalDir type string default eval',
 ];
 
 /// What the plugin has read from the engine before it hands it over: it starts it in UCI, in which
@@ -37,6 +45,7 @@ class FakeTransport({
 
   /// The options the engine declares in its `usi` handshake.
   final List<String> optionDeclarations = kFakeOptionDeclarations,
+  @override final IMap<String, String> startOptions = const IMapConst({}),
 }) implements EngineTransport {
   this {
     _controller.onListen = () {

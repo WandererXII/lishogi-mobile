@@ -49,9 +49,18 @@ class EngineHolder(final EngineSpec spec) extends AsyncNotifier<Engine> {
   Future<Engine> build() async {
     // The table is settled here and never again: it belongs to the engine, not to any search that
     // runs on it. See [Engine.hashSizeInMb].
-    final engine = await ref
-        .read(engineFactoryProvider)
-        .create(spec, hashSizeInMb: ref.read(engineBudgetProvider).engineHash);
+    final Engine engine;
+    try {
+      engine = await ref
+          .read(engineFactoryProvider)
+          .create(spec, hashSizeInMb: ref.read(engineBudgetProvider).engineHash);
+    } on EngineCreationException {
+      // Before the watchers hear of the failure, so that they ask for the other engine.
+      if (ref.mounted && spec is YaneuraOuSpec) {
+        ref.read(yaneuraOuAvailabilityProvider.notifier).onStartFailure();
+      }
+      rethrow;
+    }
 
     // The provider is autoDispose and starting an engine takes a moment, so the last watcher can
     // go away while this is suspended — leaving one analysis screen, or switching to another

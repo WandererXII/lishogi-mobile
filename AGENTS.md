@@ -15,7 +15,8 @@ files; other agents should read the relevant one before working in that area):
 Lishogi Mobile is the Flutter (3.38.0+, Dart 3.10.0+) iOS/Android app for lishogi.org, forked from
 Lichess Mobile: the package and many classes keep the `Lichess` name. It uses Riverpod for state
 management, Freezed for immutable data classes, code generation (data classes, JSON, localization),
-dartshogi for the rules, shogiground for the board and Fairy-Stockfish via `multistockfish`.
+dartshogi for the rules, shogiground for the board, and two engines: YaneuraOu (`packages/yaneuraou`, run as a
+process) and Fairy-Stockfish (`multistockfish`).
 
 ## Development Setup
 

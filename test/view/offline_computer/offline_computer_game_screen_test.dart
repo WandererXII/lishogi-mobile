@@ -10,6 +10,7 @@ import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/engine/practice_analyser.dart';
 import 'package:lichess_mobile/src/model/engine/practice_comment.dart';
@@ -28,8 +29,10 @@ import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_player_widget.dart';
 import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
 import 'package:lichess_mobile/src/view/offline_computer/opponent_settings.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
+import 'package:lichess_mobile/src/widgets/clock_config_setting.dart';
 import 'package:lichess_mobile/src/widgets/move_list.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
@@ -41,6 +44,26 @@ import '../../example_data.dart';
 import '../../model/engine/fake_engine.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
+
+const _sentePawn = Piece(side: Side.sente, role: Role.pawn);
+
+/// Plays 3c3d as gote, after a while.
+class _DelayedReplyEngine() extends FakeEngine {
+  static const delay = Duration(seconds: 2);
+
+  @override
+  void onGo(FakeEngineSession session, List<String> parts) {
+    Future<void>.delayed(delay, () {
+      if (sessions.contains(session)) session.emit('bestmove 3c3d');
+    });
+  }
+}
+
+Finder _navigationButtonFinder(String label) =>
+    find.byWidgetPredicate((widget) => widget is BottomBarButton && widget.label == label);
+
+BottomBarButton _navigationButton(WidgetTester tester, String label) =>
+    tester.widget<BottomBarButton>(_navigationButtonFinder(label));
 
 class MockOfflineComputerGameStorage() extends Mock implements OfflineComputerGameStorage;
 
@@ -62,7 +85,7 @@ void main() {
       playerSide: Side.sente,
       stockfishLevel: StockfishLevel.level1,
       humanPlayer: const Player(onGame: true),
-      enginePlayer: enginePlayerFor(StockfishLevel.level1),
+      enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
     );
     registerFallbackValue(game);
     registerFallbackValue(SavedOfflineComputerGame(game: game));
@@ -113,7 +136,7 @@ void main() {
       expect(find.byType(BottomBar), findsOneWidget);
       expect(find.byIcon(Icons.menu), findsOneWidget);
       expect(find.byIcon(CupertinoIcons.arrow_uturn_left), findsOneWidget);
-      expect(find.byIcon(CupertinoIcons.flag), findsOneWidget);
+      expect(find.byIcon(Icons.flag_outlined), findsOneWidget);
       expect(find.byIcon(CupertinoIcons.lightbulb), findsOneWidget);
 
       // Verify the info of the engine player, with the default level
@@ -310,7 +333,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap resign button
-      await tester.tap(find.byIcon(CupertinoIcons.flag));
+      await tester.tap(find.byIcon(Icons.flag_outlined));
       await tester.pumpAndSettle();
 
       // Verify confirmation dialog is shown
@@ -333,7 +356,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Tap resign button
-      await tester.tap(find.byIcon(CupertinoIcons.flag));
+      await tester.tap(find.byIcon(Icons.flag_outlined));
       await tester.pumpAndSettle();
 
       // Confirm resignation
@@ -345,11 +368,136 @@ void main() {
       await tester.pumpAndSettle();
 
       // Verify result dialog is shown
-      expect(find.text('Game Over'), findsOneWidget);
+      expect(find.text('Defeat'), findsOneWidget);
       expect(find.text('Sente resigned'), findsOneWidget);
-      expect(find.text('Close'), findsOneWidget);
-      expect(find.text('New game'), findsWidgets);
+      expect(find.widgetWithText(FilledButton, 'New game'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Analysis board'), findsOneWidget);
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('Defeat'), findsNothing);
+
+      expect(findByTooltip('Resign'), findsNothing);
+      expect(find.byIcon(CupertinoIcons.arrow_uturn_left), findsNothing);
+      expect(find.byIcon(CupertinoIcons.lightbulb), findsNothing);
+      expect(findByTooltip('Analysis board'), findsOneWidget);
+      await tester.tap(findByTooltip('Show result'));
+      await tester.pumpAndSettle();
+      expect(find.text('Defeat'), findsOneWidget);
     });
+
+    testWidgets('Previous and next browse the moves without changing the game', (tester) async {
+      // Never settles before the last move: the button to go to it blinks.
+      Future<void> pumpBrowsing() async {
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 500));
+      }
+
+      await initOfflineComputerGame(tester);
+      final container = ProviderScope.containerOf(tester.element(find.byType(Shogiboard)));
+      expect(_navigationButton(tester, 'Previous').onTap, isNull);
+      expect(_navigationButton(tester, 'Next').onTap, isNull);
+
+      await playMove(tester, '7g', '7f');
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpAndSettle();
+      final game = container.read(offlineComputerGameControllerProvider).game;
+      expect(game.steps, hasLength(3));
+      final livePieces = getBoardPieces(tester);
+      expect(_navigationButton(tester, 'Next').onTap, isNull);
+
+      await tester.tap(_navigationButtonFinder('Previous'));
+      await pumpBrowsing();
+      expect(boardHasPiece(tester, Square.parse('7f')!, _sentePawn), isTrue);
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('7g7f'));
+      expect(getBoardPieces(tester), isNot(livePieces));
+
+      await tester.tap(_navigationButtonFinder('Previous'));
+      await pumpBrowsing();
+      expect(boardHasPiece(tester, Square.parse('7g')!, _sentePawn), isTrue);
+      expect(getBoardLastMove(tester), isNull);
+      expect(_navigationButton(tester, 'Previous').onTap, isNull);
+
+      // A position of the past can't be played from.
+      await playMove(tester, '2g', '2f');
+      await pumpBrowsing();
+      expect(boardHasPiece(tester, Square.parse('2g')!, _sentePawn), isTrue);
+      expect(container.read(offlineComputerGameControllerProvider).game.steps, game.steps);
+
+      await tester.tap(_navigationButtonFinder('Next'));
+      await pumpBrowsing();
+      await tester.tap(_navigationButtonFinder('Next'));
+      await pumpBrowsing();
+      expect(getBoardPieces(tester), livePieces);
+      expect(_navigationButton(tester, 'Next').onTap, isNull);
+
+      await playMove(tester, '2g', '2f');
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpAndSettle();
+      expect(container.read(offlineComputerGameControllerProvider).game.steps, hasLength(5));
+    });
+
+    testWidgets('The move of the computer goes back to the current position', (tester) async {
+      fakeEngine = _DelayedReplyEngine();
+      await initOfflineComputerGame(tester);
+
+      await playMove(tester, '7g', '7f');
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.tap(_navigationButtonFinder('Previous'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(boardHasPiece(tester, Square.parse('7g')!, _sentePawn), isTrue);
+
+      // The engine first ends its analysis of the position before the move.
+      await tester.pump(_DelayedReplyEngine.delay);
+      await tester.pump(_DelayedReplyEngine.delay);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(boardHasPiece(tester, Square.parse('7f')!, _sentePawn), isTrue);
+      expect(getBoardLastMove(tester), MoveOrDrop.parse('3c3d'));
+      expect(_navigationButton(tester, 'Next').onTap, isNull);
+
+      // Let the analysis of the player's turn give up.
+      await tester.pump(kPracticeMaxSearchTime + const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+    });
+
+    testWidgets('Previous and next are the two rightmost buttons', (tester) async {
+      await initOfflineComputerGame(tester);
+      expectNavigationRightmost(tester);
+    });
+
+    testWidgets('The button to play is in view on a small screen', (tester) async {
+      final gameStorage = MockOfflineComputerGameStorage();
+      when(() => gameStorage.fetchGame()).thenAnswer((_) async => null);
+
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const OfflineComputerGameScreen(),
+        surfaceSize: const Size(360, 640),
+        overrides: {
+          offlineComputerGameStorageProvider: offlineComputerGameStorageProvider.overrideWith(
+            (_) => gameStorage,
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      final play = find.widgetWithText(FilledButton, 'Play');
+      expect(tester.getRect(play).bottom, lessThanOrEqualTo(640));
+      expect(play.hitTestable(), findsOneWidget);
+
+      // It stays there while the settings scroll.
+      final rect = tester.getRect(play);
+      await tester.ensureVisible(find.text('Casual'));
+      await tester.pumpAndSettle();
+      expect(find.text('Casual').hitTestable(), findsOneWidget);
+      expect(tester.getRect(play), rect);
+
+      await tester.tap(play);
+      await tester.pumpAndSettle();
+      expect(find.byType(OpponentSettings), findsNothing);
+      expect(find.byType(Shogiboard), findsOneWidget);
+    }, variant: kPlatformVariant);
 
     testWidgets('New game option in menu opens bottom sheet', (tester) async {
       await initOfflineComputerGame(tester);
@@ -379,43 +527,35 @@ void main() {
       expect(find.text('New game'), findsWidgets);
     });
 
-    testWidgets(
-      'Settings icon in app bar is visible and opens unified settings sheet in standard mode',
-      (tester) async {
-        await initOfflineComputerGame(tester);
+    testWidgets('The menu has no settings in standard mode', (tester) async {
+      await initOfflineComputerGame(tester);
 
-        // Verify settings icon is present in app bar
-        final settingsIcon = find.byIcon(Icons.settings);
-        expect(settingsIcon, findsOneWidget);
+      expect(find.byIcon(Icons.settings), findsNothing);
 
-        await tester.tap(settingsIcon);
-        await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
 
-        // In standard mode, only general settings (blindfold mode) are shown
-        expect(find.text('Blindfold'), findsOneWidget);
-        expect(find.text('Practice settings'), findsNothing);
-        expect(find.text('Hide best move'), findsNothing);
-      },
-    );
+      expect(find.text('New game'), findsOneWidget);
+      expect(find.text('Flip board'), findsOneWidget);
+      expect(find.text('Analysis board'), findsOneWidget);
+      expect(find.text('Practice settings'), findsNothing);
+      expect(find.text('Resign'), findsNothing);
+    });
 
-    testWidgets(
-      'Settings icon opens unified settings sheet with practice settings in practice mode',
-      (tester) async {
-        await initPracticeModeGame(tester);
-        await tester.pumpAndSettle();
+    testWidgets('The menu opens the practice settings in practice mode', (tester) async {
+      await initPracticeModeGame(tester);
+      await tester.pumpAndSettle();
 
-        // Verify settings icon is visible
-        final settingsIcon = find.byIcon(Icons.settings);
-        expect(settingsIcon, findsOneWidget);
+      expect(find.byIcon(Icons.settings), findsNothing);
 
-        await tester.tap(settingsIcon);
-        await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Practice settings'));
+      await tester.pumpAndSettle();
 
-        // In practice mode, practice settings appear before general settings (blindfold mode)
-        expect(find.text('Practice settings'), findsOneWidget);
-        expect(find.text('Blindfold'), findsOneWidget);
-      },
-    );
+      expect(find.text('Hide best move'), findsOneWidget);
+      expect(find.text('Hide evaluation'), findsOneWidget);
+    });
 
     testWidgets('Playing as gote shows board from gote perspective', (tester) async {
       await initOfflineComputerGame(tester, side: Side.gote);
@@ -464,7 +604,7 @@ void main() {
 
       // Find the resign button
       final resignButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.flag),
+        of: find.byIcon(Icons.flag_outlined),
         matching: find.byType(BottomBarButton),
       );
       expect(resignButton, findsOneWidget);
@@ -566,7 +706,10 @@ void main() {
       await tester.pumpAndSettle();
 
       // The level is in the new game sheet
-      final slider = find.byType(Slider);
+      final slider = find.descendant(
+        of: find.widgetWithText(ListTile, 'Level: 3'),
+        matching: find.byType(Slider),
+      );
       expect(slider, findsOneWidget);
 
       // Drag slider to change level (drag to the right for higher level)
@@ -584,6 +727,11 @@ void main() {
 
       // Verify game started
       expect(find.byType(Shogiboard), findsOneWidget);
+      final container = ProviderScope.containerOf(tester.element(find.byType(Shogiboard)));
+      expect(
+        container.read(offlineComputerGameControllerProvider).game.stockfishLevel.level,
+        greaterThan(3),
+      );
     });
 
     testWidgets('Casual switch is shown in new game dialog', (tester) async {
@@ -631,6 +779,8 @@ void main() {
         of: find.ancestor(of: find.text('Casual'), matching: find.byType(SwitchSettingTile)),
         matching: find.byType(Switch),
       );
+      await tester.ensureVisible(casualSwitch);
+      await tester.pump();
       await tester.tap(casualSwitch);
       await tester.pump();
 
@@ -687,7 +837,7 @@ void main() {
             playerSide: Side.sente,
             stockfishLevel: StockfishLevel.level1,
             humanPlayer: const Player(onGame: true),
-            enginePlayer: enginePlayerFor(StockfishLevel.level1),
+            enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
           ),
         ),
       );
@@ -783,7 +933,7 @@ void main() {
             playerSide: Side.sente,
             stockfishLevel: StockfishLevel.level1,
             humanPlayer: const Player(onGame: true),
-            enginePlayer: enginePlayerFor(StockfishLevel.level1),
+            enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
           ),
         ),
       );
@@ -1218,7 +1368,7 @@ void main() {
             widget is DecoratedBox &&
             widget.decoration is BoxDecoration &&
             (widget.decoration as BoxDecoration).border ==
-                Border.all(color: ShapeColor.green.color, width: 3.0),
+                Border.all(color: handHighlightColor(ShapeColor.green.color), width: 3.0),
       );
       expect(circledPiece(), findsNothing);
 
@@ -1332,10 +1482,13 @@ void main() {
       fakeEngine = LegalMoveEngine();
     });
 
-    testWidgets('a game is untimed unless a clock is asked for', (tester) async {
+    testWidgets('a game has a clock by default', (tester) async {
       await initOfflineComputerGame(tester);
 
-      expect(find.byType(Clock), findsNothing);
+      expect(find.byType(Clock), findsNWidgets(2));
+      expect(findPlayerClock(tester).timeLeft, ClockConfig.defaultSetup.startTime);
+      expect(findEngineClock(tester).timeLeft, ClockConfig.defaultSetup.startTime);
+      expect(activeClock(tester), null);
     });
 
     testWidgets('both clocks are shown, and start on the first move', (tester) async {
@@ -1415,8 +1568,7 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pumpAndSettle();
 
-      await selectTimeControl(tester, 'Clock');
-      expect(timeControlTile(tester).settingsValue, 'Clock');
+      expect(find.byType(ClockConfigSetting), findsOneWidget);
 
       final practiceSwitch = find.descendant(
         of: find.ancestor(of: find.text('Practice mode'), matching: find.byType(SwitchSettingTile)),
@@ -1427,8 +1579,7 @@ void main() {
       await tester.pumpAndSettle();
 
       // Turning practice mode on takes the clock away, and there is no way to ask for one back.
-      expect(timeControlTile(tester).settingsValue, 'Unlimited');
-      expect(timeControlTile(tester).enabled, false);
+      expect(find.byType(ClockConfigSetting), findsNothing);
 
       await tester.ensureVisible(find.text('Play'));
       await tester.pump();
@@ -2266,7 +2417,7 @@ OfflineComputerGameState _stateWithPracticeComment(PracticeComment comment) {
     playerSide: Side.gote,
     stockfishLevel: StockfishLevel.level1,
     humanPlayer: const Player(onGame: true),
-    enginePlayer: enginePlayerFor(StockfishLevel.level1),
+    enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
     practiceMode: true,
     casual: true,
   );
@@ -2292,7 +2443,7 @@ OfflineComputerGameState _stateGameFinished() {
     playerSide: Side.gote,
     stockfishLevel: StockfishLevel.level1,
     humanPlayer: const Player(onGame: true),
-    enginePlayer: enginePlayerFor(StockfishLevel.level1),
+    enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
     practiceMode: true,
     casual: true,
   );
@@ -2318,7 +2469,7 @@ OfflineComputerGameState _statePlayerTurn({ComputerAnalysis? analysis}) {
     playerSide: Side.sente,
     stockfishLevel: StockfishLevel.level1,
     humanPlayer: const Player(onGame: true),
-    enginePlayer: enginePlayerFor(StockfishLevel.level1),
+    enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
     practiceMode: true,
     casual: true,
   );
@@ -2345,7 +2496,7 @@ OfflineComputerGameState _stateEvaluatingMove() {
     playerSide: Side.gote,
     stockfishLevel: StockfishLevel.level1,
     humanPlayer: const Player(onGame: true),
-    enginePlayer: enginePlayerFor(StockfishLevel.level1),
+    enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
     practiceMode: true,
     casual: true,
   );
@@ -2393,20 +2544,6 @@ Future<Rect> initPracticeModeGame(WidgetTester tester, {Side side = Side.sente})
   return tester.getRect(find.byType(Shogiboard));
 }
 
-/// The "Time control" tile of the new game bottom sheet.
-SettingsListTile timeControlTile(WidgetTester tester) => tester.widget<SettingsListTile>(
-  find.ancestor(of: find.text('Time control'), matching: find.byType(SettingsListTile)),
-);
-
-/// Picks [choice] ('Clock' or 'Unlimited') in the new game bottom sheet's time control picker.
-Future<void> selectTimeControl(WidgetTester tester, String choice) async {
-  await tester.ensureVisible(find.text('Time control'));
-  await tester.tap(find.text('Time control'));
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(choice).last);
-  await tester.pumpAndSettle();
-}
-
 /// Initializes an offline computer game played with [timeIncrement], with the player as sente.
 Future<Rect> initTimedOfflineComputerGame(WidgetTester tester, ClockConfig timeIncrement) async {
   final gameStorage = MockOfflineComputerGameStorage();
@@ -2425,7 +2562,6 @@ Future<Rect> initTimedOfflineComputerGame(WidgetTester tester, ClockConfig timeI
   await tester.pumpWidget(app);
   await tester.pumpAndSettle();
 
-  await selectTimeControl(tester, 'Clock');
   await selectSide(tester, Side.sente);
 
   await tester.ensureVisible(find.text('Play'));
@@ -2536,7 +2672,7 @@ SavedOfflineComputerGame _savedGame(String moves, Side playerSide, {String? sfen
       playerSide: playerSide,
       stockfishLevel: StockfishLevel.level1,
       humanPlayer: const Player(onGame: true),
-      enginePlayer: enginePlayerFor(StockfishLevel.level1),
+      enginePlayer: enginePlayerFor(StockfishLevel.level1, const StockfishSpec.fairy()),
     ),
   );
 }

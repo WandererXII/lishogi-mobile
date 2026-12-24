@@ -63,6 +63,17 @@ android {
         debug {
             applicationIdSuffix = ".debug"
         }
+        // Same application as the debug build: a profile build never replaces the released app.
+        getByName("profile") {
+            applicationIdSuffix = ".debug"
+        }
+    }
+
+    packaging {
+        jniLibs {
+            // YaneuraOu is a program (packages/yaneuraou), which can only be run from a file.
+            useLegacyPackaging = true
+        }
     }
 
     dependenciesInfo {

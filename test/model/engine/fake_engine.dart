@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:dartshogi/dartshogi.dart';
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter/foundation.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_diagnostics.dart';
@@ -13,6 +14,14 @@ import 'package:lichess_mobile/src/model/engine/engine_transport.dart';
 /// Assign a configured [FakeEngine] before creating the container. Read lazily, so a test can set it
 /// up right before it makes its container.
 FakeEngine fakeEngine = FakeEngine();
+
+/// Makes YaneuraOu available, as on a phone: it never is on the machine that runs the tests.
+final availableYaneuraOu = yaneuraOuAvailabilityProvider.overrideWith(_AvailableYaneuraOu.new);
+
+class _AvailableYaneuraOu() extends YaneuraOuAvailability {
+  @override
+  bool build() => true;
+}
 
 /// Minimum depth for an eval to be accepted by the evaluation service.
 const kMinEngineDepth = 6;
@@ -33,6 +42,9 @@ class FakeEngine({
 
   /// Whether starting throws, the way the plugin does when the native library will not run.
   final bool startThrows = false,
+
+  /// The engine whose start throws, if only one of them does not run.
+  final EngineSpec? brokenEngine,
 
   /// Whether starting reports a failed engine instead of a ready one — the plugin's other way of
   /// refusing, by state rather than by throwing.
@@ -85,7 +97,7 @@ class FakeEngine({
     startCount++;
     this.spec = spec;
 
-    if (startThrows) {
+    if (startThrows || spec == brokenEngine) {
       _exit();
       throw Exception('The engine failed to start');
     }
@@ -271,6 +283,9 @@ class FakeEngineSession(final FakeEngine _engine, @override final EngineSpec spe
 
   /// Writes a line, as this engine would.
   void emit(String line) => _receiveLine(line);
+
+  @override
+  IMap<String, String> get startOptions => const IMapConst({});
 
   @override
   Stream<String> get lines => _controller.stream;

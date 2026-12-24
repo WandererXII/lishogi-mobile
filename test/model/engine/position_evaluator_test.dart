@@ -11,6 +11,7 @@ import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_factory.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_providers.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
@@ -389,6 +390,24 @@ void main() {
   });
 
   group('PositionEvaluator race conditions', () {
+    test('Fairy-Stockfish takes over when YaneuraOu does not start', () async {
+      final engine = FakeEngine(brokenEngine: const YaneuraOuSpec());
+      fakeEngine = engine;
+      final container = await makeContainer(
+        overrides: {yaneuraOuAvailabilityProvider: availableYaneuraOu},
+      );
+      expect(container.read(engineSpecProvider(makeContext())), const YaneuraOuSpec());
+
+      final evaluator = readEvaluator(container);
+      evaluator.evaluate(makeWork());
+      await pumpEventQueue();
+
+      expect(engine.startCount, 2);
+      expect(engine.spec, const StockfishSpec.fairy());
+      expect(goCount(engine), 1);
+      expect(container.read(engineSpecProvider(makeContext())), const StockfishSpec.fairy());
+    });
+
     test('rapid evaluate() calls during init - last caller wins', () async {
       final delayedStockfish = FakeEngine(startDelay: const Duration(milliseconds: 50));
       fakeEngine = delayedStockfish;

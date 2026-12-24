@@ -1,0 +1,403 @@
+// Experimental bounded GPS df-pn recursion with exact per-path records.
+#ifndef GPS_DFPN_HISTORY_GPS_SEARCH_H_INCLUDED
+#define GPS_DFPN_HISTORY_GPS_SEARCH_H_INCLUDED
+
+#include <atomic>
+#include <algorithm>
+#include <cstdint>
+#include <limits>
+#include <utility>
+#include <vector>
+
+#include "attack_iteration.h"
+#include "child_update.h"
+#include "defense_iteration.h"
+#include "shared_mate_table.h"
+
+namespace YaneuraOu::Mate::GpsDfpn {
+
+enum class HistoryGpsStatus { Complete, Unknown, NodeLimit, TableLimit, AllocationFailure, Stopped, Invalid };
+enum class HistoryGpsOutcome { MateWithinDepth, NoMateWithinDepth, Unresolved };
+
+// 履歴と手数に依存する内部Recordを外へ出さない。
+class HistoryGpsResult {
+   public:
+    HistoryGpsResult() = default;
+    HistoryGpsStatus status() const { return status_; }
+    std::uint64_t nodes() const { return nodes_; }
+    int plies() const { return plies_; }
+    std::size_t record_bytes_peak() const { return record_bytes_peak_; }
+    HistoryGpsOutcome outcome() const {
+        if (status_ != HistoryGpsStatus::Complete) return HistoryGpsOutcome::Unresolved;
+        if (record_.proof_disproof.is_checkmate_success()) return HistoryGpsOutcome::MateWithinDepth;
+        if (record_.proof_disproof.is_checkmate_fail() && !record_.proof_disproof.is_loop_detection())
+            return HistoryGpsOutcome::NoMateWithinDepth;
+        return HistoryGpsOutcome::Unresolved;
+    }
+    Move mate_move() const {
+        return outcome() == HistoryGpsOutcome::MateWithinDepth ? record_.best_move : Move::none();
+    }
+    // 要求され、かつ全手の復元が完了した場合のみ非空。最短手順ではない。
+    const std::vector<Move>& mate_line() const { return line_; }
+
+   private:
+    friend class HistoryGpsSearch;
+    HistoryGpsResult(HistoryGpsStatus status, Record record, std::uint64_t nodes = 0)
+        : status_(status), record_(std::move(record)), nodes_(nodes) {}
+    HistoryGpsStatus status_ = HistoryGpsStatus::Unknown;
+    Record record_;
+    std::uint64_t nodes_ = 0;
+    int plies_ = -1;
+    std::size_t record_bytes_peak_ = 0;
+    std::vector<Move> line_;
+};
+
+// 研究用。結果は常に指定手数以内の判定。資源上限と分類できない循環は未確定。
+// 履歴の合法性と根局面は呼び出し側が検証する。record_bytes指定時は局面表の所有領域にバイト上限を適用する。
+// 履歴、探索中の局面・手・一時Recordなどはその上限外。0なら表のバイト上限なし。
+// 合流、持駒優越、oracle、最短手順復元には対応しない。
+// 詰将棋エンジンのGPSHistoryExperimentalからHistoryGpsSolverを介して使用する。
+// 指定時に詰み手順の一例を復元する。手順は表と別領域で、復元もノード上限を共有する。
+// adjudicate_fourfoldは実験用で、攻方の連続王手と通常の千日手だけを不詰として扱う。
+class HistoryGpsSearch {
+   public:
+    HistoryGpsResult run(Position& pos, const std::vector<ExactHistoryPosition>& trace, int plies,
+                         std::uint64_t node_limit, std::size_t record_limit, std::size_t history_limit,
+                         const std::atomic<bool>* stop = nullptr, std::size_t record_bytes = 0,
+                         std::size_t record_index_slots = 4096, bool need_line = false,
+                         bool adjudicate_fourfold = false, std::atomic<std::uint64_t>* progress = nullptr,
+                         BoundedArena* external_arena = nullptr, std::atomic<std::size_t>* external_peak = nullptr,
+                         SharedMateTable* shared_hints = nullptr) {
+        nodes_ = 0;
+        limit_ = node_limit;
+        stop_ = stop;
+        progress_ = progress;
+        if (progress_) progress_->store(0, std::memory_order_relaxed);
+        adjudicate_fourfold_ = adjudicate_fourfold;
+        shared_hints_ = shared_hints;
+        Record initial(pos.hand_of(BLACK), pos.hand_of(WHITE));
+        if (plies < 0 || plies >= MAX_PLY || !node_limit || trace.empty()
+            || history_limit > std::numeric_limits<std::size_t>::max() - std::size_t(plies) - 1)
+            return {HistoryGpsStatus::Invalid, initial, nodes_};
+#if defined(YANEURAOU_MATE_ENGINE) || defined(TANUKI_MATE_ENGINE)
+        if (pos.remaining_state_capacity() < std::size_t(plies) + 1)
+            return {HistoryGpsStatus::Invalid, initial, nodes_};
+#endif // defined(YANEURAOU_MATE_ENGINE) || defined(TANUKI_MATE_ENGINE)
+        const auto attacker = pos.side_to_move();
+        attacker_ = attacker;
+        std::atomic<std::size_t> record_peak{0};
+        BoundedArena record_arena(external_arena ? 0 : record_bytes, nullptr, &record_peak);
+        auto* arena = external_arena ? external_arena : record_bytes ? &record_arena : nullptr;
+        if (external_arena && (!external_arena->capacity() || external_arena->used() || !external_peak
+                               || !external_arena->observes_peak(external_peak)))
+            return {HistoryGpsStatus::Invalid, initial, nodes_};
+        if (external_arena) external_peak->store(0, std::memory_order_relaxed);
+        if (!external_arena && record_bytes && !record_arena.capacity())
+            return {record_bytes < BoundedArena::minimum_capacity() ? HistoryGpsStatus::TableLimit
+                                                                   : HistoryGpsStatus::AllocationFailure,
+                    initial, nodes_};
+        HistorySearchContext context(record_limit, history_limit + std::size_t(plies) + 1,
+                                     arena, arena ? std::min(record_limit, record_index_slots) : 0, arena != nullptr, arena != nullptr);
+        if (context.start(pos, trace, attacker, history_limit, std::size_t(plies)) != HistoryStatus::Ready)
+            return {HistoryGpsStatus::Invalid, initial, nodes_};
+        RecordTable records(attacker);
+        PathTable paths(attacker);
+        const PathEncoding path(attacker);
+        auto result = attack(pos, context, records, paths, path, plies,
+                             ProofDisproof(RootProofThreshold, RootDisproofThreshold), Move::none(), PIECE_NB);
+        if (need_line && result.status_ == HistoryGpsStatus::Complete && result.record_.proof_disproof.is_checkmate_success())
+        {
+            result.status_ = reconstruct(pos, context, attacker, plies, Move::none(), PIECE_NB, result.line_);
+            if (result.status_ != HistoryGpsStatus::Complete) result.line_.clear();
+        }
+        result.nodes_ = nodes_;
+        result.plies_ = plies;
+        result.record_bytes_peak_ = (external_arena ? external_peak : &record_peak)->load(std::memory_order_relaxed);
+        if (result.status_ == HistoryGpsStatus::Complete && !result.record_.proof_disproof.is_final())
+            result.status_ = HistoryGpsStatus::Unknown;
+        return result;
+    }
+
+   private:
+    static std::optional<ProofDisproof> value(std::uint64_t proof, std::uint64_t disproof) {
+        if (proof >= ProofDisproof::PROOF_MAX || disproof >= ProofDisproof::DISPROOF_MAX || !(proof || disproof)
+            || ((proof == 0) == (disproof < ProofDisproof::DISPROOF_LIMIT))
+            || ((disproof == 0) == (proof < ProofDisproof::PROOF_LIMIT))) return std::nullopt;
+        return ProofDisproof(static_cast<std::uint32_t>(proof), static_cast<std::uint32_t>(disproof));
+    }
+    HistoryGpsStatus enter_node() {
+        if (stop_ && stop_->load(std::memory_order_relaxed)) return HistoryGpsStatus::Stopped;
+        if (nodes_ >= limit_) return HistoryGpsStatus::NodeLimit;
+        ++nodes_;
+        if (progress_) progress_->store(nodes_, std::memory_order_relaxed);
+        return HistoryGpsStatus::Complete;
+    }
+    HistoryGpsStatus reconstruct(Position& pos, HistorySearchContext& context, Color attacker, int remaining,
+                                 Move incoming, Piece captured, std::vector<Move>& line) {
+        const auto entered = enter_node();
+        if (entered != HistoryGpsStatus::Complete) return entered;
+        Record record;
+        if (remaining < 0 || !context.probe(pos, remaining, incoming, captured, record)
+            || !record.proof_disproof.is_checkmate_success()) return HistoryGpsStatus::Unknown;
+        const bool attacking = pos.side_to_move() == attacker;
+        Move selected = Move::none();
+        if (attacking)
+        {
+            if (!remaining || !record.best_move.is_ok()) return HistoryGpsStatus::Unknown;
+            const auto checks = generate_check_moves(pos);
+            if (std::find(checks.moves.begin(), checks.moves.end(), record.best_move) == checks.moves.end())
+                return HistoryGpsStatus::Unknown;
+            selected = record.best_move;
+        }
+        else
+        {
+            const auto escapes = generate_escape_moves(pos);
+            if (!escapes.in_check) return HistoryGpsStatus::Unknown;
+            if (escapes.moves.empty()) return HistoryGpsStatus::Complete;
+            if (!remaining) return HistoryGpsStatus::Unknown;
+            for (Move move : escapes.moves)
+            {
+                const auto child = context.probe_child(pos, move, remaining - 1, pos.piece_on(move.to_sq()));
+                if (child.status == HistoryStatus::Ready && child.found
+                    && child.record.proof_disproof.is_checkmate_success()) { selected = move; break; }
+            }
+            if (!selected.is_ok()) return HistoryGpsStatus::Unknown;
+        }
+        const auto child = context.probe_child(pos, selected, remaining - 1, pos.piece_on(selected.to_sq()));
+        if (child.status != HistoryStatus::Ready || !child.found
+            || !(attacking ? result_after_move(child.record.proof_disproof, selected)
+                           : child.record.proof_disproof).is_checkmate_success())
+            return HistoryGpsStatus::Unknown;
+        const auto taken = pos.piece_on(selected.to_sq());
+        line.push_back(selected);
+        auto result = HistoryGpsStatus::Unknown;
+        const auto status = context.visit_child(pos, selected, [&](HistoryStatus state) {
+            if (state == HistoryStatus::Ready)
+                result = reconstruct(pos, context, attacker, remaining - 1, selected, taken, line);
+        });
+        return status == HistoryStatus::Ready ? result : HistoryGpsStatus::Unknown;
+    }
+    void count_subtree(Record& record, std::uint64_t start_nodes) const {
+        const auto total = std::uint64_t(record.node_count) + (nodes_ - start_nodes);
+        record.node_count = static_cast<std::uint32_t>(std::min<std::uint64_t>(
+            total, std::numeric_limits<std::uint32_t>::max()));
+    }
+    bool save_attack(const Position& pos, HistorySearchContext& context, AttackNode& node, std::uint64_t start_nodes) {
+        count_subtree(node.record, start_nodes);
+        if (!save_history_attack_node(pos, context, node)) return false;
+        if (shared_hints_ && node.record.best_move.is_ok())
+            shared_hints_->store(pos.key(), attacker_, node.record.best_move);
+        // 攻方の途中局面も、その局面までの完全な履歴が一致する場合に限り、
+        // 後のleaf探索の根として再利用できる。証明駒や途中の探索記録は共有しない。
+        if (shared_hints_ && adjudicate_fourfold_ && context.below_root() && node.history.remaining > 0
+            && node.record.proof_disproof.is_final() && !node.record.proof_disproof.is_loop_detection()) {
+            const auto digest = context.path_digest();
+            if (node.record.proof_disproof.is_checkmate_success() && node.record.best_move.is_ok())
+                shared_hints_->store_history_mate(pos.key(), attacker_, node.history.remaining,
+                                                  digest.first, digest.second, context.path_size(), node.record.best_move);
+            else if (node.record.proof_disproof.is_checkmate_fail() && !node.children.empty())
+                shared_hints_->store_history_no_mate(pos.key(), attacker_, node.history.remaining,
+                                                     digest.first, digest.second, context.path_size());
+        }
+        return true;
+    }
+    bool save_defense(const Position& pos, HistorySearchContext& context, DefenseNode& node, std::uint64_t start_nodes) {
+        count_subtree(node.record, start_nodes);
+        if (!save_history_defense_node(pos, context, node)) return false;
+        // 反証手は履歴に依存し得るので、確定結果ではなく並べ替え用の候補として共有する。
+        if (shared_hints_ && node.record.proof_disproof.is_checkmate_fail()
+            && !node.record.proof_disproof.is_loop_detection() && node.record.best_move.is_ok())
+            shared_hints_->store(pos.key(), attacker_, node.record.best_move);
+        return true;
+    }
+    HistoryGpsResult attack(Position& pos, HistorySearchContext& context, RecordTable& records, PathTable& paths,
+                            const PathEncoding& path, int remaining, ProofDisproof threshold, Move incoming, Piece captured) {
+        Record empty(pos.hand_of(BLACK), pos.hand_of(WHITE));
+        const auto start_nodes = nodes_;
+        const auto entered = enter_node();
+        if (entered != HistoryGpsStatus::Complete) return {entered, empty};
+        CheckMoves checks;
+        std::vector<Move> ordered;
+        const CheckMoves* generated = nullptr;
+        const std::vector<Move>* order = nullptr;
+        if (shared_hints_) {
+            const auto cached = shared_hints_->probe_attack(pos.key(), attacker_);
+            const int noChecks = cached.no_checks;
+            const auto hint = cached.move;
+            if (noChecks >= 0) {
+                checks.has_pawn_checkmate = bool(noChecks);
+                generated = &checks;
+            } else {
+                checks = generate_check_moves(pos);
+                generated = &checks;
+                // 玉のない局面は詰み・不詰を確定できないので共有しない。
+                if (checks.moves.empty() && pos.square<KING>(~pos.side_to_move()) != SQ_NB)
+                    shared_hints_->store_no_checks(pos.key(), attacker_, checks.has_pawn_checkmate);
+            }
+            if (hint.is_ok() && noChecks < 0) {
+                const auto it = std::find(checks.moves.begin(), checks.moves.end(), hint);
+                if (it != checks.moves.end() && it != checks.moves.begin()) {
+                    ordered = checks.moves;
+                    std::rotate(ordered.begin(), ordered.begin() + (it - checks.moves.begin()),
+                                ordered.begin() + (it - checks.moves.begin()) + 1);
+                    generated = &checks;
+                    order = &ordered;
+                }
+            }
+        }
+        auto node = prepare_attack_node(pos, records, paths, path, false, order, generated,
+                                        &context, remaining, incoming, captured, adjudicate_fourfold_);
+        if (node.status == AttackNodeStatus::Unsupported) return {HistoryGpsStatus::Unknown, empty};
+        if (node.status == AttackNodeStatus::Final)
+            return {save_attack(pos, context, node, start_nodes) ? HistoryGpsStatus::Complete : HistoryGpsStatus::TableLimit,
+                    node.record};
+        bool first = true;
+        ChildMask blocked;
+        for (std::size_t i = 0; i < node.children.size(); ++i)
+            if (node.children[i].history_blocked) blocked.set(i);
+        while (true)
+        {
+            if (stop_ && stop_->load(std::memory_order_relaxed)) return {HistoryGpsStatus::Stopped, node.record};
+            const auto it = select_attack_iteration(pos, node, path, threshold, 1, nodes_, limit_, first, 0, &blocked);
+            first = false;
+            threshold = it.threshold;
+            if (it.status == AttackIterationStatus::Unsupported) return {HistoryGpsStatus::Unknown, node.record};
+            if (it.status == AttackIterationStatus::Blocked) return {HistoryGpsStatus::Unknown, node.record};
+            if (it.status == AttackIterationStatus::NodeLimit) return {HistoryGpsStatus::NodeLimit, node.record};
+            if (it.status != AttackIterationStatus::Descend)
+            {
+                const auto v = value(it.minimum, it.disproof_sum);
+                if (!v || v->is_loop_detection()) return {HistoryGpsStatus::Unknown, node.record};
+                node.record.proof_disproof = *v;
+                if (v->is_checkmate_fail()) set_no_checkmate_attack(node.record, pos.side_to_move());
+                return {save_attack(pos, context, node, start_nodes) ? HistoryGpsStatus::Complete : HistoryGpsStatus::TableLimit,
+                        node.record};
+            }
+            const auto index = *it.selected;
+            const auto move = node.children[index].move;
+            const auto old = node.children[index].state.record.proof_disproof;
+            const Piece captured_child = pos.piece_on(move.to_sq());
+            PathEncoding next_path = path;
+            next_path.push(move);
+            HistoryGpsResult child;
+            const auto status = context.visit_child(pos, move, [&](HistoryStatus state) {
+                if (state == HistoryStatus::Ready)
+                    child = defense(pos, context, records, paths, next_path, remaining - 1,
+                                    *it.child_threshold, move, captured_child);
+            });
+            if (status == HistoryStatus::Fourfold || (status == HistoryStatus::Ready && child.status_ == HistoryGpsStatus::Unknown))
+            {
+                blocked.set(index);
+                continue;
+            }
+            if (status != HistoryStatus::Ready) return {HistoryGpsStatus::Unknown, node.record};
+            if (child.status_ != HistoryGpsStatus::Complete) return {child.status_, node.record};
+            const auto updated = update_history_attack_child(pos, node, index, context);
+            if (updated == ChildUpdateStatus::Unsupported || updated == ChildUpdateStatus::Loop)
+                return {HistoryGpsStatus::Unknown, node.record};
+            if (updated == ChildUpdateStatus::Final)
+                return {save_attack(pos, context, node, start_nodes) ? HistoryGpsStatus::Complete : HistoryGpsStatus::TableLimit,
+                        node.record};
+            if (!node.record.solved.test(index) && node.children[index].state.record.proof_disproof == old)
+                blocked.set(index);
+        }
+    }
+    HistoryGpsResult defense(Position& pos, HistorySearchContext& context, RecordTable& records, PathTable& paths,
+                             const PathEncoding& path, int remaining, ProofDisproof threshold, Move incoming, Piece captured) {
+        Record empty(pos.hand_of(BLACK), pos.hand_of(WHITE));
+        const auto start_nodes = nodes_;
+        const auto entered = enter_node();
+        if (entered != HistoryGpsStatus::Complete) return {entered, empty};
+        EscapeMoves escapes{};
+        const EscapeMoves* generated = nullptr;
+        std::vector<Move> ordered;
+        const std::vector<Move>* order = nullptr;
+        if (shared_hints_) {
+            const auto cached = shared_hints_->probe_defense(pos.key(), attacker_);
+            if (cached.no_escapes)
+                escapes.in_check = true;
+            else {
+                escapes = generate_escape_moves(pos);
+                if (escapes.in_check && escapes.moves.empty())
+                    shared_hints_->store_no_escapes(pos.key(), attacker_);
+            }
+            generated = &escapes;
+            const auto hint = cached.move;
+            const auto it = std::find(escapes.moves.begin(), escapes.moves.end(), hint);
+            if (it != escapes.moves.end() && it != escapes.moves.begin()) {
+                ordered = escapes.moves;
+                std::rotate(ordered.begin(), ordered.begin() + (it - escapes.moves.begin()),
+                            ordered.begin() + (it - escapes.moves.begin()) + 1);
+                order = &ordered;
+            }
+        }
+        auto node = prepare_defense_node(pos, records, paths, path, false, order, false, generated,
+                                         &context, remaining, incoming, captured, adjudicate_fourfold_);
+        if (node.status == DefenseNodeStatus::Unsupported || node.status == DefenseNodeStatus::NotInCheck
+            || node.status == DefenseNodeStatus::Loop || node.status == DefenseNodeStatus::NeedsFullWidth)
+            return {HistoryGpsStatus::Unknown, empty};
+        if (node.status == DefenseNodeStatus::Final)
+            return {save_defense(pos, context, node, start_nodes) ? HistoryGpsStatus::Complete : HistoryGpsStatus::TableLimit,
+                    node.record};
+        bool first = true;
+        ChildMask blocked;
+        for (std::size_t i = 0; i < node.children.size(); ++i)
+            if (node.children[i].history_blocked) blocked.set(i);
+        while (true)
+        {
+            if (stop_ && stop_->load(std::memory_order_relaxed)) return {HistoryGpsStatus::Stopped, node.record};
+            const auto it = select_defense_iteration(pos, node, path, 0, threshold, 1, nodes_, limit_, first, &blocked);
+            first = false;
+            threshold = it.threshold;
+            if (it.status == DefenseIterationStatus::Unsupported || it.status == DefenseIterationStatus::Loop
+                || it.status == DefenseIterationStatus::FinalChild) return {HistoryGpsStatus::Unknown, node.record};
+            if (it.status == DefenseIterationStatus::Blocked) return {HistoryGpsStatus::Unknown, node.record};
+            if (it.status == DefenseIterationStatus::NodeLimit) return {HistoryGpsStatus::NodeLimit, node.record};
+            if (it.status != DefenseIterationStatus::Descend)
+            {
+                const auto v = value(it.proof_sum, it.minimum);
+                if (!v || v->is_loop_detection()) return {HistoryGpsStatus::Unknown, node.record};
+                node.record.proof_disproof = *v;
+                if (v->is_checkmate_success()) set_checkmate_defense(node.record, ~pos.side_to_move(), unblockable_check(pos));
+                return {save_defense(pos, context, node, start_nodes) ? HistoryGpsStatus::Complete : HistoryGpsStatus::TableLimit,
+                        node.record};
+            }
+            const auto index = *it.selected;
+            const auto move = node.children[index].move;
+            const auto old = node.children[index].state.record.proof_disproof;
+            const Piece captured_child = pos.piece_on(move.to_sq());
+            PathEncoding next_path = path;
+            next_path.push(move);
+            HistoryGpsResult child;
+            const auto status = context.visit_child(pos, move, [&](HistoryStatus state) {
+                if (state == HistoryStatus::Ready)
+                    child = attack(pos, context, records, paths, next_path, remaining - 1,
+                                   *it.child_threshold, move, captured_child);
+            });
+            if (status == HistoryStatus::Fourfold || (status == HistoryStatus::Ready && child.status_ == HistoryGpsStatus::Unknown))
+            {
+                blocked.set(index);
+                continue;
+            }
+            if (status != HistoryStatus::Ready) return {HistoryGpsStatus::Unknown, node.record};
+            if (child.status_ != HistoryGpsStatus::Complete) return {child.status_, node.record};
+            const auto updated = update_history_defense_child(pos, node, index, context);
+            if (updated == ChildUpdateStatus::Unsupported || updated == ChildUpdateStatus::Loop)
+                return {HistoryGpsStatus::Unknown, node.record};
+            if (updated == ChildUpdateStatus::Final)
+                return {save_defense(pos, context, node, start_nodes) ? HistoryGpsStatus::Complete : HistoryGpsStatus::TableLimit,
+                        node.record};
+            if (!node.record.solved.test(index) && node.children[index].state.record.proof_disproof == old)
+                blocked.set(index);
+        }
+    }
+    std::uint64_t nodes_ = 0, limit_ = 0;
+    const std::atomic<bool>* stop_ = nullptr;
+    std::atomic<std::uint64_t>* progress_ = nullptr;
+    SharedMateTable* shared_hints_ = nullptr;
+    Color attacker_ = BLACK;
+    bool adjudicate_fourfold_ = false;
+};
+
+} // namespace YaneuraOu::Mate::GpsDfpn
+#endif // GPS_DFPN_HISTORY_GPS_SEARCH_H_INCLUDED

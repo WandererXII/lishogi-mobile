@@ -21,6 +21,10 @@ const _optionValueTerminators = {'min', 'max', 'var'};
 
 const _variantOption = 'USI_Variant';
 
+/// The names of the option for the number of lines: Fairy-Stockfish has the first, YaneuraOu the second.
+const _multiPvOption = 'USI_MultiPV';
+const _yaneuraOuMultiPvOption = 'MultiPV';
+
 /// Defaults for the options the app sets, used when the engine did not declare its own.
 ///
 /// The declarations from the `usi` handshake are the real source (see [Engine._declaredDefaults]);
@@ -29,7 +33,7 @@ const _variantOption = 'USI_Variant';
 const _fallbackOptionDefaults = {
   'Threads': '1',
   'USI_Hash': '16',
-  'USI_MultiPV': '1',
+  _multiPvOption: '1',
   'Skill_Level': '20',
   _variantOption: 'shogi',
 };
@@ -169,6 +173,9 @@ class Engine(
   _RunningSearch? _next;
   bool _stopRequested = false;
 
+  /// Whether an engine that [EngineSpec.reloadsOnReady] is at it. The pending search waits for it.
+  bool _reloading = false;
+
   /// The game the last search the engine was actually sent belonged to, or null while it has been
   /// sent none. What makes the table the engine builds up this game's rather than the last one's.
   Object? _lastGame;
@@ -228,6 +235,11 @@ class Engine(
     _next = search;
     _stopRunning();
 
+    if (spec.reloadsOnReady) {
+      if (_running == null && !_reloading) _swapSearch();
+      return search;
+    }
+
     // Before the handshake, not after it: clearing the hash takes the engine a moment, and
     // `readyok` is how it says it is done. This is the order the protocol asks for, and the one
     // the app has always used.
@@ -282,6 +294,7 @@ class Engine(
         // The options declared so far go by the names of another protocol.
         _declaredDefaults.clear();
       case 'usiok':
+        _declaredDefaults.addAll(_transport.startOptions.unlock);
         // Every option is at its default until we change one, so the declarations are also the
         // engine's current state — which is what makes `setoption` deduplication correct from the
         // first search rather than from the first time we happen to set something.
@@ -291,6 +304,7 @@ class Engine(
           ..addAll(_declaredDefaults)
           ..remove(_variantOption);
       case 'readyok':
+        _reloading = false;
         _swapSearch();
       case 'bestmove':
         _onBestMove(parts);
@@ -361,7 +375,8 @@ class Engine(
             isUpperBound = !isLowerBound;
           }
         case 'pv':
-          pv = IList(parts.sublist(++i));
+          // YaneuraOu ends some lines with a word, such as `win` or `rep_draw`.
+          pv = parts.skip(++i).takeWhile((move) => MoveOrDrop.parse(move) != null).toIList();
           i = parts.length;
       }
     }
@@ -444,12 +459,15 @@ class Engine(
 
     _stopRequested = false;
     final next = _next;
-    _next = null;
 
     if (next == null) {
       _isSearching.value = false;
       return;
     }
+
+    if (spec.reloadsOnReady && _reload(next.request)) return;
+
+    _next = null;
 
     _running = next;
     _lastVariant = next.request.variant;
@@ -471,6 +489,23 @@ class Engine(
     _isSearching.value = true;
   }
 
+  /// Prepares an engine that [EngineSpec.reloadsOnReady] for [request], and says whether it has to
+  /// answer `readyok` first.
+  bool _reload(SearchRequest request) {
+    final options = [_options['Threads'], _options['USI_Hash']];
+    _applyOptions(request);
+    final isNewGame = _lastGame != request.game;
+    if (!isNewGame && listEquals(options, [_options['Threads'], _options['USI_Hash']])) {
+      return false;
+    }
+
+    _lastGame = request.game;
+    if (isNewGame) _transport.send('usinewgame');
+    _reloading = true;
+    _transport.send('isready');
+    return true;
+  }
+
   /// Brings the engine's options in line with [request], and says whether the variant changed.
   bool _applyOptions(SearchRequest request) {
     // What [Engine] asks for on its own behalf, dropped when the engine did not declare it. The
@@ -486,7 +521,11 @@ class Engine(
       // Not from the request: see [hashSizeInMb]. Sent once, on the first search, and then held by
       // the deduplication in [_setOption] for the life of the engine.
       'USI_Hash': hashSizeInMb.toString(),
-      'USI_MultiPV': math.max(1, request.multiPv).toString(),
+      _declaredDefaults.containsKey(_yaneuraOuMultiPvOption)
+          ? _yaneuraOuMultiPvOption
+          : _multiPvOption: math
+          .max(1, request.multiPv)
+          .toString(),
       _variantOption: request.variant.engineName,
     }..removeWhere((name, _) => !_declaresOption(name));
 

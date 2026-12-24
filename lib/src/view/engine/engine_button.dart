@@ -2,13 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_spinkit/flutter_spinkit.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
-import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/popover.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -28,6 +29,8 @@ class const EngineButton({
       engineEvaluationProvider(filters),
     );
     final eval = pickBestClientEval(localEval: localEval, savedEval: savedEval);
+
+    final engineName = ref.watch(engineSpecProvider(filters.context)).shortName;
 
     final colorScheme = ColorScheme.of(context);
     final textColor = prefs.isEnabled
@@ -127,22 +130,38 @@ class const EngineButton({
                 spacing: 6.0,
                 children: [
                   chip,
-                  Text(kEngineShortName, style: engineLabelStyle.copyWith(height: 1.1)),
+                  Text(engineName, style: engineLabelStyle.copyWith(height: 1.1)),
                 ],
               ),
             )
-          : Stack(
-              clipBehavior: Clip.none,
-              alignment: Alignment.center,
-              children: [
-                SemanticIconButton(
-                  semanticsLabel: context.l10n.toggleLocalEvaluation,
-                  onPressed: onTap,
-                  onLongPress: showPopover,
-                  icon: chip,
+          : Semantics(
+              container: true,
+              button: true,
+              enabled: onTap != null,
+              label: context.l10n.toggleLocalEvaluation,
+              child: InkWell(
+                borderRadius: BorderRadius.circular(12.0),
+                onTap: onTap,
+                onLongPress: showPopover,
+                // The whole cell of the bar is the button, the label included.
+                child: SizedBox(
+                  height: kBottomBarHeight,
+                  width: double.infinity,
+                  child: Column(
+                    mainAxisAlignment: .center,
+                    spacing: 3.0,
+                    children: [
+                      chip,
+                      Text(
+                        engineName,
+                        maxLines: 1,
+                        overflow: .ellipsis,
+                        style: engineLabelStyle.copyWith(height: 1.1),
+                      ),
+                    ],
+                  ),
                 ),
-                Positioned(bottom: -6, child: Text(kEngineShortName, style: engineLabelStyle)),
-              ],
+              ),
             ),
     );
   }
@@ -360,7 +379,7 @@ class const _EnginePopup({
         size: const Size.square(36),
         painter: MicroChipPainter(ColorScheme.of(context).primary),
       ),
-      title: const Text(kEngineDisplayName),
+      title: Text(ref.watch(engineSpecProvider(filters.context)).displayName),
       subtitle: currentEval != null ? Text(context.l10n.depthX('${currentEval.depth}$knps')) : null,
       trailing: canGoDeeper
           ? IconButton(

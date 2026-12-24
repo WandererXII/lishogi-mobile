@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/opponent_level.dart';
 import 'package:lichess_mobile/src/view/offline_computer/opponent_settings.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,6 +17,7 @@ void main() {
         body: ListView(
           children: [
             OpponentSettings(
+              engine: const YaneuraOuSpec(),
               level: StockfishLevel.level4,
               onChanged: onChanged,
               children: const [ListTile(title: Text('Other setting'))],
@@ -32,7 +34,7 @@ void main() {
     testWidgets('shows what the engine is, above the other settings', (tester) async {
       await showSettings(tester, onChanged: (_) {});
 
-      expect(find.textContaining('engine for shogi'), findsOneWidget);
+      expect(find.text('YaneuraOu'), findsOneWidget);
       expect(find.text('Other setting'), findsOneWidget);
     });
 

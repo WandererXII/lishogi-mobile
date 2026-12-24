@@ -1,9 +1,10 @@
-import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
+import 'package:lichess_mobile/src/model/engine/opponent_level.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -175,7 +176,7 @@ class UserFullNameWidget extends StatelessWidget {
         user?.name ??
         name ??
         (aiLevel != null
-            ? context.l10n.engineName(kEngineDisplayName, aiLevel!)
+            ? context.l10n.engineName(engineOfLevel(aiLevel!).displayName, aiLevel!)
             : context.l10n.anonymous);
 
     final contextTextStyle = style ?? DefaultTextStyle.of(context).style;
@@ -237,7 +238,7 @@ class UserFullNameWidget extends StatelessWidget {
       ],
     );
     if (onTap != null) {
-      return GestureDetector(onTap: onTap, child: content);
+      return TapRipple(onTap: onTap, child: content);
     }
     return content;
   }

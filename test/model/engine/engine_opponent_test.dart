@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
+import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_opponent.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/opponent_level.dart';
@@ -15,8 +16,12 @@ import 'fake_engine.dart';
 const kTestGame = 'test-game';
 
 /// The opponent for [level], kept alive for the duration of the test.
-EngineOpponent readOpponent(ProviderContainer container, [StockfishLevel? level]) {
-  final provider = engineOpponentProvider(level ?? StockfishLevel.level3);
+EngineOpponent readOpponent(
+  ProviderContainer container, [
+  StockfishLevel level = StockfishLevel.level3,
+  EngineSpec engine = const StockfishSpec.fairy(),
+]) {
+  final provider = engineOpponentProvider((level: level, engine: engine));
   container.listen(provider, (_, _) {});
   return container.read(provider);
 }
@@ -45,7 +50,7 @@ void main() {
       expect(Variant.standard.initialPosition.isLegal(move), isTrue);
     });
 
-    test('plays on Fairy-Stockfish, whatever the level', () async {
+    test('plays the weakest levels on Fairy-Stockfish', () async {
       final engine = FakeEngine();
       fakeEngine = engine;
       final container = await makeContainer();
@@ -58,7 +63,7 @@ void main() {
         game: kTestGame,
       );
 
-      expect(engine.spec, kEngineSpec);
+      expect(engine.spec, const StockfishSpec.fairy());
       // Only Fairy-Stockfish has the negative skill levels the weakest opponents need.
       expect(engine.options['Skill_Level'], '-9');
     });
@@ -79,6 +84,75 @@ void main() {
       expect(engine.options['Skill_Level'], '15');
       expect(engine.options['USI_MultiPV'] ?? '1', '1');
       expect(engine.commands, contains('go movetime 1000 depth 13'));
+    });
+
+    test('gives YaneuraOu its own limits, and no skill', () async {
+      final engine = FakeEngine();
+      fakeEngine = engine;
+      final container = await makeContainer();
+
+      await readOpponent(container, StockfishLevel.level6, const YaneuraOuSpec()).findMove(
+        initialPosition: Variant.standard.initialPosition,
+        moves: const IListConst([]),
+        position: Variant.standard.initialPosition,
+        variant: Variant.standard,
+        game: kTestGame,
+      );
+
+      expect(engine.spec, const YaneuraOuSpec());
+      expect(engine.options, isNot(contains('Skill_Level')));
+      expect(engine.commands, contains('go movetime 400 depth 4'));
+    });
+
+    test('plays on Fairy-Stockfish when YaneuraOu does not start', () async {
+      final engine = FakeEngine(brokenEngine: const YaneuraOuSpec());
+      fakeEngine = engine;
+      final container = await makeContainer(
+        overrides: {yaneuraOuAvailabilityProvider: availableYaneuraOu},
+      );
+
+      final move = await readOpponent(container, StockfishLevel.level6, const YaneuraOuSpec())
+          .findMove(
+            initialPosition: Variant.standard.initialPosition,
+            moves: const IListConst([]),
+            position: Variant.standard.initialPosition,
+            variant: Variant.standard,
+            game: kTestGame,
+          );
+
+      expect(Variant.standard.initialPosition.isLegal(move), isTrue);
+      expect(engine.spec, const StockfishSpec.fairy());
+      expect(engine.options['Skill_Level'], '9');
+      expect(engine.commands, contains('go movetime 400 depth 5'));
+      expect(container.read(yaneuraOuAvailabilityProvider), isFalse);
+    });
+
+    test('starts another engine if the first died while it had nothing to do', () async {
+      final engine = FakeEngine();
+      fakeEngine = engine;
+      final container = await makeContainer();
+      final opponent = readOpponent(container, StockfishLevel.level6, const YaneuraOuSpec());
+      Future<MoveOrDrop> findMove() => opponent.findMove(
+        initialPosition: Variant.standard.initialPosition,
+        moves: const IListConst([]),
+        position: Variant.standard.initialPosition,
+        variant: Variant.standard,
+        game: kTestGame,
+      );
+
+      await findMove();
+      engine.kill(
+        const EngineFailure(
+          kind: EngineFailureKind.runtime,
+          message: 'killed',
+          engine: 'yaneuraou',
+        ),
+      );
+      await pumpEventQueue();
+
+      expect(Variant.standard.initialPosition.isLegal(await findMove()), isTrue);
+      expect(engine.startCount, 2);
+      expect(engine.spec, const YaneuraOuSpec());
     });
 
     test('asks for the same options as the evaluator, which shares its engine', () async {

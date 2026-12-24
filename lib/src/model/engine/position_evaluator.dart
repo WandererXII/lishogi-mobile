@@ -282,7 +282,8 @@ class PositionEvaluator(
 
     _setEvalWork(work);
 
-    if (_spec == kEngineSpec) {
+    final spec = ref.read(engineSpecProvider(context));
+    if (_spec == spec) {
       // Already asking for the engine. It may not be ready yet, in which case the work runs when it
       // is.
       if (_engine case final engine?) {
@@ -294,9 +295,9 @@ class PositionEvaluator(
       return;
     }
 
-    _logger.fine('Using engine: $kEngineSpec, budget: $budget');
+    _logger.fine('Using engine: $spec, budget: $budget');
     _setEngine(const AsyncLoading());
-    _watchEngine(kEngineSpec);
+    _watchEngine(spec);
   }
 
   /// Subscribes to [spec]'s engine, replacing whatever was subscribed to before.
@@ -319,8 +320,20 @@ class PositionEvaluator(
 
     if (value case AsyncError(:final error, :final stackTrace)) {
       _detachEngine();
-      _handleFailure(_asFailure(error, stackTrace, spec));
+      final failure = _asFailure(error, stackTrace, spec);
       _releaseEngine(invalidate: true);
+      if (ref.read(engineSpecProvider(context)) != spec) {
+        // The engine does not start on this device: another one takes over.
+        _logger.warning('Replacing $spec: $failure');
+        reportEngineFailure(failure);
+        if (state.currentWork case final work?) {
+          _startWork(work);
+        } else {
+          _setState(engineFn: () => null);
+        }
+        return;
+      }
+      _handleFailure(failure);
       _setEngine(AsyncError(error, stackTrace));
       _abandonPendingWork();
       return;

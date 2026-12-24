@@ -3,24 +3,12 @@ import 'dart:async';
 import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/clock/byoyomi_countdown.dart';
 import 'package:lichess_mobile/src/model/clock/side_clock.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
 
 part 'local_game_clock.freezed.dart';
-
-/// Whether a locally played game is timed or has no time limit at all.
-enum TimeControlType() {
-  clock,
-  unlimited;
-
-  String label(AppLocalizations l10n) => switch (this) {
-    TimeControlType.clock => l10n.clock,
-    TimeControlType.unlimited => l10n.unlimited,
-  };
-}
 
 /// The clock of a game played locally on the device: over the board, or against the engine.
 ///

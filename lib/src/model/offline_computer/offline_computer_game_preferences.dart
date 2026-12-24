@@ -2,7 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
-import 'package:lichess_mobile/src/model/common/local_game_clock.dart';
 import 'package:lichess_mobile/src/model/game/offline_computer_game.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 
@@ -50,10 +49,6 @@ class OfflineComputerGamePreferences()
     return save(state.copyWith(practiceMode: practiceMode));
   }
 
-  Future<void> setTimeControlType(TimeControlType type) {
-    return save(state.copyWith(timeControlType: type));
-  }
-
   Future<void> setClockConfig(ClockConfig clockConfig) {
     return save(state.copyWith(clockConfig: clockConfig));
   }
@@ -65,30 +60,20 @@ class OfflineComputerGamePreferences()
   Future<void> toggleHideEvaluation() {
     return save(state.copyWith(hideEvaluation: !state.hideEvaluation));
   }
-
-  Future<void> toggleBlindfoldMode() {
-    return save(state.copyWith(blindfoldMode: !state.blindfoldMode));
-  }
 }
 
 @Freezed(fromJson: true, toJson: true)
 sealed class const OfflineComputerGamePrefs._()
     with _$OfflineComputerGamePrefs
     implements Serializable {
-  /// The time control a game falls back to when the player asks for a clock without having picked
-  /// one yet.
-  static const defaultClockConfig = ClockConfig(300, byoyomi: 10);
-
   const factory({
     required StockfishLevel stockfishLevel,
     required SideChoice sideChoice,
     @Default(true) bool casual,
     @Default(false) bool practiceMode,
-    @Default(TimeControlType.unlimited) TimeControlType timeControlType,
-    @Default(ClockConfig.infinite()) ClockConfig clockConfig,
+    @Default(ClockConfig.defaultSetup) ClockConfig clockConfig,
     @Default(false) bool hideBestMove,
     @Default(false) bool hideEvaluation,
-    @Default(false) bool blindfoldMode,
   }) = _OfflineComputerGamePrefs;
 
   static const defaults = OfflineComputerGamePrefs(
@@ -96,16 +81,15 @@ sealed class const OfflineComputerGamePrefs._()
     sideChoice: SideChoice.random,
     casual: true,
     practiceMode: false,
-    timeControlType: TimeControlType.unlimited,
-    clockConfig: ClockConfig.infinite(),
+    clockConfig: ClockConfig.defaultSetup,
     hideBestMove: false,
     hideEvaluation: false,
-    blindfoldMode: false,
   );
 
   factory fromJson(Map<String, dynamic> json) {
     try {
-      return _$OfflineComputerGamePrefsFromJson(json);
+      final prefs = _$OfflineComputerGamePrefsFromJson(json);
+      return prefs.copyWith(clockConfig: prefs.clockConfig.forSetup());
     } catch (_) {
       return defaults;
     }

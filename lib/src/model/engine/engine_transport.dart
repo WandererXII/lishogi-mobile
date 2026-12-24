@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:lichess_mobile/src/model/engine/engine_diagnostics.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
@@ -14,6 +15,10 @@ import 'package:multistockfish/multistockfish.dart';
 abstract class EngineTransport() {
   /// What this transport was created for.
   EngineSpec get spec;
+
+  /// The options the engine was started with, which are its own from here on: a search that does not
+  /// name them leaves them as they are.
+  IMap<String, String> get startOptions;
 
   /// Every line the engine has written, including the ones it wrote while starting up.
   ///
@@ -104,6 +109,9 @@ class StockfishTransport._(@override final StockfishSpec spec, final Stockfish _
 
   /// The command being written, while one is.
   String? _sending;
+
+  @override
+  IMap<String, String> get startOptions => const IMapConst({});
 
   @override
   Stream<String> get lines => _controller.stream;

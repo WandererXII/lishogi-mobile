@@ -1,0 +1,7 @@
+/android/.cxx/
+/android/build/
+/android/.gradle/
+/android/local.properties
+/.dart_tool/
+/build/
+/pubspec.lock

@@ -1,0 +1,124 @@
+// Based on OpenShogiLib std/osl/checkmate/dfpn.cc, DfpnTable.
+// Copyright (C) 2003-2014 Team GPS. See OSL-LICENSE.txt in this directory.
+#ifndef GPS_DFPN_RECORD_TABLE_H_INCLUDED
+#define GPS_DFPN_RECORD_TABLE_H_INCLUDED
+
+#include <cassert>
+#include <cstddef>
+#include <unordered_map>
+
+#include "../../extra/key128.h"
+#include "bounded_board_map.h"
+#include "record_list.h"
+
+namespace YaneuraOu::Mate::GpsDfpn {
+
+// 攻方と駒の総数が同じ探索に使う。盤面キーは手番を含み、手駒を含まない。
+// 同期や並列探索時の記録の統合は未実装であり、単一スレッド専用。
+class RecordTable {
+   public:
+    explicit RecordTable(Color attack, BoundedArena* record_arena = nullptr) : attack_(attack), record_arena_(record_arena), bounded_(record_arena) {
+        assert(attack == BLACK || attack == WHITE);
+    }
+
+    bool store(const HASH_KEY& board, const Record& record) {
+        // 手順依存の循環は局面表には保存しない。空のリストも作らない。
+        if (record.proof_disproof.is_loop_detection())
+            return false;
+        RecordList* list = record_arena_ ? bounded_.get_or_create(board) : &table_[board];
+        if (!list)
+            return false;
+        const auto before = list->size();
+        const bool stored = list->store(record, record_arena_);
+        size_ += list->size() - before;
+        if (!stored && !list->size())
+        {
+            if (record_arena_)
+                bounded_.erase(board);
+            else
+                table_.erase(board);
+        }
+        return stored;
+    }
+
+    Record probe(const HASH_KEY& board, Hand black, Hand white) const {
+        const auto* list = find(board);
+        return list ? list->probe(attack_, black, white) : Record(black, white);
+    }
+
+    bool contains(const HASH_KEY& board, Hand black) const {
+        const auto* list = find(board);
+        return list && list->contains(black);
+    }
+
+    // 不在や確定済みの記録はそのままにする。新しい記録は作らない。
+    bool update_predecessor(const HASH_KEY& board, Hand black, Move move, Piece captured, bool dag_terminal) {
+        auto* list = record_arena_ ? bounded_.find(board) : nullptr;
+        if (!record_arena_)
+        {
+            const auto it = table_.find(board);
+            if (it != table_.end())
+                list = &it->second;
+        }
+        return list && list->update_predecessor(black, move, captured, dag_terminal);
+    }
+
+    Record find_proof_oracle(const HASH_KEY& board, Hand black, Hand white, Move last_move) const {
+        const auto* list = find(board);
+        return list ? list->find_proof_oracle(attack_, black, white, last_move) : Record(black, white);
+    }
+
+    std::size_t estimate_node_count(const HASH_KEY& board, Hand black,
+                                    bool dominance_max = false) const {
+        const auto* list = find(board);
+        return list ? list->estimate_node_count(black, dominance_max) : 0;
+    }
+
+    std::size_t collect(std::size_t threshold) {
+        std::size_t removed = 0;
+        if (record_arena_)
+            bounded_.erase_if([&](RecordList& list) {
+                removed += list.collect(threshold);
+                return list.size() == 0;
+            });
+        else
+            for (auto it = table_.begin(); it != table_.end();)
+            {
+                removed += it->second.collect(threshold);
+                if (it->second.size() == 0)
+                    it = table_.erase(it);
+                else
+                    ++it;
+            }
+        assert(removed <= size_);
+        size_ -= removed;
+        return removed;
+    }
+
+    std::size_t size() const { return size_; }
+    void reserve(std::size_t count) { if (!record_arena_) table_.reserve(count); }
+    void clear() {
+        if (record_arena_)
+            bounded_.clear();
+        else
+            table_.clear();
+        size_ = 0;
+    }
+
+   private:
+    const RecordList* find(const HASH_KEY& board) const {
+        if (record_arena_)
+            return bounded_.find(board);
+        const auto it = table_.find(board);
+        return it == table_.end() ? nullptr : &it->second;
+    }
+    Color attack_;
+    BoundedArena* record_arena_;
+    std::unordered_map<HASH_KEY, RecordList> table_;
+    BoundedBoardMap<RecordList> bounded_;
+    std::size_t size_ = 0;
+};
+
+} // namespace YaneuraOu::Mate::GpsDfpn
+
+#endif // GPS_DFPN_RECORD_TABLE_H_INCLUDED

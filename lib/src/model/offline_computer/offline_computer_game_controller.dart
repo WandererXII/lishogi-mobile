@@ -18,6 +18,7 @@ import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
 import 'package:lichess_mobile/src/model/engine/engine_opponent.dart';
+import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_context.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/engine/practice_analyser.dart';
@@ -98,7 +99,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   ProviderSubscription<EngineEvaluationState>? _evaluatorSubscription;
   EvaluationContext? _evaluatorContext;
   ProviderSubscription<EngineOpponent>? _opponentSubscription;
-  StockfishLevel? _opponentLevel;
+  OpponentKey? _opponentKey;
 
   /// Stops whatever the engines are doing for this game: the opponent's search, and any hint or
   /// move evaluation in flight.
@@ -157,14 +158,8 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     _setStepEval(index, eval);
   }
 
-  EvaluationContext get _evaluationContext => EvaluationContext(
-    id: state.game.id,
-    variant: state.game.meta.variant,
-    initialPosition: state.game.initialPosition,
-  );
-
   PositionEvaluator get _evaluator {
-    final context = _evaluationContext;
+    final context = state.game.evaluationContext;
     if (_evaluatorContext != context) {
       _evaluatorSubscription?.close();
       _evaluatorContext = context;
@@ -179,13 +174,16 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   }
 
   EngineOpponent get _opponent {
-    final level = state.game.stockfishLevel;
-    if (_opponentLevel != level) {
+    final key = (
+      level: state.game.stockfishLevel,
+      engine: ref.read(engineSpecProvider(state.game.evaluationContext)),
+    );
+    if (_opponentKey != key) {
       _opponentSubscription?.close();
-      _opponentLevel = level;
-      _opponentSubscription = ref.listen(engineOpponentProvider(level), (_, _) {});
+      _opponentKey = key;
+      _opponentSubscription = ref.listen(engineOpponentProvider(key), (_, _) {});
     }
-    return ref.read(engineOpponentProvider(level));
+    return ref.read(engineOpponentProvider(key));
   }
 
   @override
@@ -525,7 +523,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
         // The same game the hints beside it are computed for, so the two roles share the table
         // they build up rather than clearing it from each other; a new game is a new id, and the
         // engine both of them run on hears about it on the first move either one asks for.
-        game: _evaluationContext,
+        game: game.evaluationContext,
       );
     } on MoveSearchCancelled {
       // Expected when the search is superseded or stopped. The state belongs to who did it: the engine
@@ -620,18 +618,6 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
       _playEngineMove();
     } else if (state.game.playable && (state.game.casual || state.game.practiceMode)) {
       _analyseCurrentPosition();
-    }
-  }
-
-  void goForward() {
-    if (state.canGoForward) {
-      state = state.copyWith(stepCursor: state.stepCursor + 1);
-    }
-  }
-
-  void goBack() {
-    if (state.canGoBack) {
-      state = state.copyWith(stepCursor: state.stepCursor - 1);
     }
   }
 
@@ -777,7 +763,10 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
         casual: casual,
         practiceMode: practiceMode,
         humanPlayer: humanPlayer,
-        enginePlayer: enginePlayerFor(stockfishLevel),
+        enginePlayer: enginePlayerFor(
+          stockfishLevel,
+          engineSpecFor(variant: variant, initialPosition: position, level: stockfishLevel),
+        ),
       ),
     );
   }
@@ -800,9 +789,6 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
   bool get finished => game.finished;
 
   MoveOrDrop? get lastMove => stepCursor > 0 ? game.steps[stepCursor].playedMove!.move : null;
-
-  bool get canGoForward => stepCursor < game.steps.length - 1;
-  bool get canGoBack => stepCursor > 0;
 
   /// Player can take back if it's their turn and there are moves to take back.
   bool get canTakeback =>

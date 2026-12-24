@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/engine.dart';
 import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
+import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_providers.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/opponent_level.dart';
@@ -33,7 +34,7 @@ class const MoveNotFound(
   String toString() => 'MoveNotFound: the engine answered $answer in $position';
 }
 
-/// Fairy-Stockfish playing at one of its levels.
+/// An engine playing at one of its levels.
 ///
 /// The whole of "how strong is the computer" lives here: the skill level, how long it thinks and how
 /// deep. It knows nothing about evaluation, hints or practice comments: those belong to the evaluator,
@@ -41,6 +42,9 @@ class const MoveNotFound(
 class EngineOpponent({
   required final Ref _ref,
   required final StockfishLevel level,
+
+  /// The engine that plays. Fairy-Stockfish replaces it if it does not start.
+  required var EngineSpec _spec,
 
   /// How the engine shares the device.
   required final EngineBudget _budget,
@@ -90,7 +94,12 @@ class EngineOpponent({
     try {
       final answer = await _runSearch(
         completer,
-        _buildRequest(initialPosition: initialPosition, moves: moves, variant: variant, game: game),
+        () => _buildRequest(
+          initialPosition: initialPosition,
+          moves: moves,
+          variant: variant,
+          game: game,
+        ),
       );
       if (!identical(_pending, completer)) return;
       if (_legalMove(position, answer) case final move?) {
@@ -105,7 +114,7 @@ class EngineOpponent({
       _logger.warning('The engine answered $answer in $position; asking again');
       final secondAnswer = await _runSearch(
         completer,
-        _buildRequest(
+        () => _buildRequest(
           initialPosition: position,
           moves: const IListConst([]),
           searchMoves: position.legalMoves.map((move) => move.usi).toIList(),
@@ -125,28 +134,63 @@ class EngineOpponent({
     }
   }
 
-  /// Runs [request] for [completer], unless it is not the pending one any more.
+  /// Runs a search for [completer], unless it is not the pending one any more.
   ///
   /// The answer of the engine is null if it died, in which case the next search starts another one.
-  Future<UsiMove?> _runSearch(Completer<MoveOrDrop> completer, SearchRequest request) async {
-    final provider = engineProvider(kEngineSpec);
+  ///
+  /// [buildRequest] is called once the engine is known, as the limits of a level depend on it.
+  Future<UsiMove?> _runSearch(
+    Completer<MoveOrDrop> completer,
+    SearchRequest Function() buildRequest,
+  ) async {
     final Engine engine;
     try {
-      engine = await _ref.read(provider.future);
+      engine = await _startEngine();
+    } catch (_) {
+      if (!identical(_pending, completer) || !_replaceEngine()) rethrow;
+      return await _runSearch(completer, buildRequest);
+    }
+    if (!identical(_pending, completer)) return null;
+
+    final search = engine.search(buildRequest());
+    _search = search;
+    final answer = await search.bestMove;
+    if (identical(_search, search)) _search = null;
+    if (engine.isDead && _ref.mounted) _ref.invalidate(engineProvider(_spec));
+    return answer;
+  }
+
+  Future<Engine> _startEngine() async {
+    final provider = engineProvider(_spec);
+    // An engine that died while it had nothing to do has only left its failure there.
+    // While another one starts, the failure is still there.
+    if (_ref.read(provider) case AsyncError(error: EngineFailure(), isLoading: false)) {
+      _ref.invalidate(provider);
+    }
+    try {
+      return await _ref.read(provider.future);
     } catch (_) {
       // So that asking again later is not answered with the same failure.
       if (_ref.mounted) _ref.invalidate(provider);
       rethrow;
     }
-    if (!identical(_pending, completer)) return null;
-
-    final search = engine.search(request);
-    _search = search;
-    final answer = await search.bestMove;
-    if (identical(_search, search)) _search = null;
-    if (engine.isDead && _ref.mounted) _ref.invalidate(provider);
-    return answer;
   }
+
+  /// Turns to Fairy-Stockfish if the engine that failed to start is another one, and says whether it
+  /// was.
+  bool _replaceEngine() {
+    if (!_ref.mounted || _spec == const StockfishSpec.fairy()) return false;
+    _logger.warning('$_spec did not start; playing on Fairy-Stockfish');
+    _spec = const StockfishSpec.fairy();
+    holdEngine();
+    return true;
+  }
+
+  /// Keeps the engine alive for as long as this opponent.
+  ///
+  /// It is listened to rather than watched, which would rebuild the opponent every time the engine's
+  /// [AsyncValue] moves on.
+  void holdEngine() => _ref.listen(engineProvider(_spec), (_, _) {});
 
   MoveOrDrop? _legalMove(Position position, UsiMove? answer) {
     final move = answer == null ? null : MoveOrDrop.parse(answer);
@@ -171,10 +215,28 @@ class EngineOpponent({
     required Object game,
     IList<UsiMove>? searchMoves,
   }) {
+    final (:searchTime, :depth, options: levelOptions) = switch ((_spec, level.yaneuraOuLimit)) {
+      (YaneuraOuSpec(), (:final searchTime, :final depth)) => (
+        searchTime: searchTime,
+        depth: depth,
+        // Asked a second time, the engine has to play on rather than declare a win.
+        options: searchMoves == null
+            ? const IMapConst<String, String>({})
+            : const IMapConst({'EnteringKingRule': 'NoEnteringKing'}),
+      ),
+      _ => (
+        searchTime: level.searchTime,
+        depth: level.depth,
+        // The candidates among which the engine picks its move under the highest skill level are not
+        // `USI_MultiPV`: it always considers at least four.
+        options: IMapConst({'Skill_Level': level.skill.toString()}),
+      ),
+    };
+
     _logger.info(
       'Finding a move at ply ${initialPosition.ply + moves.length}: '
-      'level=${level.level}, skill=${level.skill}, cores=${_budget.offlineThreads}, '
-      'searchTime=${level.searchTime.inMilliseconds}ms, depth=${level.depth}',
+      'level=${level.level}, engine=${_spec.label}, options=$levelOptions, '
+      'cores=${_budget.offlineThreads}, searchTime=${searchTime.inMilliseconds}ms, depth=$depth',
     );
 
     return SearchRequest(
@@ -182,30 +244,30 @@ class EngineOpponent({
       moves: moves,
       searchMoves: searchMoves,
       variant: variant,
-      limit: SearchLimit.movetime(level.searchTime, depth: level.depth),
+      limit: SearchLimit.movetime(searchTime, depth: depth),
       threads: _budget.offlineThreads,
-      // The complete option set for this search. The candidates among which the engine picks its move
-      // under the highest skill level are not `USI_MultiPV`: it always considers at least four.
-      options: IMap({'Skill_Level': level.skill.toString()}),
+      options: levelOptions,
       game: game,
     );
   }
 }
 
+typedef OpponentKey = ({StockfishLevel level, EngineSpec engine});
+
 /// The opponent playing at a [StockfishLevel], and the engine it plays on.
 ///
 /// Watching this is what keeps that engine alive: an offline game holds its opponent for as long
 /// as it is being played, and lets go of it — and of the engine — when it ends.
-final engineOpponentProvider = Provider.autoDispose.family<EngineOpponent, StockfishLevel>((
-  ref,
-  level,
-) {
-  // Listened to rather than watched: this gives the opponent's engine the same lifetime as the
-  // opponent, so that [findMove] never has to start one, without rebuilding — and so disposing —
-  // the opponent every time the engine's [AsyncValue] moves on.
-  ref.listen(engineProvider(kEngineSpec), (_, _) {});
+final engineOpponentProvider = Provider.autoDispose.family<EngineOpponent, OpponentKey>((ref, key) {
+  final opponent = EngineOpponent(
+    ref: ref,
+    level: key.level,
+    spec: key.engine,
+    budget: ref.read(engineBudgetProvider),
+  );
 
-  final opponent = EngineOpponent(ref: ref, level: level, budget: ref.read(engineBudgetProvider));
+  // So that [EngineOpponent.findMove] does not have to start one.
+  opponent.holdEngine();
 
   ref.onDispose(opponent.stop);
 
