@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +9,7 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/widgets/board_thumbnail.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,9 +76,8 @@ class _GamesCarouselState<T>() extends State<GamesCarousel<T>> {
           ),
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: AspectRatio(
-              // A board is higher than wide, and the players are described below it.
-              aspectRatio: 1.05,
+            child: SizedBox(
+              height: _CarouselItemLayout.of(context).height,
               child: CarouselView.weighted(
                 controller: _controller,
                 padding: kGameCarouselPadding,
@@ -151,6 +153,40 @@ class const OngoingGameCarouselItem({required final OngoingGame game}) extends S
   }
 }
 
+const _kCarouselItemPadding = 8.0;
+
+/// The sizes of an item of a [GamesCarousel], when it is the main one.
+class const _CarouselItemLayout._({
+  required final double width,
+
+  /// The width of the board with the hands on its sides.
+  required final double thumbnailWidth,
+  required final double height,
+}) {
+  factory of(BuildContext context) {
+    final totalFlex = kGameCarouselFlexWeights.reduce((a, b) => a + b);
+    final width =
+        (MediaQuery.widthOf(context) - 16.0) * kGameCarouselFlexWeights[0] / totalFlex -
+        kGameCarouselPadding.horizontal;
+    final thumbnailWidth = math.min(width - 2 * _kCarouselItemPadding, _kMaxCarouselThumbnailWidth);
+    final board = BoardThumbnail.layoutFor(thumbnailWidth, handsPlacement: .beside);
+    return _CarouselItemLayout._(
+      width: width,
+      thumbnailWidth: thumbnailWidth,
+      height:
+          _kCarouselItemPadding +
+          board.size.height +
+          MediaQuery.textScalerOf(context).scale(_kCarouselDescriptionHeight),
+    );
+  }
+}
+
+/// The largest thumbnail, for tablets.
+const _kMaxCarouselThumbnailWidth = 360.0;
+
+/// The height of the time and of the name of the opponent, with the default size of the text.
+const _kCarouselDescriptionHeight = 58.0;
+
 class const _BoardCarouselItem({
   /// Side by which the board is oriented.
   required final Side orientation,
@@ -175,66 +211,38 @@ class const _BoardCarouselItem({
       brightness == Brightness.light ? 0.25 : 0.0,
     );
 
-    // apply hue settings to background color
-    final hsl = HSLColor.fromColor(backgroundColor);
-    final hue = (hsl.hue + boardPrefs.hue) % 360;
-
-    final backgroundColorWithHueFilter = HSLColor.fromAHSL(
-      1.0,
-      hue,
-      hsl.saturation,
-      hsl.lightness,
-    ).toColor();
-
-    final foregroundColor = switch (ThemeData.estimateBrightnessForColor(
-      backgroundColorWithHueFilter,
-    )) {
+    final foregroundColor = switch (ThemeData.estimateBrightnessForColor(backgroundColor)) {
       .light => Colors.black87,
       .dark => Colors.white,
     };
 
-    final screenWidth = MediaQuery.widthOf(context);
-    final totalFlex = kGameCarouselFlexWeights.reduce((a, b) => a + b);
-    final double width = screenWidth - 16.0;
-    final boardWidth =
-        width * kGameCarouselFlexWeights[0] / totalFlex - kGameCarouselPadding.horizontal;
+    final layout = _CarouselItemLayout.of(context);
 
     return ColoredBox(
-      color: backgroundColorWithHueFilter,
+      color: backgroundColor,
       child: OverflowBox(
-        maxWidth: boardWidth,
-        minWidth: boardWidth,
-        child: Stack(
-          children: [
-            StaticShogiboard(
-              width: boardWidth,
-              sfen: sfen,
-              orientation: orientation,
-              lastMove: lastMove,
-              settings: StaticShogiboardSettings(
-                hue: boardPrefs.hue,
-                contrast: boardPrefs.contrast,
-                brightness: boardPrefs.effectiveBrightness(brightness),
-                enableCoordinates: false,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(10.0)),
-                pieceAssets: boardPrefs.pieceSet.assets,
-                colorScheme: isRealTimeGame
-                    ? realTimeColors(context)
-                    : boardPrefs.boardTheme.colors,
-              ),
-            ),
-            Positioned(
-              left: 0,
-              bottom: 8,
-              child: IconTheme.merge(
-                data: IconThemeData(color: foregroundColor),
-                child: DefaultTextStyle.merge(
-                  style: TextStyle(color: foregroundColor),
-                  child: description,
+        maxWidth: layout.width,
+        minWidth: layout.width,
+        child: IconTheme.merge(
+          data: IconThemeData(color: foregroundColor),
+          child: DefaultTextStyle.merge(
+            // The counts of the pieces in hand have this color too.
+            style: TextStyle(color: foregroundColor),
+            child: Column(
+              children: [
+                const SizedBox(height: _kCarouselItemPadding),
+                BoardThumbnail(
+                  width: layout.thumbnailWidth,
+                  handsPlacement: .beside,
+                  sfen: sfen,
+                  orientation: orientation,
+                  lastMove: lastMove,
+                  colorScheme: isRealTimeGame ? realTimeColors(context) : null,
                 ),
-              ),
+                Expanded(child: description),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );

@@ -10,6 +10,7 @@ import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/side_indicator.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -178,7 +179,7 @@ class const _SummaryPlayerName({
             children: [
               SideIndicator(side: side, size: 14),
               if (user != null)
-                GestureDetector(
+                TapRipple(
                   onTap: () => Navigator.of(context).push(UserOrProfileScreen.buildRoute(user!)),
                   child: nameText,
                 )

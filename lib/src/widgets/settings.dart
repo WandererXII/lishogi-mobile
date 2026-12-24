@@ -85,6 +85,7 @@ class const SwitchSettingTile({
         onChanged: onChanged,
         padding: const EdgeInsets.only(left: 8.0),
       ),
+      onTap: onChanged != null ? () => onChanged!(!value) : null,
     );
   }
 }

@@ -1,18 +1,19 @@
 import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:lichess_mobile/src/widgets/board_thumbnail.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:shogiground/shogiground.dart';
+
+/// The part of the width taken by the board and the hands on its sides, the rest is for the
+/// description.
+const _kThumbnailWidthRatio = 0.42;
 
 /// A board preview with a description.
-class SmallBoardPreview extends ConsumerWidget {
+class SmallBoardPreview extends StatelessWidget {
   const new({
     required this.orientation,
     required this.sfen,
@@ -48,51 +49,40 @@ class SmallBoardPreview extends ConsumerWidget {
   final bool _showLoadingPlaceholder;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final boardPrefs = ref.watch(boardPreferencesProvider);
-
-    final hasHands = readHandsSfen(Rule.shogi, sfen).nonEmpty;
-
+  Widget build(BuildContext context) {
     final content = LayoutBuilder(
       builder: (context, constraints) {
-        final boardWidth =
-            constraints.biggest.shortestSide - (constraints.biggest.shortestSide / 1.518);
-        final boardHeight = boardWidth / kSquareAspectRatio;
-        final handHeight = boardHeight / 8;
+        final width = constraints.biggest.shortestSide * _kThumbnailWidthRatio;
+        final BoardLayout(:size, :boardRect) = BoardThumbnail.layoutFor(
+          width,
+          handsPlacement: .beside,
+        );
         return Padding(
           padding:
               padding ??
               Styles.horizontalBodyPadding.add(const EdgeInsets.symmetric(vertical: 8.0)),
           child: SizedBox(
-            height: boardHeight,
+            height: size.height,
             child: Row(
               children: [
                 if (_showLoadingPlaceholder)
                   Container(
-                    width: boardWidth,
-                    height: boardHeight,
+                    width: boardRect.width,
+                    height: boardRect.height,
+                    margin: EdgeInsets.symmetric(horizontal: boardRect.left),
                     decoration: const BoxDecoration(
                       color: Colors.black,
                       borderRadius: Styles.boardBorderRadius,
                     ),
                   )
                 else
-                  StaticShogiboard(
-                    width: boardWidth,
+                  BoardThumbnail(
+                    width: width,
+                    handsPlacement: .beside,
                     sfen: sfen,
                     orientation: orientation,
                     lastMove: lastMove,
-                    settings: StaticShogiboardSettings(
-                      pieceAssets: boardPrefs.pieceSet.assets,
-                      colorScheme: boardPrefs.boardTheme.colors,
-                      brightness: boardPrefs.effectiveBrightness(Theme.of(context).brightness),
-                      contrast: boardPrefs.contrast,
-                      hue: boardPrefs.hue,
-                      enableCoordinates: false,
-                      borderRadius: Styles.boardBorderRadius,
-                      boxShadow: boardShadows,
-                      animationDuration: const Duration(milliseconds: 150),
-                    ),
+                    animationDuration: const Duration(milliseconds: 150),
                   ),
                 const SizedBox(width: 10.0),
                 if (_showLoadingPlaceholder)
@@ -143,31 +133,7 @@ class SmallBoardPreview extends ConsumerWidget {
                     ),
                   )
                 else
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (hasHands)
-                          ThumbnailHand(
-                            sfen: sfen,
-                            side: orientation.opposite,
-                            orientation: orientation,
-                            height: handHeight,
-                          ),
-                        Expanded(child: description),
-                        if (hasHands)
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: ThumbnailHand(
-                              sfen: sfen,
-                              side: orientation,
-                              orientation: orientation,
-                              height: handHeight,
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
+                  Expanded(child: description),
               ],
             ),
           ),

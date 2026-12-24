@@ -16,6 +16,7 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/widgets/background.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
@@ -155,7 +156,9 @@ class const _Body() extends ConsumerWidget {
               itemBuilder: (context, index) {
                 final t = colorChoices[index];
 
-                return GestureDetector(
+                return TapRipple(
+                  foreground: true,
+                  borderRadius: BorderRadius.zero,
                   onTap: () => Navigator.of(context, rootNavigator: true)
                       .push(
                         MaterialPageRoute<(int, bool)?>(

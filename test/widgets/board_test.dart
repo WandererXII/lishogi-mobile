@@ -4,7 +4,9 @@ import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
+import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
+import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
@@ -12,6 +14,21 @@ import 'package:shogiground/shogiground.dart';
 import '../test_provider_scope.dart';
 
 void main() {
+  test('the highlights of the hands can be told from a dark and from a light screen', () {
+    for (final color in [
+      ShogiboardColorScheme.wood.selected.solidColor!,
+      ShogiboardColorScheme.wood.validPremoves,
+      ShapeColor.green.color,
+    ]) {
+      for (final background in [const Color(0xff141311), const Color(0xfffff8f3)]) {
+        final shown = Color.alphaBlend(handHighlightColor(color), background).computeLuminance();
+        final behind = background.computeLuminance();
+        final contrast = (max(shown, behind) + 0.05) / (min(shown, behind) + 0.05);
+        expect(contrast, greaterThan(1.5), reason: '$color on $background');
+      }
+    }
+  });
+
   group('iOS back swipe', () {
     Future<void> pushBoardScreen(
       WidgetTester tester,

@@ -134,6 +134,8 @@ class _BoardWidgetState() extends State<BoardWidget> {
 
     final overlay = boardOverlay ?? (error != null ? _ErrorWidget(errorMessage: error) : null);
 
+    final handSettings = _handSettings(widget.settings);
+
     final board = SizedBox.fromSize(
       size: layout.size,
       child: Stack(
@@ -145,15 +147,13 @@ class _BoardWidgetState() extends State<BoardWidget> {
                 rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
                 child: _BoardPointerClaim(
                   controller: controller,
-                  child: HandBackground(
-                    child: ShogiHand(
-                      controller: controller,
-                      side: side,
-                      orientation: orientation,
-                      squareWidth: layout.handSquareWidth,
-                      axis: layout.handAxis,
-                      settings: widget.settings,
-                    ),
+                  child: ShogiHand(
+                    controller: controller,
+                    side: side,
+                    orientation: orientation,
+                    squareWidth: layout.handSquareWidth,
+                    axis: layout.handAxis,
+                    settings: handSettings,
                   ),
                 ),
               ),
@@ -164,14 +164,19 @@ class _BoardWidgetState() extends State<BoardWidget> {
                 child: IgnorePointer(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
-                      border: Border.all(color: color, width: 3.0),
+                      border: Border.all(color: handHighlightColor(color), width: 3.0),
                       borderRadius: const BorderRadius.all(Radius.circular(5.0)),
                     ),
                   ),
                 ),
               ),
           // Drawn over the hands, like the piece that is dragged and the promotion choice.
+          //
+          // The key keeps the state of the board when a highlight of the hands comes or goes. Without
+          // it, the element of the board is taken for that of the highlight, and a second board
+          // attaches itself to the controller before the first one is gone.
           Positioned(
+            key: const ValueKey('board'),
             left: boardRect.left,
             top: boardRect.top,
             child: _BoardPointerClaim(
@@ -211,20 +216,6 @@ class _BoardWidgetState() extends State<BoardWidget> {
   }
 }
 
-/// The surface on which the pieces in hand are.
-class const HandBackground({required final Widget child, super.key}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: ColorScheme.of(context).surfaceContainerHighest.withValues(alpha: 0.6),
-        borderRadius: const BorderRadius.all(Radius.circular(5.0)),
-      ),
-      child: child,
-    );
-  }
-}
-
 /// A board with its hands that cannot be played on, which shows the [sfen].
 class const StaticBoardWidget({
   required final BoardLayout layout,
@@ -248,16 +239,14 @@ class const StaticBoardWidget({
             for (final side in Side.values)
               Positioned.fromRect(
                 rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
-                child: HandBackground(
-                  child: StaticShogiHand(
-                    rule: layout.rule,
-                    sfen: sfen,
-                    side: side,
-                    orientation: orientation,
-                    squareWidth: layout.handSquareWidth,
-                    axis: layout.handAxis,
-                    pieceAssets: settings.pieceAssets,
-                  ),
+                child: StaticShogiHand(
+                  rule: layout.rule,
+                  sfen: sfen,
+                  side: side,
+                  orientation: orientation,
+                  squareWidth: layout.handSquareWidth,
+                  axis: layout.handAxis,
+                  pieceAssets: settings.pieceAssets,
                 ),
               ),
           Positioned(
@@ -408,3 +397,25 @@ extension BoardSettingsForPlay on ShogiboardSettings {
     );
   }
 }
+
+/// [settings] with highlights that can be seen on the background of the screen.
+///
+/// The colors of the board theme are dark and made for the board. They would all but disappear
+/// behind the hands on a dark screen.
+ShogiboardSettings _handSettings(ShogiboardSettings settings) {
+  final colorScheme = settings.colorScheme;
+  final selected = colorScheme.selected;
+  return settings.copyWith(
+    colorScheme: colorScheme.copyWith(
+      selected: HighlightDetails(
+        solidColor: selected.solidColor == null ? null : handHighlightColor(selected.solidColor!),
+        image: selected.image,
+      ),
+      validPremoves: handHighlightColor(colorScheme.validPremoves),
+    ),
+  );
+}
+
+/// [color], made for the board, as it is shown around or behind a piece in hand.
+Color handHighlightColor(Color color) =>
+    HSLColor.fromColor(color).withLightness(0.45).withAlpha(0.7).toColor();

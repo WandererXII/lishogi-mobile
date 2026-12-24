@@ -201,7 +201,7 @@ class const GamePlayer({
               onCancel: confirmMoveCallbacks!.cancel,
             )
           : CompactPlayerTable(
-              name: GestureDetector(
+              name: TapRipple(
                 onTap: shouldLinkToUserProfile && player.user != null
                     ? () => Navigator.of(context).push(UserOrProfileScreen.buildRoute(player.user!))
                     : null,
@@ -235,7 +235,7 @@ class const GamePlayer({
             child: Padding(
               padding: const EdgeInsets.only(right: 16.0),
               child: shouldLinkToUserProfile
-                  ? GestureDetector(
+                  ? TapRipple(
                       onTap: player.user != null
                           ? () =>
                                 Navigator.of(context)

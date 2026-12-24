@@ -168,8 +168,9 @@ class const _ChoiceChip({
 
     return Opacity(
       opacity: onTap != null ? 1.0 : 0.5,
-      child: Container(
-        decoration: BoxDecoration(color: bgColor, borderRadius: _kBorderRadius),
+      child: Material(
+        color: bgColor,
+        borderRadius: _kBorderRadius,
         child: InkWell(
           borderRadius: _kBorderRadius,
           onTap: onTap,

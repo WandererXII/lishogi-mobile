@@ -192,7 +192,8 @@ class const GameContextMenu({
                   children: [
                     if (game.lastSfen != null)
                       BoardThumbnail(
-                        width: constraints.maxWidth - (constraints.maxWidth / 1.618),
+                        width: constraints.maxWidth * 0.46,
+                        handsPlacement: .beside,
                         sfen: game.lastSfen!,
                         orientation: mySide,
                         lastMove: game.lastMove,

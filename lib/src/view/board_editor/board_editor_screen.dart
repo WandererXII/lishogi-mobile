@@ -95,16 +95,14 @@ class const _BoardEditor({
           for (final side in Side.values) ...[
             Positioned.fromRect(
               rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
-              child: HandBackground(
-                child: StaticShogiHand(
-                  rule: rule,
-                  sfen: editorState.sfen,
-                  side: side,
-                  orientation: orientation,
-                  squareWidth: layout.handSquareWidth,
-                  axis: layout.handAxis,
-                  pieceAssets: settings.pieceAssets,
-                ),
+              child: StaticShogiHand(
+                rule: rule,
+                sfen: editorState.sfen,
+                side: side,
+                orientation: orientation,
+                squareWidth: layout.handSquareWidth,
+                axis: layout.handAxis,
+                pieceAssets: settings.pieceAssets,
               ),
             ),
             for (final role in handRoles(rule))

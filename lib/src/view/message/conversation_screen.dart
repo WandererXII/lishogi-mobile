@@ -13,6 +13,7 @@ import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/chat/chat_context_menu.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/message_input.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/rich_link_text.dart';
@@ -73,8 +74,7 @@ class _ConversationScreenState() extends ConsumerState<ConversationScreen> {
       appBar: PlatformAppBar(
         centerTitle: false, // user name can be long
         titleSpacing: 0,
-        title: GestureDetector(
-          behavior: HitTestBehavior.opaque,
+        title: TapRipple(
           child: UserAppBarTitleWidget(user: widget.user, isOnline: widget.user.isOnline == true),
           onTap: () {
             Navigator.push(context, UserOrProfileScreen.buildRoute(widget.user))

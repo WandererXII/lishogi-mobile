@@ -15,6 +15,7 @@ import 'package:lichess_mobile/src/view/play/playban.dart';
 import 'package:lichess_mobile/src/view/play/time_control_modal.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -128,7 +129,7 @@ class const CreateGameWidget({
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      GestureDetector(
+                      TapRipple(
                         onTap: canUseRatingRange
                             ? null
                             : () => _showDisabledRatingRangeExplanation(context),

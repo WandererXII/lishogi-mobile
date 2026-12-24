@@ -542,7 +542,6 @@ class const _ExpandableDescription({required final String description}) extends 
       leading: const Icon(Icons.info_outline),
       title: Text(context.l10n.description),
       tilePadding: EdgeInsets.zero,
-      splashColor: Colors.transparent,
       shape: LinearBorder.none,
       collapsedShape: LinearBorder.none,
       expandedCrossAxisAlignment: .start,

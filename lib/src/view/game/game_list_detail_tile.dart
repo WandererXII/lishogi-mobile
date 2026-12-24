@@ -15,7 +15,6 @@ import 'package:lichess_mobile/src/view/game/game_common_widgets.dart';
 import 'package:lichess_mobile/src/view/game/game_list_tile.dart';
 import 'package:lichess_mobile/src/view/game/status_l10n.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
-import 'package:lichess_mobile/src/widgets/board_thumbnail.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -71,193 +70,149 @@ class const GameListDetailTile({
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 10.0),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final boardSize = constraints.maxWidth / 3;
-            return Row(
-              mainAxisSize: MainAxisSize.max,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 4.0,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
               children: [
-                if (game.lastSfen != null)
-                  BoardThumbnail(
-                    width: boardSize,
-                    sfen: game.lastSfen!,
-                    orientation: mySide,
-                    lastMove: game.lastMove,
-                  ),
-                Expanded(
-                  // As high as the board, or higher if the text needs it (e.g. in a narrow card).
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(minHeight: boardSize),
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 8.0),
-                      child: Column(
-                        // With the min height, spreads the text over the board height.
-                        mainAxisSize: MainAxisSize.min,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Text(
-                                    // Like the website, show when the game started.
-                                    (timeOnly
-                                            ? formatTimeOfDay(context, game.createdAt)
-                                            : relativeDate(context.l10n, game.createdAt))
-                                        .toUpperCase(),
-                                    style: dateStyle,
-                                  ),
-                                  Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      if (me.analysis != null) ...[
-                                        Icon(
-                                          CupertinoIcons.chart_bar_alt_fill,
-                                          size: subtitleFontSize + 3,
-                                          color: textShade(context, 0.4),
-                                        ),
-                                        const SizedBox(width: 2),
-                                      ],
-                                      Icon(
-                                        game.isImported
-                                            ? Icons.cloud_upload_outlined
-                                            : game.perf.icon,
-                                        size: subtitleFontSize + 3,
-                                        color: textShade(context, 0.7),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                              const SizedBox(height: 2),
-                              // An imported game is not tied to a lishogi account: the point of
-                              // view is arbitrary, so show both players.
-                              if (game.isImported)
-                                Text(
-                                  context.l10n.xVsY(
-                                    game.sente.fullName(context.l10n),
-                                    game.gote.fullName(context.l10n),
-                                  ),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    fontSize: titleFontSize,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                )
-                              else
-                                UserFullNameWidget.player(
-                                  user: opponent.user,
-                                  name: opponent.displayName(context.l10n),
-                                  aiLevel: opponent.aiLevel,
-                                  rating: opponent.rating,
-                                  provisional: opponent.provisional,
-                                  style: TextStyle(
-                                    fontSize: titleFontSize,
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              if (game.tournamentId != null) ...[
-                                const SizedBox(height: 2),
-                                Row(
-                                  children: [
-                                    Icon(
-                                      LichessIcons.trophy,
-                                      size: subtitleFontSize + 1,
-                                      color: textShade(context, Styles.subtitleOpacity),
-                                    ),
-                                    const SizedBox(width: 4),
-                                    Expanded(
-                                      child: Text(
-                                        context.l10n.tournament,
-                                        maxLines: 2,
-                                        overflow: .ellipsis,
-                                        style: TextStyle(
-                                          color: textShade(context, Styles.subtitleOpacity),
-                                          fontSize: subtitleFontSize,
-                                          fontWeight: .w600,
-                                        ),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ],
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      // Like the website, show when the game started.
+                      (timeOnly
+                              ? formatTimeOfDay(context, game.createdAt)
+                              : relativeDate(context.l10n, game.createdAt))
+                          .toUpperCase(),
+                      style: dateStyle,
+                    ),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (me.analysis != null) ...[
+                          Icon(
+                            CupertinoIcons.chart_bar_alt_fill,
+                            size: subtitleFontSize + 3,
+                            color: textShade(context, 0.4),
                           ),
-                          if (game.lastSfen != null)
-                            Text.rich(
-                              TextSpan(
-                                text: gameStatusL10n(
-                                  context,
-                                  status: game.status,
-                                  lastPosition: positionFromSfen(
-                                    game.lastSfen!,
-                                    rule: game.variant.rule,
-                                  ),
-                                  winner: game.winner,
-                                ),
-                                style: TextStyle(
-                                  fontSize: subtitleFontSize,
-                                  color: game.winner == null
-                                      ? textShade(context, Styles.subtitleOpacity)
-                                      : game.winner == mySide
-                                      ? context.lichessColors.green
-                                      : context.lichessColors.red,
-                                ),
-                                children: [
-                                  if (me.ratingDiff != null)
-                                    TextSpan(
-                                      text:
-                                          ' (${me.ratingDiff == 0
-                                              ? '±'
-                                              : me.ratingDiff! > 0
-                                              ? '+'
-                                              : ''}${me.ratingDiff})',
-                                    ),
-                                ],
-                              ),
-                            ),
-                          if (isTablet || scaledTitleFontSize <= 26)
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                if (moveList != null && moveList.length > 1)
-                                  Text.rich(
-                                    maxLines: 2,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: TextStyle(
-                                      color: textShade(context, Styles.subtitleOpacity),
-                                      fontSize: subtitleFontSize,
-                                    ),
-                                    TextSpan(
-                                      children: [
-                                        ...game
-                                            .firstMovesText(
-                                              ref.watch(moveNotationProvider),
-                                              isTablet ? 6 : 4,
-                                            )
-                                            .mapIndexed(
-                                              (index, move) =>
-                                                  TextSpan(text: '${index + 1}. $move '),
-                                            ),
-                                        TextSpan(text: '\u2026 ${moveList.length} moves'),
-                                      ],
-                                    ),
-                                  ),
-                              ],
-                            ),
+                          const SizedBox(width: 2),
+                        ],
+                        Icon(
+                          game.isImported ? Icons.cloud_upload_outlined : game.perf.icon,
+                          size: subtitleFontSize + 3,
+                          color: textShade(context, 0.7),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 2),
+                // An imported game is not tied to a lishogi account: the point of
+                // view is arbitrary, so show both players.
+                if (game.isImported)
+                  Text(
+                    context.l10n.xVsY(
+                      game.sente.fullName(context.l10n),
+                      game.gote.fullName(context.l10n),
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: titleFontSize, fontWeight: FontWeight.w600),
+                  )
+                else
+                  UserFullNameWidget.player(
+                    user: opponent.user,
+                    name: opponent.displayName(context.l10n),
+                    aiLevel: opponent.aiLevel,
+                    rating: opponent.rating,
+                    provisional: opponent.provisional,
+                    style: TextStyle(fontSize: titleFontSize, fontWeight: FontWeight.w600),
+                  ),
+                if (game.tournamentId != null) ...[
+                  const SizedBox(height: 2),
+                  Row(
+                    children: [
+                      Icon(
+                        LichessIcons.trophy,
+                        size: subtitleFontSize + 1,
+                        color: textShade(context, Styles.subtitleOpacity),
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          context.l10n.tournament,
+                          maxLines: 2,
+                          overflow: .ellipsis,
+                          style: TextStyle(
+                            color: textShade(context, Styles.subtitleOpacity),
+                            fontSize: subtitleFontSize,
+                            fontWeight: .w600,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ],
+            ),
+            if (game.lastSfen != null)
+              Text.rich(
+                TextSpan(
+                  text: gameStatusL10n(
+                    context,
+                    status: game.status,
+                    lastPosition: positionFromSfen(game.lastSfen!, rule: game.variant.rule),
+                    winner: game.winner,
+                  ),
+                  style: TextStyle(
+                    fontSize: subtitleFontSize,
+                    color: game.winner == null
+                        ? textShade(context, Styles.subtitleOpacity)
+                        : game.winner == mySide
+                        ? context.lichessColors.green
+                        : context.lichessColors.red,
+                  ),
+                  children: [
+                    if (me.ratingDiff != null)
+                      TextSpan(
+                        text:
+                            ' (${me.ratingDiff == 0
+                                ? '±'
+                                : me.ratingDiff! > 0
+                                ? '+'
+                                : ''}${me.ratingDiff})',
+                      ),
+                  ],
+                ),
+              ),
+            if (isTablet || scaledTitleFontSize <= 26)
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (moveList != null && moveList.length > 1)
+                    Text.rich(
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: textShade(context, Styles.subtitleOpacity),
+                        fontSize: subtitleFontSize,
+                      ),
+                      TextSpan(
+                        children: [
+                          ...game
+                              .firstMovesText(ref.watch(moveNotationProvider), isTablet ? 6 : 4)
+                              .mapIndexed((index, move) => TextSpan(text: '${index + 1}. $move ')),
+                          TextSpan(text: '\u2026 ${moveList.length} moves'),
                         ],
                       ),
                     ),
-                  ),
-                ),
-              ],
-            );
-          },
+                ],
+              ),
+          ],
         ),
       ),
     );

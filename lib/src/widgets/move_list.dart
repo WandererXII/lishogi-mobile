@@ -1,6 +1,7 @@
 import 'package:collection/collection.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/rate_limit.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _scrollAnimationDuration = Duration(milliseconds: 200);
@@ -166,7 +167,8 @@ class const InlineMoveItem({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return TapRipple(
+      borderRadius: const BorderRadius.all(Radius.circular(4.0)),
       onTap: onSelectMove != null ? () => onSelectMove!(move.key + 1) : null,
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 4),
@@ -207,7 +209,8 @@ class const StackedMoveItem({
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return GestureDetector(
+    return TapRipple(
+      borderRadius: const BorderRadius.all(Radius.circular(4.0)),
       onTap: onSelectMove != null ? () => onSelectMove!(move.key + 1) : null,
       child: Container(
         padding: const EdgeInsets.all(8),

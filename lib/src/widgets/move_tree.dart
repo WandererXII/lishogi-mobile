@@ -15,6 +15,7 @@ import 'package:lichess_mobile/src/utils/duration.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/rate_limit.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:material_ui/material_ui.dart';
@@ -1029,7 +1030,8 @@ class _IndentedSideLinesState() extends State<_IndentedSideLines> {
           children: [
             ...sideLineWidgets,
             if (_hasCollapsedLines)
-              GestureDetector(
+              TapRipple(
+                borderRadius: const BorderRadius.all(Radius.circular(4.0)),
                 onTap: widget.params.notifier != null
                     ? () {
                         widget.params.notifier?.expandVariations(widget.initialPath);

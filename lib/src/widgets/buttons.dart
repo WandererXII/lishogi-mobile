@@ -28,7 +28,55 @@ class const SemanticIconButton({
   }
 }
 
-/// Wrapper that changes child's opacity when pressed.
+/// Makes [child] tappable, with an ink ripple on Android.
+///
+/// On iOS it is only a [GestureDetector]: a pressed state is up to the caller.
+///
+/// It brings its own [Material], so the ripple is visible even when a decoration between [child] and
+/// the closest [Material] would hide it.
+class const TapRipple({
+  required final Widget child,
+  required final VoidCallback? onTap,
+  final BorderRadius borderRadius = const BorderRadius.all(Radius.circular(8.0)),
+
+  /// Whether to draw the ripple above [child] rather than below it, for an opaque child like a board
+  /// or an image.
+  final bool foreground = false,
+  super.key,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    if (Theme.of(context).platform == TargetPlatform.iOS) {
+      return GestureDetector(behavior: HitTestBehavior.opaque, onTap: onTap, child: child);
+    }
+
+    if (foreground) {
+      return Stack(
+        children: [
+          child,
+          Positioned.fill(
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(onTap: onTap, borderRadius: borderRadius),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Material(
+      type: MaterialType.transparency,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: borderRadius,
+        // A Material resets the text style, e.g. the one of an app bar title.
+        child: DefaultTextStyle.of(context).wrap(context, child),
+      ),
+    );
+  }
+}
+
+/// Button that shows an ink ripple on Android and changes the opacity of [child] on iOS when pressed.
 class const OpacityButton({
   required final Widget child,
   required final VoidCallback? onPressed,
@@ -44,6 +92,16 @@ class _OpacityButtonState() extends State<OpacityButton> {
 
   @override
   Widget build(BuildContext context) {
+    if (Theme.of(context).platform != TargetPlatform.iOS) {
+      return Semantics(
+        container: true,
+        enabled: widget.onPressed != null,
+        button: true,
+        label: widget.semanticsLabel,
+        child: TapRipple(onTap: widget.onPressed, child: widget.child),
+      );
+    }
+
     return Semantics(
       container: true,
       enabled: widget.onPressed != null,

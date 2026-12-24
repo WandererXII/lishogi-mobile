@@ -25,6 +25,7 @@ import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/user/pick_player_screen.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
+import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
@@ -232,29 +233,31 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
                     _GameParamsDisplay.challengeRequest(widget.challengeRequest),
                     Text(context.l10n.toInviteSomeoneToPlayGiveThisUrl),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
                       decoration: BoxDecoration(
                         color: Theme.of(context).colorScheme.surfaceContainerHighest,
                         borderRadius: BorderRadius.circular(8.0),
                       ),
-                      child: GestureDetector(
+                      child: TapRipple(
                         onTap: () async {
                           await Clipboard.setData(ClipboardData(text: challengeLink));
                           if (!context.mounted) return;
                           showSnackBar(context, context.l10n.mobileCopied);
                         },
-                        child: Text.rich(
-                          TextSpan(
-                            children: [
-                              const WidgetSpan(
-                                alignment: PlaceholderAlignment.middle,
-                                child: Icon(Icons.copy),
-                              ),
-                              TextSpan(text: ' $challengeLink'),
-                            ],
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 8.0),
+                          child: Text.rich(
+                            TextSpan(
+                              children: [
+                                const WidgetSpan(
+                                  alignment: PlaceholderAlignment.middle,
+                                  child: Icon(Icons.copy),
+                                ),
+                                TextSpan(text: ' $challengeLink'),
+                              ],
+                            ),
+                            style: TextTheme.of(context).bodyMedium
+                                ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                           ),
-                          style: TextTheme.of(context).bodyMedium
-                              ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
                         ),
                       ),
                     ),
