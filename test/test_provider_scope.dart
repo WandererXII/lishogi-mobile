@@ -125,6 +125,7 @@ Future<Widget> makeOfflineTestProviderScope(
   Map<ProviderOrFamily, Override>? overrides,
   AuthUser? authUser,
   Map<String, Object>? defaultPreferences,
+  Size surfaceSize = kTestSurfaceSize,
 }) => makeTestProviderScope(
   tester,
   child: child,
@@ -136,6 +137,7 @@ Future<Widget> makeOfflineTestProviderScope(
   },
   authUser: authUser,
   defaultPreferences: defaultPreferences,
+  surfaceSize: surfaceSize,
 );
 
 /// Returns a [ProviderScope] and default mocks, ready for testing.

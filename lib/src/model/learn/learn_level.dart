@@ -101,12 +101,16 @@ class LearnLevel({
   /// Whether the player can make moves that leave the king in check, or drop a pawn where it is not
   /// allowed.
   final bool offerIllegalMoves = false,
-
-  /// A help text displayed over the board. Tapping it completes the level.
-  final LearnText? text,
 }) {
   /// The side of the player.
   final Side side = sfen.contains(' b') ? Side.sente : Side.gote;
+
+  /// Whether there can be pieces in hand: some at the start, or pieces of both sides to capture.
+  final bool hasHands = switch (sfen.split(' ')) {
+    [final board, _, final hands, ...] =>
+      hands != '-' || (board.contains(RegExp('[a-z]')) && board.contains(RegExp('[A-Z]'))),
+    _ => false,
+  };
 
   /// The squares holding stars to collect.
   final ISet<Square> obstacles = obstacles.isEmpty
@@ -124,7 +128,14 @@ class const LearnStage({
   required final LearnText intro,
   required final LearnText complete,
   required final IList<LearnLevel> levels,
-});
+
+  final int firstLevelId = 1,
+}) {
+  /// The id under which the progress of the level at [index] is stored, also by the server.
+  ///
+  /// It is the number of the level on the website, from 1, where the stage may have more levels.
+  int levelId(int index) => firstLevelId + index;
+}
 
 /// A group of stages.
 @immutable

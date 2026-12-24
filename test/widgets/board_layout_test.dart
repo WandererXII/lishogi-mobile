@@ -1,7 +1,9 @@
 import 'package:dartshogi/dartshogi.dart';
-import 'package:flutter/rendering.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/widgets/board_layout.dart';
+import 'package:shogiground/shogiground.dart';
 
 void main() {
   group('BoardLayout.fit', () {
@@ -48,6 +50,39 @@ void main() {
         expect(layout.handSize.height, lessThanOrEqualTo(layout.boardHeight + 0.001));
         expect(layout.opponentHandRect.overlaps(layout.boardRect), isFalse);
         expect(layout.playerHandRect.overlaps(layout.boardRect), isFalse);
+      }
+    });
+
+    testWidgets('has the size of a board with a border', (tester) async {
+      for (final (maxSize, placement) in const [
+        (Size(360, 700), HandsPlacement.aboveAndBelow),
+        (Size(360, 450), HandsPlacement.aboveAndBelow),
+        (Size(780, 340), HandsPlacement.beside),
+        (Size(360, 390), HandsPlacement.none),
+      ]) {
+        final layout = BoardLayout.fit(
+          maxWidth: maxSize.width,
+          maxHeight: maxSize.height,
+          placement: placement,
+          hasBorder: true,
+        );
+        await tester.pumpWidget(
+          Center(
+            child: StaticShogiboard(
+              width: layout.boardWidth,
+              orientation: .sente,
+              sfen: kInitialSfen,
+              settings: const StaticShogiboardSettings(enableBorder: true),
+            ),
+          ),
+        );
+        final board = tester.getSize(find.byType(StaticShogiboard));
+
+        expect(board.width, moreOrLessEquals(layout.boardWidth));
+        expect(board.height, moreOrLessEquals(layout.boardHeight));
+        expect(layout.size.width, lessThanOrEqualTo(maxSize.width + 0.001));
+        expect(layout.size.height, lessThanOrEqualTo(maxSize.height + 0.001));
+        expect(layout.boardWidth, moreOrLessEquals(layout.squareWidth * (9 + 2 * kBorderRatio)));
       }
     });
 

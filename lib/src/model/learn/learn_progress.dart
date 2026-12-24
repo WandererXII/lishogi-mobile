@@ -13,7 +13,7 @@ import 'package:logging/logging.dart';
 import 'package:meta/meta.dart';
 import 'package:sqflite/sqflite.dart';
 
-/// The learn scores, per stage key and level index.
+/// The learn scores, per stage key and level id.
 ///
 /// A level without a score has not been completed.
 @immutable
@@ -21,7 +21,8 @@ class const LearnProgress(final IMap<String, IMap<int, int>> _scores) {
   static const empty = LearnProgress(IMapConst({}));
 
   /// The most stars won in the level at [levelIndex] of [stage], or 0 if it was not completed.
-  int levelScore(LearnStage stage, int levelIndex) => _scores[stage.key]?[levelIndex] ?? 0;
+  int levelScore(LearnStage stage, int levelIndex) =>
+      _scores[stage.key]?[stage.levelId(levelIndex)] ?? 0;
 
   /// The scores of each level of [stage], 0 for levels not completed.
   IList<int> stageScores(LearnStage stage) =>
@@ -43,18 +44,12 @@ class const LearnProgress(final IMap<String, IMap<int, int>> _scores) {
     return index == -1 ? 0 : index;
   }
 
-  /// The stage to resume: the first one started but not completed, or, if none is in progress,
-  /// the first one not completed.
+  /// The stage to play next: the one to resume, or the first one not completed.
   ///
-  /// Null while nothing is started and once everything is done, so that resuming is only offered
-  /// to a user in the middle of the stages.
-  LearnStage? get resumeStage {
-    if (percent <= 0 || percent >= 100) return null;
-    return learnStages.firstWhereOrNull(
-          (stage) => isStageStarted(stage) && !isStageComplete(stage),
-        ) ??
-        learnStages.firstWhereOrNull((stage) => !isStageComplete(stage));
-  }
+  /// Null once everything is done.
+  LearnStage? get nextStage =>
+      learnStages.firstWhereOrNull((stage) => isStageStarted(stage) && !isStageComplete(stage)) ??
+      learnStages.firstWhereOrNull((stage) => !isStageComplete(stage));
 
   /// The overall progress, from 0 to 100.
   ///
@@ -71,7 +66,7 @@ class const LearnProgress(final IMap<String, IMap<int, int>> _scores) {
   LearnProgress withScore(LearnStage stage, int levelIndex, int score) {
     if (levelScore(stage, levelIndex) >= score) return this;
     final stageScores = _scores[stage.key] ?? const IMapConst({});
-    return LearnProgress(_scores.add(stage.key, stageScores.add(levelIndex, score)));
+    return LearnProgress(_scores.add(stage.key, stageScores.add(stage.levelId(levelIndex), score)));
   }
 }
 
@@ -92,16 +87,14 @@ class const LearnProgressStorage(final Database _db) {
     final scores = <String, Map<int, int>>{};
     for (final row in rows) {
       final stageKey = row['stageKey']! as String;
-      // Level ids start at 1, as on the server.
-      final levelIndex = (row['levelId']! as int) - 1;
-      (scores[stageKey] ??= {})[levelIndex] = row['score']! as int;
+      (scores[stageKey] ??= {})[row['levelId']! as int] = row['score']! as int;
     }
     return LearnProgress(scores.map((key, value) => MapEntry(key, value.lock)).lock);
   }
 
   Future<void> saveScore({
     required String stageKey,
-    required int levelIndex,
+    required int levelId,
     required int score,
   }) async {
     await _db.transaction((txn) async {
@@ -109,13 +102,13 @@ class const LearnProgressStorage(final Database _db) {
         _tableName,
         columns: ['score'],
         where: 'stageKey = ? AND levelId = ?',
-        whereArgs: [stageKey, levelIndex + 1],
+        whereArgs: [stageKey, levelId],
       );
       final existingScore = existing.firstOrNull?['score'] as int?;
       if (existingScore != null && existingScore >= score) return;
       await txn.insert(_tableName, {
         'stageKey': stageKey,
-        'levelId': levelIndex + 1,
+        'levelId': levelId,
         'score': score,
         'lastModified': DateTime.now().toIso8601String(),
         'syncedAt': null,
@@ -134,7 +127,7 @@ class const LearnProgressStorage(final Database _db) {
       for (final row in rows)
         (
           stageKey: row['stageKey']! as String,
-          levelIndex: (row['levelId']! as int) - 1,
+          levelId: row['levelId']! as int,
           score: row['score']! as int,
         ),
     ].lock;
@@ -143,12 +136,12 @@ class const LearnProgressStorage(final Database _db) {
   /// Marks [scores] as known by the server, but for the levels improved in the meantime.
   Future<void> markSynced(IList<LearnScore> scores) async {
     final batch = _db.batch();
-    for (final (:stageKey, :levelIndex, :score) in scores) {
+    for (final (:stageKey, :levelId, :score) in scores) {
       batch.update(
         _tableName,
         {'syncedAt': DateTime.now().toIso8601String()},
         where: 'stageKey = ? AND levelId = ? AND score = ?',
-        whereArgs: [stageKey, levelIndex + 1, score],
+        whereArgs: [stageKey, levelId, score],
       );
     }
     await batch.commit(noResult: true);
@@ -159,16 +152,16 @@ class const LearnProgressStorage(final Database _db) {
     final now = DateTime.now().toIso8601String();
     await _db.transaction((txn) async {
       final batch = txn.batch()..delete(_tableName, where: 'syncedAt IS NOT NULL');
-      for (final (:stageKey, :levelIndex, :score) in scores) {
+      for (final (:stageKey, :levelId, :score) in scores) {
         batch
           ..delete(
             _tableName,
             where: 'stageKey = ? AND levelId = ? AND score <= ?',
-            whereArgs: [stageKey, levelIndex + 1, score],
+            whereArgs: [stageKey, levelId, score],
           )
           ..insert(_tableName, {
             'stageKey': stageKey,
-            'levelId': levelIndex + 1,
+            'levelId': levelId,
             'score': score,
             'lastModified': now,
             'syncedAt': now,
@@ -209,7 +202,7 @@ class LearnProgressNotifier() extends AsyncNotifier<LearnProgress> {
   Future<void> saveScore(LearnStage stage, int levelIndex, int score) async {
     await future;
     final storage = await ref.read(learnProgressStorageProvider.future);
-    await storage.saveScore(stageKey: stage.key, levelIndex: levelIndex, score: score);
+    await storage.saveScore(stageKey: stage.key, levelId: stage.levelId(levelIndex), score: score);
     if (!ref.mounted) return;
     state = AsyncData(state.requireValue.withScore(stage, levelIndex, score));
     if (_isSignedIn) await _exchange(() => _push(storage));

@@ -124,13 +124,12 @@ sealed class const LearnLevelState._() with _$LearnLevelState {
   }
 
   LearnLevelState _evaluate() {
-    if (level.success(level, moves)) return complete();
+    if (level.success(level, moves)) {
+      return copyWith(status: .completed, score: learnLevelScore(level, moves));
+    }
     if (level.failure?.call(level, moves) ?? false) return copyWith(status: .failed);
     return this;
   }
-
-  /// Completes the level, whatever was played.
-  LearnLevelState complete() => copyWith(status: .completed, score: learnLevelScore(level, moves));
 
   /// Plays the move by which the opponent shows why the level failed.
   LearnLevelState failureReply() {

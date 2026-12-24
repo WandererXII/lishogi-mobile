@@ -1,6 +1,9 @@
+import 'dart:math' as math;
+
 import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
+import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level_state.dart';
@@ -14,11 +17,12 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
+import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/learn/learn_screen.dart';
 import 'package:lichess_mobile/src/view/settings/sound_toggle_button.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/board_layout.dart';
-import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
+import 'package:lichess_mobile/src/widgets/board_table_layout.dart' show kMinSideTableWidth;
 import 'package:lichess_mobile/src/widgets/glass_modal.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_symbols_icons/symbols.dart';
@@ -33,13 +37,12 @@ class const LearnStageScreen({required final LearnStage stage, super.key}) exten
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final stageNumber = learnStages.indexOf(stage) + 1;
     return WakelockWidget(
       child: PlatformScaffold(
         extendBodyBehindAppBar: false,
         appBar: PlatformAppBar(
           compactButtons: true,
-          title: Text('${context.l10n.learnStageX('$stageNumber')}: ${stage.title(context.l10n)}'),
+          title: Text(stage.title(context.l10n)),
           actionsBuilder: (context, ref) => [soundToggleButton(ref)],
         ),
         // The controller reads the saved progress to pick the level to start with.
@@ -102,8 +105,10 @@ class _BodyState() extends ConsumerState<_Body> {
     return Stack(
       children: [
         SafeArea(
-          child: BoardTableLayout(
-            minBottomHeight: 160.0,
+          child: _StageLayout(
+            stage: widget.stage,
+            levels: _LevelStrip(state: state),
+            instructionsBuilder: (style) => _Instructions(state: state, style: style),
             boardBuilder: (layout) => _LearnBoard(
               layout: layout,
               level: state.level,
@@ -113,10 +118,7 @@ class _BodyState() extends ConsumerState<_Body> {
                   .forPlay(context)
                   .copyWith(enablePremoves: false),
               onMove: controller.onUserMove,
-              onTextTapped: controller.onTextTapped,
             ),
-            bottom: _Table(state: state),
-            side: _Table(state: state),
           ),
         ),
         if (state.starting)
@@ -131,6 +133,150 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 }
 
+/// Fits the levels, the board and the instructions of a [stage] in the screen, without scrolling.
+///
+/// The sizes are the same for all the levels of the stage: room is made for the longest goal, and the
+/// board takes what is left.
+class const _StageLayout({
+  required final LearnStage stage,
+  required final Widget levels,
+
+  required final Widget Function(TextStyle style) instructionsBuilder,
+  required final Widget Function(BoardLayout layout) boardBuilder,
+}) extends ConsumerWidget {
+  /// The font sizes of the goal, the largest one that fits is used.
+  static const _fontSizes = [18.0, 17.0, 16.0, 15.0, 14.0];
+
+  /// The largest width of the levels and of the goal in portrait.
+  static const _maxTextWidth = 600.0;
+  static const _padding = 12.0;
+  static const _verticalPadding = 8.0;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final (hasBorder, textDirection) = ref.watch(
+      boardPreferencesProvider.select(
+        (prefs) => (prefs.showBorder, prefs.landscapeBoardPosition.textDirection),
+      ),
+    );
+    final hasHands = stage.levels.any((level) => level.hasHands);
+    // The button to retry must fit too.
+    final minTextHeight = math.max(
+      kMinInteractiveDimension,
+      MediaQuery.textScalerOf(context).scale(40.0),
+    );
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final BoxConstraints(:maxWidth, :maxHeight) = constraints;
+
+        if (maxWidth > maxHeight) {
+          final board = BoardLayout.fit(
+            maxWidth:
+                math.max(maxWidth / kGoldenRatio, maxWidth - kMinSideTableWidth) - 2 * _padding,
+            maxHeight: maxHeight - 2 * _verticalPadding,
+            placement: hasHands ? .beside : .none,
+            hasBorder: hasBorder,
+          );
+          final sideWidth = maxWidth - board.size.width - 3 * _padding;
+          final (:style, height: _) = _fitGoals(
+            context,
+            maxWidth: sideWidth,
+            maxHeight:
+                maxHeight -
+                _LevelStrip.heightFor(stage.levels.length, sideWidth) -
+                3 * _verticalPadding,
+          );
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: _padding, vertical: _verticalPadding),
+            child: Row(
+              textDirection: textDirection,
+              spacing: _padding,
+              children: [
+                boardBuilder(board),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: .stretch,
+                    spacing: _verticalPadding,
+                    children: [
+                      levels,
+                      Expanded(child: instructionsBuilder(style)),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        }
+
+        BoardLayout fitBoard(double maxHeight) => BoardLayout.fit(
+          maxWidth: maxWidth - (isTabletOrLarger(context) ? 2 * kTabletBoardTableSidePadding : 0.0),
+          maxHeight: maxHeight,
+          placement: hasHands ? .aboveAndBelow : .none,
+          hasBorder: hasBorder,
+        );
+        final textWidth = math.min(_maxTextWidth, maxWidth - 2 * _padding);
+        final available =
+            maxHeight -
+            _LevelStrip.heightFor(stage.levels.length, textWidth) -
+            4 * _verticalPadding;
+        // The goal gets smaller before the board does.
+        final (:style, height: goalHeight) = _fitGoals(
+          context,
+          maxWidth: textWidth,
+          maxHeight: available - fitBoard(double.infinity).size.height,
+        );
+        final textHeight = math.max(minTextHeight, math.min(goalHeight, available * 0.45));
+
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: _verticalPadding),
+          child: Column(
+            spacing: _verticalPadding,
+            children: [
+              SizedBox(width: textWidth, child: levels),
+              boardBuilder(fitBoard(available - textHeight)),
+              Expanded(
+                child: SizedBox(width: textWidth, child: instructionsBuilder(style)),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// The largest style with which all the goals fit in the given space, or else the smallest one, and
+  /// the height that the highest goal needs.
+  ({TextStyle style, double height}) _fitGoals(
+    BuildContext context, {
+    required double maxWidth,
+    required double maxHeight,
+  }) {
+    final l10n = context.l10n;
+    final painter = TextPainter(
+      textAlign: .center,
+      textDirection: Directionality.of(context),
+      textScaler: MediaQuery.textScalerOf(context),
+    );
+    final defaultStyle = DefaultTextStyle.of(context).style;
+    TextStyle style = defaultStyle;
+    double height = 0;
+    for (final fontSize in _fontSizes) {
+      style = defaultStyle.copyWith(fontSize: fontSize, height: 1.25, fontWeight: .w500);
+      height = 0;
+      for (final goal in stage.levels.map((level) => level.goal(l10n)).toSet()) {
+        painter
+          ..text = TextSpan(text: goal, style: style)
+          ..layout(maxWidth: maxWidth);
+        height = math.max(height, painter.height);
+      }
+      if (height <= maxHeight) break;
+    }
+    painter.dispose();
+    return (style: style, height: height.ceilToDouble() + 1.0);
+  }
+}
+
 /// The board, with the stars and hints of the level.
 class const _LearnBoard({
   required final BoardLayout layout,
@@ -138,12 +284,9 @@ class const _LearnBoard({
   required final ShogiboardController controller,
   required final ShogiboardSettings settings,
   required final void Function(MoveOrDrop move) onMove,
-  required final VoidCallback onTextTapped,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final text = level.isPlaying ? level.level.text : null;
-
     return BoardWidget(
       layout: layout,
       orientation: level.level.side,
@@ -162,24 +305,6 @@ class const _LearnBoard({
           if (shape.orig case LearnHandPiece(:final role))
             Piece(side: level.level.side, role: role): _brushColor(shape.brush),
       },
-      boardOverlay: text != null
-          ? GestureDetector(
-              onTap: onTextTapped,
-              child: Card(
-                child: Padding(
-                  padding: Styles.bodyPadding,
-                  child: Column(
-                    mainAxisSize: .min,
-                    spacing: 16.0,
-                    children: [
-                      Text(text(context.l10n), textAlign: .center),
-                      FilledButton(onPressed: onTextTapped, child: Text(context.l10n.learnNext)),
-                    ],
-                  ),
-                ),
-              ),
-            )
-          : null,
     );
   }
 }
@@ -251,95 +376,114 @@ class const _Star() extends StatelessWidget {
   }
 }
 
-/// The goal of the level, its result, and the progress through the stage.
-class const _Table({required final LearnStageState state}) extends ConsumerWidget {
+/// The goal of the level, or its result.
+class const _Instructions({required final LearnStageState state, required final TextStyle style})
+    extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.read(learnStageControllerProvider(state.stage).notifier);
     final level = state.level;
     final l10n = context.l10n;
-    final progress = ref.watch(learnProgressProvider).value ?? LearnProgress.empty;
 
-    final Widget result;
-    if (level.isFailed) {
-      result = Column(
-        children: [
-          Text(
-            l10n.learnPuzzleFailed,
-            style: Styles.title.copyWith(color: context.lichessColors.red),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 12.0),
-          FilledButton.icon(
-            onPressed: controller.retry,
-            icon: const Icon(Icons.refresh),
-            label: Text(l10n.learnRetry),
-          ),
-        ],
-      );
-    } else if (level.isCompleted) {
-      result = Column(
-        children: [
-          Text(
-            _congrats(l10n, state.levelIndex),
-            style: Styles.title.copyWith(color: context.lichessColors.green),
-            textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: 12.0),
-          LearnStars(level.score!, size: 32.0),
-        ],
-      );
-    } else {
-      result = Column(
-        children: [
-          Text(
-            level.level.goal(l10n),
-            style: Styles.callout.copyWith(fontSize: 18.0),
-            textAlign: TextAlign.center,
-          ),
-        ],
-      );
-    }
-
-    return ListView(
-      padding: Styles.bodyPadding,
-      children: [
-        Row(
-          children: [
-            LearnStageIcon(stage: state.stage, size: 48.0),
-            const SizedBox(width: 12.0),
-            Expanded(
-              child: Text(
-                state.stage.subtitle(l10n),
-                style: TextStyle(color: textShade(context, Styles.subtitleOpacity)),
-              ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 24.0),
-        AnimatedSwitcher(
+    return Center(
+      // Only scrolls with a text too large for the screen.
+      child: SingleChildScrollView(
+        child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: KeyedSubtree(
-            key: ValueKey((state.levelIndex, level.isFailed, level.isCompleted)),
-            child: result,
+            key: ValueKey((state.levelIndex, level.status)),
+            child: switch (level.status) {
+              .playing => Text(level.level.goal(l10n), style: style, textAlign: .center),
+              .completed => Row(
+                mainAxisAlignment: .center,
+                spacing: 16.0,
+                children: [
+                  Flexible(
+                    child: Text(
+                      _congrats(l10n, state.levelIndex),
+                      style: Styles.title.copyWith(color: context.lichessColors.green),
+                    ),
+                  ),
+                  LearnStars(level.score!, size: 32.0),
+                ],
+              ),
+              .failed => Row(
+                mainAxisAlignment: .center,
+                spacing: 16.0,
+                children: [
+                  Flexible(
+                    child: Text(
+                      l10n.learnPuzzleFailed,
+                      style: Styles.title.copyWith(color: context.lichessColors.red),
+                    ),
+                  ),
+                  FilledButton.icon(
+                    onPressed: ref.read(learnStageControllerProvider(state.stage).notifier).retry,
+                    icon: const Icon(Icons.refresh),
+                    label: Text(l10n.learnRetry),
+                  ),
+                ],
+              ),
+            },
           ),
         ),
-        const SizedBox(height: 24.0),
-        Wrap(
-          alignment: WrapAlignment.center,
-          spacing: 8.0,
-          runSpacing: 8.0,
+      ),
+    );
+  }
+}
+
+/// All the levels of the stage, with their stars, to go to any of them.
+class const _LevelStrip({required final LearnStageState state}) extends ConsumerWidget {
+  static const _spacing = 4.0;
+  static const _minLevelWidth = 32.0;
+
+  static int _rowCount(int levels, double width) =>
+      (levels / ((width + _spacing) / (_minLevelWidth + _spacing)).floor().clamp(1, levels)).ceil();
+
+  static double _rowHeight(int rowCount) => rowCount == 1 ? 44.0 : 38.0;
+
+  static double heightFor(int levels, double width) {
+    final rowCount = _rowCount(levels, width);
+    return rowCount * _rowHeight(rowCount) + (rowCount - 1) * _spacing;
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final progress = ref.watch(learnProgressProvider).value ?? LearnProgress.empty;
+    final controller = ref.read(learnStageControllerProvider(state.stage).notifier);
+    final levels = state.stage.levels.length;
+
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final rowCount = _rowCount(levels, constraints.maxWidth);
+        final columns = (levels / rowCount).ceil();
+        return Column(
+          mainAxisSize: .min,
+          spacing: _spacing,
           children: [
-            for (final index in Iterable<int>.generate(state.stage.levels.length))
-              _LevelChip(
-                number: index + 1,
-                isCurrent: index == state.levelIndex,
-                stars: progress.levelScore(state.stage, index),
-                onTap: () => controller.goToLevel(index),
+            for (var row = 0; row < rowCount; row++)
+              SizedBox(
+                height: _rowHeight(rowCount),
+                child: Row(
+                  crossAxisAlignment: .stretch,
+                  spacing: _spacing,
+                  children: [
+                    for (var index = row * columns; index < (row + 1) * columns; index++)
+                      Expanded(
+                        child: index < levels
+                            ? _LevelButton(
+                                number: index + 1,
+                                isCurrent: index == state.levelIndex,
+                                stars: progress.levelScore(state.stage, index),
+                                onTap: () => controller.goToLevel(index),
+                              )
+                            : const SizedBox.shrink(),
+                      ),
+                  ],
+                ),
               ),
           ],
-        ),
-      ],
+        );
+      },
     );
   }
 }
@@ -360,8 +504,7 @@ String _congrats(AppLocalizations l10n, int levelIndex) {
   return messages[levelIndex % messages.length];
 }
 
-/// A level of the stage, with its stars once completed.
-class const _LevelChip({
+class const _LevelButton({
   required final int number,
   required final bool isCurrent,
 
@@ -372,23 +515,34 @@ class const _LevelChip({
   @override
   Widget build(BuildContext context) {
     final colorScheme = ColorScheme.of(context);
-    return Material(
-      color: isCurrent
-          ? colorScheme.primaryContainer
-          : stars > 0
-          ? colorScheme.secondaryContainer
-          : colorScheme.surfaceContainerHighest,
-      shape: const StadiumBorder(),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(minWidth: 44.0, minHeight: 36.0),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10.0),
-            child: Center(
-              widthFactor: 1.0,
-              child: stars > 0 ? LearnStars(stars, size: 14.0) : Text('$number'),
+    final (background, foreground) = isCurrent
+        ? (colorScheme.primaryContainer, colorScheme.onPrimaryContainer)
+        : (colorScheme.surfaceContainerHighest, colorScheme.onSurfaceVariant);
+    return Semantics(
+      selected: isCurrent,
+      button: true,
+      child: Material(
+        color: background,
+        shape: RoundedRectangleBorder(
+          borderRadius: const BorderRadius.all(Radius.circular(10.0)),
+          side: isCurrent ? BorderSide(color: colorScheme.primary, width: 2.0) : BorderSide.none,
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: Center(
+            child: FittedBox(
+              fit: .scaleDown,
+              child: Column(
+                mainAxisSize: .min,
+                children: [
+                  Text(
+                    '$number',
+                    style: TextStyle(color: foreground, fontWeight: .bold, height: 1.2),
+                  ),
+                  LearnStars(stars, size: 10.0, emptyColor: foreground.withValues(alpha: 0.5)),
+                ],
+              ),
             ),
           ),
         ),

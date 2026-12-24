@@ -73,13 +73,6 @@ class LearnStageController(final LearnStage _stage) extends Notifier<LearnStageS
     _onLevelChanged(level.playerMove(move));
   }
 
-  /// Completes a level that has a help text to tap on.
-  void onTextTapped() {
-    final level = state.level;
-    if (state.starting || level.level.text == null || !level.isPlaying) return;
-    _onLevelChanged(level.complete());
-  }
-
   void _onLevelChanged(LearnLevelState level) {
     state = state.copyWith(level: level);
     switch (level.status) {

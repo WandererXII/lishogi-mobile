@@ -2,10 +2,13 @@ import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart';
+import 'package:lichess_mobile/src/model/learn/learn_level.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 
 /// The score of a level, from 1 to 3 stars.
-typedef LearnScore = ({String stageKey, int levelIndex, int score});
+///
+/// The levels have the ids of the server, see [LearnStage.levelId].
+typedef LearnScore = ({String stageKey, int levelId, int score});
 
 /// A provider for [LearnRepository].
 final learnRepositoryProvider = Provider<LearnRepository>((Ref ref) {
@@ -29,7 +32,7 @@ class const LearnRepository(final Client _client) {
           stage,
           'scores',
         ).asListOrEmpty((score) => score.asIntOrThrow()).indexed)
-          if (score > 0) (stageKey: stageKey, levelIndex: levelIndex, score: score),
+          if (score > 0) (stageKey: stageKey, levelId: levelIndex + 1, score: score),
     ].lock,
   );
 
@@ -39,11 +42,10 @@ class const LearnRepository(final Client _client) {
       await _client.postRead(
         Uri(path: '/learn/scores'),
         body: {
-          for (final (i, (:stageKey, :levelIndex, :score))
+          for (final (i, (:stageKey, :levelId, :score))
               in scores.skip(start).take(_maxScores).indexed) ...{
             'scores[$i].stage': stageKey,
-            // Levels are numbered from 1 on the server.
-            'scores[$i].level': '${levelIndex + 1}',
+            'scores[$i].level': '$levelId',
             'scores[$i].score': '$score',
           },
         },

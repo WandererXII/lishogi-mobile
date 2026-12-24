@@ -173,7 +173,7 @@ class const AnalysisLayout({
                   gaugeWidth,
               maxHeight: constraints.maxHeight - 2 * padding - headerAndFooterHeight,
               placement: .beside,
-              borderWidth: boardPrefs.borderWidth,
+              hasBorder: boardPrefs.showBorder,
             );
 
             // The keys preserve the state of the players when the pov changes.
@@ -296,7 +296,7 @@ class const AnalysisLayout({
                       maxHeight:
                           boardConstraints.maxHeight - boardPadding.vertical - minTabViewHeight,
                       placement: .aboveAndBelow,
-                      borderWidth: ref.watch(boardPreferencesProvider).borderWidth,
+                      hasBorder: ref.watch(boardPreferencesProvider.select((p) => p.showBorder)),
                     );
                     return Column(
                       children: [

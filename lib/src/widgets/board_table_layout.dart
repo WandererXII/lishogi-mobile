@@ -44,9 +44,9 @@ class const BoardTableLayout({
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (borderWidth, textDirection) = ref.watch(
+    final (hasBorder, textDirection) = ref.watch(
       boardPreferencesProvider.select(
-        (prefs) => (prefs.borderWidth, prefs.landscapeBoardPosition.textDirection),
+        (prefs) => (prefs.showBorder, prefs.landscapeBoardPosition.textDirection),
       ),
     );
 
@@ -62,7 +62,7 @@ class const BoardTableLayout({
             ),
             maxHeight: constraints.maxHeight - 2 * padding,
             placement: hasHands ? .beside : .none,
-            borderWidth: borderWidth,
+            hasBorder: hasBorder,
           );
           return Padding(
             padding: const EdgeInsets.all(padding),
@@ -100,7 +100,7 @@ class const BoardTableLayout({
                         (top != null ? minTopHeight : 0.0) -
                         minBottomHeight,
                     placement: hasHands ? .aboveAndBelow : .none,
-                    borderWidth: borderWidth,
+                    hasBorder: hasBorder,
                   );
                   final tablePadding = EdgeInsets.symmetric(
                     horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,

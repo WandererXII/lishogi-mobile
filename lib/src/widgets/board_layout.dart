@@ -31,7 +31,9 @@ class const BoardLayout._({
 
   /// The width of the board, with its border.
   required final double boardWidth,
-  required final double borderWidth,
+
+  /// Whether the board has a border, whose width is in proportion to the squares.
+  required final bool hasBorder,
 
   /// The width of the pieces in hand.
   required final double handSquareWidth,
@@ -47,77 +49,83 @@ class const BoardLayout._({
     required double maxHeight,
     required HandsPlacement placement,
     Rule rule = Rule.shogi,
-    double borderWidth = 0,
+    bool hasBorder = false,
   }) {
     final Dimensions(:files, :ranks) = dimensions(rule);
     final roles = handRoles(rule).length;
     final effectivePlacement = roles == 0 ? HandsPlacement.none : placement;
-    final width = math.max(0.0, maxWidth - 2 * borderWidth);
-    final height = math.max(0.0, maxHeight - 2 * borderWidth);
+    final width = math.max(0.0, maxWidth);
+    final height = math.max(0.0, maxHeight);
 
-    double squareWidthForHeight(double height) => height / ranks * kSquareAspectRatio;
+    // The size of the board with its border, for squares with a width of 1.
+    final border = hasBorder ? 2 * kBorderRatio : 0.0;
+    final relativeWidth = files + border;
+    final relativeHeight = ranks / kSquareAspectRatio + border;
 
     final double squareWidth;
     final double handSquareWidth;
     switch (effectivePlacement) {
       case HandsPlacement.none:
-        squareWidth = math.min(width / files, squareWidthForHeight(height));
+        squareWidth = math.min(width / relativeWidth, height / relativeHeight);
         handSquareWidth = 0;
       case HandsPlacement.beside:
-        final squares = files + 2;
         squareWidth = math.min(
-          math.max(0.0, width - 2 * kHandGap) / squares,
-          squareWidthForHeight(height),
+          math.max(0.0, width - 2 * kHandGap) / (relativeWidth + 2),
+          height / relativeHeight,
         );
         // All the pieces of a hand must fit along the board.
         handSquareWidth = [
           squareWidth,
           _kMaxHandSquareWidth,
-          squareWidth * ranks / roles,
+          squareWidth * relativeHeight * kSquareAspectRatio / roles,
         ].reduce(math.min);
       case HandsPlacement.aboveAndBelow:
         final available = math.max(0.0, height - 2 * kHandGap);
-        final fullWidth = width / files;
+        final fullWidth = width / relativeWidth;
         // The height that is left for one hand, if the board takes the whole width.
-        final handHeight = (available - ranks * fullWidth / kSquareAspectRatio) / 2;
+        final handHeight = (available - fullWidth * relativeHeight) / 2;
         final maxHand = math.min(width / roles, _kMaxHandSquareWidth);
         if (handHeight >= _kMinHandSquareWidth / kSquareAspectRatio) {
           squareWidth = fullWidth;
           handSquareWidth = [fullWidth, maxHand, handHeight * kSquareAspectRatio].reduce(math.min);
         } else {
-          final withSmallHands = squareWidthForHeight(
-            available - 2 * _kMinHandSquareWidth / kSquareAspectRatio,
-          );
+          final withSmallHands =
+              (available - 2 * _kMinHandSquareWidth / kSquareAspectRatio) / relativeHeight;
           // The pieces in hand are never bigger than those on the board.
           squareWidth = withSmallHands >= _kMinHandSquareWidth
               ? math.min(fullWidth, withSmallHands)
-              : math.min(fullWidth, available / (ranks + 2) * kSquareAspectRatio);
+              : math.min(fullWidth, available / (relativeHeight + 2 / kSquareAspectRatio));
           handSquareWidth = math.min(squareWidth, math.min(_kMinHandSquareWidth, maxHand));
         }
     }
 
     return BoardLayout._(
       rule: rule,
-      boardWidth: squareWidth * files + 2 * borderWidth,
-      borderWidth: borderWidth,
+      boardWidth: squareWidth * relativeWidth,
+      hasBorder: hasBorder,
       handSquareWidth: handSquareWidth,
       placement: effectivePlacement,
     );
   }
 
   /// The height of the board, with its border.
-  double get boardHeight =>
-      ShogiboardGeometry.fromRule(
-        rule,
-        width: boardWidth - 2 * borderWidth,
-        orientation: Side.sente,
-      ).height +
-      2 * borderWidth;
+  double get boardHeight {
+    final ShogiboardGeometry(:height, :borderWidth) = geometry(.sente);
+    return height + (hasBorder ? 2 * borderWidth : 0);
+  }
 
   Size get boardSize => Size(boardWidth, boardHeight);
 
   /// The width of a square of the board.
-  double get squareWidth => (boardWidth - 2 * borderWidth) / dimensions(rule).files;
+  double get squareWidth => geometry(.sente).squareWidth;
+
+  /// Where the squares are, relative to the top left corner of the grid, inside of the border.
+  ShogiboardGeometry geometry(Side orientation) => ShogiboardGeometry.fromRule(
+    rule,
+    width: boardWidth,
+    orientation: orientation,
+    border: hasBorder,
+  );
 
   Axis get handAxis => placement == .beside ? Axis.vertical : Axis.horizontal;
 
@@ -192,12 +200,12 @@ class const BoardLayout._({
       other is BoardLayout &&
           other.rule == rule &&
           other.boardWidth == boardWidth &&
-          other.borderWidth == borderWidth &&
+          other.hasBorder == hasBorder &&
           other.handSquareWidth == handSquareWidth &&
           other.placement == placement;
 
   @override
-  int get hashCode => Object.hash(rule, boardWidth, borderWidth, handSquareWidth, placement);
+  int get hashCode => Object.hash(rule, boardWidth, hasBorder, handSquareWidth, placement);
 }
 
 /// The space between the board and the hands.

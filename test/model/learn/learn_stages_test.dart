@@ -134,7 +134,7 @@ void main() {
               }
             });
           }
-        } else if (level.text == null) {
+        } else {
           test('can be completed within the number of moves for a full score', () {
             LearnLevelState state = initial;
             for (final usi in _solutions['${stage.key} ${index + 1}']!.split(' ')) {

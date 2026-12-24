@@ -37,14 +37,6 @@ class CoordinateTrainingPreferences()
     return fetch();
   }
 
-  Future<void> setShowCoordinates(bool showCoordinates) {
-    return save(state.copyWith(showCoordinates: showCoordinates));
-  }
-
-  Future<void> setShowPieces(bool showPieces) {
-    return save(state.copyWith(showPieces: showPieces));
-  }
-
   Future<void> setMode(TrainingMode mode) {
     return save(state.copyWith(mode: mode));
   }
@@ -129,8 +121,6 @@ sealed class const CoordinateTrainingPrefs._()
     with _$CoordinateTrainingPrefs
     implements Serializable {
   const factory({
-    required bool showCoordinates,
-    required bool showPieces,
     required TrainingMode mode,
     required TimeChoice timeChoice,
     required SideChoice sideChoice,
@@ -138,8 +128,6 @@ sealed class const CoordinateTrainingPrefs._()
   }) = _CoordinateTrainingPrefs;
 
   static const defaults = CoordinateTrainingPrefs(
-    showCoordinates: false,
-    showPieces: true,
     mode: TrainingMode.findSquare,
     timeChoice: TimeChoice.thirtySeconds,
     sideChoice: SideChoice.random,

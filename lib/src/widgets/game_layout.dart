@@ -349,7 +349,6 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
           ),
         );
 
-        final borderWidth = settings.border?.width ?? 0.0;
         final rule =
             widget.boardParams?.rule ?? widget.controllerParams?.controller.rule ?? Rule.shogi;
 
@@ -376,7 +375,7 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
             ),
             maxHeight: constraints.maxHeight - 2 * padding,
             placement: .beside,
-            borderWidth: borderWidth,
+            hasBorder: settings.enableBorder,
           );
 
           return Padding(
@@ -439,7 +438,7 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
               tablesHeight -
               (showMoveList ? MoveList.inlineHeight : 0.0),
           placement: .aboveAndBelow,
-          borderWidth: borderWidth,
+          hasBorder: settings.enableBorder,
         );
         final tablePadding = EdgeInsets.symmetric(
           horizontal: isTablet ? kTabletBoardTableSidePadding : 12.0,

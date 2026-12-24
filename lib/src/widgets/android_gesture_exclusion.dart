@@ -295,12 +295,10 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
 
   /// The squares of the left and right columns of the board that hold a piece the user can drag.
   List<Rect> _draggableEdgeSquareRects(BoardLayout layout) {
-    final geometry = ShogiboardGeometry.fromRule(
-      layout.rule,
-      width: layout.boardWidth - 2 * layout.borderWidth,
-      orientation: widget.orientation,
-    );
-    final origin = layout.boardRect.topLeft + Offset(layout.borderWidth, layout.borderWidth);
+    final geometry = layout.geometry(widget.orientation);
+    final origin =
+        layout.boardRect.topLeft +
+        (layout.hasBorder ? Offset(geometry.borderWidth, geometry.borderWidth) : Offset.zero);
 
     return [
       for (final MapEntry(key: square, value: piece) in widget.controller.pieces.entries)

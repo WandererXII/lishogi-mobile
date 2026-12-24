@@ -55,20 +55,35 @@ void main() {
       expect(progress.withScore(rook, 0, 1).percent, 100);
     });
 
-    test('the stage to resume', () {
-      expect(LearnProgress.empty.resumeStage, isNull);
-      expect(LearnProgress.empty.withScore(rook, 0, 1).resumeStage, rook);
+    test('the stage to play next', () {
+      expect(LearnProgress.empty.nextStage, learnStages.first);
+      expect(LearnProgress.empty.withScore(rook, 0, 1).nextStage, rook);
 
       var progress = LearnProgress.empty;
       for (var i = 0; i < rook.levels.length; i++) {
         progress = progress.withScore(rook, i, 3);
       }
       // Nothing is in progress: the first stage that is not complete.
-      expect(progress.resumeStage, learnStages.first);
+      expect(progress.nextStage, learnStages.first);
     });
   });
 
   group('LearnProgressStorage', () {
+    test('keeps the level ids of the website for the introduction', () async {
+      final introduction = learnStageByKey('introduction')!;
+      final db = await openAppDatabase(databaseFactoryFfi, inMemoryDatabasePath);
+      addTearDown(db.close);
+      final storage = LearnProgressStorage(db);
+      // Saved when the app had the first level, which is about choosing a piece design.
+      await storage.saveScore(stageKey: 'introduction', levelId: 1, score: 3);
+      await storage.saveScore(stageKey: 'introduction', levelId: 2, score: 2);
+
+      final progress = await storage.fetch();
+      expect(progress.stageScores(introduction), [2, 0]);
+      expect(progress.nextLevelIndex(introduction), 1);
+      expect(introduction.levelId(1), 3);
+    });
+
     test('saves only improvements, and resets', () async {
       final db = await openAppDatabase(databaseFactoryFfi, inMemoryDatabasePath);
       final container = await makeContainer(
@@ -81,9 +96,9 @@ void main() {
       );
 
       final storage = await container.read(learnProgressStorageProvider.future);
-      await storage.saveScore(stageKey: 'rook', levelIndex: 0, score: 3);
-      await storage.saveScore(stageKey: 'rook', levelIndex: 0, score: 1);
-      await storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2);
+      await storage.saveScore(stageKey: 'rook', levelId: 1, score: 3);
+      await storage.saveScore(stageKey: 'rook', levelId: 1, score: 1);
+      await storage.saveScore(stageKey: 'rook', levelId: 2, score: 2);
 
       final progress = await storage.fetch();
       expect(progress.stageScores(rook), [3, 2, 0, 0, 0]);
@@ -175,7 +190,7 @@ void main() {
       };
       final container = await makeSignedInContainer(
         seed: (storage) async {
-          await storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2);
+          await storage.saveScore(stageKey: 'rook', levelId: 2, score: 2);
         },
       );
 
@@ -196,7 +211,7 @@ void main() {
     test('forgets the scores that were reset on the website', () async {
       await makeSignedInContainer(
         seed: (storage) async {
-          await storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2);
+          await storage.saveScore(stageKey: 'rook', levelId: 2, score: 2);
           await storage.markSynced(await storage.fetchUnsynced());
         },
       ).then((container) {
@@ -208,7 +223,7 @@ void main() {
     test('keeps the scores when offline, and sends them with the next one', () async {
       isOnline = false;
       final container = await makeSignedInContainer(
-        seed: (storage) => storage.saveScore(stageKey: 'rook', levelIndex: 1, score: 2),
+        seed: (storage) => storage.saveScore(stageKey: 'rook', levelId: 2, score: 2),
       );
       expect(container.read(learnProgressProvider).requireValue.levelScore(rook, 1), 2);
 

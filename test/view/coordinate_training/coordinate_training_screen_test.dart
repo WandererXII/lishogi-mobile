@@ -5,6 +5,7 @@ import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_controller.dart';
 import 'package:lichess_mobile/src/model/coordinate_training/coordinate_training_preferences.dart';
 import 'package:lichess_mobile/src/view/coordinate_training/coordinate_training_screen.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
 
 import '../../test_helpers.dart';
@@ -112,5 +113,36 @@ void main() {
       expect(find.text(_label(container.read(controllerProvider).currentCoord!)), findsOneWidget);
       expect(find.text(_label(container.read(controllerProvider).nextCoord!)), findsOneWidget);
     });
+
+    for (final size in const [Size(360, 640), Size(800, 1280), Size(640, 360)]) {
+      testWidgets('the options are always on screen at $size, and locked during a run', (
+        tester,
+      ) async {
+        final app = await makeTestProviderScopeApp(
+          tester,
+          home: const CoordinateTrainingScreen(),
+          surfaceSize: size,
+        );
+        await tester.pumpWidget(app);
+        final container = ProviderScope.containerOf(tester.element(find.byType(StaticShogiboard)));
+        CoordinateTrainingPrefs prefs() => container.read(coordinateTrainingPreferencesProvider);
+
+        await tester.tap(find.text('Gote').hitTestable());
+        await tester.tap(find.byIcon(Icons.all_inclusive).hitTestable());
+        await tester.pumpAndSettle();
+        expect(prefs().sideChoice, SideChoice.gote);
+        expect(prefs().timeChoice, TimeChoice.unlimited);
+
+        await tester.tap(find.text('Start training').hitTestable());
+        await tester.pump();
+        expect(find.text('0'), findsOneWidget);
+        await tester.tap(find.text('Sente').hitTestable());
+        await tester.tap(find.text('30s').hitTestable());
+        await tester.pump();
+        expect(prefs().sideChoice, SideChoice.gote);
+        expect(prefs().timeChoice, TimeChoice.unlimited);
+        expect(container.read(coordinateTrainingControllerProvider).trainingActive, isTrue);
+      });
+    }
   });
 }

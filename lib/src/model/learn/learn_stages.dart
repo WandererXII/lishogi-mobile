@@ -9,7 +9,7 @@ import 'package:meta/meta.dart';
 /// The learn stages, ported from `ui/learn/src/stages/*.ts` of lishogi.
 ///
 /// Keep the order and the content in sync with the website: progress is stored per stage key and
-/// level index there too.
+/// level id there too, see [LearnStage.levelId].
 
 /// All the categories, in display order.
 final IList<LearnCategory> learnCategories = IList([
@@ -49,14 +49,9 @@ final _introduction = LearnStage(
   subtitle: (l10n) => l10n.learnIntroBasics,
   intro: (l10n) => l10n.learnIntroIntro,
   complete: (l10n) => l10n.learnIntroCompleteTwo,
+  // The first level of the website is about choosing a piece design, which is a setting here.
+  firstLevelId: 2,
   levels: IList([
-    LearnLevel(
-      goal: (l10n) => l10n.learnChoosePieceDesign,
-      sfen: '9/9/9/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b -',
-      nbMoves: 1,
-      success: always,
-      text: (l10n) => l10n.learnClickHereAfterYouveChosen,
-    ),
     LearnLevel(
       goal: (l10n) => l10n.learnPromotionZone,
       sfen: '9/9/9/4P4/9/9/9/9/9 b -',

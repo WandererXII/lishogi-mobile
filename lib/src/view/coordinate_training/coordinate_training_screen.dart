@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
@@ -11,16 +12,10 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/coordinate_training/coordinate_display.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
-import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
-import 'package:lichess_mobile/src/widgets/buttons.dart';
-import 'package:lichess_mobile/src/widgets/filter.dart';
-import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
 
@@ -33,20 +28,7 @@ class const CoordinateTrainingScreen({super.key}) extends StatelessWidget {
   Widget build(BuildContext context) {
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
-      appBar: PlatformAppBar(
-        title: Text(context.l10n.coordinatesCoordinateTraining),
-        actions: [
-          SemanticIconButton(
-            icon: const Icon(Icons.settings),
-            semanticsLabel: context.l10n.settingsSettings,
-            onPressed: () => showAdaptiveBottomSheet<void>(
-              context: context,
-              showDragHandle: true,
-              builder: (BuildContext context) => const _CoordinateTrainingMenu(),
-            ),
-          ),
-        ],
-      ),
+      appBar: PlatformAppBar(title: Text(context.l10n.coordinatesCoordinateTraining)),
       body: const _Body(),
     );
   }
@@ -97,10 +79,9 @@ class _BodyState() extends ConsumerState<_Body> {
     }.lock;
 
     return SafeArea(
-      bottom: false,
       child: BoardTableLayout(
         hasHands: false,
-        minBottomHeight: 160.0,
+        minBottomHeight: _TimeBar.height + _TrainingPanel.heightOf(context),
         boardBuilder: (layout) => Column(
           mainAxisSize: .min,
           crossAxisAlignment: .start,
@@ -120,25 +101,8 @@ class _BodyState() extends ConsumerState<_Body> {
             ),
           ],
         ),
-        bottom: const _ScoreAndTrainingButton(),
-        side: const _ScoreAndTrainingButton(),
-        bottomBar: trainingState.trainingActive
-            ? null
-            : BottomBar(
-                cupertinoGlass: true,
-                children: [
-                  BottomBarButton(
-                    label: context.l10n.menu,
-                    onTap: () => _coordinateTrainingSettingsBuilder(context),
-                    icon: Icons.tune,
-                  ),
-                  BottomBarButton(
-                    icon: Icons.info_outline,
-                    label: context.l10n.aboutX('Coordinate Training'),
-                    onTap: () => _showCoordinateTrainingInfo(context),
-                  ),
-                ],
-              ),
+        bottom: const _TrainingPanel(),
+        side: const _TrainingPanel(),
       ),
     );
   }
@@ -164,105 +128,100 @@ class const _TimeBar({
   required final double? timeFractionElapsed,
   required final Color color,
 }) extends StatelessWidget {
+  static const height = 12.0;
+
   @override
   Widget build(BuildContext context) {
     return Align(
       alignment: Alignment.centerLeft,
       child: SizedBox(
         width: maxWidth * (timeFractionElapsed ?? 0.0),
-        height: 12.0,
+        height: height,
         child: ColoredBox(color: color),
       ),
     );
   }
 }
 
-class const _CoordinateTrainingMenu() extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final trainingPrefs = ref.watch(coordinateTrainingPreferencesProvider);
+class const _TrainingPanel() extends ConsumerWidget {
+  static const _spacing = 8.0;
 
-    return BottomSheetScrollableContainer(
-      children: [
-        ListSection(
-          materialFilledCard: true,
-          header: SettingsSectionTitle(context.l10n.preferencesGameDisplay),
-          children: [
-            SwitchSettingTile(
-              title: Text(context.l10n.preferencesBoardCoordinates),
-              value: trainingPrefs.showCoordinates,
-              onChanged: ref
-                  .read(coordinateTrainingPreferencesProvider.notifier)
-                  .setShowCoordinates,
-            ),
-            SwitchSettingTile(
-              title: Text(context.l10n.mobileShowPieces),
-              value: trainingPrefs.showPieces,
-              onChanged: ref.read(coordinateTrainingPreferencesProvider.notifier).setShowPieces,
-            ),
-          ],
-        ),
-      ],
-    );
-  }
-}
+  static double _rowHeightOf(BuildContext context) =>
+      math.max(kMinInteractiveDimension, MediaQuery.textScalerOf(context).scale(36.0));
 
-class const _ScoreAndTrainingButton() extends ConsumerWidget {
+  static double heightOf(BuildContext context) => 3 * _rowHeightOf(context) + 4 * _spacing;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final trainingState = ref.watch(coordinateTrainingControllerProvider);
-    final timeChoice = ref.watch(
-      coordinateTrainingPreferencesProvider.select((prefs) => prefs.timeChoice),
-    );
+    final trainingPrefs = ref.watch(coordinateTrainingPreferencesProvider);
     final controller = ref.read(coordinateTrainingControllerProvider.notifier);
-    final score = trainingState.trainingActive ? trainingState.score : trainingState.lastScore;
+    final prefsNotifier = ref.read(coordinateTrainingPreferencesProvider.notifier);
+    final isActive = trainingState.trainingActive;
+    final score = isActive ? trainingState.score : trainingState.lastScore;
+    final rowHeight = _rowHeightOf(context);
 
-    return Column(
-      mainAxisAlignment: .spaceEvenly,
-      children: [
-        if (score != null)
-          _Score(
-            score: score,
-            size: 48.0,
-            color: trainingState.lastGuess == Guess.incorrect
-                ? context.lichessColors.red
-                : context.lichessColors.green,
-          ),
-        if (trainingState.trainingActive)
-          FilledButton.tonal(
-            onPressed: controller.abortTraining,
-            child: Text(context.l10n.mobileAbortTraining),
-          )
-        else
-          FilledButton(
-            onPressed: () => controller.startTraining(timeChoice.duration),
-            child: Text(context.l10n.coordinatesStartTraining),
-          ),
-      ],
-    );
-  }
-}
-
-class const _Score({
-  required final double size,
-  required final Color color,
-  required final int score,
-}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.only(top: 10.0, left: 10.0, right: 10.0),
-      child: Container(
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(4.0)),
-          color: color,
-        ),
-        width: size,
-        height: size,
-        child: Center(
-          child: Text(
-            score.toString(),
-            style: Styles.bold.copyWith(color: Colors.white, fontSize: 24.0),
+    return Center(
+      child: SingleChildScrollView(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 480.0),
+          child: Column(
+            mainAxisSize: .min,
+            spacing: _spacing,
+            children: [
+              SizedBox(
+                height: rowHeight,
+                child: _OptionSelector(
+                  label: context.l10n.side,
+                  choices: SideChoice.values,
+                  selected: trainingPrefs.sideChoice,
+                  choiceLabel: (choice) => Text(
+                    choice.label(context.l10n),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onSelected: isActive ? null : prefsNotifier.setSideChoice,
+                ),
+              ),
+              SizedBox(
+                height: rowHeight,
+                child: _OptionSelector(
+                  label: context.l10n.time,
+                  choices: TimeChoice.values,
+                  selected: trainingPrefs.timeChoice,
+                  choiceLabel: (choice) => choice.label(context.l10n),
+                  onSelected: isActive ? null : prefsNotifier.setTimeChoice,
+                ),
+              ),
+              SizedBox(
+                height: rowHeight,
+                child: Row(
+                  crossAxisAlignment: .stretch,
+                  spacing: _spacing,
+                  children: [
+                    if (score != null)
+                      _Score(
+                        score: score,
+                        color: trainingState.lastGuess == Guess.incorrect
+                            ? context.lichessColors.red
+                            : context.lichessColors.green,
+                      ),
+                    Expanded(
+                      child: isActive
+                          ? FilledButton.tonal(
+                              onPressed: controller.abortTraining,
+                              child: Text(context.l10n.mobileAbortTraining),
+                            )
+                          : FilledButton(
+                              onPressed: () =>
+                                  controller.startTraining(trainingPrefs.timeChoice.duration),
+                              child: Text(context.l10n.coordinatesStartTraining),
+                            ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -270,44 +229,46 @@ class const _Score({
   }
 }
 
-class const SettingsBottomSheet() extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final trainingPrefs = ref.watch(coordinateTrainingPreferencesProvider);
+class const _OptionSelector<T extends Object>({
+  required final String label,
+  required final List<T> choices,
+  required final T selected,
+  required final Widget Function(T choice) choiceLabel,
 
-    return BottomSheetScrollableContainer(
-      padding: const EdgeInsets.all(16.0),
-      children: [
-        Filter(
-          filterName: context.l10n.side,
-          filterType: FilterType.singleChoice,
-          choices: SideChoice.values,
-          showCheckmark: false,
-          choiceSelected: (choice) => trainingPrefs.sideChoice == choice,
-          choiceLabel: (choice) => Text(choice.label(context.l10n)),
-          onSelected: (choice, selected) {
-            if (selected) {
-              ref.read(coordinateTrainingPreferencesProvider.notifier).setSideChoice(choice);
-            }
-          },
-        ),
-        const SizedBox(height: 12.0),
-        const PlatformDivider(thickness: 1, indent: 0),
-        const SizedBox(height: 12.0),
-        Filter(
-          filterName: context.l10n.time,
-          filterType: FilterType.singleChoice,
-          choices: TimeChoice.values,
-          showCheckmark: false,
-          choiceSelected: (choice) => trainingPrefs.timeChoice == choice,
-          choiceLabel: (choice) => choice.label(context.l10n),
-          onSelected: (choice, selected) {
-            if (selected) {
-              ref.read(coordinateTrainingPreferencesProvider.notifier).setTimeChoice(choice);
-            }
-          },
-        ),
-      ],
+  /// Null when the option cannot be changed.
+  required final void Function(T choice)? onSelected,
+}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: label,
+      child: SegmentedButton<T>(
+        segments: [
+          for (final choice in choices) ButtonSegment(value: choice, label: choiceLabel(choice)),
+        ],
+        selected: {selected},
+        showSelectedIcon: false,
+        expandedInsets: EdgeInsets.zero,
+        onSelectionChanged: onSelected != null ? (choices) => onSelected!(choices.first) : null,
+      ),
+    );
+  }
+}
+
+class const _Score({required final Color color, required final int score}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      constraints: const BoxConstraints(minWidth: 64.0),
+      padding: const EdgeInsets.symmetric(horizontal: 12.0),
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(shape: const StadiumBorder(), color: color),
+      child: Text(
+        score.toString(),
+        style: Styles.bold.copyWith(color: Colors.white, fontSize: 24.0),
+      ),
     );
   }
 }
@@ -335,14 +296,11 @@ class _TrainingBoardState() extends ConsumerState<_TrainingBoard> {
           children: [
             StaticShogiboard(
               width: widget.layout.boardWidth,
-              sfen: trainingPrefs.showPieces ? kInitialSfen : kEmptySfen,
+              sfen: kInitialSfen,
               squareHighlights: widget.squareHighlights.unlock,
               orientation: widget.orientation,
               settings: StaticShogiboardSettings.fromBoardSettings(
-                ref
-                    .watchBoardSettings(context)
-                    .forPlay(context)
-                    .copyWith(enableCoordinates: trainingPrefs.showCoordinates),
+                ref.watchBoardSettings(context).forPlay(context).copyWith(enableCoordinates: false),
               ),
               onTouchedSquare: (square) {
                 if (trainingState.trainingActive && trainingPrefs.mode == TrainingMode.findSquare) {
@@ -360,48 +318,4 @@ class _TrainingBoardState() extends ConsumerState<_TrainingBoard> {
       ],
     );
   }
-}
-
-Future<void> _coordinateTrainingSettingsBuilder(BuildContext context) {
-  return showAdaptiveBottomSheet<void>(
-    context: context,
-    builder: (BuildContext context) => const SettingsBottomSheet(),
-  );
-}
-
-Future<void> _showCoordinateTrainingInfo(BuildContext context) {
-  return showAdaptiveNavigationSheet<void>(
-    context: context,
-    builder: (context) => PlatformScaffold(
-      appBar: PlatformAppBar(
-        title: Text(context.l10n.aboutX(context.l10n.coordinatesCoordinateTraining)),
-      ),
-      body: ListView(
-        children: [
-          Padding(
-            padding: Styles.bodyPadding,
-            child: Text.rich(
-              TextSpan(
-                children: [
-                  TextSpan(text: '${context.l10n.coordinatesKnowingTheShogiBoard}\n'),
-                  TextSpan(text: '  • ${context.l10n.coordinatesMostShogiCourses}\n'),
-                  TextSpan(text: '  • ${context.l10n.coordinatesTalkToYourShogiFriends}\n'),
-                  TextSpan(
-                    text: '  • ${context.l10n.coordinatesYouCanAnalyseAGameMoreEffectively}\n',
-                  ),
-                  const TextSpan(text: '\n'),
-                  TextSpan(
-                    text: '${context.l10n.mobileCoordinatesFindSquare}\n',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  TextSpan(text: '${context.l10n.coordinatesASquareNameAppears}\n'),
-                  TextSpan(text: '${context.l10n.mobileCoordinatesYouHaveThirtySeconds}\n'),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    ),
-  );
 }
