@@ -25,7 +25,7 @@ class const PuzzleErrorBoardWidget({final String? errorMessage}) extends Consume
                     borderRadius: const BorderRadius.all(Radius.circular(10.0)),
                   ),
                   padding: const EdgeInsets.all(10.0),
-                  child: Text(errorMessage!),
+                  child: Text(errorMessage!, textAlign: .center),
                 )
               : null,
         ),

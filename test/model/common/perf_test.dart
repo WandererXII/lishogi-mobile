@@ -13,6 +13,5 @@ void main() {
     expect(Perf.realTime.label(ja), '将棋');
     expect(Perf.realTime.shortLabel(ja), '将棋');
     expect(Perf.chushogi.label(ja), '中将棋');
-    expect(Perf.storm.label(ja), 'Storm');
   });
 }

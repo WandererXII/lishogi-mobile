@@ -513,18 +513,12 @@ class const CompactPlayerTable({required final Widget name, final Widget? clock,
 
 class const BoardSettingsOverrides({
   final Duration? animationDuration,
-  final bool? blindfoldMode,
-  final DrawShapeOptions? drawShape,
-  final PieceOrientationBehavior? pieceOrientationBehavior,
   final PieceAssets? pieceAssets,
   final bool? enablePremoves,
 }) {
   ShogiboardSettings merge(ShogiboardSettings settings) {
     return settings.copyWith(
       animationDuration: animationDuration,
-      blindfoldMode: blindfoldMode,
-      drawShape: drawShape,
-      pieceOrientationBehavior: pieceOrientationBehavior,
       pieceAssets: pieceAssets,
       enablePremoves: enablePremoves,
     );

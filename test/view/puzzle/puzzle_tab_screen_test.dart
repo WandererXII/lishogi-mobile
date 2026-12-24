@@ -1,24 +1,22 @@
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math' show max;
 
-import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/database.dart';
+import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
+import 'package:lichess_mobile/src/view/puzzle/puzzle_settings_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_tab_screen.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
-import 'package:lichess_mobile/src/widgets/swipe_actions.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:mocktail/mocktail.dart';
-import 'package:shogiground/shogiground.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../../model/auth/fake_auth_storage.dart';
@@ -28,538 +26,218 @@ import '../../network/fake_http_client_factory.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
 
-final mockClient = MockClient((request) {
-  if (request.url.path == '/api/puzzle/daily') {
-    return mockResponse(mockDailyPuzzleResponse, 200);
-  }
-  return mockResponse('', 404);
-});
-
-class MockPuzzleBatchStorage() extends Mock implements PuzzleBatchStorage;
-
 void main() {
-  setUpAll(() {
-    registerFallbackValue(PuzzleBatch(solved: IList(const []), unsolved: IList([puzzle])));
-  });
-
-  final mockBatchStorage = MockPuzzleBatchStorage();
-
-  testWidgets('meets accessibility guidelines', (WidgetTester tester) async {
-    final SemanticsHandle handle = tester.ensureSemantics();
-
-    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-        .thenAnswer((_) async => batch);
-    when(() => mockBatchStorage.fetchAllAngles(userId: null))
-        .thenAnswer((_) async => IList(const []));
+  /// Shows the tab with [saved] puzzles in the storage, and returns the requests it makes.
+  Future<List<Uri>> openTab(
+    WidgetTester tester, {
+    Map<PuzzleThemeKey, PuzzleBatch> saved = const {},
+    bool isOnline = true,
+    AuthUser? authUser,
+    Size size = const Size(412, 915),
+  }) async {
+    final requests = <Uri>[];
+    final client = MockClient((request) {
+      if (!isOnline) throw const SocketException('No network');
+      requests.add(request.url);
+      return switch (request.url.path) {
+        '/api/puzzle/daily' => mockResponse(mockDailyPuzzleResponse, 200),
+        '/training/themes' => mockResponse(_themesResponse, 200),
+        '/training/mobile/mix' || '/training/mobile/fork' => mockResponse(_batchResponse(50), 200),
+        _ => mockResponse('', 404),
+      };
+    });
+    final db = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
+    for (final MapEntry(key: angle, value: data) in saved.entries) {
+      await db.insert('puzzle_batchs', {
+        'userId': authUser?.user.id.value ?? '**anon**',
+        'angle': angle.name,
+        'data': jsonEncode(data.toJson()),
+        'lastModified': '2021-01-01T00:00:00Z',
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
+    }
 
     final app = await makeTestProviderScopeApp(
       tester,
       home: const PuzzleTabScreen(),
+      surfaceSize: size,
+      authUser: authUser,
       overrides: {
-        puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-          (ref) => mockBatchStorage,
-        ),
-      },
-    );
-
-    await tester.pumpWidget(app);
-
-    // wait for connectivity and storage
-    await tester.pump(const Duration(milliseconds: 100));
-
-    // wait for the puzzles to load
-    await tester.pump(const Duration(milliseconds: 100));
-
-    await meetsTapTargetGuideline(tester);
-
-    await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
-
-    await expectLater(tester, meetsGuideline(textContrastGuideline));
-
-    handle.dispose();
-  });
-
-  testWidgets('shows puzzle menu', (WidgetTester tester) async {
-    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-        .thenAnswer((_) async => batch);
-    when(() => mockBatchStorage.fetchAllAngles(userId: null))
-        .thenAnswer((_) async => IList(const []));
-    final app = await makeTestProviderScopeApp(
-      tester,
-      home: const PuzzleTabScreen(),
-      overrides: {
-        puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-          (ref) => mockBatchStorage,
-        ),
-        httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-          return FakeHttpClientFactory(() => mockClient);
+        databaseProvider: databaseProvider.overrideWith((ref) {
+          ref.onDispose(db.close);
+          return db;
         }),
+        httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+          (ref) => FakeHttpClientFactory(() => client),
+        ),
+        isDeviceOnlineProvider: isDeviceOnlineProvider.overrideWithValue(isOnline),
       },
     );
-
     await tester.pumpWidget(app);
-
-    // wait for connectivity and storage
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    return requests;
+  }
 
-    expect(find.text('Puzzle themes'), findsOneWidget);
-    expect(find.text('Tsume Storm'), findsOneWidget);
-  });
+  final queue = makePuzzleBatch(unsolved: const [PuzzleId('one'), PuzzleId('two')]);
 
-  testWidgets('shows puzzle menu even if saved batches cannot be loaded', (
-    WidgetTester tester,
-  ) async {
-    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-        .thenAnswer((_) async => batch);
-    when(() => mockBatchStorage.fetchAllAngles(userId: null))
-        .thenThrow(const FormatException('cannot fetch puzzles'));
-    final app = await makeTestProviderScopeApp(
+  /// The card of a theme or of a tool, once scrolled into view.
+  Future<Finder> findCard(WidgetTester tester, String title) async {
+    final card = find.widgetWithText(InkWell, title);
+    await tester.scrollUntilVisible(card, 200);
+    await tester.pumpAndSettle();
+    return card;
+  }
+
+  bool isEnabled(WidgetTester tester, Finder card) => tester.widget<InkWell>(card).onTap != null;
+
+  for (final isOnline in [true, false]) {
+    testWidgets('meets accessibility guidelines ${isOnline ? 'online' : 'offline'}', (
       tester,
-      home: const PuzzleTabScreen(),
-      overrides: {
-        puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-          (ref) => mockBatchStorage,
-        ),
-        httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-          return FakeHttpClientFactory(() => mockClient);
-        }),
-      },
-    );
-
-    await tester.pumpWidget(app);
-
-    // wait for connectivity and storage
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-    expect(find.byType(CircularProgressIndicator), findsNothing);
-    expect(find.text('Puzzle themes'), findsOneWidget);
-    expect(find.text('Tsume Storm'), findsOneWidget);
-
-    // the user is warned once with a snackbar
-    expect(find.widgetWithText(SnackBar, 'Could not load the puzzles.'), findsOneWidget);
-  });
-
-  testWidgets('shows daily puzzle', (WidgetTester tester) async {
-    when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-        .thenAnswer((_) async => batch);
-    when(() => mockBatchStorage.fetchAllAngles(userId: null))
-        .thenAnswer((_) async => IList(const []));
-    final app = await makeTestProviderScopeApp(
-      tester,
-      home: const PuzzleTabScreen(),
-      overrides: {
-        puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-          (ref) => mockBatchStorage,
-        ),
-        httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-          return FakeHttpClientFactory(() => mockClient);
-        }),
-      },
-    );
-
-    await tester.pumpWidget(app);
-
-    // wait for connectivity and storage
-    await tester.pump(const Duration(milliseconds: 100));
-
-    // wait for the puzzles to load
-    await tester.pump(const Duration(milliseconds: 100));
-
-    expect(find.byType(DailyPuzzle), findsOneWidget);
-    expect(find.widgetWithText(DailyPuzzle, 'Puzzle of the day'), findsOneWidget);
-    expect(find.widgetWithText(DailyPuzzle, 'Played 23,890 times'), findsOneWidget);
-    expect(find.widgetWithText(DailyPuzzle, 'Sente to play'), findsOneWidget);
-  });
-
-  group('tactical training preview', () {
-    testWidgets('shows first puzzle from unsolved batch', (WidgetTester tester) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => batch);
-      when(() => mockBatchStorage.fetchAllAngles(userId: null))
-          .thenAnswer((_) async => IList(const []));
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        overrides: {
-          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-            (ref) => mockBatchStorage,
-          ),
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => mockClient);
-          }),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      // wait for connectivity and storage
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // wait for the puzzle to load
-      await tester.pump(const Duration(milliseconds: 100));
-
-      expect(find.byType(PuzzleAnglePreview), findsOneWidget);
-      expect(find.widgetWithText(PuzzleAnglePreview, 'Healthy mix'), findsOneWidget);
-      final shogiboard =
-          find
-                  .descendant(
-                    of: find.byType(PuzzleAnglePreview),
-                    matching: find.byType(StaticShogiboard),
-                  )
-                  .evaluate()
-                  .first
-                  .widget
-              as StaticShogiboard;
-
-      expect(shogiboard.sfen, puzzle.puzzle.initialSfen);
-    });
-
-    testWidgets('shows saved puzzle batches', (WidgetTester tester) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => batch);
-      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.strikingPawn))
-          .thenAnswer((_) async => batch);
-      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.fork))
-          .thenAnswer((_) async => batch);
-      when(() => mockBatchStorage.fetchAllAngles(userId: null))
-          .thenAnswer((_) async => IList(const [PuzzleThemeKey.strikingPawn, PuzzleThemeKey.fork]));
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        overrides: {
-          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-            (ref) => mockBatchStorage,
-          ),
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => mockClient);
-          }),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      // wait for connectivity and storage
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // wait for the puzzles to load
-      await tester.pump(const Duration(milliseconds: 100));
-
-      await tester.scrollUntilVisible(find.widgetWithText(PuzzleAnglePreview, 'Fork'), 200);
-      expect(find.byType(PuzzleAnglePreview), findsNWidgets(3));
-      expect(find.widgetWithText(PuzzleAnglePreview, 'Healthy mix'), findsOneWidget);
-      expect(find.widgetWithText(PuzzleAnglePreview, 'Striking pawn'), findsOneWidget);
-      expect(find.widgetWithText(PuzzleAnglePreview, 'Fork'), findsOneWidget);
-    });
-
-    testWidgets('shows the number of remaining puzzles when offline', (WidgetTester tester) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => twoPuzzlesBatch);
-      when(() => mockBatchStorage.fetchNbUnsolved(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
-      when(() => mockBatchStorage.fetchAllAngles(userId: null))
-          .thenAnswer((_) async => IList(const []));
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        overrides: {
-          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-            (ref) => mockBatchStorage,
-          ),
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => mockClient);
-          }),
-          isDeviceOnlineProvider: isDeviceOnlineProvider.overrideWithValue(false),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      // wait for connectivity and storage
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // wait for the puzzles to load
-      await tester.pump(const Duration(milliseconds: 100));
-
-      expect(find.widgetWithText(PuzzleAnglePreview, '2'), findsOneWidget);
-    });
-
-    testWidgets('the preview of a puzzle fits next to its board with large text', (
-      WidgetTester tester,
     ) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => twoPuzzlesBatch);
-      when(() => mockBatchStorage.fetchNbUnsolved(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
-      when(() => mockBatchStorage.fetchAllAngles(userId: null))
-          .thenAnswer((_) async => IList(const []));
+      final handle = tester.ensureSemantics();
+      await openTab(tester, saved: {.mix: queue}, isOnline: isOnline, authUser: fakeAuthUser);
 
-      tester.platformDispatcher.textScaleFactorTestValue = 1.4;
+      await meetsTapTargetGuideline(tester);
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      // Without a network, some cards are dimmed since they are disabled.
+      if (isOnline) await expectLater(tester, meetsGuideline(textContrastGuideline));
+      handle.dispose();
+    });
+  }
+
+  testWidgets('shows the puzzles, that of the day and the themes', (tester) async {
+    await openTab(tester);
+
+    expect(find.text('Puzzles'), findsOneWidget);
+    expect(find.text('Healthy mix'), findsOneWidget);
+    expect(find.widgetWithText(DailyPuzzleTile, 'Puzzle of the day'), findsOneWidget);
+    expect(find.text('Puzzle themes'), findsOneWidget);
+    // Only a signed in user has them.
+    expect(find.text('Puzzle dashboard'), findsNothing);
+    expect(find.text('Puzzle history'), findsNothing);
+
+    final fork = await findCard(tester, 'Fork');
+    expect(find.descendant(of: fork, matching: find.text('1,234')), findsOneWidget);
+    expect(isEnabled(tester, fork), isTrue);
+    await findCard(tester, 'Mate in 1');
+    await tester.scrollUntilVisible(find.widgetWithText(ListTile, 'Settings'), 200);
+  });
+
+  testWidgets('the puzzle of the day opens', (tester) async {
+    await openTab(tester);
+    await tester.tap(find.byType(DailyPuzzleTile));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(PuzzleScreen), findsOneWidget);
+    expect(find.text('Your turn'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('shows the progress of a signed in user', (tester) async {
+    await openTab(tester, authUser: fakeAuthUser);
+    expect(isEnabled(tester, find.widgetWithText(InkWell, 'Puzzle dashboard')), isTrue);
+    expect(isEnabled(tester, find.widgetWithText(InkWell, 'Puzzle history')), isTrue);
+  });
+
+  testWidgets('without a network, only the saved puzzles can be opened', (tester) async {
+    await openTab(
+      tester,
+      isOnline: false,
+      authUser: fakeAuthUser,
+      saved: {
+        .mix: queue,
+        .fork: makePuzzleBatch(unsolved: const [PuzzleId('a'), PuzzleId('b'), PuzzleId('c')]),
+      },
+    );
+
+    expect(find.text('Offline puzzles: 2'), findsOneWidget);
+    expect(find.text('Puzzle of the day'), findsNothing);
+    expect(isEnabled(tester, find.widgetWithText(InkWell, 'Puzzle dashboard')), isFalse);
+    expect(isEnabled(tester, find.widgetWithText(InkWell, 'Puzzle history')), isFalse);
+
+    // From the healthy mix.
+    final endgame = await findCard(tester, 'Endgame');
+    expect(isEnabled(tester, endgame), isTrue);
+    expect(find.descendant(of: endgame, matching: find.text('2')), findsOneWidget);
+    expect(isEnabled(tester, await findCard(tester, 'Pin')), isFalse);
+    final fork = await findCard(tester, 'Fork');
+    expect(find.descendant(of: fork, matching: find.text('3')), findsOneWidget);
+    await tester.tap(fork);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(PuzzleScreen), findsOneWidget);
+    expect(find.text('Your turn'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+  });
+
+  testWidgets('says how to get puzzles when there is none and no network', (tester) async {
+    await openTab(tester, isOnline: false);
+
+    final card = find.widgetWithText(InkWell, 'Healthy mix');
+    expect(isEnabled(tester, card), isFalse);
+    expect(
+      find.descendant(of: card, matching: find.text('No more puzzles. Go online to get more.')),
+      findsOneWidget,
+    );
+    expect(find.byType(SnackBar), findsNothing);
+    expect(isEnabled(tester, await findCard(tester, 'Fork')), isFalse);
+  });
+
+  testWidgets('a theme only downloads its puzzles once opened', (tester) async {
+    // Each saved theme used to ask for its puzzles as soon as it was shown, and the server answered
+    // 429.
+    final requests = await openTab(
+      tester,
+      authUser: fakeAuthUser,
+      saved: {
+        .mix: queue,
+        .fork: makePuzzleBatch(unsolved: const []),
+        .pin: makePuzzleBatch(unsolved: const [PuzzleId('pin')]),
+      },
+    );
+    Iterable<String> batchPaths() =>
+        requests.map((uri) => uri.path).where((path) => path.startsWith('/training/mobile/'));
+
+    final fork = await findCard(tester, 'Fork');
+    expect(batchPaths(), isEmpty);
+
+    await tester.tap(fork);
+    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    expect(find.byType(PuzzleScreen), findsOneWidget);
+    expect(batchPaths().where((path) => path.endsWith('/fork')), hasLength(1));
+  });
+
+  for (final (name, size, textScale) in [
+    ('a small phone with large text', const Size(360, 640), 1.3),
+    ('a phone with very large text', const Size(412, 915), 2.0),
+    ('a phone in landscape', const Size(800, 360), 1.0),
+    ('a tablet', const Size(800, 1280), 1.0),
+    ('a tablet in landscape', const Size(1280, 800), 1.3),
+  ]) {
+    testWidgets('fits on $name', (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = textScale;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await openTab(tester, authUser: fakeAuthUser, size: size);
+      expect(tester.takeException(), isNull);
 
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        surfaceSize: const Size(360, 780),
-        overrides: {
-          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-            (ref) => mockBatchStorage,
-          ),
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => mockClient);
-          }),
-          isDeviceOnlineProvider: isDeviceOnlineProvider.overrideWithValue(false),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      // wait for connectivity and storage
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // wait for the puzzles to load
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // an overflow would fail the test
-      expect(find.widgetWithText(PuzzleAnglePreview, '2'), findsOneWidget);
-    });
-
-    testWidgets('does not show the number of remaining puzzles when online', (
-      WidgetTester tester,
-    ) async {
-      when(() => mockBatchStorage.fetch(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => twoPuzzlesBatch);
-      when(() => mockBatchStorage.fetchNbUnsolved(userId: null, angle: PuzzleThemeKey.mix))
-          .thenAnswer((_) async => twoPuzzlesBatch.unsolved.length);
-      when(() => mockBatchStorage.fetchAllAngles(userId: null))
-          .thenAnswer((_) async => IList(const []));
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        overrides: {
-          puzzleBatchStorageProvider: puzzleBatchStorageProvider.overrideWith(
-            (ref) => mockBatchStorage,
-          ),
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => mockClient);
-          }),
-          isDeviceOnlineProvider: isDeviceOnlineProvider.overrideWithValue(true),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      // wait for connectivity and storage
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // wait for the puzzles to load
-      await tester.pump(const Duration(milliseconds: 100));
-
-      expect(find.byType(PuzzleAnglePreview), findsOneWidget);
-      expect(find.widgetWithText(PuzzleAnglePreview, '2'), findsNothing);
-    });
-
-    testWidgets('delete a saved puzzle batch', (WidgetTester tester) async {
-      final testDb = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
-
-      for (final (angle, timestamp) in [
-        (PuzzleThemeKey.mix, '2021-01-01T00:00:00Z'),
-        (PuzzleThemeKey.strikingPawn, '2021-01-01T00:00:00Z'),
-        (PuzzleThemeKey.fork, '2021-01-02T00:00:00Z'),
-      ]) {
-        await testDb.insert('puzzle_batchs', {
-          'userId': '**anon**',
-          'angle': angle.name,
-          'data': jsonEncode(onePuzzleBatch.toJson()),
-          'lastModified': timestamp,
-        }, conflictAlgorithm: ConflictAlgorithm.replace);
-      }
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => mockClient);
-          }),
-          databaseProvider: databaseProvider.overrideWith((ref) {
-            ref.onDispose(testDb.close);
-            return testDb;
-          }),
-        },
-      );
-
-      await tester.pumpWidget(app);
-
-      // wait for connectivity and storage
-      await tester.pump(const Duration(milliseconds: 100));
-
-      // wait for the puzzles to load
-      await tester.pump(const Duration(milliseconds: 100));
-
+      // Every card is built on the way, and an overflow is an exception.
       await tester.scrollUntilVisible(
-        find.widgetWithText(PuzzleAnglePreview, 'Striking pawn'),
+        find.widgetWithText(ListTile, 'Settings'),
         200,
+        maxScrolls: 100,
       );
-
-      expect(find.byType(PuzzleAnglePreview), findsNWidgets(3));
-
-      await tester.drag(
-        find.descendant(
-          of: find.widgetWithText(PuzzleAnglePreview, 'Fork'),
-          matching: find.byType(SwipeActions),
-        ),
-        const Offset(-150, 0),
-      );
-      await tester.pumpAndSettle();
-
-      expect(find.text('Delete'), findsOneWidget);
-
-      await tester.tap(find.text('Delete'));
-
-      await tester.pumpAndSettle();
-
-      expect(find.widgetWithText(PuzzleAnglePreview, 'Fork'), findsNothing);
-    }, variant: kPlatformVariant);
-
-    testWidgets('listing angles does not download puzzles', (WidgetTester tester) async {
-      // Regression test: the previews used to read [nextPuzzleProvider], which refills the offline
-      // queue as a side effect of reading it. Every saved angle whose queue was short then fired
-      // its own batch request as soon as its tile was built, so opening the tab burst one request
-      // per angle and the server answered 429.
-      int nbBatchReq = 0;
-      final client = MockClient((request) {
-        if (request.url.path == '/api/puzzle/daily') {
-          return mockResponse(mockDailyPuzzleResponse, 200);
-        }
-        if (request.url.path.startsWith('/training/mobile/')) {
-          nbBatchReq++;
-          return mockResponse(_batchResponse(50, () => nbBatchReq), 200);
-        }
-        return mockResponse('', 404);
-      });
-
-      final testDb = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
-      // every queue holds a single puzzle, far below the target length: the old preview would have
-      // synced all three
-      for (final angle in const <PuzzleThemeKey>[
-        PuzzleThemeKey.mix,
-        PuzzleThemeKey.strikingPawn,
-        PuzzleThemeKey.fork,
-      ]) {
-        await testDb.insert('puzzle_batchs', {
-          'userId': fakeAuthUser.user.id.value,
-          'angle': angle.name,
-          'data': jsonEncode(batch.toJson()),
-          'lastModified': '2021-01-01T00:00:00Z',
-        }, conflictAlgorithm: ConflictAlgorithm.replace);
-      }
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        overrides: {
-          databaseProvider: databaseProvider.overrideWith((ref) {
-            ref.onDispose(testDb.close);
-            return testDb;
-          }),
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => client);
-          }),
-        },
-        authUser: fakeAuthUser,
-      );
-
-      await tester.pumpWidget(app);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-      await tester.scrollUntilVisible(find.widgetWithText(PuzzleAnglePreview, 'Fork'), 200);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-      // all three previews show their locally stored puzzle...
-      expect(find.byType(PuzzleAnglePreview), findsNWidgets(3));
-      // ...and nothing was downloaded to display them
-      expect(nbBatchReq, isZero);
+      expect(tester.takeException(), isNull);
+      // On a wide screen, the content stays in the middle.
+      final settings = tester.getRect(find.widgetWithText(ListTile, 'Settings'));
+      expect(settings.width, lessThanOrEqualTo(960.0));
+      expect(settings.center.dx, moreOrLessEquals(size.width / 2, epsilon: 1.0));
     });
-
-    testWidgets('an angle with an empty queue only downloads once opened', (
-      WidgetTester tester,
-    ) async {
-      int nbBatchReq = 0;
-      final client = MockClient((request) {
-        if (request.url.path == '/api/puzzle/daily') {
-          return mockResponse(mockDailyPuzzleResponse, 200);
-        }
-        if (request.url.path == '/training/mobile/strikingPawn') {
-          nbBatchReq++;
-          return mockResponse(_batchResponse(50, () => nbBatchReq), 200);
-        }
-        // the rating probe made on puzzle controller build asks for nb=0
-        if (request.url.path == '/training/mobile/mix') {
-          return mockResponse('{"puzzles":[]}', 200);
-        }
-        return mockResponse('', 404);
-      });
-
-      final testDb = await openAppDatabase(databaseFactoryFfiNoIsolate, inMemoryDatabasePath);
-      for (final (angle, data) in [
-        // mix keeps a puzzle, so its preview needs no fetch of its own
-        (PuzzleThemeKey.mix, batch),
-        (
-          PuzzleThemeKey.strikingPawn,
-          const PuzzleBatch(solved: IListConst([]), unsolved: IListConst([])),
-        ),
-      ]) {
-        await testDb.insert('puzzle_batchs', {
-          'userId': fakeAuthUser.user.id.value,
-          'angle': angle.name,
-          'data': jsonEncode(data.toJson()),
-          'lastModified': '2021-01-01T00:00:00Z',
-        }, conflictAlgorithm: ConflictAlgorithm.replace);
-      }
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const PuzzleTabScreen(),
-        overrides: {
-          databaseProvider: databaseProvider.overrideWith((ref) {
-            ref.onDispose(testDb.close);
-            return testDb;
-          }),
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
-            return FakeHttpClientFactory(() => client);
-          }),
-        },
-        authUser: fakeAuthUser,
-      );
-
-      await tester.pumpWidget(app);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-      final preview = find.widgetWithText(PuzzleAnglePreview, 'Striking pawn');
-      await tester.scrollUntilVisible(preview, 200);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-      // an empty queue is a tappable invitation to fetch, not a dead end
-      expect(find.widgetWithText(PuzzleAnglePreview, 'Tap to fetch new puzzles.'), findsOneWidget);
-      expect(nbBatchReq, isZero);
-
-      await tester.tap(preview);
-      await tester.pumpAndSettle(const Duration(milliseconds: 100));
-
-      expect(find.byType(PuzzleScreen), findsOneWidget);
-      expect(nbBatchReq, equals(1), reason: 'the puzzle screen is what refills the queue');
-    });
-  });
+  }
 
   testWidgets('changing the offline puzzles setting does not start a concurrent queue sync', (
     WidgetTester tester,
   ) async {
     // Regression test: the puzzle tab stays mounted under the pushed
-    // [PuzzleScreen] and keeps watching [nextPuzzleProvider]. If that provider
+    // [PuzzleSettingsScreen] and keeps watching [nextPuzzleProvider]. If that provider
     // watched the offline queue length, changing the setting would rebuild it
     // and run a queue sync — a writer that saves a batch built from a snapshot
     // taken before its own request, without merging — at the very moment
@@ -590,7 +268,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 20));
         inFlight--;
         // the server caps each batch at 50 puzzles, whatever `nb` asks for
-        return await mockResponse(_batchResponse(50, () => nextPuzzleNumber++), 200);
+        return await mockResponse(_batchResponse(50, nextPuzzleNumber += 50), 200);
       }
       return await mockResponse('', 404);
     });
@@ -628,18 +306,10 @@ void main() {
 
     expect(await queueLength(), equals(50));
 
-    // open the puzzle screen from the tab: the tab screen stays mounted below it
-    await tester.ensureVisible(find.widgetWithText(PuzzleAnglePreview, 'Healthy mix'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(PuzzleAnglePreview, 'Healthy mix'));
+    await tester.scrollUntilVisible(find.widgetWithText(ListTile, 'Settings'), 300);
+    await tester.tap(find.widgetWithText(ListTile, 'Settings'));
     await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    expect(find.byType(PuzzleScreen), findsOneWidget);
-
-    // open the puzzle settings and raise the offline puzzles count
-    await tester.tap(
-      find.descendant(of: find.byType(PuzzleScreen), matching: find.byIcon(Icons.settings)),
-    );
-    await tester.pumpAndSettle();
+    expect(find.byType(PuzzleSettingsScreen), findsOneWidget);
     await tester.tap(find.widgetWithText(SettingsListTile, 'Offline puzzles'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('200').last);
@@ -657,17 +327,15 @@ void main() {
   });
 }
 
-/// Builds a batch response of [count] puzzles with distinct ids.
-String _batchResponse(int count, int Function() nextPuzzleNumber) => makePuzzleBatchJson([
-  for (int i = 0; i < count; i++) makePuzzle(PuzzleId('p${nextPuzzleNumber()}')),
-]);
+/// A batch of [count] puzzles with ids of their own, numbered from [first].
+String _batchResponse(int count, [int first = 0]) =>
+    makePuzzleBatchJson([for (var i = first; i < first + count; i++) makePuzzle(PuzzleId('p$i'))]);
 
-final twoPuzzlesBatch = PuzzleBatch(solved: IList(const []), unsolved: IList([puzzle, puzzle2]));
-
-final onePuzzleBatch = PuzzleBatch(
-  solved: IList(const [
-    PuzzleSolution(id: PuzzleId('pId'), win: true, rated: true),
-    PuzzleSolution(id: PuzzleId('pId2'), win: false, rated: true),
-  ]),
-  unsolved: IList([makePuzzle(const PuzzleId('pId3'))]),
-);
+/// The response of `/training/themes`.
+final _themesResponse = jsonEncode({
+  'themes': {
+    'Motifs': [
+      {'key': 'fork', 'name': 'Fork', 'desc': 'A move that attacks two pieces.', 'count': 1234},
+    ],
+  },
+});

@@ -16,14 +16,12 @@ enum Perf(final String title, final String shortTitle) {
   kyotoshogi('Kyotoshogi', 'Kyoto'),
   checkshogi('Checkshogi', 'Check'),
   dobutsu('Dobutsu', 'Dobutsu'),
-  puzzle('Puzzle', 'Puzzle'),
-  storm('Storm', 'Storm');
+  puzzle('Puzzle', 'Puzzle');
 
   String label(AppLocalizations l10n) => switch (this) {
     .realTime => l10n.shogi,
     .correspondence => l10n.correspondence,
     .puzzle => l10n.puzzles,
-    .storm => title,
     _ => variant.label(l10n),
   };
 
@@ -53,7 +51,7 @@ enum Perf(final String title, final String shortTitle) {
     .kyotoshogi => .kyotoshogi,
     .checkshogi => .checkshogi,
     .dobutsu => .dobutsu,
-    .realTime || .correspondence || .puzzle || .storm => .standard,
+    .realTime || .correspondence || .puzzle => .standard,
   };
 
   static final IMap<String, Perf> nameMap = IMap(Perf.values.asNameMap());

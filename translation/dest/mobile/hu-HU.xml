@@ -5,9 +5,7 @@
   <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">Ezek a beállítások a Lishogi-profilodhoz tartoznak, és minden eszközön érvényesek.</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Összes játszma</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Biztos vagy benne?</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Vakjátszma mód</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Kiemelés a táblán (utolsó lépés és sakk)</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Színek visszaállítása az alapértékre</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Lépések kiszámítása...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Játék közben a tábla melletti menüvel kikapcsolható</string>
   <string name="cancelRematchOffer" comment="Button of a finished game.">Visszavágó lemondása</string>
@@ -30,7 +28,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Számítógépes elemzés letiltva</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Találd meg a mezőt</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Nevezd meg a mezőt</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">30 másodperced van helyesen megnevezni annyi mezőt amennyit csak tudsz!</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Másold vágólapra</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Mentett lépés törlése</string>
   <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Levelező mérkőzés</string>
@@ -85,10 +82,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Oldj meg néhány feladványt a statisztika megjelenítéséhez!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Feladvány</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Befejezed ezt a menetet?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Nincs megjeleníthető elem, változtasd meg a szűrőket!</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Nincs mit mutatni. Játssz \"Tsume Storm\"-ot!</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Oldd meg a lehető legtöbb feladványt 3 perc alatt!</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Tetszett</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Gyors játszma</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Legutóbbi játszmák</string>
@@ -113,8 +106,6 @@
   <string name="settingsPickAnImageSwipeToDisplay" comment="Displayed in theme background choice screen, when viewing colors presets to display other colors backgrounds.">Húzd oldalra több háttér megjelenítéséhez</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Koppintás vagy húzás</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Koppintás két mezőre</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Alakzatok rajzolása</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Alakzatok rajzolása két ujjal: egyik ujjadat tartsd egy üres mezőn, a másikkal érintéssel kört, húzással nyilat rajzolhatsz a sakktáblára.</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Rezgés érintésre</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Az eszköz rezgést ad figurák mozgatásakor és ütésekor.</string>
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Játszma URL megosztása</string>
@@ -125,8 +116,6 @@
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Hiba történt.</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Kezdésig még</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Ne mutasd a fenyegetéseket</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Ebben a hónapban</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Ezen a héten</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Gratulálok! A fejezet végére értél.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Rendszerszínek</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Visszalépés</string>
@@ -189,5 +178,4 @@
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">A %s variáns nem támogatott ebben a verzióban.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Játék megtekintése</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Várakozás az ellenfél csatlakozására...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Néznivaló</string>
 </resources>

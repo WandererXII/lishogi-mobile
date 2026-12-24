@@ -15,9 +15,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileAbout => 'Om';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Konto';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileBackgroundImage => 'Bakgrunnsbilde';
 
   @override
-  String get mobileBlindfold => 'Blindfold';
-
-  @override
   String get mobileBoardHighlights => 'Feltmarkering (siste trekk og sjakk)';
 
   @override
   String get mobileBoardPositionLandscape => 'Brettplassering i liggende modus';
-
-  @override
-  String get mobileBoardReset => 'Tilbake til standardfarger';
 
   @override
   String get mobileBoardSettings => 'Brettinnstillinger';
@@ -158,18 +149,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileCollapseVariations => 'Skjul varianter';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Datamaskinanalyse deaktivert';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Angi feltnavn';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Du har 30 sekunder på deg til å kartlegge så mange felt som mulig!';
 
   @override
   String get mobileCopied => 'Kopiert.';
@@ -215,9 +191,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileDangerZone => 'Fareområde';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'Jeg forstår at slettede kontoer ikke kan gjenopprettes';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Slett kontoen din';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Kompakt';
@@ -268,9 +233,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileEnable => 'Aktiver';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Engine settings';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileFeedbackButton => 'Tilbakemeldinger';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filtre';
 
   @override
   String get mobileFlipClock => 'Snu klokken';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Snu brikker og motstanderinformasjon etter hvert trekk';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Bad puzzle!';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Nothing to show, go play some puzzles first!';
 
   @override
   String get mobilePuzzlesTab => 'Nøtter';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Vil du avslutte denne runden?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Ingenting her, endre filteret';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Ingenting her. Spill noen runder med Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Solve as many puzzles as possible in 3 minutes.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Great puzzle!';
@@ -522,9 +460,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Gi opp partiet';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Fortsett';
@@ -566,12 +501,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Kvadrat';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Farge på tegnede former';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Denne fargen brukes på former du tegner for hånd med to fingre.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Hjem-widgeter';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Innstillingene dine er lagret på Lishogi-kontoen. De synkroniseres på tvers av alle enhetene dine.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Formtegning';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Tegn med to fingre: hold én finger på et tomt felt og dra en annen finger for å tegne en form.';
 
   @override
   String get mobileSettingsShowBorder => 'Vis kantlinje';
@@ -656,9 +579,6 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileShowPassword => 'Vis passord';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Vis resultat';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Slutt å vise trusler';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Denne måneden';
-
-  @override
-  String get mobileStormThisWeek => 'Denne uken';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Venter på motstanderen ...';
-
-  @override
-  String get mobileWatchTab => 'Se';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Det er trist at du forlater oss.';

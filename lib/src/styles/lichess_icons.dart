@@ -21,7 +21,6 @@ abstract final class LichessIcons {
   static const pencil = IconData(0xf141, fontFamily: _fontFamily);
   static const puzzle = IconData(0xf148, fontFamily: _fontFamily);
   static const standard = IconData(0xf153, fontFamily: _fontFamily);
-  static const storm = IconData(0xf156, fontFamily: _fontFamily);
   static const streak = IconData(0xf157, fontFamily: _fontFamily);
   static const study = IconData(0xf158, fontFamily: _fontFamily);
   static const surrender = IconData(0xf159, fontFamily: _fontFamily);

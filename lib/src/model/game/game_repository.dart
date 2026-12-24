@@ -92,7 +92,6 @@ class const GameRepository(
     bool withMoves = false,
   }) {
     assert(!filter.perfs.contains(Perf.puzzle));
-    assert(!filter.perfs.contains(Perf.storm));
     return aggregator
         .readNdJsonList(
           Uri(

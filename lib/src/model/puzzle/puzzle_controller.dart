@@ -11,10 +11,8 @@ import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/usi.dart';
 import 'package:lichess_mobile/src/model/common/usi_line.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_queue_filler.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_session.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
@@ -69,6 +67,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
   Future<void> _updateUserRating() async {
     try {
       final data = await _repository.selectBatch(nb: 0);
+      if (!ref.mounted) return;
       final userRating = data.userRating;
       if (userRating != null) {
         state = state.copyWith(userRating: userRating);
@@ -89,6 +88,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
     final hasInitialMove = !initialPath.isEmpty;
 
     _firstMoveTimer?.cancel();
+    _viewSolutionTimer?.cancel();
     if (hasInitialMove) {
       // play first move after 1 second
       _firstMoveTimer = Timer(const Duration(seconds: 1), () {
@@ -108,13 +108,15 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       pov: _gameTree.nodeAt(initialPath).position.turn,
       hintShown: false,
       resultSent: false,
-      isChangingDifficulty: false,
       shouldBlinkNextArrow: false,
     );
   }
 
   Future<void> onUserMove(MoveOrDrop move) async {
     _addMove(move);
+    // Another puzzle can be loaded during the delays below.
+    final tree = _gameTree;
+    bool isGone() => !ref.mounted || !identical(tree, _gameTree);
 
     if (state.mode == PuzzleMode.play) {
       state = state.copyWith(hint: null);
@@ -136,7 +138,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
         else if (nextUsi != null) {
           final correctPath = state.currentPath;
           await Future<void>.delayed(const Duration(milliseconds: 500));
-          if (!ref.mounted) return;
+          if (isGone()) return;
           final (nextPath, _) = _gameTree.addMoveAt(correctPath, MoveOrDrop.parse(nextUsi)!);
           if (nextPath != null) {
             _setPath(nextPath, isNavigating: true);
@@ -151,7 +153,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
         _onFailOrWin(PuzzleResult.lose);
         final wrongPath = state.currentPath;
         await Future<void>.delayed(const Duration(milliseconds: 500));
-        if (!ref.mounted) return;
+        if (isGone()) return;
         _gameTree.deleteAt(wrongPath);
         state = state.copyWith(failedPath: null);
         _setPath(wrongPath.penultimate);
@@ -190,8 +192,9 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
   }
 
   void toggleHint() {
-    if (state.hint == null && state._nextSolutionMove != null) {
-      state = state.copyWith(hintShown: true, hint: state._nextSolutionMove);
+    final move = state._nextSolutionMove;
+    if (state.hint == null && move != null) {
+      state = state.copyWith(hintShown: true, hint: move);
     } else {
       state = state.copyWith(hint: null);
     }
@@ -211,40 +214,29 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
     }
   }
 
-  Future<PuzzleContext?> changeDifficulty(PuzzleDifficulty difficulty) async {
-    state = state.copyWith(isChangingDifficulty: true);
-
-    await ref.read(puzzlePreferencesProvider.notifier).setDifficulty(difficulty);
-
-    final nextPuzzleFuture = (await _service).resetBatch(
-      userId: initialContext.userId,
-      angle: initialContext.angle,
-    );
-
-    state = state.copyWith(isChangingDifficulty: false);
-
-    // Wait for the reset to land before topping the queue back up: [resetBatch]
-    // saves a batch built from a snapshot taken before its own request, without
-    // merging, so a fill running concurrently would see its writes overwritten,
-    // and its "the queue did not grow" check would then stop it early, below
-    // the configured count.
-    final nextPuzzle = await nextPuzzleFuture;
-
-    // Difficulty invalidates the queue, so resetBatch only refetched one batch. Top the queue back up to the configured
-    // count in the background, matching the settings-change behaviour.
-    if (ref.mounted) {
-      unawaited(
-        ref
-            .read(puzzleQueueFillerProvider.notifier)
-            .fill(userId: initialContext.userId, angle: initialContext.angle),
-      );
-    }
-
-    return nextPuzzle;
+  /// Looks for another puzzle, when there was none left at the end of this one, and says whether
+  /// there is one.
+  Future<bool> loadNextPuzzle() async {
+    final tree = _gameTree;
+    final next = await _nextPuzzle();
+    if (next == null) return false;
+    // Not when another puzzle was loaded in the meantime.
+    if (ref.mounted && identical(tree, _gameTree)) onLoadPuzzle(next);
+    return true;
   }
 
   void onLoadPuzzle(PuzzleContext nextContext) {
     state = _loadNewContext(nextContext);
+  }
+
+  Future<PuzzleContext?> _nextPuzzle() async {
+    try {
+      final service = await _service;
+      return await service.nextPuzzle(userId: initialContext.userId, angle: initialContext.angle);
+    } catch (e, st) {
+      _logger.severe('Could not load the next puzzle:', e, st);
+      return null;
+    }
   }
 
   Future<PuzzleContext?> _nextReplayPuzzle() async {
@@ -281,58 +273,59 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
     if (state.resultSent) return;
 
     state = state.copyWith(result: result, resultSent: true);
+    final puzzle = state.puzzle;
+    final solution = PuzzleSolution(
+      id: puzzle.puzzle.id,
+      win: result == PuzzleResult.win,
+      rated:
+          initialContext.userId != null &&
+          !state.hintShown &&
+          ref.read(puzzlePreferencesProvider).rated,
+    );
 
     ref
         .read(
           puzzleSessionProvider((userId: initialContext.userId, angle: initialContext.angle))
               .notifier,
         )
-        .addAttempt(state.puzzle.puzzle.id, win: result == PuzzleResult.win);
+        .addAttempt(puzzle.puzzle.id, win: result == PuzzleResult.win);
 
     // The server has no result of such a puzzle, so it takes no vote either.
     final isCasual =
-        initialContext.casual == true && state.puzzle.puzzle.id == initialContext.puzzle.puzzle.id;
-    final PuzzleContext? next;
-    if (initialContext.replayRemaining != null) {
-      final service = await _service;
-      await service.solve(
-        userId: initialContext.userId,
-        angle: initialContext.angle,
-        puzzle: state.puzzle,
-        solution: PuzzleSolution(
-          id: state.puzzle.puzzle.id,
-          win: state.result == PuzzleResult.win,
-          rated:
-              initialContext.userId != null &&
-              !state.hintShown &&
-              ref.read(puzzlePreferencesProvider).rated,
-        ),
-      );
-      next = await _nextReplayPuzzle();
+        initialContext.casual == true && puzzle.puzzle.id == initialContext.puzzle.puzzle.id;
+    final isReplay = initialContext.replayRemaining != null;
+    PuzzleContext? next;
+    if (isCasual && !isReplay) {
+      next = await _nextPuzzle();
     } else {
-      final service = await _service;
-      next = isCasual
-          ? await service.nextPuzzle(userId: initialContext.userId, angle: initialContext.angle)
-          : await service.solve(
-              userId: initialContext.userId,
-              angle: initialContext.angle,
-              puzzle: state.puzzle,
-              solution: PuzzleSolution(
-                id: state.puzzle.puzzle.id,
-                win: state.result == PuzzleResult.win,
-                rated:
-                    initialContext.userId != null &&
-                    !state.hintShown &&
-                    ref.read(puzzlePreferencesProvider).rated,
-              ),
-            );
+      try {
+        final service = await _service;
+        next = await service.solve(
+          userId: initialContext.userId,
+          angle: initialContext.angle,
+          puzzle: puzzle,
+          solution: solution,
+        );
+      } catch (e, st) {
+        // The network can't be the cause: the service copes with it.
+        _logger.severe('Could not save the result of a puzzle:', e, st);
+      }
+      if (isReplay) next = await _nextReplayPuzzle();
     }
-
-    ref.invalidate(puzzleRecentActivityProvider);
 
     if (!ref.mounted) return;
 
-    state = state.copyWith(nextContext: next, canVote: initialContext.userId != null && !isCasual);
+    ref.invalidate(puzzleRecentActivityProvider);
+
+    // The user can already be on another puzzle, picked in those of the session.
+    final isCurrent = state.puzzle.puzzle.id == puzzle.puzzle.id;
+    if (isCurrent) {
+      state = state.copyWith(
+        nextContext: next,
+        isQueueEmpty: next == null && !isReplay,
+        canVote: initialContext.userId != null && !isCasual,
+      );
+    }
 
     final rounds = next?.rounds;
     if (rounds != null) {
@@ -344,7 +337,8 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
           .setRatingDiffs(rounds);
     }
 
-    if (next != null &&
+    if (isCurrent &&
+        next != null &&
         result == PuzzleResult.win &&
         ref.read(puzzlePreferencesProvider).autoNext) {
       onLoadPuzzle(next);
@@ -365,6 +359,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       root: _gameTree.view,
       node: newNode,
       lastMove: playedMove?.move,
+      hint: null,
       shouldBlinkNextArrow: false,
     );
   }
@@ -429,9 +424,11 @@ sealed class const PuzzleState._() with _$PuzzleState {
     /// The move to play, to show which piece it moves or drops.
     MoveOrDrop? hint,
     required bool resultSent,
-    required bool isChangingDifficulty,
     required bool shouldBlinkNextArrow,
     PuzzleContext? nextContext,
+
+    /// Whether there is no other puzzle to play, until the app is online again.
+    @Default(false) bool isQueueEmpty,
 
     /// Whether the user can say if they liked the puzzle.
     @Default(false) bool canVote,
@@ -458,7 +455,9 @@ sealed class const PuzzleState._() with _$PuzzleState {
 
   bool get canGoBack => currentPath.size > initialPath.penultimate.size;
 
+  /// The move to find, null when it is not the turn of the user.
   MoveOrDrop? get _nextSolutionMove {
+    if (currentPath == failedPath || currentPosition.turn != pov) return null;
     final usi = puzzle.puzzle.solution.getOrNull(currentPath.size - initialPath.size);
     return usi == null ? null : MoveOrDrop.parse(usi);
   }

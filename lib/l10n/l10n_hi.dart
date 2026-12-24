@@ -15,9 +15,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileAbout => 'के बारे में';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'खाता';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileBackgroundImage => 'Background image';
 
   @override
-  String get mobileBlindfold => 'Blindfold';
-
-  @override
   String get mobileBoardHighlights => 'बोर्ड का हाइलाइट (आख़िरी चाल और शह)';
 
   @override
   String get mobileBoardPositionLandscape => 'Board position in landscape mode';
-
-  @override
-  String get mobileBoardReset => 'Reset colours to default';
 
   @override
   String get mobileBoardSettings => 'बोर्ड सेटिंग्स';
@@ -158,18 +149,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileCollapseVariations => 'वैकल्पिक चालक्रम समेटें';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'कंप्यूटर विश्लेषण निष्क्रिय है';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'नाम वर्ग';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'आपके पास यथासंभव अधिक से अधिक वर्गों को सही ढंग से मैप करने के लिए 30 सेकंड का समय है!';
 
   @override
   String get mobileCopied => 'Copied.';
@@ -215,9 +191,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileDangerZone => 'Danger zone';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Delete your account';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Compact';
@@ -268,9 +233,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileEnable => 'सक्षम करें';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Engine settings';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileFeedbackButton => 'फीडबैक';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filters';
 
   @override
   String get mobileFlipClock => 'घड़ी को पलट दें';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Flip pieces and opponent info after move';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobilePuzzleDownVote => 'पहेली को डाउनवोट करिये';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Nothing to show, go play some puzzles first!';
 
   @override
   String get mobilePuzzlesTab => 'पहेलियाँ';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'क्या आप इस रन को खत्म करना चाहते है?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'दिखाने के लिए कुछ नहीं है, कृपया फिल्टर बदलें';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'दिखाने के लिए कुछ नहीं है। पजल स्टॉर्म के कुछ रन खेलें।';
-
-  @override
-  String get mobilePuzzleStormSubtitle => '3 मिनट में ज्यादा से ज्यादा पजल सॉल्व करें।';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'पहेली को उपवोट करिये';
@@ -522,9 +460,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'हार मान ले';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'फिर से शुरू करें';
@@ -566,12 +501,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'वर्ग';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'होम विजेट';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'आकृति चित्रण';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'दो अंगुलियों का उपयोग करके आकृतियाँ बनाएँ: एक उंगली को खाली वर्ग पर रखें और दूसरी उंगली को आकृति बनाने के लिए खींचें।';
 
   @override
   String get mobileSettingsShowBorder => 'सीमा दिखाएं';
@@ -656,9 +579,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileShowPassword => 'Show password';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'रिजल्ट दिखाएं';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Stop showing threat';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'इस महीने';
-
-  @override
-  String get mobileStormThisWeek => 'इस सप्ताह';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'ऑप्पोनेंट का इंतजार कर रहे है...';
-
-  @override
-  String get mobileWatchTab => 'टीवी';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

@@ -24,14 +24,6 @@ part 'puzzle_service.freezed.dart';
 /// larger backlog of offline solves is sent over several syncs.
 const kMaxSolvedPerBatch = 30;
 
-/// A provider for [PuzzleService].
-final puzzleServiceProvider = FutureProvider<PuzzleService>((Ref ref) {
-  final nbOfflinePuzzles = ref.watch(
-    puzzlePreferencesProvider.select((prefs) => prefs.nbOfflinePuzzles),
-  );
-  return ref.read(puzzleServiceFactoryProvider)(queueLength: nbOfflinePuzzles);
-}, name: 'PuzzleServiceProvider');
-
 /// A provider for [PuzzleServiceFactory].
 final puzzleServiceFactoryProvider = Provider<PuzzleServiceFactory>((Ref ref) {
   return PuzzleServiceFactory(ref);
@@ -79,12 +71,22 @@ class PuzzleService(
 
   /// Loads the next puzzle from database and the rating of the user if available.
   ///
-  /// Will sync with server if necessary.
+  /// Will sync with server if necessary. When there is no puzzle for a theme, for example without a
+  /// network, those of the healthy mix that have the theme are played.
   /// This future should never fail on network errors.
   Future<PuzzleContext?> nextPuzzle({
     required UserId? userId,
     PuzzleThemeKey angle = PuzzleThemeKey.mix,
-  }) {
+  }) async {
+    final next = await _nextOfQueue(userId, angle);
+    if (next != null || angle == PuzzleThemeKey.mix) return next;
+
+    final mix = await batchStorage.fetch(userId: userId);
+    final puzzle = mix?.unsolved.where((p) => p.puzzle.themes.contains(angle.name)).firstOrNull;
+    return puzzle != null ? PuzzleContext(puzzle: puzzle, angle: angle, userId: userId) : null;
+  }
+
+  Future<PuzzleContext?> _nextOfQueue(UserId? userId, PuzzleThemeKey angle) {
     return Result.release(
       _syncAndLoadData(userId, angle).map(
         (data) => data.$1 != null && data.$1!.unsolved.isNotEmpty
@@ -112,10 +114,17 @@ class PuzzleService(
   }) async {
     puzzleStorage.save(puzzle: puzzle);
     const emptyBatch = PuzzleBatch(solved: IListConst([]), unsolved: IListConst([]));
-    final data = await batchStorage.fetch(userId: userId, angle: angle) ?? emptyBatch;
+    bool isIn(PuzzleBatch? batch) => batch?.unsolved.any((e) => e.puzzle.id == solution.id) == true;
+    final ofAngle = await batchStorage.fetch(userId: userId, angle: angle);
+    final mix = angle != PuzzleThemeKey.mix && !isIn(ofAngle)
+        ? await batchStorage.fetch(userId: userId)
+        : null;
+    // The puzzle of a theme may come from the healthy mix, see [nextPuzzle].
+    final isFromMix = isIn(mix);
+    final data = (isFromMix ? mix : ofAngle) ?? emptyBatch;
     await batchStorage.save(
       userId: userId,
-      angle: angle,
+      angle: isFromMix ? PuzzleThemeKey.mix : angle,
       data: PuzzleBatch(
         solved: IList([...data.solved, solution]),
         unsolved: data.unsolved.removeWhere((e) => e.puzzle.id == solution.id),
@@ -124,18 +133,32 @@ class PuzzleService(
     return await nextPuzzle(userId: userId, angle: angle);
   }
 
-  /// Clears the current puzzle batch, fetches a new one and returns the next puzzle.
+  /// Replaces the puzzles to solve with new ones, and returns the next puzzle.
+  ///
+  /// The results that are not sent yet are kept, and so are the puzzles if there are no new ones, for
+  /// example without a network.
   Future<PuzzleContext?> resetBatch({
     required UserId? userId,
     PuzzleThemeKey angle = PuzzleThemeKey.mix,
   }) async {
-    await batchStorage.delete(userId: userId, angle: angle);
-    return await nextPuzzle(userId: userId, angle: angle);
-  }
+    final old = await batchStorage.fetch(userId: userId, angle: angle);
+    if (old == null || old.unsolved.isEmpty) return await nextPuzzle(userId: userId, angle: angle);
 
-  /// Deletes the puzzle batch of [angle] from the local storage.
-  Future<void> deleteBatch({required UserId? userId, required PuzzleThemeKey angle}) async {
-    await batchStorage.delete(userId: userId, angle: angle);
+    await batchStorage.save(
+      userId: userId,
+      angle: angle,
+      data: old.copyWith(unsolved: IList(const [])),
+    );
+    final next = await _nextOfQueue(userId, angle);
+    if (next != null) return next;
+
+    final current = await batchStorage.fetch(userId: userId, angle: angle) ?? old;
+    await batchStorage.save(
+      userId: userId,
+      angle: angle,
+      data: current.copyWith(unsolved: old.unsolved),
+    );
+    return PuzzleContext(puzzle: old.unsolved.first, angle: angle, userId: userId);
   }
 
   /// Synchronize offline puzzle queue with server and gets latest data.

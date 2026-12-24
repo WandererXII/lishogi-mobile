@@ -15,9 +15,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileAbout => 'About';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Account';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileBackgroundImage => 'Background image';
 
   @override
-  String get mobileBlindfold => 'Blindfold';
-
-  @override
   String get mobileBoardHighlights => 'Board highlights (last move and check)';
 
   @override
   String get mobileBoardPositionLandscape => 'Board position in landscape mode';
-
-  @override
-  String get mobileBoardReset => 'Reset colours to default';
 
   @override
   String get mobileBoardSettings => 'Board settings';
@@ -158,18 +149,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileCollapseVariations => 'Collapse variations';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Computer analysis disabled';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Name square';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'You have 30 seconds to correctly map as many squares as possible!';
 
   @override
   String get mobileCopied => 'Copied.';
@@ -215,9 +191,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileDangerZone => 'Danger zone';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Delete your account';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Compact';
@@ -268,9 +233,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileEnable => 'Enable';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Engine settings';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileFeedbackButton => 'Feedback';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filters';
 
   @override
   String get mobileFlipClock => 'Flip clock';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Flip pieces and opponent info after move';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Bad puzzle!';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Nothing to show, go play some puzzles first!';
 
   @override
   String get mobilePuzzlesTab => 'Puzzles';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Do you want to end this run?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Nothing to show, please change the filters';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Nothing to show. Play some runs of Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Solve as many puzzles as possible in 3 minutes.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Great puzzle!';
@@ -522,9 +460,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Resign the game';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Resume';
@@ -566,12 +501,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Square';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Home widgets';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Shape drawing';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.';
 
   @override
   String get mobileSettingsShowBorder => 'Show border';
@@ -656,9 +579,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mobileShowPassword => 'Show password';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Show result';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Stop showing threat';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'This month';
-
-  @override
-  String get mobileStormThisWeek => 'This week';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Waiting for opponent to join...';
-
-  @override
-  String get mobileWatchTab => 'Watch';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';
@@ -7604,16 +7492,10 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
   String get mobileBackgroundImage => 'Background image';
 
   @override
-  String get mobileBlindfold => 'Blindfold';
-
-  @override
   String get mobileBoardHighlights => 'Board highlights (last move and check)';
 
   @override
   String get mobileBoardPositionLandscape => 'Board position in landscape mode';
-
-  @override
-  String get mobileBoardReset => 'Reset colors to default';
 
   @override
   String get mobileBoardSettings => 'Board settings';
@@ -7711,9 +7593,6 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
   String get mobileCoordinatesNameSquare => 'Name square';
 
   @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'You have 30 seconds to correctly map as many squares as possible!';
-
-  @override
   String get mobileCopied => 'Copied.';
 
   @override
@@ -7784,9 +7663,6 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
 
   @override
   String get mobileFlipClock => 'Flip clock';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Flip pieces and opponent info after move';
 
   @override
   String get mobileGameAsGIF => 'Game as GIF';
@@ -7921,25 +7797,10 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
   String get mobilePuzzleDownVote => 'Rate puzzle negatively';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Nothing to show, go play some puzzles first!';
 
   @override
   String get mobilePuzzlesTab => 'Puzzles';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Do you want to end this run?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Nothing to show, please change the filters';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Nothing to show. Play some runs of Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Solve as many puzzles as possible in 3 minutes.';
 
   @override
   String get mobilePuzzleUpVote => 'Rate puzzle positively';
@@ -7990,12 +7851,6 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
   String get mobileSettingsDraggedTargetSquare => 'Square';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Home widgets';
 
   @override
@@ -8030,12 +7885,6 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Shape drawing';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.';
 
   @override
   String get mobileSettingsShowBorder => 'Show border';
@@ -8092,12 +7941,6 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
   String get mobileStopShowingThreat => 'Stop showing threat';
 
   @override
-  String get mobileStormThisMonth => 'This month';
-
-  @override
-  String get mobileStormThisWeek => 'This week';
-
-  @override
   String get mobileStudyYouCompletedThisLesson => 'Congratulations! You completed this lesson.';
 
   @override
@@ -8146,9 +7989,6 @@ class AppLocalizationsEnUs extends AppLocalizationsEn {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Waiting for opponent to join...';
-
-  @override
-  String get mobileWatchTab => 'Watch';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

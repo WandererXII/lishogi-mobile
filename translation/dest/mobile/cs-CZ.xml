@@ -11,8 +11,6 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Záznamy aplikace</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Jste si jistí?</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Obrázek na pozadí</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Páska přes oči</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Vrátit barvy na původní nastavení</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Výpočet tahů...</string>
   <string name="cancelRematchOffer" comment="Button of a finished game.">Zrušit nabídku odvety</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Zrušit nabídku vrácení tahu</string>
@@ -39,7 +37,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Analýza počítačem je vypnutá</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Najděte pole</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Pojmenujte pole</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Máte 30 vteřin, abyste správně určili co nejvíce polí!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Zkopírováno.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Zkopíruj do schránky</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Vymazat uložené tahy</string>
@@ -109,7 +106,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Zvětšit taženou figuru</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Předchozí</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Špatná úloha</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Zkontrolujte své předchozí pokusy o řešení úloh.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s zahána</item>
     <item quantity="few">%s zahrány</item>
@@ -124,10 +120,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Nic k zobrazení, jděte nejdříve zkusit nějaké úlohy!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Úlohy</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Chceš ukončit tento běh?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Nic k zobrazení, prosím změn filtry</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Nic k zobrazení. Zahrajte si nějaké běhy Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Vyřešte co nejvíce úloh za 3 minuty.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Dobrá úloha</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Rychlá hra</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Nedávné hry</string>
@@ -144,8 +136,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Cíl tažené figury</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Kruh</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Čtverec</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">Barva vykresleného tvaru</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">Tato barva se používá pro ručně nakreslené tvary pomocí dvou prstů.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Widgety na domovské obrazovce</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Režim bez rušení</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Skrýt uživatelské rozhraní během hraní. Použij toto nastavení, pokud tě rozptylují navigační gesta systému na okraji obrazovky. Aplikuje se pro obrazovky partií a úloh.</string>
@@ -156,8 +146,6 @@
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Klikni nebo přetáhni</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Kliknout na dva pole</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Vaše předvolby byly uloženy ve vašem Lishogi účtu. Budou synchronizovány napříč všemi zařízeními.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Kreslení tvarů</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Pomocí dvou prstů kreslete tvary: podržte jeden prst na prázdném poli a tahem druhého prstu nakreslete tvar.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Zobrazit okraj</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Odezva při klepnutí</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Je-li zapnuto, zařízení po tahu nebo braní figury krátce zavibruje.</string>
@@ -175,8 +163,6 @@
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Seřadit přátele</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Začíná za</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Skrýt zobrazování hrozby</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Tento měsíc</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Tento týden</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Blahopřejeme! Dokončili jste tuto lekci.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Systémové barvy</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Vrátit tah</string>
@@ -265,6 +251,5 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Zobrazit hru</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Zobrazit licence</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Čeká se na připojení protihráče...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Sledovat</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Nemůžete vyzvat sám sebe</string>
 </resources>

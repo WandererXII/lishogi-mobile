@@ -6,8 +6,6 @@
   <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">De här preferenserna tillämpas på ditt Lishogi-konto och kommer användas på alla enheter.</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Alla spel</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Är du säker?</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">I blindo</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Återställ färger till standard</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Brädinställningar</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Beräknar drag...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Kan inaktiveras under ett spel med forummenyn</string>
@@ -30,7 +28,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Datoranalys avstängd</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Hitta ruta</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Namnge ruta</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Du har 30 sekunder på dig att korrekt namnge så många rutor som möjligt!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Kopierat.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Kopiera till urklipp</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Rensa sparade drag</string>
@@ -91,10 +88,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Ingenting att visa, gå och lös några problem först!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Pussel</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Vill du avsluta den här omgången?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Inget att visa, vänligen ändra filtren</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Inget att visa. Spela några omgångar av Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Lös så många pussel som möjligt på 3 minuter.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Rösta upp pussel</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Snabbparning</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Senaste partier</string>
@@ -120,8 +113,6 @@
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Något gick fel.</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Startar om</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Sluta visa hot</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Denna månad</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Denna vecka</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Grattis! Du har slutfört denna lektionen.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Systemets färger</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Gör om drag</string>
@@ -182,6 +173,5 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Visa spel</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Visa licenser</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Väntar på motståndare...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Titta</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Du kan inte utmana dig själv</string>
 </resources>

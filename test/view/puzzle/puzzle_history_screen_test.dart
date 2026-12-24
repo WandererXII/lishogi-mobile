@@ -11,7 +11,6 @@ import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_history_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
-import 'package:lichess_mobile/src/widgets/board_thumbnail.dart';
 import 'package:mocktail/mocktail.dart';
 
 import '../../model/auth/fake_auth_storage.dart';
@@ -86,7 +85,7 @@ void main() {
 
     expect(mockActivityRequestsCount, equals({null: 4}));
 
-    expect(find.byType(BoardThumbnail), findsNWidgets(4));
+    expect(find.byType(PuzzleHistoryTile), findsNWidgets(4));
 
     expect(find.text(DateFormat.yMMMMd().format(firstPageDate)), findsOneWidget);
   });
@@ -113,12 +112,11 @@ void main() {
     // first page has 20 puzzles
     expect(mockActivityRequestsCount, equals({null: 20}));
 
-    // not everything will be displayed but we should see at least first 2 rows
-    expect(find.byType(BoardThumbnail), findsAtLeastNWidgets(4));
+    expect(find.byType(PuzzleHistoryTile), findsAtLeastNWidgets(4));
 
     await tester.scrollUntilVisible(
       find.byWidgetPredicate(
-        (widget) => widget is PuzzleHistoryBoard && widget.puzzle.id.value == 'Bnull20',
+        (widget) => widget is PuzzleHistoryTile && widget.entry.id.value == 'Bnull20',
         description: 'last item of 1st page',
       ),
       400,
@@ -130,7 +128,7 @@ void main() {
     // by the time we've scrolled to the end the next puzzles are already here
     await tester.scrollUntilVisible(
       find.byWidgetPredicate(
-        (widget) => widget is PuzzleHistoryBoard && widget.puzzle.id.value == 'B3150',
+        (widget) => widget is PuzzleHistoryTile && widget.entry.id.value == 'B3150',
         description: 'last item of 2nd page',
       ),
       1000,
@@ -141,7 +139,7 @@ void main() {
 
     await tester.scrollUntilVisible(
       find.byWidgetPredicate(
-        (widget) => widget is PuzzleHistoryBoard && widget.puzzle.id.value == 'B3010',
+        (widget) => widget is PuzzleHistoryTile && widget.entry.id.value == 'B3010',
         description: 'last item of 3rd page',
       ),
       400,
@@ -155,7 +153,7 @@ void main() {
 
     await tester.tap(
       find.byWidgetPredicate(
-        (widget) => widget is PuzzleHistoryBoard && widget.puzzle.id.value == 'B3010',
+        (widget) => widget is PuzzleHistoryTile && widget.entry.id.value == 'B3010',
       ),
     );
 
@@ -169,7 +167,7 @@ void main() {
     expect(find.byType(PuzzleHistoryScreen), findsOneWidget);
     expect(
       find.byWidgetPredicate(
-        (widget) => widget is PuzzleHistoryBoard && widget.puzzle.id.value == 'B3010',
+        (widget) => widget is PuzzleHistoryTile && widget.entry.id.value == 'B3010',
       ),
       findsOneWidget,
     );
@@ -233,10 +231,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 20));
 
     expect(activityRequestCount, 1);
-    expect(find.byType(BoardThumbnail), findsOneWidget);
+    expect(find.byType(PuzzleHistoryTile), findsOneWidget);
 
     // open the puzzle from history and solve it
-    await tester.tap(find.byType(PuzzleHistoryBoard));
+    await tester.tap(find.byType(PuzzleHistoryTile));
     await tester.pumpAndSettle();
     expect(find.byType(PuzzleScreen), findsOneWidget);
 
@@ -269,7 +267,7 @@ void main() {
 
     // the just-solved puzzle should now show up in the history
     expect(activityRequestCount, 2);
-    expect(find.byType(BoardThumbnail), findsNWidgets(2));
+    expect(find.byType(PuzzleHistoryTile), findsNWidgets(2));
   });
 }
 

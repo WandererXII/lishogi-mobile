@@ -6,13 +6,11 @@ import 'package:deep_pick/deep_pick.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
-import 'package:intl/intl.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
-import 'package:lichess_mobile/src/model/puzzle/storm.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
 import 'package:logging/logging.dart';
@@ -92,54 +90,6 @@ class PuzzleRepository(final LichessClient client) {
     return client.postRead(Uri(path: '/training/$id/vote'), body: {'vote': isUp.toString()});
   }
 
-  Future<PuzzleStormResponse> storm() {
-    return client.readJson(
-      Uri(path: '/api/storm'),
-      mapper: (Map<String, dynamic> json) {
-        return PuzzleStormResponse(
-          puzzles: IList(pick(json['puzzles']).asListOrThrow(_litePuzzleFromPick)),
-          highscore: pick(json['high']).letOrNull(_stormHighScoreFromPick),
-          key: pick(json['key']).asStringOrNull(),
-          timestamp: DateTime.now(),
-        );
-      },
-    );
-  }
-
-  /// Saves a run. The server only does it for one with the [signature] of its key.
-  Future<({bool isSaved, StormNewHigh? newHigh})> postStormRun(
-    StormRunStats stats, {
-    String? signature,
-  }) {
-    final Map<String, String> body = {
-      'puzzles': stats.history.length.toString(),
-      'score': stats.score.toString(),
-      'moves': stats.moves.toString(),
-      'errors': stats.errors.toString(),
-      'combo': stats.comboBest.toString(),
-      'time': stats.time.inSeconds.toString(),
-      'highest': stats.highest.toString(),
-      'notAnExploit': "Yes, we know that you can send whatever score you like. That's why there's no leaderboards and no competition.",
-      'signed': ?signature,
-    };
-
-    return client.postReadJson(
-      Uri(path: '/storm'),
-      body: body,
-      mapper: (Map<String, dynamic> json) {
-        return (
-          isSaved: pick(json['saved']).asBoolOrFalse(),
-          newHigh: pick(json['newHigh']).letOrNull(
-            (p) => StormNewHigh(
-              key: p('key').asStormNewHighTypeOrThrow(),
-              prev: p('prev').asIntOrThrow(),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
   Future<Puzzle> daily() {
     return client
         .readJson(Uri(path: '/api/puzzle/daily'), mapper: _puzzleFromJson)
@@ -163,13 +113,6 @@ class PuzzleRepository(final LichessClient client) {
         },
       ),
       mapper: _puzzleActivityFromJson,
-    );
-  }
-
-  Future<StormDashboard> stormDashboard(UserId userId) {
-    return client.readJson(
-      Uri(path: '/api/storm/dashboard/$userId'),
-      mapper: _stormDashboardFromJson,
     );
   }
 
@@ -210,22 +153,6 @@ sealed class PuzzleBatchResponse with _$PuzzleBatchResponse {
   }) = _PuzzleBatchResponse;
 }
 
-@freezed
-sealed class PuzzleStormResponse with _$PuzzleStormResponse {
-  const factory({
-    required IList<LitePuzzle> puzzles,
-    required String? key,
-    required PuzzleStormHighScore? highscore,
-
-    /// Timestamp of the response, used as storm unique identifier.
-    ///
-    /// This field is not returned by the API but it is used to force the
-    /// stormControllerProvider to recompute when the storm provider is invalidated
-    /// and the server sends again the exact same storm data.
-    required DateTime timestamp,
-  }) = _PuzzleStormResponse;
-}
-
 // --
 
 IList<PuzzleId> _puzzleReplayFromJson(Map<String, dynamic> json) {
@@ -264,49 +191,6 @@ Puzzle _puzzleFromPick(RequiredPick pick) {
 
 /// Reads a puzzle that comes without its game.
 Puzzle _puzzleFromMobilePick(RequiredPick pick) => Puzzle(puzzle: _puzzleDatafromPick(pick));
-
-StormDashboard _stormDashboardFromJson(Map<String, dynamic> json) =>
-    _stormDashboardFromPick(pick(json).required());
-
-StormDashboard _stormDashboardFromPick(RequiredPick pick) {
-  final dateFormat = DateFormat('yyyy/M/d');
-  return StormDashboard(
-    highScore: PuzzleStormHighScore(
-      day: pick('high', 'day').asIntOrThrow(),
-      allTime: pick('high', 'allTime').asIntOrThrow(),
-      month: pick('high', 'month').asIntOrThrow(),
-      week: pick('high', 'week').asIntOrThrow(),
-    ),
-    dayHighscores: pick('days').asListOrThrow((p0) => _stormDayFromPick(p0, dateFormat)).toIList(),
-  );
-}
-
-StormDayScore _stormDayFromPick(RequiredPick pick, DateFormat format) => StormDayScore(
-  runs: pick('runs').asIntOrThrow(),
-  score: pick('score').asIntOrThrow(),
-  time: pick('time').asIntOrThrow(),
-  highest: pick('highest').asIntOrThrow(),
-  day: format.parse(pick('_id').asStringOrThrow()),
-);
-
-LitePuzzle _litePuzzleFromPick(RequiredPick pick) {
-  return LitePuzzle(
-    id: pick('id').asPuzzleIdOrThrow(),
-    sfen: pick('sfen').asStringOrThrow(),
-    solution: pick('line').asStringOrThrow().split(' ').toIList(),
-    rating: pick('rating').asIntOrThrow(),
-    lastMove: pick('lastUsi').asUsiMoveOrNull(),
-  );
-}
-
-PuzzleStormHighScore _stormHighScoreFromPick(RequiredPick pick) {
-  return PuzzleStormHighScore(
-    allTime: pick('allTime').asIntOrThrow(),
-    day: pick('day').asIntOrThrow(),
-    month: pick('month').asIntOrThrow(),
-    week: pick('week').asIntOrThrow(),
-  );
-}
 
 PuzzleData _puzzleDatafromPick(RequiredPick pick) {
   return PuzzleData(

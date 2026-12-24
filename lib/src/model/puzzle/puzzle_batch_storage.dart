@@ -29,13 +29,12 @@ const _tableName = 'puzzle_batchs';
 final _themeKeys = puzzleThemeNameMap.keys.toList(growable: false);
 final _themeKeysPlaceholders = List.filled(_themeKeys.length, '?').join(', ');
 
-/// Counts the unsolved puzzles of a raw batch.
-int _nbUnsolved(String raw) {
+List<dynamic> _unsolved(String raw) {
   final json = jsonDecode(raw);
   if (json is! Map<String, dynamic> || json['unsolved'] is! List) {
     throw const FormatException('[PuzzleBatchStorage] cannot count puzzles: expected an object');
   }
-  return (json['unsolved']! as List<dynamic>).length;
+  return json['unsolved']! as List<dynamic>;
 }
 
 /// Local storage for puzzles.
@@ -111,7 +110,8 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
         .toIList();
   }
 
-  /// Fetches the number of unsolved puzzles saved for each theme of the given user.
+  /// Fetches the number of unsolved puzzles that can be played for each theme by the given user: those
+  /// saved for the theme, and those of the healthy mix that have it.
   Future<IMap<PuzzleThemeKey, int>> fetchSavedThemes({required UserId? userId}) async {
     final list = await _db.query(
       _tableName,
@@ -120,14 +120,27 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
       whereArgs: [userId ?? _anonUserKey, ..._themeKeys],
     );
 
-    return list.fold<IMap<PuzzleThemeKey, int>>(IMap<PuzzleThemeKey, int>(const {}), (acc, map) {
-      final angle = map['angle'] as String?;
-      final raw = map['data'] as String?;
+    final idsByTheme = <PuzzleThemeKey, Set<Object?>>{};
+    for (final row in list) {
+      final angle = puzzleThemeNameMap.get(row['angle'] as String? ?? '');
+      final raw = row['data'] as String?;
+      if (angle == null || raw == null) continue;
 
-      final theme = angle != null ? puzzleThemeNameMap.get(angle) : null;
-
-      return theme != null && raw != null ? acc.add(theme, _nbUnsolved(raw)) : acc;
-    });
+      final ids = idsByTheme.putIfAbsent(angle, () => {});
+      for (final item in _unsolved(raw)) {
+        final (id, themes) = switch (item) {
+          {'puzzle': {'id': final Object id, 'themes': final List<dynamic> themes}} => (id, themes),
+          _ => throw const FormatException('[PuzzleBatchStorage] cannot read the saved puzzles'),
+        };
+        ids.add(id);
+        if (angle != PuzzleThemeKey.mix) continue;
+        for (final name in themes) {
+          final theme = puzzleThemeNameMap.get(name as String);
+          if (theme != null) idsByTheme.putIfAbsent(theme, () => {}).add(id);
+        }
+      }
+    }
+    return IMap({for (final MapEntry(:key, :value) in idsByTheme.entries) key: value.length});
   }
 
   /// Returns the number of unsolved puzzles saved for [angle], or 0 if it has no saved batch.
@@ -141,7 +154,7 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
 
     final raw = list.firstOrNull?['data'] as String?;
 
-    return raw != null ? _nbUnsolved(raw) : 0;
+    return raw != null ? _unsolved(raw).length : 0;
   }
 }
 

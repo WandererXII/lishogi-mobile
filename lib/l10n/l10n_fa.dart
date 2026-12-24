@@ -15,9 +15,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileAbout => 'درباره ما';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'حساب';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileBackgroundImage => 'تصویرِ پُشت‌زمینه';
 
   @override
-  String get mobileBlindfold => 'چشم‌بسته';
-
-  @override
   String get mobileBoardHighlights => 'رنگ‌نمایی تخته (آخرین حرکت و کیش)';
 
   @override
   String get mobileBoardPositionLandscape => 'وضعیتِ تخته در حالتِ افق‌دید';
-
-  @override
-  String get mobileBoardReset => 'بازنشاندن به رنگ‌های پیش‌فرض';
 
   @override
   String get mobileBoardSettings => 'تنظیمات تخته';
@@ -158,18 +149,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileCollapseVariations => 'بستن وَرتِش‌ها';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'تحلیل رایانه‌ای غیرفعال شد';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'خانه را بِنامید';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'شما 30 ثانیه فرصت دارید تا هر چه بیشتر خانه‌ها را به‌درستی بیابید!';
 
   @override
   String get mobileCopied => 'رونوشت گرفته شد.';
@@ -215,9 +191,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileDangerZone => 'منطقه خطر';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'متوجهم که حساب‌های حذفیده بازیاب‌پذیر نیستند';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'حذفِ حساب‌تان';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'فشرده';
@@ -268,9 +233,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileEnable => 'فعال‌سازی';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'تنظیماتِ موتور';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileFeedbackButton => 'بازخورد';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'پالاگرها';
 
   @override
   String get mobileFlipClock => 'چرخش ساعت';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'چرخش مهره‌ها و اطلاعات حریف بعد از حرکت';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobilePuzzleDownVote => 'رأیِ منفی به معما';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'مرورِ تلاش‌های حل‌معمای گذشته‌تان.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'چیزی برای نمایش نیست، نخست بروید و چند معما حل کنید!';
 
   @override
   String get mobilePuzzlesTab => 'معماها';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'می‌خواهید این دور را پایان دهید؟';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'چیزی برای نمایش نیست، لطفا پالاب‌گرها را تغییر دهید';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'چیزی برای نمایش نیست، چند دور معماباران بازی کنید.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'در ۳ دقیقه، هر چندتا معما که می‌توانید، حل کنید.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'رأیِ مثبت به معما';
@@ -522,9 +460,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'تسلیم';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'ادامه دادن';
@@ -566,12 +501,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'مربع';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'رنگِ شکل';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'این رنگ برای شکل‌هایی که با دست (دو انگشت) رسم می‌شوند، استفاده می‌شود.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'اَبزارک‌های خانه';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'ترجیح‌های‌تان در حساب Lishogiتان ذخیره شده است. آنها در همهٔ اَفزاره‌های‌تان همگامیده خواهند شد.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'شکل کشیدن';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'فلش ها را با دو انگشت بکشید: یک انگشت در یک خانه ی خالی و انگشت دیگر را بکشید تا بتوانسد فلش بکشید.';
 
   @override
   String get mobileSettingsShowBorder => 'نمایش حاشیه';
@@ -656,9 +579,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileShowPassword => 'نمایشِ گذرواژه';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'نمایش پیامد';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'توقفِ نمایشِ تهدید';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'این ماه';
-
-  @override
-  String get mobileStormThisWeek => 'این هفته';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'در انتظار آمدن حریف...';
-
-  @override
-  String get mobileWatchTab => 'تماشا';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'از رفتن‌تان متاسفیم.';

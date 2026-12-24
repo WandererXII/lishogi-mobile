@@ -499,13 +499,10 @@ class _FilterGamesState() extends ConsumerState<_FilterGames> {
     final perfs = gamePerfs
         .where((perf) {
           final p = user.perfs[perf];
-          return p != null && p.numberOfGamesOrRuns > 0;
+          return p != null && p.numberOfGames > 0;
         })
         .toList(growable: false);
-    perfs.sort(
-      (p1, p2) =>
-          user.perfs[p2]!.numberOfGamesOrRuns.compareTo(user.perfs[p1]!.numberOfGamesOrRuns),
-    );
+    perfs.sort((p1, p2) => user.perfs[p2]!.numberOfGames.compareTo(user.perfs[p1]!.numberOfGames));
     return perfs;
   }
 

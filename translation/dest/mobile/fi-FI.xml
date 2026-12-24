@@ -11,9 +11,7 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Sovelluksen lokit</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Oletko varma?</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Taustakuva</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Sokko</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Laudan sijainti vaakatilassa</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Palauta oletusvärit</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Laudan asetukset</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Lasketaan siirtoja...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Voidaan poistaa käytöstä pelin aikana lautavalikon kautta</string>
@@ -45,7 +43,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Tietokoneanalyysi poissa käytöstä</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Etsi ruutu</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Nimeä ruutu</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Sinulla on 30 sekuntia aikaa paikantaa niin monta ruutua kuin ehdit!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Kopioitu.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Kopioi leikepöydälle</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Poista tallennettu siirto</string>
@@ -69,7 +66,6 @@
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Palaute</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Suodattimet</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Käännä kello</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Käännä nappulat ja vastustajatieto joka siirron jälkeen</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Tallenna peli GIF:nä</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Saa palautetta siirroistasi</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Päivää, %s</string>
@@ -116,7 +112,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Suurenna vedettävä nappula</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Edellinen</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Arvioi tehtävä huonoksi</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Tarkastele aiemmin yrittämiäsi tehtäviä.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s pelattu</item>
     <item quantity="other">%s pelattu</item>
@@ -127,10 +122,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Täällä ei ole vielä mitään nähtävää – tee ensin joitakin tehtäviä!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Tehtävät</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Haluatko lopettaa tämän sarjan?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Ei näytettävää, muuta suodatusehtoja</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Ei näytettävää. Pelaa ensin muutama sarja Tsume Stormia.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Ratkaise mahdollisimman monta tehtävää 3 minuutissa.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Arvioi tehtävä hyväksi</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Nopeasti peliin</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Viimeaikaiset pelit</string>
@@ -147,8 +138,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Vedetyn nappulan kohde</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Ympyrä</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Neliö</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">Piirroskuvion väri</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">Kahta sormea käyttäen piirretyt kuviot piirtyvät tämän värisiksi.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Etusivun pienohjelmat</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Kokoruututila</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Piilota laitteen käyttöliittymä pelatessasi. Valitse tämä, jos laitteesi navigointieleet näytön laidoilla ovat sinulle häiriöksi. Asetus vaikuttaa peli- ja tehtävänäkymiin.</string>
@@ -161,8 +150,6 @@
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Joko napauta tai raahaa</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Napauta kahta ruutua</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Asetuksesi on tallennettu Lishogi-tiliisi. Ne synkronoidaan kaikille laitteillesi.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Muotojen piirtely</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Piirrä muotoja kahta sormea käyttäen: muoto piirretään pitämällä yhtä sormea tyhjällä ruudulla ja raahamalla toista sormea.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Näytä reunukset</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Kosketuspalaute</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Kun käytössä, laite värähtelee hieman kun siirrät tai lyöt nappulan.</string>
@@ -181,8 +168,6 @@
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Lajittele kaverit</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Aikaa alkuun:</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Älä näytä uhkaa</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Tässä kuussa</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Tällä viikolla</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Onnittelut! Olet suorittanut tämän oppiaiheen.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Järjestelmän värit</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Peruuta siirto</string>
@@ -247,7 +232,6 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Näytä peli</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Näytä lisenssit</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Odotetaan vastustajan löytymistä...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Seuraa</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Sääli että lähdet.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Haluaisitko sen sijaan %s?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Et voi haastaa itseäsi</string>

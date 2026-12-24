@@ -10,9 +10,7 @@
   <string name="amoledBlack" comment="Name of the pure black theme mode for AMOLED screens, shown in the app theme picker.">Nero Amoled</string>
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Log dell\'app</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Sei sicuro?</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Alla cieca</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Posizione della scheda in modalità orizzontale</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Ripristina i colori predefiniti</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Calcolando le mosse...</string>
   <string name="cancelRematchOffer" comment="Button of a finished game.">Annulla l\'offerta di rivincita</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Annulla richiesta di ritiro mossa</string>
@@ -40,7 +38,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Analisi del computer disattivata</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Trova la casella</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Identifica la casa</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Hai 30 secondi per identificare correttamente più coordinate possibili!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Copiato.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Copia negli appunti</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Cancella mossa salvata</string>
@@ -64,7 +61,6 @@
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Suggerimenti</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Filtri</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Capovolgi orologio</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Capovolgi i pezzi e le informazioni sull\'avversario dopo la mossa</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Salva la partita come GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Ottieni un feedback sulle tue mosse</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Buongiorno, %s</string>
@@ -111,7 +107,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Ingrandisci il pezzo trascinato</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Precedente</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Valuta negativamente questo problema</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Rivedi i tuoi tentativi di puzzle passati.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s giocato</item>
     <item quantity="other">%s giocati</item>
@@ -122,10 +117,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Non c\'è niente qui. Prova prima a risolvere qualche problema!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Puzzle</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Vuoi terminare questa serie?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Nessun risultato, per favore modifica i filtri</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Niente da mostrare. Gioca ad alcune partite di Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Risolvi il maggior numero di puzzle in tre minuti.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Valuta positivamente questo problema</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Accoppiamento rapido</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Partite recenti</string>
@@ -142,8 +133,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Obiettivo pezzo trascinato</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Cerchio</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Quadrato</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">Colore forma disegnata</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">Questo colore è usato per forme disegnate a mano utilizzando due dita.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Widget nella home</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Modalità immersiva</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Nascondi la UI di sistema mentre giochi. Attiva se i gesti di navigazione ai bordi dello schermo ti danno fastidio. Si applica alle schermate delle partite e dei puzzle.</string>
@@ -154,8 +143,6 @@
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Tocca o trascina</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Tocca due caselle</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Le tue preferenze sono state salvate nel tuo account Lishogi. Saranno sincronizzate su tutti i tuoi dispositivi.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Disegna la mossa</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Disegna le mosse usando due dita: mantenere un dito su un quadrato vuoto e trascinare un altro dito per disegnare una forma.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Mostra bordo</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Feedback tattile</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Se attivato, il dispositivo vibrerà brevemente quando sposti o catturi un pezzo.</string>
@@ -173,8 +160,6 @@
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Ordina amici</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Inizio tra</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Smetti di mostrare la minaccia</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Questo mese</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Questa settimana</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Congratulazioni! Hai completato questa lezione.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Colori di sistema</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Ritira la mossa</string>
@@ -239,7 +224,6 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Visualizza Partita</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Visualizza licenze</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">In attesa dell\'avversario...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Guarda</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Ci dispiace vederti andar via.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Vorresti invece %s?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Non puoi sfidare te stesso</string>

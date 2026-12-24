@@ -15,9 +15,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileAbout => 'Hakkında';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Hesap';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileBackgroundImage => 'Arka plan resmi';
 
   @override
-  String get mobileBlindfold => 'Körleme modu';
-
-  @override
   String get mobileBoardHighlights => 'Board highlights (last move and check)';
 
   @override
   String get mobileBoardPositionLandscape => 'Manzara modundaki tahta konumu';
-
-  @override
-  String get mobileBoardReset => 'Renkleri varsayılana döndür';
 
   @override
   String get mobileBoardSettings => 'Tahta seçenekleri';
@@ -158,18 +149,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileCollapseVariations => 'Varyasyonları daralt';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Bilgisayar analizi devre dışı bırakıldı';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Kareleri yaz';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => '30 saniye içinde kaç tane kare bulabilirsen!';
 
   @override
   String get mobileCopied => 'Kopyalandı.';
@@ -215,9 +191,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileDangerZone => 'Tehlikeli bölge';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'Silinen hesapların kurtarılamayacağını anlıyorum';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Hesabınızı silin';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Küçük';
@@ -268,9 +233,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileEnable => 'Etkinleştir';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Motor ayarları';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileFeedbackButton => 'Geri bildirimde bulun';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filtreler';
 
   @override
   String get mobileFlipClock => 'Saati döndür';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Hamle yaptıktan sonra taşları ve rakip bilgilerini döndür';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Kötü bulmaca!';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Geçmiş bulmaca denemelerinizi gözden geçirin.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Gösterilecek bir şey yok. Önce biraz bulmaca çöz!';
 
   @override
   String get mobilePuzzlesTab => 'Bulmacalar';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Bu oyunu bitirmek istiyor musun?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Gösterilecek bir şey yok, lütfen filtreleri değiştirin';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Gösterilecek bir şey yok. Birkaç kez Bulmaca Fırtınası oyunu oynayın.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => '3 dakika içerisinde mümkün olduğunca çok bulmaca çözün.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Harika bulmaca!';
@@ -522,9 +460,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Maçı terk et';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Devam et';
@@ -566,12 +501,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Kare';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Çizilen şeklin rengi';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Bu renk, iki parmak kullanılarak elle çizilen şekiller için kullanılır.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Ana ekran kısayolları';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Tercihleriniz Lishogi hesabınıza kaydedildi. Bu tercihler tüm cihazlarınız arasında senkronize edilecektir.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Şekil çizimi';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'İki parmak kullanarak şekiller çizin: şekil çizmek için bir parmağı boş bir karede tutun ve başka bir parmağı sürükleyin.';
 
   @override
   String get mobileSettingsShowBorder => 'Kenarları göster';
@@ -656,9 +579,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileShowPassword => 'Şifreyi göster';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Sonucu göster';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Tehtidi göstermeyi durdur';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Bu ay';
-
-  @override
-  String get mobileStormThisWeek => 'Bu hafta';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Rakip bekleniyor...';
-
-  @override
-  String get mobileWatchTab => 'İzle';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Aramızdan ayrıldığınız için üzgünüz.';

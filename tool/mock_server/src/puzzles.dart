@@ -96,13 +96,7 @@ class Puzzle({
     'theme': {'key': 'mix', 'name': 'Healthy mix', 'desc': 'A bit of everything.'},
   };
 
-  Json get stormJson => {
-    'id': id,
-    'sfen': makeSfen(position),
-    'line': solution.join(' '),
-    'rating': rating,
-    if (game != null) 'lastUsi': line.first,
-  };
+  Json get positionJson => {'sfen': makeSfen(position), if (game != null) 'lastUsi': line.first};
 }
 
 /// The result of a puzzle solved by the user.
@@ -117,17 +111,6 @@ class PuzzleRound({
   bool isFixed = false;
   bool? vote;
 }
-
-/// The end of a run of storm.
-typedef StormRun = ({
-  DateTime date,
-  int score,
-  int moves,
-  int errors,
-  int combo,
-  int time,
-  int highest,
-});
 
 /// The puzzles, and what the user did with them.
 class PuzzleBook(final List<Game> games) {
@@ -277,82 +260,6 @@ class PuzzleBook(final List<Game> games) {
     for (final round in _since(days))
       if (!round.isWin && !round.isFixed && ofTheme(theme).contains(round.puzzle)) round.puzzle,
   ];
-
-  // Storm
-
-  final stormRuns = <StormRun>[
-    for (final (i, score) in [17, 9, 22, 14, 11].indexed)
-      (
-        date: DateTime.now().subtract(Duration(days: i * 4 + 2)),
-        score: score,
-        moves: score * 2,
-        errors: i,
-        combo: score + 3,
-        time: 180 + score,
-        highest: 1200 + score * 20,
-      ),
-  ];
-
-  /// What the next run has to be signed for.
-  String stormKey = 'mockStormKey';
-
-  static String signatureOf(String key) =>
-      'signed${key.codeUnits.fold(7, (hash, unit) => (hash * 31 + unit) & 0x3fffffff)}';
-
-  static const _stormPeriods = {'day': 1, 'week': 7, 'month': 30, 'allTime': 36500};
-
-  int _best(int days) {
-    final from = DateTime.now().subtract(Duration(days: days));
-    return stormRuns
-        .where((run) => run.date.isAfter(from))
-        .fold(0, (best, run) => max(best, run.score));
-  }
-
-  Json get stormHigh => _stormPeriods.map((key, days) => MapEntry(key, _best(days)));
-
-  Json stormRecord(StormRun run) {
-    // The longest period that the run is the best of.
-    final beaten = _stormPeriods.entries
-        .where((period) => run.score > _best(period.value))
-        .lastOrNull;
-    final previous = beaten == null ? 0 : _best(beaten.value);
-    stormRuns.insert(0, run);
-    return {
-      'saved': true,
-      if (beaten != null) 'newHigh': {'key': beaten.key, 'prev': previous},
-    };
-  }
-
-  Json get stormDashboardJson {
-    final days = <String, List<StormRun>>{};
-    for (final run in stormRuns) {
-      final day = '${run.date.year}/${run.date.month}/${run.date.day}';
-      (days[day] ??= []).add(run);
-    }
-    return {
-      'high': stormHigh,
-      'days': [
-        for (final MapEntry(key: day, value: runs) in days.entries)
-          if (runs.reduce((a, b) => a.score >= b.score ? a : b) case final best)
-            {
-              '_id': day,
-              'score': best.score,
-              'moves': best.moves,
-              'errors': best.errors,
-              'combo': best.combo,
-              'time': best.time,
-              'highest': best.highest,
-              'runs': runs.length,
-            },
-      ],
-    };
-  }
-
-  List<Puzzle> get stormPuzzles {
-    final sorted = puzzles.values.toList()..sort((a, b) => a.rating.compareTo(b.rating));
-    // There are not many: the same come back, so that a run does not end too soon.
-    return [...sorted, ...sorted, ...sorted];
-  }
 }
 
 /// The themes by category, as on the website.

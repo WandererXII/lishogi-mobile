@@ -175,12 +175,6 @@ abstract class AppLocalizations {
   /// **'About'**
   String get mobileAbout;
 
-  /// No description provided for @mobileAcceptRematch.
-  ///
-  /// In en, this message translates to:
-  /// **'Accept rematch'**
-  String get mobileAcceptRematch;
-
   /// No description provided for @mobileAccount.
   ///
   /// In en, this message translates to:
@@ -253,12 +247,6 @@ abstract class AppLocalizations {
   /// **'Background image'**
   String get mobileBackgroundImage;
 
-  /// No description provided for @mobileBlindfold.
-  ///
-  /// In en, this message translates to:
-  /// **'Blindfold'**
-  String get mobileBlindfold;
-
   /// No description provided for @mobileBoardHighlights.
   ///
   /// In en, this message translates to:
@@ -270,12 +258,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Board position in landscape mode'**
   String get mobileBoardPositionLandscape;
-
-  /// No description provided for @mobileBoardReset.
-  ///
-  /// In en, this message translates to:
-  /// **'Reset colours to default'**
-  String get mobileBoardReset;
 
   /// No description provided for @mobileBoardSettings.
   ///
@@ -457,30 +439,6 @@ abstract class AppLocalizations {
   /// **'Collapse variations'**
   String get mobileCollapseVariations;
 
-  /// No description provided for @mobileColorBlue.
-  ///
-  /// In en, this message translates to:
-  /// **'Blue'**
-  String get mobileColorBlue;
-
-  /// No description provided for @mobileColorGreen.
-  ///
-  /// In en, this message translates to:
-  /// **'Green'**
-  String get mobileColorGreen;
-
-  /// No description provided for @mobileColorRed.
-  ///
-  /// In en, this message translates to:
-  /// **'Red'**
-  String get mobileColorRed;
-
-  /// No description provided for @mobileColorYellow.
-  ///
-  /// In en, this message translates to:
-  /// **'Yellow'**
-  String get mobileColorYellow;
-
   /// No description provided for @mobileComputerAnalysisDisabled.
   ///
   /// In en, this message translates to:
@@ -504,12 +462,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name square'**
   String get mobileCoordinatesNameSquare;
-
-  /// No description provided for @mobileCoordinatesYouHaveThirtySeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'You have 30 seconds to correctly map as many squares as possible!'**
-  String get mobileCoordinatesYouHaveThirtySeconds;
 
   /// No description provided for @mobileCopied.
   ///
@@ -571,12 +523,6 @@ abstract class AppLocalizations {
   /// **'Danger zone'**
   String get mobileDangerZone;
 
-  /// No description provided for @mobileDeclineRematch.
-  ///
-  /// In en, this message translates to:
-  /// **'Decline rematch'**
-  String get mobileDeclineRematch;
-
   /// No description provided for @mobileDeleteAccountConfirmText.
   ///
   /// In en, this message translates to:
@@ -612,18 +558,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete your account'**
   String get mobileDeleteYourAccount;
-
-  /// No description provided for @mobileDimBoard.
-  ///
-  /// In en, this message translates to:
-  /// **'Dim board in dark mode'**
-  String get mobileDimBoard;
-
-  /// No description provided for @mobileDimBoardHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Not available while “{param}” is on'**
-  String mobileDimBoardHint(String param);
 
   /// No description provided for @mobileDisplayModeCompact.
   ///
@@ -673,12 +607,6 @@ abstract class AppLocalizations {
   /// **'Enable'**
   String get mobileEnable;
 
-  /// No description provided for @mobileEngineDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Free and open source engine for shogi and many other board games.'**
-  String get mobileEngineDescription;
-
   /// No description provided for @mobileEngineSettings.
   ///
   /// In en, this message translates to:
@@ -697,12 +625,6 @@ abstract class AppLocalizations {
   /// **'Feedback'**
   String get mobileFeedbackButton;
 
-  /// No description provided for @mobileFetchPuzzles.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to fetch new puzzles.'**
-  String get mobileFetchPuzzles;
-
   /// No description provided for @mobileFilters.
   ///
   /// In en, this message translates to:
@@ -714,12 +636,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Flip clock'**
   String get mobileFlipClock;
-
-  /// No description provided for @mobileFlipPiecesAfterMove.
-  ///
-  /// In en, this message translates to:
-  /// **'Flip pieces and opponent info after move'**
-  String get mobileFlipPiecesAfterMove;
 
   /// No description provided for @mobileFollowUs.
   ///
@@ -1069,12 +985,6 @@ abstract class AppLocalizations {
   /// **'Bad puzzle!'**
   String get mobilePuzzleDownVote;
 
-  /// No description provided for @mobilePuzzleHistoryDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Review your past puzzle attempts.'**
-  String get mobilePuzzleHistoryDescription;
-
   /// No description provided for @mobilePuzzleNoPuzzlesToShow.
   ///
   /// In en, this message translates to:
@@ -1086,36 +996,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Puzzles'**
   String get mobilePuzzlesTab;
-
-  /// No description provided for @mobilePuzzleStormConfirmEndRun.
-  ///
-  /// In en, this message translates to:
-  /// **'Do you want to end this run?'**
-  String get mobilePuzzleStormConfirmEndRun;
-
-  /// No description provided for @mobilePuzzleStormFilterNothingToShow.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to show, please change the filters'**
-  String get mobilePuzzleStormFilterNothingToShow;
-
-  /// No description provided for @mobilePuzzleStormNothingToShow.
-  ///
-  /// In en, this message translates to:
-  /// **'Nothing to show. Play some runs of Tsume Storm.'**
-  String get mobilePuzzleStormNothingToShow;
-
-  /// No description provided for @mobilePuzzleStormSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Solve as many puzzles as possible in 3 minutes.'**
-  String get mobilePuzzleStormSubtitle;
-
-  /// No description provided for @mobilePuzzleThemesSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose the theme of your puzzles.'**
-  String get mobilePuzzleThemesSubtitle;
 
   /// No description provided for @mobilePuzzleUpVote.
   ///
@@ -1164,12 +1044,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Resign the game'**
   String get mobileResignTheGame;
-
-  /// No description provided for @mobileResult.
-  ///
-  /// In en, this message translates to:
-  /// **'Result'**
-  String get mobileResult;
 
   /// No description provided for @mobileResume.
   ///
@@ -1249,18 +1123,6 @@ abstract class AppLocalizations {
   /// **'Square'**
   String get mobileSettingsDraggedTargetSquare;
 
-  /// No description provided for @mobileSettingsDrawnShapeColor.
-  ///
-  /// In en, this message translates to:
-  /// **'Drawn shape color'**
-  String get mobileSettingsDrawnShapeColor;
-
-  /// No description provided for @mobileSettingsDrawnShapeColorHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'This color is used for shapes drawn by hand using two fingers.'**
-  String get mobileSettingsDrawnShapeColorHelp;
-
   /// No description provided for @mobileSettingsHomeWidgets.
   ///
   /// In en, this message translates to:
@@ -1332,18 +1194,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.'**
   String get mobileSettingsPreferencesSaved;
-
-  /// No description provided for @mobileSettingsShapeDrawing.
-  ///
-  /// In en, this message translates to:
-  /// **'Shape drawing'**
-  String get mobileSettingsShapeDrawing;
-
-  /// No description provided for @mobileSettingsShapeDrawingSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.'**
-  String get mobileSettingsShapeDrawingSubtitle;
 
   /// No description provided for @mobileSettingsShowBorder.
   ///
@@ -1429,12 +1279,6 @@ abstract class AppLocalizations {
   /// **'Show password'**
   String get mobileShowPassword;
 
-  /// No description provided for @mobileShowPieces.
-  ///
-  /// In en, this message translates to:
-  /// **'Show pieces'**
-  String get mobileShowPieces;
-
   /// No description provided for @mobileShowResult.
   ///
   /// In en, this message translates to:
@@ -1482,60 +1326,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop showing threat'**
   String get mobileStopShowingThreat;
-
-  /// No description provided for @mobileStormBonusAfter.
-  ///
-  /// In en, this message translates to:
-  /// **'Then +10s every 10 other moves.'**
-  String get mobileStormBonusAfter;
-
-  /// No description provided for @mobileStormBonusItem.
-  ///
-  /// In en, this message translates to:
-  /// **'{param1} moves: +{param2}s'**
-  String mobileStormBonusItem(String param1, String param2);
-
-  /// No description provided for @mobileStormBonusTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Bonus values:'**
-  String get mobileStormBonusTitle;
-
-  /// No description provided for @mobileStormComboBar.
-  ///
-  /// In en, this message translates to:
-  /// **'Combo bar'**
-  String get mobileStormComboBar;
-
-  /// No description provided for @mobileStormComboRule.
-  ///
-  /// In en, this message translates to:
-  /// **'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.'**
-  String get mobileStormComboRule;
-
-  /// No description provided for @mobileStormGoal.
-  ///
-  /// In en, this message translates to:
-  /// **'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.'**
-  String get mobileStormGoal;
-
-  /// No description provided for @mobileStormThisMonth.
-  ///
-  /// In en, this message translates to:
-  /// **'This month'**
-  String get mobileStormThisMonth;
-
-  /// No description provided for @mobileStormThisWeek.
-  ///
-  /// In en, this message translates to:
-  /// **'This week'**
-  String get mobileStormThisWeek;
-
-  /// No description provided for @mobileStormWrongMove.
-  ///
-  /// In en, this message translates to:
-  /// **'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.'**
-  String get mobileStormWrongMove;
 
   /// No description provided for @mobileStudiesOffline.
   ///
@@ -1668,12 +1458,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Waiting for opponent to join...'**
   String get mobileWaitingForOpponentToJoin;
-
-  /// No description provided for @mobileWatchTab.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch'**
-  String get mobileWatchTab;
 
   /// No description provided for @mobileWereSorryToSeeYouGo.
   ///

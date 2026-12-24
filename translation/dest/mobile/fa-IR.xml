@@ -11,10 +11,8 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">ثبته‌های بَرک</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">مطمئنید؟</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">تصویرِ پُشت‌زمینه</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">چشم‌بسته</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">رنگ‌نمایی تخته (آخرین حرکت و کیش)</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">وضعیتِ تخته در حالتِ افق‌دید</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">بازنشاندن به رنگ‌های پیش‌فرض</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">تنظیمات تخته</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">محاسبهٔ حرکت‌ها...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">می‌تواند هنگام بازی با «گزینگانِ تخته» خاموش شود</string>
@@ -47,7 +45,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">تحلیل رایانه‌ای غیرفعال شد</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">خانه را بیابید</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">خانه را بِنامید</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">شما 30 ثانیه فرصت دارید تا هر چه بیشتر خانه‌ها را به‌درستی بیابید!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">رونوشت گرفته شد.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">رونوشت در بُریده‌دان</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">پاکسازی حرکت ذخیره‌ شده</string>
@@ -72,7 +69,6 @@
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">بازخورد</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">پالاگرها</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">چرخش ساعت</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">چرخش مهره‌ها و اطلاعات حریف بعد از حرکت</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">بارگیری GIF بازی</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">بازخوردگیری از حرکت‌های‌تان</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">روز بخیر، %s</string>
@@ -119,7 +115,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">بزرگ‌نمودن مهره‌ی کشیده</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">پیشین</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">رأیِ منفی به معما</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">مرورِ تلاش‌های حل‌معمای گذشته‌تان.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s بررسی شده</item>
     <item quantity="other">%s نفر بازی کردند</item>
@@ -130,10 +125,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">چیزی برای نمایش نیست، نخست بروید و چند معما حل کنید!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">معماها</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">می‌خواهید این دور را پایان دهید؟</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">چیزی برای نمایش نیست، لطفا پالاب‌گرها را تغییر دهید</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">چیزی برای نمایش نیست، چند دور معماباران بازی کنید.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">در ۳ دقیقه، هر چندتا معما که می‌توانید، حل کنید.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">رأیِ مثبت به معما</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">رویارویی سریع</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">بازی‌های اخیر</string>
@@ -150,8 +141,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">هدفِ مهرهٔ کشیده</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">دایره</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">مربع</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">رنگِ شکل</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">این رنگ برای شکل‌هایی که با دست (دو انگشت) رسم می‌شوند، استفاده می‌شود.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">اَبزارک‌های خانه</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">حالت غوطه‌ور</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">رابط کاربری سامانه را هنگام بازی بپنهانید. اگر از ایماهای ناوِش سامانه در لبه‌های پرده آزرده می‌شوید، از این گزینه بَهرید. برای پرده‌های بازی و معما اعمال می‌شود.</string>
@@ -164,8 +153,6 @@
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">یا بکشید یا ضربه بزنید</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">انتخاب دو مربع مبدا و مقصد</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">ترجیح‌های‌تان در حساب Lishogiتان ذخیره شده است. آنها در همهٔ اَفزاره‌های‌تان همگامیده خواهند شد.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">شکل کشیدن</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">فلش ها را با دو انگشت بکشید: یک انگشت در یک خانه ی خالی و انگشت دیگر را بکشید تا بتوانسد فلش بکشید.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">نمایش حاشیه</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">بازخورد لمسی</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">در صورت فعال شدن ، دستگاه شما زمانی که حرکتی انجام میدهید یا مهره ای را میگیرید و ویبره میشود</string>
@@ -184,8 +171,6 @@
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">مرتب‌سازی دوستان</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">شروع در</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">توقفِ نمایشِ تهدید</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">این ماه</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">این هفته</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">تبریک! شما این درس را کامل کردید.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">رنگ‌های دستگاه</string>
   <string name="takeback" comment="Button that asks to take the last move back.">برگردان</string>
@@ -250,7 +235,6 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">دیدنِ بازی</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">دیدنِ جوازها</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">در انتظار آمدن حریف...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">تماشا</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">از رفتن‌تان متاسفیم.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">مایلید در عوض %s؟</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">نمی‌توانید به خودتان پیشنهاد بازی دهید</string>

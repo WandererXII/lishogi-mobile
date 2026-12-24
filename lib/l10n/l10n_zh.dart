@@ -15,9 +15,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileAbout => '关于';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => '账户';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileBackgroundImage => '背景图像';
 
   @override
-  String get mobileBlindfold => '盲棋';
-
-  @override
   String get mobileBoardHighlights => '棋盘高亮（最后一步与将军）';
 
   @override
   String get mobileBoardPositionLandscape => '横屏模式下的棋盘位置';
-
-  @override
-  String get mobileBoardReset => '恢复默认';
 
   @override
   String get mobileBoardSettings => '棋盘设置';
@@ -158,18 +149,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileCollapseVariations => '折叠变着';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => '电脑分析已禁用';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => '棋格坐标';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => '您有 30 秒时间来尽可能多地正确匹配棋格！';
 
   @override
   String get mobileCopied => '复制成功！';
@@ -215,9 +191,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileDangerZone => '危险操作';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => '我了解已删除的账户无法恢复';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => '删除您的账户';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => '简洁模式';
@@ -268,9 +233,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileEnable => '启用';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => '引擎设置';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileFeedbackButton => '问题反馈';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => '筛选';
 
   @override
   String get mobileFlipClock => '翻转计时器';
-
-  @override
-  String get mobileFlipPiecesAfterMove => '走棋后翻转棋子和对手信息';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobilePuzzleDownVote => '踩';
 
   @override
-  String get mobilePuzzleHistoryDescription => '回顾您的历史解题记录';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => '暂无数据显示，请先去解决一些谜题吧！';
 
   @override
   String get mobilePuzzlesTab => '谜题';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => '您想结束本轮挑战吗？';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => '暂无内容，请调整筛选条件';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => '暂无内容，请先进行几轮 Tsume Storm 挑战。';
-
-  @override
-  String get mobilePuzzleStormSubtitle => '在 3 分钟内尽可能多地解答谜题';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => '赞';
@@ -522,9 +460,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => '认输';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => '继续';
@@ -566,12 +501,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => '方形';
 
   @override
-  String get mobileSettingsDrawnShapeColor => '绘制图形颜色';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => '该颜色将用于通过双指绘制的图形。';
-
-  @override
   String get mobileSettingsHomeWidgets => '首页小组件';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => '您的偏好设置已保存到您的 Lishogi 账户中，它们将在您的所有设备上同步。';
-
-  @override
-  String get mobileSettingsShapeDrawing => '棋盘标记';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => '使用双指绘制图形：一指按住空白格，另一指拖动即可绘制。';
 
   @override
   String get mobileSettingsShowBorder => '显示边框';
@@ -656,9 +579,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileShowPassword => '显示密码';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => '显示结果';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => '停止显示威胁';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => '本月';
-
-  @override
-  String get mobileStormThisWeek => '本周';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => '等待对手加入...';
-
-  @override
-  String get mobileWatchTab => '观看';
 
   @override
   String get mobileWereSorryToSeeYouGo => '我们很遗憾看到您的离开。';
@@ -7528,16 +7416,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileAreYouSure => '您確定嗎？';
 
   @override
-  String get mobileBlindfold => '盲棋';
-
-  @override
   String get mobileBoardHighlights => '國王紅色亮光（最後一步與將軍）';
 
   @override
   String get mobileBoardPositionLandscape => '橫向模式下的棋盤位置';
-
-  @override
-  String get mobileBoardReset => '回復預設顏色設定';
 
   @override
   String get mobileBoardSettings => '棋盤設定';
@@ -7618,9 +7500,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileCoordinatesNameSquare => '說出格子的名字';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => '30秒內配對越多正確的格子越好！';
 
   @override
   String get mobileCopied => '已複製。';
@@ -7815,18 +7694,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobilePuzzlesTab => '謎題';
 
   @override
-  String get mobilePuzzleStormConfirmEndRun => '是否中斷？';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => '無內容可顯示，請更改篩選條件';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => '無內容可顯示。請遊玩幾場 Tsume Storm 。';
-
-  @override
-  String get mobilePuzzleStormSubtitle => '在 3 分鐘內盡可能解開最多的謎題。';
-
-  @override
   String get mobilePuzzleUpVote => '投票為好謎題！';
 
   @override
@@ -7908,12 +7775,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileSettingsPieceShiftMethodTapTwoSquares => '點擊方格';
 
   @override
-  String get mobileSettingsShapeDrawing => '繪製標記';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => '用雙指繪製標記：將一指按住空格，再用另一指拖曳繪製。';
-
-  @override
   String get mobileSettingsShowBorder => '顯示邊框';
 
   @override
@@ -7951,12 +7812,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileStopShowingThreat => '停止顯示威脅';
-
-  @override
-  String get mobileStormThisMonth => '本月';
-
-  @override
-  String get mobileStormThisWeek => '本星期';
 
   @override
   String get mobileStudyYouCompletedThisLesson => '恭喜！您完成了這個課程。';
@@ -8001,9 +7856,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobileWaitingForOpponentToJoin => '正在等待對手加入...';
-
-  @override
-  String get mobileWatchTab => '觀戰';
 
   @override
   String get mobileWereSorryToSeeYouGo => '看到您要離開，我們十分難過。';

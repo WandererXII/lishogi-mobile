@@ -145,18 +145,6 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
       (_, _) => _applyBoardUpdate(),
     );
 
-    // Clear drawn shapes when puzzle or position changes.
-    ref.listen(ctrlProvider.select((state) => state.puzzle.puzzle.id), (previous, next) {
-      if (previous != null && previous != next) {
-        _controller.clearDrawnShapes();
-      }
-    });
-    ref.listen(ctrlProvider.select((state) => state.currentPath), (previous, next) {
-      if (previous != null && previous != next) {
-        _controller.clearDrawnShapes();
-      }
-    });
-
     return BoardWidget(
       layout: widget.layout,
       handHighlights: widget.handHighlights,

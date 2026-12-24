@@ -12,7 +12,6 @@ final fakeUser = User(
     Perf.realTime: _fakePerf,
     Perf.correspondence: _fakePerf,
     Perf.puzzle: _fakePerf,
-    Perf.storm: _fakePerf,
   }),
 );
 

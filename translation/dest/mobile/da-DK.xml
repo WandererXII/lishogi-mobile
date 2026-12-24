@@ -13,7 +13,6 @@
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Baggrundsbillede</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Fremhævninger på brættet (af sidste træk og skak)</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Brætsposition i liggende tilstand</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Nulstil farver til standard</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Brætindstillinger</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Beregner træk...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Kan deaktiveres i løbet af et parti med brætmenuen</string>
@@ -46,7 +45,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Computeranalyse deaktiveret</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Find felt</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Navngiv felt</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Du har 30 sekunder til at kortlægge så mange felter som muligt!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Kopieret.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Kopiér til udklipsholder</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Ryd gemt træk</string>
@@ -70,7 +68,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Feedback</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Filtre</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Vend ur</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Vend brikker og modstander-oplysninger efter træk</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Parti som GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Få feedback på dine træk</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Goddag, %s</string>
@@ -117,7 +114,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Forstør brik, som trækkes</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Forrige</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Stem opgave ned</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Gennemgå dine tidligere opgaveforsøg.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s spillet</item>
     <item quantity="other">%s spillede</item>
@@ -128,10 +124,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Intet at vise, løs først nogle opgaver!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Opgaver</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Vil du afslutte dette løb?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Intet at vise, ændr venligst filtre</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Intet at vise. Spil nogle runder af Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Løs så mange opgaver som muligt på 3 minutter.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Stem opgave op</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Hurtig parring</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Seneste partier</string>
@@ -148,8 +140,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Mål for trukket brik</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Cirkel</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Kvadrat</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">Farve på tegnet figur</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">Denne farve bruges til figurer, der tegnes i hånden med to fingre.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Hjem-widget</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Fordybelsestilstand</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Skjul systemets brugerflade, mens du spiller. Brug denne funktion, hvis du er generet af systemets navigationsbevægelser i kanterne af skærmen. Gælder for parti- og Tsume Storm-skærme.</string>
@@ -162,8 +152,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Enten tryk eller træk</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Tryk på to felter</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Dine indstillinger er blevet gemt på din Lishogi-konto. De vil blive synkroniseret på alle dine enheder.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Form tegning</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Tegn figurer ved hjælp af to fingre: hold en finger på et tomt felt og træk en anden finger for at tegne en form.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Vis kant</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Berøringsfeedback</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Når aktiveret, vil enheden vibrere kortvarigt, når du flytter eller erobrer en brik.</string>
@@ -182,8 +170,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Sortér venner</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Starter om</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Vis ikke længere trussel</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Denne måned</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Denne uge</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Tillykke! Du har fuldført denne lektion.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Systemfarver</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Omtræk</string>
@@ -248,7 +234,6 @@ At spille ratede partier vil øge stabiliteten.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Vis parti</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Se licenser</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Venter på at modstander slutter sig til...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Se</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Vi er kede af, at du forlader os.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Vil du hellere %s?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Du kan ikke udfordre dig selv</string>

@@ -3,9 +3,7 @@
   <string name="about" comment="Title of the menu and screen with information about the app and the server.">על אודות</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">כל המשחקים</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">בטוח?</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">משחק עיוור</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">הדגשת המשבצות בלוח: המהלך האחרון ושח</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">חזרה לצבעי ברירת המחדל</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">הגדרות לוח</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">מתבצע חישוב מהלכים...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">ניתן לביטול במהלך המשחק באמצעות תפריט הלוח</string>
@@ -26,7 +24,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">ניתוח ממוחשב מושבת</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">מצא/י את המשבצת</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">תן/י שם למשבצת</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">יש לך 30 שניות למקם נכונה כמה שיותר משבצות!</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">העתקה ללוח הגזירים</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">ניקוי המהלך השמור</string>
   <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">עדכונים לגבי משחקים בהתכתבות</string>
@@ -78,10 +75,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">אין מה להראות, לכו לפתור כמה חידות קודם!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">חידות</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">האם לסיים את הסבב?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">אין מה להראות. ניתן לשנות את חתכי הסינון</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">אין מה להראות. שחקו כמה סיבובים של Tsume Storm קודם.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">פתרו כמה שיותר חידות ב־3 דקות.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">הצבעה בעד החידה</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">הצטרפות מהירה</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">משחקים אחרונים</string>
@@ -100,8 +93,6 @@
   <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">הצגת חצי ההמשכים האלטרנטיביים</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">משהו השתבש.</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">מתחיל בעוד</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">החודש</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">השבוע</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">מזל טוב! סיימתם את השיעור.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">צבעי מערכת ההפעלה</string>
   <string name="takeback" comment="Button that asks to take the last move back.">החזרת מהלך</string>
@@ -171,5 +162,4 @@
   <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">שאלות נפוצות לגבי טורנירי הזירה</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">%s לא נתמך בגרסה זו.</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">ממתין שיריב יצטרף...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">צפייה</string>
 </resources>

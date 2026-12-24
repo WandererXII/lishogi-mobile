@@ -15,9 +15,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileAbout => 'Lishogi 概要';
 
   @override
-  String get mobileAcceptRematch => '再戦を受ける';
-
-  @override
   String get mobileAccount => 'アカウント';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileBackgroundImage => '背景画像';
 
   @override
-  String get mobileBlindfold => 'めかくしモード';
-
-  @override
   String get mobileBoardHighlights => '盤面のハイライト（最後の指し手と王手）';
 
   @override
   String get mobileBoardPositionLandscape => '横向きでの盤の位置';
-
-  @override
-  String get mobileBoardReset => '色をデフォルトに戻す';
 
   @override
   String get mobileBoardSettings => '盤面の設定';
@@ -158,18 +149,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileCollapseVariations => '変化手順をかくす';
 
   @override
-  String get mobileColorBlue => '青';
-
-  @override
-  String get mobileColorGreen => '緑';
-
-  @override
-  String get mobileColorRed => '赤';
-
-  @override
-  String get mobileColorYellow => '黄';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'コンピュータ解析は不使用です';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'マスの名前を入力';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => '30 秒の間にできるだけ多くのマスを正しくクリック！';
 
   @override
   String get mobileCopied => 'コピーしました。';
@@ -215,9 +191,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileDangerZone => '要注意の操作';
 
   @override
-  String get mobileDeclineRematch => '再戦を断る';
-
-  @override
   String get mobileDeleteAccountConfirmText => '私は削除されたアカウントが回復できないことを理解しています';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'アカウントを削除';
-
-  @override
-  String get mobileDimBoard => 'ダークモードで盤を暗くする';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return '「$param」がオンの間は使えません';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'コンパクト';
@@ -268,9 +233,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileEnable => '解析する';
 
   @override
-  String get mobileEngineDescription => '将棋をはじめ多くのボードゲームに対応した、無料のオープンソースエンジンです。';
-
-  @override
   String get mobileEngineSettings => 'エンジンの設定';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileFeedbackButton => 'フィードバック';
 
   @override
-  String get mobileFetchPuzzles => 'タップして新しい問題を取得';
-
-  @override
   String get mobileFilters => 'フィルター';
 
   @override
   String get mobileFlipClock => '時計の上下反転';
-
-  @override
-  String get mobileFlipPiecesAfterMove => '1 手ごとに駒と情報を上下反転';
 
   @override
   String get mobileFollowUs => '最新情報はSNSでお知らせします。';
@@ -474,28 +430,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobilePuzzleDownVote => '下げ投票';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'これまでに解いた問題を見直します。';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'データがありません、まず問題をプレイしてから！';
 
   @override
   String get mobilePuzzlesTab => '問題';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'このストームを終了しますか？';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => '条件に合う問題がありません。フィルターを変更してください';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'データがありません。まず Tsume Storm をプレイしてください。';
-
-  @override
-  String get mobilePuzzleStormSubtitle => '3 分間でできるだけ多くの問題を解いてください。';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => '問題のテーマを選びます。';
 
   @override
   String get mobilePuzzleUpVote => '上げ投票';
@@ -522,9 +460,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => '投了する';
-
-  @override
-  String get mobileResult => '結果';
 
   @override
   String get mobileResume => '再開する';
@@ -566,12 +501,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => '四角形';
 
   @override
-  String get mobileSettingsDrawnShapeColor => '描画形状の色';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => '二本の指を使って手描きした形がこの色になります。';
-
-  @override
   String get mobileSettingsHomeWidgets => 'ホーム画面のウィジェット';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => '設定はあなたの Lishogi アカウントに保存されました。すべてのデバイスで有効になります。';
-
-  @override
-  String get mobileSettingsShapeDrawing => '図形の描画';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => '2本の指を使って図形を描くことができます。まず、片方の指で何も無いマスに触れ続けます。その状態で、もう一方の指で盤面をドラッグすると図形を描けます。';
 
   @override
   String get mobileSettingsShowBorder => '盤面のフチの表示';
@@ -656,9 +579,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileShowPassword => 'パスワードを表示';
 
   @override
-  String get mobileShowPieces => '駒を表示';
-
-  @override
   String get mobileShowResult => '結果を表示';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => '狙いの表示をやめる';
-
-  @override
-  String get mobileStormBonusAfter => '以降は10手ごとに+10秒';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1手：+$param2秒';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'ボーナスの値：';
-
-  @override
-  String get mobileStormComboBar => 'コンボバー';
-
-  @override
-  String get mobileStormComboRule => '正解の一手ごとにコンボバーが溜まります。満タンになると時間のボーナスがもらえ、次のボーナスの値も増えます。';
-
-  @override
-  String get mobileStormGoal => '1問解くごとに1点です。時間切れになるまでに、できるだけ多くの点を取りましょう。';
-
-  @override
-  String get mobileStormThisMonth => '今月';
-
-  @override
-  String get mobileStormThisWeek => '今週';
-
-  @override
-  String get mobileStormWrongMove => '間違えるとコンボバーが空になり、10秒失います。';
 
   @override
   String get mobileStudiesOffline => 'オフラインでは研究を利用できません。';
@@ -780,9 +671,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => '対戦相手の参加を待っています…';
-
-  @override
-  String get mobileWatchTab => '見る';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'とても残念です。';

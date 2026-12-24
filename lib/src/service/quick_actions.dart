@@ -60,7 +60,7 @@ class QuickActionService(final Ref ref) {
     quickActions.setShortcutItems(<ShortcutItem>[
       ShortcutItem(
         type: 'play_puzzles',
-        localizedTitle: l10n.puzzleDesc,
+        localizedTitle: l10n.puzzles,
         icon: Platform.isIOS ? 'ExtensionIcon' : 'extension',
       ),
       ShortcutItem(

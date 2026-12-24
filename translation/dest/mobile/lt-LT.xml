@@ -7,7 +7,6 @@
   <string name="addToStudy" comment="Menu action in the analysis screen to add the current position or game to a study.">Pridėti prie studijų</string>
   <string name="allowTakebacksAndHints" comment="Subtitle of the casual mode switch when playing against the offline computer.">Leisti atšaukti ėjimus ir rodyti patarimus</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Lentos paryškinimai (paskutinis ėjimas ir šachas)</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Atstatyti spalvas į pradines</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Apskaičiuojami ėjimai...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Gali būti išjungta partijos metu per lentos meniu</string>
   <string name="cancelRematchOffer" comment="Button of a finished game.">Atšaukti revanšo pasiūlymą</string>
@@ -27,7 +26,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Kompiuterinė analizė išjungta</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Rasti langelį</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Pavadinti langelį</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Turite 30 sekundžių pažymėti kiek galima daugiau langelių!</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Kopijuoti į iškarpinę</string>
   <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Korespondencinių partijų naujienos</string>
   <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Siųstis anotuotą</string>
@@ -79,8 +77,6 @@
   <string name="shareGameURL" comment="Menu action that shares the URL of the current game">Pasidalinti žaidimo adresu</string>
   <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Rodyti variacijų rodykles</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Prasidės po</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Šį mėnesį</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Šią savaitę</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Sveikiname! Jūs pabaigėte šią pamoką.</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Atsiimti ėjimą</string>
   <plurals name="timeagoInNbDays" comment="How long ago, or in how long.">
@@ -159,5 +155,4 @@
   <string name="toggleGlyphAnnotations" comment="Analysis setting: show the annotations of the moves, as ?? or !.">Įjungti ėjimų komentarus</string>
   <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Arenos turnyrų DUK</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Variantas %s nepalaikomas šioje versijoje.</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Žiūrėk</string>
 </resources>

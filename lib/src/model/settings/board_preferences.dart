@@ -4,20 +4,12 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
-import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/color_palette.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
 
 part 'board_preferences.freezed.dart';
 part 'board_preferences.g.dart';
-
-const kBoardDefaultBrightnessFilter = 1.0;
-const kBoardDefaultContrastFilter = 1.0;
-const kBoardDefaultHueFilter = 0.0;
-
-/// The brightness filter of the boards when they are dimmed in dark mode.
-const kBoardDimmedBrightnessFilter = 0.85;
 
 final boardPreferencesProvider = NotifierProvider<BoardPreferences, BoardPrefs>(
   BoardPreferences.new,
@@ -91,10 +83,6 @@ class BoardPreferences() extends Notifier<BoardPrefs> with PreferencesStorage<Bo
     return save(state.copyWith(showBorder: !state.showBorder));
   }
 
-  Future<void> toggleDimInDarkMode() {
-    return save(state.copyWith(dimInDarkMode: !state.dimInDarkMode));
-  }
-
   Future<void> togglePieceAnimation() {
     return save(state.copyWith(pieceAnimation: !state.pieceAnimation));
   }
@@ -118,31 +106,10 @@ class BoardPreferences() extends Notifier<BoardPrefs> with PreferencesStorage<Bo
   Future<void> toggleMoveListDisplay() {
     return save(state.copyWith(moveListDisplay: !state.moveListDisplay));
   }
-
-  Future<void> toggleEnableShapeDrawings() {
-    return save(state.copyWith(enableShapeDrawings: !state.enableShapeDrawings));
-  }
-
-  Future<void> setShapeColor(ShapeColor shapeColor) {
-    return save(state.copyWith(shapeColor: shapeColor));
-  }
-
-  Future<void> adjustColors({double? brightness, double? contrast, double? hue}) {
-    return save(
-      state.copyWith(
-        brightness: brightness ?? state.brightness,
-        contrast: contrast ?? state.contrast,
-        hue: hue ?? state.hue,
-      ),
-    );
-  }
 }
 
 @Freezed(fromJson: true, toJson: true)
 sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
-  @Assert(
-    'brightness >= 0.2 && brightness <= 1.4, contrast >= 0.4 && contrast <= 2.0 && hue >= 0.0 && hue <= 360.0',
-  )
   const factory({
     @JsonKey(
       defaultValue: StandardPieceSet.ryoko1Kanji,
@@ -170,23 +137,10 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     @JsonKey(defaultValue: true) required bool moveListDisplay,
     @JsonKey(defaultValue: true) required bool premoves,
     @JsonKey(defaultValue: true) required bool confirmResign,
-
-    /// Whether to enable shape drawings on the board for games and puzzles.
-    @JsonKey(defaultValue: true) required bool enableShapeDrawings,
     @JsonKey(defaultValue: true) required bool magnifyDraggedPiece,
     @JsonKey(defaultValue: DragTargetKind.circle, unknownEnumValue: DragTargetKind.circle)
     required DragTargetKind dragTargetKind,
-    @JsonKey(defaultValue: ShapeColor.green, unknownEnumValue: ShapeColor.green)
-    required ShapeColor shapeColor,
     @JsonKey(defaultValue: false) required bool showBorder,
-
-    /// Whether to dim the boards in dark mode, overriding the [brightness] filter.
-    ///
-    /// On for new installs ([defaults]), off for stored preferences that predate the setting.
-    @JsonKey(defaultValue: false) required bool dimInDarkMode,
-    @JsonKey(defaultValue: kBoardDefaultBrightnessFilter) required double brightness,
-    @JsonKey(defaultValue: kBoardDefaultContrastFilter) required double contrast,
-    @JsonKey(defaultValue: kBoardDefaultHueFilter) required double hue,
   }) = _BoardPrefs;
 
   static const defaults = BoardPrefs(
@@ -205,47 +159,17 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     confirmResign: true,
     pieceShiftMethod: PieceShiftMethod.either,
     moveOnRelease: false,
-    enableShapeDrawings: true,
     magnifyDraggedPiece: true,
     dragTargetKind: DragTargetKind.circle,
-    shapeColor: ShapeColor.green,
     showBorder: false,
-    dimInDarkMode: true,
-    brightness: kBoardDefaultBrightnessFilter,
-    contrast: kBoardDefaultContrastFilter,
-    hue: kBoardDefaultHueFilter,
   );
 
-  bool get hasColorAdjustments =>
-      brightness != kBoardDefaultBrightnessFilter ||
-      contrast != kBoardDefaultContrastFilter ||
-      hue != kBoardDefaultHueFilter;
-
-  /// The width of the border around the boards, with the coordinates.
-  double get borderWidth => showBorder ? 16.0 : 0.0;
-
-  /// Whether the boards are dimmed when the app has the [appBrightness], overriding the
-  /// [brightness] filter.
-  bool isDimmed(Brightness appBrightness) => dimInDarkMode && appBrightness == .dark;
-
-  /// The brightness filter to apply to the boards when the app has the [appBrightness].
-  double effectiveBrightness(Brightness appBrightness) =>
-      isDimmed(appBrightness) ? kBoardDimmedBrightnessFilter : brightness;
-
   /// The settings of the boards, with the coordinates used by the [notation] of the moves.
-  ShogiboardSettings toBoardSettings({
-    required Brightness appBrightness,
-    MoveNotation notation = .western,
-  }) {
+  ShogiboardSettings toBoardSettings({MoveNotation notation = .western}) {
     return ShogiboardSettings(
       pieceAssets: pieceSet.assets,
       colorScheme: boardTheme.colors,
-      brightness: effectiveBrightness(appBrightness),
-      contrast: contrast,
-      hue: hue,
-      border: showBorder
-          ? BoardBorder(color: darken(boardTheme.colors.board, 0.2), width: borderWidth)
-          : null,
+      enableBorder: showBorder,
       showValidMoves: showLegalMoves,
       showLastMove: boardHighlights,
       enableCoordinates: coordinates,
@@ -257,7 +181,9 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
       dragTargetKind: dragTargetKind,
       pieceShiftMethod: pieceShiftMethod,
       moveOnRelease: moveOnRelease,
-      drawShape: DrawShapeOptions(enable: enableShapeDrawings, newShapeColor: shapeColor.color),
+      // A square is big enough for a finger, while with zoom a tapped move would only be played when
+      // the finger is lifted.
+      enableZoom: false,
     );
   }
 
@@ -269,7 +195,7 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
       pieceAnimation ? const Duration(milliseconds: 150) : Duration.zero;
 }
 
-/// The brushes of the shapes, with the colors they have on the website.
+/// The brushes of the shapes shown by the app and in studies, with the colors of the website.
 enum ShapeColor() {
   green,
   red,

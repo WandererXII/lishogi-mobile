@@ -74,11 +74,7 @@ class _PieceSetScreenState() extends ConsumerState<PieceSetScreen> {
                 alignment: .topLeft,
                 child: Stack(
                   children: [
-                    ColorAdjustFilter(
-                      brightness: boardPrefs.effectiveBrightness(Theme.of(context).brightness),
-                      hue: boardPrefs.hue,
-                      child: BoardThemeThumbnail(theme: boardPrefs.boardTheme),
-                    ),
+                    BoardThemeThumbnail(theme: boardPrefs.boardTheme),
                     Row(
                       children: [
                         for (final piece in _pieces)

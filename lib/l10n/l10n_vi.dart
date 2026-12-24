@@ -15,9 +15,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileAbout => 'Về chúng tôi';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Tài khoản';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileBackgroundImage => 'Hình ảnh nền';
 
   @override
-  String get mobileBlindfold => 'Bịt mắt';
-
-  @override
   String get mobileBoardHighlights => 'Đánh dấu trên bàn cờ (nước đi mới nhất và nước chiếu)';
 
   @override
   String get mobileBoardPositionLandscape => 'Vị trí bàn cờ ở chế độ ngang';
-
-  @override
-  String get mobileBoardReset => 'Đặt lại màu về mặc định';
 
   @override
   String get mobileBoardSettings => 'Cài đặt bàn cờ';
@@ -158,18 +149,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileCollapseVariations => 'Thu gọn các biến';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Phân tích từ máy tính bị vô hiệu hóa';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Điền tên ô cờ';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Cố gắng tìm đúng nhiều ô nhất có thể trong vòng 30 giây!';
 
   @override
   String get mobileCopied => 'Đã sao chép.';
@@ -215,9 +191,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileDangerZone => 'Khu vực nguy hiểm';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'Tôi hiểu rằng các tài khoản bị xóa sẽ không thể khôi phục được';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Xoá tài khoản của bạn';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Thu gọn';
@@ -268,9 +233,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileEnable => 'Bật';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Thiết đặt công cụ';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileFeedbackButton => 'Phản hồi';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Bộ lọc';
 
   @override
   String get mobileFlipClock => 'Xoay đồng hồ';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Đảo chiều quân cờ và thông tin đối thủ sau mỗi nước đi';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Không thích câu đố';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Xem lại những lần giải đố trước đây của bạn.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Chưa có gì cả, hãy giải một vài câu đố trước đã!';
 
   @override
   String get mobilePuzzlesTab => 'Câu đố';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Bạn có muốn kết thúc lượt chạy này không?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Không có gì để hiển thị, vui lòng thay đổi bộ lọc';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Không có gì để xem. Chơi một vài ván Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Giải càng nhiều câu đố càng tốt trong 3 phút.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Thích câu đố';
@@ -522,9 +460,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Chịu thua';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Tiếp tục';
@@ -566,12 +501,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Hình vuông';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Màu sắc hình vẽ';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Màu này được dùng cho các hình vẽ bằng hai ngón tay.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Tiện ích trang chủ';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Các tùy chọn của bạn đã được lưu trong tài khoản Lishogi. Chúng sẽ được đồng bộ hóa trên tất cả các thiết bị của bạn.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Vẽ hình';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Vẽ hình bằng hai ngón tay: giữ một ngón tay trên một hình vuông trống và kéo một ngón tay khác để vẽ một hình dạng.';
 
   @override
   String get mobileSettingsShowBorder => 'Hiển thị đường viền';
@@ -656,9 +579,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileShowPassword => 'Hiện mật khẩu';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Xem kết quả';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Dừng hiện mối nguy';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Tháng này';
-
-  @override
-  String get mobileStormThisWeek => 'Tuần này';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Đang chờ đối thủ tham gia...';
-
-  @override
-  String get mobileWatchTab => 'Xem';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Chúng tôi rất tiếc khi thấy bạn rời đi.';

@@ -15,9 +15,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileAbout => 'Rólunk';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Account';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileBackgroundImage => 'Background image';
 
   @override
-  String get mobileBlindfold => 'Vakjátszma mód';
-
-  @override
   String get mobileBoardHighlights => 'Kiemelés a táblán (utolsó lépés és sakk)';
 
   @override
   String get mobileBoardPositionLandscape => 'Board position in landscape mode';
-
-  @override
-  String get mobileBoardReset => 'Színek visszaállítása az alapértékre';
 
   @override
   String get mobileBoardSettings => 'Board settings';
@@ -158,18 +149,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileCollapseVariations => 'Változatok elrejtése';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Számítógépes elemzés letiltva';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Nevezd meg a mezőt';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => '30 másodperced van helyesen megnevezni annyi mezőt amennyit csak tudsz!';
 
   @override
   String get mobileCopied => 'Copied.';
@@ -215,9 +191,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileDangerZone => 'Danger zone';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Delete your account';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Kompakt';
@@ -268,9 +233,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileEnable => 'Engedélyezve';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Engine settings';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileFeedbackButton => 'Visszajelzés';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filters';
 
   @override
   String get mobileFlipClock => 'Flip clock';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Flip pieces and opponent info after move';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Nem tetszett';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Oldj meg néhány feladványt a statisztika megjelenítéséhez!';
 
   @override
   String get mobilePuzzlesTab => 'Feladvány';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Befejezed ezt a menetet?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Nincs megjeleníthető elem, változtasd meg a szűrőket!';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Nincs mit mutatni. Játssz \"Tsume Storm\"-ot!';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Oldd meg a lehető legtöbb feladványt 3 perc alatt!';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Tetszett';
@@ -522,9 +460,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Játszma feladása';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Folytatás';
@@ -566,12 +501,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Négyzet';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Kezdőlap widget-ek';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Alakzatok rajzolása';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Alakzatok rajzolása két ujjal: egyik ujjadat tartsd egy üres mezőn, a másikkal érintéssel kört, húzással nyilat rajzolhatsz a sakktáblára.';
 
   @override
   String get mobileSettingsShowBorder => 'Show border';
@@ -656,9 +579,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileShowPassword => 'Show password';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Eredmény mutatása';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Ne mutasd a fenyegetéseket';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Ebben a hónapban';
-
-  @override
-  String get mobileStormThisWeek => 'Ezen a héten';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Várakozás az ellenfél csatlakozására...';
-
-  @override
-  String get mobileWatchTab => 'Néznivaló';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

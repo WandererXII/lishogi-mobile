@@ -10,14 +10,10 @@ import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_controller.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_queue_filler.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_solve_limit.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
-import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/app_links_service.dart';
@@ -33,21 +29,16 @@ import 'package:lichess_mobile/src/view/puzzle/puzzle_board.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_error_board_widget.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_feedback_widget.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_session_widget.dart';
-import 'package:lichess_mobile/src/view/settings/board_settings_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
-import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/rich_link_text.dart';
-import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shogiground/shogiground.dart';
@@ -151,11 +142,13 @@ class const _Title({required final PuzzleThemeKey angle, final PuzzleContext? in
       return Text(context.l10n.puzzlePuzzleOfTheDay);
     }
 
-    return Text(
-      angle == PuzzleThemeKey.mix ? context.l10n.puzzleDesc : angle.l10n(context.l10n).name,
-    );
+    return Text(angle == PuzzleThemeKey.mix ? context.l10n.puzzles : angle.l10n(context.l10n).name);
   }
 }
+
+String _loadErrorMessage(BuildContext context, WidgetRef ref) => ref.watch(isDeviceOnlineProvider)
+    ? 'Could not load the puzzle.'
+    : context.l10n.mobileNoInternet;
 
 class const _LoadNextPuzzle({
   required final GlobalKey boardKey,
@@ -180,12 +173,13 @@ class const _LoadNextPuzzle({
             body: _Body(boardKey: boardKey, initialPuzzleContext: value),
           );
         }
-      case AsyncError(:final error, :final stackTrace):
+      // Also while it is tried again.
+      case AsyncValue(:final error?, :final stackTrace):
         debugPrint('SEVERE: [PuzzleScreen] could not load next puzzle; $error\n$stackTrace');
         return _PuzzleScaffold(
           angle: angle,
           initialPuzzleContext: null,
-          body: PuzzleErrorBoardWidget(errorMessage: error.toString()),
+          body: PuzzleErrorBoardWidget(errorMessage: _loadErrorMessage(context, ref)),
         );
       case _:
         return _PuzzleScaffold(
@@ -220,11 +214,12 @@ class const _LoadReplayPuzzle({required final GlobalKey boardKey, required final
             body: _Body(boardKey: boardKey, initialPuzzleContext: value),
           );
         }
-      case AsyncError(:final error, :final stackTrace):
+      // Also while it is tried again.
+      case AsyncValue(:final error?, :final stackTrace):
         debugPrint('SEVERE: [PuzzleScreen] could not load replay puzzles; $error\n$stackTrace');
         final errorMsg = error.toString().contains('404')
             ? context.l10n.mobileNoPuzzlesToReplay
-            : error.toString();
+            : _loadErrorMessage(context, ref);
         return _PuzzleScaffold(
           angle: _angle,
           initialPuzzleContext: null,
@@ -284,12 +279,13 @@ class const _LoadPuzzleFromId({
           initialPuzzleContext: initialPuzzleContext,
           body: _Body(boardKey: boardKey, initialPuzzleContext: initialPuzzleContext),
         );
-      case AsyncError(:final error, :final stackTrace):
+      // Also while it is tried again.
+      case AsyncValue(:final error?, :final stackTrace):
         debugPrint('SEVERE: [PuzzleScreen] could not load next puzzle; $error\n$stackTrace');
         return _PuzzleScaffold(
           angle: angle,
           initialPuzzleContext: null,
-          body: PuzzleErrorBoardWidget(errorMessage: error.toString()),
+          body: PuzzleErrorBoardWidget(errorMessage: _loadErrorMessage(context, ref)),
         );
       case _:
         return _PuzzleScaffold(
@@ -312,17 +308,6 @@ class const _PuzzleScaffold({
       child: PlatformScaffold(
         extendBodyBehindAppBar: false,
         appBar: PlatformAppBar(
-          actions: [
-            if (initialPuzzleContext case final initialPuzzleContext?)
-              SemanticIconButton(
-                onPressed: () => showAdaptiveNavigationSheet<void>(
-                  context: context,
-                  builder: (_) => _PuzzleSettingsScreen(initialPuzzleContext),
-                ),
-                semanticsLabel: context.l10n.settingsSettings,
-                icon: const Icon(Icons.settings),
-              ),
-          ],
           title: _Title(angle: angle, initialPuzzleContext: initialPuzzleContext),
         ),
         body: body,
@@ -340,6 +325,12 @@ class const _Body({
 }
 
 class _BodyState() extends ConsumerState<_Body> {
+  /// The height of the feedback, at least: a title and two lines.
+  static const _feedbackHeight = 64.0;
+
+  /// The height of the source, at the default text size.
+  static const _sourceHeight = 20.0;
+
   bool _isBoardTurned = false;
 
   Future<void> _vote({required bool isUp}) async {
@@ -373,28 +364,33 @@ class _BodyState() extends ConsumerState<_Body> {
     final boardSettings = ref
         .watchBoardSettings(context)
         .forPlay(context)
-        .copyWith(
-          enablePremoves: boardPreferences.premoves,
-          drawShape: DrawShapeOptions(
-            enable: boardPreferences.enableShapeDrawings,
-            newShapeColor: boardPreferences.shapeColor.color,
-          ),
-        );
+        .copyWith(enablePremoves: boardPreferences.premoves);
     final hintColor = ShapeColor.green.color;
-    final feedback = PuzzleFeedbackWidget(
-      puzzle: puzzleState.puzzle,
-      state: puzzleState,
-      onVote: puzzleState.canVote ? (isUp) => _vote(isUp: isUp) : null,
+    final feedback = PuzzleFeedbackWidget(puzzle: puzzleState.puzzle, state: puzzleState);
+    final status = _PuzzleStatus(
+      initialPuzzleContext: widget.initialPuzzleContext,
+      onVote: (isUp) => _vote(isUp: isUp),
     );
-    final status = _PuzzleStatus(initialPuzzleContext: widget.initialPuzzleContext);
+    // It can tell the solution, so not before the end.
+    final source = switch (puzzleState) {
+      PuzzleState(mode: .view, puzzle: Puzzle(puzzle: final data)) when data.gameId == null =>
+        PuzzleSourceText(author: data.author, description: data.description),
+      _ => null,
+    };
 
     final content = SafeArea(
       // view padding can change on Android when immersive mode is enabled, so to prevent any
       // board vertical shift, we set `maintainBottomViewPadding` to true.
       maintainBottomViewPadding: true,
       child: BoardTableLayout(
-        minTopHeight: 64.0,
-        minBottomHeight: 52.0,
+        minTopHeight: _feedbackHeight,
+        minBottomHeight:
+            PuzzleSessionWidget.height +
+            4.0 +
+            // The line of the source, from the start so that nothing moves.
+            (puzzleState.puzzle.puzzle.gameId == null
+                ? MediaQuery.textScalerOf(context).scale(_sourceHeight)
+                : 0.0),
         boardBuilder: (layout) => PuzzleBoard(
           key: widget.boardKey,
           initialPuzzleContext: widget.initialPuzzleContext,
@@ -409,26 +405,36 @@ class _BodyState() extends ConsumerState<_Body> {
           },
           settings: boardSettings,
         ),
-        top: Center(child: feedback),
-        bottom: SingleChildScrollView(child: status),
+        top: feedback,
+        bottom: SingleChildScrollView(
+          padding: const EdgeInsets.only(top: 4.0),
+          child: Column(crossAxisAlignment: .stretch, children: [status, ?source]),
+        ),
         side: Column(
           crossAxisAlignment: .stretch,
           children: [
-            Center(child: feedback),
+            SizedBox(height: _feedbackHeight, child: feedback),
             status,
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.only(top: 16.0),
+                padding: const EdgeInsets.only(top: 8.0),
                 child: Card(
                   clipBehavior: .hardEdge,
                   margin: EdgeInsets.zero,
                   child: SingleChildScrollView(
-                    child: DebouncedGameTreeView(
-                      root: puzzleState.root,
-                      currentPath: puzzleState.currentPath,
-                      shouldShowComputerAnalysis: false,
-                      shouldShowComments: false,
-                      shouldShowAnnotations: false,
+                    child: Column(
+                      crossAxisAlignment: .stretch,
+                      children: [
+                        DebouncedGameTreeView(
+                          root: puzzleState.root,
+                          currentPath: puzzleState.currentPath,
+                          shouldShowComputerAnalysis: false,
+                          shouldShowComments: false,
+                          shouldShowAnnotations: false,
+                        ),
+                        if (source != null)
+                          Padding(padding: const EdgeInsets.all(8.0), child: source),
+                      ],
                     ),
                   ),
                 ),
@@ -455,61 +461,117 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 }
 
-class const _PuzzleStatus({required final PuzzleContext initialPuzzleContext})
-    extends ConsumerWidget {
+/// The marks of the session. At the end of a puzzle, the rating and the votes join them.
+///
+/// Their places are kept free before that, so that nothing moves.
+class const _PuzzleStatus({
+  required final PuzzleContext initialPuzzleContext,
+  required final void Function(bool isUp) onVote,
+}) extends ConsumerWidget {
+  static const _sideWidth = 2 * kMinInteractiveDimension;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ctrlProvider = puzzleControllerProvider(initialPuzzleContext);
-    final puzzleState = ref.watch(ctrlProvider);
-    final initialRating = initialPuzzleContext.userRating?.rating;
+    final state = ref.watch(puzzleControllerProvider(initialPuzzleContext));
+    final session = PuzzleSessionWidget(initialPuzzleContext: initialPuzzleContext);
+    if (initialPuzzleContext.userId == null) return session;
+
+    final nextRating = state.nextContext?.userRating?.rating;
+    final rating = state.userRating?.rating ?? nextRating;
+
+    return Row(
+      children: [
+        SizedBox(
+          width: _sideWidth,
+          height: PuzzleSessionWidget.height,
+          child: state.mode == .view && rating != null
+              ? FittedBox(
+                  fit: .scaleDown,
+                  child: Column(
+                    children: [
+                      Text(
+                        context.l10n.rating,
+                        style: TextTheme.of(context).labelSmall
+                            ?.copyWith(color: textShade(context, Styles.subtitleOpacity)),
+                      ),
+                      TweenAnimationBuilder<double>(
+                        tween: Tween<double>(
+                          begin: rating.toDouble(),
+                          end: (nextRating ?? rating).toDouble(),
+                        ),
+                        duration: const Duration(milliseconds: 500),
+                        builder: (context, double rating, _) => Text(
+                          rating.truncate().toString(),
+                          style: const TextStyle(fontSize: 16.0, fontWeight: .bold, height: 1.2),
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : null,
+        ),
+        Expanded(child: session),
+        SizedBox(
+          width: _sideWidth,
+          height: PuzzleSessionWidget.height,
+          child: state.mode == .view && state.canVote && ref.watch(isDeviceOnlineProvider)
+              ? Row(
+                  children: [
+                    for (final (isUp, icon, selectedIcon, label) in [
+                      (
+                        true,
+                        Icons.thumb_up_outlined,
+                        Icons.thumb_up,
+                        context.l10n.mobilePuzzleUpVote,
+                      ),
+                      (
+                        false,
+                        Icons.thumb_down_outlined,
+                        Icons.thumb_down,
+                        context.l10n.mobilePuzzleDownVote,
+                      ),
+                    ])
+                      Expanded(
+                        child: SemanticIconButton(
+                          icon: Icon(state.vote == isUp ? selectedIcon : icon),
+                          iconSize: 20.0,
+                          color: state.vote == isUp ? ColorScheme.of(context).primary : null,
+                          semanticsLabel: label,
+                          onPressed: () => onVote(isUp),
+                        ),
+                      ),
+                  ],
+                )
+              : null,
+        ),
+      ],
+    );
+  }
+}
+
+/// Where a puzzle that does not come from a game of lishogi was found.
+class const PuzzleSourceText({
+  required final String? author,
+  required final String? description,
+  super.key,
+}) extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final style = TextTheme.of(context).bodySmall
+        ?.copyWith(color: textShade(context, Styles.subtitleOpacity));
 
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: .min,
       children: [
-        if (initialRating != null)
-          Padding(
-            padding: const EdgeInsets.only(top: 10.0),
-            child: Row(
-              children: [
-                Text(context.l10n.rating),
-                const SizedBox(width: 5.0),
-                TweenAnimationBuilder<double>(
-                  tween: Tween<double>(
-                    begin: initialRating.toDouble(),
-                    end: (puzzleState.nextContext?.userRating?.rating ?? initialRating).toDouble(),
-                  ),
-                  duration: const Duration(milliseconds: 500),
-                  builder: (context, double rating, _) {
-                    return Text(
-                      rating.truncate().toString(),
-                      style: const TextStyle(fontSize: 16.0, fontWeight: FontWeight.bold),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
-        PuzzleSessionWidget(initialPuzzleContext: initialPuzzleContext),
-        // It can tell the solution, so not before the end.
-        if (puzzleState case PuzzleState(
-          mode: .view,
-          puzzle: Puzzle(puzzle: PuzzleData(gameId: null, :final author, :final description)),
-        ))
-          Padding(
-            padding: const EdgeInsets.only(top: 10.0),
-            child: Column(
-              crossAxisAlignment: .start,
-              children: [
-                RichLinkText(
-                  text: context.l10n.puzzlePuzzleSource(author ?? context.l10n.puzzleUnknownAuthor),
-                  linkStyle: Styles.linkStyle(context),
-                  onOpen: (link) => ref.read(appLinksServiceProvider).onLinkifyOpen(context, link),
-                ),
-                if (description != null)
-                  Text(description, style: TextStyle(color: textShade(context, 0.7))),
-              ],
-            ),
-          ),
+        RichLinkText(
+          text: context.l10n.puzzlePuzzleSource(author ?? context.l10n.puzzleUnknownAuthor),
+          style: style,
+          linkStyle: Styles.linkStyle(context),
+          textAlign: .center,
+          onOpen: (link) => ref.read(appLinksServiceProvider).onLinkifyOpen(context, link),
+        ),
+        if (description case final description?)
+          Text(description, style: style, textAlign: .center),
       ],
     );
   }
@@ -624,6 +686,8 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
               BottomBarButton(
                 onTap: puzzleState.nextContext != null
                     ? () => ref.read(ctrlProvider.notifier).onLoadPuzzle(puzzleState.nextContext!)
+                    : puzzleState.isQueueEmpty
+                    ? _loadNextPuzzle
                     : null,
                 highlighted: true,
                 label: context.l10n.puzzleContinueTraining,
@@ -659,6 +723,13 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
         ),
       ],
     );
+  }
+
+  Future<void> _loadNextPuzzle() async {
+    final isFound = await ref
+        .read(puzzleControllerProvider(widget.initialPuzzleContext).notifier)
+        .loadNextPuzzle();
+    if (!isFound && mounted) showSnackBar(context, context.l10n.mobileGoOnlineForPuzzles);
   }
 
   Future<void> _showPuzzleMenu(BuildContext context, WidgetRef ref) {
@@ -713,162 +784,5 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
 
   void _moveBackward(WidgetRef ref) {
     ref.read(puzzleControllerProvider(widget.initialPuzzleContext).notifier).userPrevious();
-  }
-}
-
-/// The first page of the puzzle settings sheet.
-class const _PuzzleSettingsScreen(final PuzzleContext initialPuzzleContext) extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final authUser = ref.watch(authControllerProvider);
-    final autoNext = ref.watch(puzzlePreferencesProvider.select((value) => value.autoNext));
-    final nbOfflinePuzzles = ref.watch(
-      puzzlePreferencesProvider.select((value) => value.nbOfflinePuzzles),
-    );
-    final rated = ref.watch(puzzlePreferencesProvider.select((value) => value.rated));
-    final ctrlProvider = puzzleControllerProvider(initialPuzzleContext);
-    final puzzleState = ref.watch(ctrlProvider);
-    final difficulty = ref.watch(puzzlePreferencesProvider.select((state) => state.difficulty));
-    final isSoundEnabled = ref.watch(generalPreferencesProvider).isSoundEnabled;
-    final isOnline = ref.watch(isDeviceOnlineProvider);
-    final isFillingQueue = ref.watch(puzzleQueueFillerProvider);
-
-    return PlatformScaffold(
-      appBar: PlatformAppBar(title: Text(context.l10n.settingsSettings)),
-      body: ListView(
-        children: [
-          ListSection(
-            materialFilledCard: true,
-            children: [
-              SwitchSettingTile(
-                title: Text(context.l10n.sound),
-                value: isSoundEnabled,
-                onChanged: (value) {
-                  ref.read(generalPreferencesProvider.notifier).toggleSoundEnabled();
-                },
-              ),
-              if (initialPuzzleContext.userId != null &&
-                  initialPuzzleContext.replayRemaining == null &&
-                  puzzleState.mode != PuzzleMode.view &&
-                  isOnline)
-                StatefulBuilder(
-                  builder: (context, setState) {
-                    PuzzleDifficulty selectedDifficulty = difficulty;
-                    return SettingsListTile(
-                      settingsLabel: Text(context.l10n.puzzleDifficultyLevel),
-                      settingsValue: puzzleDifficultyL10n(context, difficulty),
-                      onTap: puzzleState.isChangingDifficulty
-                          ? null
-                          : () {
-                              showChoicePicker(
-                                context,
-                                choices: PuzzleDifficulty.values,
-                                selectedItem: difficulty,
-                                labelBuilder: (t) => Text(puzzleDifficultyL10n(context, t)),
-                                onSelectedItemChanged: (PuzzleDifficulty? d) {
-                                  if (d != null) {
-                                    setState(() {
-                                      selectedDifficulty = d;
-                                    });
-                                  }
-                                },
-                              ).then((_) async {
-                                if (selectedDifficulty == difficulty) {
-                                  return;
-                                }
-                                final nextContext = await ref
-                                    .read(ctrlProvider.notifier)
-                                    .changeDifficulty(selectedDifficulty);
-                                if (context.mounted && nextContext != null) {
-                                  ref.read(ctrlProvider.notifier).onLoadPuzzle(nextContext);
-                                }
-                              });
-                            },
-                    );
-                  },
-                ),
-              SwitchSettingTile(
-                title: Text(context.l10n.puzzleJumpToNextPuzzleImmediately),
-                value: autoNext,
-                onChanged: (value) {
-                  ref.read(puzzlePreferencesProvider.notifier).setAutoNext(value);
-                },
-              ),
-              // Offline queue length is a logged-in-only feature: anonymous
-              // players face a much higher server rate limit for fetching
-              // puzzles, so the setting is hidden for them. It is also limited to
-              // the mix angle (see [isConfigurableOfflineQueueAngle]).
-              if (initialPuzzleContext.userId != null &&
-                  isConfigurableOfflineQueueAngle(initialPuzzleContext.angle))
-                SettingsListTile(
-                  trailing: isFillingQueue
-                      ? const SizedBox(
-                          width: 20,
-                          height: 20,
-                          child: CircularProgressIndicator.adaptive(strokeWidth: 2),
-                        )
-                      : null,
-                  settingsLabel: Text(context.l10n.mobileNbOfflinePuzzles),
-                  settingsValue: nbOfflinePuzzles.toString(),
-                  enabled: !isFillingQueue,
-                  onTap: isFillingQueue
-                      ? null
-                      : () {
-                          int selectedNb = nbOfflinePuzzles;
-                          showChoicePicker(
-                            context,
-                            choices: kOfflinePuzzlesChoices,
-                            selectedItem: nbOfflinePuzzles,
-                            labelBuilder: (t) => Text(t.toString()),
-                            onSelectedItemChanged: (int? nb) {
-                              if (nb != null) {
-                                selectedNb = nb;
-                              }
-                            },
-                          ).then((_) async {
-                            if (selectedNb == nbOfflinePuzzles) {
-                              return;
-                            }
-                            // Await the save: the fill reads the count from the
-                            // preferences state, so it must be up to date before
-                            // the fill starts, or it would be a silent no-op.
-                            await ref
-                                .read(puzzlePreferencesProvider.notifier)
-                                .setNbOfflinePuzzles(selectedNb);
-                            if (!context.mounted) return;
-                            unawaited(
-                              ref
-                                  .read(puzzleQueueFillerProvider.notifier)
-                                  .fill(
-                                    userId: initialPuzzleContext.userId,
-                                    angle: initialPuzzleContext.angle,
-                                  ),
-                            );
-                          });
-                        },
-                ),
-              if (authUser != null && initialPuzzleContext.replayRemaining == null)
-                SwitchSettingTile(
-                  title: Text(context.l10n.rated),
-                  // ignore: avoid_bool_literals_in_conditional_expressions
-                  value: initialPuzzleContext.casual == true ? false : rated,
-                  onChanged: initialPuzzleContext.casual == true
-                      ? null
-                      : (value) {
-                          ref.read(puzzlePreferencesProvider.notifier).setRated(value);
-                        },
-                ),
-              ListTile(
-                title: Text(context.l10n.mobileBoardSettings),
-                trailing: const CupertinoListTileChevron(),
-                onTap: () {
-                  Navigator.of(context).push(BoardSettingsScreen.buildRoute());
-                },
-              ),
-            ],
-          ),
-        ],
-      ),
-    );
   }
 }

@@ -121,9 +121,7 @@ sealed class const User._() with _$User {
       perfs: IMap({
         for (final entry in receivedPerfsMap.entries)
           if (Perf.nameMap.containsKey(entry.key))
-            Perf.nameMap.get(entry.key)!: entry.key == 'storm'
-                ? UserPerf.fromJsonStreak(entry.value)
-                : UserPerf.fromJson(entry.value),
+            Perf.nameMap.get(entry.key)!: UserPerf.fromJson(entry.value),
       }),
       followable: pick('followable').asBoolOrNull(),
       following: pick('following').asBoolOrNull(),
@@ -214,7 +212,6 @@ sealed class const UserPerf._() with _$UserPerf {
     required int ratingDeviation,
     required int progression,
     int? games,
-    int? runs,
     bool? provisional,
   }) = _UserPerf;
 
@@ -225,19 +222,10 @@ sealed class const UserPerf._() with _$UserPerf {
     ratingDeviation: pick('rd').asIntOrThrow(),
     progression: pick('prog').asIntOrThrow(),
     games: pick('games').asIntOrNull(),
-    runs: pick('runs').asIntOrNull(),
     provisional: pick('prov').asBoolOrNull(),
   );
 
-  factory fromJsonStreak(Map<String, dynamic> json) => UserPerf(
-    rating: UserActivityStreak.fromJson(json).score,
-    ratingDeviation: 0,
-    progression: 0,
-    runs: UserActivityStreak.fromJson(json).runs,
-    provisional: null,
-  );
-
-  int get numberOfGamesOrRuns => games ?? runs ?? 0;
+  int get numberOfGames => games ?? 0;
 }
 
 @freezed
@@ -280,16 +268,6 @@ sealed class UserActivityTournament with _$UserActivityTournament {
 }
 
 @freezed
-sealed class UserActivityStreak with _$UserActivityStreak {
-  const factory({required int runs, required int score}) = _UserActivityStreak;
-
-  factory fromJson(Map<String, dynamic> json) => UserActivityStreak.fromPick(pick(json).required());
-
-  factory fromPick(RequiredPick pick) =>
-      UserActivityStreak(runs: pick('runs').asIntOrThrow(), score: pick('score').asIntOrThrow());
-}
-
-@freezed
 sealed class UserActivityScore with _$UserActivityScore {
   const factory({
     required int win,
@@ -323,7 +301,6 @@ sealed class const UserActivity._() with _$UserActivity {
     UserActivityTournament? bestTournament,
     int? tournamentNb,
     UserActivityScore? puzzles,
-    UserActivityStreak? storm,
     IMap<Perf, UserActivityScore>? correspondenceEnds,
     int? correspondenceMovesNb,
     int? correspondenceGamesNb,
@@ -336,7 +313,6 @@ sealed class const UserActivity._() with _$UserActivity {
       tournamentNb == null &&
       bestTournament == null &&
       puzzles == null &&
-      storm == null &&
       correspondenceEnds == null &&
       correspondenceMovesNb == null &&
       correspondenceGamesNb == null;
@@ -479,10 +455,10 @@ extension PerfsHelpers on IMap<Perf, UserPerf> {
       Perf.values
           .where((element) {
             final p = this[element];
-            return p != null && p.numberOfGamesOrRuns > 0 && p.ratingDeviation < kClueLessDeviation;
+            return p != null && p.numberOfGames > 0 && p.ratingDeviation < kClueLessDeviation;
           })
           .toList(growable: false)
-        ..sort((p1, p2) => this[p2]!.numberOfGamesOrRuns.compareTo(this[p1]!.numberOfGamesOrRuns));
+        ..sort((p1, p2) => this[p2]!.numberOfGames.compareTo(this[p1]!.numberOfGames));
 
   int? get displayRating => sortedUserPerfs.isEmpty ? null : this[sortedUserPerfs.first]?.rating;
   IconData? get displayIcon => sortedUserPerfs.isEmpty ? null : sortedUserPerfs.first.icon;

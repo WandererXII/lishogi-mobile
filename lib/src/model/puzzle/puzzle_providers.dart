@@ -8,7 +8,6 @@ import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
-import 'package:lichess_mobile/src/model/puzzle/storm.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/puzzle_service.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
@@ -16,23 +15,18 @@ import 'package:lichess_mobile/src/utils/riverpod.dart';
 /// Reads the next unsolved puzzle of [angle] from the local queue, without ever syncing with the
 /// server.
 ///
-/// This is what the puzzle tab previews use: merely listing angles must not download anything, or
-/// opening the tab fires one batch request per saved angle at once. Refilling the queue is
-/// [nextPuzzleProvider]'s job, and only happens when the user actually opens a puzzle.
+/// It only tells the puzzle tab whether there is something to play: filling the queue is
+/// [nextPuzzleProvider]'s job, when the user opens a puzzle.
 ///
-/// The one exception is the mix angle: it is the tab's main entry, and the only preview shown
-/// before anything has ever been downloaded, so an empty queue there falls back to
-/// [nextPuzzleProvider].
+/// The one exception is the mix angle: when nothing has ever been downloaded, its empty queue falls
+/// back to [nextPuzzleProvider], so that puzzles can be played offline later.
 final nextPuzzlePreviewProvider = FutureProvider.autoDispose.family<Puzzle?, PuzzleThemeKey>((
   Ref ref,
   PuzzleThemeKey angle,
 ) async {
   final authUser = ref.watch(authControllerProvider);
-  // Watched, so that saving a batch (which invalidates the storage provider) refreshes the preview:
-  // the puzzle just solved must not stay on display.
+  // Watched, so that saving a batch (which invalidates the storage provider) refreshes it.
   final storage = await ref.watch(puzzleBatchStorageProvider.future);
-  // useful for the preview puzzle list in the puzzle tab (providers in a list can be invalidated
-  // multiple times when the user scrolls the list)
   ref.cacheFor(const Duration(minutes: 1));
 
   final batch = await storage.fetch(userId: authUser?.user.id, angle: angle);
@@ -64,8 +58,6 @@ final nextPuzzleProvider = FutureProvider.autoDispose.family<PuzzleContext?, Puz
   final puzzleService = await ref.read(puzzleServiceFactoryProvider)(
     queueLength: offlineQueueLengthForAngle(angle, nbOfflinePuzzles),
   );
-  // useful for for preview puzzle list in puzzle tab (providers in a list can
-  // be invalidated multiple times when the user scrolls the list)
   ref.cacheFor(const Duration(minutes: 1));
 
   return await puzzleService.nextPuzzle(userId: authUser?.user.id, angle: angle);
@@ -91,11 +83,6 @@ final puzzleReplayProvider = FutureProvider.autoDispose
       );
     }, name: 'PuzzleReplayProvider');
 
-/// Fetches a storm of puzzles.
-final stormProvider = FutureProvider.autoDispose<PuzzleStormResponse>((Ref ref) {
-  return ref.read(puzzleRepositoryProvider).storm();
-}, name: 'StormProvider');
-
 /// Fetches a puzzle from the local storage if available, otherwise fetches it from the server.
 final puzzleProvider = FutureProvider.autoDispose.family<Puzzle, PuzzleId>((
   Ref ref,
@@ -115,13 +102,6 @@ final dailyPuzzleProvider = FutureProvider.autoDispose<Puzzle>((Ref ref) {
   );
 }, name: 'DailyPuzzleProvider');
 
-/// Fetches the angles of all saved puzzle batches for the current user.
-final savedBatchesProvider = FutureProvider.autoDispose<IList<PuzzleThemeKey>>((Ref ref) async {
-  final authUser = ref.watch(authControllerProvider);
-  final storage = await ref.watch(puzzleBatchStorageProvider.future);
-  return await storage.fetchAllAngles(userId: authUser?.user.id);
-}, name: 'SavedBatchesProvider');
-
 /// Fetches saved puzzle theme batches for the current user.
 final savedThemeBatchesProvider = FutureProvider.autoDispose<IMap<PuzzleThemeKey, int>>((
   Ref ref,
@@ -138,8 +118,7 @@ final savedBatchNbUnsolvedProvider = FutureProvider.autoDispose.family<int, Puzz
 ) async {
   final authUser = ref.watch(authControllerProvider);
   final storage = await ref.watch(puzzleBatchStorageProvider.future);
-  // useful for the puzzle tab, where providers can be disposed and recreated
-  // many times as the user scrolls
+  // The puzzle tab disposes and recreates it many times as the user scrolls.
   ref.cacheFor(const Duration(minutes: 1));
 
   return await storage.fetchNbUnsolved(userId: authUser?.user.id, angle: angle);
@@ -163,14 +142,6 @@ final puzzleRecentActivityProvider = FutureProvider.autoDispose<IList<PuzzleHist
   if (authUser == null) return null;
   return ref.watch(puzzleRepositoryProvider).puzzleActivity(20);
 }, name: 'PuzzleRecentActivityProvider');
-
-/// Fetches the storm dashboard for a given user [UserId].
-final stormDashboardProvider = FutureProvider.autoDispose.family<StormDashboard?, UserId>((
-  Ref ref,
-  UserId id,
-) {
-  return ref.read(puzzleRepositoryProvider).stormDashboard(id);
-}, name: 'StormDashboardProvider');
 
 /// Fetches available puzzle themes.
 final puzzleThemesProvider = FutureProvider.autoDispose<IMap<PuzzleThemeKey, PuzzleThemeData>>((

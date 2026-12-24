@@ -470,6 +470,62 @@ void main() {
       expect(next?.puzzle.puzzle.id, equals(const PuzzleId('pId4')));
     });
 
+    test('without a network, a theme is played from the healthy mix', () async {
+      final container = await makeTestContainer(
+        MockClient((_) => throw const SocketException('offline')),
+      );
+      final storage = await container.read(puzzleBatchStorageProvider.future);
+      final service = await container.read(puzzleServiceFactoryProvider)(queueLength: 3);
+      Puzzle puzzleOf(String id, String theme) {
+        final puzzle = makePuzzle(PuzzleId(id));
+        return puzzle.copyWith(puzzle: puzzle.puzzle.copyWith(themes: ISet({theme})));
+      }
+
+      const userId = UserId('testUserId');
+      await storage.save(
+        userId: userId,
+        data: PuzzleBatch(
+          solved: IList(const []),
+          unsolved: IList([puzzleOf('pin1', 'pin'), puzzleOf('fork1', 'fork')]),
+        ),
+      );
+      await storage.save(
+        userId: userId,
+        angle: .fork,
+        data: PuzzleBatch(solved: IList(const []), unsolved: IList([puzzleOf('fork2', 'fork')])),
+      );
+
+      // Those saved for the theme come first.
+      final first = await service.nextPuzzle(userId: userId, angle: .fork);
+      expect(first?.puzzle.puzzle.id, const PuzzleId('fork2'));
+
+      const solution2 = PuzzleSolution(id: PuzzleId('fork2'), win: true, rated: true);
+      final second = await service.solve(
+        puzzle: first!.puzzle,
+        solution: solution2,
+        userId: userId,
+        angle: .fork,
+      );
+      expect(second?.puzzle.puzzle.id, const PuzzleId('fork1'));
+      expect(second?.angle, PuzzleThemeKey.fork);
+
+      const solution1 = PuzzleSolution(id: PuzzleId('fork1'), win: false, rated: true);
+      final third = await service.solve(
+        puzzle: second!.puzzle,
+        solution: solution1,
+        userId: userId,
+        angle: .fork,
+      );
+      expect(third, isNull);
+
+      final mix = await storage.fetch(userId: userId);
+      expect(mix?.solved, IList(const [solution1]));
+      expect(mix?.unsolved.map((p) => p.puzzle.id), [const PuzzleId('pin1')]);
+      final fork = await storage.fetch(userId: userId, angle: .fork);
+      expect(fork?.solved, IList(const [solution2]));
+      expect(fork?.unsolved, isEmpty);
+    });
+
     test('resetBatch', () async {
       int nbReq = 0;
       final mockClient = MockClient((request) {

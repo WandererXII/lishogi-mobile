@@ -223,7 +223,6 @@ UserActivity _userActivityFromPick(RequiredPick pick) {
     tournamentNb: pick('tournaments', 'nb').asIntOrNull(),
     bestTournament: bestTour?.firstOrNull,
     puzzles: pick('puzzles', 'score').letOrNull(UserActivityScore.fromPick),
-    storm: pick('storm').letOrNull(UserActivityStreak.fromPick),
     correspondenceEnds: correspondenceEnds.isEmpty ? null : correspondenceEnds,
     correspondenceMovesNb: pick('correspondenceMoves', 'nb').asIntOrNull(),
     correspondenceGamesNb: pick(

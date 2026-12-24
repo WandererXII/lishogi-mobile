@@ -57,7 +57,16 @@ void main() {
         storage.fetchSavedThemes(userId: null),
         completion(
           equals(
-            IMap(const {PuzzleThemeKey.mix: 1, PuzzleThemeKey.tsume: 1, PuzzleThemeKey.mateIn3: 1}),
+            IMap(const {
+              PuzzleThemeKey.mix: 1,
+              PuzzleThemeKey.tsume: 1,
+              // Of the mix too, but the same puzzle.
+              PuzzleThemeKey.mateIn3: 1,
+              // Only of the mix.
+              PuzzleThemeKey.endgame: 1,
+              PuzzleThemeKey.short: 1,
+              PuzzleThemeKey.lishogiGames: 1,
+            }),
           ),
         ),
       );

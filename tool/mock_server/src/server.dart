@@ -7,7 +7,6 @@ import 'package:dartshogi/dartshogi.dart' show Side;
 import 'analysis.dart';
 import 'http.dart';
 import 'network.dart';
-import 'puzzles.dart';
 import 'round.dart';
 import 'routes/account.dart';
 import 'routes/games.dart';
@@ -259,16 +258,6 @@ class MockServer({final void Function(String line) log = _noLog}) {
         );
       case 'evalGet':
         if (cloudEval(data! as Json) case final hit?) client.send('evalHit', hit);
-      // The signature of a storm run, hidden with the characters that the client sent.
-      case 'sk1':
-        final [key, pad] = '$data'.split('!');
-        final signature = PuzzleBook.signatureOf(key);
-        client.send(
-          'sk1',
-          String.fromCharCodes([
-            for (final (i, unit) in signature.codeUnits.indexed) unit ^ pad.codeUnitAt(i),
-          ]),
-        );
       case final type:
         if (!world.inbox.onMessage(client, type, data)) seat.onMessage(client, type, data);
     }

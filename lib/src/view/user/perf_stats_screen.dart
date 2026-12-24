@@ -68,7 +68,7 @@ class const _Title({required final User user, required final Perf perf}) extends
   Widget build(BuildContext context) {
     final allPerfs = Perf.values
         .where((element) {
-          if ([perf, Perf.storm].contains(element)) {
+          if (element == perf) {
             return false;
           }
           final p = user.perfs[element];

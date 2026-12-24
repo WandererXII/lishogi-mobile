@@ -104,13 +104,6 @@ class const UserActivityEntry({
             ),
             onTap: () => Navigator.of(context).push(PuzzleHistoryScreen.buildRoute()),
           ),
-        if (entry.storm != null)
-          _UserActivityListTile(
-            icon: Perf.storm.icon,
-            title: context.l10n.stormPlayedNbRunsOfPuzzleStorm(entry.storm!.runs, 'Tsume Storm'),
-            subtitle: emptySubtitle,
-            trailing: BriefGameResultBox(win: entry.storm!.score, draw: 0, loss: 0),
-          ),
         if (entry.correspondenceEnds != null)
           for (final corresEndEntry in entry.correspondenceEnds!.entries)
             _UserActivityListTile(

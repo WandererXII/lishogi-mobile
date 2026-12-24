@@ -62,8 +62,6 @@ enum Sound(final _SoundCategory _category, final String _file) {
   seconds50(.clock, '50s'),
 
   clockPress(.misc, 'clock-press'),
-  stormWrong(.misc, 'storm-wrong'),
-  stormEnd(.misc, 'storm-end'),
   learnStageStart(.misc, 'learn-koto-start'),
   learnStageEnd(.misc, 'learn-koto-end'),
   learnLevelEnd(.misc, 'practice-victory'),

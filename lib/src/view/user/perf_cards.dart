@@ -5,7 +5,6 @@ import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/puzzle/storm_dashboard.dart';
 import 'package:lichess_mobile/src/view/user/perf_stats_screen.dart';
 import 'package:lichess_mobile/src/widgets/rating.dart';
 import 'package:material_ui/material_ui.dart';
@@ -21,38 +20,24 @@ class const PerfCards({
 
   @override
   Widget build(BuildContext context) {
-    const puzzlePerfsSet = {Perf.puzzle, Perf.storm};
     final List<Perf> gamePerfs = Perf.values
         .where((element) {
-          if (puzzlePerfsSet.contains(element)) {
+          if (element == .puzzle) {
             return false;
           }
           final p = user.perfs[element];
-          return p != null && p.numberOfGamesOrRuns > 0 && p.ratingDeviation < kClueLessDeviation;
+          return p != null && p.numberOfGames > 0 && p.ratingDeviation < kClueLessDeviation;
         })
         .toList(growable: false);
 
     gamePerfs.sort(
-      (p1, p2) =>
-          user.perfs[p2]!.numberOfGamesOrRuns.compareTo(user.perfs[p1]!.numberOfGamesOrRuns),
+      (p1, p2) => user.perfs[p2]!.numberOfGames.compareTo(user.perfs[p1]!.numberOfGames),
     );
 
-    final List<Perf> puzzlePerfs = Perf.values
-        .where((element) {
-          if (!puzzlePerfsSet.contains(element)) {
-            return false;
-          }
-          final p = user.perfs[element];
-          return p != null && p.numberOfGamesOrRuns > 0;
-        })
-        .toList(growable: false);
-
-    puzzlePerfs.sort(
-      (p1, p2) =>
-          user.perfs[p2]!.numberOfGamesOrRuns.compareTo(user.perfs[p1]!.numberOfGamesOrRuns),
-    );
-
-    final userPerfs = [...gamePerfs, ...puzzlePerfs];
+    final userPerfs = [
+      ...gamePerfs,
+      if ((user.perfs[Perf.puzzle]?.numberOfGames ?? 0) > 0) Perf.puzzle,
+    ];
 
     if (userPerfs.isEmpty) {
       return const SizedBox.shrink();
@@ -154,9 +139,6 @@ class const PerfCards({
   }
 
   void _handlePerfCardTap(BuildContext context, Perf perf) {
-    Navigator.of(context).push(switch (perf) {
-      Perf.storm => StormDashboardModal.buildRoute(user.lightUser),
-      _ => PerfStatsScreen.buildRoute(user: user, perf: perf),
-    });
+    Navigator.of(context).push(PerfStatsScreen.buildRoute(user: user, perf: perf));
   }
 }

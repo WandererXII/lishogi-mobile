@@ -150,25 +150,6 @@ sealed class PuzzlePreview with _$PuzzlePreview {
   }
 }
 
-@Freezed(fromJson: true)
-sealed class const LitePuzzle._() with _$LitePuzzle {
-  const factory({
-    required PuzzleId id,
-
-    /// The position to solve.
-    required String sfen,
-    required IList<UsiMove> solution,
-    required int rating,
-
-    /// The move that led to the position, in a puzzle made from a game.
-    @MoveConverter() MoveOrDrop? lastMove,
-  }) = _LitePuzzle;
-
-  factory fromJson(Map<String, dynamic> json) => _$LitePuzzleFromJson(json);
-
-  Position get position => positionFromSfen(sfen);
-}
-
 @freezed
 sealed class PuzzleDashboard with _$PuzzleDashboard {
   const factory({required PuzzleDashboardData global, required IList<PuzzleDashboardData> themes}) =
@@ -195,20 +176,7 @@ sealed class const PuzzleHistoryEntry._() with _$PuzzleHistoryEntry {
     required int rating,
     required String sfen,
     MoveOrDrop? lastMove,
-    Duration? solvingTime,
   }) = _PuzzleHistoryEntry;
-
-  factory fromLitePuzzle(LitePuzzle puzzle, bool win, Duration duration) {
-    return PuzzleHistoryEntry(
-      date: DateTime.now(),
-      win: win,
-      id: puzzle.id,
-      rating: puzzle.rating,
-      sfen: puzzle.sfen,
-      lastMove: puzzle.lastMove,
-      solvingTime: duration,
-    );
-  }
 
   (String, Side, MoveOrDrop?) get preview => (sfen, positionFromSfen(sfen).turn, lastMove);
 }

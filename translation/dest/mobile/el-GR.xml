@@ -11,8 +11,6 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Αρχεία καταγραφής εφαρμογής</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Είστε σίγουρος/η;</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Εικόνα φόντου</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Τυφλό</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Επαναφορά χρωμάτων στα προκαθορισμένα</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Υπολογισμός κινήσεων...</string>
   <string name="cancelRematchOffer" comment="Button of a finished game.">Ακύρωση πρότασης ρεβάνς</string>
   <string name="cancelTakebackOffer" comment="Menu action that cancels a previous takeback offer">Ακύρωση προσφοράς ανάκλησης κίνησης</string>
@@ -40,7 +38,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Η ανάλυση υπολογιστή απενεργοποιήθηκε</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Εύρεση τετραγώνου</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Ονομασία τετραγώνου</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Έχετε 30 δευτερόλεπτα για να αντιστοιχίσετε σωστά όσο το δυνατόν περισσότερα τετράγωνα μπορείτε!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Αντιγράφηκε.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Αντιγραφή στο πρόχειρο</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Εκκαθάριση αποθηκευμένης κίνησης</string>
@@ -65,7 +62,6 @@
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Πείτε μας τη γνώμη σας</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Φίλτρα</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Αναστροφή ρολογιού</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Αναποδογύρισμα κομματιών και πληροφοριών του αντιπάλου μετά από κάθε κίνηση</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Αποθήκευση ως GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Λάβετε σχόλια για τις κινήσεις σας</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Καλημέρα, %s</string>
@@ -112,7 +108,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Μεγέθυνση του επιλεγμένου κομματιού</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Προηγούμενη</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Δε μου άρεσε το τακτικό</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Ανασκόπηση στις παλιές σας προσπάθειες γρίφων.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s παίχτηκε</item>
     <item quantity="other">%s παίχτηκαν</item>
@@ -123,10 +118,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Δεν υπάρχουν δεδομένα για εμφάνιση — δοκιμάστε να λύσετε μερικά τακτικά πρώτα!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Τακτικά</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Θέλετε να τερματίσετε αυτόν τον γύρο;</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Δε βρέθηκαν τακτικά για τις συγκεκριμένες επιλογές φίλτρων, παρακαλώ δοκιμάστε κάποιες άλλες</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Δεν υπάρχουν στοιχεία. Παίξτε κάποιους γύρους Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Λύστε όσα περισσότερα τακτικά μπορείτε σε 3 λεπτά.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Μου άρεσε το τακτικό</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Γρήγορη αντιστοίχιση</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Πρόσφατα παιχνίδια</string>
@@ -143,7 +134,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Περίγραμμα μεταφερόμενου κομματιού</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Κύκλος</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Τετράγωνο</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">Αυτό το χρώμα χρησιμοποιείται για τα σχήματα που σχεδιάζονται με το χέρι χρησιμοποιώντας δύο δάχτυλα.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Widget αρχικής σελίδες</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Λειτουργία εστίασης</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Απόκρυψη της διεπαφής συστήματος κατά την παρτίδα. Ενεργοποιήστε αυτή τη ρύθμιση αν σας αποπροσανατολίζει η λειτουργία πλοήγησης με κινήσεις του συστήματος στις άκρες της οθόνης. Η ρύθμιση εφαρμόζεται στις οθόνες παρτίδων και τακτικών.</string>
@@ -154,8 +144,6 @@
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Και με τους δύο τρόπους</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Αγγίζοντας τα δύο τετράγωνα</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Οι προτιμήσεις σας έχουν αποθηκευτεί στο λογαριασμό σας Lishogi. Θα συγχρονιστούν σε όλες τις συσκευές σας.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Σχεδίαση σχημάτων</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Ζωγραφίστε σχήματα χρησιμοποιώντας δύο δάχτυλα ως εξής: κρατήστε το ένα δάχτυλο σε ένα άδειο τετράγωνο και με το άλλο σχεδιάστε το σχήμα που θέλετε.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Εμφάνιση περιγράμματος</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Δόνηση κατά την κίνηση</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Όταν αυτή η ρύθμιση είναι ενεργοποιημένη, η συσκευή σας θα δονείται σύντομα κάθε φορά που κάνετε μια κίνηση.</string>
@@ -173,8 +161,6 @@
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Ταξινόμηση φίλων</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Εκκίνηση σε</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Απόκρυψη ένδειξης απειλής</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Aυτόν τον μήνα</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Αυτήν την εβδομάδα</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Συγχαρητήρια! Ολοκληρώσατε αυτό το μάθημα.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Χρώματα συστήματος</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Ανάκληση κίνησης</string>
@@ -239,7 +225,6 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Προβολή παρτίδας</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Προβολή αδειών</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Αναμονή για αντίπαλο...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Δείτε</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Λυπούμαστε που φεύγετε.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Μήπως προτιμάτε να %s;</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Δεν μπορείτε να προκαλέσετε τον εαυτό σας</string>

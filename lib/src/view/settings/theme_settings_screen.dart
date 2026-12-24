@@ -1,12 +1,9 @@
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartshogi/dartshogi.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
-import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/color_palette.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -14,7 +11,6 @@ import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/settings/background_theme_choice_screen.dart';
 import 'package:lichess_mobile/src/view/settings/board_choice_screen.dart';
-import 'package:lichess_mobile/src/view/settings/color_scheme_debug_screen.dart';
 import 'package:lichess_mobile/src/view/settings/piece_set_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -38,34 +34,14 @@ class const ThemeSettingsScreen({super.key}) extends ConsumerWidget {
   }
 }
 
-String shapeColorL10n(AppLocalizations l10n, ShapeColor shapeColor) => switch (shapeColor) {
-  ShapeColor.green => l10n.mobileColorGreen,
-  ShapeColor.red => l10n.mobileColorRed,
-  ShapeColor.blue => l10n.mobileColorBlue,
-  ShapeColor.yellow => l10n.mobileColorYellow,
-};
-
 class const _Body() extends ConsumerStatefulWidget {
   @override
   ConsumerState<_Body> createState() => _BodyState();
 }
 
 class _BodyState() extends ConsumerState<_Body> {
-  late double brightness;
-  late double contrast;
-  late double hue;
-
   /// Whether the user has selected a custom background, even if none is set yet.
   bool customBackgroundSelected = false;
-
-  @override
-  void initState() {
-    super.initState();
-    final boardPrefs = ref.read(boardPreferencesProvider);
-    brightness = boardPrefs.brightness;
-    contrast = boardPrefs.contrast;
-    hue = boardPrefs.hue;
-  }
 
   /// Opens the custom background selection screen.
   ///
@@ -88,29 +64,14 @@ class _BodyState() extends ConsumerState<_Body> {
     final bool isCustomBackground = generalPrefs.isForcedDarkMode || customBackgroundSelected;
     final BackgroundColor? backgroundColor = generalPrefs.backgroundColor?.$1;
 
-    final bool hasAjustedColors =
-        brightness != kBoardDefaultBrightnessFilter ||
-        contrast != kBoardDefaultContrastFilter ||
-        hue != kBoardDefaultHueFilter;
-
     final boardSize = isTabletOrLarger(context) ? 350.0 : 200.0;
-
-    // Dimming the boards in dark mode overrides the brightness filter.
-    final isDimmed = boardPrefs.isDimmed(Theme.of(context).brightness);
-    final disabledSliderColor = ColorScheme.of(context).onSurface.withValues(alpha: 0.38);
 
     return SafeArea(
       child: Column(
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 16.0),
-            child: _BoardPreview(
-              size: boardSize,
-              boardPrefs: boardPrefs,
-              brightness: isDimmed ? kBoardDimmedBrightnessFilter : brightness,
-              contrast: contrast,
-              hue: hue,
-            ),
+            child: _BoardPreview(size: boardSize, boardPrefs: boardPrefs),
           ),
           Expanded(
             child: ListView(
@@ -195,40 +156,12 @@ class _BodyState() extends ConsumerState<_Body> {
                         Navigator.of(context).push(BoardChoiceScreen.buildRoute());
                       },
                     ),
-                    SwitchSettingTile(
-                      leading: const Icon(Icons.dark_mode_outlined),
-                      title: Text(context.l10n.mobileDimBoard),
-                      value: boardPrefs.dimInDarkMode,
-                      onChanged: (value) {
-                        ref.read(boardPreferencesProvider.notifier).toggleDimInDarkMode();
-                      },
-                    ),
                     SettingsListTile(
                       icon: const ShogiPieceIcon(),
                       settingsLabel: Text(context.l10n.pieceSet),
                       settingsValue: boardPrefs.pieceSet.label,
                       onTap: () {
                         Navigator.of(context).push(PieceSetScreen.buildRoute());
-                      },
-                    ),
-                    SettingsListTile(
-                      icon: const Icon(LichessIcons.upRight),
-                      settingsLabel: Text(context.l10n.mobileSettingsDrawnShapeColor),
-                      explanation: context.l10n.mobileSettingsDrawnShapeColorHelp,
-                      settingsValue: shapeColorL10n(context.l10n, boardPrefs.shapeColor),
-                      trailing: _ColorCircle(color: boardPrefs.shapeColor.color),
-                      onTap: () {
-                        showChoicePicker(
-                          context,
-                          choices: ShapeColor.values,
-                          selectedItem: boardPrefs.shapeColor,
-                          labelBuilder: (t) => _ColorCircle(color: t.color),
-                          onSelectedItemChanged: (ShapeColor? value) {
-                            ref
-                                .read(boardPreferencesProvider.notifier)
-                                .setShapeColor(value ?? ShapeColor.green);
-                          },
-                        );
                       },
                     ),
                     SwitchSettingTile(
@@ -246,121 +179,6 @@ class _BodyState() extends ConsumerState<_Body> {
                       onChanged: (value) {
                         ref.read(boardPreferencesProvider.notifier).toggleBorder();
                       },
-                    ),
-                  ],
-                ),
-                ListSection(
-                  hasLeading: true,
-                  children: [
-                    ExpansionTile(
-                      leading: const Icon(Icons.tune),
-                      title: Text(context.l10n.advancedSettings),
-                      shape: const Border(),
-                      collapsedShape: const Border(),
-                      children: [
-                        ListTile(
-                          enabled: !isDimmed,
-                          leading: const Icon(Icons.brightness_6),
-                          subtitle: isDimmed
-                              ? Text(context.l10n.mobileDimBoardHint(context.l10n.mobileDimBoard))
-                              : null,
-                          title: Slider.adaptive(
-                            min: 0.2,
-                            max: 1.4,
-                            value: brightness,
-                            // The Cupertino slider has no disabled colors.
-                            activeColor: isDimmed ? disabledSliderColor : null,
-                            thumbColor: isDimmed
-                                ? Color.alphaBlend(
-                                    disabledSliderColor,
-                                    ColorScheme.of(context).surface,
-                                  )
-                                : null,
-                            onChanged: isDimmed
-                                ? null
-                                : (value) {
-                                    setState(() {
-                                      brightness = value;
-                                    });
-                                  },
-                            onChangeEnd: (value) {
-                              ref
-                                  .read(boardPreferencesProvider.notifier)
-                                  .adjustColors(brightness: brightness);
-                            },
-                          ),
-                        ),
-                        ListTile(
-                          leading: const Icon(Icons.tonality),
-                          title: Slider.adaptive(
-                            min: 0.4,
-                            max: 2.0,
-                            value: contrast,
-                            onChanged: (value) {
-                              setState(() {
-                                contrast = value;
-                              });
-                            },
-                            onChangeEnd: (value) {
-                              ref
-                                  .read(boardPreferencesProvider.notifier)
-                                  .adjustColors(contrast: contrast);
-                            },
-                          ),
-                        ),
-                        ListTile(
-                          leading: const Icon(Icons.invert_colors),
-                          title: Slider.adaptive(
-                            min: 0.0,
-                            max: 360.0,
-                            value: hue,
-                            onChanged: (value) {
-                              setState(() {
-                                hue = value;
-                              });
-                            },
-                            onChangeEnd: (value) {
-                              ref.read(boardPreferencesProvider.notifier).adjustColors(hue: hue);
-                            },
-                          ),
-                        ),
-                        ListTile(
-                          enabled: hasAjustedColors,
-                          leading: Icon(
-                            Icons.clear,
-                            color: hasAjustedColors ? lichessCustomColors.red : null,
-                          ),
-                          title: Text(
-                            context.l10n.mobileBoardReset,
-                            style: TextStyle(
-                              color: hasAjustedColors ? lichessCustomColors.red : null,
-                            ),
-                          ),
-                          onTap: hasAjustedColors
-                              ? () {
-                                  setState(() {
-                                    brightness = kBoardDefaultBrightnessFilter;
-                                    contrast = kBoardDefaultContrastFilter;
-                                    hue = kBoardDefaultHueFilter;
-                                  });
-                                  ref
-                                      .read(boardPreferencesProvider.notifier)
-                                      .adjustColors(
-                                        brightness: brightness,
-                                        contrast: contrast,
-                                        hue: hue,
-                                      );
-                                }
-                              : null,
-                        ),
-                        if (kDebugMode)
-                          ListTile(
-                            leading: const Icon(Icons.palette_outlined),
-                            title: const Text('Color scheme (debug)'),
-                            onTap: () =>
-                                Navigator.of(context).push(ColorSchemeDebugScreen.buildRoute()),
-                          ),
-                      ],
                     ),
                   ],
                 ),
@@ -389,13 +207,8 @@ class const _ColorCircle({required final Color color}) extends StatelessWidget {
   }
 }
 
-class const _BoardPreview({
-  required final double size,
-  required final BoardPrefs boardPrefs,
-  required final double brightness,
-  required final double contrast,
-  required final double hue,
-}) extends StatelessWidget {
+class const _BoardPreview({required final double size, required final BoardPrefs boardPrefs})
+    extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Center(
@@ -404,24 +217,11 @@ class const _BoardPreview({
         orientation: Side.sente,
         lastMove: MoveOrDrop.parse('2g2f'),
         sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/7P1/PPPPPPP1P/1B5R1/LNSGKGSNL w - 2',
-        shapes: {
-          Circle(color: boardPrefs.shapeColor.color, orig: Square.parse('3c')!),
-          Arrow(
-            color: boardPrefs.shapeColor.color,
-            orig: Square.parse('3c')!,
-            dest: Square.parse('3d')!,
-          ),
-        },
         settings: StaticShogiboardSettings.fromBoardSettings(
-          boardPrefs
-              .toBoardSettings(appBrightness: Theme.of(context).brightness)
-              .copyWith(
-                brightness: brightness,
-                contrast: contrast,
-                hue: hue,
-                borderRadius: Styles.boardBorderRadius,
-                boxShadow: boardShadows,
-              ),
+          boardPrefs.toBoardSettings().copyWith(
+            borderRadius: Styles.boardBorderRadius,
+            boxShadow: boardShadows,
+          ),
         ),
       ),
     );

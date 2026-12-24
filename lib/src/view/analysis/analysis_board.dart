@@ -90,9 +90,6 @@ abstract class AnalysisBoardState<
 
   ShogiboardController? _controller;
 
-  /// Clears all user-drawn shapes from the board.
-  void clearDrawnShapes() => _controller?.clearDrawnShapes();
-
   @override
   void initState() {
     super.initState();

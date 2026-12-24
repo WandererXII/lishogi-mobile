@@ -15,9 +15,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileAbout => 'O aplikaci';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Účet';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileBackgroundImage => 'Obrázek na pozadí';
 
   @override
-  String get mobileBlindfold => 'Páska přes oči';
-
-  @override
   String get mobileBoardHighlights => 'Board highlights (last move and check)';
 
   @override
   String get mobileBoardPositionLandscape => 'Board position in landscape mode';
-
-  @override
-  String get mobileBoardReset => 'Vrátit barvy na původní nastavení';
 
   @override
   String get mobileBoardSettings => 'Board settings';
@@ -158,18 +149,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileCollapseVariations => 'Schovat variace';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Analýza počítačem je vypnutá';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Pojmenujte pole';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Máte 30 vteřin, abyste správně určili co nejvíce polí!';
 
   @override
   String get mobileCopied => 'Zkopírováno.';
@@ -215,9 +191,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileDangerZone => 'Nebezpečná zóna';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Smazat svůj účet';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Kompaktní';
@@ -268,9 +233,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileEnable => 'Povolit analýzu';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Nastavení enginu';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileFeedbackButton => 'Zpětná vazba';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filtry';
 
   @override
   String get mobileFlipClock => 'Otočit hodiny';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Flip pieces and opponent info after move';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Špatná úloha';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Zkontrolujte své předchozí pokusy o řešení úloh.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Nic k zobrazení, jděte nejdříve zkusit nějaké úlohy!';
 
   @override
   String get mobilePuzzlesTab => 'Úlohy';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Chceš ukončit tento běh?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Nic k zobrazení, prosím změn filtry';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Nic k zobrazení. Zahrajte si nějaké běhy Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Vyřešte co nejvíce úloh za 3 minuty.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Dobrá úloha';
@@ -522,9 +460,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Vzdát hru';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Pokračovat';
@@ -566,12 +501,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Čtverec';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Barva vykresleného tvaru';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Tato barva se používá pro ručně nakreslené tvary pomocí dvou prstů.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Widgety na domovské obrazovce';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Vaše předvolby byly uloženy ve vašem Lishogi účtu. Budou synchronizovány napříč všemi zařízeními.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Kreslení tvarů';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Pomocí dvou prstů kreslete tvary: podržte jeden prst na prázdném poli a tahem druhého prstu nakreslete tvar.';
 
   @override
   String get mobileSettingsShowBorder => 'Zobrazit okraj';
@@ -656,9 +579,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileShowPassword => 'Zobrazit heslo';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Zobrazit výsledky';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Skrýt zobrazování hrozby';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Tento měsíc';
-
-  @override
-  String get mobileStormThisWeek => 'Tento týden';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Čeká se na připojení protihráče...';
-
-  @override
-  String get mobileWatchTab => 'Sledovat';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

@@ -2,7 +2,6 @@
 <resources>
   <string name="abortTraining" comment="Button that stops the running coordinate training.">練習を中止</string>
   <string name="about" comment="Title of the menu and screen with information about the app and the server.">Lishogi 概要</string>
-  <string name="acceptRematch" comment="Menu action of a finished game, when the opponent offers a rematch.">再戦を受ける</string>
   <string name="account" comment="The account screen title.">アカウント</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">アカウント設定</string>
   <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">これらの設定は、あなたの Lishogi アカウントを使用しているすべての端末で有効になります。</string>
@@ -15,10 +14,8 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">アプリログ</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">本当にいいですか？</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">背景画像</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">めかくしモード</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">盤面のハイライト（最後の指し手と王手）</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">横向きでの盤の位置</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">色をデフォルトに戻す</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">盤面の設定</string>
   <string name="botCannotChat" comment="Hint in the text field of a conversation with a bot.">ボットとはメッセージのやり取りができません。</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">手を読んでいます…</string>
@@ -49,15 +46,10 @@
   <string name="closeAccountForeverWarning" comment="Explains the checkbox that closes the account forever.">後でアカウントを再開できないようにします。このボックスにチェックを入れると、要請を受けた管理者でもアカウントを再開できません。</string>
   <string name="closeYourAccount" comment="Link in the text: Would you like to close your account instead?">アカウントを閉鎖</string>
   <string name="collapseVariations" comment="Menu of a move in the analysis tree.">変化手順をかくす</string>
-  <string name="colorBlue" comment="Name of the color of the shapes drawn on the board, in the settings.">青</string>
-  <string name="colorGreen" comment="Name of the color of the shapes drawn on the board, in the settings.">緑</string>
-  <string name="colorRed" comment="Name of the color of the shapes drawn on the board, in the settings.">赤</string>
-  <string name="colorYellow" comment="Name of the color of the shapes drawn on the board, in the settings.">黄</string>
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">コンピュータ解析は不使用です</string>
   <string name="conversationBlocked" comment="Hint in the text field of a conversation when one of the players has blocked the other.">この会話はブロックされています。</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">マスを探す</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">マスの名前を入力</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">30 秒の間にできるだけ多くのマスを正しくクリック！</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">コピーしました。</string>
   <string name="copyMainLine" comment="Menu of a move in the analysis tree.">本譜をコピー (USI)</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">クリップボードにコピー</string>
@@ -68,15 +60,12 @@
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">ヒント：ホーム画面でウィジェットの追加、不要なウィジェットの削除ができます！</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">使わない</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">要注意の操作</string>
-  <string name="declineRematch" comment="Menu action of a finished game, when the opponent offers a rematch.">再戦を断る</string>
   <string name="deleteAccountConfirmText" comment="Checkbox of the form that deletes the account.">私は削除されたアカウントが回復できないことを理解しています</string>
   <string name="deleteAccountWarning" comment="Text of the form that deletes the account.">「アカウントを削除」すると Lishogi からアカウントが消え、管理者もアカウントを回復できなくなります。</string>
   <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">すべてのログを削除しますか？</string>
   <string name="deleteConversation" comment="Button that deletes a conversation with another player.">会話を削除</string>
   <string name="deleteConversationConfirm" comment="Question of the dialog shown before a conversation is deleted.">この会話を削除してもよろしいですか？</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">アカウントを削除</string>
-  <string name="dimBoard" comment="Setting that makes the board darker when the app uses the dark mode.">ダークモードで盤を暗くする</string>
-  <string name="dimBoardHint" comment="Explains why the brightness of the board cannot be set. %s is the name of the setting that dims the board.">「%s」がオンの間は使えません</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">コンパクト</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">詳細</string>
   <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">解説つきダウンロード</string>
@@ -85,14 +74,11 @@
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">挑戦を受けますか？</string>
   <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">引き分け率</string>
   <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">解析する</string>
-  <string name="engineDescription" comment="Description of the engine that the user plays against.">将棋をはじめ多くのボードゲームに対応した、無料のオープンソースエンジンです。</string>
   <string name="engineSettings" comment="Title of a section of the analysis settings.">エンジンの設定</string>
   <string name="evenGame" comment="Initial position without handicap.">平手</string>
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">フィードバック</string>
-  <string name="fetchPuzzles" comment="Shown on the puzzle card when no puzzle is stored on the device.">タップして新しい問題を取得</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">フィルター</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">時計の上下反転</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">1 手ごとに駒と情報を上下反転</string>
   <string name="followUs" comment="Shown under the message about an outage of the server, above links to social media.">最新情報はSNSでお知らせします。</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">対局の GIF</string>
   <string name="gameInformation" comment="Tab of the analysis with the players, the date and the result.">対局情報</string>
@@ -154,7 +140,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">ドラッグ中の駒を拡大</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">前</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">下げ投票</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">これまでに解いた問題を見直します。</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="other">%s 問をプレイ</item>
   </plurals>
@@ -163,11 +148,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">データがありません、まず問題をプレイしてから！</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">問題</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">このストームを終了しますか？</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">条件に合う問題がありません。フィルターを変更してください</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">データがありません。まず Tsume Storm をプレイしてください。</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">3 分間でできるだけ多くの問題を解いてください。</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">問題のテーマを選びます。</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">上げ投票</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">自動ペアリング</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">最近の対局</string>
@@ -176,7 +156,6 @@
   <string name="report" comment="Button that opens a form to report a player to the moderators.">通報</string>
   <string name="resignAsX" comment="Question of the dialog shown before resigning a game played by two players on one device. %s is sente, gote, shitate or uwate.">%sの投了でよろしいですか？</string>
   <string name="resignTheGame" comment="Confirmation of the button that resigns.">投了する</string>
-  <string name="result" comment="Button that shows the result of a Tsume Storm run.">結果</string>
   <string name="resume" comment="Button of the shogi clock.">再開する</string>
   <string name="searchTime" comment="Engine setting: how long it looks at a position.">思考時間</string>
   <string name="searchTimeDescription" comment="Explains the search time of the engine.">新しい局面を読む時間を設定</string>
@@ -190,8 +169,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">ドラッグ移動時の駒の照準</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">円形</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">四角形</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">描画形状の色</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">二本の指を使って手描きした形がこの色になります。</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">ホーム画面のウィジェット</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">没入モード</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">対局中にシステムの UI を非表示にします。画面端のナビゲーションなどがじゃまだと思う場合に使ってください。対局と問題の画面に適用されます。</string>
@@ -204,8 +181,6 @@
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">タップとドラッグの両方</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">2つのマスをタップ</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">設定はあなたの Lishogi アカウントに保存されました。すべてのデバイスで有効になります。</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">図形の描画</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">2本の指を使って図形を描くことができます。まず、片方の指で何も無いマスに触れ続けます。その状態で、もう一方の指で盤面をドラッグすると図形を描けます。</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">盤面のフチの表示</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">触覚フィードバック</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">有効にすると、駒を動かしたり取ったりしたときに端末が少し震えます。</string>
@@ -220,7 +195,6 @@
   <string name="showEngineLines" comment="Analysis/broadcast/study settings switch that toggles engine lines.">エンジンの手順を表示</string>
   <string name="showEvaluationGauge" comment="Analysis/broadcast settings switch that toggles the evaluation gauge.">評価値ゲージを表示</string>
   <string name="showPassword" comment="Label of the button of a password field.">パスワードを表示</string>
-  <string name="showPieces" comment="Setting of the coordinate training.">駒を表示</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">結果を表示</string>
   <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">変化手順の矢印を表示</string>
   <string name="smallBoard" comment="Analysis/broadcast/study settings switch that uses a smaller board.">小さい盤</string>
@@ -229,15 +203,6 @@
   <string name="spectatorsX" comment="The number of people watching a game. %s is a number.">観戦者（%s）</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">開始まで</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">狙いの表示をやめる</string>
-  <string name="stormBonusAfter" comment="Part of the rules of Tsume Storm. Last item of the list of bonuses.">以降は10手ごとに+10秒</string>
-  <string name="stormBonusItem" comment="Part of the rules of Tsume Storm. Item of the list of bonuses: %1$s correct moves in a row give %2$s more seconds.">%1$s手：+%2$s秒</string>
-  <string name="stormBonusTitle" comment="Part of the rules of Tsume Storm. Title of the list of bonuses.">ボーナスの値：</string>
-  <string name="stormComboBar" comment="Part of the rules of Tsume Storm. Title. The combo bar grows with each correct move.">コンボバー</string>
-  <string name="stormComboRule" comment="Part of the rules of Tsume Storm.">正解の一手ごとにコンボバーが溜まります。満タンになると時間のボーナスがもらえ、次のボーナスの値も増えます。</string>
-  <string name="stormGoal" comment="Part of the rules of Tsume Storm.">1問解くごとに1点です。時間切れになるまでに、できるだけ多くの点を取りましょう。</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">今月</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">今週</string>
-  <string name="stormWrongMove" comment="Part of the rules of Tsume Storm.">間違えるとコンボバーが空になり、10秒失います。</string>
   <string name="studiesOffline" comment="Shown instead of the studies when there is no connection.">オフラインでは研究を利用できません。</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">おめでとう ！　このレッスンを修了しました。</string>
   <string name="switchAccount" comment="Title of the list of the other accounts one is signed in to.">アカウントを切り替え</string>
@@ -296,7 +261,6 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">元の対局を見る</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">ライセンスを表示</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">対戦相手の参加を待っています…</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">見る</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">とても残念です。</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">代わりに %s しますか？</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">自分には挑戦できません</string>

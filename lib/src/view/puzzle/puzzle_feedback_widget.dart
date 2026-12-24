@@ -6,96 +6,85 @@ import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/string.dart';
-import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
 
+/// Says what to do in a puzzle and how the last move was, in the middle of its space.
+///
+/// The text shrinks rather than overflow.
 class const PuzzleFeedbackWidget({
   required final Puzzle puzzle,
   required final PuzzleState state,
-
-  /// Called when the user says whether they liked the puzzle, null if they cannot.
-  final void Function(bool isUp)? onVote,
-}) extends ConsumerWidget {
+  super.key,
+}) extends StatelessWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    switch (state.mode) {
-      case PuzzleMode.view:
-        final puzzleRating = context.l10n.puzzleRatingX(puzzle.puzzle.rating.toString());
-        final playedXTimes = context.l10n.puzzlePlayedXTimes(puzzle.puzzle.plays).localizeNumbers();
-        return FeedbackTile(
-          leading: state.result == PuzzleResult.win
-              ? Icon(Icons.check, size: 36, color: context.lichessColors.green)
-              : null,
-          title: Text(
-            state.result == PuzzleResult.win
-                ? context.l10n.puzzlePuzzleSuccess
-                : context.l10n.puzzlePuzzleComplete,
-            overflow: TextOverflow.ellipsis,
-          ),
-          subtitle: Text(
-            '$puzzleRating. $playedXTimes.',
-            overflow: TextOverflow.ellipsis,
-            maxLines: 2,
-          ),
-          trailing: onVote == null
-              ? null
-              : Row(
-                  mainAxisSize: .min,
-                  children: [
-                    for (final (isUp, icon, selectedIcon, label) in [
-                      (
-                        true,
-                        Icons.thumb_up_outlined,
-                        Icons.thumb_up,
-                        context.l10n.mobilePuzzleUpVote,
-                      ),
-                      (
-                        false,
-                        Icons.thumb_down_outlined,
-                        Icons.thumb_down,
-                        context.l10n.mobilePuzzleDownVote,
-                      ),
-                    ])
-                      SemanticIconButton(
-                        icon: Icon(state.vote == isUp ? selectedIcon : icon),
-                        color: state.vote == isUp ? ColorScheme.of(context).primary : null,
-                        semanticsLabel: label,
-                        onPressed: () => onVote!(isUp),
-                      ),
-                  ],
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.lichessColors;
+    final (:icon, :title, :subtitle) = switch (state) {
+      PuzzleState(mode: .view, :final result, :final isQueueEmpty) => (
+        icon: result == .win ? (Icons.check, colors.green) : null,
+        title: result == .win ? l10n.puzzlePuzzleSuccess : l10n.puzzlePuzzleComplete,
+        subtitle: isQueueEmpty
+            ? l10n.mobileGoOnlineForPuzzles
+            : '${l10n.puzzleRatingX(puzzle.puzzle.rating.toString())}. '
+                  '${l10n.puzzlePlayedXTimes(puzzle.puzzle.plays).localizeNumbers()}.',
+      ),
+      PuzzleState(feedback: .bad) => (
+        icon: (Icons.close, colors.red),
+        title: l10n.puzzleNotTheMove,
+        subtitle: l10n.puzzleTrySomethingElse,
+      ),
+      PuzzleState(feedback: .good) => (
+        icon: (Icons.check, colors.green),
+        title: l10n.puzzleBestMove,
+        subtitle: l10n.puzzleKeepGoing,
+      ),
+      _ => (
+        icon: null,
+        title: l10n.yourTurn,
+        subtitle: l10n.puzzleFindTheBestMoveForX(l10n.sideName(state.pov)),
+      ),
+    };
+    final textTheme = TextTheme.of(context);
+
+    return LayoutBuilder(
+      builder: (context, constraints) => FittedBox(
+        fit: .scaleDown,
+        child: SizedBox(
+          width: constraints.maxWidth,
+          child: Column(
+            mainAxisSize: .min,
+            children: [
+              Row(
+                mainAxisAlignment: .center,
+                spacing: 6.0,
+                children: [
+                  if (icon case (final data, final color)) Icon(data, size: 24.0, color: color),
+                  Flexible(
+                    child: Text(
+                      title,
+                      maxLines: 1,
+                      overflow: .ellipsis,
+                      style: textTheme.titleMedium?.copyWith(fontWeight: .bold),
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                subtitle,
+                textAlign: .center,
+                maxLines: 2,
+                overflow: .ellipsis,
+                style: textTheme.bodyMedium?.copyWith(
+                  color: textShade(context, Styles.subtitleOpacity),
                 ),
-        );
-      case PuzzleMode.load:
-      case PuzzleMode.play:
-        if (state.feedback == PuzzleFeedback.bad) {
-          return FeedbackTile(
-            leading: Icon(Icons.close, size: 36, color: context.lichessColors.red),
-            title: Text(context.l10n.puzzleNotTheMove, overflow: TextOverflow.ellipsis),
-            subtitle: Text(
-              context.l10n.puzzleTrySomethingElse,
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-            ),
-          );
-        } else if (state.feedback == PuzzleFeedback.good) {
-          return FeedbackTile(
-            leading: Icon(Icons.check, size: 36, color: context.lichessColors.green),
-            title: Text(context.l10n.puzzleBestMove),
-            subtitle: Text(context.l10n.puzzleKeepGoing),
-          );
-        } else {
-          return FeedbackTile(
-            leading: SideToPlayPiece(side: state.pov),
-            title: Text(context.l10n.yourTurn, overflow: TextOverflow.ellipsis),
-            subtitle: Text(
-              context.l10n.puzzleFindTheBestMoveForX(context.l10n.sideName(state.pov)),
-              overflow: TextOverflow.ellipsis,
-              maxLines: 2,
-            ),
-          );
-        }
-    }
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 }
 
@@ -111,19 +100,15 @@ class const SideToPlayPiece({required final Side side}) extends ConsumerWidget {
     );
     const height = 48.0;
 
-    return ColorAdjustFilter(
-      brightness: boardPrefs.effectiveBrightness(Theme.of(context).brightness),
-      hue: boardPrefs.hue,
-      child: Container(
-        width: height * kSquareAspectRatio,
-        height: height,
-        padding: const EdgeInsets.all(2.0),
-        decoration: BoxDecoration(
-          borderRadius: const BorderRadius.all(Radius.circular(4.0)),
-          color: boardPrefs.boardTheme.colors.board,
-        ),
-        child: Image.asset(asset.assetName, bundle: asset.bundle, package: asset.package),
+    return Container(
+      width: height * kSquareAspectRatio,
+      height: height,
+      padding: const EdgeInsets.all(2.0),
+      decoration: BoxDecoration(
+        borderRadius: const BorderRadius.all(Radius.circular(4.0)),
+        color: boardPrefs.boardTheme.colors.board,
       ),
+      child: Image.asset(asset.assetName, bundle: asset.bundle, package: asset.package),
     );
   }
 }
@@ -132,7 +117,6 @@ class const FeedbackTile({
   final Widget? leading,
   required final Widget title,
   final Widget? subtitle,
-  final Widget? trailing,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -158,7 +142,6 @@ class const FeedbackTile({
             ],
           ),
         ),
-        ?trailing,
       ],
     );
   }

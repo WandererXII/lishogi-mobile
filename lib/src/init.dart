@@ -41,9 +41,6 @@ Future<bool> initializePreferences() async {
         final boardPrefs = BoardPrefs.defaults.copyWith(boardTheme: BoardTheme.system);
         await prefs.setString(PrefCategory.board.storageKey, jsonEncode(boardPrefs.toJson()));
       }
-    } else if (prefs.getString(PrefCategory.board.storageKey) == null) {
-      final boardPrefs = BoardPrefs.defaults.copyWith(dimInDarkMode: false);
-      await prefs.setString(PrefCategory.board.storageKey, jsonEncode(boardPrefs.toJson()));
     }
   } catch (e, st) {
     _logger.severe('Error during preferences initialization:', e, st);

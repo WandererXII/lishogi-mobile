@@ -37,7 +37,6 @@ ICONS = [
     "pencil",
     "puzzle",
     "standard",
-    "storm",
     "streak",
     "study",
     "surrender",

@@ -11,9 +11,7 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">Журнали застосунку</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Ви впевнені?</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Фонове зображення</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Наосліп</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Підсвітлення кольором (останнього ходу та шаху)</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Застосувати кольори за замовчуванням</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Налаштування дошки</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Розрахунок ходів...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Можна вимкнути під час гри в меню дошки</string>
@@ -46,7 +44,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Комп\'ютерний аналіз вимкнено</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Знайти поле</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Назва поля</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Ви маєте 30 секунд для того, щоб відмітити якнайбільше полів!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Скопійовано.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Скопіювати до буферу обміну</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Очистити збережений хід</string>
@@ -74,8 +71,6 @@
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">
 Фільтри</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Перевернути годинник</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">
-Перевертати фігури та інформацію про суперника після ходу</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Зберегти як GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Отримуйте відгуки про свої ходи</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Добрий день, %s</string>
@@ -127,7 +122,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Збільшувати розмір фігури при перетягуванні</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Попередня</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Не вподобати задачу</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Перегляньте свої минулі спроби розв’язання задач.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s зіграно</item>
     <item quantity="few">%s зіграно</item>
@@ -142,10 +136,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Немає що показати, спочатку вирішіть кілька задач!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Задачі</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Ви хочете закінчити цю серію?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Нічого не знайдено, будь ласка, змініть фільтри</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Нічого показати. Зіграйте в гру Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Розв\'яжіть якомога більше задач за 3 хвилини.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Вподобати задачу</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Швидкий старт</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Останні ігри</string>
@@ -162,8 +152,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Перетягнута ціль</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Коло</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Квадрат</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">Колір намальованої фігури</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">Цей колір використовуватиметься для фігур, намальованих уручну двома пальцями.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Домашні віджети</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Повноекранний режим</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Приховати інтерфейс системи під час гри. Використовуйте, якщо вас турбують навігаційні жести системи по краях екрану. Застосовується до екранів гри та задач.</string>
@@ -178,8 +166,6 @@
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">• 
 Ваші налаштування збережено у вашому обліковому записі Lishogi. Вони будуть синхронізовані на всіх ваших пристроях.
 </string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Малювання фігур</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Намалюйте фігури за допомогою двох пальців: прикладіть палець до порожнього квадрата та перетягніть інший палець, щоб намалювати форму.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Показувати межі дошки</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Тактильний зворотний зв\'язок</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Коли активовано, пристрій вібруватиме при русі або захопленні фігури.</string>
@@ -199,8 +185,6 @@
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Сортувати друзів</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Початок через</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Не показувати загрози</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Цього місяця</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Цього тижня</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Вітаємо! Ви завершили цей урок.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Системні кольори</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Повернення ходу</string>
@@ -291,7 +275,6 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Переглянути гру</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Переглянути ліцензії</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Очікування на суперника...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Дивитися</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Нам шкода, що ви йдете.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Бажаєте натомість %s?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Не можна кидати виклик собі</string>

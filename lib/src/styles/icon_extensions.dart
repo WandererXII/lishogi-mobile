@@ -14,6 +14,5 @@ extension PerfIcon on Perf {
     .dobutsu => LichessIcons.dobutsu,
     .correspondence => LichessIcons.correspondence,
     .puzzle => LichessIcons.puzzle,
-    .storm => LichessIcons.storm,
   };
 }

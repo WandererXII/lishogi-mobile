@@ -341,14 +341,6 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
                   ref.read(boardPreferencesProvider.notifier).toggleMoveOnRelease();
                 },
               ),
-              SwitchSettingTile(
-                title: Text(context.l10n.mobileSettingsShapeDrawing),
-                subtitle: Text(context.l10n.mobileSettingsShapeDrawingSubtitle, maxLines: 5),
-                value: boardPrefs.enableShapeDrawings,
-                onChanged: (value) {
-                  ref.read(boardPreferencesProvider.notifier).toggleEnableShapeDrawings();
-                },
-              ),
             ],
           ),
           ListSection(

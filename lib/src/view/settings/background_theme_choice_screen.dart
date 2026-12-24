@@ -283,9 +283,7 @@ class _ConfirmColorBackgroundScreenState() extends State<ConfirmColorBackgroundS
                           sfen: kInitialSfen,
                           orientation: Side.sente,
                           settings: StaticShogiboardSettings.fromBoardSettings(
-                            widget.boardPrefs.toBoardSettings(
-                              appBrightness: Theme.of(context).brightness,
-                            ),
+                            widget.boardPrefs.toBoardSettings(),
                           ),
                         ),
                       ),
@@ -480,9 +478,7 @@ class _ConfirmImageBackgroundScreenState() extends State<ConfirmImageBackgroundS
                         sfen: kInitialSfen,
                         orientation: Side.sente,
                         settings: StaticShogiboardSettings.fromBoardSettings(
-                          widget.boardPrefs.toBoardSettings(
-                            appBrightness: Theme.of(context).brightness,
-                          ),
+                          widget.boardPrefs.toBoardSettings(),
                         ),
                       ),
                     ),

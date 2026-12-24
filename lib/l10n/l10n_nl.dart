@@ -15,9 +15,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileAbout => 'Over ons';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Account';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileBackgroundImage => 'Achtergrondafbeelding';
 
   @override
-  String get mobileBlindfold => 'Geblinddoekt';
-
-  @override
   String get mobileBoardHighlights => 'Bord laten oplichten (laatste zet en schaak)';
 
   @override
   String get mobileBoardPositionLandscape => 'Bordpositie in landschapsmodus';
-
-  @override
-  String get mobileBoardReset => 'Kleuren terugzetten naar standaard';
 
   @override
   String get mobileBoardSettings => 'Bordinstellingen';
@@ -158,18 +149,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileCollapseVariations => 'Varianten verbergen';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Computeranalyse uitgeschakeld';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Velden benoemen';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Je hebt 30 seconden om zoveel mogelijk velden correct te benoemen!';
 
   @override
   String get mobileCopied => 'Gekopieerd.';
@@ -215,9 +191,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileDangerZone => 'Gevarenzone';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'Ik begrijp dat verwijderde accounts niet te herstellen zijn';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Verwijder je account';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Compact';
@@ -268,9 +233,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileEnable => 'Aanzetten';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Computerinstellingen';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileFeedbackButton => 'Feedback';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filters';
 
   @override
   String get mobileFlipClock => 'Klok omdraaien';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Omdraaien na elke zet';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Puzzel niet leuk vinden';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Bekijk je eerdere puzzelpogingen.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Niets te tonen, speel eerst wat puzzels!';
 
   @override
   String get mobilePuzzlesTab => 'Puzzels';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Wil je deze reeks beëindigen?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Niets te tonen, wijzig de filters';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Niets om te tonen. Speel een aantal reeksen Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Los zoveel mogelijk puzzels op in 3 minuten.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Puzzel leuk vinden';
@@ -522,9 +460,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Partij opgeven';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Hervatten';
@@ -566,12 +501,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Vierkant';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Vormkleur';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Deze kleur wordt gebruikt voor vormen getekend met twee vingers.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Thuiswidgets';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Je voorkeuren zijn opgeslagen in je Lishogi account. Deze worden op al je apparaten gesynchroniseerd.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Vormen tekenen';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Maak vormen door twee vingers te gebruiken: Houd één vinger op een leeg vakje en sleep een andere vinger om een vorm te tekenen.';
 
   @override
   String get mobileSettingsShowBorder => 'Rand weergeven';
@@ -656,9 +579,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileShowPassword => 'Wachtwoord tonen';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Toon resultaat';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Verberg dreiging';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Deze maand';
-
-  @override
-  String get mobileStormThisWeek => 'Deze week';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Wachten op een tegenstander...';
-
-  @override
-  String get mobileWatchTab => 'Kijken';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We vinden het jammer dat je weggaat.';

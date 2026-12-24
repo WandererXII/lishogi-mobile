@@ -15,9 +15,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileAbout => 'Patungkol';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Account';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileBackgroundImage => 'Background image';
 
   @override
-  String get mobileBlindfold => 'Blindfold';
-
-  @override
   String get mobileBoardHighlights => 'Mga highlight ng board (huling galaw at suriin)';
 
   @override
   String get mobileBoardPositionLandscape => 'Posisyon ng board sa landscape mode';
-
-  @override
-  String get mobileBoardReset => 'Reset colours to default';
 
   @override
   String get mobileBoardSettings => 'Mga setting ng board';
@@ -158,18 +149,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileCollapseVariations => 'Itaga ang mga baryasyon';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Kompyuter pagsusuri baldado';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Name square';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Mayroong kang 30 segundo para tamang imapa kung gaano karaming mga kuwadrado ang posible!';
 
   @override
   String get mobileCopied => 'Nakopya.';
@@ -215,9 +191,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileDangerZone => 'Danger zone';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'I-delete ang iyong account';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Compact';
@@ -268,9 +233,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileEnable => 'Paganahin';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Mga setting ng makina';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileFeedbackButton => 'Feedback';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Mga filter';
 
   @override
   String get mobileFlipClock => 'I-flip ang orasan';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'I-flip ang mga piyesa at impormayson ng kalaban pagkatapos ng bawat galaw';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobilePuzzleDownVote => 'I-down vote ang palaisipan';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Balikan ang mga dati mong pagsubok sa mga puzzle.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Walang maipapakita, maglaro ka muna ng mga palaisipan!';
 
   @override
   String get mobilePuzzlesTab => 'Mga Puzzle';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Gusto mo ba tapusin ang run na ito?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Walang maipakita, pakibago ang mga filter';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Walang maipakita. Maglaro ng mga takbo sa Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Sagutan ang pinakamaraming puzzle sa loob ng 3 minuto.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'I-up vote ang palaisipan';
@@ -522,9 +460,6 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Resign ang laro';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Ipatuloy';
@@ -566,12 +501,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Parisukat';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Kulay ng iginuhit na hugis';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Ginagamit ang kulay na ito para sa mga hugis na iginuguhit nang kamay gamit ang dalawang daliri.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Mga home widget';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Na-save na ang iyong mga preference sa iyong Lishogi account. Isi-synchronize ang mga ito sa lahat ng iyong device.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Pagguhit ng mga hugis';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Gumuhit ng mga hugis gamit ang dawalang daliri: panatilihin ang isang daliri sa isang bakanteng parisukat at i-drag ang isa pang daliri upang iguhit ang hugis.';
 
   @override
   String get mobileSettingsShowBorder => 'Ipakita ang border';
@@ -656,9 +579,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileShowPassword => 'Show password';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Ipakita ang resulta';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Itigil ang pagpapakita ng banta';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Ngayong buwan';
-
-  @override
-  String get mobileStormThisWeek => 'Ngayong linggo';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Naghihintay na sumali ang kalaban...';
-
-  @override
-  String get mobileWatchTab => 'Manood';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

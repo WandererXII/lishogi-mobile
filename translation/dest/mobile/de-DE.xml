@@ -13,7 +13,6 @@
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Hintergrundbild</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Markierungen auf dem Brett (letzter Zug und Schach)</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Brettposition im Querformat</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Farben auf Standardwerte zurücksetzen</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Bretteinstellungen</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Berechne Züge...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">Kann während einer Partie mittels Brettmenü deaktiviert werden</string>
@@ -46,7 +45,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Computeranalyse deaktiviert</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Feld finden</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Feld benennen</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Du hast 30 Sekunden, um so viele Felder wie möglich korrekt zu benennen!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Kopiert.</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">In die Zwischenablage kopieren</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Gespeicherten Zug löschen</string>
@@ -70,7 +68,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Feedback</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Filter</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Uhr drehen</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Figuren und Gegnerinfo nach dem Zug drehen</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Partie als GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Feedback zu deinen Zügen erhalten</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Guten Tag, %s</string>
@@ -117,7 +114,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Vergrößern der gezogenen Figur</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Zurück</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Die Aufgabe schlecht bewerten</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Überprüfe deine letzten Puzzle-Versuche.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="one">%s gespielt</item>
     <item quantity="other">%s gespielt</item>
@@ -128,10 +124,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Es gibt nichts zu zeigen, löse zuerst ein paar Aufgaben!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Aufgaben</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Möchtest du diesen Durchlauf beenden?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Nichts anzuzeigen, bitte passe deine Filter an</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Nichts anzuzeigen. Spiele ein paar Runden Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Löse so viele Aufgaben wie möglich in 3 Minuten.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Die Aufgabe gut bewerten</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Schnelles Spiel</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Neueste Partien</string>
@@ -148,8 +140,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Ziel der gezogenen Figur</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Kreis</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Quadrat</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">Farbe für gezeichnete Formen</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">Diese Farbe wird für Formen benutzt, welche per Hand mit zwei Finger gezeichnet wurden.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Startbildschirm Widgets</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Immersiver Modus</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">System-Benutzeroberfläche während der Partie ausblenden. Nutze diese Option, wenn dich das Navigationsverhalten des Systems an den Bildschirmrändern stören. Gilt für Partie- und Aufgaben-Bildschirme.</string>
@@ -162,8 +152,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Tippe oder Ziehe</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Tippe auf zwei Felder</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Deine Einstellungen wurden in deinem Lishogi-Konto gespeichert. Sie werden auf all deinen Geräten synchronisiert.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Formen zeichnen</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Zeichne Formen mit zwei Fingern: Halte einen Finger auf einem leeren Feld und ziehe den anderen Finger um eine Form zu zeichnen.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Rahmen anzeigen</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Haptisches Feedback</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">Wenn aktiviert, vibriert dein Gerät kurz, wenn du eine Figur bewegst oder schlägst.</string>
@@ -182,8 +170,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">Freunde sortieren</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Beginnt in</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Drohung nicht mehr anzeigen</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Dieser Monat</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Diese Woche</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Gratulation! Du hast diese Lektion abgeschlossen.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Systemfarben</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Zugrücknahme</string>
@@ -248,7 +234,6 @@ Wenn du gewertete Partien spielst, wird die Stabilität erhöht.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">Partie anzeigen</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">Lizenzen anzeigen</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Warte auf Beitritt eines Gegners...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Zuschauen</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">Schade, dass du uns verlässt.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Möchtest du stattdessen %s?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">Du kannst dich nicht selbst herausfordern</string>

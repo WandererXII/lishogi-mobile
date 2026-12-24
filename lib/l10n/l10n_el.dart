@@ -15,9 +15,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileAbout => 'Σχετικά με';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Λογαριασμός';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileBackgroundImage => 'Εικόνα φόντου';
 
   @override
-  String get mobileBlindfold => 'Τυφλό';
-
-  @override
   String get mobileBoardHighlights => 'Board highlights (last move and check)';
 
   @override
   String get mobileBoardPositionLandscape => 'Board position in landscape mode';
-
-  @override
-  String get mobileBoardReset => 'Επαναφορά χρωμάτων στα προκαθορισμένα';
 
   @override
   String get mobileBoardSettings => 'Board settings';
@@ -158,18 +149,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileCollapseVariations => 'Σύμπτυξη βαριάντων';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Η ανάλυση υπολογιστή απενεργοποιήθηκε';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Ονομασία τετραγώνου';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Έχετε 30 δευτερόλεπτα για να αντιστοιχίσετε σωστά όσο το δυνατόν περισσότερα τετράγωνα μπορείτε!';
 
   @override
   String get mobileCopied => 'Αντιγράφηκε.';
@@ -215,9 +191,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileDangerZone => 'Ζώνη Κινδύνου';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'Κατανοώ ότι δεν γίνεται να ανακτηθούν λογαριασμοί που έχουν διαγραφεί';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Διαγράψτε τον λογαριασμό σας';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Συμπαγής';
@@ -268,9 +233,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileEnable => 'Ενεργοποίηση';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Ρυθμίσεις μηχανής';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileFeedbackButton => 'Πείτε μας τη γνώμη σας';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Φίλτρα';
 
   @override
   String get mobileFlipClock => 'Αναστροφή ρολογιού';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Αναποδογύρισμα κομματιών και πληροφοριών του αντιπάλου μετά από κάθε κίνηση';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Δε μου άρεσε το τακτικό';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Ανασκόπηση στις παλιές σας προσπάθειες γρίφων.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Δεν υπάρχουν δεδομένα για εμφάνιση — δοκιμάστε να λύσετε μερικά τακτικά πρώτα!';
 
   @override
   String get mobilePuzzlesTab => 'Τακτικά';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Θέλετε να τερματίσετε αυτόν τον γύρο;';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Δε βρέθηκαν τακτικά για τις συγκεκριμένες επιλογές φίλτρων, παρακαλώ δοκιμάστε κάποιες άλλες';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Δεν υπάρχουν στοιχεία. Παίξτε κάποιους γύρους Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Λύστε όσα περισσότερα τακτικά μπορείτε σε 3 λεπτά.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Μου άρεσε το τακτικό';
@@ -522,9 +460,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Παραίτηση';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Συνέχεια';
@@ -566,12 +501,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Τετράγωνο';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Αυτό το χρώμα χρησιμοποιείται για τα σχήματα που σχεδιάζονται με το χέρι χρησιμοποιώντας δύο δάχτυλα.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Widget αρχικής σελίδες';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Οι προτιμήσεις σας έχουν αποθηκευτεί στο λογαριασμό σας Lishogi. Θα συγχρονιστούν σε όλες τις συσκευές σας.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Σχεδίαση σχημάτων';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Ζωγραφίστε σχήματα χρησιμοποιώντας δύο δάχτυλα ως εξής: κρατήστε το ένα δάχτυλο σε ένα άδειο τετράγωνο και με το άλλο σχεδιάστε το σχήμα που θέλετε.';
 
   @override
   String get mobileSettingsShowBorder => 'Εμφάνιση περιγράμματος';
@@ -656,9 +579,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileShowPassword => 'Εμφάνιση κωδικού πρόσβασης';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Εμφάνιση αποτελέσματος';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Απόκρυψη ένδειξης απειλής';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Aυτόν τον μήνα';
-
-  @override
-  String get mobileStormThisWeek => 'Αυτήν την εβδομάδα';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Αναμονή για αντίπαλο...';
-
-  @override
-  String get mobileWatchTab => 'Δείτε';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Λυπούμαστε που φεύγετε.';

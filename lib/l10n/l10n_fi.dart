@@ -15,9 +15,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileAbout => 'Tietoa sivustosta';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Käyttäjätunnus';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileBackgroundImage => 'Taustakuva';
 
   @override
-  String get mobileBlindfold => 'Sokko';
-
-  @override
   String get mobileBoardHighlights => 'Board highlights (last move and check)';
 
   @override
   String get mobileBoardPositionLandscape => 'Laudan sijainti vaakatilassa';
-
-  @override
-  String get mobileBoardReset => 'Palauta oletusvärit';
 
   @override
   String get mobileBoardSettings => 'Laudan asetukset';
@@ -158,18 +149,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileCollapseVariations => 'Taita kokoon muunnelmat';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Tietokoneanalyysi poissa käytöstä';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Nimeä ruutu';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Sinulla on 30 sekuntia aikaa paikantaa niin monta ruutua kuin ehdit!';
 
   @override
   String get mobileCopied => 'Kopioitu.';
@@ -215,9 +191,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileDangerZone => 'Vaaravyöhyke';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'Ymmärrän, ettei poistettua tiliä voi palauttaa';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Poista käyttäjätilisi';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Tiivis';
@@ -268,9 +233,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileEnable => 'Käytössä';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Tietokoneasetukset';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileFeedbackButton => 'Palaute';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Suodattimet';
 
   @override
   String get mobileFlipClock => 'Käännä kello';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Käännä nappulat ja vastustajatieto joka siirron jälkeen';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Arvioi tehtävä huonoksi';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Tarkastele aiemmin yrittämiäsi tehtäviä.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Täällä ei ole vielä mitään nähtävää – tee ensin joitakin tehtäviä!';
 
   @override
   String get mobilePuzzlesTab => 'Tehtävät';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Haluatko lopettaa tämän sarjan?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Ei näytettävää, muuta suodatusehtoja';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Ei näytettävää. Pelaa ensin muutama sarja Tsume Stormia.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Ratkaise mahdollisimman monta tehtävää 3 minuutissa.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Arvioi tehtävä hyväksi';
@@ -522,9 +460,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Luovuta peli';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Jatka';
@@ -566,12 +501,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Neliö';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Piirroskuvion väri';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Kahta sormea käyttäen piirretyt kuviot piirtyvät tämän värisiksi.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Etusivun pienohjelmat';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Asetuksesi on tallennettu Lishogi-tiliisi. Ne synkronoidaan kaikille laitteillesi.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Muotojen piirtely';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Piirrä muotoja kahta sormea käyttäen: muoto piirretään pitämällä yhtä sormea tyhjällä ruudulla ja raahamalla toista sormea.';
 
   @override
   String get mobileSettingsShowBorder => 'Näytä reunukset';
@@ -656,9 +579,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileShowPassword => 'Näytä salasana';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Näytä lopputulos';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Älä näytä uhkaa';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Tässä kuussa';
-
-  @override
-  String get mobileStormThisWeek => 'Tällä viikolla';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Odotetaan vastustajan löytymistä...';
-
-  @override
-  String get mobileWatchTab => 'Seuraa';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Sääli että lähdet.';

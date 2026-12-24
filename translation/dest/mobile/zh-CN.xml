@@ -11,10 +11,8 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">应用日志</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">您确定吗？</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">背景图像</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">盲棋</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">棋盘高亮（最后一步与将军）</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">横屏模式下的棋盘位置</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">恢复默认</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">棋盘设置</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">正在计算着法...</string>
   <string name="canBeDisabledDuringGame" comment="Explanation of the setting for the confirmation of moves.">可在对局中通过棋盘菜单禁用</string>
@@ -47,7 +45,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">电脑分析已禁用</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">寻找棋格</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">棋格坐标</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">您有 30 秒时间来尽可能多地正确匹配棋格！</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">复制成功！</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">复制到剪贴板</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">清除已保存的着法</string>
@@ -72,7 +69,6 @@
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">问题反馈</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">筛选</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">翻转计时器</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">走棋后翻转棋子和对手信息</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">保存对局为 GIF</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">获取着法反馈</string>
   <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">日安，%s</string>
@@ -118,7 +114,6 @@
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">放大拖动的棋子</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">上一页</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">踩</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">回顾您的历史解题记录</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="other">%s 已尝试</item>
   </plurals>
@@ -127,10 +122,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">暂无数据显示，请先去解决一些谜题吧！</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">谜题</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">您想结束本轮挑战吗？</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">暂无内容，请调整筛选条件</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">暂无内容，请先进行几轮 Tsume Storm 挑战。</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">在 3 分钟内尽可能多地解答谜题</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">赞</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">快速匹配</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">最近对局</string>
@@ -147,8 +138,6 @@
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">拖动棋子落点标记</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">圆形</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">方形</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">绘制图形颜色</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">该颜色将用于通过双指绘制的图形。</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">首页小组件</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">沉浸模式</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">在对局时隐藏系统界面。如果屏幕边缘的系统导航手势打扰到您，则可使用此选项。适用于对局和谜题界面。</string>
@@ -161,8 +150,6 @@
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">点击或拖动</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">点击两个棋格</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">您的偏好设置已保存到您的 Lishogi 账户中，它们将在您的所有设备上同步。</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">棋盘标记</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">使用双指绘制图形：一指按住空白格，另一指拖动即可绘制。</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">显示边框</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">触控反馈</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">启用后，移动或吃子时设备将短暂振动。</string>
@@ -181,8 +168,6 @@
   <string name="sortFriends" comment="Accessibility label of the sort button on the friends screen.">好友排序</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">即将开始</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">停止显示威胁</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">本月</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">本周</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">恭喜！您已完成本课程。</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">跟随系统</string>
   <string name="takeback" comment="Button that asks to take the last move back.">悔棋</string>
@@ -235,7 +220,6 @@
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">查看对局</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">查看许可</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">等待对手加入...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">观看</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">我们很遗憾看到您的离开。</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">您是否想改为%s？</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">您无法向自己发起挑战</string>

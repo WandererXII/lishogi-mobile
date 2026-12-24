@@ -75,8 +75,8 @@ For the board editor use `editorSquareOffset` and `dragEditorPiece`, and read th
 - `pump()` once more after a screen's app bar actions change (the pinned copy is redrawn a frame
   later).
 - Accessibility checks can't reach custom bar items
-  (https://github.com/sdegenaar/liquid_glass_widgets/issues/432): the puzzle and storm a11y tests
-  run on Android only until it is fixed.
+  (https://github.com/sdegenaar/liquid_glass_widgets/issues/432): the puzzle a11y test
+  runs on Android only until it is fixed.
 
 ## Timers
 

@@ -71,13 +71,15 @@ void main() {
       expect(_storedBoardPrefs(), isNull);
     });
 
-    test('turns off board dimming for existing installs without board preferences', () async {
-      await testBinding.setInitialSharedPreferencesValues({'first_run': false});
-
-      final isFirstRun = await initializePreferences();
-
-      expect(isFirstRun, isFalse);
-      expect(_storedBoardPrefs()?.dimInDarkMode, isFalse);
+    test('board preferences stored with settings that were removed still load', () {
+      final prefs = BoardPrefs.fromJson({
+        ...BoardPrefs.defaults.copyWith(boardTheme: BoardTheme.blue).toJson(),
+        'dimInDarkMode': true,
+        'brightness': 0.5,
+        'contrast': 1.5,
+        'hue': 90.0,
+      });
+      expect(prefs, BoardPrefs.defaults.copyWith(boardTheme: BoardTheme.blue));
     });
 
     test('leaves the stored board preferences of existing installs untouched', () async {

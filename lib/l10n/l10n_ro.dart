@@ -15,9 +15,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileAbout => 'Despre';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Cont';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileBackgroundImage => 'Imagine de fundal';
 
   @override
-  String get mobileBlindfold => 'Legat la ochi';
-
-  @override
   String get mobileBoardHighlights => 'Board highlights (last move and check)';
 
   @override
   String get mobileBoardPositionLandscape => 'Poziţia tablei în modul peisaj';
-
-  @override
-  String get mobileBoardReset => 'Resetează culorile la valorile implicite';
 
   @override
   String get mobileBoardSettings => 'Preferințe tablă';
@@ -158,18 +149,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileCollapseVariations => 'Restrânge variațiile';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Analiza calculatorului dezactivată';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Denumește pătratul';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'Ai 30 de secunde pentru a găsi poziția corectă pentru cât mai multe pătrate!';
 
   @override
   String get mobileCopied => 'Copiat.';
@@ -215,9 +191,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileDangerZone => 'Zona de pericol';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'Înțeleg că odată șterse conturile nu sunt recuperabile';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Ștergeți-vă contul';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Compact';
@@ -268,9 +233,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileEnable => 'Activează';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Setări motor';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileFeedbackButton => 'Feedback';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Filtre';
 
   @override
   String get mobileFlipClock => 'Rotește ceasul';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Întoarce piesele și informațiile despre oponent după fiecare mutare';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Vot negativ';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Examinați încercările puzzle din trecut.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Nimic de arătat, joacă mai întâi câteva puzzle-uri!';
 
   @override
   String get mobilePuzzlesTab => 'Puzzle-uri';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Vrei să termini acest run?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Nimic de afișat, vă rugăm să schimbați filtrele';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Nimic de arătat. Jucați câteva partide de Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Rezolvă cât mai multe puzzle-uri în 3 minute.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Vot pozitiv';
@@ -522,9 +460,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Cedează jocul';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Continuare';
@@ -566,12 +501,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Pătrat';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Culoare desenată';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'Această culoare este utilizată pentru forme desenate cu două degete.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Widget-uri pagină principală';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Preferințele dvs. au fost salvate în contul dvs. Lishogi. Acestea vor fi sincronizate pe toate dispozitivele dvs.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Desenare forme';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Desenează forme folosind două degete: ține un deget pe un pătrat gol și trage cu un alt deget pentru a desena o formă.';
 
   @override
   String get mobileSettingsShowBorder => 'Arată bordura';
@@ -656,9 +579,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileShowPassword => 'Arată parola';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Arată rezultatul';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Nu mai arăta amenințarea';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'Luna aceasta';
-
-  @override
-  String get mobileStormThisWeek => 'Săptămâna aceasta';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'În așteptarea unui jucător...';
-
-  @override
-  String get mobileWatchTab => 'Vizionează';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Ne pare rău să vă vedem plecând.';

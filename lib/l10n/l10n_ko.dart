@@ -15,9 +15,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileAbout => 'Lishogi 개요';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => '계정';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileBackgroundImage => '배경 이미지';
 
   @override
-  String get mobileBlindfold => '기물 숨기기';
-
-  @override
   String get mobileBoardHighlights => '보드 하이라이트 (마지막 수 및 체크)';
 
   @override
   String get mobileBoardPositionLandscape => '가로 화면에서의 보드 위치';
-
-  @override
-  String get mobileBoardReset => '기본 색상으로 되돌리기';
 
   @override
   String get mobileBoardSettings => 'Board settings';
@@ -158,18 +149,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileCollapseVariations => '라인 접기';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => '컴퓨터 분석 비활성화됨';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => '칸 이름 맞추기';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => '30초 동안 가능한 많은 칸을 매칭하세요!';
 
   @override
   String get mobileCopied => '복사 완료.';
@@ -215,9 +191,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileDangerZone => '위험 구역';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => '계정 삭제는 복구가 불가능함을 이해하였습니다';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => '계정 삭제';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => '간단';
@@ -268,9 +233,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileEnable => '활성화';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => '엔진 설정';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileFeedbackButton => '피드백';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => '필터';
 
   @override
   String get mobileFlipClock => '시계 뒤집기';
-
-  @override
-  String get mobileFlipPiecesAfterMove => '수를 둔 뒤 기물과 상대 정보 뒤집기';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobilePuzzleDownVote => '퍼즐 비추천';
 
   @override
-  String get mobilePuzzleHistoryDescription => '이전 퍼즐 시도를 리뷰하세요.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => '표시할 것이 없습니다. 먼저 퍼즐을 플레이하세요!';
 
   @override
   String get mobilePuzzlesTab => '퍼즐';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => '이 도전을 종료하시겠습니까?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => '표시할 것이 없습니다. 필터를 변경해 주세요';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => '표시할 것이 없습니다. 먼저 퍼즐 스톰을 플레이하세요.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => '3분 이내에 최대한 많은 퍼즐을 해결하세요.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => '퍼즐 추천';
@@ -522,9 +460,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => '대국 기권';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => '재개';
@@ -566,12 +501,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => '칸';
 
   @override
-  String get mobileSettingsDrawnShapeColor => '그려진 도형의 색상';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => '해당 색상은 두 손가락을 사용하여 그리는 도형들에 적용됩니다.';
-
-  @override
   String get mobileSettingsHomeWidgets => '홈 위젯';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => '설정이 귀하의 Lishogi 계정에 저장되었습니다. 설정은 귀하의 모든 디바이스에서 동기화됩니다.';
-
-  @override
-  String get mobileSettingsShapeDrawing => '모양 그리기';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => '두 손가락을 사용해 모양을 그릴 수 있습니다. 한 손가락을 빈 칸에 누른채로, 다른 손가락으로 원하는 칸을 탭하거나 드래그해서 모양을 그리세요.';
 
   @override
   String get mobileSettingsShowBorder => '보드 테두리 보이기';
@@ -656,9 +579,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileShowPassword => '비밀번호 표시';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => '결과 표시';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => '위험요소 표시하지 않기';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => '이번 달';
-
-  @override
-  String get mobileStormThisWeek => '이번 주';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => '상대 참가를 기다리는 중...';
-
-  @override
-  String get mobileWatchTab => '중계';
 
   @override
   String get mobileWereSorryToSeeYouGo => '떠나신다니 아쉽습니다.';

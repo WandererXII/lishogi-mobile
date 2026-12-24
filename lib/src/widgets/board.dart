@@ -380,11 +380,8 @@ PlayerSide playerSideToMove(Position position) => position.isEnd()
 
 extension BoardSettingsRef on WidgetRef {
   /// The settings of the boards, from the preferences of the user and the theme of the [context].
-  ShogiboardSettings watchBoardSettings(BuildContext context) => watch(boardPreferencesProvider)
-      .toBoardSettings(
-        appBrightness: Theme.of(context).brightness,
-        notation: watch(moveNotationProvider),
-      );
+  ShogiboardSettings watchBoardSettings(BuildContext context) =>
+      watch(boardPreferencesProvider).toBoardSettings(notation: watch(moveNotationProvider));
 }
 
 extension BoardSettingsForPlay on ShogiboardSettings {

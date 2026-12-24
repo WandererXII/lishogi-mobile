@@ -3,7 +3,6 @@
   <string name="about" comment="Title of the menu and screen with information about the app and the server.">Leer meer</string>
   <string name="allGames" comment="This is shown instead of 'Number of Games' if the number could not be loaded">Alle spelle</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Is jy seker?</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Blinddoek</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Bord hoogtepunte (onlangste skuif en skaak)</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Bereken skuiwe...</string>
   <string name="cancelRematchOffer" comment="Button of a finished game.">Wys herwedstryd aanbod af</string>
@@ -23,7 +22,6 @@
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Rekenaaranalise gedeaktiveer</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Vind die blokkie</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Gee die koördinate van die blokkie</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">Jy het 30 sekondes om soveel blokkies moontlik te merk!</string>
   <string name="correspondenceClearSavedMove" comment="This is shown in the correspondence game screen. Will clear the saved move.">Vee gestoorde skuif uit</string>
   <string name="correspondenceGameUpdates" comment="Name of a category of notifications in the system settings.">Korrespondensiespelopdaterings</string>
   <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Laai geannoteerde af</string>
@@ -64,10 +62,6 @@
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Niks om te wys nie, gaan los eers \'n paar raaisels op!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Raaisels</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Wil jy hierdie lopie beëindig?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Niks om te wys nie; verander asb. die filters</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Niks om te vertoon nie. Speel \'n paar keer Raaisels Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Los soveel raaisels moontlik op in 3 minute.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Stem vir raaisel</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Vinnige plasing</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Onlangse wedstryde</string>
@@ -83,8 +77,6 @@
   <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Wys variasiepyle</string>
   <string name="somethingWentWrong" comment="This is a generic text to be shown when something unexpected happens, e.g. failing to load data from the server.">Iets het skeefgeloop.</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Begin in</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">Hierdie maand</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">Hierdie week</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Geluk! Jy het hierdie les voltooi.</string>
   <string name="systemColors" comment="The title of the system colors setting. When enabling this, tha app's colors will match those of the operating system.">Stelselkleure</string>
   <string name="takeback" comment="Button that asks to take the last move back.">Terug-vat</string>
@@ -142,5 +134,4 @@
   <string name="tournamentFAQ" comment="Title of the screen with the rules of arena tournaments.">Arena toernooi Vrae</string>
   <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Variant %s word nie in hierdie weergawe ondersteun nie.</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Wag vir opponent om aan te sluit...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Hou dop</string>
 </resources>

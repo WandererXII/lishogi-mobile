@@ -159,41 +159,6 @@ void main() {
       expect(daily.puzzle.author, 'Kanju');
     });
 
-    test('storm', () async {
-      final mockClient = MockClient((request) {
-        if (request.url.path == '/api/storm') {
-          return mockResponse('''
-{
-  "puzzles": [
-    {
-      "id": "2nNdI",
-      "sfen": "r2gk2n1/7sl/2+R1pp1gp/lp4pp1/p1p1bP2P/1P1+n2PPL/P1P3N2/1BS1GS3/LN2K3G b SP2p 89",
-      "line": "7c5c P*5b S*4b",
-      "rating": 1090,
-      "lastUsi": "3c5e"
-    },
-    {"id": "6Sz3s", "sfen": "4k4/9/9/9/9/9/4p4/9/4K4 w g 1", "line": "G*5h", "rating": 1200}
-  ],
-  "high": {"day": 12, "week": 15, "month": 20, "allTime": 31},
-  "key": "abc"
-}
-''', 200);
-        }
-        return mockResponse('', 404);
-      });
-
-      final container = await lichessClientContainer(mockClient);
-      final repo = PuzzleRepository(container.read(lichessClientProvider));
-
-      final response = await repo.storm();
-      expect(response.puzzles.first.solution, IList(const ['7c5c', 'P*5b', 'S*4b']));
-      expect(response.puzzles.first.lastMove, MoveOrDrop.parse('3c5e'));
-      expect(response.puzzles.first.position.turn, Side.sente);
-      expect(response.puzzles.last.lastMove, isNull);
-      expect(response.highscore?.allTime, 31);
-      expect(response.key, 'abc');
-    });
-
     test('puzzle dashboard', () async {
       final mockClient = MockClient((request) {
         if (request.url.path == '/api/puzzle/dashboard/30') {

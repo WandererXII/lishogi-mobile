@@ -1,5 +1,7 @@
+import 'dart:io';
 import 'dart:math' show max;
 
+import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
@@ -20,7 +22,7 @@ import 'example_data.dart';
 final _userId = fakeAuthUser.user.id;
 
 void main() {
-  group('PuzzleController.changeDifficulty', () {
+  group('PuzzleQueueFiller.changeDifficulty', () {
     test('does not start the offline queue fill while resetBatch is in flight', () async {
       // Regression test: `resetBatch` saves a batch built from a snapshot taken
       // before its own request and does not merge, so a fill running
@@ -63,7 +65,9 @@ void main() {
       final sub = container.listen(ctrlProvider, (_, _) {});
       addTearDown(sub.close);
 
-      await container.read(ctrlProvider.notifier).changeDifficulty(PuzzleDifficulty.harder);
+      await container
+          .read(puzzleQueueFillerProvider.notifier)
+          .changeDifficulty(PuzzleDifficulty.harder, userId: _userId);
       await _waitForFill(container);
 
       expect(maxInFlight, equals(1), reason: 'the fill must not overlap the resetBatch request');
@@ -100,14 +104,123 @@ void main() {
       final sub = container.listen(ctrlProvider, (_, _) {});
       addTearDown(sub.close);
 
-      await container.read(ctrlProvider.notifier).changeDifficulty(PuzzleDifficulty.harder);
+      await container
+          .read(puzzleQueueFillerProvider.notifier)
+          .changeDifficulty(PuzzleDifficulty.harder, userId: null);
       await _waitForFill(container);
 
       expect(nbBatchReq, equals(1), reason: 'only the resetBatch request, no fill');
       expect(container.read(puzzleQueueFillerProvider), isFalse);
     });
   });
+
+  group('A puzzle', () {
+    for (final (name, move) in [('good', _goodMove), ('wrong', _badMove)]) {
+      test('can be left during a $name move', () async {
+        final (container, close) = await _startPuzzle();
+        final result = container.read(_offlineProvider.notifier).onUserMove(move);
+        close();
+        await container.pump();
+        expect(container.read(_offlineProvider.exists), isFalse);
+        await result;
+      });
+
+      test('that follows a $name move does not get what comes after it', () async {
+        final (container, _) = await _startPuzzle();
+        final controller = container.read(_offlineProvider.notifier);
+        final result = controller.onUserMove(move);
+        controller.onLoadPuzzle(
+          PuzzleContext(puzzle: puzzle, angle: PuzzleThemeKey.mix, userId: null),
+        );
+        final loaded = container.read(_offlineProvider);
+        await result;
+
+        final state = container.read(_offlineProvider);
+        expect(state.puzzle, puzzle);
+        expect(state.currentPath, loaded.currentPath);
+        expect(state.sfen, puzzle.puzzle.initialSfen);
+        expect(state.canGoNext, isFalse);
+        expect(state.result, isNull);
+        expect(state.nextContext, isNull);
+      });
+    }
+
+    test('gives the hint of the move to find, until a move is played', () async {
+      final (container, _) = await _startPuzzle();
+      final controller = container.read(_offlineProvider.notifier);
+      PuzzleState state() => container.read(_offlineProvider);
+
+      controller.toggleHint();
+      expect(state().hint, _goodMove);
+      expect(state().hintShown, isTrue);
+      controller.toggleHint();
+      expect(state().hint, isNull);
+      controller.toggleHint();
+
+      final result = controller.onUserMove(_goodMove);
+      expect(state().hint, isNull);
+      // The next move of the solution is that of the opponent.
+      controller.toggleHint();
+      expect(state().hint, isNull);
+      await result;
+
+      controller.toggleHint();
+      expect(state().hint, MoveOrDrop.parse('S*4b'));
+    });
+
+    test('gives no hint while a wrong move is on the board', () async {
+      final (container, _) = await _startPuzzle();
+      final controller = container.read(_offlineProvider.notifier);
+      final result = controller.onUserMove(_badMove);
+      controller.toggleHint();
+      expect(container.read(_offlineProvider).hint, isNull);
+      expect(container.read(_offlineProvider).hintShown, isFalse);
+      await result;
+      controller.toggleHint();
+      expect(container.read(_offlineProvider).hint, _goodMove);
+    });
+
+    test('says when there is no other one', () async {
+      final (container, _) = await _startPuzzle();
+      final controller = container.read(_offlineProvider.notifier);
+      controller.viewSolution();
+      for (var i = 0; i < 100 && !container.read(_offlineProvider).isQueueEmpty; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
+      expect(container.read(_offlineProvider).isQueueEmpty, isTrue);
+      expect(await controller.loadNextPuzzle(), isFalse);
+      expect(container.read(_offlineProvider).puzzle, puzzle2);
+
+      final storage = await container.read(puzzleBatchStorageProvider.future);
+      await storage.save(userId: null, data: batch);
+      expect(await controller.loadNextPuzzle(), isTrue);
+      expect(container.read(_offlineProvider).puzzle.puzzle.id, puzzle.puzzle.id);
+      expect(container.read(_offlineProvider).isQueueEmpty, isFalse);
+    });
+  });
 }
+
+/// Loads [puzzle2] without a network and waits for its first move, played by the opponent.
+///
+/// It is kept loaded until the returned function is called.
+Future<(ProviderContainer, void Function())> _startPuzzle() async {
+  final container = await lichessClientContainer(
+    MockClient((_) async => throw const SocketException('No network')),
+  );
+  final sub = container.listen(_offlineProvider, (_, _) {});
+  addTearDown(sub.close);
+  expect(container.read(_offlineProvider).mode, PuzzleMode.load);
+  await Future<void>.delayed(const Duration(milliseconds: 1050));
+  expect(container.read(_offlineProvider).mode, PuzzleMode.play);
+  return (container, sub.close);
+}
+
+final _offlineProvider = puzzleControllerProvider(
+  PuzzleContext(puzzle: puzzle2, angle: PuzzleThemeKey.mix, userId: null),
+);
+
+final _goodMove = MoveOrDrop.parse('7c5c')!;
+final _badMove = MoveOrDrop.parse('7c7d')!;
 
 /// Waits for the fire-and-forget queue fill kicked off by the controller.
 Future<void> _waitForFill(ProviderContainer container) async {

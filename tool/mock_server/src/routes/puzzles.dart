@@ -5,7 +5,7 @@ import '../puzzles.dart';
 import '../users.dart';
 import '../world.dart';
 
-/// Puzzles, their history and statistics, and storm.
+/// Puzzles, with their history and statistics.
 void addPuzzleRoutes(Router router, World world) {
   final book = world.puzzles;
   Json? userJson(User? user) => user == null ? null : {'id': user.id, 'rating': user.puzzleRating};
@@ -90,8 +90,8 @@ void addPuzzleRoutes(Router router, World world) {
             'date': date.millisecondsSinceEpoch,
             'win': isWin,
             'puzzleRating': puzzle.rating,
-            'sfen': puzzle.stormJson['sfen'],
-            'lastUsi': ?puzzle.stormJson['lastUsi'],
+            'sfen': puzzle.positionJson['sfen'],
+            'lastUsi': ?puzzle.positionJson['lastUsi'],
           },
       ]);
     })
@@ -115,53 +115,5 @@ void addPuzzleRoutes(Router router, World world) {
         },
         'angle': {'key': theme, 'name': name.$1, 'desc': name.$2},
       });
-    })
-    ..get('/api/storm', (request) {
-      return Reply.json({
-        'puzzles': [for (final puzzle in book.stormPuzzles) puzzle.stormJson],
-        if (request.user != null) ...{'high': book.stormHigh, 'key': book.stormKey},
-      });
-    })
-    ..post('/storm', (request) {
-      request.me;
-      int? field(String name, int min, int max) => switch (request.formInt(name)) {
-        final value? when value >= min && value <= max => value,
-        _ => null,
-      };
-      if ((
-            field('puzzles', 1, 200),
-            field('score', 1, 200),
-            field('moves', 1, 900),
-            field('errors', 0, 50),
-            field('combo', 1, 900),
-            field('time', 1, 900),
-            field('highest', 600, 4000),
-          )
-          case (
-            _?,
-            final score?,
-            final moves?,
-            final errors?,
-            final combo?,
-            final time?,
-            final highest?,
-          )) {
-        final signature = request.form['signed'];
-        if (signature != PuzzleBook.signatureOf(book.stormKey)) return Reply.json({'saved': false});
-        book.stormKey = signature!;
-        return Reply.json(
-          book.stormRecord((
-            date: DateTime.now(),
-            score: score,
-            moves: moves,
-            errors: errors,
-            combo: combo,
-            time: time,
-            highest: highest,
-          )),
-        );
-      }
-      return const Reply.error(400, 'Invalid run');
-    })
-    ..get('/api/storm/dashboard/:name', (request) => Reply.json(book.stormDashboardJson));
+    });
 }

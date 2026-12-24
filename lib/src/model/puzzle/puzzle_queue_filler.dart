@@ -4,10 +4,12 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
+import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/service/puzzle_service.dart';
 import 'package:logging/logging.dart';
 
 /// Delay between successive fill requests, to spread the burst rather than fire
@@ -28,6 +30,36 @@ class PuzzleQueueFiller() extends Notifier<bool> {
 
   @override
   bool build() => false;
+
+  /// Changes the difficulty of the puzzles, and replaces those that are saved, of all the angles.
+  ///
+  /// Does nothing while the queue is being filled.
+  Future<void> changeDifficulty(PuzzleDifficulty difficulty, {required UserId? userId}) async {
+    if (state) return;
+    state = true;
+    try {
+      final preferences = ref.read(puzzlePreferencesProvider.notifier);
+      await preferences.setDifficulty(difficulty);
+      final serviceFactory = ref.read(puzzleServiceFactoryProvider);
+      final nbOfflinePuzzles = ref.read(puzzlePreferencesProvider).nbOfflinePuzzles;
+      final batchStorage = await ref.read(puzzleBatchStorageProvider.future);
+      final angles = [PuzzleThemeKey.mix, ...await batchStorage.fetchAllAngles(userId: userId)];
+      for (final angle in angles) {
+        final service = await serviceFactory(
+          queueLength: offlineQueueLengthForAngle(angle, nbOfflinePuzzles),
+        );
+        await service.resetBatch(userId: userId, angle: angle);
+      }
+    } catch (e, st) {
+      _log.warning('Could not replace the saved puzzles', e, st);
+    } finally {
+      state = false;
+    }
+
+    // One request may not be enough to fill the queue. Not before the end of the resets: they save
+    // batches made from what was there before their requests, without merging.
+    await fill(userId: userId);
+  }
 
   /// Fills the offline queue for [angle] up to the configured
   /// `nbOfflinePuzzles`, one server batch at a time.

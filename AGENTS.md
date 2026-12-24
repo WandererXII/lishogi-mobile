@@ -79,8 +79,8 @@ To add a mobile-specific string, edit `translation/source/mobile.xml`, then run
 Mobile strings get a `mobile` prefix ("foo" becomes `mobileFoo` in Dart).
 
 - Start with hardcoded English text for new features; add translations once the feature is stable.
-- Don't translate non-critical error messages (e.g., "could not load XY") or brand names ("Tsume
-  Storm").
+- Don't translate non-critical error messages (e.g., "could not load XY") or brand names
+  ("Lishogi").
 
 ## Architecture
 

@@ -15,9 +15,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileAbout => 'Пра сайт';
 
   @override
-  String get mobileAcceptRematch => 'Accept rematch';
-
-  @override
   String get mobileAccount => 'Уліковы запіс';
 
   @override
@@ -54,16 +51,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileBackgroundImage => 'Background image';
 
   @override
-  String get mobileBlindfold => 'У сляпую';
-
-  @override
   String get mobileBoardHighlights => 'Падсвечваць апошні ход і шах';
 
   @override
   String get mobileBoardPositionLandscape => 'Размяшчэнне дошкі ў альбомным рэжыме';
-
-  @override
-  String get mobileBoardReset => 'Reset colours to default';
 
   @override
   String get mobileBoardSettings => 'Наладкі дошкі';
@@ -158,18 +149,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileCollapseVariations => 'Ачысціць варыянты';
 
   @override
-  String get mobileColorBlue => 'Blue';
-
-  @override
-  String get mobileColorGreen => 'Green';
-
-  @override
-  String get mobileColorRed => 'Red';
-
-  @override
-  String get mobileColorYellow => 'Yellow';
-
-  @override
   String get mobileComputerAnalysisDisabled => 'Кампутарны аналіз забаронены';
 
   @override
@@ -180,9 +159,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileCoordinatesNameSquare => 'Назавіце клетку';
-
-  @override
-  String get mobileCoordinatesYouHaveThirtySeconds => 'У вас ёсць 30 секунд, каб правільна суаднесці як мага больш клетак!';
 
   @override
   String get mobileCopied => 'Скапіравана.';
@@ -215,9 +191,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileDangerZone => 'Небяспечная зона';
 
   @override
-  String get mobileDeclineRematch => 'Decline rematch';
-
-  @override
   String get mobileDeleteAccountConfirmText => 'I understand that deleted accounts aren\'t recoverable';
 
   @override
@@ -234,14 +207,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileDeleteYourAccount => 'Выдаліць свой акаунт';
-
-  @override
-  String get mobileDimBoard => 'Dim board in dark mode';
-
-  @override
-  String mobileDimBoardHint(String param) {
-    return 'Not available while “$param” is on';
-  }
 
   @override
   String get mobileDisplayModeCompact => 'Скарочана';
@@ -268,9 +233,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileEnable => 'Уключыць';
 
   @override
-  String get mobileEngineDescription => 'Free and open source engine for shogi and many other board games.';
-
-  @override
   String get mobileEngineSettings => 'Engine settings';
 
   @override
@@ -280,16 +242,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileFeedbackButton => 'Водгук';
 
   @override
-  String get mobileFetchPuzzles => 'Tap to fetch new puzzles.';
-
-  @override
   String get mobileFilters => 'Фільтры';
 
   @override
   String get mobileFlipClock => 'Flip clock';
-
-  @override
-  String get mobileFlipPiecesAfterMove => 'Пераварочваць фігуры і інфармацыю пра саперніка пасля кожнага ходу';
 
   @override
   String get mobileFollowUs => 'To get updates, follow us on social media.';
@@ -474,28 +430,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobilePuzzleDownVote => 'Задача не спадабалася';
 
   @override
-  String get mobilePuzzleHistoryDescription => 'Review your past puzzle attempts.';
-
-  @override
   String get mobilePuzzleNoPuzzlesToShow => 'Нічога няма, вырашыце некалькі задач спачатку!';
 
   @override
   String get mobilePuzzlesTab => 'Задачы';
-
-  @override
-  String get mobilePuzzleStormConfirmEndRun => 'Жадаеце скончыць гэтую серыю?';
-
-  @override
-  String get mobilePuzzleStormFilterNothingToShow => 'Няма што паказаць, калі ласка змяніце фільтры';
-
-  @override
-  String get mobilePuzzleStormNothingToShow => 'Няма што паказаць. Сыграйце ў Tsume Storm.';
-
-  @override
-  String get mobilePuzzleStormSubtitle => 'Вырашыце як мага больш задач за 3 хвіліны.';
-
-  @override
-  String get mobilePuzzleThemesSubtitle => 'Choose the theme of your puzzles.';
 
   @override
   String get mobilePuzzleUpVote => 'Задача спадабалася';
@@ -522,9 +460,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileResignTheGame => 'Здацца';
-
-  @override
-  String get mobileResult => 'Result';
 
   @override
   String get mobileResume => 'Працягнуць';
@@ -566,12 +501,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileSettingsDraggedTargetSquare => 'Квадрат';
 
   @override
-  String get mobileSettingsDrawnShapeColor => 'Drawn shape color';
-
-  @override
-  String get mobileSettingsDrawnShapeColorHelp => 'This color is used for shapes drawn by hand using two fingers.';
-
-  @override
   String get mobileSettingsHomeWidgets => 'Дамашнія віджеты';
 
   @override
@@ -606,12 +535,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileSettingsPreferencesSaved => 'Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.';
-
-  @override
-  String get mobileSettingsShapeDrawing => 'Маляванне фігур';
-
-  @override
-  String get mobileSettingsShapeDrawingSubtitle => 'Намалюйце фігуру двума пальцамі: трымайце адзін палец на пустым квадраце, рухай другім каб маляваць.';
 
   @override
   String get mobileSettingsShowBorder => 'Паказаць мяжу';
@@ -656,9 +579,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileShowPassword => 'Show password';
 
   @override
-  String get mobileShowPieces => 'Show pieces';
-
-  @override
   String get mobileShowResult => 'Паказаць вынік';
 
   @override
@@ -683,35 +603,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileStopShowingThreat => 'Не паказваць пагроз';
-
-  @override
-  String get mobileStormBonusAfter => 'Then +10s every 10 other moves.';
-
-  @override
-  String mobileStormBonusItem(String param1, String param2) {
-    return '$param1 moves: +${param2}s';
-  }
-
-  @override
-  String get mobileStormBonusTitle => 'Bonus values:';
-
-  @override
-  String get mobileStormComboBar => 'Combo bar';
-
-  @override
-  String get mobileStormComboRule => 'Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.';
-
-  @override
-  String get mobileStormGoal => 'Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.';
-
-  @override
-  String get mobileStormThisMonth => 'У гэтым месяцы';
-
-  @override
-  String get mobileStormThisWeek => 'На гэтым тыдні';
-
-  @override
-  String get mobileStormWrongMove => 'When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.';
 
   @override
   String get mobileStudiesOffline => 'Studies are not available offline.';
@@ -780,9 +671,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobileWaitingForOpponentToJoin => 'Чакаем пакуль апанент далучыцца...';
-
-  @override
-  String get mobileWatchTab => 'Назіраць';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

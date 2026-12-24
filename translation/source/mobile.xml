@@ -2,7 +2,6 @@
 <resources>
   <string name="abortTraining" comment="Button that stops the running coordinate training.">Abort training</string>
   <string name="about" comment="Title of the menu and screen with information about the app and the server.">About</string>
-  <string name="acceptRematch" comment="Menu action of a finished game, when the opponent offers a rematch.">Accept rematch</string>
   <string name="account" comment="The account screen title.">Account</string>
   <string name="accountPreferences" comment="Displayed on settings screen. This is for preferences synced with website on the server.">Account preferences</string>
   <string name="accountPreferencesHelp" comment="Help displayed on the account preferences screen.">These preferences are applied to your Lishogi account and will be used across all devices.</string>
@@ -15,10 +14,8 @@
   <string name="appLogs" comment="Settings entry and screen title showing the app logs stored on the device.">App logs</string>
   <string name="areYouSure" comment="This is shown in confirmation dialogs.">Are you sure?</string>
   <string name="backgroundImage" comment="Value of the theme settings when a picture is used as the background.">Background image</string>
-  <string name="blindfold" comment="Switch that hides the pieces of the board.">Blindfold</string>
   <string name="boardHighlights" comment="Board setting: highlight the last move and the king in check.">Board highlights (last move and check)</string>
   <string name="boardPositionLandscape" comment="Board settings entry that controls where the board sits when the device is in landscape mode.">Board position in landscape mode</string>
-  <string name="boardReset" comment="Button that resets the brightness, contrast and hue of the board.">Reset colours to default</string>
   <string name="boardSettings" comment="This is shown in the app main settings screen, which opens a screen dedicated to board settings.">Board settings</string>
   <string name="botCannotChat" comment="Hint in the text field of a conversation with a bot.">Bot accounts cannot send nor receive messages.</string>
   <string name="calculatingMoves" comment="Shown while the engine looks for the mistakes of a game.">Calculating moves...</string>
@@ -50,15 +47,10 @@ Playing rated games will increase stability.</string>
   <string name="closeAccountForeverWarning" comment="Explains the checkbox that closes the account forever.">Prevent reopening the account later. If you tick this box, even administrators will be unable to reopen your account at your request.</string>
   <string name="closeYourAccount" comment="Link in the text: Would you like to close your account instead?">close your account</string>
   <string name="collapseVariations" comment="Menu of a move in the analysis tree.">Collapse variations</string>
-  <string name="colorBlue" comment="Name of the color of the shapes drawn on the board, in the settings.">Blue</string>
-  <string name="colorGreen" comment="Name of the color of the shapes drawn on the board, in the settings.">Green</string>
-  <string name="colorRed" comment="Name of the color of the shapes drawn on the board, in the settings.">Red</string>
-  <string name="colorYellow" comment="Name of the color of the shapes drawn on the board, in the settings.">Yellow</string>
   <string name="computerAnalysisDisabled" comment="Shown instead of the server analysis when the user turned it off.">Computer analysis disabled</string>
   <string name="conversationBlocked" comment="Hint in the text field of a conversation when one of the players has blocked the other.">This conversation is blocked.</string>
   <string name="coordinatesFindSquare" comment="Coordinate training mode: tap the square whose name is shown.">Find square</string>
   <string name="coordinatesNameSquare" comment="Coordinate training mode: give the name of the highlighted square.">Name square</string>
-  <string name="coordinatesYouHaveThirtySeconds" comment="Rules of coordinate training.">You have 30 seconds to correctly map as many squares as possible!</string>
   <string name="copied" comment="Snackbar shown after copying a challenge URL to the clipboard.">Copied.</string>
   <string name="copyMainLine" comment="Menu of a move in the analysis tree.">Copy main line (USI)</string>
   <string name="copyToClipboard" comment="Menu of a chat message.">Copy to clipboard</string>
@@ -69,15 +61,12 @@ Playing rated games will increase stability.</string>
   <string name="customizeHomeTip" comment="Shown in a widget on the home screen to let the user know that they can customize their homescreen">Tip: You can add more widgets to the Home Screen or remove those you don't need!</string>
   <string name="customizeHomeTipDismiss" comment="Hides the widget to customize the home screen.">Dismiss</string>
   <string name="dangerZone" comment="Header of the settings section containing account deletion.">Danger zone</string>
-  <string name="declineRematch" comment="Menu action of a finished game, when the opponent offers a rematch.">Decline rematch</string>
   <string name="deleteAccountConfirmText" comment="Checkbox of the form that deletes the account.">I understand that deleted accounts aren't recoverable</string>
   <string name="deleteAccountWarning" comment="Text of the form that deletes the account.">Once you delete your account, it's removed from Lishogi and our administrators won't be able to bring it back for you.</string>
   <string name="deleteAllLogsConfirmation" comment="Title of the confirmation dialog asking whether to delete all stored logs.">Do you want to delete all logs?</string>
   <string name="deleteConversation" comment="Button that deletes a conversation with another player.">Delete conversation</string>
   <string name="deleteConversationConfirm" comment="Question of the dialog shown before a conversation is deleted.">Are you sure you want to delete this conversation?</string>
   <string name="deleteYourAccount" comment="iOS-only settings entry that opens the account deletion page.">Delete your account</string>
-  <string name="dimBoard" comment="Setting that makes the board darker when the app uses the dark mode.">Dim board in dark mode</string>
-  <string name="dimBoardHint" comment="Explains why the brightness of the board cannot be set. %s is the name of the setting that dims the board.">Not available while “%s” is on</string>
   <string name="displayModeCompact" comment="Label of the game history display mode menu entry that switches to the compact game list.">Compact</string>
   <string name="displayModeDetailed" comment="Label of the game history display mode menu entry that switches to the detailed game list.">Detailed</string>
   <string name="downloadAnnotated" comment="Downloads a game with its comments and evaluations.">Download annotated</string>
@@ -86,14 +75,11 @@ Playing rated games will increase stability.</string>
   <string name="doYouAcceptChallenge" comment="Title of the challenge confirmation dialog.">Do you accept the challenge?</string>
   <string name="drawRate" comment="Statistics of a tournament: percentage of games that ended in a draw.">Draw rate</string>
   <string name="enable" comment="Button next to the text that says that the computer analysis is disabled.">Enable</string>
-  <string name="engineDescription" comment="Description of the engine that the user plays against.">Free and open source engine for shogi and many other board games.</string>
   <string name="engineSettings" comment="Title of a section of the analysis settings.">Engine settings</string>
   <string name="evenGame" comment="Initial position without handicap.">Even game</string>
   <string name="feedbackButton" comment="Shown in the settings, pressing this button will redirect to the lishogi contact site.">Feedback</string>
-  <string name="fetchPuzzles" comment="Shown on the puzzle card when no puzzle is stored on the device.">Tap to fetch new puzzles.</string>
   <string name="filters" comment="Label of the board editor bottom bar button that opens position filters.">Filters</string>
   <string name="flipClock" comment="Tooltip of the button that flips the shogi clock orientation.">Flip clock</string>
-  <string name="flipPiecesAfterMove" comment="Over the board display setting: rotate the board after each move.">Flip pieces and opponent info after move</string>
   <string name="followUs" comment="Shown under the message about an outage of the server, above links to social media.">To get updates, follow us on social media.</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Game as GIF</string>
   <string name="gameInformation" comment="Tab of the analysis with the players, the date and the result.">Game information</string>
@@ -156,7 +142,6 @@ Playing rated games will increase stability.</string>
   <string name="prefMagnifyDraggedPiece" comment="Title of a setting the settings screen. When enabled, the piece being dragged around the board will be magnified.">Magnify dragged piece</string>
   <string name="previousPage" comment="Shows the previous page, e.g. in tournament standings">Previous</string>
   <string name="puzzleDownVote" comment="Label of the button that votes against a puzzle.">Bad puzzle!</string>
-  <string name="puzzleHistoryDescription" comment="Subtitle of the puzzle history entry on the puzzles tab.">Review your past puzzle attempts.</string>
   <plurals name="puzzleNbPlayed" comment="Dashboard of the puzzles.">
     <item quantity="other">%s played</item>
   </plurals>
@@ -165,11 +150,6 @@ Playing rated games will increase stability.</string>
   </plurals>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Nothing to show, go play some puzzles first!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Puzzles</string>
-  <string name="puzzleStormConfirmEndRun" comment="Text of the confirmation dialog when ending a puzzle storm run">Do you want to end this run?</string>
-  <string name="puzzleStormFilterNothingToShow" comment="Shown when the user has no puzzles matching the filter criteria">Nothing to show, please change the filters</string>
-  <string name="puzzleStormNothingToShow" comment="Shown when the user has not played any puzzle storm runs yet. Prefer to not translate Tsume Storm.">Nothing to show. Play some runs of Tsume Storm.</string>
-  <string name="puzzleStormSubtitle" comment="Shown as a description for the 'Tsume Storm' mode">Solve as many puzzles as possible in 3 minutes.</string>
-  <string name="puzzleThemesSubtitle" comment="Shown as a description for the 'Puzzle themes' mode">Choose the theme of your puzzles.</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Great puzzle!</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Quick pairing</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Recent games</string>
@@ -178,7 +158,6 @@ Playing rated games will increase stability.</string>
   <string name="report" comment="Button that opens a form to report a player to the moderators.">Report</string>
   <string name="resignAsX" comment="Question of the dialog shown before resigning a game played by two players on one device. %s is sente, gote, shitate or uwate.">Are you sure you want to resign as %s?</string>
   <string name="resignTheGame" comment="Confirmation of the button that resigns.">Resign the game</string>
-  <string name="result" comment="Button that shows the result of a Tsume Storm run.">Result</string>
   <string name="resume" comment="Button of the shogi clock.">Resume</string>
   <string name="searchTime" comment="Engine setting: how long it looks at a position.">Search time</string>
   <string name="searchTimeDescription" comment="Explains the search time of the engine.">Set time to evaluate fresh positions</string>
@@ -192,8 +171,6 @@ Playing rated games will increase stability.</string>
   <string name="settingsDraggedPieceTarget" comment="Dragged piece target entry in main settings screen.">Dragged piece target</string>
   <string name="settingsDraggedTargetCircle" comment="Dragged target settings circle type. One of the possible values of 'Dragged piece target' settings.">Circle</string>
   <string name="settingsDraggedTargetSquare" comment="Dragged target settings square type. One of the possible values of 'Dragged piece target' settings.">Square</string>
-  <string name="settingsDrawnShapeColor" comment="This is shown in the theme settings screen. Allow to choose the color of drawn shapes.">Drawn shape color</string>
-  <string name="settingsDrawnShapeColorHelp" comment="This is shown in the theme settings screen. Explanation of the drawn shape color settings.">This color is used for shapes drawn by hand using two fingers.</string>
   <string name="settingsHomeWidgets" comment="Settings entry. Allow to enable which widgets are displayed on the home screen.">Home widgets</string>
   <string name="settingsImmersiveMode" comment="Entry in the settings. When enabled, the app will hide the navigation bar and status bar.">Immersive mode</string>
   <string name="settingsImmersiveModeSubtitle" comment="Subtitle for the 'Immersive Mode' setting. Gives an explanation of what the button does.">Hide system UI while playing. Use this if you are bothered by the system's navigation gestures at the edges of the screen. Applies to game and puzzle screens.</string>
@@ -206,8 +183,6 @@ Playing rated games will increase stability.</string>
   <string name="settingsPieceShiftMethodEither" comment="A value of piece shift method settings entry.">Either tap or drag</string>
   <string name="settingsPieceShiftMethodTapTwoSquares" comment="A value of piece shift method settings entry.">Tap two squares</string>
   <string name="settingsPreferencesSaved" comment="Snackbar shown after saving board preferences to the Lishogi account.">Your preferences have been saved in your Lishogi account. They will be synchronized across all your devices.</string>
-  <string name="settingsShapeDrawing" comment="Entry in the settings.">Shape drawing</string>
-  <string name="settingsShapeDrawingSubtitle" comment="Help message for the 'Shape drawing' settings entry.">Draw shapes using two fingers: maintain one finger on an empty square and drag another finger to draw a shape.</string>
   <string name="settingsShowBorder" comment="Settings found in theme screen. If enabled a border will be shown around the board.">Show border</string>
   <string name="settingsTouchFeedback" comment="Entry in the settings. When enabled, the app will vibrate on some game events like move and capture.">Touch feedback</string>
   <string name="settingsTouchFeedbackSubtitle" comment="Help message for the touch feedback settings entry in main settings screen.">When enabled, the device will vibrate shortly when you move or capture a piece.</string>
@@ -222,7 +197,6 @@ Playing rated games will increase stability.</string>
   <string name="showEngineLines" comment="Analysis/study settings switch that toggles engine lines.">Show engine lines</string>
   <string name="showEvaluationGauge" comment="Analysis settings switch that toggles the evaluation gauge.">Show evaluation gauge</string>
   <string name="showPassword" comment="Label of the button of a password field.">Show password</string>
-  <string name="showPieces" comment="Setting of the coordinate training.">Show pieces</string>
   <string name="showResult" comment="This is the label of a button in the bottom bar shown when viewing a game from your history. Pressing the button will open a dialog showing the game's result (e.g 'White resigned') and displaying button such as 'new opponent'">Show result</string>
   <string name="showVariationArrows" comment="Study setting: show the next moves on the board.">Show variation arrows</string>
   <string name="smallBoard" comment="Analysis/study settings switch that uses a smaller board.">Small board</string>
@@ -231,15 +205,6 @@ Playing rated games will increase stability.</string>
   <string name="spectatorsX" comment="The number of people watching a game. %s is a number.">Spectators (%s)</string>
   <string name="startingIn" comment="Shown before the countdown to the start of a tournament.">Starting in</string>
   <string name="stopShowingThreat" comment="This disables the 'Show Treat' mode in analysis.">Stop showing threat</string>
-  <string name="stormBonusAfter" comment="Part of the rules of Tsume Storm. Last item of the list of bonuses.">Then +10s every 10 other moves.</string>
-  <string name="stormBonusItem" comment="Part of the rules of Tsume Storm. Item of the list of bonuses: %1$s correct moves in a row give %2$s more seconds.">%1$s moves: +%2$ss</string>
-  <string name="stormBonusTitle" comment="Part of the rules of Tsume Storm. Title of the list of bonuses.">Bonus values:</string>
-  <string name="stormComboBar" comment="Part of the rules of Tsume Storm. Title. The combo bar grows with each correct move.">Combo bar</string>
-  <string name="stormComboRule" comment="Part of the rules of Tsume Storm.">Each correct move fills the combo bar. When the bar is full, you get a time bonus, and you increase the value of the next bonus.</string>
-  <string name="stormGoal" comment="Part of the rules of Tsume Storm.">Each puzzle grants one point. The goal is to get as many points as you can before the time runs out.</string>
-  <string name="stormThisMonth" comment="Highscore of the month.">This month</string>
-  <string name="stormThisWeek" comment="Highscore of the week.">This week</string>
-  <string name="stormWrongMove" comment="Part of the rules of Tsume Storm.">When you play a wrong move, the combo bar is depleted, and you lose 10 seconds.</string>
   <string name="studiesOffline" comment="Shown instead of the studies when there is no connection.">Studies are not available offline.</string>
   <string name="studyYouCompletedThisLesson" comment="Shown at the end of an interactive lesson.">Congratulations! You completed this lesson.</string>
   <string name="switchAccount" comment="Title of the list of the other accounts one is signed in to.">Switch account</string>
@@ -310,7 +275,6 @@ Playing rated games will increase stability.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">View Game</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">View licences</string>
   <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Waiting for opponent to join...</string>
-  <string name="watchTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Watch</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">We're sorry to see you go.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Would you like to %s instead?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">You cannot challenge yourself</string>

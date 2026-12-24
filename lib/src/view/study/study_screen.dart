@@ -519,20 +519,4 @@ class _StudyAnalysisBoardState()
 
     return chapterShapes.union(variationArrows);
   }
-
-  @override
-  Widget build(BuildContext context) {
-    // Clear shapes when switching to a new chapter.
-    // This avoids "leftover" shapes from the previous chapter when the engine has not evaluated the new position yet.
-    ref.listen(studyControllerProvider(widget.options).select((state) => state.hasValue), (
-      prev,
-      next,
-    ) {
-      if (prev != next) {
-        clearDrawnShapes();
-      }
-    });
-
-    return super.build(context);
-  }
 }
