@@ -33,15 +33,11 @@ class GamePreferences() extends Notifier<GamePrefs> with PreferencesStorage<Game
     final newState = state.copyWith(enableChat: !(state.enableChat ?? false));
     return save(newState);
   }
-
-  Future<void> toggleBlindfoldMode() {
-    return save(state.copyWith(blindfoldMode: !(state.blindfoldMode ?? false)));
-  }
 }
 
 @Freezed(fromJson: true, toJson: true)
 sealed class GamePrefs with _$GamePrefs implements Serializable {
-  const factory({bool? enableChat, bool? blindfoldMode}) = _GamePrefs;
+  const factory({bool? enableChat}) = _GamePrefs;
 
   static const defaults = GamePrefs(enableChat: true);
 

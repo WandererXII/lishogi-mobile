@@ -41,7 +41,6 @@ abstract class const OverTheBoardGame._()
   bool get abortable => playable && !bothPlayersHavePlayed;
 
   bool get resignable => playable && !abortable;
-  bool get drawable => playable && bothPlayersHavePlayed;
 
   @Assert('steps.isNotEmpty')
   factory({

@@ -791,8 +791,15 @@ void main() {
 
       await tester.tap(find.byIcon(Icons.menu));
       await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Resign'), findsWidgets);
+      expect(find.text('Flip board'), findsOneWidget);
       expect(find.text('Offer draw'), findsNothing);
+      expect(find.text('Resign'), findsNothing);
+      expect(
+        tester
+            .widget<BottomBarButton>(find.widgetWithIcon(BottomBarButton, Icons.flag_outlined))
+            .onTap,
+        isNotNull,
+      );
 
       final container = ProviderScope.containerOf(tester.element(find.byType(GameScreen)));
       GameState chushogiState() => container
@@ -890,14 +897,15 @@ void main() {
       expect(game().me?.offeringResume, isTrue);
     }, variant: kPlatformVariant);
 
-    for (final (status, winner, text) in [
-      (GameStatus.mate, 'sente', 'Checkmate • Sente is victorious'),
-      (GameStatus.stalemate, 'gote', 'Stalemate • Gote is victorious'),
-      (GameStatus.repetition, null, 'Repetition'),
-      (GameStatus.perpetualCheck, 'gote', 'Perpetual check • Gote is victorious'),
-      (GameStatus.impasse27, 'sente', 'Impasse • Sente is victorious'),
-      (GameStatus.illegalMove, 'gote', 'Illegal move • Gote is victorious'),
-      (GameStatus.timeout, 'sente', 'Gote left the game • Sente is victorious'),
+    // The user plays sente.
+    for (final (status, winner, headline, reason) in [
+      (GameStatus.mate, 'sente', 'Victory', 'Checkmate'),
+      (GameStatus.stalemate, 'gote', 'Defeat', 'Stalemate'),
+      (GameStatus.repetition, null, 'Draw', 'Repetition'),
+      (GameStatus.perpetualCheck, 'gote', 'Defeat', 'Perpetual check'),
+      (GameStatus.impasse27, 'sente', 'Victory', 'Impasse'),
+      (GameStatus.illegalMove, 'gote', 'Defeat', 'Illegal move'),
+      (GameStatus.timeout, 'sente', 'Victory', 'Gote left the game'),
     ]) {
       testWidgets('tells how the game ended: ${status.name}', (tester) async {
         await createTestGame(tester, moves: '7g7f 3c3d');
@@ -916,7 +924,8 @@ void main() {
         await tester.pump(kGameEndDialogDelay);
         await tester.pump(const Duration(seconds: 1));
 
-        expect(find.text(text), findsOneWidget);
+        expect(find.text(headline), findsOneWidget);
+        expect(find.text(reason), findsOneWidget);
       });
     }
 
@@ -950,7 +959,8 @@ void main() {
       ]);
       await tester.pump(kGameEndDialogDelay);
       await tester.pump(const Duration(seconds: 1));
-      expect(find.text('Shitate resigned • Uwate is victorious'), findsOneWidget);
+      expect(find.text('Defeat'), findsOneWidget);
+      expect(find.text('Shitate resigned'), findsOneWidget);
     });
 
     group('Premoves', () {
@@ -1060,8 +1070,9 @@ void main() {
         // flagged (sente), not the side to move in the corrupted local position.
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pump();
-        expect(find.text('Time out • Gote is victorious'), findsOneWidget);
-        expect(find.text('Time out • Sente is victorious'), findsNothing);
+        expect(find.text('Defeat'), findsOneWidget);
+        expect(find.text('Time out'), findsOneWidget);
+        expect(find.text('Victory'), findsNothing);
 
         // wait for the sound of the result
         await tester.pump(const Duration(seconds: 500));
@@ -1532,6 +1543,38 @@ void main() {
         expect(hasPiece(tester, '3d', .gote, .pawn), isFalse);
       }, variant: kPlatformVariant);
     }
+
+    testWidgets('resigning is in the menu when the bottom bar has no button for it', (
+      tester,
+    ) async {
+      final socketFactory = ListenableFakeWebSocketChannelFactory(
+        createDefaultFakeWebSocketChannel,
+      );
+      await createTestGame(
+        tester,
+        moves: '7g7f 3c3d',
+        clock: null,
+        correspondenceClock: (
+          daysPerTurn: 3,
+          sente: const Duration(days: 3),
+          gote: const Duration(days: 3),
+        ),
+        socketFactory: socketFactory,
+      );
+      final sent = <Object?>[];
+      final subscription = socketFactory.outgoingMessages(testGameSocketUri).listen(sent.add);
+      addTearDown(subscription.cancel);
+      expect(find.widgetWithIcon(BottomBarButton, Icons.flag_outlined), findsNothing);
+
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text('Resign'));
+      await tester.tap(find.text('Resign'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Yes'));
+      await tester.pumpAndSettle();
+      expect(sent, contains('{"t":"resign"}'));
+    }, variant: kPlatformVariant);
 
     testWidgets('victory can be claimed once the opponent has left', (tester) async {
       await createTestGame(tester, moves: '7g7f 3c3d 2g2f', surfaceSize: const Size(360, 720));
@@ -2852,14 +2895,7 @@ void main() {
       expect(find.byType(Shogiboard), findsOneWidget);
       expect(hasPiece(tester, '6i', .sente, .king), isTrue);
       expect(getBoardLastMove(tester), MoveOrDrop.parse('5i6i'));
-      await tester.tap(find.byIcon(Icons.menu));
-      await tester.pump(const Duration(milliseconds: 500));
-      expect(find.text('Flip board'), findsOneWidget);
-      final analysisBoard = find.text('Analysis board');
-      // The action sheet may be too tall for the screen: scroll it into view first.
-      await tester.ensureVisible(analysisBoard);
-      await tester.pumpAndSettle();
-      await tester.tap(analysisBoard);
+      await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.biotech));
       await tester.pumpAndSettle(); // wait for analysis screen to open
       expect(
         find.widgetWithText(PlatformAppBar, 'Analysis board'),

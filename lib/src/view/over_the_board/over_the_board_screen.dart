@@ -10,7 +10,6 @@ import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/over_the_board/over_the_board_clock.dart';
 import 'package:lichess_mobile/src/model/over_the_board/over_the_board_game_controller.dart';
 import 'package:lichess_mobile/src/model/over_the_board/over_the_board_game_storage.dart';
-import 'package:lichess_mobile/src/model/over_the_board/over_the_board_preferences.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -21,7 +20,6 @@ import 'package:lichess_mobile/src/view/game/game_result_dialog.dart';
 import 'package:lichess_mobile/src/view/over_the_board/configure_over_the_board_game.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
-import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/local_game_clock_widget.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
@@ -43,16 +41,7 @@ class const OverTheBoardScreen({
   Widget build(BuildContext context) {
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
-      appBar: PlatformAppBar(
-        title: Text(context.l10n.mobileOverTheBoard),
-        actions: [
-          SemanticIconButton(
-            onPressed: () => showConfigureDisplaySettings(context),
-            semanticsLabel: context.l10n.settingsSettings,
-            icon: const Icon(Icons.settings),
-          ),
-        ],
-      ),
+      appBar: PlatformAppBar(title: Text(context.l10n.mobileOverTheBoard)),
       body: _Body(initialSfen: initialSfen),
     );
   }
@@ -113,10 +102,43 @@ class _BodyState() extends ConsumerState<_Body> {
         );
   }
 
+  void _showResult() {
+    showAdaptiveDialog<void>(
+      context: context,
+      builder: (_) => OverTheBoardGameResultDialog(
+        game: ref.read(overTheBoardGameControllerProvider).game,
+        onRematch: () {
+          setState(() => orientation = orientation.opposite);
+          ref.read(overTheBoardGameControllerProvider.notifier).rematch();
+          ref.read(overTheBoardClockProvider.notifier).restart();
+        },
+        onAnalysis: _openAnalysis,
+      ),
+      barrierDismissible: true,
+    );
+  }
+
+  void _openAnalysis({int? initialMoveCursor}) {
+    final game = ref.read(overTheBoardGameControllerProvider).game;
+    Navigator.of(context).push(
+      AnalysisScreen.buildRoute(
+        AnalysisOptions.line(
+          id: const StringId('otb_finished_game_analysis'),
+          orientation: .sente,
+          initialMoveCursor: initialMoveCursor,
+          usiLine: game.usiLine.toString(),
+          clocks: game.clocks,
+          clockConfig: game.meta.clock?.config,
+          isComputerAnalysisAllowed: true,
+          variant: game.meta.variant,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final gameState = ref.watch(overTheBoardGameControllerProvider);
-    final overTheBoardPrefs = ref.watch(overTheBoardPreferencesProvider);
 
     ref.listen(overTheBoardClockProvider.select((value) => value.flagSide), (previous, flagSide) {
       if (previous == null && flagSide != null) {
@@ -128,30 +150,10 @@ class _BodyState() extends ConsumerState<_Body> {
       if (previous?.finished == false && newGameState.finished) {
         ref.read(overTheBoardClockProvider.notifier).pause();
         Timer(const Duration(milliseconds: 500), () {
-          if (context.mounted) {
-            showAdaptiveDialog<void>(
-              context: context,
-              builder: (context) => OverTheBoardGameResultDialog(
-                game: newGameState.game,
-                onRematch: () {
-                  setState(() {
-                    orientation = orientation.opposite;
-                    ref.read(overTheBoardGameControllerProvider.notifier).rematch();
-                    ref.read(overTheBoardClockProvider.notifier).restart();
-                    Navigator.pop(context);
-                  });
-                },
-                onAnalysis: (options) =>
-                    Navigator.of(this.context).push(AnalysisScreen.buildRoute(options)),
-              ),
-              barrierDismissible: true,
-            );
-          }
+          if (context.mounted) _showResult();
         });
       }
     });
-
-    final blindfoldMode = overTheBoardPrefs.blindfoldMode;
 
     return WakelockWidget(
       child: PopScope(
@@ -170,14 +172,11 @@ class _BodyState() extends ConsumerState<_Body> {
                       side: orientation.opposite,
                       clockKey: const ValueKey('topClock'),
                     ),
-                    topTableUpsideDown:
-                        !overTheBoardPrefs.flipPiecesAfterMove || orientation != gameState.turn,
+                    topTableUpsideDown: true,
                     bottomTable: _Player(
                       side: orientation,
                       clockKey: const ValueKey('bottomClock'),
                     ),
-                    bottomTableUpsideDown:
-                        overTheBoardPrefs.flipPiecesAfterMove && orientation != gameState.turn,
                     orientation: orientation,
                     boardParams: GameBoardParams.interactive(
                       position: gameState.currentPosition,
@@ -194,20 +193,15 @@ class _BodyState() extends ConsumerState<_Body> {
                     moves: gameState.game.movesText(ref.watch(moveNotationProvider)),
                     firstMoveNumber: gameState.game.steps.first.position.moveNumber,
                     currentMoveIndex: gameState.stepCursor,
-                    boardSettingsOverrides: BoardSettingsOverrides(
-                      drawShape: const DrawShapeOptions(enable: false),
-                      pieceOrientationBehavior: overTheBoardPrefs.flipPiecesAfterMove
-                          ? PieceOrientationBehavior.sideToPlay
-                          : PieceOrientationBehavior.opponentUpsideDown,
-                      enablePremoves: false,
-                      blindfoldMode: blindfoldMode,
-                    ),
+                    boardSettingsOverrides: const BoardSettingsOverrides(enablePremoves: false),
                     userActionsBar: _BottomBar(
                       onFlipBoard: () {
                         setState(() {
                           orientation = orientation.opposite;
                         });
                       },
+                      onShowResult: _showResult,
+                      onAnalysis: () => _openAnalysis(initialMoveCursor: gameState.stepCursor),
                     ),
                   ),
                 ),
@@ -220,7 +214,11 @@ class _BodyState() extends ConsumerState<_Body> {
   }
 }
 
-class const _BottomBar({required final VoidCallback onFlipBoard}) extends ConsumerWidget {
+class const _BottomBar({
+  required final VoidCallback onFlipBoard,
+  required final VoidCallback onShowResult,
+  required final VoidCallback onAnalysis,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final gameState = ref.watch(overTheBoardGameControllerProvider);
@@ -232,24 +230,36 @@ class const _BottomBar({required final VoidCallback onFlipBoard}) extends Consum
         BottomBarButton(
           label: context.l10n.menu,
           onTap: () {
-            _showOtbGameMenu(context, ref);
+            _showOtbGameMenu(context);
           },
           icon: Icons.menu,
         ),
-        if (!clock.config.isInfinite)
+        if (gameState.finished) ...[
           BottomBarButton(
-            label: clock.active ? context.l10n.pause : context.l10n.mobileResume,
-            onTap: gameState.finished
-                ? null
-                : () {
-                    if (clock.active) {
-                      ref.read(overTheBoardClockProvider.notifier).pause();
-                    } else {
-                      ref.read(overTheBoardClockProvider.notifier).resume(gameState.turn);
-                    }
-                  },
-            icon: clock.active ? CupertinoIcons.pause : CupertinoIcons.play,
+            label: context.l10n.mobileShowResult,
+            onTap: onShowResult,
+            icon: Icons.info_outline,
           ),
+          BottomBarButton(label: context.l10n.analysis, onTap: onAnalysis, icon: Icons.biotech),
+        ] else ...[
+          BottomBarButton(
+            label: context.l10n.resign,
+            onTap: gameState.game.resignable ? () => _showResignDialog(context, ref) : null,
+            icon: Icons.flag_outlined,
+          ),
+          if (!clock.config.isInfinite)
+            BottomBarButton(
+              label: clock.active ? context.l10n.pause : context.l10n.mobileResume,
+              onTap: () {
+                if (clock.active) {
+                  ref.read(overTheBoardClockProvider.notifier).pause();
+                } else {
+                  ref.read(overTheBoardClockProvider.notifier).resume(gameState.turn);
+                }
+              },
+              icon: clock.active ? CupertinoIcons.pause : CupertinoIcons.play,
+            ),
+        ],
         BottomBarGroup(
           navigation: true,
           children: [
@@ -283,100 +293,45 @@ class const _BottomBar({required final VoidCallback onFlipBoard}) extends Consum
             ),
           ],
         ),
-        BottomBarButton(
-          label: context.l10n.mobileTakeback,
-          onTap: gameState.canGoBack
-              ? () {
-                  ref.read(overTheBoardGameControllerProvider.notifier).goBack();
-                  if (clock.active) {
-                    ref
-                        .read(overTheBoardClockProvider.notifier)
-                        .switchSide(newSideToMove: gameState.turn.opposite, creditMove: false);
-                  }
-                }
-              : null,
-          icon: Icons.undo,
+      ],
+    );
+  }
+
+  Future<void> _showOtbGameMenu(BuildContext context) {
+    return showAdaptiveActionSheet(
+      context: context,
+      actions: [
+        BottomSheetAction(
+          leading: const Icon(Icons.add),
+          makeLabel: (context) => Text(context.l10n.mobileNewGame),
+          onPressed: () => showConfigureGameSheet(context, isDismissible: true),
+        ),
+        BottomSheetAction(
+          leading: const Icon(Icons.swap_vert),
+          makeLabel: (context) => Text(context.l10n.flipBoard),
+          onPressed: onFlipBoard,
         ),
       ],
     );
   }
 
-  Future<void> _showOtbGameMenu(BuildContext context, WidgetRef ref) {
+  void _showResignDialog(BuildContext context, WidgetRef ref) {
     final gameState = ref.read(overTheBoardGameControllerProvider);
-    return showAdaptiveActionSheet(
+    final player = context.l10n.sideName(
+      gameState.turn,
+      isHandicap: isHandicapSfen(gameState.game.initialSfen),
+    );
+    showAdaptiveDialog<void>(
       context: context,
-      actions: [
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.mobileNewGame),
-          onPressed: () => showConfigureGameSheet(context, isDismissible: true),
-        ),
-        if (gameState.game.finished)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.analysis),
-            onPressed: () => Navigator.of(context).push(
-              AnalysisScreen.buildRoute(
-                AnalysisOptions.line(
-                  id: const StringId('otb_finished_game_analysis'),
-                  orientation: Side.sente,
-                  initialMoveCursor: gameState.stepCursor,
-                  usiLine: gameState.game.usiLine.toString(),
-                  clocks: gameState.game.clocks,
-                  clockConfig: gameState.game.meta.clock?.config,
-                  isComputerAnalysisAllowed: true,
-                  variant: gameState.game.meta.variant,
-                ),
-              ),
-            ),
-          ),
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.flipBoard),
-          onPressed: onFlipBoard,
-        ),
-        if (gameState.game.drawable)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.offerDraw),
-            onPressed: () {
-              final offerer = context.l10n.sideName(
-                gameState.turn,
-                isHandicap: isHandicapSfen(gameState.game.initialSfen),
-              );
-              showAdaptiveDialog<void>(
-                context: context,
-                builder: (context) => YesNoDialog(
-                  title: Text('${context.l10n.draw}?'),
-                  content: Text('$offerer offers draw. Does opponent accept?'),
-                  onYes: () {
-                    Navigator.pop(context);
-                    ref.read(overTheBoardGameControllerProvider.notifier).draw();
-                  },
-                  onNo: () => Navigator.pop(context),
-                ),
-              );
-            },
-          ),
-        if (gameState.game.resignable)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.resign),
-            onPressed: () {
-              final offerer = context.l10n.sideName(
-                gameState.turn,
-                isHandicap: isHandicapSfen(gameState.game.initialSfen),
-              );
-              showAdaptiveDialog<void>(
-                context: context,
-                builder: (context) => YesNoDialog(
-                  title: Text('${context.l10n.resign}?'),
-                  content: Text(context.l10n.mobileResignAsX(offerer)),
-                  onYes: () {
-                    Navigator.pop(context);
-                    ref.read(overTheBoardGameControllerProvider.notifier).resign();
-                  },
-                  onNo: () => Navigator.pop(context),
-                ),
-              );
-            },
-          ),
-      ],
+      builder: (context) => YesNoDialog(
+        title: Text('${context.l10n.resign}?'),
+        content: Text(context.l10n.mobileResignAsX(player)),
+        onYes: () {
+          Navigator.pop(context);
+          ref.read(overTheBoardGameControllerProvider.notifier).resign();
+        },
+        onNo: () => Navigator.pop(context),
+      ),
     );
   }
 }

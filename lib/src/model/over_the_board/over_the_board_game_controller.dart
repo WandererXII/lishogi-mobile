@@ -53,10 +53,6 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
     );
   }
 
-  void draw() {
-    state = state.copyWith(game: state.game.copyWith(status: GameStatus.draw));
-  }
-
   void makeMove(MoveOrDrop move) {
     final (newPos, playedMove) = state.currentPosition.playMove(move);
     final movedSide = state.currentPosition.turn;

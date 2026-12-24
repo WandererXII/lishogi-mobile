@@ -1,9 +1,7 @@
 import 'dart:async';
-import 'dart:math';
 
 import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
@@ -11,11 +9,12 @@ import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/over_the_board_game.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
+import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_repository.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/view/game/game_result_dialog_layout.dart';
 import 'package:lichess_mobile/src/view/game/status_l10n.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
-import 'package:lichess_mobile/src/widgets/glass_modal.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const GameResultDialog({
@@ -32,6 +31,9 @@ class const GameResultDialog({
   /// It pushes with the game screen's context: the dialog is on the root navigator, the game screen
   /// may be in a tab navigator.
   required final void Function(AnalysisOptions options) onAnalysisCallback,
+
+  /// Callback to share the game, once the dialog is closed.
+  required final void Function(PlayableGame game) onShareCallback,
   super.key,
 }) extends ConsumerStatefulWidget {
   @override
@@ -63,9 +65,7 @@ class _GameResultDialogState() extends ConsumerState<GameResultDialog> {
   /// The rematch button action, or null to disable it. A socket offer if the
   /// opponent is online, otherwise a challenge for offline clockless games.
   VoidCallback? _rematchAction(BuildContext context, GameState value) {
-    if (!_activateButtons || value.game.opponent?.offeringRematch == true) {
-      return null;
-    }
+    if (!_activateButtons) return null;
     final ctrlProvider = gameControllerProvider(widget.id);
     if (value.game.opponent?.onGame == true) {
       return () {
@@ -93,207 +93,153 @@ class _GameResultDialogState() extends ConsumerState<GameResultDialog> {
     widget.onBackToTournamentCallback(tournamentId);
   }
 
+  Future<void> _cancelRematchOffer(GameState value) async {
+    final notifier = ref.read(gameControllerProvider(widget.id).notifier);
+    if (value.game.me?.offeringRematch == true) {
+      notifier.declineRematch();
+      return;
+    }
+    try {
+      await notifier.cancelRematchChallenge();
+    } catch (_) {
+      if (mounted) {
+        showSnackBar(context, 'Could not cancel the rematch challenge', type: SnackBarType.error);
+      }
+    }
+  }
+
+  void _shareGame(GameState value) {
+    Navigator.of(context).pop();
+    widget.onShareCallback(value.game);
+  }
+
   @override
   Widget build(BuildContext context) {
     final ctrlProvider = gameControllerProvider(widget.id);
 
-    return switch (ref.watch(ctrlProvider)) {
-      AsyncError() => const Center(child: Text('Could not load game')),
-      AsyncData(:final value) => _ResultDialog(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.only(bottom: 16.0),
-              child: GameResult(game: value.game),
+    switch (ref.watch(ctrlProvider)) {
+      case AsyncError():
+        return const Center(child: Text('Could not load game'));
+      case AsyncData(:final value):
+        final game = value.game;
+        final tournament = value.tournament?.isOngoing == true ? value.tournament : null;
+        final opponentOffersRematch = game.opponent?.offeringRematch == true;
+        final rematchOfferSent =
+            game.me?.offeringRematch == true || value.correspondenceRematchId != null;
+
+        return GameResultDialogLayout(
+          result: GameResultData.ofGame(context, game, pointOfView: game.youAre),
+          rating: switch (game.me) {
+            Player(:final rating?, :final ratingDiff?, :final provisional) => (
+              value: '${rating + ratingDiff}${provisional == true ? '?' : ''}',
+              diff: ratingDiff,
             ),
-            AnimatedCrossFade(
-              duration: const Duration(milliseconds: 400),
-              firstCurve: Curves.easeOutExpo,
-              secondCurve: Curves.easeInExpo,
-              sizeCurve: Curves.easeInOut,
-              firstChild: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  if (value.game.me?.offeringRematch == true ||
-                      value.correspondenceRematchId != null) ...[
-                    Flexible(
-                      flex: 3,
-                      child: Text(
-                        maxLines: 2,
-                        context.l10n.rematchOfferSent,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const Spacer(),
-                    IconButton.outlined(
-                      onPressed: () async {
-                        if (value.game.me?.offeringRematch == true) {
-                          ref.read(ctrlProvider.notifier).declineRematch();
-                        } else {
-                          try {
-                            await ref.read(ctrlProvider.notifier).cancelRematchChallenge();
-                          } catch (_) {
-                            if (context.mounted) {
-                              showSnackBar(
-                                context,
-                                'Could not cancel the rematch challenge',
-                                type: SnackBarType.error,
-                              );
-                            }
-                          }
-                        }
-                      },
-                      tooltip: context.l10n.mobileCancelRematchOffer,
-                      icon: const Icon(Icons.cancel),
-                    ),
-                  ] else if (value.canOfferRematch)
-                    Expanded(
-                      child: FilledButton(
-                        onPressed: _rematchAction(context, value),
-                        child: Text(context.l10n.rematch),
-                      ),
-                    )
-                  else
-                    const SizedBox.shrink(),
-                ],
+            _ => null,
+          },
+          onShare: () => _shareGame(value),
+          message: opponentOffersRematch
+              ? context.l10n.yourOpponentWantsToPlayANewGameWithYou
+              : rematchOfferSent
+              ? context.l10n.rematchOfferSent
+              : null,
+          actions: [
+            if (opponentOffersRematch) ...[
+              GameResultAction(
+                label: context.l10n.accept,
+                onPressed: () => ref.read(ctrlProvider.notifier).proposeOrAcceptRematch(),
               ),
-              secondChild: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 15.0),
-                    child: Text(
-                      context.l10n.yourOpponentWantsToPlayANewGameWithYou,
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 15.0),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        IconButton.filled(
-                          icon: const Icon(Icons.check),
-                          style: FilledButton.styleFrom(
-                            foregroundColor: ColorScheme.of(context).onPrimary,
-                            backgroundColor: ColorScheme.of(context).primary,
-                          ),
-                          tooltip: context.l10n.accept,
-                          onPressed: () {
-                            ref.read(ctrlProvider.notifier).proposeOrAcceptRematch();
-                          },
-                        ),
-                        IconButton.filled(
-                          icon: const Icon(Icons.close),
-                          style: FilledButton.styleFrom(
-                            foregroundColor: ColorScheme.of(context).onError,
-                            backgroundColor: ColorScheme.of(context).error,
-                          ),
-                          tooltip: context.l10n.decline,
-                          onPressed: () {
-                            ref.read(ctrlProvider.notifier).declineRematch();
-                          },
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+              GameResultAction(
+                label: context.l10n.decline,
+                onPressed: () => ref.read(ctrlProvider.notifier).declineRematch(),
               ),
-              crossFadeState: value.game.opponent?.offeringRematch ?? false
-                  ? CrossFadeState.showSecond
-                  : CrossFadeState.showFirst,
-            ),
+            ] else if (rematchOfferSent)
+              GameResultAction(
+                label: context.l10n.mobileCancelRematchOffer,
+                primary: false,
+                onPressed: () => _cancelRematchOffer(value),
+              ),
+            if (tournament != null)
+              GameResultAction(
+                label: context.l10n.backToTournament,
+                onPressed: () => _backToTournament(tournament.id),
+              ),
+            // There is nothing to pause where the players choose when to play.
+            if (tournament != null && tournament.format == .arena)
+              GameResultAction(
+                label: context.l10n.pause,
+                onPressed: () {
+                  // The tournament screen shows whether it worked.
+                  ref.read(tournamentRepositoryProvider).withdraw(tournament.id).ignore();
+                  _backToTournament(tournament.id);
+                },
+              ),
+            if (value.canOfferRematch && !opponentOffersRematch && !rematchOfferSent)
+              GameResultAction(
+                label: context.l10n.rematch,
+                onPressed: _rematchAction(context, value),
+              ),
             if (value.canGetNewOpponent)
-              FilledButton.tonal(
+              GameResultAction(
+                label: context.l10n.newOpponent,
                 onPressed: _activateButtons
                     ? () {
                         Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                        widget.onNewOpponentCallback(value.game);
+                        widget.onNewOpponentCallback(game);
                       }
                     : null,
-                child: Text(context.l10n.newOpponent, textAlign: TextAlign.center),
               ),
-            if (value.tournament?.isOngoing == true) ...[
-              FilledButton.icon(
-                icon: const Icon(Icons.play_arrow),
-                onPressed: () => _backToTournament(value.tournament!.id),
-                label: Text(context.l10n.backToTournament, textAlign: TextAlign.center),
-              ),
-              // There is nothing to pause where the players choose when to play.
-              if (value.tournament!.format == .arena)
-                FilledButton.tonalIcon(
-                  icon: const Icon(Icons.pause),
-                  onPressed: () {
-                    // The tournament screen shows whether it worked.
-                    ref.read(tournamentRepositoryProvider).withdraw(value.tournament!.id).ignore();
-                    _backToTournament(value.tournament!.id);
-                  },
-                  label: Text(context.l10n.pause, textAlign: TextAlign.center),
-                ),
-            ],
-            if (value.game.userAnalysable)
-              FilledButton.tonal(
+            if (game.userAnalysable)
+              GameResultAction(
+                label: context.l10n.analysis,
                 onPressed: () {
                   Navigator.of(context).popUntil((route) => route is! PopupRoute);
                   widget.onAnalysisCallback(value.analysisOptions);
                 },
-                child: Text(context.l10n.analysis, textAlign: TextAlign.center),
               ),
           ],
-        ),
-      ),
-      _ => const Center(child: CircularProgressIndicator.adaptive()),
-    };
+        );
+      case _:
+        return const Center(child: CircularProgressIndicator.adaptive());
+    }
   }
 }
 
 class const OverTheBoardGameResultDialog({
   super.key,
   required final OverTheBoardGame game,
-  required final void Function() onRematch,
+  required final VoidCallback onRematch,
 
   /// Callback to open the analysis of the game, once the dialog is closed.
   ///
   /// It pushes with the game screen's context: the dialog is on the root navigator, the game screen
   /// may be in a tab navigator.
-  required final void Function(AnalysisOptions options) onAnalysis,
+  required final VoidCallback onAnalysis,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final content = Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        GameResult(game: game),
-        FilledButton(
-          onPressed: onRematch,
-          child: Text(context.l10n.rematch, textAlign: TextAlign.center),
-        ),
-        FilledButton.tonal(
+    return GameResultDialogLayout(
+      result: GameResultData.ofGame(context, game),
+      actions: [
+        GameResultAction(
+          label: context.l10n.rematch,
           onPressed: () {
             Navigator.pop(context);
-            onAnalysis(
-              AnalysisOptions.line(
-                id: const StringId('otb_finished_game_analysis'),
-                orientation: .sente,
-                usiLine: game.usiLine.toString(),
-                clocks: game.clocks,
-                clockConfig: game.meta.clock?.config,
-                isComputerAnalysisAllowed: true,
-                variant: game.meta.variant,
-              ),
-            );
+            onRematch();
           },
-          child: Text(context.l10n.analysis, textAlign: TextAlign.center),
+        ),
+        GameResultAction(
+          label: context.l10n.analysis,
+          onPressed: () {
+            Navigator.pop(context);
+            onAnalysis();
+          },
         ),
       ],
     );
-
-    return _ResultDialog(child: content);
   }
 }
 
+/// The score of [game] and how it ended, at the end of its moves.
 class const GameResult({required final BaseGame game, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
@@ -323,21 +269,5 @@ class const GameResult({required final BaseGame game, super.key}) extends Statel
         ),
       ],
     );
-  }
-}
-
-class const _ResultDialog({required final Widget child}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    if (Theme.of(context).platform == TargetPlatform.iOS) {
-      return GlassDialogFrame(opaque: true, child: child);
-    }
-    final screenWidth = MediaQuery.widthOf(context);
-    final paddedContent = Padding(padding: const EdgeInsets.all(16.0), child: child);
-    final sizedContent = SizedBox(
-      width: min(screenWidth, kMaterialPopupMenuMaxWidth),
-      child: paddedContent,
-    );
-    return Dialog(child: sizedContent);
   }
 }

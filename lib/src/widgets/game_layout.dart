@@ -40,7 +40,6 @@ class GameLayout extends ConsumerStatefulWidget {
     this.topTable = const SizedBox.shrink(),
     this.bottomTable = const SizedBox.shrink(),
     this.topTableUpsideDown = false,
-    this.bottomTableUpsideDown = false,
     this.topTableFlex = 1,
     this.bottomTableFlex = 1,
     this.minBottomTableHeight,
@@ -73,7 +72,6 @@ class GameLayout extends ConsumerStatefulWidget {
       topTable = const SizedBox.shrink(),
       bottomTable = const SizedBox.shrink(),
       topTableUpsideDown = false,
-      bottomTableUpsideDown = false,
       topTableFlex = 1,
       bottomTableFlex = 1,
       minBottomTableHeight = null,
@@ -123,9 +121,6 @@ class GameLayout extends ConsumerStatefulWidget {
 
   /// Whether to render the [topTable] upside down. Used for OTB games.
   final bool topTableUpsideDown;
-
-  /// Whether to render the [bottomTable] upside down. Used for OTB games.
-  final bool bottomTableUpsideDown;
 
   /// Flex factor for the top table in portrait mode (default: 1).
   final int topTableFlex;
@@ -341,12 +336,9 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
           ),
         );
 
-        final bottomTable = RotatedBox(
-          quarterTurns: widget.bottomTableUpsideDown ? 2 : 0,
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [widget.bottomTable],
-          ),
+        final bottomTable = Column(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [widget.bottomTable],
         );
 
         final rule =
@@ -419,8 +411,7 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
 
         final isShortScreen = isShortVerticalScreen(context);
         // On a short screen there is no room for the players above and below the hands.
-        final areTablesBesideHands =
-            isShortScreen && !widget.topTableUpsideDown && !widget.bottomTableUpsideDown;
+        final areTablesBesideHands = isShortScreen && !widget.topTableUpsideDown;
         final showMoveList = boardPrefs.moveListDisplay && _hasMoveList && !isShortScreen;
         final barHeight = widget.userActionsBar != null ? BottomBar.heightOf(context) : 0.0;
         final tablesHeight = areTablesBesideHands

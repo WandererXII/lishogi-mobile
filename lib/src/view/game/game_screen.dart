@@ -1,4 +1,3 @@
-import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
@@ -17,17 +16,13 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/game/exported_game_title.dart';
 import 'package:lichess_mobile/src/view/game/game_body.dart';
-import 'package:lichess_mobile/src/view/game/game_common_widgets.dart';
 import 'package:lichess_mobile/src/view/game/game_loading_board.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
-import 'package:lichess_mobile/src/view/game/watcher_list_bottom_sheet.dart';
-import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Screen to play a game, or to show a challenge or to show current user's past games.
@@ -212,70 +207,6 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
               monitorSocket: isRealTimePlayingGame,
               socketUri: socketUri,
             ),
-            // The menu is rebuilt with the game state fields it shows, not the whole screen: every
-            // rebuild of the actions also redraws the pinned bar buttons on iOS 26.
-            actionsBuilder: (context, ref) => [
-              if (ref.watch(
-                    gameControllerProvider(createdGameId).select(
-                      (s) => s.value == null
-                          ? null
-                          : (
-                              nbWatchers: s.value!.nbWatchers,
-                              bookmarked: s.value!.game.bookmarked == true,
-                              youAre: s.value!.game.youAre,
-                              finished: s.value!.game.finished,
-                            ),
-                    ),
-                  )
-                  case final menuState?)
-                ContextMenuIconButton(
-                  icon: const Icon(Icons.more_horiz),
-                  semanticsLabel: context.l10n.menu,
-                  actions: [
-                    if (menuState.nbWatchers > 0)
-                      ContextMenuAction(
-                        icon: Icons.person_outline,
-                        label: context.l10n.mobileSpectatorsX('${menuState.nbWatchers}'),
-                        onPressed: () {
-                          final s = ref.read(gameControllerProvider(createdGameId)).value;
-                          if (s == null) return;
-                          showAdaptiveDraggableBottomSheet<void>(
-                            context: context,
-                            builder: (_, scrollController) => WatcherListBottomSheet(
-                              nbWatchers: s.nbWatchers,
-                              watcherNames: s.watcherNames,
-                              scrollController: scrollController,
-                            ),
-                          );
-                        },
-                      ),
-                    ContextMenuAction(
-                      icon: menuState.bookmarked
-                          ? Icons.bookmark_remove_outlined
-                          : Icons.bookmark_add_outlined,
-                      label: menuState.bookmarked
-                          ? context.l10n.mobileRemoveBookmark
-                          : context.l10n.bookmarkThisGame,
-                      onPressed: () =>
-                          ref.read(gameControllerProvider(createdGameId).notifier).toggleBookmark(),
-                    ),
-                    ContextMenuAction(
-                      icon: Theme.of(context).platform == TargetPlatform.iOS
-                          ? Icons.ios_share_outlined
-                          : Icons.share_outlined,
-                      label: context.l10n.mobileShare,
-                      onPressed: null,
-                      submenu: makeFinishedGameShareMenuActions(
-                        context,
-                        ref,
-                        gameId: createdGameId.gameId,
-                        orientation: menuState.youAre ?? Side.sente,
-                        finished: menuState.finished,
-                      ),
-                    ),
-                  ],
-                ),
-            ],
           ),
           body: Theme.of(context).platform == TargetPlatform.android
               ? AndroidImmersiveModeWidget(

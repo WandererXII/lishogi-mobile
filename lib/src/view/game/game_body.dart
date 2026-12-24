@@ -25,11 +25,13 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/chat/chat_screen.dart';
 import 'package:lichess_mobile/src/view/game/correspondence_clock_widget.dart';
+import 'package:lichess_mobile/src/view/game/game_common_widgets.dart';
 import 'package:lichess_mobile/src/view/game/game_loading_board.dart';
 import 'package:lichess_mobile/src/view/game/game_player.dart';
 import 'package:lichess_mobile/src/view/game/game_result_dialog.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/game/game_settings.dart';
+import 'package:lichess_mobile/src/view/game/watcher_list_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
@@ -37,7 +39,6 @@ import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
-import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/move_list.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
@@ -186,16 +187,11 @@ class const GameBody({
               : kGameEndDialogDelay,
           () {
             if (context.mounted) {
-              showAdaptiveDialog<void>(
-                context: context,
-                builder: (_) => GameResultDialog(
-                  id: gameId,
-                  onNewOpponentCallback: onNewOpponentCallback,
-                  onBackToTournamentCallback: (id) => _backToTournament(context, id),
-                  onAnalysisCallback: (options) =>
-                      Navigator.of(context).push(AnalysisScreen.buildRoute(options)),
-                ),
-                barrierDismissible: true,
+              _showGameResultDialog(
+                context,
+                ref,
+                id: gameId,
+                onNewOpponentCallback: onNewOpponentCallback,
               );
             }
           },
@@ -369,9 +365,6 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
     );
 
     final boardPrefs = ref.watch(boardPreferencesProvider);
-    final blindfoldMode = ref.watch(
-      gamePreferencesProvider.select((p) => p.blindfoldMode ?? false),
-    );
     final isBoardTurned = ref.watch(isBoardTurnedProvider);
 
     // Shell-affecting slice: only rebuilds the layout on rare changes.
@@ -412,7 +405,6 @@ class _PlayableGameBoardState() extends ConsumerState<_PlayableGameBoard> {
           ),
           boardSettingsOverrides: BoardSettingsOverrides(
             animationDuration: animationDuration,
-            blindfoldMode: blindfoldMode,
             enablePremoves: shell.canPremove && boardPrefs.premoves,
           ),
           orientation: orientation,
@@ -656,7 +648,8 @@ class const _GameBottomBar({
           canBerserk: gameState.canBerserk,
           hasBerserked: gameState.hasBerserked,
           playable: game.playable,
-          finished: game.finished,
+          isOver: _isOver(game),
+          analysable: game.finished && game.userAnalysable,
           resignable: game.resignable,
           offeringDraw: game.opponent?.offeringDraw == true,
           offeringRematch: gameState.canOfferRematch && game.opponent?.offeringRematch == true,
@@ -747,32 +740,22 @@ class const _GameBottomBar({
                 label: context.l10n.analysis,
                 icon: Icons.biotech,
                 badgeLabel: (numPremoveLines ?? 0) > 0 ? numPremoveLines.toString() : null,
-                onTap: () {
-                  final analysisOptions = ref
-                      .read(gameControllerProvider(id))
-                      .requireValue
-                      .analysisOptions;
-                  Navigator.of(context).push(AnalysisScreen.buildRoute(analysisOptions));
-                },
+                onTap: () => Navigator.of(context).push(
+                  AnalysisScreen.buildRoute(
+                    ref.read(gameControllerProvider(id)).requireValue.analysisOptions,
+                  ),
+                ),
               )
-            else if (data.finished)
+            else if (data.isOver)
               BottomBarButton(
                 label: context.l10n.mobileShowResult,
                 highlighted: data.offeringRematch,
-                onTap: () {
-                  showAdaptiveDialog<void>(
-                    context: context,
-                    builder: (_) => GameResultDialog(
-                      id: id,
-                      onNewOpponentCallback: onNewOpponentCallback,
-                      onBackToTournamentCallback: (tournamentId) =>
-                          _backToTournament(context, tournamentId),
-                      onAnalysisCallback: (options) =>
-                          Navigator.of(context).push(AnalysisScreen.buildRoute(options)),
-                    ),
-                    barrierDismissible: true,
-                  );
-                },
+                onTap: () => _showGameResultDialog(
+                  context,
+                  ref,
+                  id: id,
+                  onNewOpponentCallback: onNewOpponentCallback,
+                ),
                 icon: Icons.info_outline,
               )
             else
@@ -792,6 +775,16 @@ class const _GameBottomBar({
                             }
                     : null,
                 icon: Icons.flag_outlined,
+              ),
+            if (data.analysable)
+              BottomBarButton(
+                label: context.l10n.analysis,
+                icon: Icons.biotech,
+                onTap: () => Navigator.of(context).push(
+                  AnalysisScreen.buildRoute(
+                    ref.read(gameControllerProvider(id)).requireValue.analysisOptions,
+                  ),
+                ),
               ),
             if (canShowChat) ChatBottomBarButton(options: data.chatOptions!),
             if (showNextGame)
@@ -827,10 +820,133 @@ class const _GameBottomBar({
   Future<void> _showGameMenu(BuildContext context, WidgetRef ref) {
     final gameState = ref.read(gameControllerProvider(id)).requireValue;
     final boardPreferences = ref.read(boardPreferencesProvider);
+    final notifier = ref.read(gameControllerProvider(id).notifier);
+    final game = gameState.game;
     return showAdaptiveActionSheet(
       context: context,
       actions: [
         BottomSheetAction(
+          leading: const Icon(Icons.swap_vert),
+          makeLabel: (context) => Text(context.l10n.flipBoard),
+          onPressed: () => ref.read(isBoardTurnedProvider.notifier).toggle(),
+        ),
+        if (game.abortable)
+          BottomSheetAction(
+            leading: const Icon(Icons.close),
+            makeLabel: (context) => Text(context.l10n.abortGame),
+            onPressed: notifier.abortGame,
+          ),
+        if (game.meta.clock != null && game.canGiveTime)
+          BottomSheetAction(
+            leading: const Icon(Icons.more_time),
+            makeLabel: (context) =>
+                Text(context.l10n.giveNbSeconds(game.meta.clock!.moreTime?.inSeconds ?? 15)),
+            onPressed: notifier.moreTime,
+          ),
+        if (game.canTakeback)
+          BottomSheetAction(
+            leading: const Icon(Icons.undo),
+            makeLabel: (context) => Text(context.l10n.mobileTakeback),
+            onPressed: notifier.offerTakeback,
+          ),
+        if (game.me?.proposingTakeback == true)
+          BottomSheetAction(
+            leading: const Icon(Icons.undo),
+            makeLabel: (context) => Text(context.l10n.mobileCancelTakebackOffer),
+            isDestructiveAction: true,
+            onPressed: notifier.cancelOrDeclineTakeback,
+          ),
+        if (gameState.canOfferDraw)
+          BottomSheetAction(
+            leading: const Icon(Icons.handshake_outlined),
+            makeLabel: (context) => Text(context.l10n.offerDraw),
+            onPressed: boardPreferences.confirmResign
+                ? () => _showConfirmDialog(
+                    context,
+                    description: Text(context.l10n.offerDraw),
+                    onConfirm: notifier.offerOrAcceptDraw,
+                  )
+                : notifier.offerOrAcceptDraw,
+          ),
+        // The bottom bar has a button to resign, unless another one takes its place.
+        if (game.resignable &&
+            (!game.isRealTime ||
+                game.opponent?.offeringDraw == true ||
+                game.opponent?.proposingTakeback == true))
+          BottomSheetAction(
+            leading: const Icon(Icons.flag_outlined),
+            makeLabel: (context) => Text(context.l10n.resign),
+            onPressed: boardPreferences.confirmResign
+                ? () => _showConfirmDialog(
+                    context,
+                    description: Text(context.l10n.mobileResignTheGame),
+                    onConfirm: notifier.resignGame,
+                  )
+                : notifier.resignGame,
+          ),
+        // With a countdown, the table of the player has the buttons to do it.
+        if (game.canClaimWin && gameState.opponentLeftCountdown == null) ...[
+          BottomSheetAction(
+            leading: const Icon(Icons.handshake_outlined),
+            makeLabel: (context) => Text(context.l10n.forceDraw),
+            onPressed: notifier.forceDraw,
+          ),
+          BottomSheetAction(
+            leading: const Icon(Icons.emoji_events_outlined),
+            makeLabel: (context) => Text(context.l10n.forceResignation),
+            onPressed: notifier.forceResign,
+          ),
+        ],
+        if (gameState.tournament != null)
+          BottomSheetAction(
+            leading: const Icon(Icons.emoji_events_outlined),
+            makeLabel: (context) => Text(context.l10n.backToTournament),
+            // While the game is played, the tournament screen goes on top so that popping it
+            // returns to the game: popping back to the tournament would leave no way back to it.
+            onPressed: () => game.playable
+                ? Navigator.of(context).push(TournamentScreen.buildRoute(gameState.tournament!.id))
+                : _backToTournament(context, gameState.tournament!.id),
+          ),
+        if (gameState.nbWatchers > 0)
+          BottomSheetAction(
+            leading: const Icon(Icons.visibility_outlined),
+            makeLabel: (context) => Text(context.l10n.mobileSpectatorsX('${gameState.nbWatchers}')),
+            onPressed: () => showAdaptiveDraggableBottomSheet<void>(
+              context: context,
+              builder: (_, scrollController) => WatcherListBottomSheet(
+                nbWatchers: gameState.nbWatchers,
+                watcherNames: gameState.watcherNames,
+                scrollController: scrollController,
+              ),
+            ),
+          ),
+        if (game.finished)
+          BottomSheetAction(
+            leading: Icon(
+              game.bookmarked == true
+                  ? Icons.bookmark_remove_outlined
+                  : Icons.bookmark_add_outlined,
+            ),
+            makeLabel: (context) => Text(
+              game.bookmarked == true
+                  ? context.l10n.mobileRemoveBookmark
+                  : context.l10n.bookmarkThisGame,
+            ),
+            onPressed: notifier.toggleBookmark,
+          ),
+        BottomSheetAction(
+          leading: const Icon(Icons.share_outlined),
+          makeLabel: (context) => Text(context.l10n.mobileShare),
+          onPressed: () => showGameShareSheet(
+            context,
+            ref,
+            gameId: id.gameId,
+            orientation: game.youAre ?? Side.sente,
+            finished: game.finished,
+          ),
+        ),
+        BottomSheetAction(
+          leading: const Icon(Icons.settings_outlined),
           makeLabel: (context) => Text(context.l10n.settingsSettings),
           onPressed: () => showAdaptiveBottomSheet<void>(
             context: context,
@@ -838,178 +954,6 @@ class const _GameBottomBar({
             builder: (_) => GameSettings(id: id),
           ),
         ),
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.flipBoard),
-          onPressed: () {
-            ref.read(isBoardTurnedProvider.notifier).toggle();
-          },
-        ),
-        if (gameState.game.abortable)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.abortGame),
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).abortGame();
-            },
-          ),
-        if (gameState.game.meta.clock != null && gameState.game.canGiveTime)
-          BottomSheetAction(
-            makeLabel: (context) => Text(
-              context.l10n.giveNbSeconds(gameState.game.meta.clock!.moreTime?.inSeconds ?? 15),
-            ),
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).moreTime();
-            },
-          ),
-        if (gameState.game.canTakeback)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.mobileTakeback),
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).offerTakeback();
-            },
-          ),
-        if (gameState.game.me?.proposingTakeback == true)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.mobileCancelTakebackOffer),
-            isDestructiveAction: true,
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).cancelOrDeclineTakeback();
-            },
-          ),
-        if (gameState.canOfferDraw)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.offerDraw),
-            onPressed: boardPreferences.confirmResign
-                ? () => _showConfirmDialog(
-                    context,
-                    description: Text(context.l10n.offerDraw),
-                    onConfirm: () {
-                      ref.read(gameControllerProvider(id).notifier).offerOrAcceptDraw();
-                    },
-                  )
-                : () {
-                    ref.read(gameControllerProvider(id).notifier).offerOrAcceptDraw();
-                  },
-          ),
-        if (gameState.game.resignable)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.resign),
-            onPressed: boardPreferences.confirmResign
-                ? () => _showConfirmDialog(
-                    context,
-                    description: Text(context.l10n.mobileResignTheGame),
-                    onConfirm: () {
-                      ref.read(gameControllerProvider(id).notifier).resignGame();
-                    },
-                  )
-                : () {
-                    ref.read(gameControllerProvider(id).notifier).resignGame();
-                  },
-          ),
-        if (gameState.game.canClaimWin) ...[
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.forceDraw),
-            dismissOnPress: true,
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).forceDraw();
-            },
-          ),
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.forceResignation),
-            dismissOnPress: true,
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).forceResign();
-            },
-          ),
-        ],
-        if (gameState.game.me?.offeringRematch == true)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.mobileCancelRematchOffer),
-            dismissOnPress: true,
-            isDestructiveAction: true,
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).declineRematch();
-            },
-          )
-        else if (gameState.correspondenceRematchId != null)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.mobileCancelRematchOffer),
-            dismissOnPress: true,
-            isDestructiveAction: true,
-            onPressed: () async {
-              // dismissOnPress unmounts this context before the request
-              // completes, so capture the snackbar presenter now.
-              final snackBar = SnackBarPresenter.of(context);
-              try {
-                await ref.read(gameControllerProvider(id).notifier).cancelRematchChallenge();
-              } catch (_) {
-                snackBar.show('Could not cancel the rematch challenge');
-              }
-            },
-          )
-        else if (gameState.canOfferRematch && gameState.game.opponent?.offeringRematch == true) ...[
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.mobileAcceptRematch),
-            dismissOnPress: true,
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).proposeOrAcceptRematch();
-            },
-          ),
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.mobileDeclineRematch),
-            dismissOnPress: true,
-            isDestructiveAction: true,
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).declineRematch();
-            },
-          ),
-        ] else if (gameState.canOfferRematch && gameState.game.opponent?.onGame == true)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.rematch),
-            dismissOnPress: true,
-            onPressed: () {
-              ref.read(gameControllerProvider(id).notifier).proposeOrAcceptRematch();
-            },
-          )
-        // Offline opponent in a clockless game: persistent challenge, not a socket offer.
-        else if (gameState.canOfferRematch &&
-            gameState.game.clock == null &&
-            gameState.game.me?.user != null &&
-            gameState.game.opponent?.user != null)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.rematch),
-            dismissOnPress: true,
-            onPressed: () async {
-              // dismissOnPress unmounts this context before the request
-              // completes, so capture the snackbar presenter now.
-              final snackBar = SnackBarPresenter.of(context);
-              try {
-                await ref.read(gameControllerProvider(id).notifier).challengeRematch();
-              } catch (_) {
-                snackBar.show('Could not send the rematch challenge');
-              }
-            },
-          ),
-        if (gameState.canGetNewOpponent)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.newOpponent),
-            onPressed: () => onNewOpponentCallback(gameState.game),
-          ),
-        if (gameState.tournament != null)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.backToTournament),
-            // While the game is played, the tournament screen goes on top so that popping it
-            // returns to the game: popping back to the tournament would leave no way back to it.
-            onPressed: () => gameState.game.playable
-                ? Navigator.of(context).push(TournamentScreen.buildRoute(gameState.tournament!.id))
-                : _backToTournament(context, gameState.tournament!.id),
-          ),
-        if (gameState.game.playable && !gameState.game.isRealTime || gameState.game.finished)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.analysis),
-            onPressed: () {
-              Navigator.of(context).push(AnalysisScreen.buildRoute(gameState.analysisOptions));
-            },
-          ),
       ],
     );
   }
@@ -1121,6 +1065,31 @@ class const _GameNegotiationDialog({
     );
   }
 }
+
+/// Shows how the game [id] ended. [context] is the one of the game screen, which the actions of the
+/// dialog navigate with.
+Future<void> _showGameResultDialog(
+  BuildContext context,
+  WidgetRef ref, {
+  required GameFullId id,
+  required void Function(PlayableGame game) onNewOpponentCallback,
+}) => showAdaptiveDialog<void>(
+  context: context,
+  builder: (_) => GameResultDialog(
+    id: id,
+    onNewOpponentCallback: onNewOpponentCallback,
+    onBackToTournamentCallback: (tournamentId) => _backToTournament(context, tournamentId),
+    onAnalysisCallback: (options) => Navigator.of(context).push(AnalysisScreen.buildRoute(options)),
+    onShareCallback: (game) => showGameShareSheet(
+      context,
+      ref,
+      gameId: id.gameId,
+      orientation: game.youAre ?? Side.sente,
+      finished: game.finished,
+    ),
+  ),
+  barrierDismissible: true,
+);
 
 /// Navigates back to the tournament of the game shown with [context].
 ///

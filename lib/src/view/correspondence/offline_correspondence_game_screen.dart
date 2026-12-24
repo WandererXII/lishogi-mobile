@@ -198,15 +198,7 @@ class _BodyState() extends ConsumerState<_Body> {
               userActionsBar: BottomBar(
                 cupertinoGlass: true,
                 children: [
-                  BottomBarButton(
-                    label: context.l10n.flipBoard,
-                    onTap: () {
-                      setState(() {
-                        isBoardTurned = !isBoardTurned;
-                      });
-                    },
-                    icon: CupertinoIcons.arrow_2_squarepath,
-                  ),
+                  BottomBarButton(label: context.l10n.menu, onTap: _showGameMenu, icon: Icons.menu),
                   BottomBarButton(
                     label: context.l10n.analysis,
                     onTap: () {
@@ -244,20 +236,6 @@ class _BodyState() extends ConsumerState<_Body> {
                       orElse: () => null,
                     ),
                   ),
-                  BottomBarButton(
-                    label: context.l10n.mobileCorrespondenceClearSavedMove,
-                    onTap: game.registeredMove != null
-                        ? () {
-                            showConfirmDialog<void>(
-                              context,
-                              title: Text(context.l10n.mobileCorrespondenceClearSavedMove),
-                              isDestructiveAction: true,
-                              onConfirm: () => deleteRegisteredMove(),
-                            );
-                          }
-                        : null,
-                    icon: Icons.save,
-                  ),
                   BottomBarGroup(
                     navigation: true,
                     children: [
@@ -289,6 +267,28 @@ class _BodyState() extends ConsumerState<_Body> {
       ],
     );
   }
+
+  Future<void> _showGameMenu() => showAdaptiveActionSheet(
+    context: context,
+    actions: [
+      BottomSheetAction(
+        leading: const Icon(Icons.swap_vert),
+        makeLabel: (context) => Text(context.l10n.flipBoard),
+        onPressed: () => setState(() => isBoardTurned = !isBoardTurned),
+      ),
+      if (game.registeredMove != null)
+        BottomSheetAction(
+          leading: const Icon(Icons.delete_outline),
+          makeLabel: (context) => Text(context.l10n.mobileCorrespondenceClearSavedMove),
+          onPressed: () => showConfirmDialog<void>(
+            context,
+            title: Text(context.l10n.mobileCorrespondenceClearSavedMove),
+            isDestructiveAction: true,
+            onConfirm: deleteRegisteredMove,
+          ),
+        ),
+    ],
+  );
 
   void moveBackward() {
     if (stepCursor > 0) {

@@ -69,7 +69,8 @@ void main() {
       await playDrop(tester, .sente, .gold, '5b');
 
       await tester.pumpAndSettle(const Duration(milliseconds: 600));
-      expect(find.text('Checkmate • Sente is victorious'), findsOneWidget);
+      expect(find.text('Sente is victorious'), findsOneWidget);
+      expect(find.text('Checkmate'), findsOneWidget);
 
       await tester.tap(find.text('Rematch'));
       await tester.pumpAndSettle();
@@ -90,14 +91,13 @@ void main() {
 
       await playMove(tester, '7g', '7f');
       await playMove(tester, '3c', '3d');
-      await tester.tap(findByTooltip('Menu'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Resign'));
+      await tester.tap(findByTooltip('Resign'));
       await tester.pumpAndSettle();
       expect(find.text('Are you sure you want to resign as Sente?'), findsOneWidget);
       await tester.tap(find.text('Yes'));
       await tester.pumpAndSettle(const Duration(milliseconds: 600));
-      expect(find.text('Sente resigned • Gote is victorious'), findsOneWidget);
+      expect(find.text('Gote is victorious'), findsOneWidget);
+      expect(find.text('Sente resigned'), findsOneWidget);
 
       await tester.tap(find.text('Rematch'));
       await tester.pumpAndSettle();
@@ -160,14 +160,16 @@ void main() {
       await playDrop(tester, .gote, .gold, '5h');
 
       await tester.pumpAndSettle(const Duration(milliseconds: 600));
-      expect(find.text('Checkmate • Gote is victorious'), findsOneWidget);
+      expect(find.text('Gote is victorious'), findsOneWidget);
+      expect(find.text('Checkmate'), findsOneWidget);
       expect(activeClock(tester), null);
 
       // Dismiss the dialog by tapping the barrier instead of using Rematch.
       await tester.tapAt(const Offset(10, 10));
       await tester.pumpAndSettle();
 
-      expect(find.text('Checkmate • Gote is victorious'), findsNothing);
+      expect(find.text('Gote is victorious'), findsNothing);
+      expect(find.text('Checkmate'), findsNothing);
       expect(activeClock(tester), null);
     });
 
@@ -184,7 +186,8 @@ void main() {
 
       // Now for game result dialog to show up
       await tester.pumpAndSettle(const Duration(milliseconds: 600));
-      expect(find.text('Time out • Gote is victorious'), findsOneWidget);
+      expect(find.text('Gote is victorious'), findsOneWidget);
+      expect(find.text('Time out'), findsOneWidget);
 
       await tester.tap(find.text('Rematch'));
       expect(activeClock(tester), null);
@@ -205,8 +208,59 @@ void main() {
       // The time, then the only period of sente run out.
       sleep(const Duration(seconds: 1) + period + const Duration(milliseconds: 100));
       await tester.pumpAndSettle(const Duration(milliseconds: 600));
-      expect(find.text('Time out • Gote is victorious'), findsOneWidget);
+      expect(find.text('Gote is victorious'), findsOneWidget);
+      expect(find.text('Time out'), findsOneWidget);
     });
+
+    testWidgets('Previous and next are the two rightmost buttons', (tester) async {
+      await initOverTheBoardGame(tester, const ClockConfig(60));
+      expectNavigationRightmost(tester);
+    });
+
+    testWidgets('A finished game has buttons for its result and its analysis', (tester) async {
+      await initOverTheBoardGame(
+        tester,
+        const ClockConfig(60, increment: 5),
+        initialSfen: _senteMatesSfen,
+      );
+      expect(findByTooltip('Resign'), findsOneWidget);
+      expect(findByTooltip('Show result'), findsNothing);
+      expect(findByTooltip('Analysis board'), findsNothing);
+
+      await playDrop(tester, .sente, .gold, '5b');
+      await tester.pumpAndSettle(const Duration(milliseconds: 600));
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sente is victorious'), findsNothing);
+      expect(findByTooltip('Resign'), findsNothing);
+      expect(findByTooltip('Pause'), findsNothing);
+      expect(findByTooltip('Analysis board'), findsOneWidget);
+
+      await tester.tap(findByTooltip('Show result'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sente is victorious'), findsOneWidget);
+    });
+
+    testWidgets('The button to play is in view on a small screen', (tester) async {
+      final gameStorage = MockOverTheBoardGameStorage();
+      when(() => gameStorage.fetchOngoingGame()).thenAnswer((_) async => null);
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const OverTheBoardScreen(),
+        surfaceSize: const Size(360, 640),
+        overrides: {
+          overTheBoardGameStorageProvider: overTheBoardGameStorageProvider.overrideWith(
+            (_) => gameStorage,
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      final play = find.widgetWithText(FilledButton, 'Play');
+      expect(tester.getRect(play).bottom, lessThanOrEqualTo(640));
+      expect(play.hitTestable(), findsOneWidget);
+    }, variant: kPlatformVariant);
 
     testWidgets('Pausing the clock', (tester) async {
       const time = Duration(seconds: 10);

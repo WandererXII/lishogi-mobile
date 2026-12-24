@@ -266,6 +266,20 @@ void mockClipboard(String text) {
 ///
 /// [CommonFinders.byTooltip] cannot be used, because it only matches the [Tooltip] widget of the
 /// Flutter material library, whereas the app renders the one of the `material_ui` package.
+Finder _bottomBarButtonFinder(String label) =>
+    find.byWidgetPredicate((widget) => widget is BottomBarButton && widget.label == label);
+
+/// Checks that the buttons that go through the moves are the two rightmost ones of the [BottomBar].
+void expectNavigationRightmost(WidgetTester tester) {
+  final previous = tester.getRect(_bottomBarButtonFinder('Previous'));
+  final next = tester.getRect(_bottomBarButtonFinder('Next'));
+  expect(previous.right, lessThanOrEqualTo(next.left));
+  for (final button in find.byType(BottomBarButton).evaluate()) {
+    if (const ['Previous', 'Next'].contains((button.widget as BottomBarButton).label)) continue;
+    expect(tester.getRect(find.byWidget(button.widget)).right, lessThanOrEqualTo(previous.left));
+  }
+}
+
 Finder findByTooltip(String message, {bool skipOffstage = true}) => find.byWidgetPredicate(
   (widget) => widget is Tooltip && widget.message == message,
   description: 'tooltip "$message"',

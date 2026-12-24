@@ -176,7 +176,7 @@ void main() {
       expect(find.text('Could not send the rematch challenge'), findsOneWidget);
     });
 
-    testWidgets('game menu posts a challenge and shows an error snackbar on failure', (
+    testWidgets('a reopened result dialog posts a challenge and shows an error on failure', (
       tester,
     ) async {
       final (:client, :requestedPaths) = makeRecordingClient(
@@ -185,21 +185,26 @@ void main() {
       );
       await pumpFinishedGame(tester, client: client, requestedPaths: requestedPaths);
 
-      // Let the auto result dialog appear, then pop it to reach the bottom bar
-      // menu underneath.
+      // Let the auto result dialog appear, then pop it to reach the bottom bar underneath.
       await tester.pump(kGameEndDialogDelay);
       tester.state<NavigatorState>(find.byType(Navigator).first).pop();
       await tester.pumpAndSettle();
 
-      // Open the game menu (bottom sheet) and tap the rematch action.
       await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
       await tester.pumpAndSettle();
+      expect(find.text('Flip board'), findsOneWidget);
+      expect(find.text('Rematch'), findsNothing);
+      tester.state<NavigatorState>(find.byType(Navigator).first).pop();
+      await tester.pumpAndSettle();
 
-      final rematchAction = find.text('Rematch');
-      expect(rematchAction, findsOneWidget);
+      await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.info_outline));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
 
-      await tester.tap(rematchAction);
-      // The sheet is dismissed on tap; the snackbar must still render afterwards.
+      final rematchButton = find.widgetWithText(FilledButton, 'Rematch');
+      expect(rematchButton, findsOneWidget);
+
+      await tester.tap(rematchButton);
       await tester.pumpAndSettle();
 
       expect(requestedPaths, contains('POST $rematchPath'));
@@ -228,21 +233,21 @@ void main() {
     });
   });
 
-  group('Incoming rematch offer in game menu', () {
-    testWidgets('shows Accept and Decline rematch and sends rematch-yes on accept', (tester) async {
+  group('Incoming rematch offer in result dialog', () {
+    testWidgets('shows Accept and Decline and sends rematch-yes on accept', (tester) async {
       final (:sentSocket, requestedPaths: _) = await pumpDismissedFinishedGame(tester);
 
       sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('gote')]);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
+      await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.info_outline));
       await tester.pumpAndSettle();
 
-      expect(find.text('Accept rematch'), findsOneWidget);
-      expect(find.text('Decline rematch'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Accept'), findsOneWidget);
+      expect(find.widgetWithText(FilledButton, 'Decline'), findsOneWidget);
       expect(find.text('Rematch'), findsNothing);
 
-      await tester.tap(find.text('Accept rematch'));
+      await tester.tap(find.text('Accept'));
       await tester.pumpAndSettle();
 
       expect(sentSocket.any((m) => m.contains('rematch-yes')), isTrue);
@@ -254,10 +259,10 @@ void main() {
       sendServerSocketMessages(testGameSocketUri, [rematchOfferEvent('gote')]);
       await tester.pumpAndSettle();
 
-      await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
+      await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.info_outline));
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Decline rematch'));
+      await tester.tap(find.text('Decline'));
       await tester.pumpAndSettle();
 
       expect(sentSocket.any((m) => m.contains('rematch-no')), isTrue);
@@ -280,11 +285,10 @@ void main() {
         ]);
         await tester.pumpAndSettle();
 
-        await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
+        await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.info_outline));
         await tester.pumpAndSettle();
 
-        expect(find.text('Accept rematch'), findsOneWidget);
-        await tester.tap(find.text('Accept rematch'));
+        await tester.tap(find.widgetWithText(FilledButton, 'Accept'));
         await tester.pumpAndSettle();
 
         expect(sentSocket.any((m) => m.contains('rematch-yes')), isTrue);
@@ -319,7 +323,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.text('Your opponent wants to play a new game with you'), findsOneWidget);
-        await tester.tap(find.byTooltip('Accept'));
+        await tester.tap(find.widgetWithText(FilledButton, 'Accept'));
         await tester.pump();
 
         expect(sentSocket.any((m) => m.contains('rematch-yes')), isTrue);

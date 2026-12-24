@@ -11,6 +11,7 @@ import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_export.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
+import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:material_ui/material_ui.dart';
@@ -92,3 +93,25 @@ List<ContextMenuAction> makeFinishedGameShareMenuActions(
     ],
   ];
 }
+
+/// Shows the ways to share a game: its URL, and its KIF or GIF if it is [finished].
+Future<void> showGameShareSheet(
+  BuildContext context,
+  WidgetRef ref, {
+  required GameId gameId,
+  required Side orientation,
+  required bool finished,
+}) => showAdaptiveActionSheet(
+  context: context,
+  title: Text(context.l10n.mobileShare, style: TextTheme.of(context).titleMedium),
+  actions: [
+    for (final action in makeFinishedGameShareMenuActions(
+      context,
+      ref,
+      gameId: gameId,
+      orientation: orientation,
+      finished: finished,
+    ))
+      BottomSheetAction(makeLabel: (_) => Text(action.label), onPressed: action.onPressed!),
+  ],
+);

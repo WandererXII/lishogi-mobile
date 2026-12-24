@@ -63,13 +63,6 @@ class const GameSettings({required final GameFullId id, super.key}) extends Cons
                 ref.read(gameControllerProvider(id).notifier).onToggleChat(value);
               },
             ),
-            SwitchSettingTile(
-              title: Text(context.l10n.mobileBlindfold),
-              value: gamePrefs.blindfoldMode ?? false,
-              onChanged: (value) {
-                ref.read(gamePreferencesProvider.notifier).toggleBlindfoldMode();
-              },
-            ),
             ListTile(
               title: Text(context.l10n.mobileBoardSettings),
               trailing: const CupertinoListTileChevron(),
