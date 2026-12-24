@@ -47,9 +47,6 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
     final preferences = ref.watch(challengePreferencesProvider);
     final createGameService = ref.watch(createGameServiceProvider);
 
-    final isValidTimeControl =
-        preferences.timeControl != ChallengeTimeControlType.clock || !preferences.clock.isInfinite;
-
     final initialSfen = _initialSfen;
     final isValidPosition = isValidStartPosition(initialSfen);
     final isRatedAllowed = preferences.isRatedAllowed(fromPosition: initialSfen != null);
@@ -60,43 +57,137 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
       case AsyncData(value: final account):
         final timeControl = preferences.timeControl;
         return BottomSheetScrollableContainer(
-          padding: Styles.verticalBodyPadding,
+          padding: EdgeInsets.only(top: Styles.verticalBodyPadding.top),
+          footer: FutureBuilder(
+            future: _pendingCorrespondenceChallenge,
+            builder: (context, snapshot) {
+              return FilledButton(
+                onPressed: timeControl == ChallengeTimeControlType.clock || widget.user == null
+                    ? isValidPosition
+                          ? () {
+                              final source = UserChallengeSource(
+                                preferences.makeRequest(account, widget.user, initialSfen),
+                              );
+                              // Invalidate any stale provider state from a previous game
+                              // with the same source (same opponent + settings), so the
+                              // new GameScreen always runs build() and creates a fresh
+                              // challenge instead of showing the old GameCreatedState.
+                              ref.invalidate(gameScreenLoaderProvider(source));
+                              final navigator = widget.navigator ?? Navigator.of(context);
+                              Navigator.of(context).popUntil((route) => route is! PopupRoute);
+                              // Use pushAndRemoveUntil to clear any old GameScreen from
+                              // the navigation stack without removing unrelated routes.
+                              navigator.pushAndRemoveUntilHidingTabBar(
+                                GameScreen.buildRoute(source: source),
+                                (route) => route is! ScreenRoute || route.screen is! GameScreen,
+                              );
+                            }
+                          : null
+                    : snapshot.connectionState != ConnectionState.waiting
+                    ? () async {
+                        setState(() {
+                          _pendingCorrespondenceChallenge = createGameService
+                              .newCorrespondenceChallenge(
+                                preferences.makeRequest(account, widget.user, initialSfen),
+                              );
+                        });
+
+                        try {
+                          final maybeDeclined = await _pendingCorrespondenceChallenge;
+
+                          if (!context.mounted) return;
+
+                          Navigator.of(context).popUntil((route) => route is! PopupRoute);
+
+                          if (maybeDeclined != null &&
+                              Theme.of(context).platform == TargetPlatform.iOS) {
+                            // A glass toast holds a text message only.
+                            showSnackBar(
+                              context,
+                              '${context.l10n.challengeDeclined}\n${maybeDeclined.label(context.l10n)}',
+                              duration: const Duration(seconds: 5),
+                            );
+                          } else if (maybeDeclined != null) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Column(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Text(context.l10n.challengeDeclined),
+                                    const SizedBox(height: 8.0),
+                                    const Divider(height: 26.0, thickness: 0.0),
+                                    Text(
+                                      maybeDeclined.label(context.l10n),
+                                      style: const TextStyle(fontStyle: FontStyle.italic),
+                                    ),
+                                    const Divider(height: 26.0, thickness: 0.0),
+                                    Align(
+                                      alignment: Alignment.centerRight,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          const Text(' — '),
+                                          Flexible(
+                                            fit: FlexFit.loose,
+                                            child: UserFullNameWidget(user: widget.user),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                                duration: const Duration(seconds: 5),
+                              ),
+                            );
+                          } else {
+                            showSnackBar(context, context.l10n.mobileChallengeCreated);
+                          }
+                        } catch (e) {
+                          if (context.mounted) {
+                            showSnackBar(
+                              context,
+                              context.l10n.mobileSomethingWentWrong,
+                              type: SnackBarType.error,
+                            );
+                          }
+                        } finally {
+                          if (mounted) {
+                            setState(() {
+                              _pendingCorrespondenceChallenge = null;
+                            });
+                          }
+                        }
+                      }
+                    : null,
+                child: Text(
+                  widget.user != null
+                      ? context.l10n.mobileChallengeX(widget.user!.name)
+                      : context.l10n.playWithAFriend,
+                ),
+              );
+            },
+          ),
           children: [
-            ListTile(
-              title: Text(context.l10n.timeControl),
-              trailing: TextButton(
-                onPressed: () {
-                  showChoicePicker(
-                    context,
-                    choices: [
-                      ChallengeTimeControlType.clock,
-                      ChallengeTimeControlType.correspondence,
-                      ChallengeTimeControlType.unlimited,
-                    ],
-                    selectedItem: preferences.timeControl,
-                    labelBuilder: (ChallengeTimeControlType timeControl) =>
-                        Text(timeControl.label(context.l10n)),
-                    onSelectedItemChanged: (ChallengeTimeControlType value) {
-                      ref.read(challengePreferencesProvider.notifier).setTimeControl(value);
-                    },
-                  );
-                },
-                child: Text(preferences.timeControl.label(context.l10n)),
-              ),
+            SwitchListTile.adaptive(
+              title: Text(context.l10n.correspondence),
+              value: timeControl == .correspondence,
+              onChanged: (value) => ref
+                  .read(challengePreferencesProvider.notifier)
+                  .setTimeControl(value ? .correspondence : .clock),
             ),
-            if (timeControl == ChallengeTimeControlType.clock) ...[
-              ClockConfigSetting(
-                value: preferences.clock,
-                onChanged: ref.read(challengePreferencesProvider.notifier).setClock,
-              ),
-            ] else if (timeControl == ChallengeTimeControlType.correspondence) ...[
+            if (timeControl == .correspondence)
               SliderSetting(
                 title: context.l10n.daysPerTurn,
                 value: preferences.days,
                 values: kAvailableDaysPerTurn,
                 onChanged: ref.read(challengePreferencesProvider.notifier).setDays,
+              )
+            else
+              ClockConfigSetting(
+                value: preferences.clock,
+                onChanged: ref.read(challengePreferencesProvider.notifier).setClock,
               ),
-            ],
             StartPositionSetting(
               sfen: initialSfen,
               onChanged: (sfen) => setState(() => _initialSfen = sfen),
@@ -131,120 +222,6 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                       : null,
                 ),
               ),
-            const SizedBox(height: 20),
-            FutureBuilder(
-              future: _pendingCorrespondenceChallenge,
-              builder: (context, snapshot) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: FilledButton(
-                    onPressed: timeControl == ChallengeTimeControlType.clock || widget.user == null
-                        ? isValidTimeControl && isValidPosition
-                              ? () {
-                                  final source = UserChallengeSource(
-                                    preferences.makeRequest(account, widget.user, initialSfen),
-                                  );
-                                  // Invalidate any stale provider state from a previous game
-                                  // with the same source (same opponent + settings), so the
-                                  // new GameScreen always runs build() and creates a fresh
-                                  // challenge instead of showing the old GameCreatedState.
-                                  ref.invalidate(gameScreenLoaderProvider(source));
-                                  final navigator = widget.navigator ?? Navigator.of(context);
-                                  Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                                  // Use pushAndRemoveUntil to clear any old GameScreen from
-                                  // the navigation stack without removing unrelated routes.
-                                  navigator.pushAndRemoveUntilHidingTabBar(
-                                    GameScreen.buildRoute(source: source),
-                                    (route) => route is! ScreenRoute || route.screen is! GameScreen,
-                                  );
-                                }
-                              : null
-                        : snapshot.connectionState != ConnectionState.waiting
-                        ? () async {
-                            setState(() {
-                              _pendingCorrespondenceChallenge = createGameService
-                                  .newCorrespondenceChallenge(
-                                    preferences.makeRequest(account, widget.user, initialSfen),
-                                  );
-                            });
-
-                            try {
-                              final maybeDeclined = await _pendingCorrespondenceChallenge;
-
-                              if (!context.mounted) return;
-
-                              Navigator.of(context).popUntil((route) => route is! PopupRoute);
-
-                              if (maybeDeclined != null &&
-                                  Theme.of(context).platform == TargetPlatform.iOS) {
-                                // A glass toast holds a text message only.
-                                showSnackBar(
-                                  context,
-                                  '${context.l10n.challengeDeclined}\n${maybeDeclined.label(context.l10n)}',
-                                  duration: const Duration(seconds: 5),
-                                );
-                              } else if (maybeDeclined != null) {
-                                ScaffoldMessenger.of(context).showSnackBar(
-                                  SnackBar(
-                                    content: Column(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      crossAxisAlignment: CrossAxisAlignment.center,
-                                      children: [
-                                        Text(context.l10n.challengeDeclined),
-                                        const SizedBox(height: 8.0),
-                                        const Divider(height: 26.0, thickness: 0.0),
-                                        Text(
-                                          maybeDeclined.label(context.l10n),
-                                          style: const TextStyle(fontStyle: FontStyle.italic),
-                                        ),
-                                        const Divider(height: 26.0, thickness: 0.0),
-                                        Align(
-                                          alignment: Alignment.centerRight,
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              const Text(' — '),
-                                              Flexible(
-                                                fit: FlexFit.loose,
-                                                child: UserFullNameWidget(user: widget.user),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    duration: const Duration(seconds: 5),
-                                  ),
-                                );
-                              } else {
-                                showSnackBar(context, context.l10n.mobileChallengeCreated);
-                              }
-                            } catch (e) {
-                              if (context.mounted) {
-                                showSnackBar(
-                                  context,
-                                  context.l10n.mobileSomethingWentWrong,
-                                  type: SnackBarType.error,
-                                );
-                              }
-                            } finally {
-                              if (mounted) {
-                                setState(() {
-                                  _pendingCorrespondenceChallenge = null;
-                                });
-                              }
-                            }
-                          }
-                        : null,
-                    child: Text(
-                      widget.user != null
-                          ? context.l10n.mobileChallengeX(widget.user!.name)
-                          : context.l10n.playWithAFriend,
-                    ),
-                  ),
-                );
-              },
-            ),
           ],
         );
       case _:

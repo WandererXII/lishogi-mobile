@@ -60,7 +60,7 @@ sealed class const GameSetupPrefs._() with _$GameSetupPrefs implements Serializa
   }) = _GameSetupPrefs;
 
   static const defaults = GameSetupPrefs(
-    clockConfig: ClockConfig(600, byoyomi: 30),
+    clockConfig: ClockConfig.defaultSetup,
     customRated: true,
     customRatingDelta: kDefaultRatingDelta,
     customDaysPerTurn: 3,
@@ -98,7 +98,8 @@ sealed class const GameSetupPrefs._() with _$GameSetupPrefs implements Serializa
 
   factory fromJson(Map<String, dynamic> json) {
     try {
-      return _$GameSetupPrefsFromJson(json);
+      final prefs = _$GameSetupPrefsFromJson(json);
+      return prefs.copyWith(clockConfig: prefs.clockConfig.forSetup());
     } catch (_) {
       return defaults;
     }

@@ -63,14 +63,19 @@ sealed class const ClockToolPrefs._() with _$ClockToolPrefs implements Serializa
   }) = _ClockToolPrefs;
 
   static const defaults = ClockToolPrefs(
-    clockConfig: ClockConfig(600, byoyomi: 30),
-    topClockConfig: ClockConfig(600, byoyomi: 30),
-    bottomClockConfig: ClockConfig(600, byoyomi: 30),
+    clockConfig: ClockConfig.defaultSetup,
+    topClockConfig: ClockConfig.defaultSetup,
+    bottomClockConfig: ClockConfig.defaultSetup,
   );
 
   factory fromJson(Map<String, dynamic> json) {
     try {
-      return _$ClockToolPrefsFromJson(json);
+      final prefs = _$ClockToolPrefsFromJson(json);
+      return prefs.copyWith(
+        clockConfig: prefs.clockConfig.forSetup(),
+        topClockConfig: prefs.topClockConfig.forSetup(),
+        bottomClockConfig: prefs.bottomClockConfig.forSetup(),
+      );
     } catch (_) {
       return defaults;
     }

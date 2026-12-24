@@ -91,6 +91,13 @@ class ClockConfig implements Comparable<ClockConfig> {
     return increment > 0 ? base : '$base|0';
   }
 
+  /// This time control as the setup forms of the app offer it: with a clock and a single period.
+  ///
+  /// For the stored preferences, where a former version of the app may have saved a time control
+  /// without a clock, replaced by [fallback], or with several periods.
+  ClockConfig forSetup({ClockConfig fallback = defaultSetup}) =>
+      isInfinite ? fallback : copyWith(periods: 1);
+
   bool get isCustom => !presets.contains(this);
 
   ClockConfig copyWith({int? time, int? increment, int? byoyomi, int? periods}) => ClockConfig(
@@ -118,6 +125,9 @@ class ClockConfig implements Comparable<ClockConfig> {
 
   @override
   int compareTo(ClockConfig other) => estimatedDuration.compareTo(other.estimatedDuration);
+
+  /// The time control of the setup forms before the user has chosen one.
+  static const defaultSetup = ClockConfig(600, byoyomi: 30);
 
   /// The time controls of the lobby presets of lishogi.
   static const presets = [
@@ -164,8 +174,6 @@ class ClockConfig implements Comparable<ClockConfig> {
   ];
 
   static const availableIncrements = availableByoyomis;
-
-  static const availablePeriods = [1, 2, 3, 4, 5];
 }
 
 /// Displays a clock time in minutes from an amount of seconds.

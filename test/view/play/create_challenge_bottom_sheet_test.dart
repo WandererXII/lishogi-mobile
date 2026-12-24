@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
@@ -10,6 +11,8 @@ import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/play/create_challenge_bottom_sheet.dart';
+import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
+import 'package:lichess_mobile/src/widgets/clock_config_setting.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../mock_server_responses.dart';
@@ -61,7 +64,79 @@ void main() {
       }, variant: kPlatformVariant);
     });
 
-    group('correspondence/unlimited challenge', () {
+    testWidgets('the correspondence switch replaces the clock with a number of days', (
+      tester,
+    ) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: TestBottomSheetOpener(builder: _makeBottomSheetBuilder(user: _testDestUser)),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+            (ref) => FakeHttpClientFactory(() => _makeClockMockClient()),
+          ),
+        },
+        authUser: fakeAuthUser,
+      );
+      await tester.pumpWidget(app);
+      await tester.pump(const Duration(milliseconds: 50));
+      await TestBottomSheetOpener.openBottomSheet(tester);
+
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(CreateChallengeBottomSheet)),
+      );
+      ChallengePrefs prefs() => container.read(challengePreferencesProvider);
+      final tile = find.widgetWithText(SwitchListTile, 'Correspondence');
+
+      expect(prefs().timeControl, ChallengeTimeControlType.clock);
+      expect(find.byType(ClockConfigSetting), findsOneWidget);
+      expect(find.textContaining('Days per turn'), findsNothing);
+
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+      expect(prefs().timeControl, ChallengeTimeControlType.correspondence);
+      expect(find.byType(ClockConfigSetting), findsNothing);
+      expect(find.textContaining('Days per turn'), findsOneWidget);
+
+      await tester.tap(tile);
+      await tester.pumpAndSettle();
+      expect(prefs().timeControl, ChallengeTimeControlType.clock);
+      expect(find.byType(ClockConfigSetting), findsOneWidget);
+    }, variant: kPlatformVariant);
+
+    testWidgets('the button to challenge is in view on a small screen', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: TextButton(
+              onPressed: () => showAdaptiveBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                builder: _makeBottomSheetBuilder(user: _testDestUser),
+              ),
+              child: const Text('Open'),
+            ),
+          ),
+        ),
+        surfaceSize: const Size(360, 640),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+            (ref) => FakeHttpClientFactory(() => _makeClockMockClient()),
+          ),
+        },
+        authUser: fakeAuthUser,
+      );
+      await tester.pumpWidget(app);
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+
+      final button = find.widgetWithText(FilledButton, 'Challenge ${_testDestUser.name}');
+      expect(tester.getRect(button).bottom, lessThanOrEqualTo(640));
+      expect(button.hitTestable(), findsOneWidget);
+    }, variant: kPlatformVariant);
+
+    group('correspondence challenge', () {
       testWidgets('creates correspondence challenge, closes the sheet, and shows snackbar', (
         tester,
       ) async {

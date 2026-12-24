@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors;
 import 'package:flutter/foundation.dart' show precisionErrorTolerance;
+import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart'
     show TabBarHidingNavigator, TabRoutePage, isTabBarHiddenAt;
 import 'package:lichess_mobile/src/utils/navigation.dart';
@@ -503,14 +504,44 @@ class const BottomSheetScrollableContainer({
   required final List<Widget> children,
   final EdgeInsetsGeometry? padding = const EdgeInsets.symmetric(vertical: 16.0),
   final ScrollController? scrollController,
+
+  /// Shown below the content, always in view: for the main button of a sheet that may be taller than
+  /// the screen.
+  final Widget? footer,
 }) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    // The safe area is in the scroll view's padding, so that the content scrolls under it.
-    return SingleChildScrollView(
-      controller: scrollController,
-      padding: (padding ?? EdgeInsets.zero).add(MediaQuery.paddingOf(context)),
-      child: ListBody(children: children),
+    final padding = this.padding ?? EdgeInsets.zero;
+    final safeArea = MediaQuery.paddingOf(context);
+    final footer = this.footer;
+
+    if (footer == null) {
+      // The safe area is in the scroll view's padding, so that the content scrolls under it.
+      return SingleChildScrollView(
+        controller: scrollController,
+        padding: padding.add(safeArea),
+        child: ListBody(children: children),
+      );
+    }
+
+    return Column(
+      mainAxisSize: .min,
+      crossAxisAlignment: .stretch,
+      children: [
+        Flexible(
+          child: SingleChildScrollView(
+            controller: scrollController,
+            padding: padding.add(safeArea.copyWith(bottom: 0.0)),
+            child: ListBody(children: children),
+          ),
+        ),
+        Padding(
+          padding: Styles.horizontalBodyPadding.add(
+            EdgeInsets.only(top: 8.0, bottom: 16.0 + safeArea.bottom),
+          ),
+          child: footer,
+        ),
+      ],
     );
   }
 }

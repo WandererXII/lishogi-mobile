@@ -4,7 +4,10 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/non_linear_slider.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The sliders to set a time control: time, byoyomi, number of periods and increment.
+/// The sliders to set a time control: time, byoyomi and increment.
+///
+/// The byoyomi always has a single period, and there is always some time to play with: when the last
+/// of the three is set to zero, another one gets a value instead.
 class const ClockConfigSetting({
   required final ClockConfig value,
 
@@ -13,6 +16,9 @@ class const ClockConfigSetting({
   final EdgeInsetsGeometry? contentPadding,
   super.key,
 }) extends StatelessWidget {
+  void _onChanged(ClockConfig config, {required ClockConfig instead}) =>
+      onChanged((config.isInfinite ? instead : config).copyWith(periods: 1));
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -24,29 +30,24 @@ class const ClockConfigSetting({
           values: ClockConfig.availableTimes,
           labelBuilder: clockLabelInMinutes,
           contentPadding: contentPadding,
-          onChanged: (time) => onChanged(value.copyWith(time: time)),
+          onChanged: (time) =>
+              _onChanged(value.copyWith(time: time), instead: const ClockConfig(0, byoyomi: 10)),
         ),
         SliderSetting(
           title: context.l10n.byoyomiInSeconds,
           value: value.byoyomi,
           values: ClockConfig.availableByoyomis,
           contentPadding: contentPadding,
-          onChanged: (byoyomi) => onChanged(value.copyWith(byoyomi: byoyomi)),
+          onChanged: (byoyomi) =>
+              _onChanged(value.copyWith(byoyomi: byoyomi), instead: const ClockConfig(300)),
         ),
-        if (value.hasByoyomi)
-          SliderSetting(
-            title: context.l10n.numberOfPeriods,
-            value: value.totalPeriods,
-            values: ClockConfig.availablePeriods,
-            contentPadding: contentPadding,
-            onChanged: (periods) => onChanged(value.copyWith(periods: periods)),
-          ),
         SliderSetting(
           title: context.l10n.incrementInSeconds,
           value: value.increment,
           values: ClockConfig.availableIncrements,
           contentPadding: contentPadding,
-          onChanged: (increment) => onChanged(value.copyWith(increment: increment)),
+          onChanged: (increment) =>
+              _onChanged(value.copyWith(increment: increment), instead: const ClockConfig(300)),
         ),
       ],
     );

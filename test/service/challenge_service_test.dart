@@ -104,7 +104,7 @@ void main() {
               variant: Variant.standard,
               rated: true,
               timeControl: ChallengeTimeControlType.clock,
-              clock: ClockConfig(600, byoyomi: 30),
+              clock: ClockConfig.defaultSetup,
               sideChoice: SideChoice.random,
               direction: ChallengeDirection.inward,
             ),
@@ -357,7 +357,7 @@ void main() {
         variant: Variant.standard,
         rated: true,
         timeControl: ChallengeTimeControlType.clock,
-        clock: ClockConfig(600, byoyomi: 30),
+        clock: ClockConfig.defaultSetup,
         sideChoice: SideChoice.random,
       );
 
@@ -442,7 +442,7 @@ void main() {
         variant: Variant.standard,
         rated: true,
         timeControl: ChallengeTimeControlType.clock,
-        clock: ClockConfig(600, byoyomi: 30),
+        clock: ClockConfig.defaultSetup,
         sideChoice: SideChoice.random,
       );
 
@@ -471,7 +471,7 @@ void main() {
         variant: Variant.standard,
         rated: true,
         timeControl: ChallengeTimeControlType.clock,
-        clock: ClockConfig(600, byoyomi: 30),
+        clock: ClockConfig.defaultSetup,
         sideChoice: SideChoice.random,
       );
 

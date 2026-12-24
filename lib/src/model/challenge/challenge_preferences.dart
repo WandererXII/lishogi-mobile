@@ -66,7 +66,7 @@ sealed class const ChallengePrefs._() with _$ChallengePrefs implements Serializa
 
   static const defaults = ChallengePrefs(
     timeControl: ChallengeTimeControlType.clock,
-    clock: ClockConfig(600, byoyomi: 30),
+    clock: ClockConfig.defaultSetup,
     days: 3,
     rated: true,
     sideChoice: SideChoice.random,
@@ -100,7 +100,12 @@ sealed class const ChallengePrefs._() with _$ChallengePrefs implements Serializa
 
   factory fromJson(Map<String, dynamic> json) {
     try {
-      return _$ChallengePrefsFromJson(json);
+      final prefs = _$ChallengePrefsFromJson(json);
+      return prefs.copyWith(
+        // The app no longer offers challenges without a time control.
+        timeControl: prefs.timeControl == .unlimited ? .clock : prefs.timeControl,
+        clock: prefs.clock.forSetup(),
+      );
     } catch (_) {
       return ChallengePrefs.defaults;
     }

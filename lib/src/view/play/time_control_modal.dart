@@ -81,7 +81,7 @@ class const TimeControlModal({
                                 onChanged: (value) => setState(() => custom = value),
                               ),
                               FilledButton(
-                                onPressed: custom.isInfinite ? null : () => onSelected(custom),
+                                onPressed: () => onSelected(custom),
                                 child: Text(context.l10n.mobileOkButton),
                               ),
                             ],
@@ -156,19 +156,16 @@ class const _ChoiceChip({
       );
     }
 
-    return Container(
-      decoration: BoxDecoration(
-        color: selected
-            ? ColorScheme.of(context).secondaryContainer
-            : ColorScheme.of(context).surfaceContainerLow,
+    return Material(
+      color: selected
+          ? ColorScheme.of(context).secondaryContainer
+          : ColorScheme.of(context).surfaceContainerLow,
+      shape: RoundedRectangleBorder(
         borderRadius: const BorderRadius.all(Radius.circular(5.0)),
-        border: Border.fromBorderSide(
-          BorderSide(
-            color: selected
-                ? ColorScheme.of(context).secondaryContainer
-                : Theme.of(context).dividerColor,
-            width: 1.0,
-          ),
+        side: BorderSide(
+          color: selected
+              ? ColorScheme.of(context).secondaryContainer
+              : Theme.of(context).dividerColor,
         ),
       ),
       child: InkWell(

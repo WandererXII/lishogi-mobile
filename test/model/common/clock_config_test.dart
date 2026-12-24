@@ -50,7 +50,7 @@ void main() {
     });
 
     test('Display Strings with byoyomi', () {
-      expect(const ClockConfig(600, byoyomi: 30).display, '10|30');
+      expect(ClockConfig.defaultSetup.display, '10|30');
       expect(const ClockConfig(0, byoyomi: 10).display, '0|10');
       expect(const ClockConfig(0, byoyomi: 10, periods: 3).display, '0|10(3x)');
       expect(const ClockConfig(300, increment: 3, byoyomi: 10).display, '5+3|10');
@@ -87,6 +87,22 @@ void main() {
       expect(const ClockConfig(300, increment: 3).allowsRated, isTrue);
       expect(const ClockConfig(300, byoyomi: 10, periods: 2).allowsRated, isFalse);
       expect(const ClockConfig(300, increment: 3, byoyomi: 10).allowsRated, isFalse);
+    });
+
+    test('forSetup always has some time and a single period', () {
+      expect(const ClockConfig.infinite().forSetup(), ClockConfig.defaultSetup);
+      expect(
+        const ClockConfig.infinite().forSetup(fallback: const ClockConfig(300)),
+        const ClockConfig(300),
+      );
+      final onePeriod = const ClockConfig(300, byoyomi: 10, periods: 3).forSetup();
+      expect(onePeriod, const ClockConfig(300, byoyomi: 10));
+      expect(onePeriod.periods, 1);
+      expect(
+        const ClockConfig(0, byoyomi: 30, periods: 0).forSetup(),
+        const ClockConfig(0, byoyomi: 30),
+      );
+      expect(const ClockConfig(180, increment: 2).forSetup(), const ClockConfig(180, increment: 2));
     });
 
     test('Equality and HashCode', () {

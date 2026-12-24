@@ -42,12 +42,10 @@ class _ClockConfigModalState() extends State<ClockConfigModal> {
               ),
               Expanded(
                 child: FilledButton(
-                  onPressed: _clock.isInfinite
-                      ? null
-                      : () {
-                          widget.onSelected(_clock);
-                          Navigator.of(context).pop();
-                        },
+                  onPressed: () {
+                    widget.onSelected(_clock);
+                    Navigator.of(context).pop();
+                  },
                   child: Text(context.l10n.mobileOkButton),
                 ),
               ),

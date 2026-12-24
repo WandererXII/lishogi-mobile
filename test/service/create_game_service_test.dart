@@ -88,7 +88,7 @@ void main() {
           variant: .standard,
           rated: false,
           timeControl: .clock,
-          clock: ClockConfig(600, byoyomi: 30),
+          clock: ClockConfig.defaultSetup,
           sideChoice: .random,
           socketVersion: 0,
         ),
