@@ -14,22 +14,28 @@ import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/board_preview.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform_segmented_control.dart';
+import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:material_ui/material_ui.dart';
 
 sealed class CreateStudyChapterParams() {
   String? get usiLine;
+
+  /// The variant of [usiLine].
+  Variant? get variant;
   Side? get orientation;
 }
 
 class CreateChapterOfExistingStudy(
   final StudyId studyId, {
   @override final String? usiLine,
+  @override final Variant? variant,
   @override final Side? orientation,
 }) extends CreateStudyChapterParams;
 
 class CreateFirstChapterOfNewStudy(
   final CreateStudyPayload studyPayload, {
   @override final String? usiLine,
+  @override final Variant? variant,
   @override final Side? orientation,
 }) extends CreateStudyChapterParams;
 
@@ -57,6 +63,7 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
 
   _ChapterSource _source = _ChapterSource.empty;
   Side orientation = Side.sente;
+  late Variant _variant = widget.params.variant ?? Variant.standard;
   String? errorText;
 
   /// Whether a chapter creation request is in flight.
@@ -109,9 +116,13 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
       case _ChapterSource.empty:
         break;
       case _ChapterSource.sfen:
-        if (tryPositionFromSfen(value) == null) errorText = context.l10n.invalidSfen;
+        if (tryPositionFromSfen(value, rule: _variant.rule) == null) {
+          errorText = context.l10n.invalidSfen;
+        }
       case _ChapterSource.game:
-        if (UsiLine.tryParse(value) == null) errorText = context.l10n.mobileInvalidGame;
+        if (UsiLine.tryParse(value, rule: _variant.rule) == null) {
+          errorText = context.l10n.mobileInvalidGame;
+        }
     }
   }
 
@@ -140,6 +151,14 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                     onChanged: (value) => setState(() => chapterName = value),
                   ),
                 ),
+                if (!_hasExistingLine)
+                  VariantSetting(
+                    variant: _variant,
+                    onChanged: (variant) => setState(() {
+                      _variant = variant;
+                      _validateInput();
+                    }),
+                  ),
                 // [expandedInsets] makes the control fill the available width, so its size does not
                 // depend on which segment is selected
                 if (!_hasExistingLine)
@@ -166,8 +185,11 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                   ),
                 if (_source == _ChapterSource.sfen)
                   SmallBoardPreview(
+                    rule: _variant.rule,
                     orientation: orientation,
-                    sfen: errorText == null ? _textController.text : kEmptySfen,
+                    sfen: errorText == null && _textController.text.isNotEmpty
+                        ? _textController.text
+                        : emptySfen(_variant.rule),
                     description: TextField(
                       maxLines: 5,
                       decoration: InputDecoration(
@@ -239,8 +261,10 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
                 ? () async {
                     await _createChapter(switch (_source) {
                       _ChapterSource.empty => 'startpos',
-                      _ChapterSource.sfen ||
-                      _ChapterSource.game => UsiLine.parse(_textController.text).toString(),
+                      _ChapterSource.sfen || _ChapterSource.game => UsiLine.parse(
+                        _textController.text,
+                        rule: _variant.rule,
+                      ).toString(),
                     });
                   }
                 : null,
@@ -258,7 +282,7 @@ class _CreateStudyChapterBottomSheetState() extends ConsumerState<CreateStudyCha
       usiLine: usiLine,
       name: chapterName,
       orientation: orientation,
-      variant: Variant.standard,
+      variant: _variant,
     );
 
     setState(() => _isSubmitting = true);

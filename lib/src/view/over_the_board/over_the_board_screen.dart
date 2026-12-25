@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/over_the_board/over_the_board_clock.dart';
 import 'package:lichess_mobile/src/model/over_the_board/over_the_board_game_controller.dart';
@@ -31,10 +32,15 @@ class const OverTheBoardScreen({
   /// Optional initial SFEN to start the game from a custom position.
   final String? initialSfen,
 
+  /// The variant of [initialSfen].
+  final Variant? variant,
+
   super.key,
 }) extends StatelessWidget {
-  static Route<void> buildRoute({String? initialSfen}) {
-    return buildScreenRoute(screen: OverTheBoardScreen(initialSfen: initialSfen));
+  static Route<void> buildRoute({Variant? variant, String? initialSfen}) {
+    return buildScreenRoute(
+      screen: OverTheBoardScreen(variant: variant, initialSfen: initialSfen),
+    );
   }
 
   @override
@@ -42,12 +48,13 @@ class const OverTheBoardScreen({
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
       appBar: PlatformAppBar(title: Text(context.l10n.mobileOverTheBoard)),
-      body: _Body(initialSfen: initialSfen),
+      body: _Body(variant: variant, initialSfen: initialSfen),
     );
   }
 }
 
-class const _Body({final String? initialSfen}) extends ConsumerStatefulWidget {
+class const _Body({final Variant? variant, final String? initialSfen})
+    extends ConsumerStatefulWidget {
   @override
   ConsumerState<_Body> createState() => _BodyState();
 }
@@ -65,7 +72,12 @@ class _BodyState() extends ConsumerState<_Body> {
       // If we have an initial SFEN, always show the new game dialog
       if (widget.initialSfen != null) {
         if (!mounted) return;
-        showConfigureGameSheet(context, isDismissible: true, initialSfen: widget.initialSfen);
+        showConfigureGameSheet(
+          context,
+          isDismissible: true,
+          variant: widget.variant,
+          initialSfen: widget.initialSfen,
+        );
         return;
       }
 
@@ -319,7 +331,10 @@ class const _BottomBar({
     final gameState = ref.read(overTheBoardGameControllerProvider);
     final player = context.l10n.sideName(
       gameState.turn,
-      isHandicap: isHandicapSfen(gameState.game.initialSfen),
+      isHandicap: isHandicapSfen(
+        gameState.game.initialSfen,
+        rule: gameState.game.meta.variant.rule,
+      ),
     );
     showAdaptiveDialog<void>(
       context: context,

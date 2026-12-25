@@ -24,8 +24,7 @@ void main() {
 
       expect(result, isA<TvChannels>());
 
-      // The channels of the variants are left out.
-      expect(result.keys, [TvChannel.standard, TvChannel.computer]);
+      expect(result.keys, [TvChannel.standard, TvChannel.minishogi, TvChannel.computer]);
 
       expect(result[TvChannel.standard]?.user.name, 'Shogiisfair');
       expect(result[TvChannel.standard]?.side, Side.sente);

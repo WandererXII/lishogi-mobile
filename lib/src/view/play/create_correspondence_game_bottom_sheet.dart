@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
 import 'package:lichess_mobile/src/service/create_game_service.dart';
@@ -13,6 +12,7 @@ import 'package:lichess_mobile/src/view/play/common_play_widgets.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/expanded_section.dart';
 import 'package:lichess_mobile/src/widgets/non_linear_slider.dart';
+import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const CreateCorrespondenceGameBottomSheet({super.key}) extends ConsumerStatefulWidget {
@@ -32,10 +32,14 @@ class _CreateGameBodyState() extends ConsumerState<CreateCorrespondenceGameBotto
       case AsyncError():
         return const Center(child: Text('Could not load account data.'));
       case AsyncData(value: final account):
-        final userPerf = account?.perfs[Perf.correspondence];
+        final userPerf = account?.perfs[preferences.correspondencePerf];
         return BottomSheetScrollableContainer(
           padding: Styles.bodyPadding,
           children: [
+            VariantSetting(
+              variant: preferences.variant,
+              onChanged: ref.read(gameSetupPreferencesProvider.notifier).setVariant,
+            ),
             Builder(
               builder: (context) {
                 int daysPerTurn = preferences.customDaysPerTurn;

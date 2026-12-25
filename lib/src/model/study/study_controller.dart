@@ -169,7 +169,7 @@ class StudyController(final StudyOptions options)
         evaluationContext: EvaluationContext(
           id: study.chapter.id,
           variant: variant,
-          initialPosition: Variant.standard.initialPosition,
+          initialPosition: variant.initialPosition,
         ),
         pov: orientation,
         isComputerAnalysisAllowed: false,

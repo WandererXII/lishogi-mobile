@@ -17,6 +17,7 @@ import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
+import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const CreateGameWidget({
@@ -43,6 +44,29 @@ class const CreateGameWidget({
         Semantics(
           container: true,
           button: true,
+          label: '${context.l10n.variant}: ${playPrefs.variant.label(context.l10n)}',
+          excludeSemantics: true,
+          child: Column(
+            crossAxisAlignment: .stretch,
+            mainAxisSize: .min,
+            children: [
+              Text(context.l10n.variant, style: labelStyle),
+              _PickerButton(
+                icon: playPrefs.realTimePerf.icon,
+                label: Text(playPrefs.variant.label(context.l10n)),
+                onPressed: () => showVariantPicker(
+                  context,
+                  selected: playPrefs.variant,
+                  onSelected: ref.read(gameSetupPreferencesProvider.notifier).setVariant,
+                ),
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 6.0),
+        Semantics(
+          container: true,
+          button: true,
           label: '${context.l10n.timeControl}: ${playPrefs.clockConfig.display}',
           excludeSemantics: true,
           child: Column(
@@ -51,7 +75,7 @@ class const CreateGameWidget({
             children: [
               Text(context.l10n.timeControl, style: labelStyle),
               _PickerButton(
-                icon: playPrefs.realTimePerf.icon,
+                icon: Icons.timer_outlined,
                 label: Text(
                   playPrefs.clockConfig.display,
                   style: const TextStyle(letterSpacing: 2.0),

@@ -1,6 +1,7 @@
 import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/over_the_board/over_the_board_game_controller.dart';
 
@@ -16,13 +17,46 @@ void main() {
   }
 
   /// Starts a game from [sfen] (or the initial position) and plays [moves] in order.
-  Future<OverTheBoardGameController> playGame(String moves, {String? sfen}) async {
+  Future<OverTheBoardGameController> playGame(
+    String moves, {
+    String? sfen,
+    Variant variant = Variant.standard,
+  }) async {
     final container = await makeContainer();
     final controller = container.read(overTheBoardGameControllerProvider.notifier);
-    controller.startNewGame(const ClockConfig.infinite(), initialSfen: sfen);
+    controller.startNewGame(variant, const ClockConfig.infinite(), initialSfen: sfen);
     play(controller, moves);
     return controller;
   }
+
+  group('Variants', () {
+    Future<OverTheBoardGameState> play(Variant variant, String moves) async =>
+        (await playGame(moves, variant: variant)).state;
+
+    test('start from their own initial position, also in a rematch', () async {
+      for (final variant in Variant.values) {
+        final container = await makeContainer();
+        final controller = container.read(overTheBoardGameControllerProvider.notifier);
+        controller.startNewGame(variant, const ClockConfig.infinite());
+        expect(controller.state.currentPosition.sfen, variant.initialSfen);
+        controller.rematch();
+        expect(controller.state.game.meta.variant, variant);
+        expect(controller.state.currentPosition.rule, variant.rule);
+      }
+    });
+
+    test('a check wins in checkshogi', () async {
+      final state = await play(Variant.checkshogi, '7g7f 3c3d 8h3c+');
+      expect(state.game.finished, isTrue);
+      expect(state.game.winner, Side.sente);
+    });
+
+    test('taking the lion wins in dobutsu', () async {
+      final state = await play(Variant.dobutsu, '2c2b 3a3b 2b2a+');
+      expect(state.game.finished, isTrue);
+      expect(state.game.winner, Side.sente);
+    });
+  });
 
   group('Repetition', () {
     // Four moves after which the initial position is back.

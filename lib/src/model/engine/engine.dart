@@ -10,6 +10,7 @@ import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
 import 'package:lichess_mobile/src/model/engine/engine_transport.dart';
 import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
+import 'package:lichess_mobile/src/model/engine/fairy_format.dart';
 import 'package:logging/logging.dart';
 
 final _logger = Logger('Engine');
@@ -92,7 +93,24 @@ class const SearchRequest({
   /// clears the table it filled for the previous game, whenever this differs from the last
   /// search's. Anything with value equality does: a game id, an analysis context.
   required final Object game,
-});
+}) {
+  /// The position to search, or null if [sfenOverride] cannot be read.
+  Position? get searchedPosition => switch (sfenOverride) {
+    final sfen? => tryPositionFromSfen(sfen, rule: variant.rule),
+    null => moves.fold<Position>(
+      initialPosition,
+      (position, move) => position.playUnchecked(MoveOrDrop.parse(move)!),
+    ),
+  };
+
+  /// [searchMoves], as the engine writes them.
+  Iterable<String>? get fairySearchMoves {
+    final searchMoves = this.searchMoves;
+    if (searchMoves == null || variant == .standard) return searchMoves;
+    final position = searchedPosition;
+    return position == null ? null : searchMoves.map((move) => toFairyMove(position, move));
+  }
+}
 
 /// One `info` line, in the engine's point of view.
 @immutable
@@ -181,6 +199,9 @@ class Engine(
   Object? _lastGame;
   bool _disposed = false;
 
+  /// Whether Fairy-Stockfish was given [kFairyCheckshogiDefinition].
+  bool _isCheckshogiDefined = false;
+
   /// The variant of the last search started, so that a failure can name what the engine was doing.
   Variant? _lastVariant;
 
@@ -223,9 +244,12 @@ class Engine(
     }
 
     // The engine does not check what it is given: too many pieces, for example, crash it, and the app
-    // with it. The moves played from a position that is fine don't have to be checked.
-    if (!request.initialPosition.isSearchable) {
-      _logger.severe('Refusing to search from ${request.initialPosition}');
+    // with it. The moves of standard shogi played from a position that is fine don't have to be checked.
+    final checkedPosition = request.variant == .standard
+        ? request.initialPosition
+        : request.searchedPosition;
+    if (checkedPosition == null || !checkedPosition.isSearchable) {
+      _logger.severe('Refusing to search ${checkedPosition ?? request.sfenOverride}');
       stop();
       search._finish(null);
       return search;
@@ -317,7 +341,9 @@ class Engine(
     final finished = _running;
     _running = null;
     // The engine can also answer `resign` or `win`.
-    final move = parts.length > 1 ? MoveOrDrop.parse(parts[1])?.usi : null;
+    final move = finished != null && parts.length > 1
+        ? MoveOrDrop.parse(fromFairyMove(finished.request.variant.rule, parts[1]))?.usi
+        : null;
     finished?._finish(move);
     // [_swapSearch] is what settles [isSearching]: a search that is immediately followed by
     // another must not look like a pause to whoever is watching.
@@ -327,7 +353,7 @@ class Engine(
   void _onInfo(List<String> parts) {
     final running = _running;
     if (running == null) return;
-    final info = _parseInfo(parts);
+    final info = _parseInfo(parts, running.request.variant.rule);
     if (info != null) running._emit(info);
   }
 
@@ -342,7 +368,7 @@ class Engine(
     _isSearching.value = false;
   }
 
-  UsiInfo? _parseInfo(List<String> parts) {
+  UsiInfo? _parseInfo(List<String> parts, Rule rule) {
     int depth = 0;
     int nodes = 0;
     int multiPv = 1;
@@ -376,7 +402,11 @@ class Engine(
           }
         case 'pv':
           // YaneuraOu ends some lines with a word, such as `win` or `rep_draw`.
-          pv = parts.skip(++i).takeWhile((move) => MoveOrDrop.parse(move) != null).toIList();
+          pv = parts
+              .skip(++i)
+              .map((move) => fromFairyMove(rule, move))
+              .takeWhile((move) => MoveOrDrop.parse(move) != null)
+              .toIList();
           i = parts.length;
       }
     }
@@ -483,7 +513,7 @@ class Engine(
       [
         'go ${_goArguments(next.request.limit)}',
         // The engine reads every word after `searchmoves` as a move, so it comes last.
-        if (next.request.searchMoves case final moves?) ...['searchmoves', ...moves],
+        if (next.request.fairySearchMoves case final moves?) ...['searchmoves', ...moves],
       ].join(' '),
     );
     _isSearching.value = true;
@@ -546,6 +576,11 @@ class Engine(
       _setOption(name, fallback);
     }
 
+    if (!_isCheckshogiDefined && wanted[_variantOption] == Variant.checkshogi.engineName) {
+      _isCheckshogiDefined = true;
+      kFairyCheckshogiDefinition.forEach(_transport.send);
+    }
+
     for (final MapEntry(key: name, :value) in wanted.entries) {
       _setOption(name, value);
     }
@@ -568,12 +603,10 @@ class Engine(
   }
 
   String _positionCommand(SearchRequest request) {
-    if (request.sfenOverride case final sfen?) return 'position sfen $sfen';
-    return [
-      'position sfen',
-      request.initialPosition.sfen,
-      if (request.moves.isNotEmpty) ...['moves', ...request.moves],
-    ].join(' ');
+    if (request.sfenOverride case final sfen?) {
+      return 'position sfen ${toFairySfen(request.variant.rule, sfen)}';
+    }
+    return fairyPositionCommand(request.initialPosition, request.moves);
   }
 
   String _goArguments(SearchLimit limit) => switch (limit) {

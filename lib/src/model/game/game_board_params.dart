@@ -16,20 +16,20 @@ sealed class const GameBoardParams._() with _$GameBoardParams {
     MoveOrDrop? lastMove,
   }) = InteractiveBoardParams;
 
-  const factory empty() = EmptyBoardParams;
+  const factory empty({@Default(Rule.shogi) Rule rule}) = EmptyBoardParams;
 
   static const emptyBoard = EmptyBoardParams();
 
   String get sfen => switch (this) {
     ReadonlyBoardParams(:final position) => position.sfen,
     InteractiveBoardParams(:final position) => position.sfen,
-    EmptyBoardParams() => kEmptySfen,
+    EmptyBoardParams(:final rule) => emptySfen(rule),
   };
 
   Rule get rule => switch (this) {
     ReadonlyBoardParams(:final position) => position.rule,
     InteractiveBoardParams(:final position) => position.rule,
-    EmptyBoardParams() => Rule.shogi,
+    EmptyBoardParams(:final rule) => rule,
   };
 
   PlayerSide get playerSide => switch (this) {

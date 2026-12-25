@@ -12,7 +12,6 @@ import 'package:lichess_mobile/src/view/game/game_export.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
-import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
@@ -20,8 +19,6 @@ import 'package:share_plus/share_plus.dart';
 /// Opens a game screen for the given [LightExportedGame].
 ///
 /// Will open [GameScreen] if the game Id is a [GameFullId], otherwise [AnalysisScreen].
-///
-/// If the game is not read supported, a snackbar is shown.
 void openGameScreen(
   BuildContext context, {
   required LightExportedGame game,
@@ -30,30 +27,26 @@ void openGameScreen(
   MoveOrDrop? loadingLastMove,
   DateTime? lastMoveAt,
 }) {
-  if (game.variant.isReadSupported) {
-    Navigator.of(context).pushHidingTabBar(
-      game.fullId != null
-          ? GameScreen.buildRoute(
-              source: ExistingGameSource(game.fullId!),
-              loadingPosition: (
-                variant: game.variant,
-                sfen: loadingSfen,
-                lastMove: loadingLastMove,
-                orientation: orientation,
-              ),
-              lastMoveAt: lastMoveAt,
-            )
-          : AnalysisScreen.buildRoute(
-              AnalysisOptions.archivedGame(
-                orientation: orientation,
-                gameId: game.id,
-                initialMoveCursor: 0,
-              ),
+  Navigator.of(context).pushHidingTabBar(
+    game.fullId != null
+        ? GameScreen.buildRoute(
+            source: ExistingGameSource(game.fullId!),
+            loadingPosition: (
+              variant: game.variant,
+              sfen: loadingSfen,
+              lastMove: loadingLastMove,
+              orientation: orientation,
             ),
-    );
-  } else {
-    showSnackBar(context, 'This variant is not supported yet.', type: SnackBarType.info);
-  }
+            lastMoveAt: lastMoveAt,
+          )
+        : AnalysisScreen.buildRoute(
+            AnalysisOptions.archivedGame(
+              orientation: orientation,
+              gameId: game.id,
+              initialMoveCursor: 0,
+            ),
+          ),
+  );
 }
 
 /// Makes the game sharing actions of a "Share & export" submenu.

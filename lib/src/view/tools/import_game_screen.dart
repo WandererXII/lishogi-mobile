@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/usi_line.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -26,18 +25,19 @@ class const ImportGameScreen({super.key}) extends StatefulWidget {
   ///
   /// Shows an error if the text is neither.
   static void handleText(BuildContext context, String text) {
-    final line = UsiLine.tryParse(text);
-    if (line == null) {
+    final parsed = UsiLine.tryParseAnyVariant(text);
+    if (parsed == null) {
       showSnackBar(context, context.l10n.mobileInvalidGame, type: SnackBarType.error);
       return;
     }
+    final (variant, line) = parsed;
     Navigator.of(context).pushHidingTabBar(
       AnalysisScreen.buildRoute(
         AnalysisOptions.line(
           id: const StringId('import'),
           orientation: .sente,
           usiLine: line.toString(),
-          variant: Variant.standard,
+          variant: variant,
           isComputerAnalysisAllowed: true,
           initialMoveCursor: line.moves.isEmpty ? null : 1,
         ),
@@ -68,7 +68,7 @@ class _ImportGameScreenState() extends State<ImportGameScreen> {
   void _validate() {
     final text = _controller.text.trim();
     setState(() {
-      _errorText = text.isEmpty || UsiLine.tryParse(text) != null
+      _errorText = text.isEmpty || UsiLine.tryParseAnyVariant(text) != null
           ? null
           : context.l10n.mobileInvalidGame;
     });

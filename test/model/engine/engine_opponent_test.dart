@@ -203,6 +203,28 @@ void main() {
       );
     });
 
+    test('takes a king of dobutsu left in check without asking the engine', () async {
+      final engine = AnsweringEngine([]);
+      fakeEngine = engine;
+      final container = await makeContainer();
+
+      const moves = ['2c2b', '3a3b'];
+      final position = moves.fold(
+        Variant.dobutsu.initialPosition,
+        (position, move) => position.playUnchecked(MoveOrDrop.parse(move)!),
+      );
+      final move = await readOpponent(container).findMove(
+        initialPosition: Variant.dobutsu.initialPosition,
+        moves: const IListConst(moves),
+        position: position,
+        variant: Variant.dobutsu,
+        game: kTestGame,
+      );
+
+      expect(move.usi, startsWith('2b2a'));
+      expect(engine.commands.where((command) => command.startsWith('go')), isEmpty);
+    });
+
     test('an engine that resigns a game that is not over is asked again', () async {
       fakeEngine = AnsweringEngine(['resign', '7g7f']);
       final container = await makeContainer();

@@ -41,6 +41,7 @@ import 'package:lichess_mobile/src/widgets/move_times_chart.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
+import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
@@ -107,7 +108,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
         ? _shareMenuActions(
             archivedGame: value.archivedGame,
             pov: value.pov,
-            isComputerAnalysisAllowed: value.isComputerAnalysisAllowed,
+            canExportPosition: value.isComputerAnalysisAllowed || !value.variant.hasEngine,
           )
         : const <ContextMenuAction>[];
 
@@ -174,7 +175,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
   List<ContextMenuAction> _shareMenuActions({
     required ExportedGame? archivedGame,
     required Side pov,
-    required bool isComputerAnalysisAllowed,
+    required bool canExportPosition,
   }) {
     return [
       // Share the original game from the server: URL, GIF and KIF downloads.
@@ -187,7 +188,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
           finished: archivedGame.finished,
         ),
       // share position as SFEN can be used to quickly analyze a position, so engine must be allowed to access
-      if (isComputerAnalysisAllowed)
+      if (canExportPosition)
         ContextMenuAction(
           label: context.l10n.mobileSharePositionAsSfen,
           onPressed: () {
@@ -196,7 +197,7 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
           },
         ),
       // Shares the main line. Can be used to quickly analyze a position too.
-      if (isComputerAnalysisAllowed)
+      if (canExportPosition)
         ContextMenuAction(
           label: context.l10n.mobileShareMoves,
           onPressed: () {
@@ -348,6 +349,7 @@ class const _Body({
         }
       },
       child: AnalysisLayout(
+        rule: analysisState.variant.rule,
         tabs: tabs,
         tabController: controller,
         pov: pov,
@@ -551,6 +553,14 @@ class const _BottomBar({
         ),
         if (options case Standalone()) ...[
           BottomSheetAction(
+            makeLabel: (context) => Text(context.l10n.variant),
+            onPressed: () => showVariantPicker(
+              context,
+              selected: analysisState.variant,
+              onSelected: ref.read(analysisControllerProvider(options).notifier).changeVariant,
+            ),
+          ),
+          BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.mobileClearMoves),
             onPressed: () => ref
                 .read(analysisControllerProvider(options).notifier)
@@ -618,7 +628,7 @@ class const _BottomBar({
               ),
             ],
         // board editor can be used to quickly analyze a position, so engine must be allowed to access
-        if (analysisState.isComputerAnalysisAllowed) ...[
+        if (analysisState.isComputerAnalysisAllowed || !analysisState.variant.hasEngine) ...[
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.boardEditor),
             onPressed: () => openBoardEditor(
@@ -630,7 +640,11 @@ class const _BottomBar({
           ),
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.continueFromHere),
-            onPressed: () => showContinueFromHereMenu(context, analysisState.currentPosition.sfen),
+            onPressed: () => showContinueFromHereMenu(
+              context,
+              analysisState.variant,
+              analysisState.currentPosition.sfen,
+            ),
           ),
           if (authUser != null)
             BottomSheetAction(
@@ -638,6 +652,7 @@ class const _BottomBar({
               onPressed: () => Navigator.of(context).push(
                 AddToStudyScreen.buildRoute(
                   usiLine: ref.read(analysisControllerProvider(options).notifier).makeExportUsi(),
+                  variant: analysisState.variant,
                   orientation: analysisState.pov,
                 ),
               ),

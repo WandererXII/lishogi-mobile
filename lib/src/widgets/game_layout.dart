@@ -293,6 +293,7 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
         boardHighlights: boardHighlights,
       ),
       EmptyBoardParams() => GameData(
+        rule: params.rule,
         sfen: params.sfen,
         playerSide: PlayerSide.none,
         sideToMove: Side.sente,
@@ -320,7 +321,9 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
             : Orientation.portrait;
         final isTablet = isTabletOrLarger(context);
 
-        final defaultSettings = ref.watchBoardSettings(context).forPlay(context);
+        final rule =
+            widget.boardParams?.rule ?? widget.controllerParams?.controller.rule ?? Rule.shogi;
+        final defaultSettings = ref.watchBoardSettings(context, rule: rule).forPlay(context);
 
         final settings = widget.boardSettingsOverrides != null
             ? widget.boardSettingsOverrides!.merge(defaultSettings)
@@ -340,9 +343,6 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [widget.bottomTable],
         );
-
-        final rule =
-            widget.boardParams?.rule ?? widget.controllerParams?.controller.rule ?? Rule.shogi;
 
         Widget board(BoardLayout layout) => BoardWidget(
           layout: layout,
@@ -411,7 +411,9 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
 
         final isShortScreen = isShortVerticalScreen(context);
         // On a short screen there is no room for the players above and below the hands.
-        final areTablesBesideHands = isShortScreen && !widget.topTableUpsideDown;
+        // Nor next to them, if the hands are about as wide as the board or if there are none.
+        final areTablesBesideHands =
+            isShortScreen && !widget.topTableUpsideDown && BoardLayout.hasCompanionRoom(rule);
         final showMoveList = boardPrefs.moveListDisplay && _hasMoveList && !isShortScreen;
         final barHeight = widget.userActionsBar != null ? BottomBar.heightOf(context) : 0.0;
         final tablesHeight = areTablesBesideHands

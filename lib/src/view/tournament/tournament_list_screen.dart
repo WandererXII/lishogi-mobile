@@ -123,7 +123,7 @@ class const FeaturedTournamentsWidget({
   Widget build(BuildContext context, WidgetRef ref) {
     switch (featured) {
       case AsyncData(:final value):
-        if (value.where((t) => t.isSupportedInApp).isEmpty) {
+        if (value.isEmpty) {
           return const SizedBox.shrink();
         }
         return ListSection(
@@ -132,10 +132,7 @@ class const FeaturedTournamentsWidget({
           onHeaderTap: () {
             Navigator.of(context).push(TournamentListScreen.buildRoute());
           },
-          children: [
-            for (final tournament in value)
-              if (tournament.isSupportedInApp) _TournamentListItem(tournament: tournament),
-          ],
+          children: [for (final tournament in value) _TournamentListItem(tournament: tournament)],
         );
 
       case AsyncError(:final error):
@@ -171,13 +168,13 @@ class _TournamentListBodyState() extends ConsumerState<_TournamentListBody> {
     final List<LightTournament> systemTours = [];
     final List<LightTournament> userTours = [];
 
-    widget.tournaments.where((tournament) => tournament.isSupportedInApp).forEach((tournament) {
+    for (final tournament in widget.tournaments) {
       if (tournament.isSystemTournament) {
         systemTours.add(tournament);
       } else {
         userTours.add(tournament);
       }
-    });
+    }
 
     Comparator<LightTournament> makeComparator<T extends Comparable<T>>(
       T Function(LightTournament) p,

@@ -6,6 +6,7 @@ import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_preferences.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/service/create_game_service.dart';
@@ -21,11 +22,15 @@ import 'package:lichess_mobile/src/widgets/clock_config_setting.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/start_position_setting.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
+import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const CreateChallengeBottomSheet({
   final LightUser? user,
   final String? positionSfen,
+
+  /// The variant of [positionSfen], or null for the last one chosen.
+  final Variant? variant,
 
   /// The navigator where the game is pushed, by default the navigator of the sheet: for a sheet on
   /// the root navigator, the navigator of the screen that presents it, so that the game is pushed
@@ -41,6 +46,9 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
 
   late String? _initialSfen = widget.positionSfen;
 
+  /// The variant of the position the sheet was opened with, until another one is chosen.
+  late Variant? _positionVariant = widget.variant;
+
   @override
   Widget build(BuildContext context) {
     final accountAsync = ref.watch(accountProvider);
@@ -48,7 +56,8 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
     final createGameService = ref.watch(createGameServiceProvider);
 
     final initialSfen = _initialSfen;
-    final isValidPosition = isValidStartPosition(initialSfen);
+    final variant = _positionVariant ?? preferences.variant;
+    final isValidPosition = isValidStartPosition(initialSfen, variant: variant);
     final isRatedAllowed = preferences.isRatedAllowed(fromPosition: initialSfen != null);
 
     switch (accountAsync) {
@@ -66,7 +75,12 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                     ? isValidPosition
                           ? () {
                               final source = UserChallengeSource(
-                                preferences.makeRequest(account, widget.user, initialSfen),
+                                preferences.makeRequest(
+                                  account,
+                                  widget.user,
+                                  variant: variant,
+                                  initialSfen: initialSfen,
+                                ),
                               );
                               // Invalidate any stale provider state from a previous game
                               // with the same source (same opponent + settings), so the
@@ -88,7 +102,12 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                         setState(() {
                           _pendingCorrespondenceChallenge = createGameService
                               .newCorrespondenceChallenge(
-                                preferences.makeRequest(account, widget.user, initialSfen),
+                                preferences.makeRequest(
+                                  account,
+                                  widget.user,
+                                  variant: variant,
+                                  initialSfen: initialSfen,
+                                ),
                               );
                         });
 
@@ -169,6 +188,17 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
             },
           ),
           children: [
+            VariantSetting(
+              variant: variant,
+              onChanged: (value) {
+                if (value == variant) return;
+                setState(() {
+                  _positionVariant = null;
+                  _initialSfen = null;
+                });
+                ref.read(challengePreferencesProvider.notifier).setVariant(value);
+              },
+            ),
             SwitchListTile.adaptive(
               title: Text(context.l10n.correspondence),
               value: timeControl == .correspondence,
@@ -189,6 +219,7 @@ class _CreateChallengeBottomSheetState() extends ConsumerState<CreateChallengeBo
                 onChanged: ref.read(challengePreferencesProvider.notifier).setClock,
               ),
             StartPositionSetting(
+              variant: variant,
               sfen: initialSfen,
               onChanged: (sfen) => setState(() => _initialSfen = sfen),
               orientation: preferences.sideChoice == SideChoice.gote ? Side.gote : Side.sente,

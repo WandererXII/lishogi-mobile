@@ -15,10 +15,9 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
+import 'package:lichess_mobile/src/view/analysis/analysis_actions.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_filters.dart';
-import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
-import 'package:lichess_mobile/src/view/over_the_board/over_the_board_screen.dart';
 import 'package:lichess_mobile/src/view/play/create_challenge_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/user/pick_player_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
@@ -30,6 +29,7 @@ import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
+import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shogiground/shogiground.dart';
@@ -59,7 +59,10 @@ class const BoardEditorScreen({super.key, final BoardEditorControllerParams? par
       body: SafeArea(
         child: BoardTableLayout(
           rule: boardEditorState.variant.rule,
-          minBottomHeight: _PiecePalette.heightFor(MediaQuery.widthOf(context)),
+          minBottomHeight: _PiecePalette.heightFor(
+            MediaQuery.widthOf(context),
+            boardEditorState.variant.rule,
+          ),
           boardBuilder: (layout) => _BoardEditor(layout: layout, params: params),
           bottom: Center(child: _PiecePalette(params: params)),
           side: Center(child: _PiecePalette(params: params)),
@@ -83,7 +86,7 @@ class const _BoardEditor({
     final provider = boardEditorControllerProvider(params);
     final editorState = ref.watch(provider);
     final controller = ref.read(provider.notifier);
-    final settings = ref.watchBoardSettings(context).forPlay(context);
+    final settings = ref.watchBoardSettings(context, rule: layout.rule).forPlay(context);
     final BoardEditorState(:orientation, :hands) = editorState;
     final rule = layout.rule;
 
@@ -92,7 +95,7 @@ class const _BoardEditor({
       child: Stack(
         clipBehavior: Clip.none,
         children: [
-          for (final side in Side.values) ...[
+          for (final side in [if (layout.placement != .none) ...Side.values]) ...[
             Positioned.fromRect(
               rect: side == orientation ? layout.playerHandRect : layout.opponentHandRect,
               child: StaticShogiHand(
@@ -216,9 +219,18 @@ class const _PiecePalette({required final BoardEditorControllerParams? params})
   static double _squareWidthFor(double width, int columns) =>
       math.min(_maxSquareWidth, width / columns);
 
+  /// The pieces that are not made by promoting another one.
+  static List<Role> _chushogiRoles() => [
+    for (final role in allRoles(Rule.chushogi))
+      if (unpromote(Rule.chushogi, role) == null) role,
+  ];
+
   /// The height of the palette in portrait.
-  static double heightFor(double width) =>
-      2 * _squareSize(_squareWidthFor(width - 24.0, _columns)).height + 2 * _padding;
+  static double heightFor(double width, Rule rule) {
+    // The tools and every piece.
+    final rows = rule == Rule.chushogi ? ((allRoles(rule).length + 3) / _columns).ceil() : 2;
+    return rows * _squareSize(_squareWidthFor(width - 24.0, _columns)).height + 2 * _padding;
+  }
 
   @override
   ConsumerState<_PiecePalette> createState() => _PiecePaletteState();
@@ -232,18 +244,34 @@ class _PiecePaletteState() extends ConsumerState<_PiecePalette> {
     final provider = boardEditorControllerProvider(widget.params);
     final editorState = ref.watch(provider);
     final controller = ref.read(provider.notifier);
-    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
     final rule = editorState.variant.rule;
+    final pieceAssets = ref
+        .watch(boardPreferencesProvider.select((p) => p.pieceSetFor(rule)))
+        .assets;
     final side = _side ?? editorState.orientation;
-    final basicRoles = [Role.king, ...handRoles(rule)];
+    final isChushogi = rule == Rule.chushogi;
+    final basicRoles = isChushogi
+        ? _PiecePalette._chushogiRoles()
+        : [Role.king, ...handRoles(rule)];
+    final promotedRoles = isChushogi ? basicRoles : handRoles(rule);
 
     return LayoutBuilder(
       builder: (context, constraints) {
         // Next to the board there is less width, but more height.
         final isWide = constraints.maxWidth >= _PiecePalette._columns * 34.0;
-        final columns = isWide ? _PiecePalette._columns : 6;
+        // The first row has the drag tool and the pieces that are not promoted, so that each
+        // promoted piece is below the one it is made from.
+        final columns = !isWide
+            ? 6
+            : isChushogi
+            ? _PiecePalette._columns
+            : basicRoles.length + 1;
+        // The tiles keep the size of those of standard shogi on boards with fewer pieces.
         final squareSize = _squareSize(
-          _PiecePalette._squareWidthFor(constraints.maxWidth, columns),
+          _PiecePalette._squareWidthFor(
+            constraints.maxWidth,
+            isWide ? _PiecePalette._columns : columns,
+          ),
         );
 
         Widget pieceButton(Role role) {
@@ -276,7 +304,7 @@ class _PiecePaletteState() extends ConsumerState<_PiecePalette> {
           );
         }
 
-        return Container(
+        final palette = Container(
           margin: const EdgeInsets.symmetric(vertical: _PiecePalette._padding),
           clipBehavior: .hardEdge,
           width: columns * squareSize.width,
@@ -319,14 +347,16 @@ class _PiecePaletteState() extends ConsumerState<_PiecePalette> {
                 },
                 child: Icon(Icons.swap_vert, size: 0.7 * squareSize.width),
               ),
-              for (final role in handRoles(rule))
+              for (final role in promotedRoles)
                 if (promote(rule, role) case final promoted?)
                   pieceButton(promoted)
-                else if (isWide)
+                else if (isWide && !isChushogi)
                   SizedBox.fromSize(size: squareSize),
             ],
           ),
         );
+        // The many pieces of chushogi may not fit.
+        return isChushogi ? SingleChildScrollView(child: palette) : palette;
       },
     );
   }
@@ -398,6 +428,14 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
                 ),
               ),
               BottomSheetAction(
+                makeLabel: (context) => Text(context.l10n.variant),
+                onPressed: () => showVariantPicker(
+                  context,
+                  selected: editorState.variant,
+                  onSelected: ref.read(editorController.notifier).setVariant,
+                ),
+              ),
+              BottomSheetAction(
                 makeLabel: (context) => Text(context.l10n.mobileChallengeFromPosition),
                 onPressed: () {
                   final authUser = ref.read(authControllerProvider);
@@ -426,6 +464,7 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
                           builder: (_) => CreateChallengeBottomSheet(
                             user: user,
                             positionSfen: editorState.sfen,
+                            variant: editorState.variant,
                             navigator: Navigator.of(context),
                           ),
                         );
@@ -438,12 +477,14 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
               if (position != null && !position.isEnd())
                 BottomSheetAction(
                   makeLabel: (context) => Text(context.l10n.continueFromHere),
-                  onPressed: () => _showContinueFromHereMenu(context, editorState.sfen),
+                  onPressed: () =>
+                      showContinueFromHereMenu(context, editorState.variant, editorState.sfen),
                 ),
-              BottomSheetAction(
-                makeLabel: (context) => Text(context.l10n.fillXHand(context.l10n.gote)),
-                onPressed: ref.read(editorController.notifier).fillGoteHand,
-              ),
+              if (handRoles(editorState.variant.rule).isNotEmpty)
+                BottomSheetAction(
+                  makeLabel: (context) => Text(context.l10n.fillXHand(context.l10n.gote)),
+                  onPressed: ref.read(editorController.notifier).fillGoteHand,
+                ),
               BottomSheetAction(
                 makeLabel: (context) => Text(context.l10n.clearBoard),
                 onPressed: () {
@@ -488,24 +529,6 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
             constraints: BoxConstraints(minHeight: MediaQuery.heightOf(context) * 0.5),
           ),
           icon: Icons.tune,
-        ),
-      ],
-    );
-  }
-
-  Future<void> _showContinueFromHereMenu(BuildContext context, String sfen) {
-    return showAdaptiveActionSheet(
-      context: context,
-      actions: [
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.playWithTheMachine),
-          onPressed: () =>
-              Navigator.of(context).push(OfflineComputerGameScreen.buildRoute(initialSfen: sfen)),
-        ),
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.mobileOverTheBoard),
-          onPressed: () =>
-              Navigator.of(context).push(OverTheBoardScreen.buildRoute(initialSfen: sfen)),
         ),
       ],
     );

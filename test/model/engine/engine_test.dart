@@ -16,12 +16,14 @@ SearchRequest makeRequest({
   int multiPv = 1,
   int threads = 1,
   Object game = 'test-game',
+  IList<UsiMove>? searchMoves,
 }) => SearchRequest(
-  initialPosition: Variant.standard.initialPosition,
+  initialPosition: variant.initialPosition,
   moves: moves,
   variant: variant,
   limit: SearchLimit.movetime(searchTime),
   sfenOverride: sfenOverride,
+  searchMoves: searchMoves,
   multiPv: multiPv,
   threads: threads,
   options: options,
@@ -85,6 +87,94 @@ void main() {
         'go movetime 1000',
       ]);
       expect(engine.isSearching.value, isTrue);
+    });
+
+    test('speaks the format of the engine in the variants where it is another one', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+
+      final search = await startSearch(
+        engine,
+        transport,
+        makeRequest(
+          variant: Variant.dobutsu,
+          moves: const IListConst(['2c2b', '1a2b']),
+          searchMoves: const IListConst(['P*2c', '3d3c']),
+        ),
+      );
+      expect(transport.commands.sublist(transport.commands.length - 3), [
+        'setoption name USI_Variant value dobutsu',
+        'position sfen gle/1c1/1C1/ELG b - 1 moves 2c2b 1a2b',
+        'go movetime 1000 searchmoves C*2c 3d3c',
+      ]);
+
+      final infos = <UsiInfo>[];
+      search.infos.listen(infos.add);
+      transport.emit('info depth 8 nodes 10 time 1 score cp 5 pv C*2c 2b2c');
+      transport.emit('bestmove C*2c');
+      expect(await search.bestMove, 'P*2c');
+      expect(infos.single.pv, ['P*2c', '2b2c']);
+    });
+
+    test('converts the position of the threat', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+
+      await startSearch(
+        engine,
+        transport,
+        makeRequest(variant: Variant.kyotoshogi, sfenOverride: 'pgkst/5/5/5/TSKGP w - 1'),
+      );
+      expect(transport.commands, contains('position sfen p+nks+l/5/5/5/+LSK+NP w - 1'));
+    });
+
+    test('defines checkshogi once, before it is chosen', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+
+      await startSearch(engine, transport, makeRequest(variant: Variant.checkshogi));
+      final definition = transport.commands.indexOf('load <<EOF');
+      expect(transport.commands.sublist(definition, definition + 5), [
+        'load <<EOF',
+        '[checkshogi:shogi]',
+        'checkCounting = true',
+        'EOF',
+        'setoption name USI_Variant value checkshogi',
+      ]);
+
+      transport.emit('bestmove 7g7f');
+      await pumpEventQueue();
+      await startSearch(engine, transport, makeRequest());
+      transport.emit('bestmove 7g7f');
+      await pumpEventQueue();
+      transport.takeCommands();
+      await startSearch(engine, transport, makeRequest(variant: Variant.checkshogi));
+      expect(transport.commands, contains('setoption name USI_Variant value checkshogi'));
+      expect(transport.commands, isNot(contains('load <<EOF')));
+    });
+
+    test('refuses the positions of a variant that the engine cannot take', () async {
+      final transport = FakeTransport();
+      final engine = Engine(transport);
+      addTearDown(engine.dispose);
+      await pumpEventQueue();
+      transport.takeCommands();
+
+      for (final request in [
+        makeRequest(variant: Variant.chushogi),
+        makeRequest(variant: Variant.annanshogi),
+        // Gote leaves the king in check.
+        makeRequest(variant: Variant.dobutsu, moves: const IListConst(['2c2b', '3a3b'])),
+      ]) {
+        expect(await engine.search(request).bestMove, isNull);
+      }
+      expect(transport.commands, isEmpty);
     });
 
     test('options already at their declared value are not sent again', () async {

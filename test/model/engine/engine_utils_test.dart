@@ -49,6 +49,23 @@ void main() {
       }
     });
 
+    test('counts the pieces of each variant', () {
+      for (final (rule, sfen, isSearchable) in [
+        (Rule.minishogi, 'rbsgk/4p/5/P4/KGSBR b - 1', true),
+        (Rule.minishogi, '4k/5/5/5/K4 b 2R2B2S2G2P 1', true),
+        (Rule.minishogi, '4k/5/5/5/K4 b 3P 1', false),
+        (Rule.kyotoshogi, '4k/5/5/5/K4 b 2P2G2T2S 1', true),
+        // A rook is the other side of a pawn.
+        (Rule.kyotoshogi, '4k/R4/5/5/K4 b PGTSpgts 1', false),
+        (Rule.dobutsu, '1k1/3/3/1K1 b RBPrbp 1', true),
+        (Rule.dobutsu, '1k1/3/+P2/1K1 b Pp 1', false),
+        (Rule.chushogi, initialSfen(Rule.chushogi), false),
+        (Rule.annanshogi, initialSfen(Rule.annanshogi), false),
+      ]) {
+        expect(positionFromSfen(sfen, rule: rule).isSearchable, isSearchable, reason: sfen);
+      }
+    });
+
     test('refuses positions the engine cannot take', () {
       for (final (reason, sfen) in [
         ('no king', '9/4r4/9/9/9/9/9/4R4/9 b G 1'),

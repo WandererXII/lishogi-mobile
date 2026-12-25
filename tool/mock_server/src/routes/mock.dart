@@ -86,6 +86,7 @@ void addMockRoutes(Router router, World world, Network network) {
         daysPerTurn: days,
         rated: request.query['rated'] == 'true',
         color: request.query['color'] ?? 'random',
+        rule: ruleOfVariant(request.query['variant']),
         initialSfen: request.query['sfen'],
       );
       world.addChallenge(challenge);

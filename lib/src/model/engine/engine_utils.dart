@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dartshogi/dartshogi.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/engine/fairy_format.dart';
 
 /// Maximum number of CPU cores available for engine use.
 final maxEngineCores = max(Platform.numberOfProcessors - 1, 1);
@@ -55,8 +56,9 @@ extension EnginePositionExtension on Position {
   ///
   /// It must be one that can be played, though one of the kings may be missing, as in tsume problems,
   /// with no more pieces of each kind than in a real game: the engine crashes on boards it does not
-  /// expect.
+  /// expect. See [isFairyPosition] for the other variants, some of which have no engine.
   bool get isSearchable {
+    if (!isFairyPosition(this)) return false;
     if (validate(strict: true).isError()) return false;
     final counts = _countPieces(this);
     final available = _countPieces(positionFromSfen(initialSfenOf(rule), rule: rule));

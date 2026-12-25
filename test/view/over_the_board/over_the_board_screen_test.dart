@@ -56,6 +56,24 @@ void main() {
   registerFallbackValue(const SideClock(timeLeft: Duration.zero));
 
   group('Playing over the board (offline)', () {
+    for (final (variant, name) in [
+      (Variant.minishogi, 'Minishogi'),
+      (Variant.chushogi, 'Chushogi'),
+      (Variant.annanshogi, 'Annanshogi'),
+      (Variant.kyotoshogi, 'Kyotoshogi'),
+      (Variant.checkshogi, 'Checkshogi'),
+      (Variant.dobutsu, 'Dobutsu'),
+    ]) {
+      testWidgets('starts a game of $name', (tester) async {
+        await initOverTheBoardGame(tester, const ClockConfig(300), variantName: name);
+
+        expect(tester.takeException(), isNull);
+        final board = tester.widget<Shogiboard>(find.byType(Shogiboard));
+        expect(board.controller.game.rule, variant.rule);
+        expect(board.controller.sfen, variant.initialSfen);
+      });
+    }
+
     testWidgets('Checkmate and Rematch', (tester) async {
       await initOverTheBoardGame(
         tester,
@@ -837,6 +855,9 @@ Future<Rect> initOverTheBoardGame(
   WidgetTester tester,
   ClockConfig clockConfig, {
   String? initialSfen,
+
+  /// The name of the variant to choose, if it is not standard shogi.
+  String? variantName,
 }) async {
   final gameStorage = MockOverTheBoardGameStorage();
 
@@ -863,6 +884,13 @@ Future<Rect> initOverTheBoardGame(
 
   // Wait for bottom sheet to show up
   await tester.pumpAndSettle();
+
+  if (variantName != null) {
+    await tester.tap(find.text('Variant'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(variantName).last);
+    await tester.pumpAndSettle();
+  }
 
   // User taps Play to start game now
   await tester.ensureVisible(find.text('Play'));

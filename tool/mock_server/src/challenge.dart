@@ -1,3 +1,5 @@
+import 'package:dartshogi/dartshogi.dart' show Rule;
+
 import 'clock.dart';
 import 'game.dart';
 import 'http.dart';
@@ -18,6 +20,7 @@ class Challenge({
 
   /// The side of the challenger: `sente`, `gote` or `random`.
   var String color = 'random',
+  final Rule rule = Rule.shogi,
   final String? initialSfen,
 }) {
   bool _hasChallenger = false;
@@ -44,7 +47,7 @@ class Challenge({
 
   /// `out` for the challenger, `in` for the one who can accept.
   Json json({String? direction, User? viewer}) {
-    final perf = daysPerTurn != null || clock == null ? 'correspondence' : 'realTime';
+    final perf = perfOf(rule, hasClock: daysPerTurn == null && clock != null);
     Json? user(User? user) => user == null
         ? null
         : compact({...user.light, 'rating': user.ratingIn(perf), 'online': user.isOnline});
@@ -54,7 +57,7 @@ class Challenge({
       'status': status,
       'challenger': user(challenger),
       'destUser': user(destUser),
-      'variant': {'key': 'standard', 'name': 'Standard'},
+      'variant': variantJson(rule),
       'rated': rated,
       'timeControl': switch (clock) {
         final clock? => {
@@ -69,7 +72,7 @@ class Challenge({
         null => {'type': 'unlimited'},
       },
       'color': color,
-      'perf': {'icon': '', 'name': perf == 'realTime' ? 'Real time' : 'Correspondence'},
+      'perf': {'icon': '', 'name': perf == 'correspondence' ? 'Correspondence' : 'Real time'},
       'direction': ?direction,
       'initialSfen': ?initialSfen,
       if (viewer == challenger) 'fullId': ?fullId,
@@ -80,7 +83,7 @@ class Challenge({
   }
 
   Game accept(Ids ids, {required User? by}) {
-    final perf = daysPerTurn != null || clock == null ? 'correspondence' : 'realTime';
+    final perf = perfOf(rule, hasClock: daysPerTurn == null && clock != null);
     final isChallengerSente = switch (color) {
       'sente' => true,
       'gote' => false,
@@ -95,6 +98,7 @@ class Challenge({
       gote: isChallengerSente ? second : first,
       rated: rated && initialSfen == null,
       source: 'friend',
+      rule: rule,
       initialSfen: initialSfen,
       clock: clock,
       daysPerTurn: daysPerTurn,

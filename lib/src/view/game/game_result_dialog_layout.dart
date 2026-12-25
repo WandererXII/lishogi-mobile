@@ -48,7 +48,7 @@ class const GameResultData({
     List<String> facts = const [],
   }) {
     final l10n = context.l10n;
-    final isHandicap = isHandicapSfen(game.initialSfen);
+    final isHandicap = isHandicapSfen(game.initialSfen, rule: game.meta.variant.rule);
     final winner = game.winner;
     final outcome = !game.finished
         ? GameOutcome.aborted

@@ -131,7 +131,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                 : const AsyncValue.data(IListConst<FollowingUser>([]));
 
             final hasFeaturedTournaments = featuredTournaments.maybeWhen(
-              data: (tournaments) => tournaments.any((t) => t.isSupportedInApp),
+              data: (tournaments) => tournaments.isNotEmpty,
               orElse: () => true,
             );
             final hasFollowing = followingAsync.maybeWhen(

@@ -53,10 +53,15 @@ mixin EvaluationMixinState<State extends EvaluationMixinState<State>> {
   ///
   /// Threat mode makes the engine analyze from the opponent's perspective, which
   /// is invalid when the king is in check (including checkmate)
-  /// or if the opponent would be in stalemate if it was their turn.
+  /// or if the opponent would be in stalemate if it was their turn. The game may also be over by a
+  /// rule of the variant.
   bool get canShowThreat => switch (currentPosition) {
     null => false,
-    final position => !position.isCheck() && threatModePosition(position).hasDests(),
+    final position =>
+      !position.isCheck() &&
+          position.isSearchable &&
+          threatModePosition(position).hasDests() &&
+          threatModePosition(position).isSearchable,
   };
 
   State withThreatMode(bool engineInThreatMode);
@@ -297,10 +302,16 @@ mixin EngineEvaluationMixin<T extends EvaluationMixinState<T>> on AnyNotifier<As
     final curState = state.requireValue;
     if (!curState.isEngineAvailable(evaluationPrefs)) return;
 
-    // There is nothing to evaluate once a side is mated.
-    if (!curState.engineInThreatMode && curState.currentPosition?.hasDests() == false) {
-      _evaluator.stop();
-      return;
+    // There is nothing to evaluate once a side is mated, nor in the positions of some variants that the
+    // engine does not take.
+    if (curState.currentPosition case final position?) {
+      final isSearchable = curState.engineInThreatMode
+          ? threatModePosition(position).isSearchable
+          : position.hasDests() && position.isSearchable;
+      if (!isSearchable) {
+        _evaluator.stop();
+        return;
+      }
     }
 
     final searchTime = goDeeper ? kMaxEngineSearchTime : evaluationPrefs.engineSearchTime;

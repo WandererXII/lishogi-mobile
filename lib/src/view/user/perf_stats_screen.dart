@@ -660,7 +660,7 @@ class const _GameListWidget({
               final gameIds = ISet(games.map((g) => g.gameId));
               final list = await ref.read(gameRepositoryProvider).getGamesByIds(gameIds);
               final gameData = list.firstWhereOrNull((g) => g.id == game.gameId);
-              if (context.mounted && gameData != null && gameData.variant.isReadSupported) {
+              if (context.mounted && gameData != null) {
                 Navigator.of(context).pushHidingTabBar(
                   AnalysisScreen.buildRoute(
                     AnalysisOptions.archivedGame(
@@ -670,8 +670,6 @@ class const _GameListWidget({
                     ),
                   ),
                 );
-              } else if (context.mounted && gameData != null) {
-                showSnackBar(context, 'This variant is not supported yet');
               }
             },
             playerTitle: UserFullNameWidget(user: game.opponent, rating: game.opponentRating),

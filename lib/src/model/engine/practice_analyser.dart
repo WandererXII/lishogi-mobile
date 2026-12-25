@@ -10,6 +10,7 @@ import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/model/common/usi.dart';
+import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/engine/work.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
@@ -120,6 +121,11 @@ class PracticeAnalyser({
     if (_isGone) return;
 
     if (_analysing == work && evaluator().currentWork == work) return;
+
+    if (!work.position.isSearchable) {
+      _stopSearch();
+      return;
+    }
 
     _raceTheSearch(work);
 
@@ -254,7 +260,8 @@ class PracticeAnalyser({
   }) {
     // Nothing is going to search this position, and nothing is left to end a wait on it either:
     // the waits that were running have been completed by [dispose] already.
-    if (_isGone) return Future.value(_evals[position]);
+    // Nor does the engine search the positions it does not take, in some variants.
+    if (_isGone || !position.isSearchable) return Future.value(_evals[position]);
 
     final known = _evals[position];
     if (known != null && _satisfies(known, minDepth)) return Future.value(known);

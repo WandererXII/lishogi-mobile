@@ -46,6 +46,7 @@ import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:lichess_mobile/src/widgets/start_position_setting.dart';
+import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
@@ -70,10 +71,15 @@ extension _MoveVerdictDisplay on MoveVerdict {
 class const OfflineComputerGameScreen({
   /// Optional initial SFEN to start the game from a custom position.
   final String? initialSfen,
+
+  /// The variant of [initialSfen].
+  final Variant? variant,
   super.key,
 }) extends ConsumerWidget {
-  static Route<void> buildRoute({String? initialSfen}) {
-    return buildScreenRoute(screen: OfflineComputerGameScreen(initialSfen: initialSfen));
+  static Route<void> buildRoute({Variant? variant, String? initialSfen}) {
+    return buildScreenRoute(
+      screen: OfflineComputerGameScreen(variant: variant, initialSfen: initialSfen),
+    );
   }
 
   @override
@@ -88,12 +94,13 @@ class const OfflineComputerGameScreen({
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
       appBar: PlatformAppBar(title: AppBarTitleText(title)),
-      body: _Body(initialSfen: initialSfen),
+      body: _Body(variant: variant, initialSfen: initialSfen),
     );
   }
 }
 
-class const _Body({final String? initialSfen}) extends ConsumerStatefulWidget {
+class const _Body({final Variant? variant, final String? initialSfen})
+    extends ConsumerStatefulWidget {
   @override
   ConsumerState<_Body> createState() => _BodyState();
 }
@@ -258,8 +265,11 @@ class _BodyState() extends ConsumerState<_Body> {
       initialChildSize: 0.9,
       maxChildSize: 0.9,
       snap: true,
-      builder: (context, scrollController) =>
-          _NewGameSheet(initialSfen: widget.initialSfen, scrollController: scrollController),
+      builder: (context, scrollController) => _NewGameSheet(
+        variant: widget.variant,
+        initialSfen: widget.initialSfen,
+        scrollController: scrollController,
+      ),
     );
   }
 
@@ -276,7 +286,10 @@ class _BodyState() extends ConsumerState<_Body> {
           move: suggestedMove,
           color: suggestionColor,
           sideToMove: gameState.game.playerSide,
-          pieceAssets: ref.read(boardPreferencesProvider).pieceSet.assets,
+          pieceAssets: ref
+              .read(boardPreferencesProvider)
+              .pieceSetFor(gameState.game.meta.variant.rule)
+              .assets,
         ),
     };
 
@@ -717,6 +730,9 @@ class _PracticeCommentCardState() extends ConsumerState<_PracticeCommentCard> {
 
 class const _NewGameSheet({
   required final ScrollController scrollController,
+
+  /// The variant of [initialSfen], or null for the last one played.
+  final Variant? variant,
   final String? initialSfen,
 }) extends ConsumerStatefulWidget {
   @override
@@ -729,21 +745,33 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
   late bool _casual;
   late bool _practiceMode;
   late ClockConfig _clockConfig;
+  late Variant _variant;
   late String? _initialSfen = widget.initialSfen;
 
   @override
   void initState() {
     super.initState();
     final prefs = ref.read(offlineComputerGamePreferencesProvider);
+    _variant = widget.variant ?? prefs.variant;
     _level = prefs.stockfishLevel;
     _casual = prefs.casual;
     _practiceMode = prefs.practiceMode;
     // From another position, by default the user plays the next move.
     _sideChoice = switch (_initialSfen) {
       null => prefs.sideChoice,
-      final sfen => tryPositionFromSfen(sfen)?.turn == Side.gote ? .gote : .sente,
+      final sfen =>
+        tryPositionFromSfen(sfen, rule: _variant.rule)?.turn == Side.gote ? .gote : .sente,
     };
     _clockConfig = prefs.clockConfig;
+  }
+
+  void _setVariant(Variant variant) {
+    if (variant == _variant) return;
+    setState(() {
+      _variant = variant;
+      _initialSfen = null;
+    });
+    ref.read(offlineComputerGamePreferencesProvider.notifier).setVariant(variant);
   }
 
   void _setClockConfig(ClockConfig config) {
@@ -765,6 +793,7 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
     ref
         .read(offlineComputerGameControllerProvider.notifier)
         .startNewGame(
+          variant: _variant,
           stockfishLevel: _level,
           playerSide: side,
           casual: _practiceMode || _casual,
@@ -785,7 +814,9 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
       scrollController: widget.scrollController,
       padding: EdgeInsets.zero,
       footer: FilledButton(
-        onPressed: isValidStartPosition(_initialSfen, againstEngine: true) ? _startGame : null,
+        onPressed: isValidStartPosition(_initialSfen, variant: _variant, againstEngine: true)
+            ? _startGame
+            : null,
         child: Text(context.l10n.play),
       ),
       children: [
@@ -794,9 +825,10 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
             engineSpecProvider(
               EvaluationContext(
                 id: const StringId('new_game'),
-                variant: Variant.standard,
+                variant: _variant,
                 initialPosition:
-                    tryPositionFromSfen(_initialSfen ?? '') ?? Variant.standard.initialPosition,
+                    tryPositionFromSfen(_initialSfen ?? '', rule: _variant.rule) ??
+                    _variant.initialPosition,
                 opponentLevel: _level,
               ),
             ),
@@ -807,6 +839,7 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
             preferences.setStockfishLevel(level);
           },
           children: [
+            VariantSetting(variant: _variant, onChanged: _setVariant, againstEngine: true),
             SettingsListTile(
               settingsLabel: Text(context.l10n.side),
               settingsValue: _sideChoiceLabel(context, _sideChoice),
@@ -832,6 +865,7 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
                   : ClockConfigSetting(value: _clockConfig, onChanged: _setClockConfig),
             ),
             StartPositionSetting(
+              variant: _variant,
               sfen: _initialSfen,
               onChanged: (sfen) => setState(() => _initialSfen = sfen),
               orientation: _sideChoice == .gote ? Side.gote : Side.sente,
@@ -865,7 +899,7 @@ class _NewGameSheetState() extends ConsumerState<_NewGameSheet> {
   }
 
   String _sideChoiceLabel(BuildContext context, SideChoice choice) {
-    final isHandicap = isHandicapSfen(_initialSfen);
+    final isHandicap = isHandicapSfen(_initialSfen, rule: _variant.rule);
     return switch (choice) {
       .sente => context.l10n.sideName(Side.sente, isHandicap: isHandicap),
       .random => context.l10n.randomColor,

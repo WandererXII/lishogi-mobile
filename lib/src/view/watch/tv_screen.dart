@@ -113,7 +113,7 @@ class _TvScreenState() extends ConsumerState<TvScreen> {
                       senteClockKey: _senteClockKey,
                       goteClockKey: _goteClockKey,
                     ),
-                    loading: () => const _TvLoadingBoard(),
+                    loading: () => _TvLoadingBoard(widget.channel?.rule ?? Rule.shogi),
                     error: (err, stackTrace) {
                       debugPrint('SEVERE: [TvScreen] could not load stream; $err\n$stackTrace');
                       return const _TvErrorBoard();
@@ -300,7 +300,7 @@ class const _TvGameBody({
           ),
         );
       },
-      loading: () => const _TvLoadingBoard(),
+      loading: () => _TvLoadingBoard(channel?.rule ?? Rule.shogi),
       error: (err, stackTrace) {
         debugPrint('SEVERE: [TvScreen] could not load stream; $err\n$stackTrace');
         return const _TvErrorBoard();
@@ -309,17 +309,17 @@ class const _TvGameBody({
   }
 }
 
-class const _TvLoadingBoard() extends StatelessWidget {
+class const _TvLoadingBoard(final Rule rule) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    return const Shimmer(
+    return Shimmer(
       child: GameLayout(
-        topTable: LoadingPlayerWidget(),
-        bottomTable: LoadingPlayerWidget(),
+        topTable: const LoadingPlayerWidget(),
+        bottomTable: const LoadingPlayerWidget(),
         orientation: Side.sente,
-        boardParams: GameBoardParams.emptyBoard,
-        moves: [],
-        userActionsBar: BottomBar.empty(),
+        boardParams: GameBoardParams.empty(rule: rule),
+        moves: const [],
+        userActionsBar: const BottomBar.empty(),
       ),
     );
   }

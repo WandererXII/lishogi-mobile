@@ -64,6 +64,15 @@ class _BoardWidgetState() extends State<BoardWidget> {
   ModalRoute<Object?>? _route;
   bool _isTickerEnabled = true;
   TextDirection _textDirection = TextDirection.ltr;
+
+  /// The first step of a piece that can move twice in a turn, while the user chooses the second one.
+  ///
+  /// The board does not know about it, see the documentation of [Shogiboard].
+  NormalMove? _firstStep;
+
+  /// The game data of the controller before the [_firstStep], and the one shown after it.
+  GameData? _beforeFirstStep;
+  GameData? _afterFirstStep;
   Size _screenSize = Size.zero;
   EdgeInsets _screenPadding = EdgeInsets.zero;
 
@@ -71,6 +80,101 @@ class _BoardWidgetState() extends State<BoardWidget> {
   void initState() {
     super.initState();
     GestureBinding.instance.pointerRouter.addGlobalRoute(_claimSideMarginPointer);
+    // Added before the listener of the board, which then sees the first step if it is kept.
+    widget.controller.addListener(_onPositionChange);
+  }
+
+  @override
+  void didUpdateWidget(BoardWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_onPositionChange);
+      _clearFirstStep();
+      widget.controller.addListener(_onPositionChange);
+    }
+  }
+
+  void _clearFirstStep() {
+    _firstStep = null;
+    _beforeFirstStep = null;
+    _afterFirstStep = null;
+  }
+
+  /// Keeps the first step if the controller is updated with the same position, which happens when the
+  /// screen is rebuilt, and cancels it otherwise.
+  void _onPositionChange() {
+    final before = _beforeFirstStep;
+    final game = widget.controller.game;
+    if (before == null || identical(game, _afterFirstStep)) return;
+    if (game.rule == before.rule &&
+        game.sfen == before.sfen &&
+        game.lastMove == before.lastMove &&
+        game.playerSide == before.playerSide) {
+      _beforeFirstStep = game;
+      widget.controller.updatePosition(_afterFirstStep!, animate: false);
+    } else {
+      _clearFirstStep();
+    }
+  }
+
+  /// Calls [BoardWidget.onMove] with the complete moves only: a lion, or a piece with some of its
+  /// power, can move twice in a turn.
+  void _onMove(MoveOrDrop move, {bool? viaDragAndDrop}) {
+    final controller = widget.controller;
+    if (controller.rule != Rule.chushogi || move is! NormalMove) {
+      widget.onMove?.call(move, viaDragAndDrop: viaDragAndDrop);
+      return;
+    }
+
+    final first = _firstStep;
+    if (first != null) {
+      final before = _beforeFirstStep!;
+      final shown = _afterFirstStep!;
+      _clearFirstStep();
+      widget.onMove?.call(
+        move.to == first.to ? first : NormalMove(from: first.from, midStep: first.to, to: move.to),
+        viaDragAndDrop: viaDragAndDrop,
+      );
+      // The move was not played, for example it has to be confirmed: show the position again.
+      WidgetsBinding.instance
+        ..addPostFrameCallback((_) {
+          if (mounted && widget.controller == controller && identical(controller.game, shown)) {
+            controller.updatePosition(before);
+          }
+        })
+        ..ensureVisualUpdate();
+      return;
+    }
+
+    final game = controller.game;
+    // The SFEN has the last captured lion, which is all that is needed of the history.
+    final position = parseSfen(Rule.chushogi, game.sfen).getOrNull();
+    final dests = position is Chushogi
+        ? position.secondLionStepDests(move.from, move.to).squares.toSet()
+        : const <Square>{};
+    if (dests.isEmpty) {
+      widget.onMove?.call(move, viaDragAndDrop: viaDragAndDrop);
+      return;
+    }
+
+    final pieces = readBoardSfen(Rule.chushogi, game.sfen);
+    pieces[move.to] = pieces.remove(move.from)!;
+    final after = GameData(
+      rule: Rule.chushogi,
+      sfen: writeBoardSfen(Rule.chushogi, pieces),
+      playerSide: game.playerSide,
+      sideToMove: game.sideToMove,
+      // A move to the square where the piece is ends the turn after one step.
+      validMoves: {
+        move.to: {...dests, move.to},
+      },
+      lastMove: move,
+    );
+    _firstStep = move;
+    _beforeFirstStep = game;
+    _afterFirstStep = after;
+    controller.updatePosition(after);
+    controller.selectSquare(move.to);
   }
 
   @override
@@ -86,6 +190,8 @@ class _BoardWidgetState() extends State<BoardWidget> {
 
   @override
   void dispose() {
+    // The controller can already be disposed, which removing a listener allows.
+    widget.controller.removeListener(_onPositionChange);
     GestureBinding.instance.pointerRouter.removeGlobalRoute(_claimSideMarginPointer);
     _sideMarginRecognizer.dispose();
     super.dispose();
@@ -186,7 +292,7 @@ class _BoardWidgetState() extends State<BoardWidget> {
                 controller: controller,
                 width: layout.boardWidth,
                 orientation: orientation,
-                onMove: widget.onMove,
+                onMove: widget.onMove == null ? null : _onMove,
                 onTouchedSquare: widget.onTouchedSquare,
                 shapes: widget.shapes,
                 annotations: widget.annotations,
@@ -367,7 +473,10 @@ GameData buildGameData({
           piece.role: dests.squares.toSet(),
     },
     lastMove: lastMove,
-    checks: boardHighlights ? position.checks().squares.toSet() : const {},
+    // Like on lishogi, checks are not highlighted in chushogi and dobutsu.
+    checks: boardHighlights && position.rule != Rule.chushogi && position.rule != Rule.dobutsu
+        ? position.checks().squares.toSet()
+        : const {},
   );
 }
 
@@ -379,9 +488,11 @@ PlayerSide playerSideToMove(Position position) => position.isEnd()
     : PlayerSide.gote;
 
 extension BoardSettingsRef on WidgetRef {
-  /// The settings of the boards, from the preferences of the user and the theme of the [context].
-  ShogiboardSettings watchBoardSettings(BuildContext context) =>
-      watch(boardPreferencesProvider).toBoardSettings(notation: watch(moveNotationProvider));
+  /// The settings of the boards of [rule], from the preferences of the user and the theme of the
+  /// [context].
+  ShogiboardSettings watchBoardSettings(BuildContext context, {Rule rule = Rule.shogi}) =>
+      watch(boardPreferencesProvider)
+          .toBoardSettings(notation: watch(moveNotationProvider), rule: rule);
 }
 
 extension BoardSettingsForPlay on ShogiboardSettings {

@@ -218,7 +218,9 @@ abstract class AnalysisBoardState<
 
   @override
   Widget build(BuildContext context) {
-    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
+    final pieceAssets = ref
+        .watch(boardPreferencesProvider.select((p) => p.pieceSetFor(widget.layout.rule)))
+        .assets;
 
     final currentNode = analysisState.currentNode;
     final annotation = showAnnotations ? makeAnnotation(currentNode.glyphs) : null;
@@ -238,7 +240,7 @@ abstract class AnalysisBoardState<
         : const <Square, Annotation>{};
 
     final settings = ref
-        .watchBoardSettings(context)
+        .watchBoardSettings(context, rule: widget.layout.rule)
         .copyWith(
           borderRadius: widget.boardRadius,
           boxShadow: widget.boardRadius != null ? boardShadows : const <BoxShadow>[],

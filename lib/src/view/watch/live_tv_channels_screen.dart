@@ -62,7 +62,8 @@ class const _Body() extends ConsumerWidget {
                 );
               },
               orientation: game.orientation,
-              sfen: game.sfen ?? kEmptySfen,
+              rule: game.channel.rule,
+              sfen: game.sfen ?? emptySfen(game.channel.rule),
               lastMove: game.lastMove,
               description: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

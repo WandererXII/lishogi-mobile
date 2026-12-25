@@ -65,7 +65,9 @@ class _GameAnalysisBoardState()
     final shapes = ref.watch(
       analysisControllerProvider(widget.options).select((s) => s.requireValue.currentNode.shapes),
     );
-    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
+    final pieceAssets = ref
+        .watch(boardPreferencesProvider.select((p) => p.pieceSetFor(widget.layout.rule)))
+        .assets;
     return shapes.expand((shape) => shape.toBoardShapes(pieceAssets)).toISet();
   }
 }

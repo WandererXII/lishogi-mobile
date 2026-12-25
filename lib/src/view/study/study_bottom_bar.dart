@@ -314,7 +314,8 @@ class const _StudyMenuButton({required final StudyOptions options}) extends Cons
             onPressed: () =>
                 ref.read(studyControllerProvider(options).notifier).toggleEngineThreatMode(),
           ),
-        if (state.isComputerAnalysisAllowed && state.currentPosition != null) ...[
+        if ((state.isComputerAnalysisAllowed || !state.variant.hasEngine) &&
+            state.currentPosition != null) ...[
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.boardEditor),
             onPressed: () =>
@@ -322,7 +323,8 @@ class const _StudyMenuButton({required final StudyOptions options}) extends Cons
           ),
           BottomSheetAction(
             makeLabel: (context) => Text(context.l10n.continueFromHere),
-            onPressed: () => showContinueFromHereMenu(context, state.currentPosition!.sfen),
+            onPressed: () =>
+                showContinueFromHereMenu(context, state.variant, state.currentPosition!.sfen),
           ),
         ],
       ],

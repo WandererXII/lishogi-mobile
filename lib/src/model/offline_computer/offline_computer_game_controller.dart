@@ -213,6 +213,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
   }
 
   void startNewGame({
+    Variant variant = Variant.standard,
     required StockfishLevel stockfishLevel,
     required Side playerSide,
     required bool casual,
@@ -226,6 +227,7 @@ class OfflineComputerGameController() extends Notifier<OfflineComputerGameState>
     // move there waits on an evaluation the player did not ask for.
     final effectiveClockConfig = practiceMode ? const ClockConfig.infinite() : clockConfig;
     state = OfflineComputerGameState.initial(
+      variant: variant,
       stockfishLevel: stockfishLevel,
       playerSide: playerSide,
       casual: casual,
@@ -733,6 +735,7 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
   }) = _OfflineComputerGameState;
 
   factory initial({
+    Variant variant = Variant.standard,
     required StockfishLevel stockfishLevel,
     required Side playerSide,
     bool casual = true,
@@ -741,8 +744,9 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
     ClockConfig clockConfig = const ClockConfig.infinite(),
     Player humanPlayer = const Player(onGame: true),
   }) {
-    const variant = Variant.standard;
-    final position = initialSfen != null ? positionFromSfen(initialSfen) : variant.initialPosition;
+    final position = initialSfen != null
+        ? positionFromSfen(initialSfen, rule: variant.rule)
+        : variant.initialPosition;
 
     final sessionId = StringId('ocg_${_random.nextInt(1 << 32).toRadixString(16).padLeft(8, '0')}');
     return OfflineComputerGameState(
@@ -755,7 +759,7 @@ sealed class const OfflineComputerGameState._() with _$OfflineComputerGameState 
           createdAt: DateTime.now(),
           rated: false,
           variant: variant,
-          perf: Perf.realTime,
+          perf: Perf.of(variant, hasClock: true),
           clock: clockMetaOf(clockConfig),
         ),
         playerSide: playerSide,

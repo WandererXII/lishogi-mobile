@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/offline_computer_game.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 
@@ -49,6 +50,10 @@ class OfflineComputerGamePreferences()
     return save(state.copyWith(practiceMode: practiceMode));
   }
 
+  Future<void> setVariant(Variant variant) {
+    return save(state.copyWith(variant: variant));
+  }
+
   Future<void> setClockConfig(ClockConfig clockConfig) {
     return save(state.copyWith(clockConfig: clockConfig));
   }
@@ -67,6 +72,9 @@ sealed class const OfflineComputerGamePrefs._()
     with _$OfflineComputerGamePrefs
     implements Serializable {
   const factory({
+    @JsonKey(defaultValue: Variant.standard, unknownEnumValue: Variant.standard)
+    @Default(Variant.standard)
+    Variant variant,
     required StockfishLevel stockfishLevel,
     required SideChoice sideChoice,
     @Default(true) bool casual,

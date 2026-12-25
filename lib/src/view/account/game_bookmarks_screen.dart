@@ -135,24 +135,13 @@ class _BodyState() extends ConsumerState<_Body> {
                         SwipeAction(
                           backgroundColor: ColorScheme.of(context).tertiaryContainer,
                           foregroundColor: ColorScheme.of(context).onTertiaryContainer,
-                          onPressed: game.variant.isReadSupported
-                              ? () {
-                                  Navigator.of(context).pushHidingTabBar(
-                                    AnalysisScreen.buildRoute(
-                                      AnalysisOptions.archivedGame(
-                                        orientation: pov,
-                                        gameId: game.id,
-                                      ),
-                                    ),
-                                  );
-                                }
-                              : () {
-                                  showSnackBar(
-                                    context,
-                                    context.l10n.mobileVariantNotSupported,
-                                    type: SnackBarType.info,
-                                  );
-                                },
+                          onPressed: () {
+                            Navigator.of(context).pushHidingTabBar(
+                              AnalysisScreen.buildRoute(
+                                AnalysisOptions.archivedGame(orientation: pov, gameId: game.id),
+                              ),
+                            );
+                          },
                           icon: Icons.biotech,
                           label: context.l10n.analysis,
                         ),

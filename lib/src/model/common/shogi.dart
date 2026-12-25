@@ -38,7 +38,7 @@ class const MoveConverter() implements JsonConverter<MoveOrDrop, String> {
   String toJson(MoveOrDrop object) => object.usi;
 }
 
-/// The variants of lishogi. Only [standard] can be opened or played in the app, for now.
+/// The variants of lishogi.
 enum Variant(final Rule rule) {
   standard(Rule.shogi),
   minishogi(Rule.minishogi),
@@ -58,11 +58,8 @@ enum Variant(final Rule rule) {
     .dobutsu => l10n.dobutsu,
   };
 
-  /// Whether games of this variant can be opened in the app.
-  bool get isReadSupported => this == .standard;
-
-  /// Whether games of this variant can be played in the app.
-  bool get isPlaySupported => this == .standard;
+  /// Whether an engine of the app knows the variant.
+  bool get hasEngine => this != .chushogi && this != .annanshogi;
 
   /// The id by which some forms of the server name the variant.
   int get id => switch (this) {
@@ -90,6 +87,12 @@ final kInitialSfen = initialSfen(Rule.shogi);
 
 /// The SFEN of a board of standard shogi without pieces.
 const kEmptySfen = '9/9/9/9/9/9/9/9/9 b - 1';
+
+/// The SFEN of a board of [rule] without pieces.
+String emptySfen(Rule rule) {
+  final Dimensions(:files, :ranks) = dimensions(rule);
+  return '${List.filled(ranks, files).join('/')} b - 1';
+}
 
 /// Reads a position the app can rely on, for example from the server.
 ///
@@ -127,7 +130,8 @@ extension PositionExtension on Position {
 
   bool get isCheckmate => isCheck() && !hasDests();
 
-  /// Every legal move, with and without promotion when there is the choice.
+  /// Every legal move, with and without promotion when there is the choice, but only the first step of
+  /// the pieces that can move twice in chushogi.
   Iterable<MoveOrDrop> get legalMoves sync* {
     for (final MapEntry(key: from, value: dests) in allMoveDests().entries) {
       for (final to in dests.squares) {
@@ -140,6 +144,10 @@ extension PositionExtension on Position {
     for (final MapEntry(key: piece, value: dests) in allDropDests().entries) {
       for (final to in dests.squares) {
         yield DropMove(role: piece.role, to: to);
+        // In kyotoshogi a piece can be dropped on either side.
+        if (promotableOnDrop(rule, piece)) {
+          yield DropMove(role: promote(rule, piece.role)!, to: to);
+        }
       }
     }
   }

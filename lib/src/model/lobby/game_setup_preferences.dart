@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 
@@ -33,6 +34,10 @@ class GameSetupPreferences()
     return fetch();
   }
 
+  Future<void> setVariant(Variant variant) {
+    return save(state.copyWith(variant: variant));
+  }
+
   Future<void> setClockConfig(ClockConfig clockConfig) {
     return save(state.copyWith(clockConfig: clockConfig));
   }
@@ -53,6 +58,9 @@ class GameSetupPreferences()
 @Freezed(fromJson: true, toJson: true)
 sealed class const GameSetupPrefs._() with _$GameSetupPrefs implements Serializable {
   const factory({
+    @JsonKey(defaultValue: Variant.standard, unknownEnumValue: Variant.standard)
+    @Default(Variant.standard)
+    Variant variant,
     required ClockConfig clockConfig,
     required int customDaysPerTurn,
     required bool customRated,
@@ -66,7 +74,9 @@ sealed class const GameSetupPrefs._() with _$GameSetupPrefs implements Serializa
     customDaysPerTurn: 3,
   );
 
-  Perf get realTimePerf => Perf.realTime;
+  Perf get realTimePerf => Perf.of(variant, hasClock: true);
+
+  Perf get correspondencePerf => Perf.of(variant, hasClock: false);
 
   /// Returns the real time rating range for the custom setup.
   ///
@@ -85,10 +95,10 @@ sealed class const GameSetupPrefs._() with _$GameSetupPrefs implements Serializa
   /// Returns the correspondence rating range for the custom setup.
   ///
   /// Returns null if the rating delta is the default (no custom range).
-  /// Returns null if the user doesn't have a rating on correspondence perf.
+  /// Returns null if the user doesn't have a rating for the correspondence perf.
   (int, int)? correspondenceRatingRange(User user) {
     if (customRatingDelta == kDefaultRatingDelta) return null;
-    final perf = user.perfs[Perf.correspondence];
+    final perf = user.perfs[correspondencePerf];
     if (perf == null) return null;
     if (perf.provisional == true) return null;
     final min = math.max(kMinRating, perf.rating + customRatingDelta.$1);

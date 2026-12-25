@@ -23,7 +23,6 @@ import 'package:lichess_mobile/src/view/game/status_l10n.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/board_thumbnail.dart';
-import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
@@ -195,6 +194,7 @@ class const GameContextMenu({
                         width: constraints.maxWidth * 0.46,
                         handsPlacement: .beside,
                         sfen: game.lastSfen!,
+                        rule: game.variant.rule,
                         orientation: mySide,
                         lastMove: game.lastMove,
                       ),
@@ -277,21 +277,13 @@ class const GameContextMenu({
           children: [
             BottomSheetContextMenuAction(
               icon: Icons.biotech,
-              onPressed: game.variant.isReadSupported
-                  ? () {
-                      Navigator.of(context).push(
-                        AnalysisScreen.buildRoute(
-                          AnalysisOptions.archivedGame(orientation: orientation, gameId: game.id),
-                        ),
-                      );
-                    }
-                  : () {
-                      showSnackBar(
-                        context,
-                        context.l10n.mobileVariantNotSupported,
-                        type: SnackBarType.info,
-                      );
-                    },
+              onPressed: () {
+                Navigator.of(context).push(
+                  AnalysisScreen.buildRoute(
+                    AnalysisOptions.archivedGame(orientation: orientation, gameId: game.id),
+                  ),
+                );
+              },
               child: Text(context.l10n.analysis),
             ),
             if (game.tournamentId != null)

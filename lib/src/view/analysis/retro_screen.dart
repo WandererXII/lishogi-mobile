@@ -131,6 +131,7 @@ class const _RetroScreen(final RetroOptions options) extends ConsumerWidget {
     final state = ref.watch(retroControllerProvider(options)).requireValue;
 
     return AnalysisLayout(
+      rule: state.currentPosition.rule,
       pov: state.pov,
       boardBuilder: (context, layout, borderRadius) =>
           RetroAnalysisBoard(options, layout: layout, boardRadius: borderRadius),
@@ -224,7 +225,7 @@ class _RetroAnalysisBoardState()
         move: mistake,
         color: ShapeColor.red.color.withValues(alpha: 0.4),
         sideToMove: state.currentPosition.turn,
-        pieceAssets: boardPrefs.pieceSet.assets,
+        pieceAssets: boardPrefs.pieceSetFor(state.currentPosition.rule).assets,
       );
     }
     return ISet();

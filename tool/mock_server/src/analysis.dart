@@ -105,7 +105,7 @@ class Analysis(Game game) {
       node = {
         'ply': ply,
         'sfen': makeSfen(position),
-        if (move != null) ...{'id': scalashogiCharPair(move, Rule.shogi), 'usi': move.usi},
+        if (move != null) ...{'id': scalashogiCharPair(move, position.rule), 'usi': move.usi},
         if (position.isCheck()) 'check': true,
         if (isAnalysed) 'eval': {'cp': _evals[i - 1], 'best': ?best},
         if (judgment != null) ...{
@@ -145,13 +145,13 @@ List<MoveOrDrop> legalMoves(Position position) => [
         if (NormalMove(from: from, to: to, promotion: promotion) case final move
             when promotion
                 ? pieceCanPromote(
-                    Rule.shogi,
+                    position.rule,
                     position.board.pieceAt(from)!,
                     from,
                     to,
                     position.board.pieceAt(to),
                   )
-                : !pieceForcePromote(Rule.shogi, position.board.pieceAt(from)!, to))
+                : !pieceForcePromote(position.rule, position.board.pieceAt(from)!, to))
           move,
     ],
   for (final MapEntry(key: piece, value: dests) in position.allDropDests().entries)

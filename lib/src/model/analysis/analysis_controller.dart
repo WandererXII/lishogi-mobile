@@ -331,6 +331,18 @@ class AnalysisController(final AnalysisOptions options)
   UsiPath _liveMovePath(PlayableGame game) =>
       UsiPath.fromNodeList(_root.mainline.take(game.steps.length - 1));
 
+  /// Starts an empty standalone analysis of another variant.
+  void changeVariant(Variant variant) {
+    assert(options is Standalone);
+    if (variant == _variant) return;
+    _savedStandalone = (
+      root: Root(position: variant.initialPosition),
+      path: UsiPath.empty,
+      variant: variant,
+    );
+    ref.invalidateSelf();
+  }
+
   void clearSavedStandaloneAnalysis() {
     _savedStandalone = null;
     ref.invalidateSelf();

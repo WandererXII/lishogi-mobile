@@ -50,7 +50,7 @@ class _LobbyScreenLoadingContentState() extends State<LobbyScreenLoadingContent>
     return SafeArea(
       child: GameLayout(
         orientation: Side.sente,
-        boardParams: GameBoardParams.emptyBoard,
+        boardParams: GameBoardParams.empty(rule: widget.seek.variant?.rule ?? Rule.shogi),
         moves: const [],
         boardOverlay: _BoardOverlayCard(
           child: Column(
@@ -132,7 +132,7 @@ class _UserChallengeLoadingContentState() extends State<UserChallengeLoadingCont
     return SafeArea(
       child: GameLayout(
         orientation: Side.sente,
-        boardParams: GameBoardParams.emptyBoard,
+        boardParams: GameBoardParams.empty(rule: widget.challenge.variant.rule),
         moves: const [],
         boardOverlay: _BoardOverlayCard(
           padding: const EdgeInsets.all(40.0),
@@ -220,7 +220,7 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
           child: SafeArea(
             child: GameLayout(
               orientation: Side.sente,
-              boardParams: GameBoardParams.emptyBoard,
+              boardParams: GameBoardParams.empty(rule: widget.challengeRequest.variant.rule),
               moves: const [],
               boardOverlay: _BoardOverlayCard(
                 padding: const EdgeInsets.all(24.0),
@@ -450,7 +450,7 @@ class const StandaloneGameLoadingContent({
         child: GameLayout(
           orientation: loadingParam?.orientation ?? Side.sente,
           boardParams: loadingPosition == null
-              ? GameBoardParams.emptyBoard
+              ? GameBoardParams.empty(rule: variant.rule)
               : GameBoardParams.readonly(position: loadingPosition, lastMove: lastMove),
           topTable: const LoadingPlayerWidget(),
           bottomTable: const LoadingPlayerWidget(),
@@ -556,7 +556,7 @@ class const ChallengeDeclinedBoard({
           child: SafeArea(
             child: GameLayout(
               orientation: Side.sente,
-              boardParams: GameBoardParams.emptyBoard,
+              boardParams: GameBoardParams.empty(rule: challenge.variant.rule),
               moves: const [],
               boardOverlay: _BoardOverlayCard(
                 child: Column(

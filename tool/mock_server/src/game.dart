@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:dartshogi/dartshogi.dart';
+import 'package:dartshogi/dartshogi.dart' as dartshogi show initialSfen;
 
 import 'analysis.dart';
 import 'clock.dart';
@@ -68,7 +69,39 @@ extension PlyExtension on Position {
 
 const startSfen = 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b - 1';
 
-Position? positionOf(String sfen) => parseSfen(Rule.shogi, sfen).getOrNull();
+Position? positionOf(String sfen, {Rule rule = Rule.shogi}) => parseSfen(rule, sfen).getOrNull();
+
+/// The key of the variant played by [rule], as the server names it.
+String variantKeyOf(Rule rule) => rule == .shogi ? 'standard' : rule.name;
+
+/// The variant whose key is [key], standard shogi if it is unknown.
+Rule ruleOfVariant(String? key) =>
+    Rule.values.firstWhere((rule) => variantKeyOf(rule) == key, orElse: () => .shogi);
+
+/// The variants in the order of their ids, the first of which is 1.
+const _variantIds = <Rule>[
+  .shogi,
+  .minishogi,
+  .chushogi,
+  .annanshogi,
+  .kyotoshogi,
+  .checkshogi,
+  .dobutsu,
+];
+
+Rule ruleOfVariantId(int? id) => _variantIds.elementAtOrNull((id ?? 1) - 1) ?? .shogi;
+
+Json variantJson(Rule rule) {
+  final key = variantKeyOf(rule);
+  return {'key': key, 'name': '${key[0].toUpperCase()}${key.substring(1)}'};
+}
+
+/// The name of the rating of a game.
+String perfOf(Rule rule, {required bool hasClock}) => rule != .shogi
+    ? variantKeyOf(rule)
+    : hasClock
+    ? 'realTime'
+    : 'correspondence';
 
 /// The state and the rules of a game. Knows nothing of sockets.
 class Game({
@@ -77,6 +110,7 @@ class Game({
   required final Player gote,
   final bool rated = false,
   final String source = 'lobby',
+  final Rule rule = Rule.shogi,
   String? initialSfen,
   ClockConfig? clock,
   final int? daysPerTurn,
@@ -84,11 +118,11 @@ class Game({
   DateTime? createdAt,
 }) {
   this {
-    positions.add(positionOf(this.initialSfen)!);
+    positions.add(positionOf(this.initialSfen, rule: rule)!);
     if (clock != null) this.clock = GameClock(clock, position.turn);
   }
 
-  final String initialSfen = initialSfen ?? startSfen;
+  final String initialSfen = initialSfen ?? dartshogi.initialSfen(rule);
   final DateTime createdAt = createdAt ?? DateTime.now();
   DateTime movedAt = createdAt ?? DateTime.now();
   GameClock? clock;
@@ -116,9 +150,10 @@ class Game({
   Side get startSide => positions.first.turn;
   int get playedPlies => moves.length;
   bool get bothMoved => playedPlies > 1;
-  String get perf => daysPerTurn != null || clock == null ? 'correspondence' : 'realTime';
+  String get perf => perfOf(rule, hasClock: daysPerTurn == null && clock != null);
   bool get isHandicap =>
-      initialSfen != startSfen && Handicap.find(rule: .shogi, sfen: initialSfen) != null;
+      initialSfen != dartshogi.initialSfen(rule) &&
+      Handicap.find(rule: rule, sfen: initialSfen) != null;
   bool get isPlayable => status == .started || status == .created;
   bool get isAbortable => isPlayable && playedPlies < 2;
 
@@ -226,8 +261,6 @@ class Game({
 
   // Payloads
 
-  static const _variant = {'key': 'standard', 'name': 'Standard'};
-
   Json? _clockJson(Side? side) {
     final clock = this.clock;
     if (clock == null) return null;
@@ -278,7 +311,7 @@ class Game({
               'title': user.title,
               'patron': user.isPatron,
               'countryCode': user.countryCode,
-              'perfs': {perf: user.perfsJson((_) => 42)[perf]},
+              'perfs': {perf: ?user.perfsJson((_) => 42)[perf]},
             }),
       'ai': player.aiLevel,
       'aiCode': player.isAi ? 'yn' : null,
@@ -308,7 +341,7 @@ class Game({
     return compact({
       'game': compact({
         'id': id,
-        'variant': _variant,
+        'variant': variantJson(rule),
         'perf': perf,
         'rated': rated,
         'initialSfen': initialSfen,
@@ -416,7 +449,7 @@ class Game({
 
     return compact({
       'id': id,
-      'variant': 'standard',
+      'variant': variantKeyOf(rule),
       'perf': perf,
       'tournament': tournamentId,
       'createdAt': createdAt.millisecondsSinceEpoch,
@@ -424,7 +457,7 @@ class Game({
       'status': status.name,
       'source': source,
       'players': {'sente': player(.sente), 'gote': player(.gote)},
-      'initialSfen': initialSfen == startSfen ? null : initialSfen,
+      'initialSfen': initialSfen == dartshogi.initialSfen(rule) ? null : initialSfen,
       'winner': winner?.name,
       'moves': withMoves ? moves.map((move) => move.usi).join(' ') : null,
       'clocks': withClocks && timesLeft.isNotEmpty
@@ -459,7 +492,7 @@ class Game({
       'lastMove': moves.lastOrNull?.usi ?? '',
       'source': source,
       'status': status.json,
-      'variant': _variant,
+      'variant': variantJson(rule),
       'perf': perf,
       'rated': rated,
       'hasMoved': playedPlies > (side == startSide ? 0 : 1),

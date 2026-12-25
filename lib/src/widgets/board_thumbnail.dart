@@ -22,6 +22,9 @@ class const BoardThumbnail({
   /// SFEN string describing the position of the board.
   required final String sfen,
 
+  /// The variant of the position.
+  final Rule rule = Rule.shogi,
+
   /// Where the pieces in hand are, seen from the [orientation]: those of the opponent are above the
   /// board or at its top left, those of the player below it or at its bottom right.
   final HandsPlacement handsPlacement = .aboveAndBelow,
@@ -44,8 +47,16 @@ class const BoardThumbnail({
   super.key,
 }) extends ConsumerStatefulWidget {
   /// The sizes of a thumbnail, without header and footer.
-  static BoardLayout layoutFor(double width, {HandsPlacement handsPlacement = .aboveAndBelow}) =>
-      BoardLayout.fit(maxWidth: width, maxHeight: double.infinity, placement: handsPlacement);
+  static BoardLayout layoutFor(
+    double width, {
+    HandsPlacement handsPlacement = .aboveAndBelow,
+    Rule rule = Rule.shogi,
+  }) => BoardLayout.fit(
+    rule: rule,
+    maxWidth: width,
+    maxHeight: double.infinity,
+    placement: handsPlacement,
+  );
 
   @override
   ConsumerState<BoardThumbnail> createState() => _BoardThumbnailState();
@@ -65,8 +76,13 @@ class _BoardThumbnailState() extends ConsumerState<BoardThumbnail> {
   @override
   Widget build(BuildContext context) {
     final boardPrefs = ref.watch(boardPreferencesProvider);
-    final BoardThumbnail(:sfen, :orientation, :onTap, :header, :footer) = widget;
-    final layout = BoardThumbnail.layoutFor(widget.width, handsPlacement: widget.handsPlacement);
+    final BoardThumbnail(:sfen, :rule, :orientation, :onTap, :header, :footer) = widget;
+    final layout = BoardThumbnail.layoutFor(
+      widget.width,
+      handsPlacement: widget.handsPlacement,
+      rule: rule,
+    );
+    final pieceAssets = boardPrefs.pieceSetFor(rule).assets;
     final BoardLayout(:size, :boardRect) = layout;
 
     final board = SizedBox.fromSize(
@@ -77,6 +93,7 @@ class _BoardThumbnailState() extends ConsumerState<BoardThumbnail> {
             rect: boardRect,
             child: StaticShogiboard(
               width: layout.boardWidth,
+              rule: rule,
               sfen: sfen,
               orientation: orientation,
               lastMove: widget.lastMove,
@@ -84,7 +101,7 @@ class _BoardThumbnailState() extends ConsumerState<BoardThumbnail> {
                 enableCoordinates: false,
                 borderRadius: Styles.boardBorderRadius,
                 boxShadow: boardShadows,
-                pieceAssets: boardPrefs.pieceSet.assets,
+                pieceAssets: pieceAssets,
                 colorScheme: widget.colorScheme ?? boardPrefs.boardTheme.colors,
                 animationDuration: widget.animationDuration,
               ),
@@ -114,13 +131,14 @@ class _BoardThumbnailState() extends ConsumerState<BoardThumbnail> {
                 child: Align(
                   alignment: side == orientation ? .bottomRight : .topLeft,
                   child: StaticShogiHand(
+                    rule: rule,
                     sfen: sfen,
                     side: side,
                     orientation: orientation,
                     squareWidth: layout.handSquareWidth,
                     axis: layout.handAxis,
                     compact: true,
-                    pieceAssets: boardPrefs.pieceSet.assets,
+                    pieceAssets: pieceAssets,
                   ),
                 ),
               ),

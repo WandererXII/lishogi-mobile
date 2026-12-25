@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import 'package:dartshogi/dartshogi.dart' show initialSfen;
+
 import '../challenge.dart';
 import '../clock.dart';
 import '../game.dart';
@@ -20,6 +22,7 @@ void addLobbyRoutes(Router router, World world) {
       final form = request.form;
       final sri = request.param('sri');
       final isRealTime = form['timeMode'] == '1';
+      final rule = ruleOfVariantId(request.formInt('variant'));
       final color = form['color'] ?? 'random';
       final rated = form['mode'] == '1' && color == 'random';
       final me = request.user;
@@ -29,7 +32,7 @@ void addLobbyRoutes(Router router, World world) {
         world.hooks.remove(sri)?.cancel();
         world.hooks[sri] = Timer(
           _pairAfter,
-          () => world.pair(sri, user: me, clock: clock, rated: rated, color: color),
+          () => world.pair(sri, user: me, clock: clock, rated: rated, color: color, rule: rule),
         );
         return Reply.json({
           'ok': true,
@@ -100,7 +103,8 @@ void addLobbyRoutes(Router router, World world) {
       final destUser = world.users[request.param('user').toLowerCase()];
       if (!isOpen && destUser == null) return Reply.notFound;
       final sfen = form['sfen'] ?? '';
-      if (sfen.isNotEmpty && positionOf(sfen) == null) {
+      final rule = ruleOfVariant(form['variant']);
+      if (sfen.isNotEmpty && positionOf(sfen, rule: rule) == null) {
         return const Reply.error(400, 'Invalid SFEN');
       }
       final limit = request.formInt('clock.limit');
@@ -120,6 +124,7 @@ void addLobbyRoutes(Router router, World world) {
         daysPerTurn: request.formInt('days'),
         rated: form['rated'] == 'true',
         color: isOpen ? 'random' : form['color'] ?? 'random',
+        rule: rule,
         initialSfen: sfen.isEmpty ? null : sfen,
       );
       world.addChallenge(challenge);
@@ -168,7 +173,8 @@ void addLobbyRoutes(Router router, World world) {
           daysPerTurn: game.daysPerTurn,
           rated: game.rated,
           color: side.opposite.name,
-          initialSfen: game.initialSfen == startSfen ? null : game.initialSfen,
+          rule: game.rule,
+          initialSfen: game.initialSfen == initialSfen(game.rule) ? null : game.initialSfen,
         ),
       );
       return Reply.ok;

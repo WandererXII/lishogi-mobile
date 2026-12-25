@@ -122,6 +122,9 @@ class const AnalysisLayout({
   /// This is `false` by default.
   final bool smallBoard = false,
 
+  /// The variant of the board.
+  final Rule rule = Rule.shogi,
+
   super.key,
 }) extends ConsumerWidget {
   @override
@@ -165,6 +168,7 @@ class const AnalysisLayout({
 
             final boardPrefs = ref.watch(boardPreferencesProvider);
             final layout = BoardLayout.fit(
+              rule: rule,
               maxWidth:
                   math.max(
                     constraints.maxWidth / kGoldenRatio,
@@ -286,7 +290,14 @@ class const AnalysisLayout({
                         ) +
                         tabViewBottomInset;
                     final scale = smallBoard ? kSmallBoardScale : 1.0;
+                    // Without room next to the hands, the players have their own rows.
+                    final hasRoom = BoardLayout.hasCompanionRoom(rule);
+                    final rowsHeight = hasRoom
+                        ? 0.0
+                        : (boardHeader != null ? kAnalysisBoardHeaderOrFooterHeight : 0.0) +
+                              (boardFooter != null ? kAnalysisBoardHeaderOrFooterHeight : 0.0);
                     final layout = BoardLayout.fit(
+                      rule: rule,
                       maxWidth:
                           scale *
                           (boardConstraints.maxWidth -
@@ -294,22 +305,34 @@ class const AnalysisLayout({
                               gaugeWidth -
                               gaugeMargin),
                       maxHeight:
-                          boardConstraints.maxHeight - boardPadding.vertical - minTabViewHeight,
+                          boardConstraints.maxHeight -
+                          boardPadding.vertical -
+                          minTabViewHeight -
+                          rowsHeight,
                       placement: .aboveAndBelow,
                       hasBorder: ref.watch(boardPreferencesProvider.select((p) => p.showBorder)),
                     );
                     return Column(
                       children: [
+                        if (!hasRoom && boardHeader != null)
+                          SizedBox(
+                            key: ValueKey(pov.opposite),
+                            height: kAnalysisBoardHeaderOrFooterHeight,
+                            width: layout.boardWidth,
+                            child: boardHeader,
+                          ),
                         Padding(
+                          // The board stays in place in the tree when the players come and go.
+                          key: const ValueKey('board'),
                           padding: boardPadding,
                           child: BoardWithCompanions(
                             layout: layout,
                             board: boardBuilder(context, layout, tabletBoardRadius),
                             // The keys preserve the state of the players when the pov changes.
-                            opponentCompanion: boardHeader != null
+                            opponentCompanion: hasRoom && boardHeader != null
                                 ? KeyedSubtree(key: ValueKey(pov.opposite), child: boardHeader!)
                                 : null,
-                            playerCompanion: boardFooter != null
+                            playerCompanion: hasRoom && boardFooter != null
                                 ? KeyedSubtree(key: ValueKey(pov), child: boardFooter!)
                                 : null,
                             gaugeWidth: gaugeWidth,
@@ -322,6 +345,13 @@ class const AnalysisLayout({
                                 : null,
                           ),
                         ),
+                        if (!hasRoom && boardFooter != null)
+                          SizedBox(
+                            key: ValueKey(pov),
+                            height: kAnalysisBoardHeaderOrFooterHeight,
+                            width: layout.boardWidth,
+                            child: boardFooter,
+                          ),
                         const SizedBox(height: kHandGap),
                         Expanded(child: tabView),
                       ],

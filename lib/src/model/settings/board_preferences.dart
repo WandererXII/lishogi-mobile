@@ -1,4 +1,4 @@
-import 'package:dartshogi/dartshogi.dart' show Square;
+import 'package:dartshogi/dartshogi.dart' show Rule, Square;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
@@ -35,6 +35,14 @@ class BoardPreferences() extends Notifier<BoardPrefs> with PreferencesStorage<Bo
 
   Future<void> setPieceSet(StandardPieceSet pieceSet) {
     return save(state.copyWith(pieceSet: pieceSet));
+  }
+
+  Future<void> setChushogiPieceSet(ChushogiPieceSet pieceSet) {
+    return save(state.copyWith(chushogiPieceSet: pieceSet));
+  }
+
+  Future<void> setKyotoshogiPieceSet(KyotoshogiPieceSet pieceSet) {
+    return save(state.copyWith(kyotoshogiPieceSet: pieceSet));
   }
 
   Future<void> setBoardTheme(BoardTheme boardTheme) async {
@@ -116,6 +124,16 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
       unknownEnumValue: StandardPieceSet.ryoko1Kanji,
     )
     required StandardPieceSet pieceSet,
+    @JsonKey(
+      defaultValue: ChushogiPieceSet.ryoko1Kanji,
+      unknownEnumValue: ChushogiPieceSet.ryoko1Kanji,
+    )
+    required ChushogiPieceSet chushogiPieceSet,
+    @JsonKey(
+      defaultValue: KyotoshogiPieceSet.ryoko1Kanji,
+      unknownEnumValue: KyotoshogiPieceSet.ryoko1Kanji,
+    )
+    required KyotoshogiPieceSet kyotoshogiPieceSet,
     @JsonKey(defaultValue: BoardTheme.wood, unknownEnumValue: BoardTheme.wood)
     required BoardTheme boardTheme,
     bool? immersiveModeWhilePlaying,
@@ -145,6 +163,8 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
 
   static const defaults = BoardPrefs(
     pieceSet: StandardPieceSet.ryoko1Kanji,
+    chushogiPieceSet: ChushogiPieceSet.ryoko1Kanji,
+    kyotoshogiPieceSet: KyotoshogiPieceSet.ryoko1Kanji,
     boardTheme: BoardTheme.wood,
     immersiveModeWhilePlaying: false,
     hapticFeedback: true,
@@ -164,10 +184,18 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     showBorder: false,
   );
 
-  /// The settings of the boards, with the coordinates used by the [notation] of the moves.
-  ShogiboardSettings toBoardSettings({MoveNotation notation = .western}) {
+  /// The piece set chosen for the boards of [rule]. Dobutsu has only one.
+  PieceSet pieceSetFor(Rule rule) => switch (rule) {
+    Rule.chushogi => chushogiPieceSet,
+    Rule.kyotoshogi => kyotoshogiPieceSet,
+    Rule.dobutsu => DobutsuPieceSet.dobutsu,
+    Rule.shogi || Rule.minishogi || Rule.annanshogi || Rule.checkshogi => pieceSet,
+  };
+
+  /// The settings of the boards of [rule], with the coordinates used by the [notation] of the moves.
+  ShogiboardSettings toBoardSettings({MoveNotation notation = .western, Rule rule = Rule.shogi}) {
     return ShogiboardSettings(
-      pieceAssets: pieceSet.assets,
+      pieceAssets: pieceSetFor(rule).assets,
       colorScheme: boardTheme.colors,
       enableBorder: showBorder,
       showValidMoves: showLegalMoves,

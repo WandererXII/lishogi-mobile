@@ -96,4 +96,12 @@ void main() {
     expect(pick({'key': 'standard'}).asVariantOrNull(), Variant.standard);
     expect(pick('crazyhouse').asVariantOrNull(), isNull);
   });
+
+  test('legalMoves has the drops of both sides of a piece in kyotoshogi', () {
+    final position = positionFromSfen('2k2/5/5/5/2K2 b T 1', rule: Rule.kyotoshogi);
+    final drops = position.legalMoves.whereType<DropMove>().toList();
+    expect(drops.map((move) => move.role).toSet(), {Role.tokin, Role.lance});
+    expect(drops, hasLength(2 * 23));
+    expect(drops.every(position.isLegal), isTrue);
+  });
 }

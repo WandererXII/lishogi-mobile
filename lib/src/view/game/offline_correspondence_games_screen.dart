@@ -63,6 +63,7 @@ class const OfflineCorrespondenceGamePreview({
       orientation: game.orientation,
       lastMove: game.lastMove,
       sfen: game.lastPosition.sfen,
+      rule: game.variant.rule,
       description: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisAlignment: MainAxisAlignment.spaceAround,

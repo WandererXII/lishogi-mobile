@@ -18,6 +18,7 @@ class SmallBoardPreview extends StatelessWidget {
     required this.orientation,
     required this.sfen,
     required this.description,
+    this.rule = Rule.shogi,
     this.padding,
     this.lastMove,
     this.onTap,
@@ -26,6 +27,7 @@ class SmallBoardPreview extends StatelessWidget {
   const new loading({this.padding})
     : orientation = Side.sente,
       sfen = kEmptySfen,
+      rule = Rule.shogi,
       lastMove = null,
       description = const SizedBox.shrink(),
       onTap = null,
@@ -36,6 +38,9 @@ class SmallBoardPreview extends StatelessWidget {
 
   /// SFEN string describing the position of the board.
   final String sfen;
+
+  /// The variant of the position.
+  final Rule rule;
 
   /// Last move played, used to highlight corresponding squares.
   final MoveOrDrop? lastMove;
@@ -56,6 +61,7 @@ class SmallBoardPreview extends StatelessWidget {
         final BoardLayout(:size, :boardRect) = BoardThumbnail.layoutFor(
           width,
           handsPlacement: .beside,
+          rule: rule,
         );
         return Padding(
           padding:
@@ -80,6 +86,7 @@ class SmallBoardPreview extends StatelessWidget {
                     width: width,
                     handsPlacement: .beside,
                     sfen: sfen,
+                    rule: rule,
                     orientation: orientation,
                     lastMove: lastMove,
                     animationDuration: const Duration(milliseconds: 150),
@@ -148,11 +155,15 @@ class SmallBoardPreview extends StatelessWidget {
 /// Reads a SFEN from the clipboard, validates it, and sets it on [controller].
 ///
 /// Shows a snackbar if the clipboard content is not a valid SFEN.
-Future<void> pasteSfenFromClipboard(BuildContext context, TextEditingController controller) async {
+Future<void> pasteSfenFromClipboard(
+  BuildContext context,
+  TextEditingController controller, {
+  Rule rule = Rule.shogi,
+}) async {
   final data = await Clipboard.getData(Clipboard.kTextPlain);
   final text = data?.text?.trim();
   if (text == null) return;
-  if (tryPositionFromSfen(text, strict: true) != null) {
+  if (tryPositionFromSfen(text, rule: rule, strict: true) != null) {
     controller.text = text;
   } else if (context.mounted) {
     showSnackBar(context, context.l10n.invalidSfen, type: SnackBarType.error);

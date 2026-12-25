@@ -46,7 +46,7 @@ curl 'localhost:9999/mock/games/last'
 | `/mock/games/:id/clock?seconds=5&periods=0&side=sente` | Sets what a player has left, the user without `side`. |
 | `/mock/games/:id/abort`, `/finish?status=impasse27&winner=gote` | Ends the game, with any status. |
 | `/mock/bots?delay=900&idle=true&declines=true` | How the opponents behave: slow, not moving, refusing everything. |
-| `/mock/challenge?from=hayato&clock=300%2B0\|10(1)&color=random&rated=false&sfen=` | A challenge for the user. `days=3` instead of `clock` for one by correspondence. |
+| `/mock/challenge?from=hayato&clock=300%2B0\|10(1)&color=random&rated=false&variant=standard&sfen=` | A challenge for the user. `days=3` instead of `clock` for one by correspondence. |
 | `/mock/challenge/:id/cancel` | The challenger gives up. |
 | `/mock/network?drop=true` | Closes the sockets. |
 | `/mock/network?offline=10` | No answer to anything for 10 seconds. |

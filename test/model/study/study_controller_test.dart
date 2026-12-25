@@ -36,7 +36,9 @@ void main() {
     container.listen(provider, (_, _) {});
     await container.read(provider.future);
     // The chat comes after the chapter.
-    await Future<void>.delayed(const Duration(milliseconds: 100));
+    for (var i = 0; i < 100 && container.read(provider).requireValue.chatState == null; i++) {
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+    }
     final before = container.read(provider).requireValue.chatState;
     expect(before?.messages, hasLength(1));
 

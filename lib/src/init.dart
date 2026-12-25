@@ -113,8 +113,7 @@ Future<void> initializeLocalNotifications(Locale locale) async {
       iOS: DarwinInitializationSettings(
         requestBadgePermission: false,
         notificationCategories: <DarwinNotificationCategory>[
-          ChallengeNotification.darwinPlayableVariantCategory(l10n),
-          ChallengeNotification.darwinUnplayableVariantCategory(l10n),
+          ChallengeNotification.darwinCategory(l10n),
           AnnounceNotification.darwinCategory(l10n),
         ],
       ),

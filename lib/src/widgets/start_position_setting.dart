@@ -10,14 +10,16 @@ import 'package:material_ui/material_ui.dart';
 /// Whether a game can start from [sfen], as chosen with a [StartPositionSetting].
 ///
 /// The engine is more demanding than players: see [EnginePositionExtension.isSearchable].
-bool isValidStartPosition(String? sfen, {bool againstEngine = false}) {
+bool isValidStartPosition(String? sfen, {required Variant variant, bool againstEngine = false}) {
   if (sfen == null) return true;
-  final position = tryPositionFromSfen(sfen, strict: true);
+  final position = tryPositionFromSfen(sfen, rule: variant.rule, strict: true);
   return position != null && !position.isEnd() && (!againstEngine || position.isSearchable);
 }
 
 /// Chooses the position from which a game starts: the usual one, a handicap or any SFEN.
 class const StartPositionSetting({
+  required final Variant variant,
+
   /// The position, or null for the usual one.
   ///
   /// It is an empty text while the user has chosen to give a position, but has not pasted it.
@@ -38,7 +40,15 @@ class const StartPositionSetting({
 class _StartPositionSettingState() extends State<StartPositionSetting> {
   late final _controller = TextEditingController(text: widget.sfen);
 
-  bool get _isCustom => widget.sfen != null && handicapName(widget.sfen!) == null;
+  Rule get _rule => widget.variant.rule;
+
+  bool get _isCustom => widget.sfen != null && handicapName(widget.sfen!, rule: _rule) == null;
+
+  @override
+  void didUpdateWidget(StartPositionSetting oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.variant != widget.variant) _controller.clear();
+  }
 
   @override
   void dispose() {
@@ -47,7 +57,7 @@ class _StartPositionSettingState() extends State<StartPositionSetting> {
   }
 
   Future<void> _paste() async {
-    await pasteSfenFromClipboard(context, _controller);
+    await pasteSfenFromClipboard(context, _controller, rule: _rule);
     if (mounted) widget.onChanged(_controller.text.trim());
   }
 
@@ -58,7 +68,7 @@ class _StartPositionSettingState() extends State<StartPositionSetting> {
       null,
       '',
       for (final handicap in Handicap.values)
-        if (handicap.rule == Variant.standard.rule) handicap.sfen,
+        if (handicap.rule == _rule) handicap.sfen,
     ],
     selectedItem: _isCustom ? '' : widget.sfen,
     labelBuilder: (sfen) => Text(_label(context, sfen)),
@@ -67,7 +77,7 @@ class _StartPositionSettingState() extends State<StartPositionSetting> {
 
   String _label(BuildContext context, String? sfen) => switch (sfen) {
     null => context.l10n.mobileEvenGame,
-    _ => handicapName(sfen) ?? context.l10n.fromPosition,
+    _ => handicapName(sfen, rule: _rule) ?? context.l10n.fromPosition,
   };
 
   @override
@@ -76,7 +86,7 @@ class _StartPositionSettingState() extends State<StartPositionSetting> {
     final isInvalid =
         sfen != null &&
         sfen.isNotEmpty &&
-        !isValidStartPosition(sfen, againstEngine: widget.againstEngine);
+        !isValidStartPosition(sfen, variant: widget.variant, againstEngine: widget.againstEngine);
     return Column(
       mainAxisSize: .min,
       children: [
@@ -91,8 +101,9 @@ class _StartPositionSettingState() extends State<StartPositionSetting> {
           alignment: .topCenter,
           child: _isCustom
               ? SmallBoardPreview(
+                  rule: _rule,
                   orientation: widget.orientation,
-                  sfen: sfen!.isEmpty || isInvalid ? kEmptySfen : sfen,
+                  sfen: sfen!.isEmpty || isInvalid ? emptySfen(_rule) : sfen,
                   description: TextField(
                     maxLines: 5,
                     decoration: InputDecoration(

@@ -40,6 +40,13 @@ class BoardEditorController(final BoardEditorControllerParams? params)
     );
   }
 
+  /// Starts again from the initial position of [variant].
+  void setVariant(Variant variant) {
+    if (variant == state.variant) return;
+    state = state.copyWith(variant: variant, pieceToAddOnEdit: null, editorPointerMode: .drag);
+    loadSfen(variant.initialSfen);
+  }
+
   void updateMode(EditorPointerMode mode, [Piece? pieceToAddOnEdit]) {
     state = state.copyWith(editorPointerMode: mode, pieceToAddOnEdit: pieceToAddOnEdit);
   }

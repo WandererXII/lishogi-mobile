@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:collection/collection.dart';
 import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -9,6 +10,7 @@ import 'package:lichess_mobile/src/model/engine/engine_budget.dart';
 import 'package:lichess_mobile/src/model/engine/engine_failure.dart';
 import 'package:lichess_mobile/src/model/engine/engine_providers.dart';
 import 'package:lichess_mobile/src/model/engine/engine_spec.dart';
+import 'package:lichess_mobile/src/model/engine/engine_utils.dart';
 import 'package:lichess_mobile/src/model/engine/opponent_level.dart';
 import 'package:logging/logging.dart';
 
@@ -92,6 +94,14 @@ class EngineOpponent({
     Object game,
   ) async {
     try {
+      if (position.rule == Rule.dobutsu && !position.isSearchable) {
+        final move = _moveWithoutEngine(position);
+        if (move == null) throw MoveNotFound(position, null);
+        _pending = null;
+        completer.complete(move);
+        return;
+      }
+
       final answer = await _runSearch(
         completer,
         () => _buildRequest(
@@ -195,6 +205,16 @@ class EngineOpponent({
   MoveOrDrop? _legalMove(Position position, UsiMove? answer) {
     final move = answer == null ? null : MoveOrDrop.parse(answer);
     return move != null && position.isLegal(move) ? move : null;
+  }
+
+  /// A move where the engine cannot search but the game goes on: in dobutsu, the player left the king
+  /// in check, or the opponent cannot save its own.
+  MoveOrDrop? _moveWithoutEngine(Position position) {
+    final moves = position.legalMoves;
+    return moves.firstWhereOrNull(
+          (move) => position.playUnchecked(move).kingsOf(position.turn.opposite).isEmpty,
+        ) ??
+        moves.firstOrNull;
   }
 
   /// Abandons the search in progress, if there is one.

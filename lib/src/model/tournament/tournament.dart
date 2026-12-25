@@ -131,8 +131,6 @@ sealed class const LightTournament._() with _$LightTournament {
   factory fromPick(RequiredPick pick) => _lightTournamentFromPick(pick);
 
   bool get isSystemTournament => meta.freq != null;
-
-  bool get isSupportedInApp => meta.variant.isPlaySupported;
 }
 
 LightTournament _lightTournamentFromPick(RequiredPick pick) {

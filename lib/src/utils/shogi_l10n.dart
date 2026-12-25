@@ -32,5 +32,5 @@ extension ShogiLocalizations on AppLocalizations {
 }
 
 /// Whether the players of a game that starts from [initialSfen] are called shitate and uwate.
-bool isHandicapSfen(String? initialSfen) =>
-    initialSfen != null && Handicap.isHandicap(sfen: initialSfen);
+bool isHandicapSfen(String? initialSfen, {Rule rule = Rule.shogi}) =>
+    initialSfen != null && Handicap.isHandicap(rule: rule, sfen: initialSfen);

@@ -17,19 +17,22 @@ void openBoardEditor(BuildContext context, Variant variant, String sfen, Side or
   );
 }
 
-Future<void> showContinueFromHereMenu(BuildContext context, String sfen) {
+Future<void> showContinueFromHereMenu(BuildContext context, Variant variant, String sfen) {
   return showAdaptiveActionSheet(
     context: context,
     actions: [
-      BottomSheetAction(
-        makeLabel: (context) => Text(context.l10n.playWithTheMachine),
-        onPressed: () =>
-            Navigator.of(context).push(OfflineComputerGameScreen.buildRoute(initialSfen: sfen)),
-      ),
+      if (variant.hasEngine)
+        BottomSheetAction(
+          makeLabel: (context) => Text(context.l10n.playWithTheMachine),
+          onPressed: () =>
+              Navigator.of(context)
+                  .push(OfflineComputerGameScreen.buildRoute(variant: variant, initialSfen: sfen)),
+        ),
       BottomSheetAction(
         makeLabel: (context) => Text(context.l10n.mobileOverTheBoard),
         onPressed: () =>
-            Navigator.of(context).push(OverTheBoardScreen.buildRoute(initialSfen: sfen)),
+            Navigator.of(context)
+                .push(OverTheBoardScreen.buildRoute(variant: variant, initialSfen: sfen)),
       ),
     ],
   );

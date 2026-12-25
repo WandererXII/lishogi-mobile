@@ -323,24 +323,6 @@ class const _Body({
     final studyState = ref.watch(studyControllerProvider(options)).requireValue;
     final studyPrefs = ref.watch(studyPreferencesProvider);
     final enginePrefs = ref.watch(engineEvaluationPreferencesProvider);
-    final variant = studyState.variant;
-    if (!variant.isReadSupported) {
-      return DefaultTabController(
-        length: 1,
-        child: AnalysisLayout(
-          pov: Side.sente,
-          boardBuilder: (context, layout, borderRadius) => SizedBox.fromSize(
-            size: layout.size,
-            child: Center(
-              child: Text(context.l10n.mobileUnsupportedVariant(variant.label(context.l10n))),
-            ),
-          ),
-          smallBoard: smallBoard,
-          children: const [SizedBox.shrink()],
-        ),
-      );
-    }
-
     final showEvaluationGauge = studyPrefs.showEvaluationGauge;
     final numEvalLines = enginePrefs.numEvalLines;
 
@@ -366,6 +348,7 @@ class const _Body({
     );
 
     return AnalysisLayout(
+      rule: studyState.variant.rule,
       tabController: tabController,
       pov: pov,
       boardBuilder: (context, layout, borderRadius) =>
@@ -487,7 +470,8 @@ class _StudyAnalysisBoardState()
       (context: analysisState.evaluationContext, path: analysisState.currentPath);
 
   @override
-  String computeSfen(StudyState state) => state.currentPosition?.sfen ?? kEmptySfen;
+  String computeSfen(StudyState state) =>
+      state.currentPosition?.sfen ?? emptySfen(widget.layout.rule);
 
   @override
   ISet<Shape> get extraShapes {
@@ -496,7 +480,9 @@ class _StudyAnalysisBoardState()
         !analysisState.gamebookActive &&
         analysisState.currentNode.children.length > 1;
 
-    final pieceAssets = ref.watch(boardPreferencesProvider.select((p) => p.pieceSet)).assets;
+    final pieceAssets = ref
+        .watch(boardPreferencesProvider.select((p) => p.pieceSetFor(widget.layout.rule)))
+        .assets;
     final chapterShapes = analysisState.currentNode.shapes
         .expand((shape) => shape.toBoardShapes(pieceAssets))
         .toISet();

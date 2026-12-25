@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 
 part 'over_the_board_preferences.freezed.dart';
@@ -31,6 +32,10 @@ class OverTheBoardPreferencesNotifier()
     return fetch();
   }
 
+  Future<void> setVariant(Variant variant) {
+    return save(state.copyWith(variant: variant));
+  }
+
   Future<void> setClockConfig(ClockConfig clockConfig) {
     return save(state.copyWith(clockConfig: clockConfig));
   }
@@ -40,8 +45,12 @@ class OverTheBoardPreferencesNotifier()
 sealed class const OverTheBoardPrefs._() with _$OverTheBoardPrefs implements Serializable {
   static const _defaultClockConfig = ClockConfig(300, byoyomi: 10);
 
-  const factory({@Default(OverTheBoardPrefs._defaultClockConfig) ClockConfig clockConfig}) =
-      _OverTheBoardPrefs;
+  const factory({
+    @JsonKey(defaultValue: Variant.standard, unknownEnumValue: Variant.standard)
+    @Default(Variant.standard)
+    Variant variant,
+    @Default(OverTheBoardPrefs._defaultClockConfig) ClockConfig clockConfig,
+  }) = _OverTheBoardPrefs;
 
   static const defaults = OverTheBoardPrefs(clockConfig: _defaultClockConfig);
 

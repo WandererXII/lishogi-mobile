@@ -337,6 +337,7 @@ class Round(final World world, final Game game) {
       gote: again(game.isHandicap ? game.gote : game.sente),
       rated: game.rated,
       source: game.source,
+      rule: game.rule,
       initialSfen: game.initialSfen,
       clock: game.clock?.config,
       daysPerTurn: game.daysPerTurn,

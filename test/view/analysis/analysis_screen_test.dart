@@ -1523,6 +1523,42 @@ void main() {
     expect(boardHasPiece(tester, Square.parse('7f')!, sentePawn), isFalse);
   });
 
+  testWidgets('The variant can be changed, and a position without an engine can be reused', (
+    tester,
+  ) async {
+    final app = await makeTestProviderScopeApp(
+      tester,
+      home: const ToolsTabScreen(),
+      defaultPreferences: {
+        PrefCategory.engineEvaluation.storageKey: jsonEncode(
+          EngineEvaluationPrefState.defaults.copyWith(isEnabled: false).toJson(),
+        ),
+      },
+    );
+    await tester.pumpWidget(app);
+    await tester.tap(find.text('Analysis board'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Variant'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Chushogi'));
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Shogiboard>(find.byType(Shogiboard)).controller.sfen,
+      Variant.chushogi.initialSfen,
+    );
+
+    await tester.tap(find.byIcon(Icons.menu));
+    await tester.pumpAndSettle();
+    expect(find.text('Board editor'), findsOneWidget);
+    await tester.tap(find.text('Continue from here'));
+    await tester.pumpAndSettle();
+    expect(find.text('Over the board'), findsOneWidget);
+    expect(find.text('Play with the computer'), findsNothing);
+  });
+
   testWidgets('Opening a position from board editor overwrites saved standalone analysis', (
     tester,
   ) async {

@@ -75,10 +75,6 @@ sealed class const Challenge._() with _$Challenge, BaseChallenge implements Base
 
   /// The description of the challenge.
   String description(AppLocalizations l10n) {
-    if (!variant.isPlaySupported) {
-      return l10n.mobileUnsupportedVariant(variant.label(l10n));
-    }
-
     final time = switch (timeControl) {
       ChallengeTimeControlType.clock => clock!.display,
       ChallengeTimeControlType.correspondence => '${l10n.daysPerTurn}: $days',

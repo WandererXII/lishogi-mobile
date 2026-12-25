@@ -49,6 +49,15 @@ class const UsiLine({required final Position position, final List<MoveOrDrop> mo
     return UsiLine(position: start, moves: moves);
   }
 
+  /// Reads a line of any variant: the first one, standard shogi before the others, in which the text
+  /// is a valid position and legal moves.
+  static (Variant, UsiLine)? tryParseAnyVariant(String text) {
+    for (final variant in Variant.values) {
+      if (tryParse(text, rule: variant.rule) case final line?) return (variant, line);
+    }
+    return null;
+  }
+
   @override
   String toString() {
     final sfen = position.sfen;

@@ -50,7 +50,7 @@ sealed class const GameSeek._() with _$GameSeek {
     return GameSeek(
       clock: setup.clockConfig,
       rated: account != null && setup.customRated && setup.clockConfig.allowsRated,
-      variant: Variant.standard,
+      variant: setup.variant,
       ratingRange: account != null ? setup.realTimeRatingRange(account) : null,
     );
   }
@@ -60,7 +60,7 @@ sealed class const GameSeek._() with _$GameSeek {
     return GameSeek(
       days: setup.customDaysPerTurn,
       rated: account != null && setup.customRated,
-      variant: Variant.standard,
+      variant: setup.variant,
       ratingRange: account != null ? setup.correspondenceRatingRange(account) : null,
     );
   }

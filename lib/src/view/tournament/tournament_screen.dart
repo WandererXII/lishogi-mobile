@@ -207,7 +207,11 @@ class const _Body({required final TournamentId id, required final TournamentStat
       else if (state.tournament.isFinished == true)
         _TournamentCompleteWidget(state: state)
       else if (state.tournament.featuredGame != null)
-        _FeaturedGame(state.tournament.featuredGame!, state.isSpectator),
+        _FeaturedGame(
+          state.tournament.featuredGame!,
+          state.tournament.meta.variant.rule,
+          state.isSpectator,
+        ),
     ];
 
     final bottomSheetSpacer = status != null ? const SizedBox(height: 35) : const SizedBox.shrink();
@@ -985,7 +989,7 @@ class const _Arrangements({required final TournamentState state}) extends Consum
   }
 }
 
-class const _FeaturedGame(final FeaturedGame featuredGame, final bool isSpectator)
+class const _FeaturedGame(final FeaturedGame featuredGame, final Rule rule, final bool isSpectator)
     extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -995,6 +999,7 @@ class const _FeaturedGame(final FeaturedGame featuredGame, final bool isSpectato
           width: constraints.maxWidth,
           orientation: featuredGame.orientation,
           sfen: featuredGame.sfen,
+          rule: rule,
           header: _FeaturedGamePlayer(game: featuredGame, side: featuredGame.orientation.opposite),
           footer: _FeaturedGamePlayer(game: featuredGame, side: featuredGame.orientation),
           lastMove: featuredGame.lastMove,

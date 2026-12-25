@@ -232,8 +232,9 @@ class World() {
     required bool rated,
     String color = 'random',
     User? opponent,
+    Rule rule = Rule.shogi,
   }) {
-    final perf = clock == null ? 'correspondence' : 'realTime';
+    final perf = perfOf(rule, hasClock: clock != null);
     final me = Player(ids.next(4), user: user, perf: perf);
     final other = Player(ids.next(4), user: opponent ?? users['hayato'], perf: perf);
     final isSente = switch (color) {
@@ -246,6 +247,7 @@ class World() {
       sente: isSente ? me : other,
       gote: isSente ? other : me,
       rated: rated && user != null,
+      rule: rule,
       clock: clock,
       daysPerTurn: days,
     );

@@ -243,7 +243,7 @@ class const OverTheBoardGameResultDialog({
 class const GameResult({required final BaseGame game, super.key}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final isHandicap = isHandicapSfen(game.initialSfen);
+    final isHandicap = isHandicapSfen(game.initialSfen, rule: game.meta.variant.rule);
     final showWinner = game.winner != null
         ? ' • ${context.l10n.xIsVictorious(context.l10n.sideName(game.winner!, isHandicap: isHandicap))}'
         : '';

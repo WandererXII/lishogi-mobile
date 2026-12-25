@@ -74,9 +74,7 @@ class _ChallengesBodyState() extends ConsumerState<CorrespondenceChallengesScree
   Widget build(BuildContext context) {
     final challengesAsync = ref.watch(correspondenceSeeksProvider);
     final authUser = ref.watch(authControllerProvider);
-    final supportedSeeks = challengesAsync.value
-        ?.where((seek) => seek.variant.isPlaySupported)
-        .toList();
+    final seeks = challengesAsync.value;
 
     return PlatformScaffold(
       appBar: PlatformAppBar(title: Text(context.l10n.correspondence)),
@@ -104,16 +102,16 @@ class _ChallengesBodyState() extends ConsumerState<CorrespondenceChallengesScree
       body: HapticRefreshIndicator(
         key: _refreshKey,
         onRefresh: () => ref.read(correspondenceSeeksProvider.notifier).reload(),
-        child: supportedSeeks != null
+        child: seeks != null
             ? SwipeActionsScope(
                 child: ListView.separated(
-                  itemCount: supportedSeeks.length,
+                  itemCount: seeks.length,
                   separatorBuilder: (context, index) =>
                       Theme.of(context).platform == TargetPlatform.iOS
                       ? const PlatformDivider(height: 1, cupertinoHasLeading: true)
                       : const SizedBox.shrink(),
                   itemBuilder: (context, index) {
-                    final seek = supportedSeeks[index];
+                    final seek = seeks[index];
                     final isMySeek = UserId.fromUserName(seek.username) == authUser?.user.id;
 
                     return CorrespondenceChallengeListItem(

@@ -2,6 +2,7 @@ import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/study/study_filter.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -16,11 +17,18 @@ import 'package:lichess_mobile/src/widgets/bottom_search_bar.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
 
-class const AddToStudyScreen({required final String usiLine, final Side? orientation})
-    extends ConsumerStatefulWidget {
-  static Route<dynamic> buildRoute({required String usiLine, Side? orientation}) {
+class const AddToStudyScreen({
+  required final String usiLine,
+  required final Variant variant,
+  final Side? orientation,
+}) extends ConsumerStatefulWidget {
+  static Route<dynamic> buildRoute({
+    required String usiLine,
+    required Variant variant,
+    Side? orientation,
+  }) {
     return buildScreenRoute(
-      screen: AddToStudyScreen(usiLine: usiLine, orientation: orientation),
+      screen: AddToStudyScreen(usiLine: usiLine, variant: variant, orientation: orientation),
     );
   }
 
@@ -39,6 +47,7 @@ class _AddToStudyScreenState() extends ConsumerState<AddToStudyScreen> {
       builder: (context) => CreateStudyBottomSheet(
         user: authUser,
         usiLine: widget.usiLine,
+        variant: widget.variant,
         orientation: widget.orientation,
         onStudyCreated: (context, studyId) {
           Navigator.of(context).pop();
@@ -68,6 +77,7 @@ class _AddToStudyScreenState() extends ConsumerState<AddToStudyScreen> {
               params: CreateChapterOfExistingStudy(
                 study.id,
                 usiLine: widget.usiLine,
+                variant: widget.variant,
                 orientation: widget.orientation,
               ),
               initialChapterName: context.l10n.studyNewChapter,

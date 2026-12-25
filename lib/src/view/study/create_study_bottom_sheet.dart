@@ -1,6 +1,7 @@
 import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/study/study.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -14,6 +15,7 @@ class const CreateStudyBottomSheet({
   required final LightUser user,
   final void Function(BuildContext, StudyId)? onStudyCreated,
   final String? usiLine,
+  final Variant? variant,
   final Side? orientation,
 }) extends ConsumerStatefulWidget {
   @override
@@ -170,6 +172,7 @@ class _CreateStudyBottomSheetState() extends ConsumerState<CreateStudyBottomShee
                   params: CreateFirstChapterOfNewStudy(
                     payload,
                     usiLine: widget.usiLine,
+                    variant: widget.variant,
                     orientation: widget.orientation,
                   ),
                   initialChapterName: context.l10n.studyChapterX('1'),

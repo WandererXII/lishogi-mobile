@@ -117,6 +117,7 @@ class const OngoingGameCarouselItem({required final OngoingGame game}) extends S
       child: _BoardCarouselItem(
         isRealTimeGame: game.isRealTime,
         sfen: game.sfen,
+        rule: game.variant.rule,
         orientation: game.orientation,
         lastMove: game.lastMove,
         description: Align(
@@ -161,6 +162,7 @@ class const _CarouselItemLayout._({
 
   /// The width of the board with the hands on its sides.
   required final double thumbnailWidth,
+  required final double boardHeight,
   required final double height,
 }) {
   factory of(BuildContext context) {
@@ -173,6 +175,7 @@ class const _CarouselItemLayout._({
     return _CarouselItemLayout._(
       width: width,
       thumbnailWidth: thumbnailWidth,
+      boardHeight: board.size.height,
       height:
           _kCarouselItemPadding +
           board.size.height +
@@ -193,6 +196,7 @@ class const _BoardCarouselItem({
 
   /// SFEN string describing the position of the board.
   required final String sfen,
+  required final Rule rule,
   required final Widget description,
 
   /// Last move played, used to highlight corresponding squares.
@@ -231,13 +235,21 @@ class const _BoardCarouselItem({
             child: Column(
               children: [
                 const SizedBox(height: _kCarouselItemPadding),
-                BoardThumbnail(
-                  width: layout.thumbnailWidth,
-                  handsPlacement: .beside,
-                  sfen: sfen,
-                  orientation: orientation,
-                  lastMove: lastMove,
-                  colorScheme: isRealTimeGame ? realTimeColors(context) : null,
+                // Boards that are higher than the standard one are scaled down to its height.
+                SizedBox(
+                  height: layout.boardHeight,
+                  child: FittedBox(
+                    fit: .scaleDown,
+                    child: BoardThumbnail(
+                      rule: rule,
+                      width: layout.thumbnailWidth,
+                      handsPlacement: .beside,
+                      sfen: sfen,
+                      orientation: orientation,
+                      lastMove: lastMove,
+                      colorScheme: isRealTimeGame ? realTimeColors(context) : null,
+                    ),
+                  ),
                 ),
                 Expanded(child: description),
               ],

@@ -40,10 +40,7 @@ IList<OngoingGame> ongoingGamesFromServerJson(Map<String, dynamic> json) {
   if (list is! List<dynamic>) {
     throw Exception('Could not read json object as {nowPlaying: []}');
   }
-  return list
-      .map((e) => OngoingGame.fromServerJson(e as Map<String, dynamic>))
-      .where((e) => e.variant.isPlaySupported)
-      .toIList();
+  return list.map((e) => OngoingGame.fromServerJson(e as Map<String, dynamic>)).toIList();
 }
 
 OngoingGame _ongoingGameFromPick(RequiredPick pick) {

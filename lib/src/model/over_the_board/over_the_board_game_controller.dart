@@ -30,10 +30,11 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
   LocalGameClock get _clock => ref.read(overTheBoardClockProvider.notifier);
 
   @override
-  OverTheBoardGameState build() => OverTheBoardGameState.initial(const ClockConfig.infinite());
+  OverTheBoardGameState build() =>
+      OverTheBoardGameState.initial(.standard, const ClockConfig.infinite());
 
-  void startNewGame(ClockConfig clockConfig, {String? initialSfen}) {
-    state = OverTheBoardGameState.initial(clockConfig, initialSfen: initialSfen);
+  void startNewGame(Variant variant, ClockConfig clockConfig, {String? initialSfen}) {
+    state = OverTheBoardGameState.initial(variant, clockConfig, initialSfen: initialSfen);
   }
 
   void loadOngoingGame(OverTheBoardGame game) {
@@ -42,6 +43,7 @@ class OverTheBoardGameController() extends Notifier<OverTheBoardGameState> {
 
   void rematch() {
     state = OverTheBoardGameState.initial(
+      state.game.meta.variant,
       state.game.clockConfig,
       initialSfen: state.game.initialSfen,
     );
@@ -120,9 +122,10 @@ sealed class const OverTheBoardGameState._() with _$OverTheBoardGameState {
   const factory({required OverTheBoardGame game, @Default(0) int stepCursor}) =
       _OverTheBoardGameState;
 
-  factory initial(ClockConfig clockConfig, {String? initialSfen}) {
-    const variant = Variant.standard;
-    final position = initialSfen != null ? positionFromSfen(initialSfen) : variant.initialPosition;
+  factory initial(Variant variant, ClockConfig clockConfig, {String? initialSfen}) {
+    final position = initialSfen != null
+        ? positionFromSfen(initialSfen, rule: variant.rule)
+        : variant.initialPosition;
     final sessionId = StringId('otb_${_random.nextInt(1 << 32).toRadixString(16).padLeft(8, '0')}');
     return OverTheBoardGameState(
       game: OverTheBoardGame(
@@ -134,7 +137,7 @@ sealed class const OverTheBoardGameState._() with _$OverTheBoardGameState {
           createdAt: DateTime.now(),
           rated: false,
           variant: variant,
-          perf: Perf.realTime,
+          perf: Perf.of(variant, hasClock: true),
           clock: clockMetaOf(clockConfig),
         ),
       ),

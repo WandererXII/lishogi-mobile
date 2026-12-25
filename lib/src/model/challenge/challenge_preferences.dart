@@ -33,6 +33,10 @@ class ChallengePreferences()
     return fetch();
   }
 
+  Future<void> setVariant(Variant variant) {
+    return save(state.copyWith(variant: variant));
+  }
+
   Future<void> setTimeControl(ChallengeTimeControlType timeControl) {
     return save(state.copyWith(timeControl: timeControl));
   }
@@ -57,6 +61,9 @@ class ChallengePreferences()
 @Freezed(fromJson: true, toJson: true)
 sealed class const ChallengePrefs._() with _$ChallengePrefs implements Serializable {
   const factory({
+    @JsonKey(defaultValue: Variant.standard, unknownEnumValue: Variant.standard)
+    @Default(Variant.standard)
+    Variant variant,
     required ChallengeTimeControlType timeControl,
     required ClockConfig clock,
     required int days,
@@ -84,10 +91,18 @@ sealed class const ChallengePrefs._() with _$ChallengePrefs implements Serializa
         .clock => clock.allowsRated,
       };
 
-  ChallengeRequest makeRequest(User? challengingUser, LightUser? destUser, [String? initialSfen]) {
+  /// The request of a challenge with these settings.
+  ///
+  /// [variant] replaces the one of the settings, for a position that comes with its own.
+  ChallengeRequest makeRequest(
+    User? challengingUser,
+    LightUser? destUser, {
+    Variant? variant,
+    String? initialSfen,
+  }) {
     return ChallengeRequest(
       destUser: destUser,
-      variant: Variant.standard,
+      variant: variant ?? this.variant,
       timeControl: timeControl,
       clock: timeControl == ChallengeTimeControlType.clock ? clock : null,
       days: timeControl == ChallengeTimeControlType.correspondence ? days : null,

@@ -658,14 +658,13 @@ class const ChallengeNotification(final Challenge challenge) extends LocalNotifi
       l10n,
       autoCancel: false,
       actions: <AndroidNotificationAction>[
-        if (challenge.variant.isPlaySupported)
-          AndroidNotificationAction(
-            'accept',
-            l10n.accept,
-            icon: const DrawableResourceAndroidBitmap('tick'),
-            showsUserInterface: true,
-            contextual: true,
-          ),
+        AndroidNotificationAction(
+          'accept',
+          l10n.accept,
+          icon: const DrawableResourceAndroidBitmap('tick'),
+          showsUserInterface: true,
+          contextual: true,
+        ),
         AndroidNotificationAction(
           'decline',
           l10n.decline,
@@ -677,40 +676,21 @@ class const ChallengeNotification(final Challenge challenge) extends LocalNotifi
     ),
     iOS: DarwinNotificationDetails(
       threadIdentifier: channelId,
-      categoryIdentifier: challenge.variant.isPlaySupported
-          ? darwinPlayableVariantCategoryId
-          : darwinUnplayableVariantCategoryId,
+      categoryIdentifier: darwinCategoryId,
     ),
   );
 
-  static const darwinPlayableVariantCategoryId = 'challenge-notification-playable-variant';
+  static const darwinCategoryId = 'challenge-notification';
 
-  static const darwinUnplayableVariantCategoryId = 'challenge-notification-unplayable-variant';
-
-  static DarwinNotificationCategory darwinPlayableVariantCategory(AppLocalizations l10n) =>
+  static DarwinNotificationCategory darwinCategory(AppLocalizations l10n) =>
       DarwinNotificationCategory(
-        darwinPlayableVariantCategoryId,
+        darwinCategoryId,
         actions: <DarwinNotificationAction>[
           DarwinNotificationAction.plain(
             'accept',
             l10n.accept,
             options: <DarwinNotificationActionOption>{DarwinNotificationActionOption.foreground},
           ),
-          DarwinNotificationAction.plain(
-            'decline',
-            l10n.decline,
-            options: <DarwinNotificationActionOption>{DarwinNotificationActionOption.foreground},
-          ),
-        ],
-        options: <DarwinNotificationCategoryOption>{
-          DarwinNotificationCategoryOption.hiddenPreviewShowTitle,
-        },
-      );
-
-  static DarwinNotificationCategory darwinUnplayableVariantCategory(AppLocalizations l10n) =>
-      DarwinNotificationCategory(
-        darwinUnplayableVariantCategoryId,
-        actions: <DarwinNotificationAction>[
           DarwinNotificationAction.plain(
             'decline',
             l10n.decline,

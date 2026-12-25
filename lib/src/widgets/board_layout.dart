@@ -116,6 +116,14 @@ class const BoardLayout._({
 
   Size get boardSize => Size(boardWidth, boardHeight);
 
+  /// Whether the hands of [rule] are narrow enough to show something next to them in portrait.
+  ///
+  /// There is no such room without hands, or if they can be about as wide as the board.
+  static bool hasCompanionRoom(Rule rule) {
+    final roles = handRoles(rule).length;
+    return roles > 0 && dimensions(rule).files - roles >= 2;
+  }
+
   /// The width of a square of the board.
   double get squareWidth => geometry(.sente).squareWidth;
 
@@ -181,7 +189,12 @@ class const BoardLayout._({
 
   /// The empty space on the right of the hand above the board.
   Rect get opponentCompanionRect => placement == .aboveAndBelow
-      ? Rect.fromLTRB(handSize.width + _kCompanionGap, 0, size.width, handSize.height)
+      ? Rect.fromLTRB(
+          math.min(size.width, handSize.width + _kCompanionGap),
+          0,
+          size.width,
+          handSize.height,
+        )
       : Rect.zero;
 
   /// The empty space on the left of the hand below the board.
@@ -189,7 +202,7 @@ class const BoardLayout._({
       ? Rect.fromLTRB(
           0,
           size.height - handSize.height,
-          size.width - handSize.width - _kCompanionGap,
+          math.max(0.0, size.width - handSize.width - _kCompanionGap),
           size.height,
         )
       : Rect.zero;

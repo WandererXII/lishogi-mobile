@@ -89,6 +89,7 @@ class const ChallengeListItem({
               subtitle: subtitle,
               children: [
                 BoardThumbnail(
+                  rule: challenge.variant.rule,
                   width: min(300, screenWidth - 2 * Styles.bodyPadding.horizontal),
                   orientation: challenge.mySide ?? Side.sente,
                   sfen: challenge.initialSfen!,
