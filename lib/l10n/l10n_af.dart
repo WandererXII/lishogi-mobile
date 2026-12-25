@@ -1173,6 +1173,62 @@ class AppLocalizationsAf extends AppLocalizations {
   }
 
   @override
+  String get articleArticles => 'Articles';
+
+  @override
+  String get articleRecentArticles => 'Recent articles';
+
+  @override
+  String get articleBestArticles => 'Best articles';
+
+  @override
+  String get articleLikedArticles => 'Liked articles';
+
+  @override
+  String articleArticlesWrittenByX(String param) {
+    return 'Articles written by $param';
+  }
+
+  @override
+  String get articleTranslator => 'Translator';
+
+  @override
+  String get articleNoneYet => 'No articles yet';
+
+  @override
+  String get articleCategoryAll => 'All';
+
+  @override
+  String get articleCategoryOfficial => 'Official';
+
+  @override
+  String get articleCategoryAnalysis => 'Analysis';
+
+  @override
+  String get articleCategoryCulture => 'Culture';
+
+  @override
+  String get articleCategoryEvents => 'Events';
+
+  @override
+  String get articleCategoryGuides => 'Guides';
+
+  @override
+  String get articleCategoryLishogi => 'Lishogi';
+
+  @override
+  String get articleCategorySoftware => 'Software';
+
+  @override
+  String get articleCategoryVariants => 'Variants';
+
+  @override
+  String get articleDiscuss => 'Discuss';
+
+  @override
+  String get articleFailedToSaveLike => 'Failed to save your like';
+
+  @override
   String get coachAlphabetical => 'Alphabetical';
 
   @override

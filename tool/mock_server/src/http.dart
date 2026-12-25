@@ -41,6 +41,9 @@ class const Reply(
   final int status, {
   final String contentType = 'application/json',
   final String body = '',
+
+  /// Sent in place of [body], for what is not text.
+  final List<int>? bytes,
   final Map<String, String> headers = const {},
 }) implements Exception {
   new json(Object? json, {int status = 200, Map<String, String> headers = const {}})
@@ -56,6 +59,9 @@ class const Reply(
   new html(String html) : this(200, contentType: 'text/html; charset=utf-8', body: html);
 
   const new text(String text) : this(200, contentType: 'text/plain; charset=utf-8', body: text);
+
+  const new bytes(List<int> bytes, {required String contentType})
+    : this(200, contentType: contentType, bytes: bytes);
 
   const new error(int status, String message) : this(status, body: '{"error":"$message"}');
 

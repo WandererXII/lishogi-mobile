@@ -426,6 +426,14 @@ class Forum(final World world) {
       'kaede',
     };
 
+    // Each article has its topic since it was published. Their slug is the id of the article.
+    for (final article in world.articles.all) {
+      add('articles', article.id, article.translations[article.resolveLang('en')]!.title, [
+        ('minori', 'Comments on http://localhost:9999/article/${article.id}'),
+        if (article.id case 'mockArt1' || 'mockArt2') ('sora', 'I liked it, thank you!'),
+      ], age: now.difference(article.publishedAt));
+    }
+
     add('team-$teamId', 'monthly-meeting', 'Our monthly meeting', [
       ('hayato', 'Saturday at 18:00, as always. Who comes?'),
       ('kaede', 'I do!'),

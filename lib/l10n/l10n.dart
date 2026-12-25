@@ -1927,6 +1927,114 @@ abstract class AppLocalizations {
   /// **'{count, plural, =1{View the team} other{View all {count} teams}}'**
   String arenaViewAllXTeams(int count);
 
+  /// No description provided for @articleArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles'**
+  String get articleArticles;
+
+  /// No description provided for @articleRecentArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent articles'**
+  String get articleRecentArticles;
+
+  /// No description provided for @articleBestArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Best articles'**
+  String get articleBestArticles;
+
+  /// No description provided for @articleLikedArticles.
+  ///
+  /// In en, this message translates to:
+  /// **'Liked articles'**
+  String get articleLikedArticles;
+
+  /// No description provided for @articleArticlesWrittenByX.
+  ///
+  /// In en, this message translates to:
+  /// **'Articles written by {param}'**
+  String articleArticlesWrittenByX(String param);
+
+  /// No description provided for @articleTranslator.
+  ///
+  /// In en, this message translates to:
+  /// **'Translator'**
+  String get articleTranslator;
+
+  /// No description provided for @articleNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No articles yet'**
+  String get articleNoneYet;
+
+  /// No description provided for @articleCategoryAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get articleCategoryAll;
+
+  /// No description provided for @articleCategoryOfficial.
+  ///
+  /// In en, this message translates to:
+  /// **'Official'**
+  String get articleCategoryOfficial;
+
+  /// No description provided for @articleCategoryAnalysis.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis'**
+  String get articleCategoryAnalysis;
+
+  /// No description provided for @articleCategoryCulture.
+  ///
+  /// In en, this message translates to:
+  /// **'Culture'**
+  String get articleCategoryCulture;
+
+  /// No description provided for @articleCategoryEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Events'**
+  String get articleCategoryEvents;
+
+  /// No description provided for @articleCategoryGuides.
+  ///
+  /// In en, this message translates to:
+  /// **'Guides'**
+  String get articleCategoryGuides;
+
+  /// No description provided for @articleCategoryLishogi.
+  ///
+  /// In en, this message translates to:
+  /// **'Lishogi'**
+  String get articleCategoryLishogi;
+
+  /// No description provided for @articleCategorySoftware.
+  ///
+  /// In en, this message translates to:
+  /// **'Software'**
+  String get articleCategorySoftware;
+
+  /// No description provided for @articleCategoryVariants.
+  ///
+  /// In en, this message translates to:
+  /// **'Variants'**
+  String get articleCategoryVariants;
+
+  /// No description provided for @articleDiscuss.
+  ///
+  /// In en, this message translates to:
+  /// **'Discuss'**
+  String get articleDiscuss;
+
+  /// No description provided for @articleFailedToSaveLike.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to save your like'**
+  String get articleFailedToSaveLike;
+
   /// No description provided for @coachAlphabetical.
   ///
   /// In en, this message translates to:

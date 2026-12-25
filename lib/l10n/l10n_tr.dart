@@ -1173,6 +1173,62 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get articleArticles => 'Makaleler';
+
+  @override
+  String get articleRecentArticles => 'Son makaleler';
+
+  @override
+  String get articleBestArticles => 'En iyi makaleler';
+
+  @override
+  String get articleLikedArticles => 'Beğenilen makaleler';
+
+  @override
+  String articleArticlesWrittenByX(String param) {
+    return '$param tarafından yazılan makaleler';
+  }
+
+  @override
+  String get articleTranslator => 'Çevirmen';
+
+  @override
+  String get articleNoneYet => 'Henüz makale yok';
+
+  @override
+  String get articleCategoryAll => 'Hepsi';
+
+  @override
+  String get articleCategoryOfficial => 'Resmi';
+
+  @override
+  String get articleCategoryAnalysis => 'Analiz';
+
+  @override
+  String get articleCategoryCulture => 'Kültür';
+
+  @override
+  String get articleCategoryEvents => 'Olaylar';
+
+  @override
+  String get articleCategoryGuides => 'Rehberler';
+
+  @override
+  String get articleCategoryLishogi => 'Lishogi';
+
+  @override
+  String get articleCategorySoftware => 'Yazılım';
+
+  @override
+  String get articleCategoryVariants => 'Varyantlar';
+
+  @override
+  String get articleDiscuss => 'Tartışma';
+
+  @override
+  String get articleFailedToSaveLike => 'Failed to save your like';
+
+  @override
   String get coachAlphabetical => 'Alphabetical';
 
   @override

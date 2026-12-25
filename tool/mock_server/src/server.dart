@@ -9,6 +9,7 @@ import 'http.dart';
 import 'network.dart';
 import 'round.dart';
 import 'routes/account.dart';
+import 'routes/articles.dart';
 import 'routes/forum.dart';
 import 'routes/games.dart';
 import 'routes/inbox.dart';
@@ -38,6 +39,7 @@ class MockServer({final void Function(String line) log = _noLog}) {
     addStudyRoutes(router, world);
     addTournamentRoutes(router, world);
     addForumRoutes(router, world);
+    addArticleRoutes(router, world);
     // Last: `/:gameId` matches any path of one segment.
     addGameRoutes(router, world);
   }
@@ -91,7 +93,7 @@ class MockServer({final void Function(String line) log = _noLog}) {
         ..statusCode = reply.status
         ..headers.set(HttpHeaders.contentTypeHeader, reply.contentType);
       reply.headers.forEach(raw.response.headers.set);
-      if (reply.status != 204) raw.response.add(utf8.encode(reply.body));
+      if (reply.status != 204) raw.response.add(reply.bytes ?? utf8.encode(reply.body));
       await raw.response.close();
       log('${raw.method} ${raw.uri} ${reply.status}');
     } on SocketException catch (e) {

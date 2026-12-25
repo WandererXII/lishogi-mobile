@@ -626,6 +626,31 @@
       }
     }
   },
+  "articleArticles": "Articles",
+  "articleRecentArticles": "Recent articles",
+  "articleBestArticles": "Best articles",
+  "articleLikedArticles": "Liked articles",
+  "articleArticlesWrittenByX": "Articles written by {param}",
+  "@articleArticlesWrittenByX": {
+    "placeholders": {
+      "param": {
+        "type": "String"
+      }
+    }
+  },
+  "articleTranslator": "Translator",
+  "articleNoneYet": "No articles yet",
+  "articleCategoryAll": "All",
+  "articleCategoryOfficial": "Official",
+  "articleCategoryAnalysis": "Analysis",
+  "articleCategoryCulture": "Culture",
+  "articleCategoryEvents": "Events",
+  "articleCategoryGuides": "Guides",
+  "articleCategoryLishogi": "Lishogi",
+  "articleCategorySoftware": "Software",
+  "articleCategoryVariants": "Variants",
+  "articleDiscuss": "Discuss",
+  "articleFailedToSaveLike": "Failed to save your like",
   "coachAlphabetical": "Alphabetical",
   "contactContact": "Contact",
   "contactContactLishogi": "Contact Lishogi",

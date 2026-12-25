@@ -29,6 +29,8 @@ import 'package:lichess_mobile/src/service/challenge_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
+import 'package:lichess_mobile/src/view/article/article_list_screen.dart';
+import 'package:lichess_mobile/src/view/article/article_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
 import 'package:lichess_mobile/src/view/forum/forum_categ_screen.dart';
 import 'package:lichess_mobile/src/view/forum/forum_screen.dart';
@@ -186,6 +188,28 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
             initialOrientation: orientation,
           )),
         ];
+      case 'article':
+        return switch (appLinkUri.pathSegments.sublist(1)) {
+          [] || [''] => [ArticleListScreen.buildRoute()],
+          ['author', final username] => [ArticleListScreen.buildRoute(author: username)],
+          // The other pages of the site: lists, forms, and what only the author may open.
+          [
+            'recent' ||
+                'best' ||
+                'likes' ||
+                'author' ||
+                'submitted' ||
+                'system' ||
+                'new' ||
+                'translate' ||
+                'edit' ||
+                'discuss',
+            ...,
+          ] =>
+            null,
+          [final id] => [ArticleScreen.buildRoute(id)],
+          [final id, final lang, ...] => [ArticleScreen.buildRoute(id, lang: lang)],
+        };
       case 'forum':
         return switch (appLinkUri.pathSegments.sublist(1)) {
           [] || [''] => [ForumScreen.buildRoute()],
@@ -460,6 +484,7 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
         pushed is ScreenRoute &&
         topRoute.screen.runtimeType == pushed.screen.runtimeType &&
         // One reads on from one to the other, and wants to go back.
+        topRoute.screen is! ArticleScreen &&
         topRoute.screen is! ForumTopicScreen) {
       return navigator.pushReplacement(pushed);
     }

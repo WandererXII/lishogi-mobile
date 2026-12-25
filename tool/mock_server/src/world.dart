@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dartshogi/dartshogi.dart';
 
 import 'analysis.dart';
+import 'articles.dart';
 import 'challenge.dart';
 import 'clock.dart';
 import 'forum.dart';
@@ -70,6 +71,8 @@ class World() {
   late final tournaments = Tournaments(this);
 
   late final inbox = Inbox(this);
+
+  late final articles = Articles(users);
 
   late final forum = Forum(this);
 

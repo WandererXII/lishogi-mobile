@@ -35,6 +35,8 @@ import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/app_links_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
+import 'package:lichess_mobile/src/view/article/article_list_screen.dart';
+import 'package:lichess_mobile/src/view/article/article_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
 import 'package:lichess_mobile/src/view/forum/forum_categ_screen.dart';
 import 'package:lichess_mobile/src/view/forum/forum_screen.dart';
@@ -347,6 +349,10 @@ void main() {
     });
 
     for (final (path, screen) in [
+      ('/article', ArticleListScreen),
+      ('/article/author/sora', ArticleListScreen),
+      ('/article/mockArt1', ArticleScreen),
+      ('/article/mockArt1/en/a-slug', ArticleScreen),
       ('/forum', ForumScreen),
       ('/forum/game-analysis', ForumCategoryScreen),
       ('/forum/game-analysis/a-topic?page=3#25', ForumTopicScreen),
@@ -359,7 +365,7 @@ void main() {
       });
     }
 
-    for (final path in ['/forum/game-analysis/form']) {
+    for (final path in ['/article/new', '/article/edit/mockArt1/en', '/forum/game-analysis/form']) {
       testWidgets('leaves $path to the website', (WidgetTester tester) async {
         await triggerAppLink(tester, Uri.parse('https://lishogi.org$path'));
         await tester.pumpAndSettle();
@@ -901,6 +907,25 @@ void main() {
 
       expect(find.text('go to puzzle'), findsOneWidget);
       expect(find.byType(PuzzleScreen), findsNothing);
+    });
+
+    testWidgets('goes back from an article to the one that had the link', (tester) async {
+      await triggerAppLink(tester, Uri.parse('https://lishogi.org/article/first'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      final context = tester.element(find.byType(ArticleScreen));
+      unawaited(
+        ProviderScope.containerOf(context)
+            .read(appLinksServiceProvider)
+            .handleAppLink(context, Uri.parse('https://lishogi.org/article/second')),
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.widget<ArticleScreen>(find.byType(ArticleScreen)).id, 'second');
+      await tester.pageBack();
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.widget<ArticleScreen>(find.byType(ArticleScreen)).id, 'first');
     });
 
     testWidgets('resolves /game/challengeId link for open challenge', (WidgetTester tester) async {

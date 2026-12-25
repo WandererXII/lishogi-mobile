@@ -21,6 +21,7 @@ const modules = [
   // below are modules from lishogi
   'activity',
   'arena',
+  'article',
   'coach',
   'contact',
   'coordinates',
@@ -44,6 +45,26 @@ const modules = [
 // list of keys (per module) to include in the ARB file
 // If a module is not listed here, all keys will be included
 const whiteLists = {
+  'article': [
+    'articles',
+    'recentArticles',
+    'bestArticles',
+    'likedArticles',
+    'articlesWrittenByX',
+    'translator',
+    'noneYet',
+    'categoryAll',
+    'categoryOfficial',
+    'categoryAnalysis',
+    'categoryCulture',
+    'categoryEvents',
+    'categoryGuides',
+    'categoryLishogi',
+    'categorySoftware',
+    'categoryVariants',
+    'discuss',
+    'failedToSaveLike',
+  ],
   'coach': ['alphabetical'],
   'contact': ['contact', 'contactLishogi'],
   'patron': ['donate', 'lishogiPatron', 'becomePatron'],

@@ -1173,6 +1173,62 @@ class AppLocalizationsGl extends AppLocalizations {
   }
 
   @override
+  String get articleArticles => 'Artigos';
+
+  @override
+  String get articleRecentArticles => 'Artigos recentes';
+
+  @override
+  String get articleBestArticles => 'Mellores artigos';
+
+  @override
+  String get articleLikedArticles => 'Artigos que me gustan';
+
+  @override
+  String articleArticlesWrittenByX(String param) {
+    return 'Artigos escritos por $param';
+  }
+
+  @override
+  String get articleTranslator => 'Tradutor';
+
+  @override
+  String get articleNoneYet => 'Aínda non hai artigos';
+
+  @override
+  String get articleCategoryAll => 'Todos';
+
+  @override
+  String get articleCategoryOfficial => 'Oficial';
+
+  @override
+  String get articleCategoryAnalysis => 'Análise';
+
+  @override
+  String get articleCategoryCulture => 'Cultura';
+
+  @override
+  String get articleCategoryEvents => 'Eventos';
+
+  @override
+  String get articleCategoryGuides => 'Guías';
+
+  @override
+  String get articleCategoryLishogi => 'Lishogi';
+
+  @override
+  String get articleCategorySoftware => 'Software';
+
+  @override
+  String get articleCategoryVariants => 'Variantes';
+
+  @override
+  String get articleDiscuss => 'Falar do artigo';
+
+  @override
+  String get articleFailedToSaveLike => 'Failed to save your like';
+
+  @override
   String get coachAlphabetical => 'Alphabetical';
 
   @override

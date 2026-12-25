@@ -4,12 +4,12 @@ import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/message/message_repository.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
+import 'package:lichess_mobile/src/view/article/article_list_screen.dart';
 import 'package:lichess_mobile/src/view/forum/forum_screen.dart';
 import 'package:lichess_mobile/src/view/message/contacts_screen.dart';
 import 'package:lichess_mobile/src/view/relation/friend_screen.dart';
@@ -80,10 +80,13 @@ class const _Body() extends ConsumerWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.article_outlined),
-                title: const Text('Articles'),
+                title: Text(context.l10n.articleArticles),
                 enabled: isOnline,
+                trailing: Theme.of(context).platform == TargetPlatform.iOS
+                    ? const CupertinoListTileChevron()
+                    : null,
                 onTap: () {
-                  launchUrl(lichessUri('/article'));
+                  Navigator.of(context).push(ArticleListScreen.buildRoute());
                 },
               ),
               if (!isKidMode)
