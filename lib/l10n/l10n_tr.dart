@@ -442,6 +442,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileQuickPairing => 'Hızlı eşleşme';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Son oyunlar';
 
   @override

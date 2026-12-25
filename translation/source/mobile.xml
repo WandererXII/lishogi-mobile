@@ -152,6 +152,7 @@ Playing rated games will increase stability.</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Puzzles</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Great puzzle!</string>
   <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Quick pairing</string>
+  <string name="react" comment="Verb: tooltip of the button that adds an emoji reaction to a forum post.">React</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Recent games</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Recent searches</string>
   <string name="removeBookmark" comment="Label of the action of removing a game bookmark. Used in various places of the app where the space is constrained so this should remain short (eg: don't translate as 'Remove game bookmark', keep the essential).">Remove bookmark</string>

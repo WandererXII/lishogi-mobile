@@ -442,6 +442,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileQuickPairing => '快速匹配';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => '最近对局';
 
   @override

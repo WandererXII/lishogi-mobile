@@ -442,6 +442,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileQuickPairing => 'Pencarian cepat';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Permainan terkini';
 
   @override

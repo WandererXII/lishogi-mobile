@@ -442,6 +442,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mobileQuickPairing => 'त्वरित युग्मन';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'हाल के खेल';
 
   @override

@@ -442,6 +442,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileQuickPairing => 'Швидкий старт';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Останні ігри';
 
   @override

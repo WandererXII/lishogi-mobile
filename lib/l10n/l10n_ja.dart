@@ -442,6 +442,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileQuickPairing => '自動ペアリング';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => '最近の対局';
 
   @override

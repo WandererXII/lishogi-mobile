@@ -10,6 +10,7 @@ import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
+import 'package:lichess_mobile/src/view/forum/forum_screen.dart';
 import 'package:lichess_mobile/src/view/message/contacts_screen.dart';
 import 'package:lichess_mobile/src/view/relation/friend_screen.dart';
 import 'package:lichess_mobile/src/view/settings/settings_screen.dart';
@@ -90,8 +91,11 @@ class const _Body() extends ConsumerWidget {
                   leading: const Icon(Icons.forum_outlined),
                   title: Text(context.l10n.forum),
                   enabled: isOnline,
+                  trailing: Theme.of(context).platform == TargetPlatform.iOS
+                      ? const CupertinoListTileChevron()
+                      : null,
                   onTap: () {
-                    launchUrl(lichessUri('/forum'));
+                    Navigator.of(context).push(ForumScreen.buildRoute());
                   },
                 ),
               ListTile(

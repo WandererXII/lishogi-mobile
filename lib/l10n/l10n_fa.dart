@@ -442,6 +442,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mobileQuickPairing => 'رویارویی سریع';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'بازی‌های اخیر';
 
   @override

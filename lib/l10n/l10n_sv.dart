@@ -442,6 +442,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get mobileQuickPairing => 'Snabbparning';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Senaste partier';
 
   @override

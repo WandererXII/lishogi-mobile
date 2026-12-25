@@ -442,6 +442,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileQuickPairing => 'Xếp cặp nhanh';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Các ván cờ gần đây';
 
   @override

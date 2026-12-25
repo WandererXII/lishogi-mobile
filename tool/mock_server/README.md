@@ -68,6 +68,8 @@ A game from a position, for example a mate in one: `/mock/challenge` with an `sf
 - Studies: `mockStu1` has variations, a gamebook, a game and drawn shapes, `mockStu2` mates. The rest fill the lists.
 - Puzzles: 34, with their ratings, of both kinds of lishogi. After a change of `src/puzzle_data.dart`, run
   `dart run tool/mock_server/check_puzzles.dart`: it plays the solutions and tells which ones are wrong.
+- Forum: `/forum/general-shogi-discussion/which-castle-for-beginners` has 38 posts, others are sticky, closed, archived.
+  Whatever is posted with the word `fail` is refused.
 - Messages: Sora (unread), Hayato (230, for the paging), Minori (a link).
 
 ## Files
@@ -75,7 +77,7 @@ A game from a position, for example a mate in one: `/mock/challenge` with an `sf
 - `src/server.dart`: HTTP and sockets on one port. `src/http.dart`: routes, requests and answers.
 - `src/world.dart`: all there is, with its seeds. `src/users.dart`, `src/challenge.dart`, `src/analysis.dart`.
 - `src/puzzles.dart` and `src/puzzle_data.dart`, `src/studies.dart` and `src/study.dart`, `src/tournaments.dart` and
-  `src/tournament.dart`, `src/inbox.dart`: the other areas.
+  `src/tournament.dart`, `src/inbox.dart`, `src/forum.dart`: the other areas.
 - `src/game.dart`: the state of a game and its JSON. `src/clock.dart`. `src/round.dart`: its players, sockets and bots.
 - `src/sockets.dart`: channels whose events have versions. `src/network.dart`: troubles on demand.
 - `src/routes/`: one file per area. A new area is a new file, with an `add...Routes` called in `src/server.dart`.

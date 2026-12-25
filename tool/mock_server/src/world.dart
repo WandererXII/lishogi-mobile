@@ -6,6 +6,7 @@ import 'package:dartshogi/dartshogi.dart';
 import 'analysis.dart';
 import 'challenge.dart';
 import 'clock.dart';
+import 'forum.dart';
 import 'game.dart';
 import 'http.dart';
 import 'inbox.dart';
@@ -69,6 +70,8 @@ class World() {
   late final tournaments = Tournaments(this);
 
   late final inbox = Inbox(this);
+
+  late final forum = Forum(this);
 
   /// The learn scores of [owner] by stage: up to 3 stars for each level.
   final learnScores = <String, List<int>>{

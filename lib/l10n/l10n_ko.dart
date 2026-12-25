@@ -442,6 +442,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileQuickPairing => '빠른 상대 찾기';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => '최근 대국';
 
   @override

@@ -9,6 +9,7 @@ import 'http.dart';
 import 'network.dart';
 import 'round.dart';
 import 'routes/account.dart';
+import 'routes/forum.dart';
 import 'routes/games.dart';
 import 'routes/inbox.dart';
 import 'routes/learn.dart';
@@ -36,6 +37,7 @@ class MockServer({final void Function(String line) log = _noLog}) {
     addPuzzleRoutes(router, world);
     addStudyRoutes(router, world);
     addTournamentRoutes(router, world);
+    addForumRoutes(router, world);
     // Last: `/:gameId` matches any path of one segment.
     addGameRoutes(router, world);
   }

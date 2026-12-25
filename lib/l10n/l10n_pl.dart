@@ -442,6 +442,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get mobileQuickPairing => 'Szybkie parowanie';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Ostatnie partie';
 
   @override

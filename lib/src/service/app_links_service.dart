@@ -14,6 +14,8 @@ import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/forum/forum.dart';
+import 'package:lichess_mobile/src/model/forum/forum_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
@@ -28,6 +30,9 @@ import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
+import 'package:lichess_mobile/src/view/forum/forum_categ_screen.dart';
+import 'package:lichess_mobile/src/view/forum/forum_screen.dart';
+import 'package:lichess_mobile/src/view/forum/forum_topic_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
@@ -181,6 +186,22 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
             initialOrientation: orientation,
           )),
         ];
+      case 'forum':
+        return switch (appLinkUri.pathSegments.sublist(1)) {
+          [] || [''] => [ForumScreen.buildRoute()],
+          ['redirect', 'post', final id] => await _tryResolveForumPostLink(ForumPostId(id)),
+          ['search' || 'participants' || 'redirect', ...] || [_, 'form'] => null,
+          [final categ] || [final categ, ''] => [ForumCategoryScreen.buildRoute(categ)],
+          [final categ, final topic] => [
+            ForumTopicScreen.buildRoute(
+              categSlug: categ,
+              topicSlug: topic,
+              page: int.tryParse(appLinkUri.queryParameters['page'] ?? ''),
+              postNumber: int.tryParse(appLinkUri.fragment),
+            ),
+          ],
+          _ => null,
+        };
       case 'tv':
         if (appLinkUri.pathSegments.length < 2) return null;
         final channel = TvChannel.nameMap.entryOrNull(appLinkUri.pathSegments[1]);
@@ -289,6 +310,23 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
     } catch (e, st) {
       _logger.severe('Failed to open daily puzzle from widget:', e, st);
     }
+  }
+
+  Future<List<Route<dynamic>>?> _tryResolveForumPostLink(ForumPostId id) async {
+    try {
+      final post = await ref.read(forumRepositoryProvider).locatePost(id);
+      return [
+        ForumTopicScreen.buildRoute(
+          categSlug: post.categSlug,
+          topicSlug: post.topicSlug,
+          page: post.page,
+          postNumber: post.number,
+        ),
+      ];
+    } catch (e, st) {
+      _logger.info('Could not find the forum post $id:', e, st);
+    }
+    return null;
   }
 
   Future<bool> _tryResolveChallengeLink(BuildContext context, Uri appLinkUri) async {
@@ -420,7 +458,9 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
     final topRoute = top;
     if (topRoute is ScreenRoute &&
         pushed is ScreenRoute &&
-        topRoute.screen.runtimeType == pushed.screen.runtimeType) {
+        topRoute.screen.runtimeType == pushed.screen.runtimeType &&
+        // One reads on from one to the other, and wants to go back.
+        topRoute.screen is! ForumTopicScreen) {
       return navigator.pushReplacement(pushed);
     }
     return navigator.push(pushed);

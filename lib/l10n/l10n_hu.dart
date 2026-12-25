@@ -442,6 +442,9 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileQuickPairing => 'Gyors játszma';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Legutóbbi játszmák';
 
   @override

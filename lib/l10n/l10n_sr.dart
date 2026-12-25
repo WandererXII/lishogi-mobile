@@ -442,6 +442,9 @@ class AppLocalizationsSr extends AppLocalizations {
   String get mobileQuickPairing => 'Брзо упаривање';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Недавне партије';
 
   @override

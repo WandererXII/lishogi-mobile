@@ -442,6 +442,9 @@ class AppLocalizationsAf extends AppLocalizations {
   String get mobileQuickPairing => 'Vinnige plasing';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Onlangse wedstryde';
 
   @override

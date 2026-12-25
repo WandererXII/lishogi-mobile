@@ -442,6 +442,9 @@ class AppLocalizationsNb extends AppLocalizations {
   String get mobileQuickPairing => 'Raskt parti';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Nylige partier';
 
   @override

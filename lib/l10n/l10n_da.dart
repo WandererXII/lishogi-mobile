@@ -442,6 +442,9 @@ class AppLocalizationsDa extends AppLocalizations {
   String get mobileQuickPairing => 'Hurtig parring';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Seneste partier';
 
   @override

@@ -442,6 +442,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileQuickPairing => 'Γρήγορη αντιστοίχιση';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Πρόσφατα παιχνίδια';
 
   @override

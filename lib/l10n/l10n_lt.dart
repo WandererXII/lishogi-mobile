@@ -442,6 +442,9 @@ class AppLocalizationsLt extends AppLocalizations {
   String get mobileQuickPairing => 'Greitas suporavimas';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Paskiausios partijos';
 
   @override

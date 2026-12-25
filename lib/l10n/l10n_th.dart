@@ -442,6 +442,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mobileQuickPairing => 'จับคู่ด่วน';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'เกมเมื่อเร็ว ๆ นี้';
 
   @override

@@ -442,6 +442,9 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileQuickPairing => 'Rychlá hra';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Nedávné hry';
 
   @override

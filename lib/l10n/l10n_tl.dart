@@ -442,6 +442,9 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileQuickPairing => 'Mabilis na pagpares';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Bagong mga laro';
 
   @override

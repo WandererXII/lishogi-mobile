@@ -442,6 +442,9 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileQuickPairing => 'Snel koppelen';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Recente partijen';
 
   @override

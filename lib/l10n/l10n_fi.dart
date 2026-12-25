@@ -442,6 +442,9 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileQuickPairing => 'Nopeasti peliin';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Viimeaikaiset pelit';
 
   @override

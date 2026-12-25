@@ -36,6 +36,9 @@ import 'package:lichess_mobile/src/service/app_links_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
 import 'package:lichess_mobile/src/view/board_editor/board_editor_screen.dart';
+import 'package:lichess_mobile/src/view/forum/forum_categ_screen.dart';
+import 'package:lichess_mobile/src/view/forum/forum_screen.dart';
+import 'package:lichess_mobile/src/view/forum/forum_topic_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
@@ -341,6 +344,59 @@ void main() {
             .having((s) => s.options.id, 'id', 'p9uY0321')
             .having((s) => s.options.initialChapter, 'initialChapter', 'abcd1234'),
       );
+    });
+
+    for (final (path, screen) in [
+      ('/forum', ForumScreen),
+      ('/forum/game-analysis', ForumCategoryScreen),
+      ('/forum/game-analysis/a-topic?page=3#25', ForumTopicScreen),
+    ]) {
+      testWidgets('resolves $path to $screen', (WidgetTester tester) async {
+        await triggerAppLink(tester, Uri.parse('https://lishogi.org$path'));
+        await tester.pump();
+        await tester.pump(const Duration(seconds: 1));
+        expect(find.byType(screen), findsOneWidget);
+      });
+    }
+
+    for (final path in ['/forum/game-analysis/form']) {
+      testWidgets('leaves $path to the website', (WidgetTester tester) async {
+        await triggerAppLink(tester, Uri.parse('https://lishogi.org$path'));
+        await tester.pumpAndSettle();
+        expect(find.text('test link'), findsOneWidget);
+      });
+    }
+
+    testWidgets('resolves /forum/redirect/post/{id} to the topic of the post', (
+      WidgetTester tester,
+    ) async {
+      await triggerAppLink(
+        tester,
+        Uri.parse('https://lishogi.org/forum/redirect/post/abcd1234'),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(
+              () => MockClient((request) async {
+                if (request.url.path == '/forum/redirect/post/abcd1234') {
+                  return http.Response(
+                    '{"categ":"game-analysis","topic":"a-topic","page":3,"number":25}',
+                    200,
+                  );
+                }
+                return http.Response('', 404);
+              }),
+            );
+          }),
+        },
+      );
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.widget<ForumTopicScreen>(find.byType(ForumTopicScreen)).params, (
+        categSlug: 'game-analysis',
+        topicSlug: 'a-topic',
+        page: 3,
+        postNumber: 25,
+      ));
     });
 
     testWidgets('resolves /training/{id} to PuzzleScreen route', (WidgetTester tester) async {

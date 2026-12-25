@@ -1009,6 +1009,12 @@ abstract class AppLocalizations {
   /// **'Quick pairing'**
   String get mobileQuickPairing;
 
+  /// No description provided for @mobileReact.
+  ///
+  /// In en, this message translates to:
+  /// **'React'**
+  String get mobileReact;
+
   /// No description provided for @mobileRecentGames.
   ///
   /// In en, this message translates to:

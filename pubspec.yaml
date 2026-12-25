@@ -117,6 +117,7 @@ flutter:
   assets:
     - assets/images/
     - assets/images/board-glyphs/
+    - assets/images/emoji/
     - assets/sounds/misc/
     - assets/sounds/system/shogi/
     - assets/sounds/system/shogialt/

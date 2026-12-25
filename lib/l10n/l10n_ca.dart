@@ -442,6 +442,9 @@ class AppLocalizationsCa extends AppLocalizations {
   String get mobileQuickPairing => 'Emparellament ràpid';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Partides recents';
 
   @override

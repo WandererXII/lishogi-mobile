@@ -442,6 +442,9 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileQuickPairing => 'Хуткі старт';
 
   @override
+  String get mobileReact => 'React';
+
+  @override
   String get mobileRecentGames => 'Нядаўнія гульні';
 
   @override
