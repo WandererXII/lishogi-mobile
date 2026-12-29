@@ -1,5 +1,6 @@
 import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoColors;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
@@ -26,10 +27,17 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
 
     final tabNavigatorObserver = tabNavigatorObservers[currentTab]!;
 
+    final connectionStatus = ref.watch(lichessConnectionStatusProvider);
+    final offlineBar = connectionStatus != .online
+        ? _OfflineBar(connectionStatus, height: _OfflineBar.heightOf(context))
+        : null;
+
     if (!isIOS) {
       final padding = MediaQuery.paddingOf(context);
       final tabBarHeight =
-          (NavigationBarTheme.of(context).height ?? _kNavigationBarDefaultHeight) + padding.bottom;
+          (NavigationBarTheme.of(context).height ?? _kNavigationBarDefaultHeight) +
+          padding.bottom +
+          (offlineBar?.height ?? 0.0);
       final navigationBar = NavigationBar(
         selectedIndex: currentTab.index,
         destinations: [
@@ -45,7 +53,10 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
       );
       final tabBar = Stack(
         children: [
-          navigationBar,
+          if (offlineBar == null)
+            navigationBar
+          else
+            Column(mainAxisSize: .min, children: [offlineBar, navigationBar]),
           // [NavigationBar] does not react over the bottom safe area, which it only paints: extend
           // its cells to the bottom of the screen.
           Positioned(
@@ -136,13 +147,19 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
       );
     }
 
-    final PreferredSizeWidget tabBar = !glass
+    final PreferredSizeWidget bottomTabBar = !glass
         ? _BlurredTabBar(
             currentTab: currentTab,
             onTap: (i) => _onItemTapped(ref, i),
             bottomPadding: MediaQuery.paddingOf(context).bottom,
           )
         : buildGlassTabBar(1.0);
+    final PreferredSizeWidget tabBar = offlineBar != null
+        ? PreferredSize(
+            preferredSize: Size.fromHeight(bottomTabBar.preferredSize.height + offlineBar.height),
+            child: Column(mainAxisSize: .min, children: [offlineBar, bottomTabBar]),
+          )
+        : bottomTabBar;
 
     return FullScreenBackground(
       // The bars are outside of any Scaffold: provide a Material for their text and icons.
@@ -159,7 +176,17 @@ class const MainTabScaffold({super.key}) extends ConsumerWidget {
           bottomBar: _PreferredTabBarTransition(
             observer: tabNavigatorObserver,
             tabBar: tabBar,
-            builder: glass ? buildGlassTabBar : null,
+            builder: !glass
+                ? null
+                : offlineBar == null
+                ? buildGlassTabBar
+                : (visibility) => Column(
+                    mainAxisSize: .min,
+                    children: [
+                      Opacity(opacity: visibility, child: offlineBar),
+                      buildGlassTabBar(visibility),
+                    ],
+                  ),
           ),
           // The floating tab bar has no edge effect around it, like in iOS apps.
           bottomEdgeFade: false,
@@ -538,6 +565,54 @@ class _MaterialTabViewState() extends ConsumerState<_MaterialTabView> {
 
 /// The default height of the Material 3 [NavigationBar], above the bottom safe area.
 const double _kNavigationBarDefaultHeight = 80.0;
+
+/// Tells, above the tab bar of all the tabs, that the device is offline or that the server is
+/// unavailable.
+class const _OfflineBar(final LichessConnectionStatus status, {required final double height})
+    extends StatelessWidget {
+  static const _fontSize = 13.0;
+
+  /// The height of the bar, with the text size of the device.
+  static double heightOf(BuildContext context) =>
+      12.0 + MediaQuery.textScalerOf(context).scale(_fontSize) * 1.3;
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = ColorScheme.of(context);
+
+    return Semantics(
+      liveRegion: true,
+      container: true,
+      child: Material(
+        color: colorScheme.secondaryContainer,
+        child: SizedBox(
+          height: height,
+          width: double.infinity,
+          child: Row(
+            mainAxisAlignment: .center,
+            spacing: 8.0,
+            children: [
+              Icon(Icons.cloud_off, size: 16.0, color: colorScheme.onSecondaryContainer),
+              Flexible(
+                child: Text(
+                  status.isServerUnavailable ? 'Server unavailable' : context.l10n.offline,
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: TextStyle(
+                    fontSize: _fontSize,
+                    height: 1.3,
+                    fontWeight: .w600,
+                    color: colorScheme.onSecondaryContainer,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
 
 /// The tab bar layout, for the tab navigators (see [TabNavigatorScope]).
 class const _TabBarLayout({

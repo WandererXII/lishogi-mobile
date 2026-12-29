@@ -264,6 +264,22 @@ class ConnectivityChangesNotifier() extends AsyncNotifier<ConnectivityStatus> {
     }
   }
 
+  /// Checks whether the device is online, while [serverAnswers] tells whether the lishogi server
+  /// answers, which is enough to be online.
+  Future<void> checkAlongside(Future<bool> serverAnswers) async {
+    final revision = _onlineStatusRevision;
+    final check = isOnline(_sessionlessClient);
+    final newIsOnline = await serverAnswers || await check;
+
+    if (!_isCurrent(revision)) return;
+
+    final settled = _settledStatus;
+    if (settled != null && settled.isOnline != newIsOnline) {
+      _logger.info('Connectivity status: server checked, isOnline: $newIsOnline');
+      _setOnlineStatus(newIsOnline);
+    }
+  }
+
   Future<ConnectivityStatus> _getConnectivityStatus(
     List<ConnectivityResult> result,
     AppLifecycleState? appState,

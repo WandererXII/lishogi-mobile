@@ -19,6 +19,7 @@ import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/cupertino_web_socket.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/ok_http_web_socket.dart';
+import 'package:lichess_mobile/src/network/server_monitor.dart';
 import 'package:lichess_mobile/src/network/socket_host.dart';
 import 'package:logging/logging.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -31,6 +32,9 @@ const kDefaultSocketRoute = '/socket/v5';
 const _kDefaultConnectTimeout = Duration(seconds: 10);
 const _kPingDelay = Duration(milliseconds: 2500);
 const _kPingMaxLag = Duration(seconds: 9);
+
+/// How long a ping goes unanswered before the socket is suspected to be broken.
+const _kLatePong = Duration(seconds: 3);
 const _kAutoReconnectDelay = Duration(milliseconds: 3500);
 
 /// The ceiling of the exponential backoff between failed connection attempts.
@@ -131,6 +135,10 @@ class SocketClient(
   /// is broken.
   final void Function(String host)? onHostFailure,
 
+  /// Called each time the connection fails, and when a ping takes long to be answered: something may
+  /// be wrong with the server or the network.
+  final VoidCallback? onTrouble,
+
   /// Called when the first listener is added to the socket stream.
   final VoidCallback? onStreamListen,
 
@@ -173,6 +181,7 @@ class SocketClient(
 
   Timer? _pingTimer;
   Timer? _pongTimeoutTimer;
+  Timer? _latePongTimer;
   Timer? _reconnectTimer;
   Timer? _ackResendTimer;
   Timer? _versionGapRetryTimer;
@@ -498,6 +507,7 @@ class SocketClient(
     _socketStreamSubscription?.cancel();
     _pingTimer?.cancel();
     _pongTimeoutTimer?.cancel();
+    _latePongTimer?.cancel();
     _reconnectTimer?.cancel();
     _ackResendTimer?.cancel();
     _clearVersionGap();
@@ -532,6 +542,7 @@ class SocketClient(
     _socketStreamSubscription?.cancel();
     _pingTimer?.cancel();
     _pongTimeoutTimer?.cancel();
+    _latePongTimer?.cancel();
     _reconnectTimer?.cancel();
     _ackResendTimer?.cancel();
 
@@ -739,6 +750,8 @@ class SocketClient(
   void _schedulePongTimeout() {
     _pongTimeoutTimer?.cancel();
     _pongTimeoutTimer = Timer(pingMaxLag, _onPongTimeout);
+    _latePongTimer?.cancel();
+    _latePongTimer = onTrouble != null ? Timer(_kLatePong, onTrouble!) : null;
   }
 
   /// Called when a ping has gone unanswered for [pingMaxLag]: the socket is of no use any more.
@@ -768,6 +781,7 @@ class SocketClient(
     if (isDisposed) return;
 
     _pongTimeoutTimer?.cancel();
+    _latePongTimer?.cancel();
     // The socket is not merely open, it answers: this, and not the handshake before it, is what
     // ends a run of failures — and it makes any reconnect waiting out the backoff moot.
     _reconnectTimer?.cancel();
@@ -793,6 +807,7 @@ class SocketClient(
     final startsRun = _failingSince == null;
     _failingSince ??= clock_package.clock.now();
     _isFailing.value = true;
+    onTrouble?.call();
     return startsRun;
   }
 
@@ -899,6 +914,7 @@ class SocketPool(
       sri: _ref.read(preloadedDataProvider).requireValue.sri,
       resolveHost: _ref.read(socketHostResolverProvider).resolve,
       onHostFailure: _ref.read(socketHostResolverProvider).reportFailure,
+      onTrouble: _onSocketTrouble,
       channelFactory: _ref.read(webSocketChannelFactoryProvider),
       getSession: () => _ref.read(authControllerProvider),
       packageInfo: _ref.read(preloadedDataProvider).requireValue.packageInfo,
@@ -1017,6 +1033,17 @@ class SocketPool(
     currentClient.connect();
   }
 
+  /// Call when the server answers again, after having been unavailable.
+  void onServerBack() {
+    if (!_isAppInBackground) _connectIfNeeded();
+  }
+
+  void _onSocketTrouble() {
+    if (!_isDisposed && _ref.read(serverMonitorProvider.exists)) {
+      _ref.read(serverMonitorProvider).onFailure();
+    }
+  }
+
   /// Call when the session changes: the socket carries the token, so it has to be reopened.
   ///
   /// A socket closed in the background stays closed; it will carry the new session whenever it is
@@ -1088,6 +1115,7 @@ class SocketPool(
         sri: _ref.read(preloadedDataProvider).requireValue.sri,
         resolveHost: _ref.read(socketHostResolverProvider).resolve,
         onHostFailure: _ref.read(socketHostResolverProvider).reportFailure,
+        onTrouble: _onSocketTrouble,
         onStreamListen: () {
           if (_isDisposed) return;
           _disposeTimers[route]?.cancel();

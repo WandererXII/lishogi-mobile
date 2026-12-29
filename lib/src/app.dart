@@ -16,6 +16,7 @@ import 'package:lichess_mobile/src/model/game/game_live_activity.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/settings/general_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
+import 'package:lichess_mobile/src/network/server_monitor.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/account_service.dart';
 import 'package:lichess_mobile/src/service/announce_service.dart';
@@ -93,6 +94,7 @@ class _AppState() extends ConsumerState<Application> {
     ref.read(announceServiceProvider).start();
     ref.read(appLinksServiceProvider).start();
     ref.read(sharedGameServiceProvider).start();
+    ref.read(serverMonitorProvider);
 
     // The socket is how challenges and messages arrive while the app is open: it does not wait for
     // the first screen that needs one. It only waits for the first frame, which creating the http

@@ -34,6 +34,7 @@ import 'package:lichess_mobile/src/model/log/http_log_storage.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/aggregator.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
+import 'package:lichess_mobile/src/network/server_monitor.dart';
 import 'package:lichess_mobile/src/network/server_status.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
 import 'package:lichess_mobile/src/utils/riverpod.dart';
@@ -557,7 +558,8 @@ class LichessClient(final Client _inner, final Ref _ref) implements Client {
       // Only the main server can tell us whether lishogi is up: the other
       // services, such as the CDN, run on their own servers and may well be
       // available while lishogi itself is down (and vice versa).
-      if (_ref.mounted && request.url.host == _lichessMainHost) {
+      // A cached response says nothing about what the server does now.
+      if (_ref.mounted && request.url.host == _lichessMainHost && !isCachedResponse(response)) {
         _ref.read(serverStatusProvider.notifier).handleHttpResponse(response.statusCode);
       }
 
@@ -570,6 +572,11 @@ class LichessClient(final Client _inner, final Ref _ref) implements Client {
       _logger.fine('Request to ${request.url} aborted.');
       rethrow;
     } catch (e, st) {
+      if (_ref.mounted &&
+          request.url.host == _lichessMainHost &&
+          _ref.read(serverMonitorProvider.exists)) {
+        _ref.read(serverMonitorProvider).onFailure();
+      }
       _logger.log(quiet ? Level.FINEST : Level.WARNING, 'Request to ${request.url} failed:', e, st);
       rethrow;
     }
