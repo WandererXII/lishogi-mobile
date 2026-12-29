@@ -48,6 +48,9 @@ sealed class const Challenge._() with _$Challenge, BaseChallenge implements Base
     String? initialSfen,
     ChallengeDirection? direction,
     GameId? rematchOf,
+
+    /// The game of a tournament that the challenge is for: the id of its arrangement.
+    String? arrangementId,
   }) = _Challenge;
 
   factory fromJson(Map<String, dynamic> json) => _$ChallengeFromJson(json);
@@ -424,5 +427,6 @@ Challenge _challengeFromPick(RequiredPick pick) {
     direction: pick('direction').asChallengeDirectionOrNull(),
     declineReason: pick('declineReasonKey').asDeclineReasonOrNull(),
     rematchOf: pick('rematchOf').asGameIdOrNull(),
+    arrangementId: pick('tourInfo', 'arrId').asStringOrNull(),
   );
 }

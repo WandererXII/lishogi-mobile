@@ -1,7 +1,10 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_list_screen.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
@@ -45,6 +48,69 @@ void main() {
       // Wait for tab switch animation
       await tester.pumpAndSettle();
       expect(find.text('Weekly Arena'), findsOneWidget);
+    });
+
+    testWidgets('shows the format of the tournaments, and filters by it', (tester) async {
+      final json = jsonDecode(kTournamentApiResponse) as Map<String, dynamic>;
+      final featured = json['featured'] as List<dynamic>;
+      final arena = featured.first as Map<String, dynamic>;
+      featured.add({
+        ...arena,
+        'id': 'robin001',
+        'system': 'robin',
+        'fullName': 'Autumn League',
+        'minutes': 14400,
+        'schedule': null,
+      });
+      final mockClient = MockClient(
+        (request) => request.url.path == '/api/tournament'
+            ? mockResponse(jsonEncode(json), 200)
+            : mockResponse('', 404),
+      );
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const TournamentListScreen(),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(mockClient, ref),
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      expect(
+        find.descendant(
+          of: find.widgetWithText(ListTile, 'Autumn League'),
+          matching: find.textContaining('Round-robin • '),
+        ),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Team battle • '), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Round-robin'));
+      await tester.pumpAndSettle();
+      expect(find.text('Autumn League'), findsOneWidget);
+      expect(find.text('<=2000 Arena'), findsNothing);
+
+      await tester.tap(find.widgetWithText(ChoiceChip, 'Round-robin'));
+      await tester.pumpAndSettle();
+      expect(find.text('<=2000 Arena'), findsOneWidget);
+    });
+
+    testWidgets('has no filter when there are only arenas', (tester) async {
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const TournamentListScreen(),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith(
+            (ref) => LichessClient(mockClient, ref),
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+      expect(find.byType(ChoiceChip), findsNothing);
     });
   });
 }

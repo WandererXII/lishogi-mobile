@@ -432,6 +432,32 @@ void main() {
       expect(find.text('1-10 / 13'), findsOneWidget);
     });
 
+    testWidgets('Shows an empty standing without players', (WidgetTester tester) async {
+      final mockClient = MockClient((request) {
+        if (request.url.path == '/tournament/82QbxlJb') {
+          return mockResponse(makeTournamentJson(standings: const [], nbPlayers: 0), 200);
+        }
+        return mockResponse('', 404);
+      });
+
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const TournamentScreen(id: TournamentId('82QbxlJb')),
+        overrides: {
+          lichessClientProvider: lichessClientProvider.overrideWith((ref) {
+            return LichessClient(mockClient, ref);
+          }),
+        },
+      );
+      await tester.pumpWidget(app);
+
+      // Wait for tournament data to load
+      await tester.pump();
+
+      expect(find.text('0 / 0'), findsOneWidget);
+      expect(find.text('1-0 / 0'), findsNothing);
+    });
+
     testWidgets('Displays featured game', (WidgetTester tester) async {
       const tournamentId = TournamentId('82QbxlJb');
 
@@ -489,6 +515,7 @@ void main() {
       final json =
           jsonDecode(makeTournamentJson(standings: const [], nbPlayers: 3)) as Map<String, dynamic>
             ..['system'] = 'robin'
+            ..['me'] = {'rank': 1, 'withdraw': false, 'gameId': null, 'username': 'Akira'}
             ..['standing'] = {
               'players': [
                 for (final (order, name) in ['Akira', 'Botan', 'Chika'].indexed)
@@ -504,7 +531,7 @@ void main() {
               ],
               'arrangements': [
                 {
-                  'id': 'arr1',
+                  'id': '82QbxlJb/akira;botan',
                   'user1': {'id': 'akira'},
                   'user2': {'id': 'botan'},
                   'color': 'sente',
@@ -514,7 +541,7 @@ void main() {
                   'plies': 90,
                 },
                 {
-                  'id': 'arr2',
+                  'id': '82QbxlJb/akira;chika',
                   'user1': {'id': 'akira'},
                   'user2': {'id': 'chika'},
                   'color': 'gote',
@@ -551,17 +578,20 @@ void main() {
       await tester.pumpWidget(app);
       await tester.pump();
 
-      final finished = find.widgetWithText(ListTile, 'Akira – Botan');
-      await tester.dragUntilVisible(finished, find.byType(ListView), const Offset(0, -250));
-      expect(find.descendant(of: finished, matching: find.text('0–1')), findsOneWidget);
+      // One line for each player.
+      Finder tileOf(String player) =>
+          find.ancestor(of: find.text(player), matching: find.byType(ListTile));
+      final finished = tileOf('Botan');
+      expect(find.descendant(of: finished, matching: find.text('Akira')), findsOneWidget);
+      // Akira lost: a point is for the defeat, three for the victory.
+      expect(find.descendant(of: finished, matching: find.text('1')), findsOneWidget);
+      expect(find.descendant(of: finished, matching: find.text('3')), findsOneWidget);
 
-      final ongoing = find.widgetWithText(ListTile, 'Akira – Chika');
-      expect(ongoing, findsOneWidget);
-      expect(find.descendant(of: ongoing, matching: find.textContaining('–1')), findsNothing);
-      expect(
-        find.descendant(of: ongoing, matching: find.text('Playing right now')),
-        findsOneWidget,
-      );
+      // Only the opponent in the games that the user has to play.
+      final ongoing = tileOf('Chika');
+      expect(find.descendant(of: ongoing, matching: find.text('Akira')), findsNothing);
+      expect(find.descendant(of: ongoing, matching: find.text('3')), findsNothing);
+      expect(find.descendant(of: ongoing, matching: find.text('You are playing!')), findsOneWidget);
 
       // Akira plays gote: the server says so with the id of the player.
       await tester.tap(ongoing);

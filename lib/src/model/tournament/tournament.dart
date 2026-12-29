@@ -84,6 +84,9 @@ sealed class const TournamentMeta._() with _$TournamentMeta {
     required Perf perf,
     required TournamentFreq? freq,
     required Variant variant,
+
+    /// Whether a password is needed to join.
+    @Default(false) bool isPrivate,
     TeamBattleData? teamBattle,
   }) = _TournamentMeta;
 
@@ -109,6 +112,7 @@ TournamentMeta _tournamentMetaFromPick(RequiredPick pick) {
       'freq',
     ).letOrNull((pick) => TournamentFreq.nameMap[pick.asStringOrThrow()]),
     variant: variant,
+    isPrivate: pick('private').asBoolOrFalse(),
     teamBattle: pick('teamBattle').asTeamBattleDataOrNull(),
   );
 }
@@ -191,11 +195,52 @@ sealed class const Tournament._() with _$Tournament {
     ChatData? chat,
     IList<TeamStanding>? teamStanding,
 
+    /// The rank and the score of the team of the user, only given when there are many teams.
+    TeamStanding? myTeam,
+
+    /// The games being played between the best players of an arena.
+    @Default(IListConst([])) IList<TournamentDuel> duels,
+
     /// The games to play in a tournament that is not an arena.
+    ///
+    /// Those of a round-robin are only there once something happened to them, see
+    /// [arrangementBetween].
     @Default(IListConst([])) IList<Arrangement> arrangements,
+
+    /// The users who ask to join, and those who may not. Only the organizer gets them.
+    @Default(IListConst([])) IList<LightUser> candidates,
+    @Default(IListConst([])) IList<LightUser> denied,
+
+    /// The position the games start from, if it is not the usual one.
+    ({String name, String sfen})? position,
   }) = _Tournament;
 
   bool get isArena => meta.format == .arena;
+
+  bool isOrganizer(UserId? userId) => userId != null && meta.createdBy == userId.value;
+
+  /// The game of a round-robin between two players, made up if nothing happened to it yet.
+  Arrangement arrangementBetween(UserId a, UserId b) {
+    final [user1, user2] = [a, b].sortedBy((id) => id.value);
+    final id = '${this.id}/$user1;$user2';
+    return arrangements.firstWhereOrNull((arrangement) => arrangement.id == id) ??
+        Arrangement(id: id, user1: user1, user2: user2);
+  }
+
+  /// The arrangement with this [id], or null if there is none.
+  Arrangement? arrangementById(String id) {
+    if (arrangements.firstWhereOrNull((arrangement) => arrangement.id == id) case final found?) {
+      return found;
+    }
+    if (meta.format != .robin) return null;
+    return switch (id.split('/').last.split(';')) {
+      [final user1, final user2] => arrangementBetween(UserId(user1), UserId(user2)),
+      _ => null,
+    };
+  }
+
+  StandingPlayer? playerOf(UserId? userId) =>
+      standing?.players.firstWhereOrNull((player) => player.user.id == userId);
 
   factory fromServerJson(Map<String, Object?> json) {
     return _tournamentFromPick(pick(json).required());
@@ -248,11 +293,20 @@ Tournament _tournamentFromPick(RequiredPick pick) {
     verdicts: pick('verdicts').asVerdictsOrThrow(),
     stats: pick('stats').letOrNull((p) => TournamentStats._fromPick(p)),
     chat: pick('chat').letOrNull((p) => chatDataFromPick(p)),
+    position: pick('position', 'sfen').value == null
+        ? null
+        : pick('position').letOrNull(
+            (p) => (name: p('name').asStringOrNull() ?? '', sfen: p('sfen').asStringOrThrow()),
+          ),
     proverb: pick('proverb').letOrNull(
       (p) => (japanese: p('japanese').asStringOrThrow(), english: p('english').asStringOrThrow()),
     ),
     teamStanding: pick('teamStanding').asTeamStandingListOrNull(),
+    myTeam: pick('myTeam').letOrNull(_teamStandingFromPick),
+    duels: _duelsFromPick(pick('duels')),
     arrangements: _arrangementsFromPick(pick('standing', 'arrangements')),
+    candidates: pick('candidates').asListOrEmpty((p) => p.asLightUserOrThrow()).toIList(),
+    denied: pick('denied').asListOrEmpty((p) => p.asLightUserOrThrow()).toIList(),
   );
 }
 
@@ -287,12 +341,21 @@ Tournament _updateTournamentFromPartialPick(Tournament tournament, RequiredPick 
     nbPlayers: pick('nbPlayers').asIntOrThrow(),
     standing: pick('standing').asStandingPageOrNull(),
     teamStanding: pick('teamStanding').asTeamStandingListOrNull(),
+    myTeam: pick('myTeam').letOrNull(_teamStandingFromPick),
+    duels: _duelsFromPick(pick('duels')),
     arrangements: _arrangementsFromPick(pick('standing', 'arrangements')),
+    candidates: pick('candidates').asListOrEmpty((p) => p.asLightUserOrThrow()).toIList(),
+    denied: pick('denied').asListOrEmpty((p) => p.asLightUserOrThrow()).toIList(),
   );
 }
 
 IList<Arrangement> _arrangementsFromPick(Pick pick) =>
     pick.asListOrEmpty((p) => Arrangement._fromPick(p.required())).toIList();
+
+/// The points of a game that is won, drawn or lost.
+typedef ArrangementPoints = ({int win, int draw, int loss});
+
+const ArrangementPoints kDefaultArrangementPoints = (win: 3, draw: 2, loss: 1);
 
 /// A game to play between two players of a tournament that is not an arena.
 @freezed
@@ -308,9 +371,23 @@ sealed class const Arrangement._() with _$Arrangement {
     /// The side of [user1], if it is decided.
     Side? side,
     GameId? gameId,
+
+    /// The games whose result was annulled.
+    @Default(IListConst([])) IList<GameId> annulledGameIds,
     GameStatus? status,
     UserId? winner,
+
+    /// When the players agreed to play, or the organizer decided it.
     DateTime? scheduledAt,
+
+    /// The times suggested by the players, until they agree on one.
+    DateTime? suggestedAt1,
+    DateTime? suggestedAt2,
+
+    /// Whether the organizer decided the time.
+    @Default(false) bool isTimeLocked,
+    DateTime? startedAt,
+    @Default(kDefaultArrangementPoints) ArrangementPoints points,
   }) = _Arrangement;
 
   factory fromServerJson(Map<String, Object?> json) => Arrangement._fromPick(pick(json).required());
@@ -319,6 +396,25 @@ sealed class const Arrangement._() with _$Arrangement {
   bool get isOngoing =>
       gameId != null && (status == null || status!.value <= GameStatus.started.value);
 
+  bool get isFinished => gameId != null && !isOngoing;
+
+  bool isPlayer(UserId? userId) => userId != null && (userId == user1 || userId == user2);
+
+  UserId? opponentOf(UserId userId) => userId == user1 ? user2 : user1;
+
+  Side? sideOf(UserId userId) => userId == user1 ? side : side?.opposite;
+
+  DateTime? suggestedBy(UserId userId) => userId == user1 ? suggestedAt1 : suggestedAt2;
+
+  /// The points that the game gave to [userId], null as long as it is not finished.
+  int? pointsOf(UserId? userId) => !isFinished || !isPlayer(userId)
+      ? null
+      : winner == null
+      ? points.draw
+      : winner == userId
+      ? points.win
+      : points.loss;
+
   factory _fromPick(RequiredPick pick) => Arrangement(
     id: pick('id').asStringOrThrow(),
     user1: pick('user1', 'id').asUserIdOrNull(),
@@ -326,11 +422,51 @@ sealed class const Arrangement._() with _$Arrangement {
     name: pick('name').asStringOrNull(),
     side: pick('color').asSideOrNull(),
     gameId: pick('gameId').asGameIdOrNull(),
+    annulledGameIds: pick('prevGameIds').asListOrEmpty((p) => p.asGameIdOrThrow()).toIList(),
     status: pick('status').asGameStatusOrNull(),
     winner: pick('winner').asUserIdOrNull(),
     scheduledAt: pick('scheduledAt').asDateTimeFromMillisecondsOrNull(),
+    suggestedAt1: pick('user1', 'scheduledAt').asDateTimeFromMillisecondsOrNull(),
+    suggestedAt2: pick('user2', 'scheduledAt').asDateTimeFromMillisecondsOrNull(),
+    isTimeLocked: pick('locked').asBoolOrFalse(),
+    startedAt: pick('startedAt').asDateTimeFromMillisecondsOrNull(),
+    points: (
+      win: pick('points', 'w').asIntOrNull() ?? kDefaultArrangementPoints.win,
+      draw: pick('points', 'd').asIntOrNull() ?? kDefaultArrangementPoints.draw,
+      loss: pick('points', 'l').asIntOrNull() ?? kDefaultArrangementPoints.loss,
+    ),
   );
 }
+
+/// A game being played between two of the best players of an arena.
+typedef TournamentDuel = ({GameId id, TournamentDuelPlayer player1, TournamentDuelPlayer player2});
+
+typedef TournamentDuelPlayer = ({LightUser user, int? rating, int? rank});
+
+IList<TournamentDuel> _duelsFromPick(Pick pick) => pick
+    .asListOrEmpty((duel) {
+      final players = duel('p').asListOrEmpty(
+        (p) => (
+          user: LightUser(
+            id: UserId.fromUserName(p('n').asStringOrThrow()),
+            name: p('n').asStringOrThrow(),
+            title: p('t').asStringOrNull(),
+          ),
+          rating: p('r').asIntOrNull(),
+          rank: p('k').asIntOrNull(),
+        ),
+      );
+      return switch (players) {
+        [final player1, final player2] => (
+          id: duel('id').asGameIdOrThrow(),
+          player1: player1,
+          player2: player2,
+        ),
+        _ => null,
+      };
+    })
+    .nonNulls
+    .toIList();
 
 typedef StandingSheet = ({bool fire, IList<int> scores});
 
@@ -344,6 +480,9 @@ sealed class const StandingPlayer._() with _$StandingPlayer {
     required int rank,
     required StandingSheet sheet,
     required bool withdraw,
+
+    /// Whether the organizer removed the player, whose points don't count anymore.
+    @Default(false) bool isKicked,
     TeamId? teamId,
   }) = _StandingPlayer;
 }
@@ -363,6 +502,7 @@ StandingPlayer _standingPlayerFromPick(RequiredPick pick, {int? rank}) {
       scores: pick('sheet', 'scores').asListOrEmpty(_sheetScoreFromPick).toIList(),
     ),
     withdraw: pick('withdraw').asBoolOrFalse(),
+    isKicked: pick('kicked').asBoolOrFalse(),
     teamId: pick('team').asTeamIdOrNull(),
   );
 }
@@ -522,7 +662,10 @@ extension TournamentExtension on Pick {
       final players = requiredPick('players')
           .asListOrThrow((p) => p.required())
           .sortedByCompare(
-            (p) => (p('score').asIntOrThrow(), p('magicScore').asIntOrNull() ?? 0),
+            (p) => (
+              p('kicked').asBoolOrFalse() ? -1 : p('score').asIntOrThrow(),
+              p('magicScore').asIntOrNull() ?? 0,
+            ),
             (a, b) => a.$1 != b.$1 ? b.$1.compareTo(a.$1) : b.$2.compareTo(a.$2),
           );
       return (

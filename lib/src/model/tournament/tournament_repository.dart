@@ -117,4 +117,16 @@ class TournamentRepository(final http.Client client, final Aggregator aggregator
       headers: {'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'},
     );
   }
+
+  /// Challenges the opponent to the game of an arrangement, and returns the challenge: that of the
+  /// opponent, if they were faster.
+  Future<ChallengeId> challengeToArrangement(TournamentId id, String arrangementId) {
+    return client.postReadJson(
+      // The id of a round-robin arrangement begins with that of the tournament.
+      Uri(path: '/challenge/tournament/$id/${arrangementId.split('/').last}'),
+      headers: {'Accept': 'application/json', 'X-Requested-With': 'XMLHttpRequest'},
+      mapper: (Map<String, dynamic> json) =>
+          ChallengeId(pick(json, 'redirect').asStringOrThrow().split('/').last),
+    );
+  }
 }

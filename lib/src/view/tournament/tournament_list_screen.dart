@@ -3,9 +3,9 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
+import 'package:lichess_mobile/src/model/game/game.dart' show TournamentFormat;
 import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_providers.dart';
-import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_colors.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -19,6 +19,7 @@ import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
 import 'package:lichess_mobile/src/widgets/haptic_refresh_indicator.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
+import 'package:lichess_mobile/src/widgets/platform_choice_chip.dart';
 import 'package:lichess_mobile/src/widgets/platform_tab_bar.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
 import 'package:material_ui/material_ui.dart';
@@ -163,12 +164,19 @@ class const _TournamentListBody({
 class _TournamentListBodyState() extends ConsumerState<_TournamentListBody> {
   final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey = GlobalKey<RefreshIndicatorState>();
 
+  /// The only format to show, null for all of them.
+  TournamentFormat? _format;
+
   @override
   Widget build(BuildContext context) {
     final List<LightTournament> systemTours = [];
     final List<LightTournament> userTours = [];
 
+    final formats = {for (final tournament in widget.tournaments) tournament.meta.format};
+    final format = formats.contains(_format) ? _format : null;
+
     for (final tournament in widget.tournaments) {
+      if (format != null && tournament.meta.format != format) continue;
       if (tournament.isSystemTournament) {
         systemTours.add(tournament);
       } else {
@@ -214,12 +222,35 @@ class _TournamentListBodyState() extends ConsumerState<_TournamentListBody> {
       key: _refreshIndicatorKey,
       onRefresh: () async => await ref.refresh(tournamentsProvider),
       child: ListView.separated(
-        shrinkWrap: true,
-        itemCount: tournamentListItems.length,
-        separatorBuilder: (context, index) => Theme.of(context).platform == TargetPlatform.iOS
+        // Pulled down to refresh even when it is short.
+        physics: const AlwaysScrollableScrollPhysics(),
+        itemCount: tournamentListItems.length + 1,
+        separatorBuilder: (context, index) =>
+            index > 0 && Theme.of(context).platform == TargetPlatform.iOS
             ? const PlatformDivider(height: 1, cupertinoHasLeading: true)
             : const SizedBox.shrink(),
-        itemBuilder: (context, index) => tournamentListItems[index],
+        itemBuilder: (context, index) => index > 0
+            ? tournamentListItems[index - 1]
+            // The formats, if there is a choice.
+            : formats.length < 2
+            ? const SizedBox.shrink()
+            : SingleChildScrollView(
+                scrollDirection: .horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 4.0),
+                child: Row(
+                  spacing: 8.0,
+                  children: [
+                    for (final choice in TournamentFormat.values)
+                      if (formats.contains(choice))
+                        PlatformChoiceChip(
+                          label: Text(choice.label),
+                          selected: format == choice,
+                          onSelected: (isSelected) =>
+                              setState(() => _format = isSelected ? choice : null),
+                        ),
+                  ],
+                ),
+              ),
       ),
     );
   }
@@ -241,10 +272,34 @@ class const _TournamentListItem({required final LightTournament tournament})
   @override
   Widget build(BuildContext context) {
     return ListTile(
-      leading: Icon(tournament.meta.perf.icon, color: _iconColor(tournament)),
-      title: Text(tournament.meta.fullName, overflow: TextOverflow.ellipsis, maxLines: 2),
+      leading: Icon(tournament.meta.formatIcon, color: _iconColor(tournament)),
+      title: Text.rich(
+        TextSpan(
+          children: [
+            TextSpan(text: tournament.meta.fullName),
+            if (tournament.meta.isPrivate)
+              const WidgetSpan(
+                alignment: .middle,
+                child: Padding(
+                  padding: EdgeInsets.only(left: 4.0),
+                  child: Icon(Icons.lock_outlined, size: 16.0),
+                ),
+              ),
+          ],
+        ),
+        overflow: TextOverflow.ellipsis,
+        maxLines: 2,
+      ),
       subtitle: Text(
-        '${tournament.meta.timeControlLabel(context.l10n)} ${tournament.meta.rated ? context.l10n.rated : context.l10n.casual} • ${tournament.meta.durationLabel(context.l10n)}',
+        [
+          tournament.meta.formatLabel(context.l10n),
+          tournament.meta.timeControlLabel(context.l10n),
+          if (tournament.meta.variant != Variant.standard)
+            tournament.meta.variant.label(context.l10n),
+          // Most are rated.
+          if (!tournament.meta.rated) context.l10n.casual,
+          tournament.meta.durationLabel(context.l10n),
+        ].join(' • '),
       ),
       trailing: Column(
         mainAxisAlignment: MainAxisAlignment.center,

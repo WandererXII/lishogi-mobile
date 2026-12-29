@@ -299,6 +299,38 @@ class TournamentController(final TournamentId id)
           .join(state.id, teamId: teamId, entryCode: entryCode);
     }
   }
+
+  /// Suggests to play [arrangement] at [time], or takes the suggestion back.
+  ///
+  /// It is agreed if the opponent suggested the same time.
+  void suggestTime(Arrangement arrangement, DateTime? time) {
+    _socketClient?.send('arrangement-time', {
+      'id': arrangement.id,
+      't': ?time?.millisecondsSinceEpoch,
+    });
+  }
+
+  // The actions of the organizer. The server answers with a `reload`.
+
+  void answerCandidate(UserId userId, {required bool accept}) {
+    _socketClient?.send('process-candidate', {'u': userId.value, 'v': accept});
+  }
+
+  /// Removes a player for good.
+  void kickPlayer(UserId userId) {
+    _socketClient?.send('player-kick', {'v': userId.value});
+  }
+
+  void setJoiningClosed(bool isClosed) {
+    _socketClient?.send('close-joining', {'v': isClosed});
+  }
+
+  /// Takes back the points of the game of [arrangement], which can be played again.
+  void annulResult(Arrangement arrangement) {
+    if (arrangement.gameId case final gameId?) {
+      _socketClient?.send('arrangement-annul', {'id': arrangement.id, 'gid': gameId.value});
+    }
+  }
 }
 
 @freezed
