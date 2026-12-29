@@ -1,10 +1,8 @@
-import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level.dart';
 import 'package:lichess_mobile/src/model/learn/learn_progress.dart';
 import 'package:lichess_mobile/src/model/learn/learn_score.dart';
 import 'package:lichess_mobile/src/model/learn/learn_stages.dart';
-import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
@@ -13,6 +11,7 @@ import 'package:lichess_mobile/src/view/learn/learn_stage_screen.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
+import 'package:lichess_mobile/src/widgets/shogi_piece_icon.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
@@ -176,6 +175,7 @@ class const _CategorySection({
   required final LearnStage? nextStage,
 }) extends StatelessWidget {
   static const _spacing = 8.0;
+  static const _maxColumns = 4;
 
   @override
   Widget build(BuildContext context) {
@@ -204,28 +204,26 @@ class const _CategorySection({
           builder: (context, constraints) {
             final columns = ((constraints.maxWidth + _spacing) / (minCardWidth + _spacing))
                 .floor()
-                .clamp(1, 4);
-            // The cards are spread evenly over the rows, so that no row is left with a hole.
-            final rows = (stages.length / columns).ceil();
+                .clamp(1, _maxColumns);
+            // All the cards of all the categories have the same size: the last row can have holes.
             return Column(
               spacing: _spacing,
               children: [
-                for (var row = 0; row < rows; row++)
+                for (var row = 0; row < stages.length; row += columns)
                   IntrinsicHeight(
                     child: Row(
                       crossAxisAlignment: .stretch,
                       spacing: _spacing,
                       children: [
-                        for (final stage in stages.sublist(
-                          row * stages.length ~/ rows,
-                          (row + 1) * stages.length ~/ rows,
-                        ))
+                        for (var i = row; i < row + columns; i++)
                           Expanded(
-                            child: _StageCard(
-                              stage: stage,
-                              progress: progress,
-                              isNext: stage == nextStage,
-                            ),
+                            child: i < stages.length
+                                ? _StageCard(
+                                    stage: stages[i],
+                                    progress: progress,
+                                    isNext: stages[i] == nextStage,
+                                  )
+                                : const SizedBox.shrink(),
                           ),
                       ],
                     ),
@@ -266,11 +264,17 @@ class const _StageCard({
               LearnStageIcon(stage: stage, size: 52.0, color: colorScheme.primary),
               const SizedBox(height: 8.0),
               Expanded(
-                child: Center(
-                  child: Text(
-                    stage.title(context.l10n),
-                    textAlign: TextAlign.center,
-                    style: TextTheme.of(context).labelLarge,
+                child: ConstrainedBox(
+                  // Two lines, for the cards of all the rows to be of the same height.
+                  constraints: BoxConstraints(
+                    minHeight: MediaQuery.textScalerOf(context).scale(40.0),
+                  ),
+                  child: Center(
+                    child: Text(
+                      stage.title(context.l10n),
+                      textAlign: TextAlign.center,
+                      style: TextTheme.of(context).labelLarge,
+                    ),
                   ),
                 ),
               ),
@@ -299,58 +303,69 @@ class const _StageCard({
   }
 }
 
-/// The illustration of a learn stage: the piece it is about, or an icon.
+/// The illustration of a learn stage, always a line icon of the same size: the sign on the piece it is
+/// about, or what it teaches.
 class const LearnStageIcon({
   required final LearnStage stage,
   required final double size,
-
-  /// The color of the icon, if it is not a piece.
   final Color? color,
-}) extends ConsumerWidget {
+}) extends StatelessWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final role = switch (stage.key) {
-      'king' => Role.king,
-      'gold' => Role.gold,
-      'silver' => Role.silver,
-      'knight' => Role.knight,
-      'lance' => Role.lance,
-      'bishop' => Role.bishop,
-      'rook' => Role.rook,
-      'pawn' => Role.pawn,
+  Widget build(BuildContext context) {
+    final iconColor = color ?? ColorScheme.of(context).primary;
+    final sign = switch (stage.key) {
+      'king' => '王',
+      'gold' => '金',
+      'silver' => '銀',
+      'knight' => '桂',
+      'lance' => '香',
+      'bishop' => '角',
+      'rook' => '飛',
+      'pawn' => '歩',
       _ => null,
     };
-    if (role != null) {
-      final asset = ref
-          .watch(boardPreferencesProvider.select((prefs) => prefs.pieceSet))
-          .assets
-          .assetFor(Piece(side: Side.sente, role: role), facingUp: true);
-      return Image.asset(
-        asset.assetName,
-        bundle: asset.bundle,
-        package: asset.package,
-        width: size,
-        height: size,
-      );
-    }
-    return SizedBox.square(
-      dimension: size,
-      child: Icon(
-        switch (stage.key) {
-          'introduction' => Symbols.waving_hand,
-          'capture' => Symbols.swords,
-          'drop' => Symbols.place_item,
-          'protection' => Symbols.shield,
-          'check1' => Symbols.priority_high,
-          'outOfCheck' => Symbols.directions_run,
-          'checkmate1' => Symbols.trophy,
-          'setup' => Symbols.grid_on,
-          'repetition' => Symbols.repeat,
-          'value' => Symbols.balance,
-          _ => Symbols.school,
-        },
-        size: size * 0.8,
-        color: color,
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: size,
+        child: sign != null
+            ? Stack(
+                alignment: .center,
+                children: [
+                  ShogiPieceIcon(size: size, color: iconColor),
+                  Padding(
+                    // The piece is wider at the bottom.
+                    padding: EdgeInsets.only(top: size * 0.12),
+                    child: Text(
+                      sign,
+                      locale: const Locale('ja'),
+                      textScaler: TextScaler.noScaling,
+                      style: TextStyle(
+                        fontSize: size * 0.42,
+                        height: 1.0,
+                        fontWeight: .w600,
+                        color: iconColor,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Icon(
+                switch (stage.key) {
+                  'introduction' => Symbols.waving_hand,
+                  'capture' => Symbols.swords,
+                  'drop' => Symbols.place_item,
+                  'protection' => Symbols.shield,
+                  'check1' => Symbols.priority_high,
+                  'outOfCheck' => Symbols.directions_run,
+                  'checkmate1' => Symbols.trophy,
+                  'setup' => Symbols.grid_on,
+                  'repetition' => Symbols.repeat,
+                  'value' => Symbols.balance,
+                  _ => Symbols.school,
+                },
+                size: size * 0.88,
+                color: iconColor,
+              ),
       ),
     );
   }

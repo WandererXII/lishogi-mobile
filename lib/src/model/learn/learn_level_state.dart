@@ -46,6 +46,9 @@ sealed class const LearnLevelState._() with _$LearnLevelState {
   /// The stars still to collect.
   ISet<Square> get obstacles => level.obstacles.removeAll(moves.map((played) => played.move.to));
 
+  /// What the player has to do now.
+  LearnText get goal => level.goalAfter(moves);
+
   MoveOrDrop? get lastMove => moves.lastOrNull?.move;
 
   List<LearnShape> get shapes => level.shapes?.call(level, moves) ?? const [];
@@ -76,6 +79,14 @@ sealed class const LearnLevelState._() with _$LearnLevelState {
   /// The destinations of the pieces of the player.
   Map<Square, Set<Square>> get playerMoveDests {
     if (!isPlayerTurn) return const {};
+    if (level.isGuided) {
+      return switch (level.scenario[moves.length].move) {
+        NormalMove(:final from, :final to) => {
+          from: {to},
+        },
+        DropMove() => const {},
+      };
+    }
     final position = _playerPosition;
     return {
       for (final from in position.board.bySide(level.side).squares)
@@ -88,6 +99,14 @@ sealed class const LearnLevelState._() with _$LearnLevelState {
   /// The destinations of the pieces in the hand of the player.
   Map<Role, Set<Square>> get playerDropDests {
     if (!isPlayerTurn) return const {};
+    if (level.isGuided) {
+      return switch (level.scenario[moves.length].move) {
+        DropMove(:final role, :final to) => {
+          role: {to},
+        },
+        NormalMove() => const {},
+      };
+    }
     final position = _playerPosition;
     return {
       for (final role in displayPosition.hands.side(level.side).roles)

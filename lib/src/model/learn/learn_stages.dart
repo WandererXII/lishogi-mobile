@@ -9,7 +9,8 @@ import 'package:meta/meta.dart';
 /// The learn stages, ported from `ui/learn/src/stages/*.ts` of lishogi.
 ///
 /// Keep the order and the content in sync with the website: progress is stored per stage key and
-/// level id there too, see [LearnStage.levelId].
+/// level id there too, see [LearnStage.levelId]. The introduction has another order and one more level,
+/// which is why its levels have explicit ids.
 
 /// All the categories, in display order.
 final IList<LearnCategory> learnCategories = IList([
@@ -49,22 +50,58 @@ final _introduction = LearnStage(
   subtitle: (l10n) => l10n.learnIntroBasics,
   intro: (l10n) => l10n.learnIntroIntro,
   complete: (l10n) => l10n.learnIntroCompleteTwo,
-  // The first level of the website is about choosing a piece design, which is a setting here.
-  firstLevelId: 2,
   levels: IList([
     LearnLevel(
-      goal: (l10n) => l10n.learnPromotionZone,
+      id: 1,
+      isPieceChoice: true,
+      // The rest of the text says where the setting is on the website.
+      goal: (l10n) => l10n.learnChoosePieceDesign.split('\n').first,
+      sfen: '9/9/9/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b -',
+      nbMoves: 1,
+      success: always,
+    ),
+    LearnLevel(
+      id: kFirstLocalLearnLevelId,
+      isGuided: true,
+      goal: (l10n) =>
+          'Players take turns, and black (sente) begins. Your pieces point up, those of your opponent '
+          'point down. Tap your pawn, then the square in front of it.',
+      nextGoals: [
+        (l10n) => 'Your turn again. Move onto a piece of your opponent to capture it.',
+        (l10n) =>
+            'Captured pieces are yours to drop back on the board. Drop the gold in front of the king: '
+            'it cannot escape. This is checkmate, and it wins the game!',
+      ].lock,
+      sfen: '4k4/9/4P1p2/2g6/9/9/2P6/9/4K4 b -',
+      nbMoves: 3,
+      success: scenarioSuccess,
+      failure: scenarioFailure,
+      shapes: all([
+        onPly(0, [arrow('7g', '7f')]),
+        onPly(2, [arrow('7f', '7e')]),
+        onPly(4, [handArrow(.gold, '5b')]),
+      ]),
+      scenario: scenario(['7g7f', '7d7e', '7f7e', '3c3d', 'G*5b'], first: .sente),
+    ),
+    LearnLevel(
+      id: 3,
+      goal: (l10n) =>
+          'This is how every game begins. The first player is called sente, or black, and the second '
+          'one gote, or white. Make any move as sente to continue.',
+      sfen: 'lnsgkgsnl/1r5b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b -',
+      nbMoves: 1,
+      success: always,
+    ),
+    LearnLevel(
+      id: 2,
+      goal: (l10n) =>
+          'The three rows farthest from you are the promotion zone. Most pieces can promote there: they '
+          'flip over and become stronger. Move the pawn and promote it.',
       sfen: '9/9/9/4P4/9/9/9/9/9 b -',
       nbMoves: 1,
       success: always,
       shapes: initial([arrow('5d', '5c')]),
       highlights: promotionZoneSquares,
-    ),
-    LearnLevel(
-      goal: (l10n) => l10n.learnSenteGoesFirst,
-      sfen: '9/9/9/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL b -',
-      nbMoves: 1,
-      success: always,
     ),
   ]),
 );

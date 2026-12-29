@@ -21,8 +21,18 @@ class const LearnProgress(final IMap<String, IMap<int, int>> _scores) {
   static const empty = LearnProgress(IMapConst({}));
 
   /// The most stars won in the level at [levelIndex] of [stage], or 0 if it was not completed.
-  int levelScore(LearnStage stage, int levelIndex) =>
-      _scores[stage.key]?[stage.levelId(levelIndex)] ?? 0;
+  ///
+  /// A level that only the app has counts as completed with the rest of its stage: who did the stage on
+  /// the website has nothing left to do.
+  int levelScore(LearnStage stage, int levelIndex) {
+    final scores = _scores[stage.key];
+    final score = scores?[stage.levelId(levelIndex)] ?? 0;
+    if (score > 0 || !stage.levels[levelIndex].isLocal) return score;
+    final isRestCompleted = stage.levels.indexed.every(
+      (entry) => entry.$2.isLocal || (scores?[stage.levelId(entry.$1)] ?? 0) > 0,
+    );
+    return isRestCompleted ? kLearnMaxScore : 0;
+  }
 
   /// The scores of each level of [stage], 0 for levels not completed.
   IList<int> stageScores(LearnStage stage) =>
@@ -53,10 +63,16 @@ class const LearnProgress(final IMap<String, IMap<int, int>> _scores) {
 
   /// The overall progress, from 0 to 100.
   ///
-  /// It is 0 without any star and 100 with all of them only.
+  /// It is 0 without any star and 100 with all of them only. The levels that only the app has are left
+  /// out, for the same progress as on the website.
   int get percent {
-    final max = learnStages.fold(0, (sum, stage) => sum + stage.levels.length) * kLearnMaxScore;
-    final total = learnStages.fold(0, (sum, stage) => sum + stageScore(stage));
+    final scores = [
+      for (final stage in learnStages)
+        for (final (index, level) in stage.levels.indexed)
+          if (!level.isLocal) levelScore(stage, index),
+    ];
+    final max = scores.length * kLearnMaxScore;
+    final total = scores.sum;
     if (total <= 0) return 0;
     if (total >= max) return 100;
     return (total / max * 100).round().clamp(1, 99);
@@ -116,12 +132,13 @@ class const LearnProgressStorage(final Database _db) {
     });
   }
 
-  /// The scores that the server does not have yet.
+  /// The scores that the server does not have yet, without those of the levels it does not know.
   Future<IList<LearnScore>> fetchUnsynced() async {
     final rows = await _db.query(
       _tableName,
       columns: ['stageKey', 'levelId', 'score'],
-      where: 'syncedAt IS NULL',
+      where: 'syncedAt IS NULL AND levelId < ?',
+      whereArgs: [kFirstLocalLearnLevelId],
     );
     return [
       for (final row in rows)

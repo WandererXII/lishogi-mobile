@@ -104,124 +104,120 @@ class const _Body() extends ConsumerWidget {
     final haveIFavoriteStudies =
         authUser != null && (ref.watch(_myFavoriteStudiesLengthProvider).value ?? 0) > 0;
 
-    return ListTileTheme.merge(
-      iconColor: Theme.of(context).colorScheme.primary,
-      child: HapticRefreshIndicator(
-        onRefresh: () => _refreshData(ref),
-        child: ListView(
-          controller: learnScrollController,
-          // Keep the list scrollable even when it is short, so that pulling to
-          // refresh still works while the studies are hidden by an outage.
-          physics: const AlwaysScrollableScrollPhysics(),
-          children: [
+    return HapticRefreshIndicator(
+      onRefresh: () => _refreshData(ref),
+      child: ListView(
+        controller: learnScrollController,
+        // Keep the list scrollable even when it is short, so that pulling to
+        // refresh still works while the studies are hidden by an outage.
+        physics: const AlwaysScrollableScrollPhysics(),
+        children: [
+          ListSection(
+            hasLeading: true,
+            children: [
+              ListTile(
+                leading: const ShogiPieceIcon(),
+                trailing: Theme.of(context).platform == TargetPlatform.iOS
+                    ? const CupertinoListTileChevron()
+                    : basicsPercent > 0
+                    ? Text('$basicsPercent%')
+                    : null,
+                title: Text(context.l10n.shogiBasics, style: Styles.callout),
+                subtitle: basicsPercent > 0
+                    ? Padding(
+                        padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
+                        child: LinearProgressIndicator(
+                          value: basicsPercent / 100,
+                          borderRadius: const BorderRadius.all(Radius.circular(3.0)),
+                          minHeight: 6.0,
+                        ),
+                      )
+                    : null,
+                onTap: () => Navigator.of(context).push(LearnScreen.buildRoute()),
+              ),
+            ],
+          ),
+          // Shogi basics works offline, so only the studies are
+          // replaced by the outage message.
+          if (connectionStatus.isServerUnavailable) const ServerOutageDisplay(),
+          if (connectionStatus == LichessConnectionStatus.networkDown)
             ListSection(
+              header: Text(context.l10n.studyMenu),
               hasLeading: true,
               children: [
                 ListTile(
-                  leading: const ShogiPieceIcon(),
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
-                      : basicsPercent > 0
-                      ? Text('$basicsPercent%')
-                      : null,
-                  title: Text(context.l10n.shogiBasics, style: Styles.callout),
-                  subtitle: basicsPercent > 0
-                      ? Padding(
-                          padding: const EdgeInsets.only(top: 8.0, bottom: 4.0),
-                          child: LinearProgressIndicator(
-                            value: basicsPercent / 100,
-                            borderRadius: const BorderRadius.all(Radius.circular(3.0)),
-                            minHeight: 6.0,
-                          ),
-                        )
-                      : null,
-                  onTap: () => Navigator.of(context).push(LearnScreen.buildRoute()),
+                  leading: Icon(
+                    Icons.cloud_off_outlined,
+                    color: textShade(context, Styles.subtitleOpacity),
+                  ),
+                  title: Text(context.l10n.mobileStudiesOffline),
                 ),
               ],
             ),
-            // Shogi basics works offline, so only the studies are
-            // replaced by the outage message.
-            if (connectionStatus.isServerUnavailable) const ServerOutageDisplay(),
-            if (connectionStatus == LichessConnectionStatus.networkDown)
-              ListSection(
+          if (connectionStatus == LichessConnectionStatus.online) ...[
+            switch (ref.watch(_hotStudiesProvider)) {
+              AsyncData(:final value) => ListSection(
                 header: Text(context.l10n.studyMenu),
+                onHeaderTap: () =>
+                    Navigator.of(context).pushHidingTabBar(StudyListScreen.buildRoute()),
                 hasLeading: true,
                 children: [
-                  ListTile(
-                    // Grey, unlike the icons of the tappable rows.
-                    leading: Icon(
-                      Icons.cloud_off_outlined,
-                      color: textShade(context, Styles.subtitleOpacity),
+                  for (final study in value.take(5))
+                    StudyListItem(
+                      study: study,
+                      titleMaxLines: 1,
+                      onTap: (context, study) => Navigator.of(context).pushHidingTabBar(
+                        StudyScreen.buildRoute((id: study.id, initialChapter: null)),
+                      ),
                     ),
-                    title: Text(context.l10n.mobileStudiesOffline),
-                  ),
                 ],
               ),
-            if (connectionStatus == LichessConnectionStatus.online) ...[
-              switch (ref.watch(_hotStudiesProvider)) {
-                AsyncData(:final value) => ListSection(
-                  header: Text(context.l10n.studyMenu),
-                  onHeaderTap: () =>
-                      Navigator.of(context).pushHidingTabBar(StudyListScreen.buildRoute()),
-                  hasLeading: true,
-                  children: [
-                    for (final study in value.take(5))
-                      StudyListItem(
-                        study: study,
-                        titleMaxLines: 1,
-                        onTap: (context, study) => Navigator.of(context).pushHidingTabBar(
-                          StudyScreen.buildRoute((id: study.id, initialChapter: null)),
-                        ),
-                      ),
-                  ],
+              AsyncError() => const Padding(
+                padding: Styles.bodySectionPadding,
+                child: Text('Could not load studies.'),
+              ),
+              _ => Shimmer(
+                child: ShimmerLoading(
+                  isLoading: true,
+                  child: ListSection.loading(itemsNumber: 5, header: true, hasLeading: true),
                 ),
-                AsyncError() => const Padding(
-                  padding: Styles.bodySectionPadding,
-                  child: Text('Could not load studies.'),
-                ),
-                _ => Shimmer(
-                  child: ShimmerLoading(
-                    isLoading: true,
-                    child: ListSection.loading(itemsNumber: 5, header: true, hasLeading: true),
-                  ),
-                ),
-              },
-              if (haveIStudies || haveIFavoriteStudies)
-                ListSection(
-                  hasLeading: true,
-                  margin: Styles.horizontalBodyPadding.add(Styles.sectionBottomPadding),
-                  children: [
-                    if (haveIStudies)
-                      ListTile(
-                        leading: const Icon(Symbols.local_library),
-                        trailing: Theme.of(context).platform == TargetPlatform.iOS
-                            ? const CupertinoListTileChevron()
-                            : null,
-                        title: Text(context.l10n.studyMyStudies),
-                        onTap: connectionStatus == LichessConnectionStatus.online
-                            ? () => Navigator.of(context).pushHidingTabBar(
-                                StudyListScreen.buildRoute(initialCategory: StudyCategory.mine),
-                              )
-                            : null,
-                      ),
-                    if (haveIFavoriteStudies)
-                      ListTile(
-                        leading: const Icon(Symbols.favorite),
-                        trailing: Theme.of(context).platform == TargetPlatform.iOS
-                            ? const CupertinoListTileChevron()
-                            : null,
-                        title: Text(context.l10n.studyMyFavoriteStudies),
-                        onTap: connectionStatus == LichessConnectionStatus.online
-                            ? () => Navigator.of(context).pushHidingTabBar(
-                                StudyListScreen.buildRoute(initialCategory: StudyCategory.likes),
-                              )
-                            : null,
-                      ),
-                  ],
-                ),
-            ],
+              ),
+            },
+            if (haveIStudies || haveIFavoriteStudies)
+              ListSection(
+                hasLeading: true,
+                margin: Styles.horizontalBodyPadding.add(Styles.sectionBottomPadding),
+                children: [
+                  if (haveIStudies)
+                    ListTile(
+                      leading: const Icon(Symbols.local_library),
+                      trailing: Theme.of(context).platform == TargetPlatform.iOS
+                          ? const CupertinoListTileChevron()
+                          : null,
+                      title: Text(context.l10n.studyMyStudies),
+                      onTap: connectionStatus == LichessConnectionStatus.online
+                          ? () => Navigator.of(context).pushHidingTabBar(
+                              StudyListScreen.buildRoute(initialCategory: StudyCategory.mine),
+                            )
+                          : null,
+                    ),
+                  if (haveIFavoriteStudies)
+                    ListTile(
+                      leading: const Icon(Symbols.favorite),
+                      trailing: Theme.of(context).platform == TargetPlatform.iOS
+                          ? const CupertinoListTileChevron()
+                          : null,
+                      title: Text(context.l10n.studyMyFavoriteStudies),
+                      onTap: connectionStatus == LichessConnectionStatus.online
+                          ? () => Navigator.of(context).pushHidingTabBar(
+                              StudyListScreen.buildRoute(initialCategory: StudyCategory.likes),
+                            )
+                          : null,
+                    ),
+                ],
+              ),
           ],
-        ),
+        ],
       ),
     );
   }

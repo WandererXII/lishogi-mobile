@@ -18,6 +18,7 @@ import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
+import 'package:lichess_mobile/src/view/learn/learn_piece_choice.dart';
 import 'package:lichess_mobile/src/view/learn/learn_screen.dart';
 import 'package:lichess_mobile/src/view/settings/sound_toggle_button.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
@@ -73,6 +74,7 @@ class _BodyState() extends ConsumerState<_Body> {
       // A new level replaces the position without animation.
       final isNewLevel =
           prev?.level != level.level || level.moves.length < (prev?.moves.length ?? 0);
+      if (prev?.level != level.level) _boardController.resetZoom();
       _boardController.updatePosition(_gameData(level), animate: !isNewLevel, resetPremove: true);
     });
   }
@@ -108,6 +110,12 @@ class _BodyState() extends ConsumerState<_Body> {
           child: _StageLayout(
             stage: widget.stage,
             levels: _LevelStrip(state: state),
+            content: state.level.level.isPieceChoice
+                ? LearnPieceChoice(
+                    goal: state.level.goal(context.l10n),
+                    onDone: controller.completePieceChoice,
+                  )
+                : null,
             instructionsBuilder: (style) => _Instructions(state: state, style: style),
             boardBuilder: (layout) => _LearnBoard(
               layout: layout,
@@ -141,6 +149,8 @@ class const _StageLayout({
   required final LearnStage stage,
   required final Widget levels,
 
+  /// Replaces the board and the instructions.
+  final Widget? content,
   required final Widget Function(TextStyle style) instructionsBuilder,
   required final Widget Function(BoardLayout layout) boardBuilder,
 }) extends ConsumerWidget {
@@ -169,6 +179,19 @@ class const _StageLayout({
     return LayoutBuilder(
       builder: (context, constraints) {
         final BoxConstraints(:maxWidth, :maxHeight) = constraints;
+
+        if (content case final content?) {
+          return Padding(
+            padding: const EdgeInsets.symmetric(vertical: _verticalPadding),
+            child: Column(
+              spacing: _verticalPadding,
+              children: [
+                SizedBox(width: math.min(_maxTextWidth, maxWidth - 2 * _padding), child: levels),
+                Expanded(child: content),
+              ],
+            ),
+          );
+        }
 
         if (maxWidth > maxHeight) {
           final board = BoardLayout.fit(
@@ -264,7 +287,12 @@ class const _StageLayout({
     for (final fontSize in _fontSizes) {
       style = defaultStyle.copyWith(fontSize: fontSize, height: 1.25, fontWeight: .w500);
       height = 0;
-      for (final goal in stage.levels.map((level) => level.goal(l10n)).toSet()) {
+      for (final goal
+          in stage.levels
+              .where((level) => !level.isPieceChoice)
+              .expand((level) => level.goals)
+              .map((goal) => goal(l10n))
+              .toSet()) {
         painter
           ..text = TextSpan(text: goal, style: style)
           ..layout(maxWidth: maxWidth);
@@ -390,9 +418,9 @@ class const _Instructions({required final LearnStageState state, required final 
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 200),
           child: KeyedSubtree(
-            key: ValueKey((state.levelIndex, level.status)),
+            key: ValueKey((state.levelIndex, level.status, level.goal(l10n))),
             child: switch (level.status) {
-              .playing => Text(level.level.goal(l10n), style: style, textAlign: .center),
+              .playing => Text(level.goal(l10n), style: style, textAlign: .center),
               .completed => Row(
                 mainAxisAlignment: .center,
                 spacing: 16.0,

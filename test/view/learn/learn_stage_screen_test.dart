@@ -10,6 +10,7 @@ import 'package:lichess_mobile/src/model/learn/learn_level.dart';
 import 'package:lichess_mobile/src/model/learn/learn_progress.dart';
 import 'package:lichess_mobile/src/model/learn/learn_stage_controller.dart';
 import 'package:lichess_mobile/src/model/learn/learn_stages.dart';
+import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/view/learn/learn_screen.dart';
 import 'package:lichess_mobile/src/view/learn/learn_stage_screen.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
@@ -109,6 +110,64 @@ void main() {
     await tester.pumpAndSettle();
   });
 
+  testWidgets('the introduction begins with the look of the pieces, then the basics', (
+    tester,
+  ) async {
+    final introduction = learnStageByKey('introduction')!;
+    final app = await makeTestProviderScopeApp(tester, home: LearnStageScreen(stage: introduction));
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(l10n.learnLetsGo));
+    await tester.pumpAndSettle();
+
+    final container = ProviderScope.containerOf(tester.element(find.byType(LearnStageScreen)));
+    expect(find.byType(Shogiboard), findsNothing);
+    await tester.tap(find.text(StandardPieceSet.intlColored2d.label));
+    await tester.tap(find.text(BoardTheme.natural.label));
+    await tester.pumpAndSettle();
+    final prefs = container.read(boardPreferencesProvider);
+    expect(prefs.pieceSet, StandardPieceSet.intlColored2d);
+    expect(prefs.boardTheme, BoardTheme.natural);
+
+    await tester.tap(find.text(l10n.learnNext));
+    await tester.pumpAndSettle();
+    expect(container.read(learnProgressProvider).value!.levelScore(introduction, 0), 3);
+
+    final level = introduction.levels[1];
+    expect(find.text(level.goal(l10n)), findsOneWidget);
+    await playMove(tester, '7g', '7f');
+    await tester.pump(kLearnOpponentMoveDelay);
+    await tester.pumpAndSettle();
+    expect(find.text(level.nextGoals[0](l10n)), findsOneWidget);
+    await playMove(tester, '7f', '7e');
+    await tester.pump(kLearnOpponentMoveDelay);
+    await tester.pumpAndSettle();
+    expect(find.text(level.nextGoals[1](l10n)), findsOneWidget);
+    await playDrop(tester, .sente, .gold, '5b');
+    await tester.pump();
+    expect(container.read(learnProgressProvider).value!.levelScore(introduction, 1), 3);
+    await tester.pump(kLearnNextLevelDelay);
+    await tester.pumpAndSettle();
+    expect(find.text(introduction.levels[2].goal(l10n)), findsOneWidget);
+  });
+
+  testWidgets('the cards of all the stages have the same size, and so do their icons', (
+    tester,
+  ) async {
+    final app = await makeTestProviderScopeApp(
+      tester,
+      home: const LearnScreen(),
+      surfaceSize: const Size(412, 3000),
+    );
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+    final cards = find.byType(Card);
+    expect(cards, findsNWidgets(learnStages.length));
+    expect(cards.evaluate().map((e) => e.size).toSet(), hasLength(1));
+    final icons = find.descendant(of: cards, matching: find.byType(LearnStageIcon));
+    expect(icons.evaluate().map((e) => e.size).toSet(), hasLength(1));
+  });
+
   testWidgets('a failed level can be retried', (tester) async {
     final capture = learnStageByKey('capture')!;
     final app = await makeTestProviderScopeApp(tester, home: LearnStageScreen(stage: capture));
@@ -145,6 +204,37 @@ void main() {
     Size(915, 412),
     Size(1280, 800),
   ]) {
+    for (final textScale in [1.0, 1.3, 1.6, 2.0]) {
+      testWidgets('the choice of the pieces fits at $size with a text scale of $textScale', (
+        tester,
+      ) async {
+        final app = await makeTestProviderScopeApp(
+          tester,
+          home: Builder(
+            builder: (context) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(textScaler: TextScaler.linear(textScale)),
+              child: LearnStageScreen(stage: learnStageByKey('introduction')!),
+            ),
+          ),
+          surfaceSize: size,
+        );
+        final errors = <String>[];
+        final onError = FlutterError.onError;
+        FlutterError.onError = (details) => errors.add(details.exceptionAsString());
+        await tester.pumpWidget(app);
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text(l10n.learnLetsGo));
+        await tester.tap(find.text(l10n.learnLetsGo));
+        await tester.pumpAndSettle();
+        FlutterError.onError = onError;
+        expect(errors, isEmpty);
+        await tester.ensureVisible(find.text(l10n.learnNext));
+        await tester.tap(find.text(l10n.learnNext));
+        await tester.pumpAndSettle();
+        expect(find.byType(Shogiboard), findsOneWidget);
+      });
+    }
+
     for (final textScale in [1.0, 1.3]) {
       testWidgets('everything fits without scrolling at $size with a text scale of $textScale', (
         tester,

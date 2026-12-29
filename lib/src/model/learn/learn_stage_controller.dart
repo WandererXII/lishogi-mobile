@@ -6,6 +6,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level.dart';
 import 'package:lichess_mobile/src/model/learn/learn_level_state.dart';
 import 'package:lichess_mobile/src/model/learn/learn_progress.dart';
+import 'package:lichess_mobile/src/model/learn/learn_score.dart';
 import 'package:lichess_mobile/src/service/sound_service.dart';
 
 part 'learn_stage_controller.freezed.dart';
@@ -62,6 +63,14 @@ class LearnStageController(final LearnStage _stage) extends Notifier<LearnStageS
     if (!state.starting) return;
     state = state.copyWith(starting: false);
     _startLevel();
+  }
+
+  /// Leaves the level about the look of the pieces, once the player likes it.
+  void completePieceChoice() {
+    if (!state.level.level.isPieceChoice) return;
+    ref.read(learnProgressProvider.notifier).saveScore(_stage, state.levelIndex, kLearnMaxScore);
+    _play(Sound.learnLevelEnd);
+    next();
   }
 
   /// Plays a [move] of the player.

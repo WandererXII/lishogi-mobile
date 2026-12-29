@@ -1,7 +1,15 @@
+import 'dart:math' as math;
+
 import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:lichess_mobile/l10n/l10n.dart';
 import 'package:meta/meta.dart';
+
+/// The first id of the levels that only the app has.
+///
+/// The server takes ids up to 32 (`maxLevel` in `modules/learn/src/main/StageProgress.scala`), which
+/// are the numbers of the levels of the website: the scores of the others are never sent to it.
+const kFirstLocalLearnLevelId = 1001;
 
 /// A translated string, resolved when displayed.
 typedef LearnText = String Function(AppLocalizations l10n);
@@ -77,6 +85,9 @@ class const LearnShape({
 class LearnLevel({
   required final LearnText goal,
 
+  /// The next instructions, one for each move of the player after the first one.
+  final IList<LearnText> nextGoals = const IListConst([]),
+
   /// The starting position, without the obstacles.
   required final String sfen,
 
@@ -101,7 +112,33 @@ class LearnLevel({
   /// Whether the player can make moves that leave the king in check, or drop a pawn where it is not
   /// allowed.
   final bool offerIllegalMoves = false,
+
+  /// Whether the player can only make the moves of the [scenario].
+  final bool isGuided = false,
+
+  /// Whether the player chooses the look of the pieces and of the board, instead of playing.
+  final bool isPieceChoice = false,
+
+  /// The number of the level in the stage of the website, from 1, or an id from
+  /// [kFirstLocalLearnLevelId] for a level that only the app has.
+  ///
+  /// By default it is where the level comes in the stage.
+  final int? id,
 }) {
+  /// Whether the website does not have the level, so that its score stays on the device.
+  bool get isLocal => id != null && id! >= kFirstLocalLearnLevelId;
+
+  /// The instructions once [moves] were played.
+  LearnText goalAfter(IList<LearnMove> moves) {
+    final played = moves.where((played) => played.side == side).length;
+    // The opponent has still to reply to the last one.
+    final step = moves.lastOrNull?.side == side ? played - 1 : played;
+    return step <= 0 || nextGoals.isEmpty ? goal : nextGoals[math.min(step, nextGoals.length) - 1];
+  }
+
+  /// All the instructions of the level.
+  Iterable<LearnText> get goals => [goal, ...nextGoals];
+
   /// The side of the player.
   final Side side = sfen.contains(' b') ? Side.sente : Side.gote;
 
@@ -128,13 +165,11 @@ class const LearnStage({
   required final LearnText intro,
   required final LearnText complete,
   required final IList<LearnLevel> levels,
-
-  final int firstLevelId = 1,
 }) {
   /// The id under which the progress of the level at [index] is stored, also by the server.
   ///
-  /// It is the number of the level on the website, from 1, where the stage may have more levels.
-  int levelId(int index) => firstLevelId + index;
+  /// It is the number of the level on the website, from 1, whatever its place in the app.
+  int levelId(int index) => levels[index].id ?? index + 1;
 }
 
 /// A group of stages.

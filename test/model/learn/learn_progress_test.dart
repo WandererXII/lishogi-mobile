@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/database.dart';
+import 'package:lichess_mobile/src/model/learn/learn_level.dart';
 import 'package:lichess_mobile/src/model/learn/learn_progress.dart';
 import 'package:lichess_mobile/src/model/learn/learn_stages.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -74,14 +75,38 @@ void main() {
       final db = await openAppDatabase(databaseFactoryFfi, inMemoryDatabasePath);
       addTearDown(db.close);
       final storage = LearnProgressStorage(db);
-      // Saved when the app had the first level, which is about choosing a piece design.
+      // In the app: the pieces (1), the basics (only there), the first move (3), promotion (2).
       await storage.saveScore(stageKey: 'introduction', levelId: 1, score: 3);
       await storage.saveScore(stageKey: 'introduction', levelId: 2, score: 2);
 
       final progress = await storage.fetch();
-      expect(progress.stageScores(introduction), [2, 0]);
+      expect(
+        [for (var i = 0; i < 4; i++) introduction.levelId(i)],
+        [1, kFirstLocalLearnLevelId, 3, 2],
+      );
+      expect(progress.stageScores(introduction), [3, 0, 0, 2]);
       expect(progress.nextLevelIndex(introduction), 1);
-      expect(introduction.levelId(1), 3);
+    });
+
+    test('a level that only the app has counts as done with those of the website', () {
+      final introduction = learnStageByKey('introduction')!;
+      var progress = LearnProgress.empty
+          .withScore(introduction, 0, 3)
+          .withScore(introduction, 1, 3)
+          .withScore(introduction, 2, 3);
+      expect(progress.isStageComplete(introduction), isFalse);
+      // It leaves the percentage of the website alone.
+      expect(
+        progress.percent,
+        LearnProgress.empty.withScore(rook, 0, 3).withScore(rook, 1, 3).percent,
+      );
+
+      progress = LearnProgress.empty
+          .withScore(introduction, 0, 3)
+          .withScore(introduction, 2, 3)
+          .withScore(introduction, 3, 1);
+      expect(progress.isStageComplete(introduction), isTrue);
+      expect(progress.stageScores(introduction), [3, 3, 3, 1]);
     });
 
     test('saves only improvements, and resets', () async {
@@ -206,6 +231,35 @@ void main() {
       posts.clear();
       await container.read(learnProgressProvider.notifier).saveScore(rook, 3, 1);
       expect(posts.single.bodyFields['scores[0].level'], '4');
+    });
+
+    test('keeps the score of a level that the website does not have', () async {
+      final introduction = learnStageByKey('introduction')!;
+      final container = await makeSignedInContainer(seed: (_) async {});
+      final notifier = container.read(learnProgressProvider.notifier);
+
+      await notifier.saveScore(introduction, 1, 3);
+      expect(posts, isEmpty);
+      await notifier.saveScore(introduction, 3, 3);
+      expect(posts.single.bodyFields, {
+        'scores[0].stage': 'introduction',
+        'scores[0].level': '2',
+        'scores[0].score': '3',
+      });
+
+      // Not lost by the next exchange with the server either.
+      serverScores = {
+        'introduction': [0, 3],
+      };
+      container.invalidate(learnProgressProvider);
+      await container.read(learnProgressProvider.future);
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      expect(container.read(learnProgressProvider).requireValue.stageScores(introduction), [
+        0,
+        3,
+        0,
+        3,
+      ]);
     });
 
     test('forgets the scores that were reset on the website', () async {
