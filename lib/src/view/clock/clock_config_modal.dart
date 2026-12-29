@@ -26,7 +26,11 @@ class _ClockConfigModalState() extends State<ClockConfigModal> {
         ListSection(
           materialFilledCard: true,
           children: [
-            ClockConfigSetting(value: _clock, onChanged: (value) => setState(() => _clock = value)),
+            ClockConfigSetting(
+              value: _clock,
+              hasIncrement: true,
+              onChanged: (value) => setState(() => _clock = value),
+            ),
           ],
         ),
         Padding(

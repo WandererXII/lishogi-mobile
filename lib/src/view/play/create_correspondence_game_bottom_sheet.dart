@@ -1,13 +1,11 @@
-import 'dart:async';
-
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/common/game.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
-import 'package:lichess_mobile/src/service/create_game_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/view/lobby/open_lobby.dart';
 import 'package:lichess_mobile/src/view/play/common_play_widgets.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/expanded_section.dart';
@@ -15,16 +13,9 @@ import 'package:lichess_mobile/src/widgets/non_linear_slider.dart';
 import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:material_ui/material_ui.dart';
 
-class const CreateCorrespondenceGameBottomSheet({super.key}) extends ConsumerStatefulWidget {
+class const CreateCorrespondenceGameBottomSheet({super.key}) extends ConsumerWidget {
   @override
-  ConsumerState<CreateCorrespondenceGameBottomSheet> createState() => _CreateGameBodyState();
-}
-
-class _CreateGameBodyState() extends ConsumerState<CreateCorrespondenceGameBottomSheet> {
-  Future<void>? _pendingCreateGame;
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final accountAsync = ref.watch(accountProvider);
     final preferences = ref.watch(gameSetupPreferencesProvider);
 
@@ -111,40 +102,15 @@ class _CreateGameBodyState() extends ConsumerState<CreateCorrespondenceGameBotto
                 },
               ),
             const SizedBox(height: 20),
-            FutureBuilder(
-              future: _pendingCreateGame,
-              builder: (context, snapshot) {
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                  child: FilledButton(
-                    onPressed: snapshot.connectionState == ConnectionState.waiting
-                        ? null
-                        : () async {
-                            setState(() {
-                              _pendingCreateGame = ref
-                                  .read(createGameServiceProvider)
-                                  .newCorrespondenceGame(
-                                    GameSeek.correspondence(preferences, account),
-                                  );
-                            });
-
-                            try {
-                              await _pendingCreateGame;
-                            } finally {
-                              if (mounted) {
-                                setState(() {
-                                  _pendingCreateGame = null;
-                                });
-                              }
-                            }
-                            if (context.mounted) {
-                              Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                            }
-                          },
-                    child: Text(context.l10n.createAGame),
-                  ),
-                );
-              },
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 20.0),
+              child: FilledButton(
+                onPressed: () {
+                  Navigator.of(context).popUntil((route) => route is! PopupRoute);
+                  offerGame(context, GameSeek.correspondence(preferences, account));
+                },
+                child: Text(context.l10n.createAGame),
+              ),
             ),
           ],
         );

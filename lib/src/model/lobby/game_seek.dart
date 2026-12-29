@@ -6,7 +6,6 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game.dart';
@@ -17,6 +16,9 @@ import 'package:lichess_mobile/src/model/user/user.dart';
 
 part 'game_seek.freezed.dart';
 part 'game_seek.g.dart';
+
+/// How far from the rating of the user the opponents of a preset can be: the default of the website.
+const _kPresetRatingDelta = 250;
 
 /// A seek is a request to play a game with a specific time control, variant,
 /// and rating range.
@@ -40,10 +42,24 @@ sealed class const GameSeek._() with _$GameSeek {
     (int, int)? ratingDelta,
   }) = _GameSeek;
 
-  /// Construct a fast pairing game seek from a predefined time control.
-  factory fastPairing(ClockConfig setup, AuthUser? authUser) {
-    return GameSeek(clock: setup, rated: authUser != null && setup.allowsRated);
+  /// The seek of a preset of the lobby, with a [clock] or by correspondence with [days] per turn.
+  ///
+  /// As the website makes it (`setupFromPreset` in `ui/lobby/src/xhr.ts`): rated when signed in as
+  /// [me], for opponents around the rating of [account], even when it is provisional.
+  factory preset({ClockConfig? clock, int? days, AuthUser? me, User? account}) {
+    final rating = account?.perfs[Perf.of(Variant.standard, hasClock: clock != null)]?.rating;
+    return GameSeek(
+      clock: clock,
+      days: days,
+      rated: me != null,
+      ratingRange: rating != null
+          ? (math.max(kMinRating, rating - _kPresetRatingDelta), rating + _kPresetRatingDelta)
+          : null,
+    );
   }
+
+  /// The days per turn of the correspondence presets of the lobby.
+  static const presetDays = [3, 5];
 
   /// Construct a game seek from saved [GameSetupPrefs], using all the custom params.
   factory custom(GameSetupPrefs setup, User? account) {
@@ -101,7 +117,8 @@ sealed class const GameSeek._() with _$GameSeek {
       'time': (clock.time / 60).toString(),
       'increment': clock.increment.toString(),
       'byoyomi': clock.byoyomi.toString(),
-      'periods': clock.totalPeriods.toString(),
+      // At least 1, as the website sends without byoyomi: the server only pairs identical clocks.
+      'periods': math.max(1, clock.totalPeriods).toString(),
       'days': (days ?? 2).toString(),
       'mode': rated ? '1' : '0',
       if (ratingRange != null) 'ratingRange': '${ratingRange!.$1}-${ratingRange!.$2}',
@@ -112,28 +129,17 @@ sealed class const GameSeek._() with _$GameSeek {
   factory fromJson(Map<String, dynamic> json) => _$GameSeekFromJson(json);
 }
 
-/// The response to a game seek request.
-///
-/// It can be either a [GameSeekCreated] or a [GameSeekCancelled].
-sealed class GameSeekResponse();
-
-/// A game has been created from the seek.
-@freezed
-sealed class GameSeekCreated with _$GameSeekCreated implements GameSeekResponse {
-  const factory({required GameFullId fullId}) = _GameSeekCreated;
-}
-
-/// A game seek has been cancelled.
-@freezed
-sealed class GameSeekCancelled with _$GameSeekCancelled implements GameSeekResponse {
-  const factory() = _GameSeekCancelled;
-}
-
 @Freezed(fromJson: true, toJson: true)
 sealed class const RecentGameSeekPrefs._() with _$RecentGameSeekPrefs implements Serializable {
   const factory({required IList<GameSeek> seeks}) = _RecentGameSeekPrefs;
 
-  factory fromJson(Map<String, dynamic> json) => _$RecentGameSeekPrefsFromJson(json);
+  factory fromJson(Map<String, dynamic> json) {
+    final prefs = _$RecentGameSeekPrefsFromJson(json);
+    // Former versions of the app could create games with an increment.
+    return prefs.copyWith(
+      seeks: prefs.seeks.removeWhere((seek) => (seek.clock?.increment ?? 0) > 0),
+    );
+  }
 
   static const empty = RecentGameSeekPrefs(seeks: IListConst([]));
 

@@ -47,6 +47,8 @@ class const PlatformTabBar({
     if (!_isSegmentedControl) {
       return TabBar(
         controller: controller,
+        // The tabs share the width: the default padding would clip long labels on small screens.
+        labelPadding: const EdgeInsets.symmetric(horizontal: 4.0),
         tabs: [for (final label in tabs) Tab(text: label)],
       );
     }

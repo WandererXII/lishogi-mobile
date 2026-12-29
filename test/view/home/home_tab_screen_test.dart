@@ -1,22 +1,27 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/app.dart';
 import 'package:lichess_mobile/src/model/account/home_widgets.dart';
 import 'package:lichess_mobile/src/model/auth/auth_repository.dart';
 import 'package:lichess_mobile/src/model/game/game_storage.dart';
+import 'package:lichess_mobile/src/model/lobby/lobby_controller.dart';
 import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_list_tile.dart';
 import 'package:lichess_mobile/src/view/home/games_carousel.dart';
 import 'package:lichess_mobile/src/view/home/home_shortcuts.dart';
 import 'package:lichess_mobile/src/view/home/home_tab_screen.dart';
-import 'package:lichess_mobile/src/view/play/quick_game_matrix.dart';
+import 'package:lichess_mobile/src/view/lobby/lobby_presets.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
+import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/server_outage_display.dart';
-import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassButton;
 import 'package:material_ui/material_ui.dart';
 
 import '../../binding.dart';
@@ -26,6 +31,7 @@ import '../../model/auth/fake_app_auth.dart';
 import '../../model/auth/fake_auth_storage.dart';
 import '../../model/challenge/challenge_repository_test.dart';
 import '../../network/fake_http_client_factory.dart';
+import '../../network/fake_websocket_channel.dart';
 import '../../network/server_down_client.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
@@ -142,6 +148,8 @@ void main() {
       });
       final app = await makeTestProviderScope(
         tester,
+        // Tall enough for what is below the presets.
+        surfaceSize: const Size(390, 1600),
         child: const Application(),
         overrides: {
           httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
@@ -181,6 +189,8 @@ void main() {
       });
       final app = await makeTestProviderScope(
         tester,
+        // Tall enough for what is below the presets.
+        surfaceSize: const Size(390, 1600),
         child: const Application(),
         authUser: fakeAuthUser,
         overrides: {
@@ -247,6 +257,8 @@ void main() {
         });
         final app = await makeTestProviderScope(
           tester,
+          // Tall enough for what is below the presets.
+          surfaceSize: const Size(390, 1600),
           child: const Application(),
           overrides: {
             httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
@@ -284,6 +296,8 @@ void main() {
         });
         final app = await makeTestProviderScope(
           tester,
+          // Tall enough for what is below the presets.
+          surfaceSize: const Size(390, 1600),
           child: const Application(),
           overrides: {
             httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
@@ -306,7 +320,11 @@ void main() {
       });
 
       testWidgets('hides a widget from the home screen', (tester) async {
-        final app = await makeOfflineTestProviderScope(tester, child: const Application());
+        final app = await makeTestProviderScope(
+          tester,
+          child: const Application(),
+          surfaceSize: const Size(390, 1800),
+        );
         await tester.pumpWidget(app);
         await tester.pumpAndSettle();
         expect(find.byType(OfflinePlayShortcuts), findsOneWidget);
@@ -322,6 +340,21 @@ void main() {
         expect(find.byType(TrainingShortcuts), findsOneWidget);
       });
 
+      testWidgets('what works offline is shown there even if it is hidden', (tester) async {
+        final app = await makeOfflineTestProviderScope(tester, child: const Application());
+        await tester.pumpWidget(app);
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Customize'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(CheckboxListTile, 'Play offline'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.widgetWithText(TextButton, 'OK'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(OfflinePlayShortcuts), findsOneWidget);
+      });
+
       testWidgets('lists all the widgets offline', (tester) async {
         final app = await makeOfflineTestProviderScope(
           tester,
@@ -335,7 +368,7 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(CheckboxListTile), findsNWidgets(HomeEditableWidget.shown.length));
-        // The quick pairing and the tournaments.
+        // The presets and the tournaments.
         expect(find.text('Needs an internet connection'), findsNWidgets(2));
         // The ratings and the friends.
         expect(find.text('Sign in to see it'), findsNWidgets(2));
@@ -381,15 +414,118 @@ void main() {
       }
     });
 
-    testWidgets('shows offline subtitle', (tester) async {
-      final app = await makeOfflineTestProviderScope(tester, child: const Application());
-
+    testWidgets('a server that stops answering hides the lobby until it is back', (tester) async {
+      var isServerUp = true;
+      FakeWebSocketChannel? channel;
+      final app = await makeTestProviderScope(
+        tester,
+        child: const Application(),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+            (ref) => FakeHttpClientFactory(
+              () => MockClient((request) async {
+                if (request.url.host == lichessUri('/').host && !isServerUp) {
+                  throw const SocketException('Connection refused');
+                }
+                return http.Response('', 200);
+              }),
+            ),
+          ),
+          webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWithValue(
+            FakeWebSocketChannelFactory(
+              (route) => isServerUp
+                  ? channel = FakeWebSocketChannel(route)
+                  : throw const SocketException('Connection refused'),
+            ),
+          ),
+        },
+      );
       await tester.pumpWidget(app);
-      // wait for connectivity
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
-      await tester.pump();
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byType(LobbyPresets), findsOneWidget);
+      expect(find.text('Server unavailable'), findsNothing);
 
-      expect(find.widgetWithText(PlatformAppBar, 'Offline'), findsOneWidget);
+      isServerUp = false;
+      channel!.breakFromServer();
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.byType(LobbyPresets), findsNothing);
+      expect(find.text('Server unavailable'), findsOneWidget);
+
+      isServerUp = true;
+      await tester.pump(const Duration(seconds: 15));
+      await tester.pumpAndSettle();
+      expect(find.byType(LobbyPresets), findsOneWidget);
+      expect(find.text('Server unavailable'), findsNothing);
+    });
+
+    testWidgets('an offer stays in the lobby as long as its socket works', (tester) async {
+      var isServerUp = true;
+      final sent = <Object?>[];
+      final app = await makeTestProviderScope(
+        tester,
+        child: const Application(),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
+            (ref) => FakeHttpClientFactory(
+              () => MockClient((request) async {
+                if (request.url.host == lichessUri('/').host && !isServerUp) {
+                  throw const SocketException('Connection reset');
+                }
+                return http.Response('', 200);
+              }),
+            ),
+          ),
+          webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWithValue(
+            FakeWebSocketChannelFactory((route) {
+              final channel = FakeWebSocketChannel(route);
+              channel.sentMessagesExceptPing.listen(sent.add);
+              return channel;
+            }),
+          ),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      sendServerSocketMessages(LobbyController.socketUri, [
+        '{"t":"had","d":{"id":"myhook00","sri":"test-sri","clock":"5|0","perf":"realTime"}}',
+      ]);
+      await tester.pumpAndSettle();
+
+      isServerUp = false;
+      final container = ProviderScope.containerOf(tester.element(find.byType(Application)));
+      container.read(lichessClientProvider).get(Uri(path: '/api/account')).ignore();
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pumpAndSettle();
+      expect(find.text('Server unavailable'), findsOneWidget);
+
+      isServerUp = true;
+      await tester.pump(const Duration(seconds: 15));
+      await tester.pumpAndSettle();
+      expect(find.text('Server unavailable'), findsNothing);
+      expect(sent, isNot(contains('{"t":"cancel"}')));
+      expect(container.read(lobbyControllerProvider).myHook, isNotNull);
+      expect(find.text('Your game offer was cancelled'), findsNothing);
+    });
+
+    testWidgets('all the tabs tell that the device is offline, and the lobby is hidden', (
+      tester,
+    ) async {
+      final app = await makeOfflineTestProviderScope(tester, child: const Application());
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      expect(find.text('Presets'), findsNothing);
+      expect(find.text('Lobby'), findsNothing);
+      expect(find.byType(LobbyPresets), findsNothing);
+      expect(find.byType(FloatingActionButton), findsNothing);
+      expect(find.text('Offline'), findsOneWidget);
+
+      await tester.tap(find.text('Tools'));
+      await tester.pumpAndSettle();
+      expect(find.text('Offline'), findsOneWidget);
     });
 
     testWidgets('no authUser, with stored games: shows list of recent games', (tester) async {
@@ -515,7 +651,7 @@ void main() {
         await tester.pumpAndSettle(); // wait for home screen to re-appear
 
         // we're back on home
-        expect(find.textContaining(RegExp(r'^\S+ Good (day|evening)$')), findsOneWidget);
+        expect(find.byType(AppBarLichessTitle), findsOneWidget);
 
         expect(find.text(customizeTip), findsNothing);
       });
@@ -567,7 +703,7 @@ void main() {
 
       // The outage message replaces the widgets that need the server...
       expect(find.byType(ServerOutageDisplay), findsOneWidget);
-      expect(find.byType(QuickGameMatrix), findsNothing);
+      expect(find.byType(LobbyPresets), findsNothing);
       expect(find.byType(AccountPerfCards), findsNothing);
 
       // ...but the locally stored games are still listed below it.
@@ -656,76 +792,22 @@ void main() {
     });
   });
 
-  group('greeting', () {
-    Future<void> pumpLoggedIn(WidgetTester tester) async {
-      final app = await makeTestProviderScope(
-        tester,
-        child: const Application(),
-        authUser: fakeAuthUser,
-        overrides: {
-          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith(
-            (ref) => FakeHttpClientFactory(
-              () => MockClient((request) {
-                if (request.url.path == '/tournament/featured') {
-                  return mockResponse('{"featured":[]}', 200);
-                }
-                return mockResponse('', 200);
-              }),
-            ),
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      await tester.pumpAndSettle();
-    }
-
-    testWidgets('logged in, iOS: is the app bar title only, without a glass button', (
+  testWidgets('the title is the logo and the name of the site', (tester) async {
+    final app = await makeTestProviderScope(
       tester,
-    ) async {
-      await pumpLoggedIn(tester);
+      child: const Application(),
+      authUser: fakeAuthUser,
+    );
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
 
-      expect(find.textContaining(fakeAuthUser.user.name), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(PlatformAppBar),
-          matching: find.textContaining(fakeAuthUser.user.name),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.ancestor(
-          of: find.textContaining(fakeAuthUser.user.name),
-          matching: find.byType(GlassButton),
-        ),
-        findsNothing,
-      );
-    }, variant: const TargetPlatformVariant({TargetPlatform.iOS}));
-
-    testWidgets('logged in, Android: is the app bar title only', (tester) async {
-      await pumpLoggedIn(tester);
-
-      expect(find.textContaining(fakeAuthUser.user.name), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.textContaining(fakeAuthUser.user.name),
-        ),
-        findsOneWidget,
-      );
-    }, variant: const TargetPlatformVariant({TargetPlatform.android}));
-
-    testWidgets('logged out: is shown without a name in the app bar', (tester) async {
-      final app = await makeTestProviderScope(tester, child: const Application());
-      await tester.pumpWidget(app);
-      await tester.pumpAndSettle();
-
-      expect(
-        find.descendant(
-          of: find.byType(PlatformAppBar),
-          matching: find.textContaining(RegExp(r'^\S+ Good (day|evening)$')),
-        ),
-        findsOneWidget,
-      );
-    }, variant: const TargetPlatformVariant({TargetPlatform.iOS, TargetPlatform.android}));
-  });
+    expect(find.widgetWithText(PlatformAppBar, 'lishogi.org'), findsNothing);
+    expect(
+      find.descendant(
+        of: find.byType(PlatformAppBar),
+        matching: find.textContaining('lishogi.org', findRichText: true),
+      ),
+      findsOneWidget,
+    );
+  }, variant: const TargetPlatformVariant({TargetPlatform.iOS, TargetPlatform.android}));
 }

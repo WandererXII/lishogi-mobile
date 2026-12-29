@@ -22,7 +22,6 @@ import 'package:lichess_mobile/src/model/game/game_controller.dart';
 import 'package:lichess_mobile/src/model/game/game_live_activity.dart';
 import 'package:lichess_mobile/src/model/game/game_status.dart';
 import 'package:lichess_mobile/src/model/game/playable_game.dart';
-import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
@@ -96,7 +95,6 @@ void main() {
   setUpAll(() {
     registerFallbackValue(Variant.standard);
     registerFallbackValue(Sound.error);
-    registerFallbackValue(const GameSeek(clock: ClockConfig(180, increment: 2), rated: false));
     registerFallbackValue(
       const ChallengeRequest(
         variant: Variant.standard,
@@ -151,66 +149,6 @@ void main() {
       expect(getBoardPieces(tester).length, 40);
       expect(find.text('Peter'), findsOneWidget);
       expect(find.text('Steven'), findsOneWidget);
-      expect(
-        tester.getTopLeft(find.byType(Shogiboard)),
-        initialBoardPosition,
-        reason: 'board position should not change',
-      );
-    }, variant: kPlatformVariant);
-
-    testWidgets('a game from the pool with a seek', (WidgetTester tester) async {
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const GameScreen(
-          source: LobbySource(GameSeek(clock: ClockConfig(180, increment: 2), rated: true)),
-        ),
-        overrides: {
-          lichessClientProvider: lichessClientProvider.overrideWith(
-            (ref) => LichessClient(client, ref),
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-
-      expect(find.byType(Shogiboard), findsOneWidget);
-      expect(getBoardPieces(tester), isEmpty);
-      expect(find.text('Waiting for opponent to join...'), findsOneWidget);
-      expect(find.text('3+2'), findsOneWidget);
-      expect(find.widgetWithText(BottomBarButton, 'Cancel'), findsOneWidget);
-
-      final initialBoardPosition = tester.getTopLeft(find.byType(Shogiboard));
-
-      // waiting for the game
-      await tester.pump(const Duration(seconds: 2));
-
-      // when a seek is accepted, server lobby sends a 'redirect' message with game id
-      sendServerSocketMessages(Uri(path: '/lobby/socket/v5'), [
-        '{"t": "redirect", "d": {"id": "qVChCOTcHSeW" }, "v": 1}',
-      ]);
-      // wait for socket message handling
-      await tester.pump(const Duration(milliseconds: 1));
-
-      // now the game controller is loading
-      expect(find.byType(Shogiboard), findsOneWidget);
-      expect(getBoardPieces(tester), isEmpty);
-      expect(find.text('Waiting for opponent to join...'), findsNothing);
-      expect(find.text('3+2'), findsNothing);
-      expect(find.widgetWithText(BottomBarButton, 'Cancel'), findsNothing);
-      expect(
-        tester.getTopLeft(find.byType(Shogiboard)),
-        initialBoardPosition,
-        reason: 'board position should not change',
-      );
-
-      // wait for the game
-      await tester.pump(const Duration(milliseconds: 10));
-      await tester.pump(kFakeWebSocketConnectionLag);
-
-      expect(getBoardPieces(tester).length, 40);
-      expect(find.text('Peter'), findsOneWidget);
-      expect(find.text('Steven'), findsOneWidget);
-      expect(find.text('Waiting for opponent to join...'), findsNothing);
-      expect(find.text('3+2'), findsNothing);
       expect(
         tester.getTopLeft(find.byType(Shogiboard)),
         initialBoardPosition,
@@ -375,49 +313,6 @@ void main() {
       await tester.pump();
 
       expect(find.text('3+2 • Casual'), findsOneWidget);
-    }, variant: kPlatformVariant);
-
-    testWidgets('lobby loading shows seek time control and mode', (WidgetTester tester) async {
-      const seek = GameSeek(clock: ClockConfig(180, increment: 2), rated: true);
-      final createGameService = MockCreateGameService();
-      when(() => createGameService.newLobbyGame(any()))
-          .thenAnswer((_) => Completer<GameSeekResponse>().future);
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const GameScreen(source: LobbySource(seek)),
-        overrides: {
-          createGameServiceProvider: createGameServiceProvider.overrideWith(
-            (_) => createGameService,
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      await tester.pump(kFakeWebSocketConnectionLag);
-      await tester.pump();
-
-      expect(find.text('3+2 • Rated'), findsOneWidget);
-    }, variant: kPlatformVariant);
-
-    testWidgets('seek cancelled shows seek time control and mode', (WidgetTester tester) async {
-      const seek = GameSeek(clock: ClockConfig(180, increment: 2), rated: true);
-      final createGameService = MockCreateGameService();
-      when(() => createGameService.newLobbyGame(any()))
-          .thenAnswer((_) async => const GameSeekCancelled());
-
-      final app = await makeTestProviderScopeApp(
-        tester,
-        home: const GameScreen(source: LobbySource(seek)),
-        overrides: {
-          createGameServiceProvider: createGameServiceProvider.overrideWith(
-            (_) => createGameService,
-          ),
-        },
-      );
-      await tester.pumpWidget(app);
-      await tester.pump();
-
-      expect(find.text('3+2 • Rated'), findsOneWidget);
     }, variant: kPlatformVariant);
 
     testWidgets('challenge loading with destUser shows challenge time control and mode', (
@@ -1544,6 +1439,42 @@ void main() {
       }, variant: kPlatformVariant);
     }
 
+    for (final (name, clock, correspondenceClock, tournament, icon) in [
+      ('real time', _defaultClock, null, null, Icons.flag_outlined),
+      ('tournament', _defaultClock, null, makeTournament(), LichessIcons.berserk),
+      (
+        'correspondence',
+        null,
+        (daysPerTurn: 3, sente: const Duration(days: 3), gote: const Duration(days: 3)),
+        null,
+        Icons.biotech,
+      ),
+    ]) {
+      testWidgets('the bar of a $name game has at most 5 buttons, menu first and arrows last', (
+        tester,
+      ) async {
+        await createTestGame(
+          tester,
+          // It is only possible to berserk before the first moves.
+          moves: tournament != null ? '' : '7g7f 3c3d',
+          clock: clock,
+          correspondenceClock: correspondenceClock,
+          tournament: tournament,
+        );
+        final icons = tester
+            .widgetList<BottomBarButton>(find.byType(BottomBarButton))
+            .map((button) => button.icon)
+            .toList();
+        // There is no chat in a tournament game.
+        expect(icons, hasLength(tournament != null ? 4 : 5));
+        expect(icons.take(2), [Icons.menu, icon]);
+        expect(icons.skip(icons.length - 2), [
+          CupertinoIcons.chevron_back,
+          CupertinoIcons.chevron_forward,
+        ]);
+      });
+    }
+
     testWidgets('resigning is in the menu when the bottom bar has no button for it', (
       tester,
     ) async {
@@ -1631,8 +1562,8 @@ void main() {
       await tester.pump(const Duration(milliseconds: 1));
 
       // see takeback button
-      expect(find.byIcon(CupertinoIcons.arrowshape_turn_up_left), findsOneWidget);
-      await tester.tap(find.byIcon(CupertinoIcons.arrowshape_turn_up_left));
+      expect(find.byIcon(Icons.undo), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.undo));
       // wait for the popup to show (cannot use pumpAndSettle because of clocks)
       await tester.pump(const Duration(milliseconds: 100));
       await tester.tap(find.text('Accept'));
@@ -2177,15 +2108,6 @@ void main() {
   });
 
   group('Tournament Game', () {
-    TournamentMeta makeTournament() => TournamentMeta(
-      id: const TournamentId('id'),
-      name: 'Test Tournament',
-      format: TournamentFormat.arena,
-      clock: (timeLeft: const Duration(minutes: 10), at: DateTime.now()),
-      berserkable: true,
-      ranks: (sente: 42, gote: 24),
-    );
-
     testWidgets('displays tournament info', (WidgetTester tester) async {
       await createTestGame(tester, tournament: makeTournament());
 
@@ -2217,8 +2139,10 @@ void main() {
       await tester.pump();
 
       // We have berserked, which caused the berserk icon appear next to our name.
-      // Also, the berserk button is still there (but disabled).
-      expect(find.byIcon(LichessIcons.berserk), findsNWidgets(2));
+      // The button to resign is back in the place of the berserk button.
+      expect(find.byIcon(LichessIcons.berserk), findsOneWidget);
+      expect(find.widgetWithIcon(BottomBarButton, LichessIcons.berserk), findsNothing);
+      expect(find.widgetWithIcon(BottomBarButton, Icons.flag_outlined), findsOneWidget);
 
       // opponent berserks
       sendServerSocketMessages(testGameSocketUri, ['''{"t": "berserk", "d": "gote"}''']);
@@ -2226,7 +2150,7 @@ void main() {
       await tester.pump();
       await tester.pump();
 
-      expect(find.byIcon(LichessIcons.berserk), findsNWidgets(3));
+      expect(find.byIcon(LichessIcons.berserk), findsNWidgets(2));
     }, variant: kPlatformVariant);
   });
 
@@ -3425,6 +3349,15 @@ const RoundTestClock _defaultClock = (
 );
 
 /// Convenient function to start a new test game
+TournamentMeta makeTournament() => TournamentMeta(
+  id: const TournamentId('id'),
+  name: 'Test Tournament',
+  format: TournamentFormat.arena,
+  clock: (timeLeft: const Duration(minutes: 10), at: DateTime.now()),
+  berserkable: true,
+  ranks: (sente: 42, gote: 24),
+);
+
 Future<void> createTestGame(
   WidgetTester tester, {
   String? initialSfen,

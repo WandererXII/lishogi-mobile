@@ -1,43 +1,28 @@
-// ChatGPT generated this test file
-
 import 'dart:convert';
 
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/account/home_preferences.dart';
 import 'package:lichess_mobile/src/model/account/home_widgets.dart';
-import 'package:lichess_mobile/src/model/common/clock_config.dart';
 
 void main() {
   group('HomePrefs', () {
-    test('defaults have all time controls enabled and custom button on', () {
-      expect(HomePrefs.defaults.disabledTimeControls, isEmpty);
-      expect(HomePrefs.defaults.customButtonEnabled, isTrue);
+    test('serialization round-trip', () {
+      final prefs = HomePrefs(disabledWidgets: IList(const [HomeEditableWidget.friends]));
+
+      expect(HomePrefs.fromJson(prefs.toJson()), prefs);
     });
 
-    test('serialization round-trip preserves new fields', () {
-      final prefs = HomePrefs(
-        disabledWidgets: IList(const [HomeEditableWidget.quickPairing]),
-        disabledTimeControls: IList(const [ClockConfig(60), ClockConfig(300)]),
-        customButtonEnabled: false,
-      );
-
-      final json = prefs.toJson();
-      final restored = HomePrefs.fromJson(json);
-
-      expect(restored.disabledTimeControls.length, 2);
-      expect(restored.disabledTimeControls, contains(const ClockConfig(60)));
-      expect(restored.disabledTimeControls, contains(const ClockConfig(300)));
-      expect(restored.customButtonEnabled, isFalse);
-    });
-
-    test('fromJson with missing new fields returns defaults', () {
-      final oldJson = jsonDecode('{"disabledWidgets":["quickPairing"]}') as Map<String, dynamic>;
+    test('reads the preferences of former versions, with the time controls to show', () {
+      final oldJson = jsonDecode(
+        '{"disabledWidgets":["quickPairing"],"disabledTimeControls":'
+        '[{"time":300,"increment":0}],"customButtonEnabled":false}',
+      ) as Map<String, dynamic>;
       final prefs = HomePrefs.fromJson(oldJson);
 
       expect(prefs.disabledWidgets, contains(HomeEditableWidget.quickPairing));
-      expect(prefs.disabledTimeControls, isEmpty);
-      expect(prefs.customButtonEnabled, isTrue);
+      // The presets are always shown, even if the quick pairing was not.
+      expect(HomeEditableWidget.quickPairing.alwaysEnabled, isTrue);
     });
 
     test('fromJson with invalid data returns defaults', () {
@@ -45,32 +30,6 @@ void main() {
       final prefs = HomePrefs.fromJson(badJson);
 
       expect(prefs, equals(HomePrefs.defaults));
-    });
-  });
-
-  group('HomePrefs time control config', () {
-    test('can batch-update disabled time controls and custom button', () {
-      const prefs = HomePrefs(disabledWidgets: IListConst([]));
-
-      final updated = prefs.copyWith(
-        disabledTimeControls: IList(const [ClockConfig(60), ClockConfig(300)]),
-        customButtonEnabled: false,
-      );
-
-      expect(updated.disabledTimeControls.length, 2);
-      expect(updated.customButtonEnabled, isFalse);
-    });
-
-    test('removing a single control from disabled list re-enables it', () {
-      final prefs = HomePrefs(
-        disabledWidgets: const IListConst([]),
-        disabledTimeControls: IList(const [ClockConfig(60)]),
-      );
-
-      final updated = prefs.copyWith(
-        disabledTimeControls: prefs.disabledTimeControls.remove(const ClockConfig(60)),
-      );
-      expect(updated.disabledTimeControls, isEmpty);
     });
   });
 }

@@ -102,7 +102,11 @@ void main() {
         const ClockConfig(0, byoyomi: 30, periods: 0).forSetup(),
         const ClockConfig(0, byoyomi: 30),
       );
-      expect(const ClockConfig(180, increment: 2).forSetup(), const ClockConfig(180, increment: 2));
+      // The app does not create games with an increment, only its clock tool has one.
+      const withIncrement = ClockConfig(180, increment: 2);
+      expect(withIncrement.forSetup(), const ClockConfig(180));
+      expect(const ClockConfig(0, increment: 2).forSetup(), ClockConfig.defaultSetup);
+      expect(withIncrement.forSetup(keepIncrement: true), withIncrement);
     });
 
     test('Equality and HashCode', () {

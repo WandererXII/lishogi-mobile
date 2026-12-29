@@ -91,12 +91,16 @@ class ClockConfig implements Comparable<ClockConfig> {
     return increment > 0 ? base : '$base|0';
   }
 
-  /// This time control as the setup forms of the app offer it: with a clock and a single period.
+  /// This time control as the setup forms of the app offer it: with a clock, a single period and no
+  /// increment, unless [keepIncrement] is true.
   ///
   /// For the stored preferences, where a former version of the app may have saved a time control
-  /// without a clock, replaced by [fallback], or with several periods.
-  ClockConfig forSetup({ClockConfig fallback = defaultSetup}) =>
-      isInfinite ? fallback : copyWith(periods: 1);
+  /// with several periods or an increment, or without a clock. [fallback] replaces one that leaves
+  /// no time.
+  ClockConfig forSetup({ClockConfig fallback = defaultSetup, bool keepIncrement = false}) {
+    final config = copyWith(periods: 1, increment: keepIncrement ? increment : 0);
+    return config.isInfinite ? fallback : config;
+  }
 
   bool get isCustom => !presets.contains(this);
 

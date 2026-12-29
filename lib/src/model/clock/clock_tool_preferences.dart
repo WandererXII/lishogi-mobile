@@ -72,9 +72,9 @@ sealed class const ClockToolPrefs._() with _$ClockToolPrefs implements Serializa
     try {
       final prefs = _$ClockToolPrefsFromJson(json);
       return prefs.copyWith(
-        clockConfig: prefs.clockConfig.forSetup(),
-        topClockConfig: prefs.topClockConfig.forSetup(),
-        bottomClockConfig: prefs.bottomClockConfig.forSetup(),
+        clockConfig: prefs.clockConfig.forSetup(keepIncrement: true),
+        topClockConfig: prefs.topClockConfig.forSetup(keepIncrement: true),
+        bottomClockConfig: prefs.bottomClockConfig.forSetup(keepIncrement: true),
       );
     } catch (_) {
       return defaults;

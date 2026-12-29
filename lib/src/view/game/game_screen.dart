@@ -10,7 +10,6 @@ import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/create_game_service.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
-import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
@@ -18,17 +17,18 @@ import 'package:lichess_mobile/src/view/game/exported_game_title.dart';
 import 'package:lichess_mobile/src/view/game/game_body.dart';
 import 'package:lichess_mobile/src/view/game/game_loading_board.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
+import 'package:lichess_mobile/src/view/lobby/open_lobby.dart';
 import 'package:lichess_mobile/src/widgets/android_gesture_exclusion.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Screen to play a game, or to show a challenge or to show current user's past games.
 ///
-/// The screen can be opened in three ways:
-/// - From the lobby, to play a game with a random opponent: using [LobbySource].
+/// The screen can be opened in two ways:
 /// - From a challenge, to accept or decline a challenge: using a [UserChallengeSource].
 /// - From an existing game: using [ExistingGameSource].
 ///
@@ -67,56 +67,12 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
   final _senteClockKey = GlobalKey(debugLabel: 'senteClockOnGameScreen');
   final _goteClockKey = GlobalKey(debugLabel: 'goteClockOnGameScreen');
   final _boardKey = GlobalKey(debugLabel: 'boardOnGameScreen');
-  AppLifecycleListener? _appLifecycleListener;
-
-  @override
-  void initState() {
-    super.initState();
-    // Cancel pending seek when app goes to background to prevent games being created
-    // while the user is away from the app.
-    _appLifecycleListener = AppLifecycleListener(onPause: _cancelSeek);
-  }
-
-  @override
-  void dispose() {
-    _appLifecycleListener?.dispose();
-    super.dispose();
-  }
-
-  Future<void> _cancelSeek() async {
-    if (!mounted) return;
-    final loader = ref.read(gameScreenLoaderProvider(widget.source));
-    // Only cancel if we are still seeking
-    if (loader is! AsyncLoading<GameScreenState>) {
-      return;
-    }
-    switch (widget.source) {
-      case LobbySource():
-        await ref.read(createGameServiceProvider).cancelSeek();
-      case UserChallengeSource():
-        break;
-      case ExistingGameSource():
-        break;
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
     final boardPreferences = ref.watch(boardPreferencesProvider);
 
     switch (ref.watch(gameScreenLoaderProvider(widget.source))) {
-      case AsyncData(value: SeekCancelledState()):
-        return PlatformScaffold(
-          extendBodyBehindAppBar: false,
-          resizeToAvoidBottomInset: false,
-          appBar: PlatformAppBar(
-            title: switch (widget.source) {
-              LobbySource(:final seek) => _GameTitle(_LobbyTitleVariant(seek)),
-              _ => null,
-            },
-          ),
-          body: const LoadGameError('The game search was cancelled.', showBottomBar: false),
-        );
       case AsyncData(value: ChallengeCancelledState()):
         return PlatformScaffold(
           extendBodyBehindAppBar: false,
@@ -180,16 +136,8 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
               onNewOpponentCallback: (game) {
                 if (!mounted) return;
 
-                if (widget.source is LobbySource) {
-                  ref.read(gameScreenLoaderProvider(widget.source).notifier).newOpponent();
-                } else {
-                  final savedSetup = ref.read(gameSetupPreferencesProvider);
-                  Navigator.of(context).pushReplacementHidingTabBar(
-                    GameScreen.buildRoute(
-                      source: LobbySource(GameSeek.newOpponentFromGame(game, savedSetup)),
-                    ),
-                  );
-                }
+                final savedSetup = ref.read(gameSetupPreferencesProvider);
+                openLobbyWith(context, GameSeek.newOpponentFromGame(game, savedSetup));
               },
             ),
           ),
@@ -251,7 +199,6 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
           appBar: PlatformAppBar(
             leading: const AppBarIndicator(child: SocketPingRatingIcon()),
             title: switch (widget.source) {
-              LobbySource(:final seek) => _GameTitle(_LobbyTitleVariant(seek), monitorSocket: true),
               UserChallengeSource(:final challengeRequest) => _GameTitle(
                 _ChallengeTitleVariant(challengeRequest),
                 monitorSocket: true,
@@ -263,10 +210,6 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
         );
       case _:
         final loadingBoard = switch (widget.source) {
-          LobbySource(:final seek) => LobbyScreenLoadingContent(
-            seek,
-            () => ref.read(createGameServiceProvider).cancelSeek(),
-          ),
           UserChallengeSource(:final challengeRequest) => UserChallengeLoadingContent(
             challengeRequest,
             () => ref.read(createGameServiceProvider).cancelChallenge(),
@@ -283,21 +226,22 @@ class _GameScreenState() extends ConsumerState<GameScreen> {
           appBar: PlatformAppBar(
             leading: const AppBarIndicator(child: SocketPingRatingIcon()),
             title: switch (widget.source) {
-              LobbySource(:final seek) => _GameTitle(_LobbyTitleVariant(seek), monitorSocket: true),
               UserChallengeSource(:final challengeRequest) when challengeRequest.destUser != null =>
                 _GameTitle(_ChallengeTitleVariant(challengeRequest), monitorSocket: true),
               _ => null,
             },
           ),
-          body: PopScope(canPop: false, child: WakelockWidget(child: loadingBoard)),
+          body: PopScope(
+            // A seek or a challenge has a button to cancel it. A game that does not load has none.
+            canPop: widget.source is ExistingGameSource,
+            child: WakelockWidget(child: loadingBoard),
+          ),
         );
     }
   }
 }
 
 sealed class const _GameTitleVariant();
-
-final class const _LobbyTitleVariant(final GameSeek seek) extends _GameTitleVariant;
 
 final class const _ChallengeTitleVariant(final ChallengeRequest challenge)
     extends _GameTitleVariant;
@@ -324,7 +268,6 @@ class const _GameTitle(
     }
 
     return switch (variant) {
-      _LobbyTitleVariant(:final seek) => _buildLobbyContent(context, seek),
       _ChallengeTitleVariant(:final challenge) => _buildChallengeContent(context, challenge),
       _StandaloneTitleVariant(:final id, :final lastMoveAt) => _ExportedGameTitle(
         id: id,
@@ -333,30 +276,22 @@ class const _GameTitle(
     };
   }
 
-  static Widget _buildLobbyContent(BuildContext context, GameSeek seek) {
-    final mode = seek.rated ? ' • ${context.l10n.rated}' : ' • ${context.l10n.casual}';
-    return Row(
-      mainAxisSize: .min,
-      children: [
-        Icon(seek.perf.icon, color: DefaultTextStyle.of(context).style.color),
-        const SizedBox(width: 4.0),
-        Text('${seek.clock?.display}$mode'),
-      ],
-    );
-  }
-
   static Widget _buildChallengeContent(BuildContext context, ChallengeRequest challenge) {
     final mode = challenge.rated ? ' • ${context.l10n.rated}' : ' • ${context.l10n.casual}';
-    return Row(
-      mainAxisSize: .min,
-      children: [
-        Icon(challenge.perf.icon, color: DefaultTextStyle.of(context).style.color),
-        const SizedBox(width: 4.0),
-        if (challenge.clock != null)
-          Text('${challenge.clock?.display}$mode')
-        else if (challenge.days != null)
-          Text('${context.l10n.nbDays(challenge.days!)}$mode'),
-      ],
+    final time =
+        challenge.clock?.display ??
+        (challenge.days != null ? context.l10n.nbDays(challenge.days!) : null);
+    return VariantTitle(
+      variant: challenge.variant,
+      title: Row(
+        mainAxisSize: .min,
+        children: [
+          Icon(challenge.perf.icon, color: DefaultTextStyle.of(context).style.color),
+          const SizedBox(width: 4.0),
+          if (time != null) Text('$time$mode'),
+        ],
+      ),
+      subtitle: Text('${time ?? context.l10n.unlimited}$mode'),
     );
   }
 }

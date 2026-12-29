@@ -1308,8 +1308,12 @@ sealed class const GameState._() with _$GameState, ChatMixinState {
   // Only if this game is part of a tournament
   TournamentMeta? get tournament => game.meta.tournament;
 
+  /// Not after a game with an increment, which only the website can create.
   bool get canGetNewOpponent =>
-      !game.playable && game.isRealTime && game.source == GameSource.lobby;
+      !game.playable &&
+      game.isRealTime &&
+      game.source == GameSource.lobby &&
+      (game.meta.clock?.config.increment ?? 0) == 0;
 
   bool get canOfferDraw => game.drawable && (lastDrawOfferAtPly ?? -99) < game.lastPly - 20;
 

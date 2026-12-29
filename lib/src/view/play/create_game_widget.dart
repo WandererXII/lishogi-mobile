@@ -6,12 +6,9 @@ import 'package:lichess_mobile/src/model/lobby/game_setup_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
-import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
-import 'package:lichess_mobile/src/view/game/game_screen.dart';
-import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
+import 'package:lichess_mobile/src/view/lobby/open_lobby.dart';
 import 'package:lichess_mobile/src/view/play/common_play_widgets.dart';
-import 'package:lichess_mobile/src/view/play/playban.dart';
 import 'package:lichess_mobile/src/view/play/time_control_modal.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
@@ -20,12 +17,8 @@ import 'package:lichess_mobile/src/widgets/platform_alert_dialog.dart';
 import 'package:lichess_mobile/src/widgets/variant_setting.dart';
 import 'package:material_ui/material_ui.dart';
 
-class const CreateGameWidget({
-  /// The navigator where the game is pushed, by default the navigator of the widget: in a sheet on
-  /// the root navigator, the navigator of the screen that presents it.
-  final NavigatorState? navigator,
-  super.key,
-}) extends ConsumerWidget {
+/// The form to offer a real time game in the lobby.
+class const CreateGameWidget({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final playPrefs = ref.watch(gameSetupPreferencesProvider);
@@ -220,15 +213,7 @@ class const CreateGameWidget({
                   // Pops the play bottom sheet
                   Navigator.of(context).popUntil((route) => route is! PopupRoute);
 
-                  final playban = ref.read(accountProvider).value?.playban;
-                  if (playban != null) {
-                    showPlaybanDialog(context, playban);
-                    return;
-                  }
-
-                  (navigator ?? Navigator.of(context)).pushHidingTabBar(
-                    GameScreen.buildRoute(source: LobbySource(GameSeek.custom(playPrefs, account))),
-                  );
+                  offerGame(context, GameSeek.custom(playPrefs, account));
                 }
               : null,
           child: Text(context.l10n.createAGame),

@@ -1,13 +1,10 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
-import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
 import 'package:lichess_mobile/src/view/over_the_board/over_the_board_screen.dart';
-import 'package:lichess_mobile/src/view/play/correspondence_challenges_screen.dart';
 import 'package:lichess_mobile/src/view/play/create_challenge_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/play/create_game_widget.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_list_screen.dart';
@@ -25,52 +22,44 @@ class const PlayMenu({
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final connectionStatus = ref.watch(lichessConnectionStatusProvider);
+    final isOnline = ref.watch(lichessConnectionStatusProvider) == .online;
     final navigator = this.navigator ?? Navigator.of(context);
 
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-          child: CreateGameWidget(navigator: navigator),
-        ),
+        // Offline, only what can be played offline.
+        if (isOnline)
+          const Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+            child: CreateGameWidget(),
+          ),
         _Section(
           children: [
-            ListTile(
-              enabled: connectionStatus == LichessConnectionStatus.online,
-              onTap: () {
-                // Pops the play bottom sheet
-                Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                showAdaptiveBottomSheet<void>(
-                  context: context,
-                  isScrollControlled: true,
-                  useRootNavigator: true,
-                  builder: (_) => CreateChallengeBottomSheet(navigator: navigator),
-                );
-              },
-              leading: const Icon(Icons.person),
-              title: Text(context.l10n.playWithAFriend),
-            ),
-            ListTile(
-              enabled: connectionStatus == LichessConnectionStatus.online,
-              onTap: () {
-                // Pops the play bottom sheet
-                Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                navigator.pushHidingTabBar(CorrespondenceChallengesScreen.buildRoute());
-              },
-              leading: Icon(Perf.correspondence.icon),
-              title: Text(context.l10n.correspondence),
-            ),
-            ListTile(
-              enabled: connectionStatus == LichessConnectionStatus.online,
-              onTap: () {
-                // Pops the play bottom sheet
-                Navigator.of(context).popUntil((route) => route is! PopupRoute);
-                navigator.push(TournamentListScreen.buildRoute());
-              },
-              leading: const Icon(LichessIcons.trophy),
-              title: Text(context.l10n.tournaments),
-            ),
+            if (isOnline)
+              ListTile(
+                onTap: () {
+                  // Pops the play bottom sheet
+                  Navigator.of(context).popUntil((route) => route is! PopupRoute);
+                  showAdaptiveBottomSheet<void>(
+                    context: context,
+                    isScrollControlled: true,
+                    useRootNavigator: true,
+                    builder: (_) => CreateChallengeBottomSheet(navigator: navigator),
+                  );
+                },
+                leading: const Icon(Icons.person),
+                title: Text(context.l10n.playWithAFriend),
+              ),
+            if (isOnline)
+              ListTile(
+                onTap: () {
+                  // Pops the play bottom sheet
+                  Navigator.of(context).popUntil((route) => route is! PopupRoute);
+                  navigator.push(TournamentListScreen.buildRoute());
+                },
+                leading: const Icon(LichessIcons.trophy),
+                title: Text(context.l10n.tournaments),
+              ),
             ListTile(
               onTap: () {
                 // Pops the play bottom sheet

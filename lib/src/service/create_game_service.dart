@@ -1,40 +1,26 @@
 import 'dart:async';
 
-import 'package:deep_pick/deep_pick.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/common/preloaded_data.dart';
 import 'package:lichess_mobile/src/model/common/socket.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
-import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
-import 'package:lichess_mobile/src/model/lobby/lobby_repository.dart';
-import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:logging/logging.dart';
 
 /// A provider for the [CreateGameService].
 final createGameServiceProvider = Provider.autoDispose<CreateGameService>((Ref ref) {
-  final service = CreateGameService(
-    Logger('CreateGameService'),
-    ref: ref,
-    sri: ref.read(preloadedDataProvider).requireValue.sri,
-  );
+  final service = CreateGameService(Logger('CreateGameService'), ref: ref);
   ref.onDispose(() {
     service.dispose();
   });
   return service;
 }, name: 'CreateGameServiceProvider');
 
-/// A service to create a new game from the lobby or from a challenge.
-class CreateGameService(final Logger _log, {required final Ref ref, required final String sri}) {
-  LichessClient get lichessClient => ref.read(lichessClientProvider);
+/// A service to create a new game from a challenge.
+class CreateGameService(final Logger _log, {required final Ref ref}) {
   ChallengeRepository get challengeRepository => ref.read(challengeRepositoryProvider);
-
-  /// The current lobby connection if we are creating a game from the lobby.
-  (StreamSubscription<SocketEvent>, Completer<GameSeekResponse>)? _lobbyConnection;
 
   /// The current challenge connection if we are creating a game from a challenge.
   (
@@ -54,67 +40,6 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
   _correspondenceChallengeConnection;
 
   Timer? _challengePingTimer;
-
-  /// Create a new game from the lobby.
-  Future<GameSeekResponse> newLobbyGame(GameSeek seek) async {
-    ref.read(recentGameSeekProvider.notifier).addSeek(seek);
-    if (_lobbyConnection != null) {
-      throw StateError('Already creating a game.');
-    }
-
-    final socketPool = ref.read(socketPoolProvider);
-    final socketClient = socketPool.open(Uri(path: '/lobby/socket/v5'));
-
-    // ensure the pending game connection is closed in any case
-    final completer = Completer<GameSeekResponse>()..future.whenComplete(dispose);
-
-    _lobbyConnection = (
-      socketClient.stream.listen((event) {
-        if (event.topic == 'redirect') {
-          final data = event.data as Map<String, dynamic>;
-          completer.complete(GameSeekCreated(fullId: pick(data['id']).asGameFullIdOrThrow()));
-        }
-      }),
-      completer,
-    );
-
-    _log.info('Creating new online game');
-
-    // wait for the socket to be ready
-    await socketClient.firstConnection;
-
-    GameSeek actualSeek = seek;
-
-    // if we have a rating delta, we need to get the account to get the rating
-    // and set the rating range
-    if (seek.ratingDelta != null) {
-      final account = await ref.read(accountProvider.future);
-      if (account != null) {
-        actualSeek = actualSeek.withRatingRangeOf(account);
-      }
-    }
-
-    // The user can cancel before the seek is sent: it must not be created then.
-    if (completer.isCompleted) return await completer.future;
-
-    try {
-      await LobbyRepository(lichessClient).createSeek(actualSeek, sri: sri);
-    } catch (e, st) {
-      _log.warning('Failed to create seek', e, st);
-      if (!completer.isCompleted) {
-        completer.completeError(e, st);
-      }
-    }
-
-    return await completer.future;
-  }
-
-  /// Create a new correspondence game.
-  Future<void> newCorrespondenceGame(GameSeek seek) async {
-    _log.info('Creating new correspondence game');
-
-    await ref.withClient((client) => LobbyRepository(client).createSeek(seek, sri: sri));
-  }
 
   /// Create a new challenge that is either open or a directed real-time challenge.
   Future<Challenge> newOpenOrRealTimeChallenge(ChallengeRequest challengeReq) async {
@@ -276,17 +201,6 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
     return await completer.future;
   }
 
-  /// Cancel the current game creation. No-op if no active lobby seek.
-  Future<void> cancelSeek() async {
-    if (_lobbyConnection == null) return;
-    _log.info('Cancelling game creation');
-    // Nothing to cancel on a socket that is down: the server drops the hook of a socket that left.
-    ref.read(socketPoolProvider).currentClient.send('cancel', null, noRetry: true);
-    if (_lobbyConnection?.$2 case final completer? when !completer.isCompleted) {
-      completer.complete(const GameSeekCancelled());
-    }
-  }
-
   /// Cancel the current real-time challenge creation.
   Future<void> cancelChallenge() async {
     final id = _challengeConnection?.$1;
@@ -299,6 +213,12 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
         }
       } catch (e, st) {
         _log.warning('Failed to cancel challenge: $e', e, st);
+        // The user has left anyway: without this, the pings would tell the opponent that somebody
+        // waits, and no other challenge could be made.
+        if (_challengeConnection case (final current, _, _, final completer)
+            when current == id && !completer.isCompleted) {
+          completer.complete(const ChallengeResponseCancelled());
+        }
         rethrow;
       }
     }
@@ -306,8 +226,6 @@ class CreateGameService(final Logger _log, {required final Ref ref, required fin
 
   /// Dispose the service.
   void dispose() {
-    _lobbyConnection?.$1.cancel();
-    _lobbyConnection = null;
     _challengePingTimer?.cancel();
     _challengeConnection?.$2.cancel();
     _challengeConnection?.$3.cancel();

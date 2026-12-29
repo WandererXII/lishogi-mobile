@@ -6,7 +6,11 @@ import 'package:material_ui/material_ui.dart';
 import '../test_provider_scope.dart';
 
 void main() {
-  Future<ClockConfig Function()> pumpSetting(WidgetTester tester, ClockConfig initial) async {
+  Future<ClockConfig Function()> pumpSetting(
+    WidgetTester tester,
+    ClockConfig initial, {
+    bool hasIncrement = true,
+  }) async {
     var config = initial;
     final app = await makeTestProviderScopeApp(
       tester,
@@ -14,6 +18,7 @@ void main() {
         body: StatefulBuilder(
           builder: (context, setState) => ClockConfigSetting(
             value: config,
+            hasIncrement: hasIncrement,
             onChanged: (value) => setState(() => config = value),
           ),
         ),
@@ -72,5 +77,17 @@ void main() {
     await dragToZero(tester, increment);
     expect(config(), const ClockConfig(300, byoyomi: 10));
     expect(config().periods, 1);
+  });
+
+  testWidgets('has no increment for a game', (tester) async {
+    final config = await pumpSetting(
+      tester,
+      const ClockConfig(300, byoyomi: 10, increment: 5),
+      hasIncrement: false,
+    );
+
+    expect(find.textContaining(increment), findsNothing);
+    await dragToZero(tester, byoyomi);
+    expect(config(), const ClockConfig(300));
   });
 }

@@ -8,8 +8,7 @@ import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
-import 'package:lichess_mobile/src/view/game/game_screen.dart';
-import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
+import 'package:lichess_mobile/src/view/lobby/open_lobby.dart';
 import 'package:lichess_mobile/src/view/offline_computer/offline_computer_game_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,10 +38,7 @@ class QuickActionService(final Ref ref) {
       if (shortcutType.startsWith('recent_seek_')) {
         final index = int.tryParse(shortcutType.split('_').last);
         if (index != null) {
-          Navigator.of(
-            context,
-            rootNavigator: true,
-          ).push(GameScreen.buildRoute(source: LobbySource(recentSeeks[index])));
+          openLobbyWith(context, recentSeeks[index]);
         }
       } else if (shortcutType == 'play_puzzles') {
         Navigator.of(

@@ -11,7 +11,9 @@ enum HomeEditableWidget(
   perfCards(false),
   friends(false),
   ongoingGames(true),
-  quickPairing(false),
+
+  /// The presets of the lobby, under the name they were first stored with.
+  quickPairing(true),
   offlinePlay(false),
   training(false),
   featuredTournaments(false),
@@ -19,10 +21,10 @@ enum HomeEditableWidget(
 
   /// The widgets that can be shown, in the order of the home screen.
   static const shown = [
-    perfCards,
-    friends,
     quickPairing,
     ongoingGames,
+    perfCards,
+    friends,
     offlinePlay,
     training,
     featuredTournaments,
@@ -34,7 +36,7 @@ enum HomeEditableWidget(
     HomeEditableWidget.hello => l10n.mobileHello,
     HomeEditableWidget.perfCards => l10n.yourRating,
     HomeEditableWidget.friends => l10n.friends,
-    HomeEditableWidget.quickPairing => l10n.mobileQuickPairing,
+    HomeEditableWidget.quickPairing => l10n.presets,
     HomeEditableWidget.offlinePlay => 'Play offline',
     HomeEditableWidget.training => 'Training',
     HomeEditableWidget.featuredTournaments => l10n.openTournaments,

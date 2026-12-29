@@ -4,9 +4,6 @@ import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
-import 'package:lichess_mobile/src/model/common/game.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/lobby/correspondence_seek.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -45,8 +42,13 @@ class const ChallengeListItem({
         ? UserFullNameWidget(
             user: challenge.destUser != null ? challenge.destUser!.user : challengerUser,
             rating: challenge.destUser?.rating ?? challenge.challenger?.rating,
+            provisional: (challenge.destUser ?? challenge.challenger)?.provisionalRating,
           )
-        : UserFullNameWidget(user: challengerUser, rating: challenge.challenger?.rating);
+        : UserFullNameWidget(
+            user: challengerUser,
+            rating: challenge.challenger?.rating,
+            provisional: challenge.challenger?.provisionalRating,
+          );
     final subtitle = Text(challenge.description(context.l10n));
 
     final screenWidth = MediaQuery.widthOf(context);
@@ -106,46 +108,6 @@ class const ChallengeListItem({
               trailing: trailing,
               onTap: onPressed,
             ),
-    );
-  }
-}
-
-class const CorrespondenceChallengeListItem({
-  super.key,
-  required final CorrespondenceSeek seek,
-  required final LightUser challengerUser,
-  final VoidCallback? onPressed,
-  final VoidCallback? onCancel,
-}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ChallengeListItem(
-      challenge: Challenge(
-        id: ChallengeId(seek.id.value),
-        status: ChallengeStatus.created,
-        variant: seek.variant,
-        timeControl: seek.days != null
-            ? ChallengeTimeControlType.correspondence
-            : ChallengeTimeControlType.unlimited,
-        rated: seek.rated,
-        sideChoice: seek.side == null
-            ? SideChoice.random
-            : seek.side == Side.sente
-            ? SideChoice.sente
-            : SideChoice.gote,
-        days: seek.days,
-        // Only one's own seek can be cancelled.
-        direction: onCancel != null ? .outward : .inward,
-        challenger: (
-          user: challengerUser,
-          rating: seek.rating,
-          provisionalRating: seek.provisional,
-          lagRating: null,
-        ),
-      ),
-      challengerUser: challengerUser,
-      onPressed: onPressed,
-      onCancel: onCancel,
     );
   }
 }

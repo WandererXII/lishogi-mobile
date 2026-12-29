@@ -9,9 +9,9 @@ import 'package:lichess_mobile/src/model/account/ongoing_games_notifier.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/lobby/lobby_controller.dart';
 import 'package:lichess_mobile/src/model/notifications/notifications.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
-import 'package:lichess_mobile/src/service/create_game_service.dart';
 import 'package:lichess_mobile/src/service/notification_service.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart' show currentNavigatorKeyProvider;
@@ -21,7 +21,6 @@ import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/view/user/challenge_requests_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
-import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:stream_transform/stream_transform.dart';
 
@@ -34,8 +33,6 @@ final challengeServiceProvider = Provider<ChallengeService>((Ref ref) {
 
 /// A service that listens to challenge events and shows notifications.
 class ChallengeService(final Ref ref) {
-  static final _logger = Logger('ChallengeService');
-
   ChallengesList? _current;
   ChallengesList? _previous;
 
@@ -174,10 +171,9 @@ class ChallengeService(final Ref ref) {
   Future<void> acceptChallenge(ChallengeId id) async {
     // Cancel any pending lobby seek before accepting, to prevent being matched into a new game
     // while accepting a challenge.
-    try {
-      await ref.read(createGameServiceProvider).cancelSeek();
-    } catch (e, st) {
-      _logger.warning('Failed to cancel pending seek before accepting challenge:', e, st);
+    final lobby = ref.read(lobbyControllerProvider);
+    if (lobby.myHook != null || lobby.pending != null) {
+      ref.read(lobbyControllerProvider.notifier).cancel();
     }
 
     final fullId = await ref.read(challengeRepositoryProvider).accept(id);

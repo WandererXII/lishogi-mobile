@@ -4,20 +4,23 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/non_linear_slider.dart';
 import 'package:material_ui/material_ui.dart';
 
-/// The sliders to set a time control: time, byoyomi and increment.
+/// The sliders to set a time control: time and byoyomi, and the increment with [hasIncrement].
 ///
 /// The byoyomi always has a single period, and there is always some time to play with: when the last
-/// of the three is set to zero, another one gets a value instead.
+/// of them is set to zero, another one gets a value instead.
 class const ClockConfigSetting({
   required final ClockConfig value,
 
   /// Called when a slider is released.
   required final ValueChanged<ClockConfig> onChanged,
   final EdgeInsetsGeometry? contentPadding,
+
+  /// Whether to offer an increment: only for a clock outside of the app's games, which have none.
+  final bool hasIncrement = false,
   super.key,
 }) extends StatelessWidget {
   void _onChanged(ClockConfig config, {required ClockConfig instead}) =>
-      onChanged((config.isInfinite ? instead : config).copyWith(periods: 1));
+      onChanged(config.forSetup(fallback: instead, keepIncrement: hasIncrement));
 
   @override
   Widget build(BuildContext context) {
@@ -41,14 +44,15 @@ class const ClockConfigSetting({
           onChanged: (byoyomi) =>
               _onChanged(value.copyWith(byoyomi: byoyomi), instead: const ClockConfig(300)),
         ),
-        SliderSetting(
-          title: context.l10n.incrementInSeconds,
-          value: value.increment,
-          values: ClockConfig.availableIncrements,
-          contentPadding: contentPadding,
-          onChanged: (increment) =>
-              _onChanged(value.copyWith(increment: increment), instead: const ClockConfig(300)),
-        ),
+        if (hasIncrement)
+          SliderSetting(
+            title: context.l10n.incrementInSeconds,
+            value: value.increment,
+            values: ClockConfig.availableIncrements,
+            contentPadding: contentPadding,
+            onChanged: (increment) =>
+                _onChanged(value.copyWith(increment: increment), instead: const ClockConfig(300)),
+          ),
       ],
     );
   }

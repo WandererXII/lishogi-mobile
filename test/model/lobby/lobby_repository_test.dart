@@ -2,9 +2,8 @@ import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
-import 'package:lichess_mobile/src/model/lobby/correspondence_seek.dart';
+import 'package:lichess_mobile/src/model/lobby/lobby_offer.dart';
 import 'package:lichess_mobile/src/model/lobby/lobby_repository.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 
@@ -27,9 +26,9 @@ void main() {
 
       final data = await repo.getCorrespondenceSeeks();
 
-      expect(data, isA<IList<CorrespondenceSeek>>());
+      expect(data, isA<IList<LobbyOffer>>());
       expect(data.length, 2);
-      expect(data[0].id, const GameId('OIBZi6bn'));
+      expect(data[0].id, 'OIBZi6bn');
       expect(data[0].variant, Variant.standard);
       expect(data[0].side, Side.gote);
       expect(data[0].days, isNull);

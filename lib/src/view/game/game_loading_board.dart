@@ -2,7 +2,6 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge_repository.dart';
@@ -11,15 +10,13 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
-import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
-import 'package:lichess_mobile/src/model/lobby/lobby_numbers.dart';
 import 'package:lichess_mobile/src/model/settings/brightness.dart';
+import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/share.dart';
-import 'package:lichess_mobile/src/utils/string.dart';
 import 'package:lichess_mobile/src/view/game/game_body.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
@@ -33,88 +30,6 @@ import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
-
-class const LobbyScreenLoadingContent(
-  final GameSeek seek,
-  final Future<void> Function() cancelGameCreation,
-) extends StatefulWidget {
-  @override
-  State<LobbyScreenLoadingContent> createState() => _LobbyScreenLoadingContentState();
-}
-
-class _LobbyScreenLoadingContentState() extends State<LobbyScreenLoadingContent> {
-  Future<void>? _cancelGameCreationFuture;
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: GameLayout(
-        orientation: Side.sente,
-        boardParams: GameBoardParams.empty(rule: widget.seek.variant?.rule ?? Rule.shogi),
-        moves: const [],
-        boardOverlay: _BoardOverlayCard(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(context.l10n.mobileWaitingForOpponentToJoin),
-              const SizedBox(height: 26.0),
-              _GameParamsDisplay.seek(widget.seek),
-              //Do not show rating range if the default values (-500, +500) are used
-              if (widget.seek.ratingRange != null &&
-                  !(widget.seek.ratingRange!.$1 + 1000 == widget.seek.ratingRange!.$2)) ...[
-                const SizedBox(height: 8.0),
-                Text(
-                  '${widget.seek.ratingRange!.$1}-${widget.seek.ratingRange!.$2}',
-                  style: TextTheme.of(context).titleMedium,
-                ),
-              ],
-              const SizedBox(height: 16.0),
-              const _LobbyNumbers(),
-            ],
-          ),
-        ),
-        userActionsBar: BottomBar(
-          cupertinoGlass: true,
-          children: [
-            FutureBuilder(
-              future: _cancelGameCreationFuture,
-              builder: (context, snapshot) {
-                return BottomBarButton(
-                  onTap: snapshot.connectionState == ConnectionState.waiting
-                      ? null
-                      : () async {
-                          setState(() {
-                            _cancelGameCreationFuture = widget.cancelGameCreation();
-                          });
-                          try {
-                            await _cancelGameCreationFuture;
-                          } catch (_) {
-                            if (context.mounted) {
-                              showSnackBar(
-                                context,
-                                'Error cancelling game creation',
-                                type: SnackBarType.error,
-                              );
-                            }
-                          }
-                          if (context.mounted) {
-                            Navigator.of(context).pop();
-                          }
-                        },
-                  label: context.l10n.cancel,
-                  showLabel: true,
-                  icon: CupertinoIcons.xmark,
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
 
 class const UserChallengeLoadingContent(
   final ChallengeRequest challenge,
@@ -207,7 +122,7 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
 
   @override
   Widget build(BuildContext context) {
-    final challengeLink = 'https://$kLichessHost/${widget.id}';
+    final challengeLink = lichessUri('/${widget.id}').toString();
     final authUser = ref.watch(authControllerProvider);
 
     final qrColor = ref.watch(currentBrightnessProvider) == Brightness.dark
@@ -402,8 +317,6 @@ class _OpenChallengeLoadingContentState() extends ConsumerState<OpenChallengeLoa
 
 class _GameParamsDisplay extends StatelessWidget {
   const new({required this.perf, required this.clockConfig, required this.days});
-
-  new seek(GameSeek seek) : perf = seek.perf, clockConfig = seek.clock, days = seek.days;
 
   new challengeRequest(ChallengeRequest challenge)
     : perf = challenge.perf,
@@ -606,33 +519,6 @@ class const ChallengeDeclinedBoard({
         ),
       ],
     );
-  }
-}
-
-class const _LobbyNumbers() extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final lobbyNumbers = ref.watch(lobbyNumbersProvider);
-
-    if (lobbyNumbers == null) {
-      return Column(
-        children: [
-          Text(context.l10n.nbPlayers(0).replaceAll('0', '...')),
-          const SizedBox(height: 8.0),
-          Text(context.l10n.nbGamesInPlay(0).replaceAll('0', '...')),
-        ],
-      );
-    } else {
-      final (:nbPlayers, :nbGames) = lobbyNumbers;
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Text(context.l10n.nbPlayers(nbPlayers).localizeNumbers()),
-          const SizedBox(height: 8.0),
-          Text(context.l10n.nbGamesInPlay(nbGames).localizeNumbers()),
-        ],
-      );
-    }
   }
 }
 

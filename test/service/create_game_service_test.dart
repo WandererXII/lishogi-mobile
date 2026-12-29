@@ -4,7 +4,6 @@ import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/challenge/challenge.dart';
 import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/lobby/game_seek.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/create_game_service.dart';
@@ -17,65 +16,33 @@ import '../test_container.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final lobbySocketUri = Uri(path: '/lobby/socket/v5');
-  const seek = GameSeek(clock: ClockConfig(300, byoyomi: 30), rated: false);
-
-  late List<http.Request> requests;
-  late List<Object?> sentMessages;
-
-  Future<CreateGameService> makeService() async {
-    requests = [];
-    sentMessages = [];
+  Future<CreateGameService> makeService({int cancelStatus = 200}) async {
     final container = await makeContainer(
       authUser: fakeAuthUser,
       overrides: {
         httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
           return FakeHttpClientFactory(
             () => MockClient((request) async {
-              requests.add(request);
               return switch (request.url.path) {
                 '/challenge/H9fIRZUk' => http.Response(_acceptedChallenge, 200),
                 '/H9fIRZUk' => http.Response(
                   '{"game": {"id": "H9fIRZUk"}, "player": {"id": "abcd"}}',
                   200,
                 ),
+                '/challenge/H9fIRZUk/cancel' => http.Response('', cancelStatus),
                 _ => http.Response('', 200),
               };
             }),
           );
         }),
         webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith((ref) {
-          return FakeWebSocketChannelFactory((uri) {
-            final channel = FakeWebSocketChannel(uri);
-            channel.sentMessagesExceptPing.listen(sentMessages.add);
-            return channel;
-          });
+          return const FakeWebSocketChannelFactory(FakeWebSocketChannel.new);
         }),
       },
     );
     container.listen(createGameServiceProvider, (_, _) {});
     return await container.read(createGameServiceProvider);
   }
-
-  group('newLobbyGame', () {
-    test('posts the seek, then waits for the game', () async {
-      final service = await makeService();
-
-      final response = service.newLobbyGame(seek);
-      await Future<void>.delayed(kFakeWebSocketConnectionLag * 4);
-
-      final request = requests.singleWhere((r) => r.method == 'POST');
-      expect(request.url.path, '/setup/hook/test-sri');
-      expect(request.bodyFields, containsPair('time', '5.0'));
-      expect(request.bodyFields, containsPair('byoyomi', '30'));
-
-      sendServerSocketMessages(lobbySocketUri, [
-        '{"t":"redirect","d":{"id":"qVChCOTcHSeW","url":"/qVChCOTcHSeW"}}',
-      ]);
-
-      expect(await response, const GameSeekCreated(fullId: GameFullId('qVChCOTcHSeW')));
-    });
-  });
 
   group('waitForChallengeResponse', () {
     test('finds the game of an accepted challenge', () async {
@@ -103,41 +70,32 @@ void main() {
         const ChallengeResponseAccepted(gameFullId: GameFullId('H9fIRZUkabcd')),
       );
     });
-  });
 
-  group('cancelSeek', () {
-    test('is a no-op when there is no active lobby seek', () async {
-      final service = await makeService();
+    test(
+      'a cancel that fails still ends the wait, so that another challenge can be made',
+      () async {
+        const challenge = Challenge(
+          id: ChallengeId('H9fIRZUk'),
+          status: .created,
+          variant: .standard,
+          rated: false,
+          timeControl: .clock,
+          clock: ClockConfig.defaultSetup,
+          sideChoice: .random,
+          socketVersion: 0,
+        );
+        final service = await makeService(cancelStatus: 404);
+        final response = service.waitForChallengeResponse(challenge);
+        await Future<void>.delayed(kFakeWebSocketConnectionLag * 4);
 
-      await service.cancelSeek();
+        await expectLater(service.cancelChallenge(), throwsA(anything));
+        expect(await response, const ChallengeResponseCancelled());
 
-      expect(requests, isEmpty);
-      expect(sentMessages, isEmpty);
-    });
-
-    test('cancels the active seek when one is in progress', () async {
-      final service = await makeService();
-
-      final response = service.newLobbyGame(seek);
-      await Future<void>.delayed(kFakeWebSocketConnectionLag * 4);
-      expect(sentMessages, isEmpty);
-
-      await service.cancelSeek();
-
-      expect(await response, const GameSeekCancelled());
-      expect(sentMessages, ['{"t":"cancel"}']);
-    });
-
-    test('does not post the seek when it is cancelled before the socket is ready', () async {
-      final service = await makeService();
-
-      final response = service.newLobbyGame(seek);
-      await service.cancelSeek();
-
-      expect(await response, const GameSeekCancelled());
-      await Future<void>.delayed(kFakeWebSocketConnectionLag * 4);
-      expect(requests.where((r) => r.method == 'POST'), isEmpty);
-    });
+        final next = service.waitForChallengeResponse(challenge);
+        await expectLater(service.cancelChallenge(), throwsA(anything));
+        expect(await next, const ChallengeResponseCancelled());
+      },
+    );
   });
 }
 

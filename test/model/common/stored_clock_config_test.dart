@@ -55,6 +55,15 @@ void main() {
     });
   }
 
+  for (final MapEntry(key: name, value: read) in readers.entries) {
+    final keepsIncrement = name.startsWith('clock tool');
+    test('$name: a stored increment is ${keepsIncrement ? 'kept' : 'dropped'}', () {
+      const stored = {'time': 180, 'increment': 2, 'byoyomi': 0, 'periods': 1};
+      expect(read(stored).increment, keepsIncrement ? 2 : 0);
+      expect(read(stored).time, 180);
+    });
+  }
+
   test('a stored challenge without a time control gets a clock', () {
     final prefs = ChallengePrefs.fromJson({
       ...stored(ChallengePrefs.defaults),

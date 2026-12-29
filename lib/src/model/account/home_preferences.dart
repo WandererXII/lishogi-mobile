@@ -2,7 +2,6 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:lichess_mobile/src/model/account/home_widgets.dart';
-import 'package:lichess_mobile/src/model/common/clock_config.dart';
 import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 
@@ -42,34 +41,13 @@ class HomePreferences() extends Notifier<HomePrefs> with SessionPreferencesStora
     );
     return save(newState);
   }
-
-  Future<void> setTimeControlConfig({
-    required IList<ClockConfig> disabledTimeControls,
-    required bool customButtonEnabled,
-  }) {
-    final enabledCount =
-        ClockConfig.presets.length - disabledTimeControls.length + (customButtonEnabled ? 1 : 0);
-    if (enabledCount < 1) return Future.value();
-    return save(
-      state.copyWith(
-        disabledTimeControls: disabledTimeControls,
-        customButtonEnabled: customButtonEnabled,
-      ),
-    );
-  }
 }
 
 @Freezed(fromJson: true, toJson: true)
 sealed class HomePrefs with _$HomePrefs implements Serializable {
-  const factory({
-    required IList<HomeEditableWidget> disabledWidgets,
-    @Default(IListConst<ClockConfig>([]))
-    @_ClockConfigIListConverter()
-    IList<ClockConfig> disabledTimeControls,
-    @Default(true) bool customButtonEnabled,
-  }) = _HomePrefs;
+  const factory({required IList<HomeEditableWidget> disabledWidgets}) = _HomePrefs;
 
-  static const defaults = HomePrefs(disabledWidgets: _defaultList);
+  static const defaults = HomePrefs(disabledWidgets: IListConst([]));
 
   factory fromJson(Map<String, dynamic> json) {
     try {
@@ -77,20 +55,5 @@ sealed class HomePrefs with _$HomePrefs implements Serializable {
     } catch (e) {
       return defaults;
     }
-  }
-}
-
-const _defaultList = IListConst<HomeEditableWidget>([HomeEditableWidget.quickPairing]);
-
-class const _ClockConfigIListConverter()
-    implements JsonConverter<IList<ClockConfig>, List<dynamic>> {
-  @override
-  IList<ClockConfig> fromJson(List<dynamic> json) {
-    return IList(json.map((e) => ClockConfig.fromJson(e as Map<String, dynamic>)));
-  }
-
-  @override
-  List<dynamic> toJson(IList<ClockConfig> object) {
-    return object.map((e) => e.toJson()).toList();
   }
 }

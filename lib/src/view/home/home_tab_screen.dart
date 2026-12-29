@@ -1,7 +1,5 @@
-import 'dart:async';
-
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoTheme;
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:flutter_riverpod/experimental/mutation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/binding/binding.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
@@ -15,11 +13,11 @@ import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/correspondence/correspondence_game_storage.dart';
 import 'package:lichess_mobile/src/model/correspondence/offline_correspondence_game.dart';
 import 'package:lichess_mobile/src/model/game/game_history.dart';
+import 'package:lichess_mobile/src/model/lobby/lobby_controller.dart';
 import 'package:lichess_mobile/src/model/message/message_repository.dart';
 import 'package:lichess_mobile/src/model/relation/following_user.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament.dart';
 import 'package:lichess_mobile/src/model/tournament/tournament_providers.dart';
-import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -30,7 +28,6 @@ import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/utils/screen.dart';
 import 'package:lichess_mobile/src/view/account/account_menu.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
-import 'package:lichess_mobile/src/view/auth/sign_in_error.dart';
 import 'package:lichess_mobile/src/view/correspondence/offline_correspondence_game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
@@ -38,22 +35,28 @@ import 'package:lichess_mobile/src/view/game/offline_correspondence_games_screen
 import 'package:lichess_mobile/src/view/home/following_carousel.dart';
 import 'package:lichess_mobile/src/view/home/games_carousel.dart';
 import 'package:lichess_mobile/src/view/home/home_shortcuts.dart';
+import 'package:lichess_mobile/src/view/lobby/lobby_presets.dart';
+import 'package:lichess_mobile/src/view/lobby/lobby_tabs.dart';
+import 'package:lichess_mobile/src/view/play/create_correspondence_game_bottom_sheet.dart';
+import 'package:lichess_mobile/src/view/play/create_game_widget.dart';
 import 'package:lichess_mobile/src/view/play/ongoing_games_screen.dart';
 import 'package:lichess_mobile/src/view/play/play_bottom_sheet.dart';
 import 'package:lichess_mobile/src/view/play/play_menu.dart';
-import 'package:lichess_mobile/src/view/play/quick_game_matrix.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_list_screen.dart';
 import 'package:lichess_mobile/src/view/user/challenge_requests_screen.dart';
 import 'package:lichess_mobile/src/view/user/recent_games.dart';
+import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/haptic_refresh_indicator.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
+import 'package:lichess_mobile/src/widgets/platform_tab_bar.dart';
 import 'package:lichess_mobile/src/widgets/server_outage_display.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
+import 'package:wakelock_plus/wakelock_plus.dart';
 
 /// Number of cold app starts before hiding the home customization tip.
 const kColdAppStartsHideCustomizationTipThreshold = 5;
@@ -74,8 +77,22 @@ class const HomeTabScreen({super.key, final bool editModeEnabled = false})
 
 const String kHideHomeWidgetCustomizationTip = 'app_hide_home_widget_customization_tip';
 
-class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
+class _HomeScreenState() extends ConsumerState<HomeTabScreen> with SingleTickerProviderStateMixin {
+  static const _presetsTab = 0;
+  static const _lobbyTab = 1;
+  static const _correspondenceTab = 2;
+
   final _refreshKey = GlobalKey<RefreshIndicatorState>();
+
+  late final _tabController = TabController(length: 3, vsync: this);
+
+  /// The tab where the user was when they offered a game, to go back to if that fails.
+  int _tabBeforeOffer = _presetsTab;
+
+  /// Whether the screen is visible, with the app in the foreground.
+  bool _isFocused = false;
+
+  bool _holdsWakelock = false;
 
   DateTime? _focusLostAt;
 
@@ -83,7 +100,107 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
   bool hasRefreshed = false;
 
   @override
+  void initState() {
+    super.initState();
+    _tabController.addListener(_onTabChanged);
+    homeTabInteraction.addListener(_onHomeTabTapped);
+  }
+
+  @override
+  void dispose() {
+    if (_holdsWakelock) WakelockPlus.disable();
+    homeTabInteraction.removeListener(_onHomeTabTapped);
+    _tabController.dispose();
+    super.dispose();
+  }
+
+  /// Shows the floating button of the new tab.
+  void _onTabChanged() => setState(() {});
+
+  void _onHomeTabTapped() {
+    if (!widget.editModeEnabled) _tabController.animateTo(_presetsTab);
+  }
+
+  /// Stays in the lobby while this screen is visible: it feeds the lobby, and the presets that are
+  /// ready to play.
+  ///
+  /// Leaving cancels the offer of the user, so a server that seems to be unavailable is not enough
+  /// as long as the socket of the lobby works.
+  void _updateLobby() {
+    if (!mounted || widget.editModeEnabled) return;
+    final lobby = ref.read(lobbyControllerProvider.notifier);
+    if (!_isFocused) {
+      lobby.leave();
+    } else if (ref.read(lichessConnectionStatusProvider) == .online) {
+      lobby.enter();
+    } else if (!lobby.isConnected) {
+      lobby.leave();
+    }
+    _updateWakelock();
+  }
+
+  /// Keeps the screen on while the user waits for an opponent: turning it off would cancel the
+  /// offer.
+  void _updateWakelock() {
+    final isNeeded = _isFocused && ref.read(lobbyControllerProvider).hasRealTimeOffer;
+    if (isNeeded == _holdsWakelock) return;
+    _holdsWakelock = isNeeded;
+    WakelockPlus.toggle(enable: isNeeded);
+  }
+
+  void _onLobbyChanged(LobbyState? previous, LobbyState lobby) {
+    // Before the game opens, which has its own.
+    _updateWakelock();
+
+    if (previous?.pending == null && lobby.pending != null) {
+      _tabBeforeOffer = _tabController.index;
+      _tabController.animateTo(lobby.pending!.clock != null ? _lobbyTab : _correspondenceTab);
+    } else if (previous?.pending == null && previous?.myHook == null && lobby.myHook != null) {
+      // Offered from another screen: the server may have listed it before this one was back.
+      _tabController.animateTo(_lobbyTab);
+    }
+
+    if (lobby.notice case final notice? when notice != previous?.notice) {
+      switch (notice) {
+        case LobbyOfferDropped():
+          showSnackBar(context, 'Your game offer was cancelled');
+          // Its game may also have started while the app was not connected.
+          ref.invalidate(ongoingGamesProvider);
+        case LobbyOfferFailed(:final reason):
+          final detail =
+              reason ?? (ref.read(isDeviceOnlineProvider) ? null : context.l10n.mobileNoInternet);
+          showSnackBar(
+            context,
+            [context.l10n.gameWasNotCreated, ?detail].join(': '),
+            type: SnackBarType.error,
+          );
+          if (previous?.pending != null) _tabController.animateTo(_tabBeforeOffer);
+      }
+      ref.read(lobbyControllerProvider.notifier).onNoticeShown();
+    }
+
+    if (lobby.startedGame case final fullId? when fullId != previous?.startedGame) {
+      ref.read(lobbyControllerProvider.notifier).onGameOpened();
+      // The sheet of the offer that the user joined.
+      Navigator.of(context, rootNavigator: true).popUntil((route) => route is! PopupRoute);
+      Navigator.of(context)
+          .pushHidingTabBar(GameScreen.buildRoute(source: ExistingGameSource(fullId)));
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
+    if (!widget.editModeEnabled) {
+      ref.listen(lobbyControllerProvider, _onLobbyChanged);
+      ref.listen(lichessConnectionStatusProvider, (previous, status) {
+        _updateLobby();
+        // What was asked during the outage failed.
+        if (status == .online && previous != null && previous.isServerUnavailable) {
+          _refreshData(isOnline: true);
+        }
+      });
+    }
+
     ref.listen(connectivityChangesProvider, (_, connectivity) {
       // Refresh the data only once if it was offline and is now online
       if (!connectivity.isRefreshing && connectivity.hasValue) {
@@ -156,6 +273,11 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
             // (i.e. first installation, or the user has never played a game)
             final shouldShowWelcomeScreen = authUser == null && !hasRecentGames;
 
+            final presets = Padding(
+              padding: Styles.bodySectionPadding,
+              child: LobbyPresets(onShowOffer: () => _tabController.animateTo(_lobbyTab)),
+            );
+
             List<Widget> widgets;
 
             if (widget.editModeEnabled) {
@@ -196,6 +318,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
             } else if (shouldShowWelcomeScreen) {
               final welcomeWidgets = [
                 if (isServerUnavailable) const ServerOutageDisplay(),
+                if (hasServerContent) presets,
                 Padding(
                   padding: Styles.bodySectionPadding,
                   child: LichessMessage(style: TextTheme.of(context).bodyLarge),
@@ -203,7 +326,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                 // These buttons all open a page of the site.
                 if (hasServerContent) ...[
                   const SizedBox(height: 8.0),
-                  const Center(child: _SignInWidget()),
+                  const Center(child: HomeSignInButton()),
                   const SizedBox(height: 16.0),
                   if (Theme.of(context).platform != TargetPlatform.iOS) ...[
                     Center(
@@ -239,7 +362,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                           children: [
                             ...welcomeWidgets,
                             const SizedBox(height: 32.0),
-                            _TabletCreateAGameSection(hasServer: hasServerContent),
+                            const PlayMenu(),
                           ],
                         ),
                       ),
@@ -249,6 +372,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                             _EditableWidget(
                               widget: HomeEditableWidget.training,
                               shouldShow: true,
+                              forceShow: !hasServerContent,
                               child: TrainingShortcuts(hasServer: hasServerContent),
                             ),
                             _EditableWidget(
@@ -263,20 +387,16 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                   )
                 else ...[
                   ...welcomeWidgets,
-                  if (hasServerContent)
-                    const _EditableWidget(
-                      widget: HomeEditableWidget.quickPairing,
-                      shouldShow: true,
-                      child: Padding(padding: Styles.bodySectionPadding, child: QuickGameMatrix()),
-                    ),
-                  const _EditableWidget(
+                  _EditableWidget(
                     widget: HomeEditableWidget.offlinePlay,
                     shouldShow: true,
-                    child: OfflinePlayShortcuts(),
+                    forceShow: !hasServerContent,
+                    child: const OfflinePlayShortcuts(),
                   ),
                   _EditableWidget(
                     widget: HomeEditableWidget.training,
                     shouldShow: true,
+                    forceShow: !hasServerContent,
                     child: TrainingShortcuts(hasServer: hasServerContent),
                   ),
                   _EditableWidget(
@@ -308,7 +428,8 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                       child: Column(
                         children: [
                           const SizedBox(height: 8.0),
-                          _TabletCreateAGameSection(hasServer: hasServerContent),
+                          if (hasServerContent) presets,
+                          const PlayMenu(),
                           if (hasServerContent)
                             _OngoingGamesPreview(ongoingGames, maxGamesToShow: 5)
                           else
@@ -325,6 +446,7 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                           _EditableWidget(
                             widget: HomeEditableWidget.training,
                             shouldShow: true,
+                            forceShow: !hasServerContent,
                             child: TrainingShortcuts(hasServer: hasServerContent),
                           ),
                           _EditableWidget(
@@ -351,6 +473,14 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
               widgets = [
                 const _HomeCustomizationTip(),
                 if (isServerUnavailable) const ServerOutageDisplay(),
+                if (hasServerContent) presets,
+                _EditableWidget(
+                  widget: HomeEditableWidget.ongoingGames,
+                  shouldShow: hasOngoingGames,
+                  child: hasServerContent
+                      ? _OngoingGamesCarousel(ongoingGames, maxGamesToShow: 20)
+                      : _OfflineCorrespondenceCarousel(offlineCorresGames, maxGamesToShow: 20),
+                ),
                 _EditableWidget(
                   widget: HomeEditableWidget.perfCards,
                   shouldShow: authUser != null && hasServerContent,
@@ -362,28 +492,15 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                   child: FollowingCarousel(followingAsync),
                 ),
                 _EditableWidget(
-                  widget: HomeEditableWidget.quickPairing,
-                  shouldShow: hasServerContent,
-                  child: const Padding(
-                    padding: Styles.bodySectionPadding,
-                    child: QuickGameMatrix(),
-                  ),
-                ),
-                _EditableWidget(
-                  widget: HomeEditableWidget.ongoingGames,
-                  shouldShow: hasOngoingGames,
-                  child: hasServerContent
-                      ? _OngoingGamesCarousel(ongoingGames, maxGamesToShow: 20)
-                      : _OfflineCorrespondenceCarousel(offlineCorresGames, maxGamesToShow: 20),
-                ),
-                const _EditableWidget(
                   widget: HomeEditableWidget.offlinePlay,
                   shouldShow: true,
-                  child: OfflinePlayShortcuts(),
+                  forceShow: !hasServerContent,
+                  child: const OfflinePlayShortcuts(),
                 ),
                 _EditableWidget(
                   widget: HomeEditableWidget.training,
                   shouldShow: true,
+                  forceShow: !hasServerContent,
                   child: TrainingShortcuts(hasServer: hasServerContent),
                 ),
                 _EditableWidget(
@@ -409,9 +526,24 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
               children: widgets,
             );
 
+            final home = HapticRefreshIndicator(
+              key: _refreshKey,
+              // Not gated on the connectivity status: the device may be marked offline while its
+              // network is back, and the responses to these requests are what tell the
+              // connectivity check to run again.
+              onRefresh: () => _refreshData(isOnline: true),
+              child: content,
+            );
+
             return FocusDetector(
+              onFocusGained: () {
+                _isFocused = true;
+                _updateLobby();
+              },
               onFocusLost: () {
                 _focusLostAt = DateTime.now();
+                _isFocused = false;
+                _updateLobby();
               },
               onFocusRegained: () {
                 if (context.mounted && _focusLostAt != null) {
@@ -434,23 +566,56 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
                         automaticallyImplyLeading: false,
                       )
                     : PlatformAppBar(
-                        title: _GreetingWidget(authUser?.user, isOnline: isOnline),
+                        title: AppBarLichessTitle(
+                          iconSize: Theme.of(context).platform == .iOS
+                              ? CupertinoTheme.of(context)
+                                        .textTheme
+                                        .navLargeTitleTextStyle
+                                        .fontSize ??
+                                    34
+                              : 24,
+                        ),
                         centerTitle: false,
                         actions: const [_ChallengeScreenButton(), AccountMenuButton()],
+                        bottom: hasServerContent
+                            ? PlatformTabBar(
+                                controller: _tabController,
+                                tabs: [
+                                  context.l10n.presets,
+                                  context.l10n.lobby,
+                                  context.l10n.correspondence,
+                                ],
+                              )
+                            : null,
                       ),
                 body: widget.editModeEnabled
                     ? content
-                    : HapticRefreshIndicator(
-                        key: _refreshKey,
-                        // Not gated on the connectivity status: the device may be marked
-                        // offline while its network is back, and the responses to these
-                        // requests are what tell the connectivity check to run again.
-                        onRefresh: () => _refreshData(isOnline: true),
-                        child: content,
-                      ),
-                floatingActionButton: widget.editModeEnabled || isTablet
+                    : hasServerContent
+                    ? TabBarView(
+                        controller: _tabController,
+                        children: [home, const LobbyTab(), const CorrespondenceTab()],
+                      )
+                    : home,
+                // Without the server, what can be played is on the screen.
+                floatingActionButton: widget.editModeEnabled || !hasServerContent
                     ? null
-                    : const FloatingPlayButton(),
+                    : switch (_tabController.index) {
+                        // The play menu is on the screen on tablets.
+                        _presetsTab => isTablet ? null : const FloatingPlayButton(),
+                        _lobbyTab => _CreateGameButton(
+                          builder: (_) => const BottomSheetScrollableContainer(
+                            padding: EdgeInsets.all(16.0),
+                            children: [CreateGameWidget()],
+                          ),
+                        ),
+                        // The server only takes the correspondence games of its users.
+                        _ =>
+                          authUser == null
+                              ? null
+                              : _CreateGameButton(
+                                  builder: (_) => const CreateCorrespondenceGameBottomSheet(),
+                                ),
+                      },
               ),
             );
           },
@@ -478,35 +643,21 @@ class _HomeScreenState() extends ConsumerState<HomeTabScreen> {
   }
 }
 
-class const _SignInWidget() extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final signInState = ref.watch(signInMutation);
-
-    ref.listen(signInMutation, (_, next) => showSignInErrorSnackBar(context, next));
-
-    return FilledButton(
-      onPressed: switch (signInState) {
-        MutationPending() => null,
-        _ => () => startSignIn(ref),
-      },
-      child: Text(context.l10n.signIn),
-    );
-  }
-}
-
 /// A section of the home screen that the user can hide (see [homePreferencesProvider]).
 ///
-/// [shouldShow] tells whether it has something to show: for example, the quick pairing needs the
-/// server.
+/// [shouldShow] tells whether it has something to show: for example, the tournaments need the server.
 class const _EditableWidget({
   required final Widget child,
   required final HomeEditableWidget widget,
   required final bool shouldShow,
+
+  /// Shows the section even if the user hid it: for what still works when the rest is unavailable.
+  final bool forceShow = false,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final isEnabled =
+        forceShow ||
         widget.alwaysEnabled ||
         !ref.watch(homePreferencesProvider).disabledWidgets.contains(widget);
 
@@ -534,106 +685,6 @@ class const _HomeWidgetTile(
           : (_) => ref.read(homePreferencesProvider.notifier).toggleWidget(widget),
       title: Text(widget.label(context.l10n)),
       subtitle: hiddenReason != null ? Text(hiddenReason!) : null,
-      secondary: widget == .quickPairing
-          ? IconButton(
-              icon: const Icon(Icons.settings),
-              tooltip: context.l10n.timeControl,
-              onPressed: () => showTimeControlPicker(context, ref),
-            )
-          : null,
-    );
-  }
-}
-
-class _IsDayTimeNotifier() extends Notifier<bool> {
-  Timer? _timer;
-
-  @override
-  bool build() {
-    _timer?.cancel();
-    _timer = Timer.periodic(const Duration(minutes: 1), (_) {
-      ref.invalidateSelf();
-    });
-
-    ref.onDispose(() {
-      _timer?.cancel();
-    });
-
-    final hour = DateTime.now().hour;
-    return hour >= 6 && hour < 18; // Daytime is between 6 AM and 6 PM
-  }
-}
-
-final _isDayTimeProvider = NotifierProvider.autoDispose<_IsDayTimeNotifier, bool>(
-  _IsDayTimeNotifier.new,
-  name: '_isDayTimeProvider',
-);
-
-/// The greeting of the user, as the app bar title, which opens the profile when logged in.
-/// The greeting of the home app bar, with an "Offline" subtitle while the device is offline.
-class const _GreetingWidget(
-  /// Null when logged out: the greeting has no name.
-  final LightUser? user, {
-  required final bool isOnline,
-}) extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final isDayTime = ref.watch(_isDayTimeProvider);
-    final user = this.user;
-    final text = user != null
-        ? (isDayTime ? context.l10n.mobileGoodDay : context.l10n.mobileGoodEvening)(user.name)
-        : isDayTime
-        ? context.l10n.mobileGoodDayWithoutName
-        : context.l10n.mobileGoodEveningWithoutName;
-    final greeting = '${isDayTime ? '☀️' : '🌙'} $text';
-
-    void openProfile() {
-      Navigator.of(context).push(ProfileScreen.buildRoute());
-    }
-
-    return InkWell(
-      onTap: user != null ? openProfile : null,
-      borderRadius: const BorderRadius.all(Radius.circular(8.0)),
-      child: Column(
-        mainAxisSize: .min,
-        crossAxisAlignment: .start,
-        children: [
-          Text(
-            greeting,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            // On iOS, smaller than the large title of the other tabs, so that the greeting fits.
-            style: Theme.of(context).platform == TargetPlatform.iOS
-                ? TextTheme.of(context).titleLarge
-                : null,
-          ),
-          if (!isOnline)
-            Text(
-              context.l10n.offline,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextTheme.of(context).bodySmall
-                  ?.copyWith(color: textShade(context, Styles.subtitleOpacity)),
-            ),
-        ],
-      ),
-    );
-  }
-}
-
-class const _TabletCreateAGameSection({required final bool hasServer}) extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.center,
-      children: [
-        _EditableWidget(
-          widget: HomeEditableWidget.quickPairing,
-          shouldShow: hasServer,
-          child: const Padding(padding: Styles.bodySectionPadding, child: QuickGameMatrix()),
-        ),
-        const PlayMenu(),
-      ],
     );
   }
 }
@@ -836,6 +887,22 @@ class const _ChallengeScreenButton() extends ConsumerWidget {
             },
     );
   }
+}
+
+/// The floating button of the lobby tabs, which opens the sheet to offer a game there.
+class const _CreateGameButton({required final WidgetBuilder builder}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) => PlatformFloatingActionButton(
+    onPressed: () => showAdaptiveBottomSheet<void>(
+      context: context,
+      useRootNavigator: true,
+      isScrollControlled: true,
+      builder: builder,
+    ),
+    tooltip: context.l10n.createAGame,
+    icon: const Icon(Icons.add),
+    label: context.l10n.createAGame,
+  );
 }
 
 class const _TipCard({required final Widget content, required final List<Widget> actions})
