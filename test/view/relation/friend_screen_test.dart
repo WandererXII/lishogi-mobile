@@ -263,7 +263,7 @@ void main() {
       void verifySortOrder(List<String> expected) {
         final items = tester
             .widgetList<UserListTile>(find.byType(UserListTile))
-            .map((e) => e.username)
+            .map((e) => e.user.name)
             .toList();
         expect(items, expected);
       }

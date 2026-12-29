@@ -76,6 +76,8 @@ class const _Body() extends ConsumerWidget {
                     user: game.player.asPlayer.user,
                     aiLevel: game.player.asPlayer.aiLevel,
                     rating: game.player.rating,
+                    // The server does not tell if the rating is provisional.
+                    showRank: false,
                   ),
                 ],
               ),

@@ -19,7 +19,7 @@ import 'package:lichess_mobile/src/view/account/parental_pin_dialog.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
 import 'package:lichess_mobile/src/view/auth/sign_in_error.dart';
 import 'package:lichess_mobile/src/view/message/contacts_screen.dart';
-import 'package:lichess_mobile/src/view/settings/settings_screen.dart';
+import 'package:lichess_mobile/src/view/settings/account_preferences_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
@@ -76,7 +76,7 @@ class _AccountMenuScreenState()
     with WidgetsBindingObserver {
   bool _pendingKidModeRefresh = false;
 
-  /// Whether the account tile is expanded, showing the account switching and sign out.
+  /// Whether the account tile is expanded, showing the account switching.
   late bool _isAccountExpanded = widget.expandAccount;
 
   @override
@@ -139,50 +139,125 @@ class _AccountMenuScreenState()
             ),
         ],
       ),
-      body: ListView(
-        children: [
-          if (user != null)
-            // Animates the height of the section when the account tile expands or collapses.
-            AnimatedSize(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.fastOutSlowIn,
-              alignment: Alignment.topCenter,
-              child: ListSection(
-                hasLeading: true,
-                children: [
-                  ListTile(
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
-                    leading: switch (account) {
-                      AsyncData(:final value) =>
-                        value == null
-                            ? const Icon(Icons.account_circle_outlined, size: 30)
-                            : AccountAvatar(initials: value.initials),
-                      _ =>
-                        authUser == null
-                            ? const Icon(Icons.account_circle_outlined, size: 30)
-                            : AccountAvatar(initials: authUser.initials),
-                    },
-                    trailing: AnimatedRotation(
-                      turns: _isAccountExpanded ? 0.5 : 0.0,
-                      duration: const Duration(milliseconds: 200),
-                      child: const Icon(Icons.expand_more),
-                    ),
-                    title: AutoSizeText(
-                      user.name,
-                      style: Styles.callout,
-                      maxLines: 1,
-                      minFontSize: 14,
-                      maxFontSize: 18,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    onTap: () => setState(() => _isAccountExpanded = !_isAccountExpanded),
+      body: user == null
+          ? _SignedOutBody(
+              otherAccounts: otherAccounts,
+              onSwitchAccount: isOnline && switchAccountState is! MutationPending
+                  ? (account) => _switchTo(context, account)
+                  : null,
+            )
+          : ListView(
+              children: [
+                // Animates the height of the section when the account tile expands or collapses.
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 200),
+                  curve: Curves.fastOutSlowIn,
+                  alignment: Alignment.topCenter,
+                  child: ListSection(
+                    hasLeading: true,
+                    children: [
+                      ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 8.0),
+                        leading: switch (account) {
+                          AsyncData(:final value) =>
+                            value == null
+                                ? const Icon(Icons.account_circle_outlined, size: 30)
+                                : AccountAvatar(initials: value.initials),
+                          _ =>
+                            authUser == null
+                                ? const Icon(Icons.account_circle_outlined, size: 30)
+                                : AccountAvatar(initials: authUser.initials),
+                        },
+                        trailing: AnimatedRotation(
+                          turns: _isAccountExpanded ? 0.5 : 0.0,
+                          duration: const Duration(milliseconds: 200),
+                          child: const Icon(Icons.expand_more),
+                        ),
+                        title: AutoSizeText(
+                          user.name,
+                          style: Styles.callout,
+                          maxLines: 1,
+                          minFontSize: 14,
+                          maxFontSize: 18,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                        onTap: () => setState(() => _isAccountExpanded = !_isAccountExpanded),
+                      ),
+                      if (_isAccountExpanded) ...[
+                        ListTile(
+                          leading: const Icon(Icons.person_add_outlined),
+                          title: Text(context.l10n.mobileAddAccount),
+                          enabled: isOnline && signInState is! MutationPending,
+                          onTap: () => startSignIn(ref),
+                        ),
+                        if (otherAccounts.isNotEmpty) ...[
+                          ListSectionSeparator(title: Text(context.l10n.mobileSwitchAccount)),
+                          for (final other in otherAccounts)
+                            _SwitchAccountTile(
+                              account: other,
+                              enabled: isOnline && switchAccountState is! MutationPending,
+                              onTap: () => _switchTo(context, other),
+                            ),
+                        ],
+                      ],
+                      if (kidMode)
+                        ListTile(
+                          textColor: Theme.of(context).colorScheme.primary,
+                          iconColor: Theme.of(context).colorScheme.primary,
+                          leading: const Icon(Symbols.sentiment_satisfied, weight: 600),
+                          title: Text(
+                            context.l10n.mobileKidModeIsEnabled,
+                            style: const TextStyle(fontWeight: FontWeight.w600),
+                          ),
+                          onTap: () {
+                            _pendingKidModeRefresh = true;
+                            launchUrl(lichessUri('/account/kid'));
+                          },
+                        ),
+                    ],
                   ),
-                  if (_isAccountExpanded) ...[
+                ),
+                ListSection(
+                  hasLeading: true,
+                  children: [
                     ListTile(
-                      leading: const Icon(Icons.person_add_outlined),
-                      title: Text(context.l10n.mobileAddAccount),
-                      enabled: isOnline && signInState is! MutationPending,
-                      onTap: () => startSignIn(ref),
+                      leading: const Icon(Icons.person_outline),
+                      trailing: Theme.of(context).platform == TargetPlatform.iOS
+                          ? const CupertinoListTileChevron()
+                          : null,
+                      title: Text(context.l10n.profile),
+                      enabled: isOnline,
+                      onTap: () {
+                        _navigate(context, ProfileScreen.buildRoute());
+                      },
+                    ),
+                    if (account.hasValue && !kidMode) ...[
+                      ListTile(
+                        leading: Badge.count(
+                          isLabelVisible: unreadMessages > 0,
+                          count: unreadMessages,
+                          child: const Icon(Icons.mail_outline),
+                        ),
+                        trailing: Theme.of(context).platform == TargetPlatform.iOS
+                            ? const CupertinoListTileChevron()
+                            : null,
+                        title: Text(context.l10n.inbox),
+                        enabled: isOnline,
+                        onTap: () {
+                          _navigate(context, ContactsScreen.buildRoute());
+                        },
+                      ),
+                    ],
+                    ListTile(
+                      leading: const Icon(Icons.manage_accounts_outlined),
+                      trailing: Theme.of(context).platform == TargetPlatform.iOS
+                          ? const CupertinoListTileChevron()
+                          : null,
+                      title: Text(context.l10n.mobileAccountPreferences),
+                      enabled: isOnline,
+                      onTap: () {
+                        _navigate(context, AccountPreferencesScreen.buildRoute());
+                      },
                     ),
                     switch (signOutState) {
                       MutationPending() => const ListTile(
@@ -202,133 +277,11 @@ class _AccountMenuScreenState()
                         },
                       ),
                     },
-                    if (otherAccounts.isNotEmpty) ...[
-                      ListSectionSeparator(title: Text(context.l10n.mobileSwitchAccount)),
-                      for (final other in otherAccounts)
-                        _SwitchAccountTile(
-                          account: other,
-                          enabled: isOnline && switchAccountState is! MutationPending,
-                          onTap: () => _switchTo(context, other),
-                        ),
-                    ],
                   ],
-                  if (kidMode)
-                    ListTile(
-                      textColor: Theme.of(context).colorScheme.primary,
-                      iconColor: Theme.of(context).colorScheme.primary,
-                      leading: const Icon(Symbols.sentiment_satisfied, weight: 600),
-                      title: Text(
-                        context.l10n.mobileKidModeIsEnabled,
-                        style: const TextStyle(fontWeight: FontWeight.w600),
-                      ),
-                      onTap: () {
-                        _pendingKidModeRefresh = true;
-                        launchUrl(lichessUri('/account/kid'));
-                      },
-                    ),
-                ],
-              ),
-            )
-          else ...[
-            Center(
-              child: FilledButton.tonal(
-                onPressed: isOnline
-                    ? switch (signInState) {
-                        MutationPending() => null,
-                        _ => () => startSignIn(ref),
-                      }
-                    : null,
-                child: Text(context.l10n.signIn),
-              ),
-            ),
-            // Signed out while still signed in to other accounts, after closing or deleting the
-            // active account.
-            if (otherAccounts.isNotEmpty)
-              ListSection(
-                hasLeading: true,
-                header: Text(context.l10n.mobileSwitchAccount),
-                children: [
-                  for (final other in otherAccounts)
-                    _SwitchAccountTile(
-                      account: other,
-                      enabled: isOnline && switchAccountState is! MutationPending,
-                      onTap: () => _switchTo(context, other),
-                    ),
-                ],
-              ),
-          ],
-          ListSection(
-            hasLeading: true,
-            children: [
-              if (user != null)
-                ListTile(
-                  leading: const Icon(Icons.person_outline),
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
-                      : null,
-                  title: Text(context.l10n.profile),
-                  enabled: isOnline,
-                  onTap: () {
-                    _navigate(context, ProfileScreen.buildRoute());
-                  },
                 ),
-              if (user != null && account.hasValue && !kidMode) ...[
-                ListTile(
-                  leading: Badge.count(
-                    isLabelVisible: unreadMessages > 0,
-                    count: unreadMessages,
-                    child: const Icon(Icons.mail_outline),
-                  ),
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
-                      : null,
-                  title: Text(context.l10n.inbox),
-                  enabled: isOnline,
-                  onTap: () {
-                    _navigate(context, ContactsScreen.buildRoute());
-                  },
-                ),
+                const SocketPingRatingListTile(),
               ],
-              ListTile(
-                leading: const Icon(Icons.settings_outlined),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                title: Text(context.l10n.settingsSettings),
-                onTap: () {
-                  _navigate(context, SettingsScreen.buildRoute());
-                },
-              ),
-            ],
-          ),
-          ListSection(
-            hasLeading: true,
-            children: [
-              if (Theme.of(context).platform == TargetPlatform.android)
-                ListTile(
-                  leading: Icon(
-                    LichessIcons.patron,
-                    semanticLabel: context.l10n.patronLishogiPatron,
-                  ),
-                  title: Text(context.l10n.patronDonate),
-                  enabled: isOnline,
-                  onTap: () => launchUrl(Uri.parse('https://lishogi.org/patron')),
-                ),
-              ListTile(
-                leading: const Icon(Icons.info_outline),
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                title: Text(context.l10n.mobileAbout),
-                onTap: () {
-                  _navigate(context, AboutScreen.buildRoute());
-                },
-              ),
-            ],
-          ),
-          const SocketPingRatingListTile(),
-        ],
-      ),
+            ),
     );
   }
 
@@ -386,6 +339,80 @@ class _AccountMenuScreenState()
         },
       );
     }
+  }
+}
+
+/// The account menu of who is not signed in: only what they can do about it.
+class const _SignedOutBody({
+  /// The accounts the user is still signed in to, after closing or deleting the active one.
+  required final IList<AuthUser> otherAccounts,
+
+  /// Null when switching is not possible at the moment.
+  required final void Function(AuthUser account)? onSwitchAccount,
+}) extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final canSignIn =
+        ref.watch(isDeviceOnlineProvider) && ref.watch(signInMutation) is! MutationPending;
+    final isDark = Theme.of(context).brightness == .dark;
+
+    return Center(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: .min,
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 32.0, vertical: 24.0),
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 360.0),
+                child: Column(
+                  crossAxisAlignment: .stretch,
+                  children: [
+                    ExcludeSemantics(
+                      child: Image.asset(
+                        isDark ? 'assets/images/logo-white.webp' : 'assets/images/logo-black.webp',
+                        height: 112.0,
+                      ),
+                    ),
+                    const SizedBox(height: 24.0),
+                    Text(
+                      'Play rated games, find friends and keep your progress on every device.',
+                      textAlign: .center,
+                      style: TextTheme.of(context).bodyLarge,
+                    ),
+                    const SizedBox(height: 32.0),
+                    FilledButton(
+                      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52.0)),
+                      onPressed: canSignIn ? () => startSignIn(ref) : null,
+                      child: Text(context.l10n.signIn),
+                    ),
+                    const SizedBox(height: 12.0),
+                    OutlinedButton(
+                      style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52.0)),
+                      onPressed: canSignIn ? () => startRegistration(context, ref) : null,
+                      child: Text(context.l10n.signUp),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            if (otherAccounts.isNotEmpty)
+              ListSection(
+                hasLeading: true,
+                header: Text(context.l10n.mobileSwitchAccount),
+                children: [
+                  for (final account in otherAccounts)
+                    _SwitchAccountTile(
+                      account: account,
+                      enabled: onSwitchAccount != null,
+                      onTap: () => onSwitchAccount?.call(account),
+                    ),
+                ],
+              ),
+          ],
+        ),
+      ),
+    );
   }
 }
 

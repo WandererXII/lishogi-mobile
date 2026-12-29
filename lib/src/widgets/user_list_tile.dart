@@ -1,5 +1,4 @@
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
@@ -7,32 +6,23 @@ import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const UserListTile._(
-  final String username,
-  final String? title,
-  final bool isPatron,
+  final LightUser user,
   final VoidCallback? onTap,
   final IMap<Perf, UserPerf>? userPerfs,
 ) extends StatelessWidget {
   factory fromUser(User user, {VoidCallback? onTap}) {
-    return UserListTile._(user.username, user.title, user.isPatron, onTap, user.perfs);
+    return UserListTile._(user.lightUser, onTap, user.perfs);
   }
 
   factory fromLightUser(LightUser user, {VoidCallback? onTap}) {
-    return UserListTile._(user.name, user.title, user.isPatron, onTap, null);
+    return UserListTile._(user, onTap, null);
   }
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       onTap: onTap != null ? () => onTap?.call() : null,
-      title: UserFullNameWidget(
-        user: LightUser(
-          id: UserId.fromUserName(username),
-          name: username,
-          title: title,
-          isPatron: isPatron,
-        ),
-      ),
+      title: UserFullNameWidget(user: user),
       trailing: userPerfs != null ? _UserRating(perfs: userPerfs!) : null,
     );
   }

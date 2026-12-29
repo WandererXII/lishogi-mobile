@@ -12,6 +12,7 @@ sealed class const FeaturedPlayer._() with _$FeaturedPlayer {
     required Side side,
     required String name,
     String? title,
+    String? countryCode,
     int? rating,
     int? seconds,
   }) = _FeaturedPlayer;
@@ -21,13 +22,19 @@ sealed class const FeaturedPlayer._() with _$FeaturedPlayer {
       side: side,
       name: name,
       title: title,
+      countryCode: countryCode,
       rating: rating,
       seconds: newSeconds,
     );
   }
 
   Player get asPlayer => Player(
-    user: LightUser(id: UserId(name.toLowerCase()), name: name, title: title),
+    user: LightUser(
+      id: UserId(name.toLowerCase()),
+      name: name,
+      title: title,
+      countryCode: countryCode,
+    ),
     rating: rating,
   );
 }

@@ -40,6 +40,7 @@ class const UserContextMenu({final User? user, final UserId? userId, super.key})
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   UserFullNameWidget(user: value.lightUser, style: Styles.title),
+                  OfficialTitle(title: value.title),
                   const SizedBox(height: 8.0),
                   if (value.profile?.bio != null)
                     RichLinkText(

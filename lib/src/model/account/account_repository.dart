@@ -44,6 +44,21 @@ class AccountRepository(final LichessClient client, final Aggregator aggregator)
     await client.postRead(uri, headers: {'Accept': 'application/json'}, body: profile);
   }
 
+  /// Sets the country of the [account], or none if [country] is null.
+  ///
+  /// The rest of its profile goes with it: lishogi clears what it does not receive.
+  Future<void> setCountry(User account, String? country) {
+    final profile = account.profile;
+    return saveProfile({
+      'country': ?country,
+      'location': ?profile?.location,
+      'bio': ?profile?.bio,
+      'firstName': ?profile?.firstName,
+      'lastName': ?profile?.lastName,
+      'links': ?profile?.rawLinks,
+    });
+  }
+
   Future<IList<OngoingGame>> getOngoingGames({int? nb}) {
     return aggregator.readJson(
       Uri(path: '/api/account/playing', queryParameters: nb != null ? {'nb': nb.toString()} : null),
@@ -110,6 +125,8 @@ AccountPrefState _accountPreferencesFromPick(RequiredPick pick) {
   return AccountPrefState(
     zenMode: Zen.fromInt(pick('zen').asIntOrThrow()),
     notation: MoveNotation.fromServerId(pick('notation').asIntOrThrow()),
+    noRanks: BooleanPref(pick('noRanks').asIntOrNull() == 1),
+    noFlags: BooleanPref(pick('noFlags').asIntOrNull() == 1),
     premove: BooleanPref(pick('premove').asBoolOrThrow()),
     takeback: Takeback.fromInt(pick('takeback').asIntOrThrow()),
     moretime: Moretime.fromInt(pick('moretime').asIntOrThrow()),

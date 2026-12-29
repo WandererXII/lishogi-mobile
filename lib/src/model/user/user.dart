@@ -382,10 +382,16 @@ sealed class const UserPerfGame._() with _$UserPerfGame {
     String? opponentId,
     String? opponentName,
     String? opponentTitle,
+    String? opponentCountryCode,
   }) = _UserPerfGame;
 
   LightUser? get opponent => opponentId != null && opponentName != null
-      ? LightUser(id: UserId(opponentId!), name: opponentName!, title: opponentTitle)
+      ? LightUser(
+          id: UserId(opponentId!),
+          name: opponentName!,
+          title: opponentTitle,
+          countryCode: opponentCountryCode,
+        )
       : null;
 }
 

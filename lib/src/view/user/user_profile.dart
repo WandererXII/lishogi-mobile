@@ -7,6 +7,7 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/user/countries.dart';
 import 'package:lichess_mobile/src/widgets/rich_link_text.dart';
+import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 
 const _userNameStyle = TextStyle(fontSize: 20, fontWeight: FontWeight.w500);
@@ -45,6 +46,7 @@ class const UserProfileWidget({required final User user, final int bioMaxLines =
                   ],
                 ),
               ),
+            OfficialTitle(title: user.title),
             if (userFullName != null)
               Padding(padding: const EdgeInsets.only(bottom: 5), child: userFullName),
             if (user.profile?.bio != null)
@@ -107,19 +109,13 @@ class const Location({required final Profile profile, super.key}) extends Statel
           Flexible(flex: 2, child: Text(profile.location!)),
           const SizedBox(width: 5),
         ],
-        if (_flagEmoji(profile.country) case final flag?) ...[Text(flag), const SizedBox(width: 5)],
+        if (countryFlagEmoji(profile.country) case final flag?) ...[
+          Text(flag),
+          const SizedBox(width: 5),
+        ],
         if (countries[profile.country] != null)
           Expanded(flex: 3, child: Text(countries[profile.country]!)),
       ],
     );
   }
-}
-
-/// The flag of an ISO 3166 country, null for the other flags of lishogi, such as that of the earth.
-String? _flagEmoji(String? code) {
-  if (code == null || !RegExp(r'^[A-Z]{2}$').hasMatch(code)) return null;
-  const regionalIndicatorA = 0x1F1E6;
-  return String.fromCharCodes([
-    for (final letter in code.codeUnits) regionalIndicatorA + letter - 'A'.codeUnitAt(0),
-  ]);
 }

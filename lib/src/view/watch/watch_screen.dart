@@ -43,6 +43,7 @@ final featuredChannelsProvider = FutureProvider.autoDispose<IList<TvGameSnapshot
           player: FeaturedPlayer(
             name: entry.value!.user.name,
             title: entry.value!.user.title,
+            countryCode: entry.value!.user.countryCode,
             side: entry.value!.side ?? Side.sente,
             rating: entry.value!.rating,
           ),
@@ -194,6 +195,8 @@ class const _WatchTvWidget(final AsyncValue<IList<TvGameSnapshot>> featuredChann
                     user: snapshot.player.asPlayer.user,
                     aiLevel: snapshot.player.asPlayer.aiLevel,
                     rating: snapshot.player.rating,
+                    // The server does not tell if the rating is provisional.
+                    showRank: false,
                   ),
                   onTap: () => Navigator.of(context).pushHidingTabBar(
                     TvScreen.buildRoute(

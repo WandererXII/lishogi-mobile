@@ -12,6 +12,7 @@ import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
 import 'package:lichess_mobile/src/model/game/game_filter.dart';
 import 'package:lichess_mobile/src/model/game/game_repository.dart';
+import 'package:lichess_mobile/src/model/user/rank.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/model/user/user_repository_providers.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
@@ -174,11 +175,23 @@ class const _Body({required final User user, required final Perf perf}) extends 
                 crossAxisAlignment: .start,
                 children: [
                   Text(context.l10n.rating, style: labelStyle),
-                  RatingWidget(
-                    rating: data.rating,
-                    deviation: data.deviation,
-                    provisional: data.provisional,
-                    style: _mainValueStyle,
+                  Row(
+                    children: [
+                      if (perf != .puzzle)
+                        RankTag(
+                          data.provisional == true
+                              ? null
+                              : UserRank.fromRating(data.rating.floor()),
+                          style: _mainValueStyle,
+                          padding: const EdgeInsets.only(right: 8.0),
+                        ),
+                      RatingWidget(
+                        rating: data.rating,
+                        deviation: data.deviation,
+                        provisional: data.provisional,
+                        style: _mainValueStyle,
+                      ),
+                    ],
                   ),
                   if (data.percentile != null && data.percentile! > 0.0)
                     Text(
@@ -672,7 +685,12 @@ class const _GameListWidget({
                 );
               }
             },
-            playerTitle: UserFullNameWidget(user: game.opponent, rating: game.opponentRating),
+            playerTitle: UserFullNameWidget(
+              user: game.opponent,
+              rating: game.opponentRating,
+              // The server does not tell if the rating is provisional.
+              showRank: false,
+            ),
             subtitle: Text(_dateFormatter.format(game.finishedAt)),
           ),
       ],

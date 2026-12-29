@@ -54,8 +54,8 @@ void main() {
     "keyboardMove": 0,
     "zen": 0,
     "resizeHandle": 1,
-    "noFlags": false,
-    "noRanks": false,
+    "noFlags": 0,
+    "noRanks": 1,
     "moveEvent": 2
   }
 }
@@ -77,6 +77,8 @@ void main() {
       expect(result.notation, MoveNotation.westernEngine);
       expect(result.submitMove, SubmitMove.correspondence);
       expect(result.confirmResign.value, isTrue);
+      expect(result.noRanks.value, isTrue);
+      expect(result.noFlags.value, isFalse);
     });
 
     test('closeAccount posts username, passwd, token and forever', () async {

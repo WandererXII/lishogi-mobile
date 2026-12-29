@@ -12,6 +12,8 @@ sealed class const AccountPrefState._() with _$AccountPrefState implements Seria
     // game display
     @JsonKey(unknownEnumValue: Zen.no) required Zen zenMode,
     @JsonKey(unknownEnumValue: MoveNotation.western) required MoveNotation notation,
+    @Default(BooleanPref(false)) BooleanPref noRanks,
+    @Default(BooleanPref(false)) BooleanPref noFlags,
     // game behavior
     required BooleanPref premove,
     @JsonKey(unknownEnumValue: Takeback.always) required Takeback takeback,

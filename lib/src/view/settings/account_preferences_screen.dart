@@ -1,3 +1,4 @@
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoListTileChevron;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
@@ -7,6 +8,8 @@ import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
+import 'package:lichess_mobile/src/view/account/country_picker_screen.dart';
+import 'package:lichess_mobile/src/view/account/edit_profile_screen.dart';
 import 'package:lichess_mobile/src/view/account/parental_pin_dialog.dart';
 import 'package:lichess_mobile/src/view/settings/account_termination_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_choice_picker.dart';
@@ -107,6 +110,25 @@ class _AccountPreferencesScreenState()
     }
   }
 
+  Future<void> _editCountry(BuildContext context, User account) async {
+    final choice = await Navigator.of(context)
+        .push(CountryPickerScreen.buildRoute(selected: account.profile?.country));
+    if (choice == null || choice.code == account.profile?.country) return;
+    try {
+      await _setPref(() async {
+        final repository = ref.read(accountRepositoryProvider);
+        // The whole profile is sent: it may have changed on the website since it was loaded.
+        await repository.setCountry(await repository.getProfile(), choice.code);
+        ref.invalidate(accountProvider);
+        await ref.read(accountProvider.future);
+      });
+    } catch (_) {
+      if (context.mounted) {
+        showSnackBar(context, context.l10n.mobileSomethingWentWrong, type: SnackBarType.error);
+      }
+    }
+  }
+
   Future<void> _setPref(Future<void> Function() f) async {
     setState(() {
       isLoading = true;
@@ -145,6 +167,27 @@ class _AccountPreferencesScreenState()
                 style: Theme.of(context).textTheme.bodyMedium,
               ),
             ),
+            if (ref.watch(accountProvider).value case final account?)
+              ListSection(
+                header: SettingsSectionTitle(context.l10n.profile),
+                hasLeading: true,
+                children: [
+                  SettingsListTile(
+                    icon: const Icon(Icons.flag_outlined),
+                    settingsLabel: Text(context.l10n.country),
+                    settingsValue: countryLabel(context, account.profile?.country),
+                    onTap: isLoading ? null : () => _editCountry(context, account),
+                  ),
+                  ListTile(
+                    leading: const Icon(Icons.edit_outlined),
+                    trailing: Theme.of(context).platform == TargetPlatform.iOS
+                        ? const CupertinoListTileChevron()
+                        : null,
+                    title: Text(context.l10n.editProfile),
+                    onTap: () => Navigator.of(context).push(EditProfileScreen.buildRoute()),
+                  ),
+                ],
+              ),
             ListSection(
               header: SettingsSectionTitle(context.l10n.privacy),
               hasLeading: false,

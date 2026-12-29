@@ -322,6 +322,8 @@ UserPerfGame _userPerfGameFromPick(RequiredPick pick) {
     opponentId: opId('id').asStringOrNull(),
     opponentName: opId('name').asStringOrNull(),
     opponentTitle: opId('title').asStringOrNull(),
+    // Not sent yet: docs/port/server-tickets/06.
+    opponentCountryCode: opId('countryCode').asStringOrNull(),
   );
 }
 

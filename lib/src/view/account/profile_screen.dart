@@ -18,13 +18,11 @@ import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/view/account/edit_profile_screen.dart';
 import 'package:lichess_mobile/src/view/account/game_bookmarks_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_list_tile.dart';
-import 'package:lichess_mobile/src/view/settings/account_preferences_screen.dart';
 import 'package:lichess_mobile/src/view/user/perf_cards.dart';
 import 'package:lichess_mobile/src/view/user/recent_games.dart';
 import 'package:lichess_mobile/src/view/user/user_activity.dart';
 import 'package:lichess_mobile/src/view/user/user_profile.dart';
 import 'package:lichess_mobile/src/view/user/user_stats_section.dart';
-import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/haptic_refresh_indicator.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
@@ -86,11 +84,6 @@ class _ProfileScreenState() extends ConsumerState<ProfileScreen> {
             error: (error, _) => const SizedBox.shrink(),
           ),
           actions: [
-            SemanticIconButton(
-              icon: const Icon(Icons.settings),
-              semanticsLabel: context.l10n.mobileAccountPreferences,
-              onPressed: () => Navigator.of(context).push(AccountPreferencesScreen.buildRoute()),
-            ),
             ContextMenuIconButton(
               semanticsLabel: 'Profile menu',
               icon: const Icon(Icons.more_horiz),

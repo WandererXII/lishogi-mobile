@@ -18,6 +18,9 @@ sealed class const Profile._() with _$Profile {
     String? firstName,
     String? lastName,
     IList<SocialLink>? links,
+
+    /// The [links] as the user wrote them, one per line, to be sent back unchanged.
+    String? rawLinks,
   }) = _Profile;
 
   /// The name the user gave, or null if they gave none.
@@ -44,6 +47,7 @@ sealed class const Profile._() with _$Profile {
       bio: pick('bio').asStringOrNull(),
       firstName: pick('firstName').asStringOrNull(),
       lastName: pick('lastName').asStringOrNull(),
+      rawLinks: pick('links').asStringOrNull(),
       links: rawLinks
           ?.where((e) => e.trim().isNotEmpty)
           .map((e) {

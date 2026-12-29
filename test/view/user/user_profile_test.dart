@@ -15,13 +15,19 @@ void main() {
     await pumpLocation(tester, const Profile(country: 'JP'));
 
     expect(find.text('🇯🇵'), findsOneWidget);
-    expect(find.text('Japan'), findsOneWidget);
+    expect(find.text('Japan (日本)'), findsOneWidget);
   });
 
-  testWidgets('shows the name alone when there is no such country', (tester) async {
-    await pumpLocation(tester, const Profile(country: '_earth'));
+  testWidgets('shows the name alone when there is no such flag', (tester) async {
+    await pumpLocation(tester, const Profile(country: 'GB-NIR'));
 
     expect(find.byType(Text), findsOneWidget);
-    expect(find.text('Earth'), findsOneWidget);
+    expect(find.text('Northern Ireland'), findsOneWidget);
+  });
+
+  testWidgets('shows nothing for a country that lishogi does not have', (tester) async {
+    await pumpLocation(tester, const Profile(country: '_earth'));
+
+    expect(find.byType(Text), findsNothing);
   });
 }

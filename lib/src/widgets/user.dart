@@ -1,9 +1,13 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/engine/opponent_level.dart';
+import 'package:lichess_mobile/src/model/user/rank.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/view/user/countries.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:material_symbols_icons/symbols.dart';
 import 'package:material_ui/material_ui.dart';
@@ -115,13 +119,129 @@ class const PatronIcon({final double? size, super.key}) extends StatelessWidget 
   }
 }
 
-/// Displays a user name and title with an optional rating.
+/// The color of a [rank], of the theme of the website.
+Color _rankColor(UserRank rank, Brightness brightness) {
+  final (dark, light) = switch (rank) {
+    .kyu15 || .kyu14 || .kyu13 || .kyu12 || .kyu11 || .kyu10 => (0xFF84868C, 0xFF6A6865),
+    .kyu9 || .kyu8 || .kyu7 => (0xFFB0713F, 0xFF96562A),
+    .kyu6 || .kyu5 || .kyu4 => (0xFFDCE6F2, 0xFF6B819C),
+    .kyu3 || .kyu2 || .kyu1 => (0xFFE6B422, 0xFFB28300),
+    .dan1 || .dan2 || .dan3 => (0xFF3FC1B5, 0xFF14958C),
+    .dan4 || .dan5 || .dan6 => (0xFFB079F2, 0xFF8A45D6),
+    .dan7 || .dan8 => (0xFFE5484D, 0xFFC8282F),
+  };
+  return Color(brightness == .dark ? dark : light);
+}
+
+/// The [rank] of a player, or a question mark if it is null.
+///
+/// Shows nothing if the user hides the ranks.
+class const RankTag(
+  final UserRank? rank, {
+  final TextStyle? style,
+  final EdgeInsetsGeometry padding = EdgeInsets.zero,
+  super.key,
+}) extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    if (!ref.watch(showRanksProvider)) return const SizedBox.shrink();
+    return Padding(
+      padding: padding,
+      child: Text(
+        rank?.label(Localizations.localeOf(context).languageCode) ?? '?',
+        maxLines: 1,
+        style: (style ?? const TextStyle()).copyWith(
+          color: switch (rank) {
+            final rank? => _rankColor(rank, Theme.of(context).brightness),
+            null => textShade(context, Styles.subtitleOpacity),
+          },
+          fontWeight: .bold,
+          letterSpacing: -0.5,
+        ),
+      ),
+    );
+  }
+}
+
+/// What the website shows before the name of a player: BOT, or the [UserRank] of their [rating], if it
+/// is known and not [provisional].
+class const UserNamePrefix({
+  required final LightUser? user,
+  final int? rating,
+  final bool? provisional,
+  final TextStyle? style,
+  super.key,
+}) extends StatelessWidget {
+  static const _padding = EdgeInsets.only(right: 5.0);
+
+  @override
+  Widget build(BuildContext context) {
+    if (user?.isBot == true) {
+      return Padding(
+        padding: _padding,
+        child: Text(
+          'BOT',
+          style: (style ?? const TextStyle()).copyWith(color: context.lichessColors.fancy),
+        ),
+      );
+    }
+    return switch (UserRank.of(user, rating: rating, provisional: provisional)) {
+      final rank? => RankTag(rank, style: style, padding: _padding),
+      null => const SizedBox.shrink(),
+    };
+  }
+}
+
+/// The title of a user, as the website writes it out on their profile.
+///
+/// It is not shown before the name, where the website has the rank. Nothing for a bot, which is
+/// called BOT there, or without a title.
+class const OfficialTitle({required final String? title, super.key}) extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final title = this.title;
+    if (title == null || title == 'BOT') return const SizedBox.shrink();
+    final isJapanese = Localizations.localeOf(context).languageCode == 'ja';
+    return Text(switch (title) {
+      'PRO' => isJapanese ? 'プロ棋士' : 'Professional',
+      'LP' => isJapanese ? '女流棋士' : 'Ladies Pro',
+      'LM' => isJapanese ? 'Lishogi マスター' : 'Lishogi Master',
+      'ADMIN' when isJapanese => '管理者',
+      _ => title,
+    }, style: TextStyle(color: context.lichessColors.brag, fontWeight: .bold));
+  }
+}
+
+/// The flag shown after the name of a player, nothing if they chose none.
+class const UserFlag({required final LightUser? user, final double? fontSize, super.key})
+    extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final code = user?.countryCode;
+    final flag = countryFlagEmoji(code);
+    if (flag == null || !ref.watch(showFlagsProvider)) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(left: 5.0),
+      child: Text(
+        flag,
+        semanticsLabel: countries[code],
+        // Not the style of the name, whose color and weight would change the emoji on some devices.
+        style: TextStyle(fontSize: fontSize),
+      ),
+    );
+  }
+}
+
+/// Displays the name of a user, with their rank, their flag and an optional rating, in the order of
+/// the website.
 class UserFullNameWidget extends StatelessWidget {
   const new({
     required this.user,
     this.name,
     this.aiLevel,
     this.rating,
+    this.showRating = true,
+    this.showRank = true,
     this.ratingDiff,
     this.provisional,
     this.shouldShowOnline = false,
@@ -136,6 +256,8 @@ class UserFullNameWidget extends StatelessWidget {
     this.name,
     required this.aiLevel,
     this.rating,
+    this.showRating = true,
+    this.showRank = true,
     this.ratingDiff,
     this.provisional,
     this.shouldShowOnline = false,
@@ -147,7 +269,15 @@ class UserFullNameWidget extends StatelessWidget {
 
   final LightUser? user;
   final String? name;
+
+  /// The rating of the player, which also gives the rank before their name.
   final int? rating;
+
+  /// Whether [rating] is shown, and not only the rank. Defaults to `true`.
+  final bool showRating;
+
+  /// Whether the rank that [rating] gives is shown. Defaults to `true`.
+  final bool showRank;
 
   final int? ratingDiff;
 
@@ -170,7 +300,7 @@ class UserFullNameWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final provisionalStr = provisional == true ? '?' : '';
-    final ratingStr = rating != null ? '$rating$provisionalStr' : null;
+    final ratingStr = showRating && rating != null ? '$rating$provisionalStr' : null;
 
     final displayName =
         user?.name ??
@@ -194,21 +324,16 @@ class UserFullNameWidget extends StatelessWidget {
             padding: const EdgeInsets.only(right: 5),
             child: PatronIcon(size: contextTextStyle.fontSize),
           ),
-        if (user?.title != null) ...[
-          Text(
-            user!.title!,
-            style: (style ?? const TextStyle()).copyWith(
-              color: user?.title == 'BOT'
-                  ? context.lichessColors.fancy
-                  : context.lichessColors.brag,
-              fontWeight: user?.title == 'BOT' ? null : FontWeight.bold,
-            ),
-          ),
-          const SizedBox(width: 5),
-        ],
+        UserNamePrefix(
+          user: user,
+          rating: showRank ? rating : null,
+          provisional: provisional,
+          style: style,
+        ),
         Flexible(
           child: Text(displayName, maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
         ),
+        UserFlag(user: user, fontSize: contextTextStyle.fontSize),
         if (ratingStr != null) ...[
           const SizedBox(width: 5),
           Text(

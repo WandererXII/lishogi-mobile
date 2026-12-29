@@ -120,19 +120,12 @@ class const GamePlayer({
                 PatronIcon(size: playerFontSize),
                 const SizedBox(width: 5),
               ],
-              if (player.user?.title != null) ...[
-                Text(
-                  player.user!.title!,
-                  style: TextStyle(
-                    fontSize: playerFontSize,
-                    fontWeight: player.user?.title == 'BOT' ? null : FontWeight.bold,
-                    color: player.user?.title == 'BOT'
-                        ? context.lichessColors.fancy
-                        : context.lichessColors.brag,
-                  ),
-                ),
-                const SizedBox(width: 5),
-              ],
+              UserNamePrefix(
+                user: player.user,
+                rating: player.rating,
+                provisional: player.provisional,
+                style: TextStyle(fontSize: playerFontSize),
+              ),
               Flexible(
                 child: Tooltip(
                   message: player.displayName(context.l10n),
@@ -143,10 +136,14 @@ class const GamePlayer({
                   ),
                 ),
               ),
+              UserFlag(user: player.user, fontSize: playerFontSize),
               if (player.rating != null)
                 Text.rich(
                   TextSpan(
-                    text: ' ${player.rating}${player.provisional == true ? '?' : ''}',
+                    // Next to a hand, the room goes to the name: the rank tells the strength.
+                    text: isCompact
+                        ? null
+                        : ' ${player.rating}${player.provisional == true ? '?' : ''}',
                     children: [
                       if (player.ratingDiff != null)
                         TextSpan(

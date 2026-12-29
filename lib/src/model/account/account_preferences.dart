@@ -30,6 +30,18 @@ final moveNotationProvider = Provider<MoveNotation>((Ref ref) {
       MoveNotation.western;
 }, name: 'MoveNotationProvider');
 
+/// Whether the ranks of the players are shown, which the user can turn off on the website.
+final showRanksProvider = Provider<bool>((Ref ref) {
+  return ref.watch(accountPreferencesProvider.select((prefs) => prefs.value?.noRanks.value)) !=
+      true;
+}, name: 'ShowRanksProvider');
+
+/// Whether the flags of the players are shown, which the user can turn off on the website.
+final showFlagsProvider = Provider<bool>((Ref ref) {
+  return ref.watch(accountPreferencesProvider.select((prefs) => prefs.value?.noFlags.value)) !=
+      true;
+}, name: 'ShowFlagsProvider');
+
 /// A provider that gives the user's preferred clock tenths display.
 final clockTenthsProvider = FutureProvider<ClockTenths>((Ref ref) async {
   final prefs = await ref.watch(accountPreferencesProvider.future);

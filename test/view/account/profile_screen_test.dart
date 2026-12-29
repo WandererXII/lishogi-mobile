@@ -5,6 +5,7 @@ import 'package:lichess_mobile/src/view/account/edit_profile_screen.dart';
 import 'package:lichess_mobile/src/view/account/game_bookmarks_screen.dart';
 import 'package:lichess_mobile/src/view/account/profile_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_list_tile.dart';
+import 'package:lichess_mobile/src/view/settings/account_preferences_screen.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -97,6 +98,67 @@ void main() {
       saved?.keys,
       everyElement(isIn(['country', 'location', 'bio', 'firstName', 'lastName', 'links'])),
     );
+  });
+
+  testWidgets('the country is chosen in the account settings, and keeps the profile', (
+    tester,
+  ) async {
+    var country = 'FR';
+    var location = 'Lille';
+    final saved = <Map<String, String>>[];
+    final mockClient = MockClient((request) {
+      if (request.url.path == '/api/account') {
+        return mockResponse(
+          mockApiAccountResponse(fakeAuthUser.user.name)
+              .replaceFirst('"country": "FR"', '"country": "$country"')
+              .replaceFirst('http://test.com', r'My blog: https://a.b/c\r\nTwitter: @foo')
+              .replaceFirst('"Lille"', '"$location"'),
+          200,
+        );
+      }
+      if (request.method == 'POST' && request.url.path == '/account/profile') {
+        saved.add(request.bodyFields);
+        country = request.bodyFields['country'] ?? '';
+        return mockResponse('', 200);
+      }
+      return mockResponse('', 404);
+    });
+
+    final app = await makeTestProviderScopeApp(
+      tester,
+      home: const AccountPreferencesScreen(),
+      authUser: fakeAuthUser,
+      overrides: {
+        lichessClientProvider: lichessClientProvider.overrideWith(
+          (ref) => LichessClient(mockClient, ref),
+        ),
+      },
+    );
+    await tester.pumpWidget(app);
+    await tester.pumpAndSettle();
+    expect(find.text('🇫🇷 France'), findsOneWidget);
+
+    // Changed on the website meanwhile.
+    location = 'Paris';
+    await tester.tap(find.text('🇫🇷 France'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'japan');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Japan (日本)'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('🇯🇵 Japan (日本)'), findsOneWidget);
+    expect(saved.single['country'], 'JP');
+    expect(saved.single['location'], 'Paris');
+    expect(saved.single['links'], 'My blog: https://a.b/c\r\nTwitter: @foo');
+
+    await tester.tap(find.text('🇯🇵 Japan (日本)'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('None'));
+    await tester.pumpAndSettle();
+
+    expect(saved.last.keys, isNot(contains('country')));
+    expect(find.text('None'), findsOneWidget);
   });
 
   testWidgets('shows the first bookmarks, with a link to all of them', (tester) async {

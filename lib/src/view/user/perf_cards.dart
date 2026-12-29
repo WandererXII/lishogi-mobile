@@ -1,5 +1,6 @@
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/common/perf.dart';
+import 'package:lichess_mobile/src/model/user/rank.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/icon_extensions.dart';
 import 'package:lichess_mobile/src/styles/lichess_icons.dart';
@@ -7,6 +8,7 @@ import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/view/user/perf_stats_screen.dart';
 import 'package:lichess_mobile/src/widgets/rating.dart';
+import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// A widget that displays the performance cards of a user.
@@ -85,7 +87,19 @@ class const PerfCards({
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),
-                          Icon(perf.icon, color: perfIconColor(context)),
+                          Row(
+                            mainAxisAlignment: .center,
+                            children: [
+                              Icon(perf.icon, color: perfIconColor(context)),
+                              if (perf != .puzzle)
+                                RankTag(
+                                  userPerf.provisional == true
+                                      ? null
+                                      : UserRank.fromRating(userPerf.rating),
+                                  padding: const EdgeInsets.only(left: 4.0),
+                                ),
+                            ],
+                          ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.center,
                             crossAxisAlignment: CrossAxisAlignment.baseline,

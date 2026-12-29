@@ -61,9 +61,9 @@ class AuthController() extends Notifier<AuthUser?> {
     return ref.read(preloadedDataProvider).requireValue.authUser;
   }
 
-  /// Signs in the user with the OAuth browser flow.
-  Future<void> signIn() async {
-    final authUser = await ref.read(authRepositoryProvider).signIn();
+  /// Signs in the user with the OAuth browser flow, after creating their account with [register].
+  Future<void> signIn({bool register = false}) async {
+    final authUser = await ref.read(authRepositoryProvider).signIn(register: register);
     await _onSignedIn(authUser);
   }
 

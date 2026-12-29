@@ -29,6 +29,7 @@ void main() {
       expect(result[TvChannel.standard]?.user.name, 'Shogiisfair');
       expect(result[TvChannel.standard]?.side, Side.sente);
       expect(result[TvChannel.computer]?.side, Side.gote);
+      expect(result[TvChannel.minishogi]?.user.countryCode, 'CZ');
     });
   });
 }
@@ -51,7 +52,8 @@ const tvChannelsResponse = '''
         "rating": 2222,
         "user": {
             "id": "snezhok777",
-            "name": "Snezhok777"
+            "name": "Snezhok777",
+            "countryCode": "CZ"
         }
     },
     "computer": {

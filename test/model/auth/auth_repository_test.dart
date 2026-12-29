@@ -61,6 +61,25 @@ void main() {
       expect(redirectUrl, startsWith('org.lishogi.mobile://'));
     });
 
+    test('registers on the page of the website, with the parameters of the sign in', () async {
+      final endpoints = <String?>[];
+      final redirects = <String>{};
+      final container = await appAuthContainer(
+        accountClient(),
+        FakeFlutterAppAuth((request) async {
+          endpoints.add(request.serviceConfiguration?.authorizationEndpoint);
+          redirects.add(request.redirectUrl);
+          return tokenResponse();
+        }),
+      );
+      final repository = container.read(authRepositoryProvider);
+      await repository.signIn(register: true);
+      await repository.signIn();
+
+      expect(endpoints, [lichessUri('/signup').toString(), lichessUri('/oauth').toString()]);
+      expect(redirects, {kOAuthRedirectUri});
+    });
+
     test('throws SignInCancelledException when the user cancels the auth session', () async {
       final container = await appAuthContainer(
         accountClient(),

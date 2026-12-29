@@ -31,7 +31,7 @@ sealed class TvSelectEvent with _$TvSelectEvent {
     required TvChannel channel,
     required GameId id,
     required Side orientation,
-    required ({String name, String? title, int? rating}) player,
+    required ({String name, String? title, String? countryCode, int? rating}) player,
   }) = _TvSelectEvent;
 
   factory fromJson(Map<String, dynamic> json) {
@@ -49,6 +49,8 @@ TvSelectEvent _tvSelectEventFromPick(RequiredPick pick) {
       // There is no player when neither of them has an account.
       name: pick('player', 'name').asStringOrNull() ?? '',
       title: pick('player', 'title').asStringOrNull(),
+      // Not sent yet: docs/port/server-tickets/06.
+      countryCode: pick('player', 'countryCode').asStringOrNull(),
       rating: pick('player', 'rating').asIntOrNull(),
     ),
   );

@@ -75,6 +75,7 @@ class LiveTvChannels() extends AsyncNotifier<LiveTvChannelsState> {
           player: FeaturedPlayer(
             name: game.user.name,
             title: game.user.title,
+            countryCode: game.user.countryCode,
             side: game.side ?? Side.sente,
             rating: game.rating,
           ),
@@ -125,6 +126,7 @@ class LiveTvChannels() extends AsyncNotifier<LiveTvChannelsState> {
             player: FeaturedPlayer(
               name: selectEvent.player.name,
               title: selectEvent.player.title,
+              countryCode: selectEvent.player.countryCode,
               side: selectEvent.orientation,
               rating: selectEvent.player.rating,
             ),

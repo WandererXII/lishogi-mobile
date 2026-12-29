@@ -75,7 +75,7 @@ class const LeaderboardListTile({required final LeaderboardUser user, final Icon
       leading: perfIcon != null ? Icon(perfIcon) : null,
       title: Padding(
         padding: const EdgeInsets.only(right: 5.0),
-        child: UserFullNameWidget(user: user.lightUser),
+        child: UserFullNameWidget(user: user.lightUser, rating: user.rating, showRating: false),
       ),
       trailing: perfIcon != null
           ? _Progress(user.rating, user.progress)

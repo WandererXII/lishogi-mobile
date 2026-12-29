@@ -5,14 +5,12 @@ import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/view/user/countries.dart';
+import 'package:lichess_mobile/src/view/account/country_picker_screen.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:result_extensions/result_extensions.dart';
-
-final _countries = countries.values.toList();
 
 class const EditProfileScreen({super.key}) extends ConsumerStatefulWidget {
   static Route<dynamic> buildRoute() {
@@ -44,7 +42,7 @@ class _EditProfileScreenState() extends ConsumerState<EditProfileScreen> {
             _formData['location'] != user.profile?.location ||
             _formData['firstName'] != user.profile?.firstName ||
             _formData['lastName'] != user.profile?.lastName ||
-            _formData['links'] != user.profile?.links?.map((e) => e.url).join('\r\n');
+            _formData['links'] != user.profile?.rawLinks;
       }
     }
     return false;
@@ -135,8 +133,6 @@ class _EditProfileFormState() extends ConsumerState<_EditProfileForm> {
 
   @override
   Widget build(BuildContext context) {
-    final String? initialLinks = widget.user.profile?.links?.map((e) => e.url).join('\r\n');
-
     return Form(
       key: widget.formKey,
       child: Column(
@@ -165,41 +161,7 @@ class _EditProfileFormState() extends ConsumerState<_EditProfileForm> {
                   children: [
                     Text(context.l10n.country, style: Styles.formLabel),
                     const SizedBox(height: 6.0),
-                    Autocomplete<String>(
-                      initialValue: field.value != null
-                          ? TextEditingValue(text: countries[field.value]!)
-                          : null,
-                      optionsBuilder: (TextEditingValue value) {
-                        if (value.text.isEmpty) {
-                          return const Iterable<String>.empty();
-                        }
-                        return _countries.where((String option) {
-                          return option.toLowerCase().contains(value.text.toLowerCase());
-                        });
-                      },
-                      onSelected: (String selection) {
-                        final country = countries.entries.firstWhere(
-                          (element) => element.value == selection,
-                        );
-                        field.didChange(country.key);
-                      },
-                      fieldViewBuilder:
-                          (
-                            BuildContext context,
-                            TextEditingController textEditingController,
-                            FocusNode focusNode,
-                            VoidCallback onFieldSubmitted,
-                          ) {
-                            return TextField(
-                              controller: textEditingController,
-                              textInputAction: TextInputAction.next,
-                              focusNode: focusNode,
-                              onSubmitted: (String value) {
-                                onFieldSubmitted();
-                              },
-                            );
-                          },
-                    ),
+                    CountryField(country: field.value, onChanged: field.didChange),
                   ],
                 );
               },
@@ -229,7 +191,7 @@ class _EditProfileFormState() extends ConsumerState<_EditProfileForm> {
 
           _TextField(
             label: context.l10n.socialMediaLinks,
-            initialValue: initialLinks,
+            initialValue: widget.user.profile?.rawLinks,
             formKey: 'links',
             formData: widget.formData,
             maxLength: 3000,

@@ -142,6 +142,7 @@ class const OngoingGameCarouselItem({required final OngoingGame game}) extends S
                 UserFullNameWidget.player(
                   user: game.opponent,
                   rating: game.opponentRating,
+                  provisional: game.opponentProvisional,
                   aiLevel: game.opponentAiLevel,
                   style: Styles.boardPreviewTitle,
                 ),

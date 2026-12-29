@@ -46,7 +46,12 @@ class AuthRepository(final Ref _ref, final FlutterAppAuth _appAuth) {
   LichessClient get _client => _ref.read(lichessClientProvider);
 
   /// Sign in with Lishogi using OAuth 2.0 PKCE using the system browser.
-  Future<AuthUser> signIn() async {
+  ///
+  /// With [register], the browser opens on the registration page, with the same parameters as
+  /// `/oauth`. A server that keeps them goes on to `/oauth` after the registration, then back to the
+  /// app. Until lishogi does (`docs/port/server-tickets/02`), the user has to close the browser,
+  /// which is a [SignInCancelledException], then sign in with the session they got there.
+  Future<AuthUser> signIn({bool register = false}) async {
     final AuthorizationTokenResponse authResp;
     try {
       authResp = await _appAuth.authorizeAndExchangeCode(
@@ -55,7 +60,7 @@ class AuthRepository(final Ref _ref, final FlutterAppAuth _appAuth) {
           kOAuthRedirectUri,
           allowInsecureConnections: kDebugMode,
           serviceConfiguration: AuthorizationServiceConfiguration(
-            authorizationEndpoint: lichessUri('/oauth').toString(),
+            authorizationEndpoint: lichessUri(register ? '/signup' : '/oauth').toString(),
             tokenEndpoint: lichessUri('/api/token').toString(),
           ),
           scopes: oauthScopes,
