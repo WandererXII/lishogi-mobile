@@ -382,6 +382,30 @@ abstract class Node({
     return branch;
   }
 
+  /// Adds the line of a game record, and the variations that branch off it.
+  void _addSteps(IList<RecordStep> steps) {
+    Node current = this;
+    for (final step in steps) {
+      if (!current.position.isLegal(step.move)) return;
+      final (position, playedMove) = current.position.playMove(step.move);
+      final next = Branch(
+        playedMove: playedMove,
+        position: position,
+        annotations: NodeAnnotations(comments: _commentsOf(step.comments)),
+      );
+      current.addChild(next);
+      for (final variation in step.variations) {
+        current._addSteps(variation);
+      }
+      current = next;
+    }
+  }
+
+  static IList<NodeComment> _commentsOf(IList<String> comments) => comments.isEmpty
+      ? const IListConst([])
+      // The comment of a file has one entry for each of its lines.
+      : IList([NodeComment(text: comments.join('\n'))]);
+
   void _readAnnotations(RequiredPick pick) {
     annotations = NodeAnnotations.fromPick(pick);
     clock = pick('clock').asDurationFromCentiSecondsOrNull();
@@ -482,6 +506,55 @@ class Root({required super.position, super.eval, super.serverEval, super.annotat
     }
     return root;
   }
+
+  /// Creates the tree of a [record], with its variations and comments.
+  ///
+  /// Any illegal move is ignored, with what follows it.
+  factory fromRecord(GameRecord record) {
+    final root = Root(
+      // Records the start of the game, which some rules depend on.
+      position: positionFromSfen(record.initialPosition.sfen, rule: record.rule),
+      annotations: NodeAnnotations(comments: Node._commentsOf(record.comments)),
+    );
+    root._addSteps(record.steps);
+    return root;
+  }
+
+  /// The tree as a game record, which can be written as KIF or CSA.
+  GameRecord toRecord({IMap<String, String> tags = const IMapConst({}), String? termination}) =>
+      GameRecord(
+        initialPosition: position,
+        steps: _stepsFrom(this),
+        tags: tags,
+        comments: _textsOf(annotations.comments),
+        termination: termination,
+      );
+
+  static IList<RecordStep> _stepsFrom(Node start) {
+    final steps = <RecordStep>[];
+    Node current = start;
+    while (current.children.firstOrNull != null) {
+      final [next, ...others] = current.children;
+      steps.add(
+        RecordStep(
+          next.playedMove.move,
+          comments: _textsOf(next.annotations.comments),
+          variations: IList([
+            for (final other in others)
+              IList([
+                RecordStep(other.playedMove.move, comments: _textsOf(other.annotations.comments)),
+                ..._stepsFrom(other),
+              ]),
+          ]),
+        ),
+      );
+      current = next;
+    }
+    return steps.lock;
+  }
+
+  static IList<String> _textsOf(IList<NodeComment> comments) =>
+      comments.map((comment) => comment.text).toIList();
 
   /// Reads a tree of the server.
   ///

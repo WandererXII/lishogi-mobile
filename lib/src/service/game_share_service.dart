@@ -15,23 +15,23 @@ final gameShareServiceProvider = Provider<GameShareService>((Ref ref) {
 
 class GameShareService(final Ref _ref) {
   /// Fetches the KIF of a game, with the clocks and the computer analysis if [annotated].
-  Future<String> kif(GameId id, {bool annotated = false}) async {
+  Future<String> kif(GameId id, {bool annotated = false}) => _notation(id, {
+    'evals': annotated ? '1' : '0',
+    'clocks': annotated ? '1' : '0',
+    'literate': annotated ? '1' : '0',
+  });
+
+  /// Fetches the CSA of a game of standard shogi, with the clocks.
+  Future<String> csa(GameId id) => _notation(id, const {'csa': '1', 'clocks': '1'});
+
+  Future<String> _notation(GameId id, Map<String, String> queryParameters) async {
     final resp = await _ref.withClient(
       (client) => client
-          .get(
-            Uri(
-              path: '/game/export/$id.kif',
-              queryParameters: {
-                'evals': annotated ? '1' : '0',
-                'clocks': annotated ? '1' : '0',
-                'literate': annotated ? '1' : '0',
-              },
-            ),
-          )
+          .get(Uri(path: '/game/export/$id.kif', queryParameters: queryParameters))
           .timeout(const Duration(seconds: 1)),
     );
     if (resp.statusCode != 200) {
-      throw Exception('Failed to get KIF');
+      throw Exception('Failed to get the notation');
     }
     return utf8.decode(resp.bodyBytes);
   }

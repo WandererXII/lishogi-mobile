@@ -35,6 +35,20 @@ Future<void> shareGameGif(
   }
 }
 
+/// Fetches the CSA of the game and launches the share dialog.
+Future<void> shareGameCsa(BuildContext context, WidgetRef ref, {required GameId gameId}) async {
+  try {
+    final csa = await ref.read(gameShareServiceProvider).csa(gameId);
+    if (context.mounted) {
+      launchShareDialog(context, ShareParams(text: csa));
+    }
+  } catch (e) {
+    if (context.mounted) {
+      showSnackBar(context, 'Failed to get CSA', type: SnackBarType.error);
+    }
+  }
+}
+
 /// Fetches the KIF of the game and launches the share dialog.
 Future<void> shareGameKif(
   BuildContext context,

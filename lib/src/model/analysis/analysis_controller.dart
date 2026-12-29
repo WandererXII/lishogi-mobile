@@ -68,6 +68,12 @@ sealed class const AnalysisOptions._() with _$AnalysisOptions {
     IList<Duration>? clocks,
     ClockConfig? clockConfig,
 
+    /// The time spent on each move, if it is known otherwise than by the [clocks].
+    IList<Duration>? moveTimes,
+
+    /// The imported game that the line comes from, for its variations and comments.
+    GameRecord? record,
+
     /// The players and the result, if the line is a game. A player without a name is null.
     AnalysisPlayer? sente,
     AnalysisPlayer? gote,
@@ -118,6 +124,13 @@ enum AnalysisGameResult() {
       _ => AnalysisGameResult.other,
     };
   }
+
+  static AnalysisGameResult? ofRecord(GameRecord? record) => switch (record?.result) {
+    .senteWins => .senteWins,
+    .goteWins => .goteWins,
+    .draw => .draw,
+    null => null,
+  };
 
   /// The result of a game that is over, or [other] if it had none.
   static AnalysisGameResult ofGame(BaseGame game) => switch (game.winner) {
@@ -199,11 +212,20 @@ class AnalysisController(final AnalysisOptions options)
           _root = archivedGame.makeTree();
           playersAnalysis = archivedGame.playersAnalysis;
         }
-      case AnalysisLine(:final variant, :final usiLine, :final clocks, :final clockConfig):
+      case AnalysisLine(
+        :final variant,
+        :final usiLine,
+        :final clocks,
+        :final clockConfig,
+        :final record,
+      ):
         {
           _variant = variant;
           final line = UsiLine.parse(usiLine, rule: variant.rule);
-          _root = Root.fromMoves(line.position, line.moves)..clock = clockConfig?.startTime;
+          _root = record != null
+              ? Root.fromRecord(record)
+              : Root.fromMoves(line.position, line.moves);
+          _root.clock = clockConfig?.startTime;
           if (clocks != null) {
             for (final (index, node) in _root.mainline.indexed) {
               node.clock = clocks.elementAtOrNull(index);
@@ -281,6 +303,10 @@ class AnalysisController(final AnalysisOptions options)
       mainlineClocks: _getMainlineClocks(),
       clockConfig: switch (options) {
         AnalysisLine(:final clockConfig) => clockConfig,
+        _ => null,
+      },
+      recordedMoveTimes: switch (options) {
+        AnalysisLine(:final moveTimes) => moveTimes,
         _ => null,
       },
       pathToLiveMove: activeCorrespondenceGame != null
@@ -634,6 +660,23 @@ class AnalysisController(final AnalysisOptions options)
     moves: [for (final node in _root.mainline) node.playedMove.move],
   ).toString();
 
+  /// The moves with their variations and comments, to write them as KIF or CSA.
+  GameRecord makeExportRecord() => switch (options) {
+    AnalysisLine(:final record?) => _root.toRecord(
+      tags: record.tags,
+      // How the game ended only makes sense after its own moves.
+      termination:
+          _root.mainline.map((node) => node.playedMove.move).toIList() ==
+              record.steps.map((step) => step.move).toIList()
+          ? record.termination
+          : null,
+    ),
+    AnalysisLine(:final sente, :final gote) => _root.toRecord(
+      tags: IMap({'Sente': ?sente?.name, 'Gote': ?gote?.name}),
+    ),
+    _ => _root.toRecord(),
+  };
+
   Future<void> toggleBookmark() async {
     if (state.hasValue) {
       final game = state.requireValue.archivedGame;
@@ -807,6 +850,9 @@ sealed class const AnalysisState._()
     /// it — the same way [archivedGame] holds the game as it was played.
     IList<Duration>? mainlineClocks,
 
+    /// The time spent on each move of an imported game.
+    IList<Duration>? recordedMoveTimes,
+
     /// The time control of the game the line comes from, if it is not a game of the server.
     ClockConfig? clockConfig,
 
@@ -854,6 +900,7 @@ sealed class const AnalysisState._()
   /// The time spent on each mainline move, empty if the game was played without a clock.
   IList<Duration> get chartMoveTimes =>
       archivedGame?.moveTimes ??
+      recordedMoveTimes ??
       (clockConfig?.hasByoyomi == true
           ? const IListConst([])
           : moveTimesFromClocks(mainlineClocks, Duration(seconds: clockConfig?.increment ?? 0)));

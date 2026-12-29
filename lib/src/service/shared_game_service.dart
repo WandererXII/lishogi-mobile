@@ -19,7 +19,7 @@ final sharedGameServiceProvider = Provider<SharedGameService>((ref) {
   return service;
 });
 
-/// Handles the games and positions (USI or SFEN) shared into the app from other apps, routing them
+/// Handles the games and positions (KIF, CSA, USI or SFEN) shared into the app from other apps, routing them
 /// to the import screen.
 ///
 /// The native side delivers them as a plain [String], either as the initial value the app was
