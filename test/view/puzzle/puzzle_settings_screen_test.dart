@@ -3,7 +3,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
-import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
@@ -56,25 +55,6 @@ void main() {
     });
     return (client, requests);
   }
-
-  testWidgets('a larger number of offline puzzles fills the queue', variant: kPlatformVariant, (
-    tester,
-  ) async {
-    final (client, requests) = puzzleServer();
-    final container = await openSettings(tester, authUser: fakeAuthUser, client: client);
-
-    final tile = find.widgetWithText(SettingsListTile, 'Offline puzzles');
-    expect(tester.widget<SettingsListTile>(tile).settingsValue, '100');
-    await tester.tap(tile);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('200').last);
-    await tester.pumpAndSettle();
-
-    expect(tester.widget<SettingsListTile>(tile).settingsValue, '200');
-    expect(requests, hasLength(4));
-    final storage = await container.read(puzzleBatchStorageProvider.future);
-    expect((await storage.fetch(userId: fakeAuthUser.user.id))!.unsolved, hasLength(200));
-  });
 
   testWidgets('another difficulty is saved and asked for', (tester) async {
     final (client, requests) = puzzleServer();

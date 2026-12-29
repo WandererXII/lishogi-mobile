@@ -82,7 +82,7 @@ void main() {
       );
     });
 
-    test('is a no-op for the fill when the user is anonymous', () async {
+    test('also fills the queue of an anonymous user', () async {
       int nbBatchReq = 0;
       final mockClient = MockClient((request) {
         if (request.url.path == '/training/mobile/mix') {
@@ -109,7 +109,7 @@ void main() {
           .changeDifficulty(PuzzleDifficulty.harder, userId: null);
       await _waitForFill(container);
 
-      expect(nbBatchReq, equals(1), reason: 'only the resetBatch request, no fill');
+      expect(nbBatchReq, equals(2), reason: 'one reset request, then one fill request');
       expect(container.read(puzzleQueueFillerProvider), isFalse);
     });
   });

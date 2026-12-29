@@ -8,14 +8,13 @@ import 'package:http/testing.dart';
 import 'package:lichess_mobile/src/db/database.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_batch_storage.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
-import 'package:lichess_mobile/src/view/puzzle/puzzle_settings_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_tab_screen.dart';
-import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
@@ -32,6 +31,7 @@ void main() {
     WidgetTester tester, {
     Map<PuzzleThemeKey, PuzzleBatch> saved = const {},
     bool isOnline = true,
+    bool isServerDown = false,
     AuthUser? authUser,
     Size size = const Size(412, 915),
   }) async {
@@ -39,8 +39,10 @@ void main() {
     final client = MockClient((request) {
       if (!isOnline) throw const SocketException('No network');
       requests.add(request.url);
+      if (isServerDown) return mockResponse('', 500);
       return switch (request.url.path) {
         '/api/puzzle/daily' => mockResponse(mockDailyPuzzleResponse, 200),
+        '/training/mobile-solve' => mockResponse('[]', 200),
         '/training/themes' => mockResponse(_themesResponse, 200),
         '/training/mobile/mix' || '/training/mobile/fork' => mockResponse(_batchResponse(50), 200),
         _ => mockResponse('', 404),
@@ -108,7 +110,11 @@ void main() {
     await openTab(tester);
 
     expect(find.text('Puzzles'), findsOneWidget);
-    expect(find.text('Healthy mix'), findsOneWidget);
+    expect(find.text('Solve puzzles'), findsOneWidget);
+    expect(find.text('All themes'), findsOneWidget);
+    expect(find.text('Healthy mix'), findsNothing);
+    // They were downloaded when the tab was opened for the first time.
+    expect(find.text('50 puzzles downloaded'), findsOneWidget);
     expect(find.widgetWithText(DailyPuzzleTile, 'Puzzle of the day'), findsOneWidget);
     expect(find.text('Puzzle themes'), findsOneWidget);
     // Only a signed in user has them.
@@ -149,12 +155,14 @@ void main() {
       },
     );
 
-    expect(find.text('Offline puzzles: 2'), findsOneWidget);
+    expect(find.text('2 puzzles downloaded'), findsOneWidget);
+    expect(find.text('Ready to play offline'), findsOneWidget);
+    expect(find.byIcon(Icons.download), findsNothing);
     expect(find.text('Puzzle of the day'), findsNothing);
     expect(isEnabled(tester, find.widgetWithText(InkWell, 'Puzzle dashboard')), isFalse);
     expect(isEnabled(tester, find.widgetWithText(InkWell, 'Puzzle history')), isFalse);
 
-    // From the healthy mix.
+    // From the mix of all themes.
     final endgame = await findCard(tester, 'Endgame');
     expect(isEnabled(tester, endgame), isTrue);
     expect(find.descendant(of: endgame, matching: find.text('2')), findsOneWidget);
@@ -172,14 +180,44 @@ void main() {
   testWidgets('says how to get puzzles when there is none and no network', (tester) async {
     await openTab(tester, isOnline: false);
 
-    final card = find.widgetWithText(InkWell, 'Healthy mix');
+    final card = find.widgetWithText(InkWell, 'Solve puzzles');
     expect(isEnabled(tester, card), isFalse);
     expect(
       find.descendant(of: card, matching: find.text('No more puzzles. Go online to get more.')),
       findsOneWidget,
     );
+    expect(find.textContaining('downloaded'), findsNothing);
     expect(find.byType(SnackBar), findsNothing);
     expect(isEnabled(tester, await findCard(tester, 'Fork')), isFalse);
+  });
+
+  testWidgets('says when a download fails, and lets the user try again', (tester) async {
+    await openTab(tester, saved: {.mix: queue}, isServerDown: true);
+    expect(find.text('2 puzzles downloaded'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.download));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('100'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('2 puzzles downloaded'), findsOneWidget);
+    expect(find.text('The download failed. Try again.'), findsOneWidget);
+    expect(find.byIcon(Icons.download), findsOneWidget);
+  });
+
+  testWidgets('sends what was solved offline once online', (tester) async {
+    final requests = await openTab(
+      tester,
+      authUser: fakeAuthUser,
+      saved: {
+        .mix: queue,
+        .fork: makePuzzleBatch(
+          unsolved: const [PuzzleId('a')],
+          solved: const [PuzzleSolution(id: PuzzleId('b'), win: true, rated: true)],
+        ),
+      },
+    );
+    expect(requests.map((uri) => uri.path), contains('/training/mobile-solve'));
   });
 
   testWidgets('a theme only downloads its puzzles once opened', (tester) async {
@@ -233,11 +271,10 @@ void main() {
     });
   }
 
-  testWidgets('changing the offline puzzles setting does not start a concurrent queue sync', (
+  testWidgets('downloading more puzzles does not start a concurrent queue sync', (
     WidgetTester tester,
   ) async {
-    // Regression test: the puzzle tab stays mounted under the pushed
-    // [PuzzleSettingsScreen] and keeps watching [nextPuzzleProvider]. If that provider
+    // Regression test: the puzzle tab watches [nextPuzzleProvider]. If that provider
     // watched the offline queue length, changing the setting would rebuild it
     // and run a queue sync — a writer that saves a batch built from a snapshot
     // taken before its own request, without merging — at the very moment
@@ -287,7 +324,6 @@ void main() {
           return FakeHttpClientFactory(() => client);
         }),
       },
-      // the offline puzzles setting is a logged-in-only feature
       authUser: fakeAuthUser,
     );
 
@@ -306,14 +342,18 @@ void main() {
 
     expect(await queueLength(), equals(50));
 
-    await tester.scrollUntilVisible(find.widgetWithText(ListTile, 'Settings'), 300);
-    await tester.tap(find.widgetWithText(ListTile, 'Settings'));
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
-    expect(find.byType(PuzzleSettingsScreen), findsOneWidget);
-    await tester.tap(find.widgetWithText(SettingsListTile, 'Offline puzzles'));
+    await tester.tap(find.byIcon(Icons.download));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('200').last);
-    await tester.pumpAndSettle(const Duration(milliseconds: 100));
+    await tester.tap(find.text('200'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 10));
+    expect(find.text('Downloading puzzles…'), findsOneWidget);
+    expect(find.text('50 / 200'), findsOneWidget);
+    // Nothing is animated between two requests, so there is nothing to settle.
+    for (var i = 0; i < 20; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    expect(find.text('200 puzzles downloaded'), findsOneWidget);
 
     expect(
       maxInFlight,

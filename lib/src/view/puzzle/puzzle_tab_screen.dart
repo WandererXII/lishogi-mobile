@@ -1,7 +1,12 @@
+import 'dart:async';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
+import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
+import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_providers.dart';
+import 'package:lichess_mobile/src/model/puzzle/puzzle_queue_filler.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/connectivity.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
@@ -13,6 +18,7 @@ import 'package:lichess_mobile/src/view/puzzle/dashboard_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_history_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_screen.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_settings_screen.dart';
+import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,7 +30,7 @@ const _kSpacing = 8.0;
 class const PuzzleTabScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    // The recommended ones are the healthy mix, which has its own card.
+    // The recommended ones are the mix of all themes, which has its own card.
     final categories = ref.watch(puzzleThemeCategoriesProvider).skip(1);
     final isSignedIn = ref.watch(authControllerProvider.select((user) => user != null));
 
@@ -53,6 +59,7 @@ class const PuzzleTabScreen({super.key}) extends ConsumerWidget {
                   .add(EdgeInsets.symmetric(horizontal: margin)),
               children: [
                 const _NextPuzzleCard(),
+                const _OfflinePuzzlesCard(),
                 const DailyPuzzleTile(),
                 if (isSignedIn) const _ProgressCards(),
                 const SizedBox(height: 24.0),
@@ -85,7 +92,6 @@ class const _NextPuzzleCard() extends ConsumerWidget {
     final isOnline = ref.watch(isDeviceOnlineProvider);
     // Fills the queue if nothing was ever saved, so that puzzles can be played offline later.
     final nextPuzzle = ref.watch(nextPuzzlePreviewProvider(PuzzleThemeKey.mix));
-    final nbSaved = ref.watch(savedBatchNbUnsolvedProvider(PuzzleThemeKey.mix)).value ?? 0;
     final isEmpty = !isOnline && !nextPuzzle.isLoading && nextPuzzle.value == null;
     final foreground = isEmpty ? colorScheme.onSurfaceVariant : colorScheme.onPrimaryContainer;
 
@@ -103,45 +109,154 @@ class const _NextPuzzleCard() extends ConsumerWidget {
                     Navigator.of(context)
                         .pushHidingTabBar(PuzzleScreen.buildRoute(angle: PuzzleThemeKey.mix)),
           child: Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 32.0),
             child: Row(
               spacing: 16.0,
               children: [
                 Icon(
                   isEmpty ? Icons.cloud_off_outlined : PuzzleThemeKey.mix.icon,
-                  size: 40.0,
+                  size: 56.0,
                   color: foreground,
                 ),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: .start,
-                    spacing: 2.0,
+                    spacing: 4.0,
                     children: [
                       Text(
-                        PuzzleThemeKey.mix.l10n(context.l10n).name,
-                        style: textTheme.titleLarge?.copyWith(color: foreground, fontWeight: .bold),
+                        'Solve puzzles',
+                        style: textTheme.headlineSmall?.copyWith(
+                          color: foreground,
+                          fontWeight: .bold,
+                          height: 1.15,
+                        ),
                       ),
                       Text(
                         isEmpty
                             ? context.l10n.mobileGoOnlineForPuzzles
-                            : isOnline
-                            ? context.l10n.puzzleContinueTraining
-                            : '${context.l10n.mobileNbOfflinePuzzles}: $nbSaved',
-                        style: textTheme.bodyMedium?.copyWith(color: foreground),
+                            : PuzzleThemeKey.mix.l10n(context.l10n).name,
+                        style: textTheme.bodyLarge?.copyWith(color: foreground),
                       ),
                     ],
                   ),
                 ),
                 if (!isEmpty)
                   CircleAvatar(
-                    radius: 24.0,
+                    radius: 32.0,
                     backgroundColor: colorScheme.primary,
                     foregroundColor: colorScheme.onPrimary,
-                    child: const Icon(Icons.play_arrow_rounded, size: 32.0),
+                    child: const Icon(Icons.play_arrow_rounded, size: 44.0),
                   ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// How many puzzles can be played offline, and the way to download more of them.
+class const _OfflinePuzzlesCard() extends ConsumerStatefulWidget {
+  @override
+  ConsumerState<_OfflinePuzzlesCard> createState() => _OfflinePuzzlesCardState();
+}
+
+class _OfflinePuzzlesCardState() extends ConsumerState<_OfflinePuzzlesCard> {
+  /// How the last download ended.
+  PuzzleFillResult? _result;
+
+  @override
+  void initState() {
+    super.initState();
+    // What was solved offline is sent as soon as possible.
+    ref.listenManual(isDeviceOnlineProvider, (_, isOnline) {
+      if (isOnline) {
+        unawaited(ref.read(puzzleQueueFillerProvider.notifier).sendSolved(userId: _userId));
+      }
+    }, fireImmediately: true);
+  }
+
+  UserId? get _userId => ref.read(authControllerProvider)?.user.id;
+
+  Future<void> _download(int nbPuzzles) async {
+    setState(() => _result = null);
+    final result = await ref
+        .read(puzzleQueueFillerProvider.notifier)
+        .download(nbPuzzles, userId: _userId);
+    if (mounted) setState(() => _result = result);
+  }
+
+  Future<void> _chooseNumber(int nbSaved) {
+    return showAdaptiveActionSheet<void>(
+      context: context,
+      title: const Text('How many puzzles to keep for offline use?'),
+      actions: [
+        for (final number in kOfflinePuzzlesChoices)
+          if (number > nbSaved)
+            BottomSheetAction(
+              makeLabel: (_) => Text('$number'.localizeNumbers()),
+              onPressed: () => _download(number),
+            ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isOnline = ref.watch(isDeviceOnlineProvider);
+    final isDownloading = ref.watch(puzzleQueueFillerProvider);
+    final goal = ref.watch(puzzlePreferencesProvider.select((prefs) => prefs.nbOfflinePuzzles));
+    final nbSaved = ref.watch(savedBatchNbUnsolvedProvider(PuzzleThemeKey.mix)).value;
+
+    // Offline without puzzles, the card above says what to do.
+    if (nbSaved == null || (!isOnline && nbSaved == 0)) return const SizedBox.shrink();
+
+    final colorScheme = ColorScheme.of(context);
+    final hasFailed = isOnline && _result == .failed;
+    final canDownload = isOnline && !isDownloading && nbSaved < kMaxOfflinePuzzles;
+    final count = '$nbSaved'.localizeNumbers();
+
+    return Padding(
+      padding: const EdgeInsets.only(top: _kSpacing),
+      child: Card(
+        margin: EdgeInsets.zero,
+        clipBehavior: .hardEdge,
+        child: Column(
+          children: [
+            ListTile(
+              leading: Icon(
+                nbSaved > 0 ? Icons.offline_pin_outlined : Icons.download_for_offline_outlined,
+              ),
+              title: Text(
+                isDownloading
+                    ? 'Downloading puzzles…'
+                    : switch (nbSaved) {
+                        0 => 'No puzzles downloaded',
+                        1 => '1 puzzle downloaded',
+                        _ => '$count puzzles downloaded',
+                      },
+              ),
+              subtitle: Text(
+                isDownloading
+                    ? '$count / ${'$goal'.localizeNumbers()}'
+                    : hasFailed
+                    ? 'The download failed. Try again.'
+                    : isOnline && _result == .exhausted
+                    ? 'There are no other puzzles for now.'
+                    : nbSaved > 0
+                    ? 'Ready to play offline'
+                    : 'Get some to play offline',
+                style: hasFailed ? TextStyle(color: colorScheme.error) : null,
+              ),
+              trailing: canDownload
+                  ? const Icon(Icons.download, semanticLabel: 'Download more')
+                  : null,
+              onTap: canDownload ? () => _chooseNumber(nbSaved) : null,
+            ),
+            if (isDownloading)
+              LinearProgressIndicator(value: goal > 0 ? (nbSaved / goal).clamp(0.0, 1.0) : null),
+          ],
         ),
       ),
     );
@@ -162,7 +277,7 @@ class const DailyPuzzleTile({super.key}) extends ConsumerWidget {
         margin: EdgeInsets.zero,
         clipBehavior: .hardEdge,
         child: ListTile(
-          leading: Icon(Icons.today, color: context.lichessColors.brag),
+          leading: const Icon(Icons.today),
           title: Text(context.l10n.puzzlePuzzleOfTheDay),
           subtitle: Text('${context.l10n.xPlays(context.l10n.sideName(side))} • $playedXTimes'),
           onTap: () => Navigator.of(context)
@@ -318,7 +433,7 @@ class const _SmallCard({
                 child: Row(
                   spacing: 12.0,
                   children: [
-                    Icon(icon, size: 28.0, color: ColorScheme.of(context).primary),
+                    Icon(icon, size: 28.0),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: .start,

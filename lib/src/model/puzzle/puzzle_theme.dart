@@ -52,7 +52,8 @@ enum PuzzleThemeKey(final IconData icon) {
 
   PuzzleThemeL10n l10n(AppLocalizations l10n) => switch (this) {
     mix || unsupported => PuzzleThemeL10n(
-      name: l10n.puzzleThemeHealthyMix,
+      // The website calls it "Healthy mix".
+      name: 'All themes',
       description: l10n.puzzleThemeHealthyMixDescription,
     ),
     advantage => PuzzleThemeL10n(

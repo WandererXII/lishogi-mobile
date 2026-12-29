@@ -18,8 +18,14 @@ part 'puzzle_batch_storage.g.dart';
 /// A provider for [PuzzleBatchStorage].
 final puzzleBatchStorageProvider = FutureProvider<PuzzleBatchStorage>((Ref ref) async {
   final database = await ref.watch(databaseProvider.future);
-  return PuzzleBatchStorage(database, ref);
+  return PuzzleBatchStorage(database, ref.read(_refProvider));
 }, name: 'PuzzleBatchStorageProvider');
+
+/// A [Ref] that stays mounted as long as the app runs.
+///
+/// Each write rebuilds [puzzleBatchStorageProvider], which unmounts its own [Ref]: with it, only the
+/// first write of whoever keeps a [PuzzleBatchStorage] would refresh what is displayed.
+final _refProvider = Provider<Ref>((ref) => ref);
 
 final _logger = Logger('PuzzleBatchStorage');
 
@@ -75,7 +81,7 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
       'angle': angle.name,
       'data': jsonEncode(data.toJson()),
     });
-    if (_ref.mounted) _ref.invalidateSelf();
+    if (_ref.mounted) _ref.invalidate(puzzleBatchStorageProvider);
   }
 
   Future<void> delete({required UserId? userId, PuzzleThemeKey angle = PuzzleThemeKey.mix}) async {
@@ -87,7 +93,7 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
     ''',
       whereArgs: [userId ?? _anonUserKey, angle.name],
     );
-    if (_ref.mounted) _ref.invalidateSelf();
+    if (_ref.mounted) _ref.invalidate(puzzleBatchStorageProvider);
   }
 
   /// Fetches the angles of all saved puzzle batches (except mix) for the given user.
@@ -111,7 +117,7 @@ class const PuzzleBatchStorage(final Database _db, final Ref _ref) {
   }
 
   /// Fetches the number of unsolved puzzles that can be played for each theme by the given user: those
-  /// saved for the theme, and those of the healthy mix that have it.
+  /// saved for the theme, and those of the mix of all themes that have it.
   Future<IMap<PuzzleThemeKey, int>> fetchSavedThemes({required UserId? userId}) async {
     final list = await _db.query(
       _tableName,

@@ -68,7 +68,7 @@ const kMaxOfflinePuzzles = 300;
 const kOfflinePuzzlesChoices = [100, 150, 200, 250, 300];
 
 /// Maximum number of puzzles a single batch request can return, whatever `nb` asks for
-/// (`nb.atMost(50)` in lila's `Puzzle` controller).
+/// (`maxBatch` in lishogi's `Puzzle` controller).
 const kServerPuzzleBatchCap = 50;
 
 /// Offline-queue length of the angles the configurable size does not apply to.

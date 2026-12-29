@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' show min;
 
 import 'package:collection/collection.dart';
 import 'package:dartshogi/dartshogi.dart';
@@ -10,6 +11,7 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_difficulty.dart';
+import 'package:lichess_mobile/src/model/puzzle/puzzle_preferences.dart';
 import 'package:lichess_mobile/src/model/puzzle/puzzle_theme.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/utils/json.dart';
@@ -27,6 +29,8 @@ final puzzleRepositoryProvider = Provider<PuzzleRepository>((ref) {
 
 class PuzzleRepository(final LichessClient client) {
   /// Fetches puzzles of a theme, and the puzzle rating of the user.
+  ///
+  /// Asks for [kServerPuzzleBatchCap] puzzles at most, even if [nb] is more.
   Future<PuzzleBatchResponse> selectBatch({
     required int nb,
     PuzzleThemeKey angle = PuzzleThemeKey.mix,
@@ -35,7 +39,10 @@ class PuzzleRepository(final LichessClient client) {
     return client.readJson(
       Uri(
         path: '/training/mobile/${angle.name}',
-        queryParameters: {'nb': nb.toString(), 'difficulty': difficulty.name},
+        queryParameters: {
+          'nb': min(nb, kServerPuzzleBatchCap).toString(),
+          'difficulty': difficulty.name,
+        },
       ),
       headers: {'Accept': 'application/json'},
       mapper: (json) => _decodeBatchResponse(json, nb: nb),
@@ -51,7 +58,24 @@ class PuzzleRepository(final LichessClient client) {
     PuzzleThemeKey angle = PuzzleThemeKey.mix,
     PuzzleDifficulty difficulty = PuzzleDifficulty.normal,
   }) async {
-    final rounds = await client.postReadJsonList(
+    final rounds = await sendSolutions(solved, angle: angle);
+    try {
+      final batch = await selectBatch(nb: nb, angle: angle, difficulty: difficulty);
+      return batch.copyWith(rounds: rounds);
+    } catch (e, st) {
+      // The results must not be sent again.
+      _logger.warning('Could not fetch puzzles after sending results', e, st);
+      return PuzzleBatchResponse(puzzles: const IListConst([]), rounds: rounds);
+    }
+  }
+
+  /// Sends the results of puzzles, of which the server takes the first 30. A result that it already has
+  /// changes nothing.
+  Future<IList<PuzzleRound>> sendSolutions(
+    IList<PuzzleSolution> solved, {
+    required PuzzleThemeKey angle,
+  }) {
+    return client.postReadJsonList(
       Uri(path: '/training/mobile-solve'),
       headers: {'Accept': 'application/json', 'Content-type': 'application/json'},
       body: jsonEncode({
@@ -67,14 +91,6 @@ class PuzzleRepository(final LichessClient client) {
       }),
       mapper: (json) => _puzzleRoundFromPick(pick(json).required()),
     );
-    try {
-      final batch = await selectBatch(nb: nb, angle: angle, difficulty: difficulty);
-      return batch.copyWith(rounds: rounds);
-    } catch (e, st) {
-      // The results must not be sent again.
-      _logger.warning('Could not fetch puzzles after sending results', e, st);
-      return PuzzleBatchResponse(puzzles: const IListConst([]), rounds: rounds);
-    }
   }
 
   Future<Puzzle> fetch(PuzzleId id) {

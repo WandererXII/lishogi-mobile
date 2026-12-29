@@ -20,9 +20,7 @@ class const PuzzleSettingsScreen({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final userId = ref.watch(authControllerProvider)?.user.id;
-    final PuzzlePrefs(:autoNext, :nbOfflinePuzzles, :rated, :difficulty) = ref.watch(
-      puzzlePreferencesProvider,
-    );
+    final PuzzlePrefs(:autoNext, :rated, :difficulty) = ref.watch(puzzlePreferencesProvider);
     final isOnline = ref.watch(isDeviceOnlineProvider);
     final isFillingQueue = ref.watch(puzzleQueueFillerProvider);
     final canChangeQueue = isOnline && !isFillingQueue;
@@ -66,34 +64,6 @@ class const PuzzleSettingsScreen({super.key}) extends ConsumerWidget {
                           .read(puzzleQueueFillerProvider.notifier)
                           .changeDifficulty(selected, userId: userId),
                     );
-                  },
-                ),
-                SettingsListTile(
-                  settingsLabel: Text(context.l10n.mobileNbOfflinePuzzles),
-                  settingsValue: nbOfflinePuzzles.toString(),
-                  trailing: isFillingQueue
-                      ? const SizedBox.square(
-                          dimension: 20.0,
-                          child: CircularProgressIndicator.adaptive(strokeWidth: 2.0),
-                        )
-                      : null,
-                  enabled: !isFillingQueue,
-                  onTap: () async {
-                    int selected = nbOfflinePuzzles;
-                    await showChoicePicker(
-                      context,
-                      choices: kOfflinePuzzlesChoices,
-                      selectedItem: nbOfflinePuzzles,
-                      labelBuilder: (t) => Text(t.toString()),
-                      onSelectedItemChanged: (value) => selected = value,
-                    );
-                    if (!context.mounted || selected == nbOfflinePuzzles) return;
-                    // The queue is filled up to the number in the preferences.
-                    await ref
-                        .read(puzzlePreferencesProvider.notifier)
-                        .setNbOfflinePuzzles(selected);
-                    if (!context.mounted) return;
-                    unawaited(ref.read(puzzleQueueFillerProvider.notifier).fill(userId: userId));
                   },
                 ),
               ],

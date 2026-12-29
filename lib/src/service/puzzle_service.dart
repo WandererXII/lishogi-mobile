@@ -72,7 +72,7 @@ class PuzzleService(
   /// Loads the next puzzle from database and the rating of the user if available.
   ///
   /// Will sync with server if necessary. When there is no puzzle for a theme, for example without a
-  /// network, those of the healthy mix that have the theme are played.
+  /// network, those of the mix of all themes that have the theme are played.
   /// This future should never fail on network errors.
   Future<PuzzleContext?> nextPuzzle({
     required UserId? userId,
@@ -119,7 +119,7 @@ class PuzzleService(
     final mix = angle != PuzzleThemeKey.mix && !isIn(ofAngle)
         ? await batchStorage.fetch(userId: userId)
         : null;
-    // The puzzle of a theme may come from the healthy mix, see [nextPuzzle].
+    // The puzzle of a theme may come from the mix of all themes, see [nextPuzzle].
     final isFromMix = isIn(mix);
     final data = (isFromMix ? mix : ofAngle) ?? emptyBatch;
     await batchStorage.save(

@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
@@ -18,8 +19,6 @@ import '../../test_container.dart';
 import '../../test_helpers.dart';
 import 'example_data.dart';
 
-// The offline queue length is a logged-in-only feature, so the fill runs for a
-// real user id. Anonymous behaviour is covered by its own no-op test.
 const _user = UserId('testUser');
 
 class _MockPuzzleBatchStorage() extends Mock implements PuzzleBatchStorage;
@@ -34,6 +33,9 @@ class _FakePuzzlePreferences(final int _nbOfflinePuzzles) extends PuzzlePreferen
     difficulty: PuzzleDifficulty.normal,
     nbOfflinePuzzles: _nbOfflinePuzzles,
   );
+
+  @override
+  Future<void> setNbOfflinePuzzles(int nbOfflinePuzzles) async {}
 }
 
 void main() {
@@ -78,6 +80,40 @@ void main() {
       final data = await storage.fetch(userId: _user);
       expect(data?.unsolved.length, equals(3));
       expect(data?.solved, equals(IList(const [])));
+    });
+
+    test('fills a queue longer than what one request can ask for', () async {
+      final requested = <int>[];
+      final mockClient = MockClient((request) {
+        if (request.method == 'GET' && request.url.path == '/training/mobile/mix') {
+          final nb = int.parse(request.url.queryParameters['nb']!);
+          requested.add(nb);
+          return mockResponse(
+            makePuzzleBatchJson([
+              for (var i = 0; i < nb; i++) makePuzzle(PuzzleId('p${requested.length}_$i')),
+            ]),
+            200,
+          );
+        }
+        return mockResponse('', 404);
+      });
+
+      final container = await makeTestContainer(mockClient, nbOfflinePuzzles: 100);
+      final storage = await container.read(puzzleBatchStorageProvider.future);
+      await storage.save(
+        userId: _user,
+        data: makePuzzleBatch(unsolved: [for (var i = 0; i < 30; i++) PuzzleId('old$i')]),
+      );
+
+      final filler = container.read(puzzleQueueFillerProvider.notifier);
+      await filler.fill(userId: _user);
+
+      expect(requested, [50, 50]);
+      expect((await storage.fetch(userId: _user))?.unsolved.length, 100);
+
+      // The queue is full: nothing more to ask for.
+      await filler.fill(userId: _user);
+      expect(requested, [50, 50]);
     });
 
     test('only fetches the deficit when the queue is partially full', () async {
@@ -284,21 +320,49 @@ void main() {
       expect(data?.solved.length, equals(1));
     });
 
-    test('is a no-op for anonymous users', () async {
-      int nbReq = 0;
+    test('fills the queue of an anonymous user, whose results are never sent', () async {
+      final mockClient = MockClient((request) {
+        expect(request.method, 'GET');
+        return mockResponse(_batchOf2, 200);
+      });
+      final container = await makeTestContainer(mockClient, nbOfflinePuzzles: 3);
+      final storage = await container.read(puzzleBatchStorageProvider.future);
+      await storage.save(
+        userId: null,
+        data: makePuzzleBatch(
+          unsolved: [const PuzzleId('pId3')],
+          solved: [const PuzzleSolution(id: PuzzleId('done'), win: true, rated: false)],
+        ),
+      );
+
+      final result = await container.read(puzzleQueueFillerProvider.notifier).fill(userId: null);
+
+      expect(result, PuzzleFillResult.full);
+      expect((await storage.fetch(userId: null))?.unsolved, hasLength(3));
+    });
+
+    test('goes on when the server gives puzzles that are already there', () async {
+      var nbReq = 0;
+      // Always 40 puzzles of before, and 10 new ones.
       final mockClient = MockClient((request) {
         nbReq++;
-        return mockResponse('', 404);
+        return mockResponse(
+          makePuzzleBatchJson([
+            for (var i = 0; i < 50; i++) makePuzzle(PuzzleId('p${(nbReq - 1) * 10 + i}')),
+          ]),
+          200,
+        );
       });
-
-      final container = await makeTestContainer(mockClient);
+      final container = await makeTestContainer(mockClient, nbOfflinePuzzles: 65);
       final storage = await container.read(puzzleBatchStorageProvider.future);
 
-      await container.read(puzzleQueueFillerProvider.notifier).fill(userId: null);
+      final result = await container.read(puzzleQueueFillerProvider.notifier).fill(userId: _user);
 
-      expect(nbReq, equals(0), reason: 'anonymous fill must never hit the server');
-      final data = await storage.fetch(userId: null);
-      expect(data, isNull, reason: 'no queue is written for an anonymous user');
+      expect(result, PuzzleFillResult.full);
+      expect(nbReq, 3);
+      final ids = (await storage.fetch(userId: _user))!.unsolved.map((p) => p.puzzle.id);
+      expect(ids, hasLength(65));
+      expect(ids.toSet(), hasLength(65));
     });
 
     test('a solve during an in-flight fetch is not clobbered (lost-update)', () async {
@@ -371,6 +435,93 @@ void main() {
       );
       // The single-flight guard is released so a later fill can run.
       expect(container.read(puzzleQueueFillerProvider), isFalse);
+    });
+
+    group('download', () {
+      const fork = PuzzleThemeKey.fork;
+      PuzzleSolution solution(String id) =>
+          PuzzleSolution(id: PuzzleId(id), win: true, rated: true);
+
+      test('sends the results of all the themes, then fills the queue', () async {
+        final requests = <String>[];
+        final sent = <String, List<String>>{};
+        final mockClient = MockClient((request) {
+          requests.add('${request.method} ${request.url.path}');
+          if (request.method == 'POST') {
+            final solutions =
+                (jsonDecode(request.body) as Map<String, dynamic>)['solutions'] as List<dynamic>;
+            for (final item in solutions.cast<Map<String, dynamic>>()) {
+              (sent[item['theme'] as String] ??= []).add(item['id'] as String);
+            }
+            return mockResponse('[]', 200);
+          }
+          return mockResponse(_batchOf2, 200);
+        });
+        final container = await makeTestContainer(mockClient, nbOfflinePuzzles: 2);
+        final storage = await container.read(puzzleBatchStorageProvider.future);
+        final mixIds = [for (var i = 0; i < 35; i++) 'm$i'];
+        await storage.save(
+          userId: _user,
+          data: makePuzzleBatch(
+            unsolved: const [],
+            solved: [for (final id in mixIds) solution(id)],
+          ),
+        );
+        await storage.save(
+          userId: _user,
+          angle: fork,
+          data: makePuzzleBatch(unsolved: const [PuzzleId('f')], solved: [solution('forked')]),
+        );
+
+        final result = await container
+            .read(puzzleQueueFillerProvider.notifier)
+            .download(2, userId: _user);
+
+        expect(result, PuzzleFillResult.full);
+        expect(sent, {
+          'mix': mixIds,
+          'fork': ['forked'],
+        });
+        // The server takes 30 results at once.
+        expect(requests, [
+          ...List.filled(3, 'POST /training/mobile-solve'),
+          'GET /training/mobile/mix',
+        ]);
+        final mix = await storage.fetch(userId: _user);
+        expect(mix!.solved, isEmpty);
+        expect(mix.unsolved, hasLength(2));
+        final ofFork = await storage.fetch(userId: _user, angle: fork);
+        expect(ofFork!.solved, isEmpty);
+        expect(ofFork.unsolved, hasLength(1));
+      });
+
+      test('keeps the results and says that it failed when they cannot be sent', () async {
+        final mockClient = MockClient((_) => throw const SocketException('offline'));
+        final container = await makeTestContainer(mockClient, nbOfflinePuzzles: 2);
+        final storage = await container.read(puzzleBatchStorageProvider.future);
+        await storage.save(
+          userId: _user,
+          data: makePuzzleBatch(unsolved: const [], solved: [solution('a')]),
+        );
+
+        final result = await container
+            .read(puzzleQueueFillerProvider.notifier)
+            .download(2, userId: _user);
+
+        expect(result, PuzzleFillResult.failed);
+        expect((await storage.fetch(userId: _user))!.solved, hasLength(1));
+      });
+
+      test('says when the server has no other puzzles', () async {
+        final container = await makeTestContainer(
+          MockClient((_) => mockResponse('{"puzzles":[]}', 200)),
+          nbOfflinePuzzles: 2,
+        );
+        final result = await container
+            .read(puzzleQueueFillerProvider.notifier)
+            .download(2, userId: null);
+        expect(result, PuzzleFillResult.exhausted);
+      });
     });
   });
 }

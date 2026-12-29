@@ -73,6 +73,23 @@ void main() {
       ]);
     });
 
+    test('selectBatch never asks for more puzzles than the server gives', () async {
+      final requested = <String?>[];
+      final mockClient = MockClient((request) {
+        requested.add(request.url.queryParameters['nb']);
+        return mockResponse(mockMixBatchResponse, 200);
+      });
+
+      final container = await lichessClientContainer(mockClient);
+      final repo = PuzzleRepository(container.read(lichessClientProvider));
+
+      await repo.selectBatch(nb: 70);
+      await repo.selectBatch(nb: 50);
+      await repo.selectBatch(nb: 0);
+
+      expect(requested, ['50', '50', '0']);
+    });
+
     test('solveBatch sends the results, then fetches puzzles', () async {
       final requests = <String>[];
       final mockClient = MockClient((request) {

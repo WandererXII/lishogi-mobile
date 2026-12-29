@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/db/database.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
@@ -87,6 +88,24 @@ void main() {
         storage.fetchNbUnsolved(userId: null, angle: PuzzleThemeKey.fork),
         completion(equals(0)),
       );
+    });
+
+    test('every write of the same instance refreshes the listeners', () async {
+      final container = await makeContainer();
+      int nbBuilds = 0;
+      final sub = container.listen(puzzleBatchStorageProvider, (_, next) {
+        if (next is AsyncData && !next.isLoading) nbBuilds++;
+      });
+      addTearDown(sub.close);
+
+      final storage = await container.read(puzzleBatchStorageProvider.future);
+      for (var i = 0; i < 3; i++) {
+        final before = nbBuilds;
+        await storage.save(userId: null, angle: PuzzleThemeKey.mix, data: data);
+        await container.read(puzzleBatchStorageProvider.future);
+        await container.pump();
+        expect(nbBuilds, greaterThan(before), reason: 'write number ${i + 1}');
+      }
     });
 
     test('fetchAllAngles', () async {
