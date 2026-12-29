@@ -92,7 +92,7 @@ void main() {
         reason: 'The board and the hands are on the screen on $surface',
       );
       // Small enough to leave room to the board, big enough to be touched.
-      expect(layout.handSquareWidth, inInclusiveRange(30, 64), reason: 'Hands on $surface');
+      expect(layout.squareWidth, inInclusiveRange(30, 80), reason: 'Hands on $surface');
 
       if (isPortrait) {
         final maxBoardWidth =

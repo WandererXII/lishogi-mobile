@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:dartshogi/dartshogi.dart' show Rule;
 import 'package:dynamic_system_colors/test_utils.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -80,6 +81,36 @@ void main() {
         'hue': 90.0,
       });
       expect(prefs, BoardPrefs.defaults.copyWith(boardTheme: BoardTheme.blue));
+    });
+
+    test('board preferences stored before the zoom are migrated', () {
+      final old = {...BoardPrefs.defaults.toJson(), 'showBorder': false, 'coordinates': false}
+        ..remove('twoFingerZoom');
+
+      // The border was hidden by default, while hiding the coordinates was a choice.
+      final prefs = BoardPrefs.fromJson({...old, 'moveOnRelease': false});
+      expect(prefs, BoardPrefs.defaults.copyWith(coordinates: false));
+      expect(prefs.twoFingerZoom, TwoFingerZoom.chushogi);
+      // The boards that can be zoomed play the moves on release.
+      expect(BoardPrefs.fromJson({...old, 'moveOnRelease': true}).twoFingerZoom, TwoFingerZoom.all);
+      // Then the choices of the user are kept.
+      final hidden = prefs.copyWith(showBorder: false);
+      expect(BoardPrefs.fromJson(hidden.toJson()), hidden);
+    });
+
+    test('the border and the coordinates are shown by default, for all the variants', () {
+      for (final rule in Rule.values) {
+        final settings = BoardPrefs.fromJson(const {
+          'hapticFeedback': true,
+          'showLegalMoves': true,
+          'boardHighlights': true,
+          'coordinates': true,
+          'pieceAnimation': true,
+        }).toBoardSettings(rule: rule);
+        expect(settings.enableBorder, isTrue);
+        expect(settings.enableCoordinates, isTrue);
+        expect(BoardPrefs.defaults.toBoardSettings(rule: rule), settings);
+      }
     });
 
     test('leaves the stored board preferences of existing installs untouched', () async {

@@ -12,29 +12,56 @@ void main() {
 
       expect(layout.boardWidth, 360);
       expect(layout.squareWidth, 40);
-      expect(layout.handSquareWidth, 40, reason: 'the pieces in hand are as big as on the board');
+      expect(
+        layout.handSize.width,
+        7 * 40,
+        reason: 'the pieces in hand are as big as on the board',
+      );
       expect(layout.size.height, lessThanOrEqualTo(700));
     });
 
-    test('shrinks the hands before the board when the height is limited', () {
-      final full = BoardLayout.fit(maxWidth: 360, maxHeight: 700, placement: .aboveAndBelow);
-      final layout = BoardLayout.fit(
-        maxWidth: 360,
-        maxHeight: full.size.height - 6,
-        placement: .aboveAndBelow,
-      );
-
-      expect(layout.boardWidth, 360);
-      expect(layout.handSquareWidth, lessThan(40));
-      expect(layout.size.height, closeTo(full.size.height - 6, 0.001));
-    });
-
-    test('shrinks the board when the hands cannot be smaller', () {
+    test('shrinks the board and the hands together when the height is limited', () {
       final layout = BoardLayout.fit(maxWidth: 360, maxHeight: 450, placement: .aboveAndBelow);
 
       expect(layout.boardWidth, lessThan(360));
-      expect(layout.handSquareWidth, greaterThanOrEqualTo(34));
       expect(layout.size.height, closeTo(450, 0.001));
+      expect(layout.handSize.width, closeTo(layout.squareWidth * 7, 0.001));
+    });
+
+    test('the pieces in hand have the size of those on the board, for all variants', () {
+      for (final rule in Rule.values) {
+        for (final placement in [HandsPlacement.aboveAndBelow, HandsPlacement.beside]) {
+          for (final maxSize in const [
+            Size(360, 480),
+            Size(360, 700),
+            Size(780, 340),
+            Size(800, 1100),
+            Size(900, 700),
+          ]) {
+            for (final hasBorder in [true, false]) {
+              final layout = BoardLayout.fit(
+                rule: rule,
+                maxWidth: maxSize.width,
+                maxHeight: maxSize.height,
+                placement: placement,
+                hasBorder: hasBorder,
+              );
+              final reason = '$rule $placement $maxSize';
+              final squareSize = layout.geometry(.sente).squareSize;
+
+              expect(layout.size.width, lessThanOrEqualTo(maxSize.width + 0.001), reason: reason);
+              expect(layout.size.height, lessThanOrEqualTo(maxSize.height + 0.001), reason: reason);
+              for (final role in handRoles(rule)) {
+                final rect = layout.handPieceRect(role, isPlayer: true);
+                expect(rect.width, closeTo(squareSize.width, 0.001), reason: reason);
+                expect(rect.height, closeTo(squareSize.height, 0.001), reason: reason);
+                expect(rect.right, lessThanOrEqualTo(layout.size.width + 0.001), reason: reason);
+                expect(rect.top, greaterThanOrEqualTo(-0.001), reason: reason);
+              }
+            }
+          }
+        }
+      }
     });
 
     test('keeps the hands beside the board within the space of a landscape screen', () {

@@ -61,8 +61,8 @@ class BoardPreferences() extends Notifier<BoardPrefs> with PreferencesStorage<Bo
     await save(state.copyWith(pieceShiftMethod: pieceShiftMethod));
   }
 
-  Future<void> toggleMoveOnRelease() async {
-    await save(state.copyWith(moveOnRelease: !state.moveOnRelease));
+  Future<void> setTwoFingerZoom(TwoFingerZoom twoFingerZoom) {
+    return save(state.copyWith(twoFingerZoom: twoFingerZoom));
   }
 
   Future<void> toggleHapticFeedback() {
@@ -151,14 +151,15 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     required LandscapeBoardPosition landscapeBoardPosition,
     @JsonKey(defaultValue: PieceShiftMethod.either, unknownEnumValue: PieceShiftMethod.either)
     required PieceShiftMethod pieceShiftMethod,
-    @JsonKey(defaultValue: false) required bool moveOnRelease,
+    @JsonKey(defaultValue: TwoFingerZoom.chushogi, unknownEnumValue: TwoFingerZoom.chushogi)
+    required TwoFingerZoom twoFingerZoom,
     @JsonKey(defaultValue: true) required bool moveListDisplay,
     @JsonKey(defaultValue: true) required bool premoves,
     @JsonKey(defaultValue: true) required bool confirmResign,
     @JsonKey(defaultValue: true) required bool magnifyDraggedPiece,
     @JsonKey(defaultValue: DragTargetKind.circle, unknownEnumValue: DragTargetKind.circle)
     required DragTargetKind dragTargetKind,
-    @JsonKey(defaultValue: false) required bool showBorder,
+    @JsonKey(defaultValue: true) required bool showBorder,
   }) = _BoardPrefs;
 
   static const defaults = BoardPrefs(
@@ -178,10 +179,10 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     premoves: true,
     confirmResign: true,
     pieceShiftMethod: PieceShiftMethod.either,
-    moveOnRelease: false,
+    twoFingerZoom: TwoFingerZoom.chushogi,
     magnifyDraggedPiece: true,
     dragTargetKind: DragTargetKind.circle,
-    showBorder: false,
+    showBorder: true,
   );
 
   /// The piece set chosen for the boards of [rule]. Dobutsu has only one.
@@ -192,11 +193,15 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
     Rule.shogi || Rule.minishogi || Rule.annanshogi || Rule.checkshogi => pieceSet,
   };
 
+  /// The colors of the boards of [rule]. Like on lishogi, dobutsu always has its own board.
+  ShogiboardColorScheme boardColorsFor(Rule rule) =>
+      rule == Rule.dobutsu ? ShogiboardColorScheme.dobutsuVariant : boardTheme.colors;
+
   /// The settings of the boards of [rule], with the coordinates used by the [notation] of the moves.
   ShogiboardSettings toBoardSettings({MoveNotation notation = .western, Rule rule = Rule.shogi}) {
     return ShogiboardSettings(
       pieceAssets: pieceSetFor(rule).assets,
-      colorScheme: boardTheme.colors,
+      colorScheme: boardColorsFor(rule),
       enableBorder: showBorder,
       showValidMoves: showLegalMoves,
       showLastMove: boardHighlights,
@@ -208,15 +213,20 @@ sealed class const BoardPrefs._() with _$BoardPrefs implements Serializable {
       dragFeedbackOffset: Offset(0.0, magnifyDraggedPiece ? -1.0 : 0.0),
       dragTargetKind: dragTargetKind,
       pieceShiftMethod: pieceShiftMethod,
-      moveOnRelease: moveOnRelease,
-      // A square is big enough for a finger, while with zoom a tapped move would only be played when
-      // the finger is lifted.
-      enableZoom: false,
+      // This also makes the board wait for the finger to be lifted before it plays a tapped move,
+      // since a second finger can still follow.
+      enableZoom: twoFingerZoom.isEnabledFor(rule),
     );
   }
 
   factory fromJson(Map<String, dynamic> json) {
-    return _$BoardPrefsFromJson(json);
+    if (json.containsKey('twoFingerZoom')) return _$BoardPrefsFromJson(json);
+    // Saved before the zoom existed. Moves on release are what the zoom does, and the border was
+    // hidden by default.
+    return _$BoardPrefsFromJson(
+      {...json, if (json['moveOnRelease'] == true) 'twoFingerZoom': TwoFingerZoom.all.name}
+        ..remove('showBorder'),
+    );
   }
 
   Duration get pieceAnimationDuration =>
@@ -280,6 +290,27 @@ enum BoardTheme(final ShogiboardTheme? _theme) {
 
   ShogiboardColorScheme get colors =>
       _theme?.colorScheme ?? getBoardColorScheme() ?? ShogiboardColorScheme.wood;
+}
+
+/// The boards that can be zoomed with two fingers.
+enum TwoFingerZoom() {
+  all,
+
+  /// Only the large board, where the squares are smaller than a finger.
+  chushogi,
+  disabled;
+
+  bool isEnabledFor(Rule rule) => switch (this) {
+    TwoFingerZoom.all => true,
+    TwoFingerZoom.chushogi => rule == Rule.chushogi,
+    TwoFingerZoom.disabled => false,
+  };
+
+  String label(AppLocalizations l10n) => switch (this) {
+    TwoFingerZoom.all => 'All boards',
+    TwoFingerZoom.chushogi => l10n.chushogi,
+    TwoFingerZoom.disabled => 'Disabled',
+  };
 }
 
 enum ClockPosition() {

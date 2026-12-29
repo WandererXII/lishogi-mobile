@@ -212,6 +212,9 @@ class _GameLayoutState() extends ConsumerState<GameLayout> {
     final ctrl = _ownController;
     if (ctrl == null) return;
 
+    // The moves are gone: this is a new game.
+    if (widget.moves?.isEmpty == true && old.moves?.isNotEmpty == true) ctrl.resetZoom();
+
     final newParams = widget.boardParams!;
     final newSfen = newParams.sfen;
     final sfenChanged = old.boardParams?.sfen != newSfen;
@@ -502,10 +505,10 @@ class const CompactPlayerTable({required final Widget name, final Widget? clock,
       mainAxisAlignment: .center,
       crossAxisAlignment: .start,
       children: [
-        Flexible(child: name),
+        Flexible(flex: 2, child: name),
         if (clock != null)
           Flexible(
-            flex: 2,
+            flex: 3,
             child: FittedBox(fit: .scaleDown, alignment: .centerLeft, child: clock),
           ),
       ],

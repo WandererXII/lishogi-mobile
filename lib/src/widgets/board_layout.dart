@@ -35,15 +35,12 @@ class const BoardLayout._({
   /// Whether the board has a border, whose width is in proportion to the squares.
   required final bool hasBorder,
 
-  /// The width of the pieces in hand.
-  required final double handSquareWidth,
   required final HandsPlacement placement,
 }) {
   /// The largest board that fits in the given space.
   ///
-  /// With [HandsPlacement.aboveAndBelow] the pieces in hand are as big as those on the board, but
-  /// they are the first to shrink when the height is limited, down to a size that is still easy to
-  /// touch.
+  /// The pieces in hand always have the size of those on the board, so they get smaller together when
+  /// the space is limited.
   factory fit({
     required double maxWidth,
     required double maxHeight,
@@ -53,6 +50,8 @@ class const BoardLayout._({
   }) {
     final Dimensions(:files, :ranks) = dimensions(rule);
     final roles = handRoles(rule).length;
+    // A hand is never longer than the side of the board next to it.
+    assert(roles <= math.min(files, ranks));
     final effectivePlacement = roles == 0 ? HandsPlacement.none : placement;
     final width = math.max(0.0, maxWidth);
     final height = math.max(0.0, maxHeight);
@@ -62,48 +61,22 @@ class const BoardLayout._({
     final relativeWidth = files + border;
     final relativeHeight = ranks / kSquareAspectRatio + border;
 
-    final double squareWidth;
-    final double handSquareWidth;
-    switch (effectivePlacement) {
-      case HandsPlacement.none:
-        squareWidth = math.min(width / relativeWidth, height / relativeHeight);
-        handSquareWidth = 0;
-      case HandsPlacement.beside:
-        squareWidth = math.min(
-          math.max(0.0, width - 2 * kHandGap) / (relativeWidth + 2),
-          height / relativeHeight,
-        );
-        // All the pieces of a hand must fit along the board.
-        handSquareWidth = [
-          squareWidth,
-          _kMaxHandSquareWidth,
-          squareWidth * relativeHeight * kSquareAspectRatio / roles,
-        ].reduce(math.min);
-      case HandsPlacement.aboveAndBelow:
-        final available = math.max(0.0, height - 2 * kHandGap);
-        final fullWidth = width / relativeWidth;
-        // The height that is left for one hand, if the board takes the whole width.
-        final handHeight = (available - fullWidth * relativeHeight) / 2;
-        final maxHand = math.min(width / roles, _kMaxHandSquareWidth);
-        if (handHeight >= _kMinHandSquareWidth / kSquareAspectRatio) {
-          squareWidth = fullWidth;
-          handSquareWidth = [fullWidth, maxHand, handHeight * kSquareAspectRatio].reduce(math.min);
-        } else {
-          final withSmallHands =
-              (available - 2 * _kMinHandSquareWidth / kSquareAspectRatio) / relativeHeight;
-          // The pieces in hand are never bigger than those on the board.
-          squareWidth = withSmallHands >= _kMinHandSquareWidth
-              ? math.min(fullWidth, withSmallHands)
-              : math.min(fullWidth, available / (relativeHeight + 2 / kSquareAspectRatio));
-          handSquareWidth = math.min(squareWidth, math.min(_kMinHandSquareWidth, maxHand));
-        }
-    }
+    final squareWidth = switch (effectivePlacement) {
+      .none => math.min(width / relativeWidth, height / relativeHeight),
+      .beside => math.min(
+        math.max(0.0, width - 2 * kHandGap) / (relativeWidth + 2),
+        height / relativeHeight,
+      ),
+      .aboveAndBelow => math.min(
+        width / relativeWidth,
+        math.max(0.0, height - 2 * kHandGap) / (relativeHeight + 2 / kSquareAspectRatio),
+      ),
+    };
 
     return BoardLayout._(
       rule: rule,
       boardWidth: squareWidth * relativeWidth,
       hasBorder: hasBorder,
-      handSquareWidth: handSquareWidth,
       placement: effectivePlacement,
     );
   }
@@ -124,7 +97,7 @@ class const BoardLayout._({
     return roles > 0 && dimensions(rule).files - roles >= 2;
   }
 
-  /// The width of a square of the board.
+  /// The width of a square of the board, and of the pieces in hand.
   double get squareWidth => geometry(.sente).squareWidth;
 
   /// Where the squares are, relative to the top left corner of the grid, inside of the border.
@@ -141,10 +114,10 @@ class const BoardLayout._({
   Size get handSize {
     if (placement == .none) return Size.zero;
     final roles = handRoles(rule).length;
-    final squareHeight = handSquareWidth / kSquareAspectRatio;
+    final squareHeight = squareWidth / kSquareAspectRatio;
     return placement == .beside
-        ? Size(handSquareWidth, squareHeight * roles)
-        : Size(handSquareWidth * roles, squareHeight);
+        ? Size(squareWidth, squareHeight * roles)
+        : Size(squareWidth * roles, squareHeight);
   }
 
   /// The size of the board and its hands.
@@ -179,7 +152,7 @@ class const BoardLayout._({
     final isReversed = handAxis == .horizontal || !isPlayer;
     final position = roles.indexOf(role);
     final index = isReversed ? roles.length - 1 - position : position;
-    final squareSize = Size(handSquareWidth, handSquareWidth / kSquareAspectRatio);
+    final squareSize = Size(squareWidth, squareWidth / kSquareAspectRatio);
     return (isPlayer ? playerHandRect : opponentHandRect).topLeft +
             (handAxis == .horizontal
                 ? Offset(index * squareSize.width, 0)
@@ -214,11 +187,10 @@ class const BoardLayout._({
           other.rule == rule &&
           other.boardWidth == boardWidth &&
           other.hasBorder == hasBorder &&
-          other.handSquareWidth == handSquareWidth &&
           other.placement == placement;
 
   @override
-  int get hashCode => Object.hash(rule, boardWidth, hasBorder, handSquareWidth, placement);
+  int get hashCode => Object.hash(rule, boardWidth, hasBorder, placement);
 }
 
 /// The space between the board and the hands.
@@ -226,12 +198,6 @@ const kHandGap = 4.0;
 
 /// The space between a hand and what is shown next to it.
 const _kCompanionGap = 6.0;
-
-/// The smallest width of the pieces in hand, when only their size is reduced to save height.
-const _kMinHandSquareWidth = 34.0;
-
-/// The largest width of the pieces in hand, for tablets.
-const _kMaxHandSquareWidth = 64.0;
 
 /// Shows [board], drawn with the [layout], and what goes next to it.
 class const BoardWithCompanions({

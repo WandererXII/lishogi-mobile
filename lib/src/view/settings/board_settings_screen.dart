@@ -333,12 +333,20 @@ class _BoardSettingsScreenState() extends ConsumerState<BoardSettingsScreen> {
                   );
                 },
               ),
-              SwitchSettingTile(
-                title: Text(context.l10n.mobileMoveOnRelease),
-                subtitle: Text(context.l10n.mobileMoveOnReleaseSubtitle, maxLines: 5),
-                value: boardPrefs.moveOnRelease,
-                onChanged: (value) {
-                  ref.read(boardPreferencesProvider.notifier).toggleMoveOnRelease();
+              SettingsListTile(
+                settingsLabel: const Text('Two-finger zoom'),
+                settingsValue: boardPrefs.twoFingerZoom.label(context.l10n),
+                explanation: 'On these boards a tapped move is played when you lift your finger.',
+                onTap: () {
+                  showChoicePicker(
+                    context,
+                    choices: TwoFingerZoom.values,
+                    selectedItem: boardPrefs.twoFingerZoom,
+                    labelBuilder: (t) => Text(t.label(context.l10n)),
+                    onSelectedItemChanged: (TwoFingerZoom? value) => ref
+                        .read(boardPreferencesProvider.notifier)
+                        .setTwoFingerZoom(value ?? TwoFingerZoom.chushogi),
+                  );
                 },
               ),
             ],

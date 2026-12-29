@@ -49,6 +49,7 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
     // board.
     if (oldWidget.initialPuzzleContext != widget.initialPuzzleContext) {
       _applyBoardUpdate(resetPremove: true);
+      _controller.resetZoom();
     }
   }
 
@@ -137,6 +138,7 @@ class _PuzzleBoardState() extends ConsumerState<PuzzleBoard> {
         final isForwardMove =
             previous != null && previous.puzzleId == next.puzzleId && next.ply > previous.ply;
         _applyBoardUpdate(resetPremove: !isForwardMove);
+        if (previous?.puzzleId != next.puzzleId) _controller.resetZoom();
         if (isForwardMove) _tryExecutePremove();
       },
     );

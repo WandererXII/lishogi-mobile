@@ -241,6 +241,20 @@ void main() {
     }
   });
 
+  group('Board themes', () {
+    test('dobutsu always has its own board', () {
+      for (final theme in BoardTheme.values) {
+        final prefs = BoardPrefs.defaults.copyWith(boardTheme: theme);
+        for (final rule in Rule.values) {
+          expect(
+            prefs.toBoardSettings(rule: rule).colorScheme,
+            rule == Rule.dobutsu ? ShogiboardColorScheme.dobutsuVariant : theme.colors,
+          );
+        }
+      }
+    });
+  });
+
   group('Piece sets', () {
     test('are those of the rule', () {
       for (final rule in Rule.values) {

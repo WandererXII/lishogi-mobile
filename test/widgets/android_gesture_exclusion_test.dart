@@ -8,7 +8,6 @@ import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
 
-import '../test_helpers.dart';
 import '../test_provider_scope.dart';
 
 const _channel = MethodChannel('mobile.lichess.org/gestures_exclusion');
@@ -97,15 +96,15 @@ void main() {
   /// The last rects sent to the platform, in logical pixels.
   List<Rect> lastSentRects(WidgetTester tester) => sentRects(tester).lastOrNull ?? const [];
 
-  /// The rect of [square] on the board, rounded down like the rects sent to the platform.
+  /// The rect of [square], on the first or last file, extended over the border of the board.
   Rect squareRect(WidgetTester tester, Square square) {
     final boardRect = tester.getRect(find.byType(Shogiboard));
-    final squareWidth = boardRect.width / 9;
-    return Rect.fromCenter(
-      center: squareOffset(square, boardRect),
-      width: squareWidth,
-      height: squareWidth / kSquareAspectRatio,
-    );
+    final geometry = tester.widget<Shogiboard>(find.byType(Shogiboard)).geometry;
+    final border = Offset(geometry.borderWidth, geometry.borderWidth);
+    final rect = geometry.squareRect(square).shift(boardRect.topLeft + border);
+    return geometry.columnOf(square) == 0
+        ? Rect.fromLTRB(boardRect.left, rect.top, rect.right, rect.bottom)
+        : Rect.fromLTRB(rect.left, rect.top, boardRect.right, rect.bottom);
   }
 
   /// The squares of the 1st and 9th files with a piece of sente in the initial position.
@@ -171,6 +170,36 @@ void main() {
       ]);
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
 
+    testWidgets('follows the zoom of the board', (tester) async {
+      await pumpBoard(
+        tester,
+        boardParams: GameBoardParams.interactive(
+          position: Variant.chushogi.initialPosition,
+          playerSide: PlayerSide.sente,
+          onMove: (_, {viaDragAndDrop}) {},
+        ),
+      );
+      final before = lastSentRects(tester);
+      final board = tester.getRect(find.byType(Shogiboard));
+
+      final corner = board.bottomLeft - const Offset(-60, 60);
+      final a = await tester.startGesture(corner - const Offset(20, 0), pointer: 11);
+      final b = await tester.startGesture(corner + const Offset(20, 0), pointer: 12);
+      await b.moveBy(const Offset(40, 0));
+      await a.up();
+      await b.up();
+      await tester.pumpAndSettle();
+
+      final rects = lastSentRects(tester);
+      expect(rects, isNot(before));
+      expect(rects, isNotEmpty);
+      for (final rect in rects) {
+        expect(board.inflate(1).contains(rect.topLeft), isTrue);
+        expect(board.inflate(1).contains(rect.bottomRight), isTrue);
+        expect(rect.left < board.left + 1 || rect.right > board.right - 1, isTrue);
+      }
+    }, variant: const TargetPlatformVariant({TargetPlatform.android}));
+
     testWidgets('excludes the hand of the player when it has pieces', (tester) async {
       await pumpBoard(
         tester,
@@ -204,7 +233,8 @@ void main() {
       await pumpBoard(tester, boardParams: _interactiveParams, isImmersiveMode: true);
 
       final boardRect = tester.getRect(find.byType(Shogiboard));
-      final squareSize = boardRect.width / 9;
+      final geometry = tester.widget<Shogiboard>(find.byType(Shogiboard)).geometry;
+      final squareSize = geometry.squareWidth + geometry.borderWidth;
       expectRects(lastSentRects(tester), [
         Rect.fromLTRB(
           boardRect.left,

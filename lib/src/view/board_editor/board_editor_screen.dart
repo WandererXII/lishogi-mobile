@@ -103,7 +103,7 @@ class const _BoardEditor({
                 sfen: editorState.sfen,
                 side: side,
                 orientation: orientation,
-                squareWidth: layout.handSquareWidth,
+                squareWidth: layout.squareWidth,
                 axis: layout.handAxis,
                 pieceAssets: settings.pieceAssets,
               ),

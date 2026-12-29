@@ -43,6 +43,10 @@ const _kLandscapeGaugeMargin = 4.0;
 /// The smallest width of the tabs next to the board, on landscape screens.
 const _kMinSideWidth = 282.0;
 
+/// The part of the width that the board and its hands can always take on landscape screens, so that
+/// the pieces are big enough to be touched on foldable phones.
+const _kMinBoardWidthFactor = 0.64;
+
 enum AnalysisTab(final IconData icon) {
   tags(Icons.sell_outlined),
   moves(Icons.account_tree_outlined),
@@ -171,7 +175,7 @@ class const AnalysisLayout({
               rule: rule,
               maxWidth:
                   math.max(
-                    constraints.maxWidth / kGoldenRatio,
+                    constraints.maxWidth * _kMinBoardWidthFactor,
                     constraints.maxWidth - _kMinSideWidth,
                   ) -
                   gaugeWidth,
@@ -281,7 +285,7 @@ class const AnalysisLayout({
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, boardConstraints) {
-                    // The pieces in hand shrink first, then the board, to leave room to the tabs.
+                    // The board and its hands shrink to leave room to the tabs.
                     final minTabViewHeight =
                         math.max(
                           _kMinTabViewHeight,

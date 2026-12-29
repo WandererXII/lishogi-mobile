@@ -179,6 +179,7 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
   void initState() {
     super.initState();
     widget.controller.addListener(_scheduleUpdate);
+    widget.controller.zoom.addListener(_scheduleUpdate);
     _isGesturesExclusionSupported().then((supported) {
       if (supported && mounted) {
         _isSupported = true;
@@ -203,7 +204,9 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
     super.didUpdateWidget(oldWidget);
     if (oldWidget.controller != widget.controller) {
       oldWidget.controller.removeListener(_scheduleUpdate);
+      oldWidget.controller.zoom.removeListener(_scheduleUpdate);
       widget.controller.addListener(_scheduleUpdate);
+      widget.controller.zoom.addListener(_scheduleUpdate);
     }
     _scheduleUpdate();
   }
@@ -211,6 +214,7 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
   @override
   void dispose() {
     widget.controller.removeListener(_scheduleUpdate);
+    widget.controller.zoom.removeListener(_scheduleUpdate);
     _boardsExcludedRects.remove(this);
     super.dispose();
   }
@@ -275,14 +279,15 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
     ]);
   }
 
-  /// The left and right columns of the board, from slightly above it.
+  /// The left and right columns of the board with its border, from slightly above it.
   List<Rect> _edgeColumnRects(BoardLayout layout) {
     const verticalThreshold = 10.0;
-    final BoardLayout(:boardRect, :squareWidth) = layout;
+    final BoardLayout(:boardRect, :squareWidth, :hasBorder) = layout;
     final top = boardRect.top - verticalThreshold;
+    final width = squareWidth + (hasBorder ? layout.geometry(.sente).borderWidth : 0.0);
     return [
-      Rect.fromLTRB(boardRect.left, top, boardRect.left + squareWidth, boardRect.bottom),
-      Rect.fromLTRB(boardRect.right - squareWidth, top, boardRect.right, boardRect.bottom),
+      Rect.fromLTRB(boardRect.left, top, boardRect.left + width, boardRect.bottom),
+      Rect.fromLTRB(boardRect.right - width, top, boardRect.right, boardRect.bottom),
     ];
   }
 
@@ -293,19 +298,30 @@ class _AndroidBoardGesturesExclusionState() extends State<AndroidBoardGesturesEx
     PlayerSide.gote => side == Side.gote,
   };
 
-  /// The squares of the left and right columns of the board that hold a piece the user can drag.
+  /// The squares at the left and right edges of the board that hold a piece the user can drag: those
+  /// of the first and last columns, or of the visible ones if the board is zoomed.
   List<Rect> _draggableEdgeSquareRects(BoardLayout layout) {
     final geometry = layout.geometry(widget.orientation);
-    final origin =
-        layout.boardRect.topLeft +
-        (layout.hasBorder ? Offset(geometry.borderWidth, geometry.borderWidth) : Offset.zero);
+    final grid = layout.hasBorder
+        ? Offset(geometry.borderWidth, geometry.borderWidth)
+        : Offset.zero;
+    final boardRect = layout.boardRect;
+    final zoom = widget.controller.zoom.value;
+    // The rects extend to the sides of the screen from half a square.
+    final edge = layout.squareWidth / 2;
 
     return [
       for (final MapEntry(key: square, value: piece) in widget.controller.pieces.entries)
         if (_isDraggable(piece.side))
-          if (geometry.columnOf(square) case final column
-              when column == 0 || column == geometry.files - 1)
-            geometry.squareRect(square).shift(origin),
+          if (geometry.squareRect(square).shift(grid) case final rect)
+            if (Rect.fromPoints(
+                  zoom.boardToView(rect.topLeft, boardRect.size),
+                  zoom.boardToView(rect.bottomRight, boardRect.size),
+                ).intersect(Offset.zero & boardRect.size)
+                case final visible
+                when !visible.isEmpty &&
+                    (visible.left < edge || visible.right > boardRect.width - edge))
+              visible.shift(boardRect.topLeft),
     ];
   }
 
