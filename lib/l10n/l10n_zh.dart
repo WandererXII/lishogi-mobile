@@ -260,22 +260,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => '获取着法反馈';
 
   @override
-  String mobileGoodDay(String param) {
-    return '日安，$param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => '日安';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return '晚上好，$param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => '晚上好';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => '好着，但有更好的着法';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => '您的账户已被托管，无法被关闭。';
 
   @override
-  String get mobileMoveOnRelease => '松开时走棋';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => '通过点击移动棋子时，抬起手指即完成走棋，您可以滑动以更改目标棋格。';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => '您需要登录才能浏览此页面';
-
-  @override
-  String get mobileNbOfflinePuzzles => '离线谜题';
 
   @override
   String get mobileNewDirectMessage => '新的私信';
@@ -437,9 +412,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => '赞';
-
-  @override
-  String get mobileQuickPairing => '快速匹配';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return '此版本不支持 $param 变体';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => '查看对局';
 
   @override
   String get mobileViewLicenses => '查看许可';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => '等待对手加入...';
 
   @override
   String get mobileWereSorryToSeeYouGo => '我们很遗憾看到您的离开。';
@@ -7633,22 +7594,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileGameAsGIF => '保存棋局為 GIF';
 
   @override
-  String mobileGoodDay(String param) {
-    return '你好，$param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => '你好';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return '晚安，$param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => '晚安';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => '好著，但有更好的選擇';
 
   @override
@@ -7673,13 +7618,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileManagedAccountCannotBeClosed => '您的帳號已被管理並且無法關閉。';
 
   @override
-  String get mobileMoveOnRelease => '在手指鬆開時移動該棋子';
-
-  @override
   String get mobileMustBeLoggedIn => '您必須登入才能查看此頁面。';
-
-  @override
-  String get mobileNbOfflinePuzzles => '離線謎題';
 
   @override
   String get mobileNewGame => '開始新局';
@@ -7754,9 +7693,6 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get mobilePuzzleUpVote => '投票為好謎題！';
-
-  @override
-  String get mobileQuickPairing => '快速配對';
 
   @override
   String get mobileRecentGames => '最近的棋局';
@@ -7906,15 +7842,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get mobileTournamentJumpToMyPage => '跳轉至我的頁面';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return '此版本不支援變體 $param。';
-  }
-
-  @override
   String get mobileViewGame => '查看對局';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => '正在等待對手加入...';
 
   @override
   String get mobileWereSorryToSeeYouGo => '看到您要離開，我們十分難過。';

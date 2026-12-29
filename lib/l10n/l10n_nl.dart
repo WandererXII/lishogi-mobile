@@ -260,22 +260,6 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Krijg feedback op je zetten';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Goedendag, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Goedendag';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Goedenavond, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Goedenavond';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Goede zet, maar er is een betere';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Je account wordt beheerd, en kan niet verwijderd worden.';
 
   @override
-  String get mobileMoveOnRelease => 'Zetten bij loslaten';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Bij tikken om te zetten, wordt de zet gedaan als je vinger loslaat, zodat je van bestemmingsvakje kan wisselen.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Je moet ingelogd zijn om deze pagina te bekijken.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline puzzels';
 
   @override
   String get mobileNewDirectMessage => 'Nieuw privébericht';
@@ -437,9 +412,6 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Puzzel leuk vinden';
-
-  @override
-  String get mobileQuickPairing => 'Snel koppelen';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Variant $param wordt niet ondersteund in deze versie.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Partij bekijken';
 
   @override
   String get mobileViewLicenses => 'Licenties';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Wachten op een tegenstander...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We vinden het jammer dat je weggaat.';

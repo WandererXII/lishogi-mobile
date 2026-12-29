@@ -260,22 +260,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Dapatkan masukan untuk langkah Anda';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Hai, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Hai';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Selamat malam, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Selamat malam';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Langkah bagus, tapi masih ada yang lebih baik';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Akun Anda dikelola, dan tidak dapat ditutup.';
 
   @override
-  String get mobileMoveOnRelease => 'Langkah saat dilepas';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Saat menggerakkan buah dengan mengetuk, langkah dijalankan ketika Anda mengangkat jari, sehingga Anda bisa menggeser jari untuk mengubah petak tujuan.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Anda harus masuk untuk melihat halaman ini.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Teka-teki Offline';
 
   @override
   String get mobileNewDirectMessage => 'New direct message';
@@ -437,9 +412,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Great puzzle!';
-
-  @override
-  String get mobileQuickPairing => 'Pencarian cepat';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Versi ini tidak mendukung varian $param.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Lihat Permainan';
 
   @override
   String get mobileViewLicenses => 'Lihat lisensi';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Menunggu lawan bergabung...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

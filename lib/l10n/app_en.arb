@@ -89,24 +89,6 @@
   "mobileGameAsGIF": "Game as GIF",
   "mobileGameInformation": "Game information",
   "mobileGetFeedbackOnMoves": "Get feedback on your moves",
-  "mobileGoodDay": "Good day, {param}",
-  "@mobileGoodDay": {
-    "placeholders": {
-      "param": {
-        "type": "String"
-      }
-    }
-  },
-  "mobileGoodDayWithoutName": "Good day",
-  "mobileGoodEvening": "Good evening, {param}",
-  "@mobileGoodEvening": {
-    "placeholders": {
-      "param": {
-        "type": "String"
-      }
-    }
-  },
-  "mobileGoodEveningWithoutName": "Good evening",
   "mobileGoodMoveButThereIsBetter": "Good move, but there's better",
   "mobileGoOnlineForPuzzles": "No more puzzles. Go online to get more.",
   "mobileHello": "Hello",
@@ -120,11 +102,8 @@
   "mobileLoadPosition": "Load position",
   "mobileLocalDatabaseSize": "Local database size",
   "mobileManagedAccountCannotBeClosed": "Your account is managed, and cannot be closed.",
-  "mobileMoveOnRelease": "Move on release",
-  "mobileMoveOnReleaseSubtitle": "When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.",
   "mobileMovesCopied": "Moves copied.",
   "mobileMustBeLoggedIn": "You must be logged in to view this page.",
-  "mobileNbOfflinePuzzles": "Offline puzzles",
   "mobileNewDirectMessage": "New direct message",
   "mobileNewGame": "New game",
   "mobileNextChapter": "Next chapter",
@@ -174,7 +153,6 @@
   "mobilePuzzleNoPuzzlesToShow": "Nothing to show, go play some puzzles first!",
   "mobilePuzzlesTab": "Puzzles",
   "mobilePuzzleUpVote": "Great puzzle!",
-  "mobileQuickPairing": "Quick pairing",
   "mobileReact": "React",
   "mobileRecentGames": "Recent games",
   "mobileRecentSearches": "Recent searches",
@@ -260,18 +238,8 @@
   "mobileTournamentJumpToMyPage": "Jump to my page",
   "mobileUnlike": "Stop liking",
   "mobileUnsavedChanges": "Your changes will be lost.",
-  "mobileUnsupportedVariant": "Variant {param} is not supported in this version.",
-  "@mobileUnsupportedVariant": {
-    "placeholders": {
-      "param": {
-        "type": "String"
-      }
-    }
-  },
-  "mobileVariantNotSupported": "This variant is not supported yet.",
   "mobileViewGame": "View Game",
   "mobileViewLicenses": "View licences",
-  "mobileWaitingForOpponentToJoin": "Waiting for opponent to join...",
   "mobileWereSorryToSeeYouGo": "We're sorry to see you go.",
   "mobileWouldYouLikeToXInstead": "Would you like to {param} instead?",
   "@mobileWouldYouLikeToXInstead": {

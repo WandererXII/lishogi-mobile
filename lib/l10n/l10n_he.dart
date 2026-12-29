@@ -260,22 +260,6 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Get feedback on your moves';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'יום טוב, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'יום טוב';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'ערב טוב, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'ערב טוב';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Good move, but there\'s better';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'חשבונך מנוהל, ולכן לא ניתן לסגור אותו.';
 
   @override
-  String get mobileMoveOnRelease => 'Move on release';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'יש להתחבר כדי לצפות בדף זה.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline puzzles';
 
   @override
   String get mobileNewDirectMessage => 'New direct message';
@@ -437,9 +412,6 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'הצבעה בעד החידה';
-
-  @override
-  String get mobileQuickPairing => 'הצטרפות מהירה';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return '$param לא נתמך בגרסה זו.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'View Game';
 
   @override
   String get mobileViewLicenses => 'View licences';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'ממתין שיריב יצטרף...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

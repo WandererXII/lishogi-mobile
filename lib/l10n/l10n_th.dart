@@ -260,22 +260,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'ขอคำแนะนำสำหรับตาเดินของคุณ';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'สบายดีไหม $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'สวัสดี';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'สวัสดีตอนเย็น $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'สวัสดีตอนเย็น';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'เดินได้ดีอยู่ แต่มีตาเดินที่ดีกว่านั้น';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'บัญชีของคุณถูกควบคุมและไม่สามารถปิดได้';
 
   @override
-  String get mobileMoveOnRelease => 'ใช้นิ้วลากหมาก';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'เมื่อย้ายตัวหมากด้วยการแตะ การเดินหมากจะเกิดขึ้นเมื่อคุณยกนิ้วขึ้น ซึ่งช่วยให้คุณสามารถเลื่อนนิ้วเพื่อเปลี่ยนช่องปลายทางได้';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'คุณต้องเข้าสู่ระบบเพื่อเข้าถึงหน้านี้';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline puzzles';
 
   @override
   String get mobileNewDirectMessage => 'ข้อความโดยตรงใหม่';
@@ -437,9 +412,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'อัพโหวตปริศนา';
-
-  @override
-  String get mobileQuickPairing => 'จับคู่ด่วน';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'ตัวแปรกติกา $param ไม่รองรับในเวอร์ชั่นนี้';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'ดูเกม';
 
   @override
   String get mobileViewLicenses => 'ดูใบอนุญาต';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'กำลังรอผู้เล่นให้เข้าร่วม...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'เราเสียใจที่เห็นคุณจากไป';

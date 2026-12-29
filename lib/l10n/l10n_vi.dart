@@ -260,22 +260,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Nhận góp ý về các nước cờ của bạn';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Ngày mới tốt lành, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Ngày mới tốt lành';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Chào buổi tối, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Chào buổi tối';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Nước đi tốt, nhưng có nước đi tốt hơn nữa';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Tài khoản của bạn đang bị quản lý, hiện không thể đóng.';
 
   @override
-  String get mobileMoveOnRelease => 'Di chuyển khi thả tay';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Khi di chuyển một quân cờ bằng cách chạm, thao tác di chuyển được thực hiện khi bạn nhấc ngón tay lên, cho phép bạn trượt ngón tay để thay đổi ô đích.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Bạn phải đăng nhập để xem trang này.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Câu đố ngoại tuyến';
 
   @override
   String get mobileNewDirectMessage => 'Tin nhắn trực tiếp mới';
@@ -437,9 +412,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Thích câu đố';
-
-  @override
-  String get mobileQuickPairing => 'Xếp cặp nhanh';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Biến thể $param không được hỗ trợ trong phiên bản này.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Xem Trận Gốc';
 
   @override
   String get mobileViewLicenses => 'Xem giấy phép';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Đang chờ đối thủ tham gia...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Chúng tôi rất tiếc khi thấy bạn rời đi.';

@@ -260,22 +260,6 @@ class AppLocalizationsDa extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Få feedback på dine træk';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Goddag, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Goddag';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Godaften, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Godaften';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Godt træk, men der findes et bedre';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Din konto er under administration og kan ikke lukkes.';
 
   @override
-  String get mobileMoveOnRelease => 'Flyt ved frigivelse';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Når du flytter en brik ved at trykke på skærmen, udføres trækket, når du løfter fingeren, så du kan skubbe brikken for at ændre målfeltet.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Du skal være logget ind for at se denne side.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline opgaver';
 
   @override
   String get mobileNewDirectMessage => 'Ny direkte besked';
@@ -437,9 +412,6 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Stem opgave op';
-
-  @override
-  String get mobileQuickPairing => 'Hurtig parring';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsDa extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Variant $param er ikke understøttet i denne version.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Vis parti';
 
   @override
   String get mobileViewLicenses => 'Se licenser';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Venter på at modstander slutter sig til...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Vi er kede af, at du forlader os.';

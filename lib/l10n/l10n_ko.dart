@@ -260,22 +260,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => '수에 피드백 받기';
 
   @override
-  String mobileGoodDay(String param) {
-    return '좋은 날이에요, $param님';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => '좋은 날이에요';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return '좋은 밤이에요, $param님';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => '좋은 밤이에요';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => '좋은 수지만, 더 좋은 수가 있습니다';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => '당신의 계정은 관리되고 있으며, 폐쇄될 수 없습니다.';
 
   @override
-  String get mobileMoveOnRelease => '손가락을 뗄 때 수 두기';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => '수를 탭해서 둘 때, 손가락을 움직여서 도착 지점을 바꿀 수 있도록 손가락을 뗄 때 수를 둡니다.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => '이 페이지를 보려면 로그인해야 합니다.';
-
-  @override
-  String get mobileNbOfflinePuzzles => '오프라인 퍼즐';
 
   @override
   String get mobileNewDirectMessage => '새 다이렉트 메시지';
@@ -437,9 +412,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => '퍼즐 추천';
-
-  @override
-  String get mobileQuickPairing => '빠른 상대 찾기';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return '$param 변형 게임은 이 버전에서 지원되지 않습니다.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => '경기 보기';
 
   @override
   String get mobileViewLicenses => '라이선스 보기';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => '상대 참가를 기다리는 중...';
 
   @override
   String get mobileWereSorryToSeeYouGo => '떠나신다니 아쉽습니다.';

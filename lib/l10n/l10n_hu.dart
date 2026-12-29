@@ -260,22 +260,6 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Get feedback on your moves';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Szép napot, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Szép napot';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Szép estét, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Szép estét';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Good move, but there\'s better';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'A felhasználói fiókod felügyelet alatt áll, ezért nem zárolható.';
 
   @override
-  String get mobileMoveOnRelease => 'Move on release';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Az oldal megtekintéséhez be kell jelentkezned.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline puzzles';
 
   @override
   String get mobileNewDirectMessage => 'New direct message';
@@ -437,9 +412,6 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Tetszett';
-
-  @override
-  String get mobileQuickPairing => 'Gyors játszma';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'A $param variáns nem támogatott ebben a verzióban.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Játék megtekintése';
 
   @override
   String get mobileViewLicenses => 'View licences';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Várakozás az ellenfél csatlakozására...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

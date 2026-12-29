@@ -260,22 +260,6 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Kumuha ng feedback sa iyong mga galaw';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Magandang araw, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Magandang araw';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Magandang gabi, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Magandang gabi';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Magandang galaw, pero may mas mahusay pa';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Ang iyong akawnt ay pinamamahalaan, at hindi maaaring masarado.';
 
   @override
-  String get mobileMoveOnRelease => 'Gumalaw kapag binitiwan';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Kapag ginagalaw ng piyesa sa pamamagitan ng pag-tap, maaari mong i-slide ang iyong daliri upang baguhin ang parisukat na pupuntahan nito, at isasagawa lamang ang galaw kapag inalis mo na ang iyong daliri.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Kailangan mong naka-log upang matingan ang pahinang ito.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Mga offline puzzle';
 
   @override
   String get mobileNewDirectMessage => 'New direct message';
@@ -437,9 +412,6 @@ class AppLocalizationsTl extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'I-up vote ang palaisipan';
-
-  @override
-  String get mobileQuickPairing => 'Mabilis na pagpares';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsTl extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Hindi suportado ang variant $param sa bersyong ito.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Tingnan ang Laro';
 
   @override
   String get mobileViewLicenses => 'Tingnan ang mga lisensya';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Naghihintay na sumali ang kalaban...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

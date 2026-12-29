@@ -260,22 +260,6 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Saa palautetta siirroistasi';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Päivää, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Hyvää päivää';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Iltaa, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Hyvää iltaa';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Hyvä siirto, mutta parempikin olisi';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Käyttäjätunnuksesi on hallinnassa, eikä sitä voi sulkea.';
 
   @override
-  String get mobileMoveOnRelease => 'Siirrä pudottamalla';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Kun siirrät napauttamalla, kohderuutu määräytyy irrotushetken perusteella, mikä mahdollistaa kohderuudun vaihtamisen sormea liu\'uttamalla.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Sinun täytyy olla kirjautuneena nähdäksesi tämän sivun.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline-tehtävät';
 
   @override
   String get mobileNewDirectMessage => 'Uusi suora viesti';
@@ -437,9 +412,6 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Arvioi tehtävä hyväksi';
-
-  @override
-  String get mobileQuickPairing => 'Nopeasti peliin';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Variantti $param ei ole tuettu tässä versiossa.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Näytä peli';
 
   @override
   String get mobileViewLicenses => 'Näytä lisenssit';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Odotetaan vastustajan löytymistä...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Sääli että lähdet.';

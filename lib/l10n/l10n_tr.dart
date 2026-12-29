@@ -260,22 +260,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Hamleleriniz hakkında geri bildirim alın';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'İyi günler, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'İyi günler';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'İyi akşamlar, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'İyi akşamlar';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'İyi hamle ama daha iyisi var';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Hesabınız başkası tarafından yönetiliyor, kapatılamaz.';
 
   @override
-  String get mobileMoveOnRelease => 'Bırakınca hamle yap';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Bir taşı dokunarak hareket ettirirken, parmağınızı kaldırdığınızda hamle gerçekleştirilir; böylece parmağınızı kaydırarak hedef kareyi değiştirebilirsiniz.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Bu sayfayı görüntülemek için giriş yapmalısınız.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Çevrimdışı bulmacalar';
 
   @override
   String get mobileNewDirectMessage => 'Yeni özel mesaj';
@@ -437,9 +412,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Harika bulmaca!';
-
-  @override
-  String get mobileQuickPairing => 'Hızlı eşleşme';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return '$param varyantı bu versiyonda desteklenmiyor.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Oyunu Gör';
 
   @override
   String get mobileViewLicenses => 'Lisansları görüntüle';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Rakip bekleniyor...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Aramızdan ayrıldığınız için üzgünüz.';

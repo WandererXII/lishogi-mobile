@@ -260,22 +260,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Λάβετε σχόλια για τις κινήσεις σας';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Καλημέρα, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Καλημέρα';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Καλησπέρα, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Καλησπέρα';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Καλή κίνηση, αλλά υπάρχει καλύτερη';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Ο λογαριασμός σας βρίσκεται υπό διαχείριση και δεν μπορεί να κλείσει.';
 
   @override
-  String get mobileMoveOnRelease => 'Κίνηση στο άφημα του ποντίκι';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Όταν μετακινείτε ένα κομμάτι πατώντας, η κίνηση γίνεται όταν σηκώνετε το δάχτυλό σας, επιτρέποντάς σας να σύρετε για να αλλάξετε το τετράγωνο προορισμού.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Πρέπει να συνδεθείτε για να δείτε αυτή τη σελίδα.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Γρίφοι εκτός σύνδεσης';
 
   @override
   String get mobileNewDirectMessage => 'Νέο μήνυμα';
@@ -437,9 +412,6 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Μου άρεσε το τακτικό';
-
-  @override
-  String get mobileQuickPairing => 'Γρήγορη αντιστοίχιση';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Η παραλλαγή $param δεν υποστηρίζεται σε αυτήν την έκδοση.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Προβολή παρτίδας';
 
   @override
   String get mobileViewLicenses => 'Προβολή αδειών';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Αναμονή για αντίπαλο...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Λυπούμαστε που φεύγετε.';

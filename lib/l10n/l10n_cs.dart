@@ -260,22 +260,6 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Dostávat hodnocení tahů';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Dobrý den, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Dobrý den';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Dobrý večer, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Dobrý večer';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Dobrý tah, ale je i lepší';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Váš účet je spravován a nemůže být zrušen.';
 
   @override
-  String get mobileMoveOnRelease => 'Táhnout po zvednutí prstu';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Při tahu klepnutím se tah provede až po zvednutí prstu, takže můžete posunutím změnit cílové pole.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Pro zobrazení této stránky musíte být přihlášeni.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline úlohy';
 
   @override
   String get mobileNewDirectMessage => 'Nová zpráva';
@@ -437,9 +412,6 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Dobrá úloha';
-
-  @override
-  String get mobileQuickPairing => 'Rychlá hra';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Varianta $param není v této verzi aplikace podporována.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Zobrazit hru';
 
   @override
   String get mobileViewLicenses => 'Zobrazit licence';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Čeká se na připojení protihráče...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

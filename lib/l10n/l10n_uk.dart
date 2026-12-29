@@ -260,22 +260,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Отримуйте відгуки про свої ходи';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Добрий день, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Добрий день';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Добрий вечір, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Добрий вечір';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Хороший хід, але є кращий';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Вашим обліковим записом керує інший користувач, тож його не можна видалити.';
 
   @override
-  String get mobileMoveOnRelease => 'Хід після відпускання';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Якщо ви переміщуєте фігуру дотиком, хід робиться тоді, коли ви підіймати палець. Це дозволяє ковзати пальцем, щоб змінити кінцеве поле.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Ви повинні ввійти, аби переглянути цю сторінку.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Офлайн задачі';
 
   @override
   String get mobileNewDirectMessage => 'Нові особисті повідомлення';
@@ -437,9 +412,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Вподобати задачу';
-
-  @override
-  String get mobileQuickPairing => 'Швидкий старт';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Варіант $param не підтримується у цій версії.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Переглянути гру';
 
   @override
   String get mobileViewLicenses => 'Переглянути ліцензії';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Очікування на суперника...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Нам шкода, що ви йдете.';

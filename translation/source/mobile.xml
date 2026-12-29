@@ -84,10 +84,6 @@ Playing rated games will increase stability.</string>
   <string name="gameAsGIF" comment="Menu of a game: share it as an animated picture.">Game as GIF</string>
   <string name="gameInformation" comment="Tab of the analysis with the players, the date and the result.">Game information</string>
   <string name="getFeedbackOnMoves" comment="Subtitle of the practice mode switch when playing against the offline computer.">Get feedback on your moves</string>
-  <string name="goodDay" comment="A greeting that is shown on the app's home page, e.g. 'Good day, GM Magnus' (%s is substituted with the user's name). This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good day, %s</string>
-  <string name="goodDayWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'sun' icon and is displayed only between 06:00 and 18:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good day</string>
-  <string name="goodEvening" comment="A greeting that is shown on the app's home page, e.g. 'Good evening, GM Magnus' (%s is substituted with the user's name). This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good evening, %s</string>
-  <string name="goodEveningWithoutName" comment="A greeting that is shown on the app's home page, when the user is not logged in. This is associated with a 'moon' icon and is displayed only between 18:00 and 06:00 local time. If the language you're translating into does not have this time based concept, just use a generic formula (like 'Hello' in english).">Good evening</string>
   <string name="goodMoveButThereIsBetter" comment="Verdict shown in the offline computer game when the player's move is good but not the best move available.">Good move, but there's better</string>
   <string name="goOnlineForPuzzles" comment="Shown when no puzzle is stored on the device and there is no connection.">No more puzzles. Go online to get more.</string>
   <string name="hello" comment="Label of the home screen 'Hello' widget in the home customization editor.">Hello</string>
@@ -101,15 +97,12 @@ Playing rated games will increase stability.</string>
   <string name="loadPosition" comment="Button of the board editor.">Load position</string>
   <string name="localDatabaseSize" comment="Settings screen entry showing the size of the local database.">Local database size</string>
   <string name="managedAccountCannotBeClosed" comment="Error of the form that closes the account.">Your account is managed, and cannot be closed.</string>
-  <string name="moveOnRelease" comment="Board settings switch: make the move when the finger is lifted instead of on tap.">Move on release</string>
-  <string name="moveOnReleaseSubtitle" comment="Explanation of the 'Move on release' board setting.">When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.</string>
   <string name="movesCopied" comment="Shown after a line was copied.">Moves copied.</string>
   <string name="mustBeLoggedIn" comment="This is shown when the user tries to access a feature that requires login.">You must be logged in to view this page.</string>
   <plurals name="nbFriendsOnline" comment="Title of the list of the friends who are online.">
     <item quantity="one">%s friend online</item>
     <item quantity="other">%s friends online</item>
   </plurals>
-  <string name="nbOfflinePuzzles" comment="Label for the puzzle setting that controls how many puzzles are downloaded and kept available for offline play.">Offline puzzles</string>
   <string name="newDirectMessage" comment="Name of a category of notifications in the system settings.">New direct message</string>
   <string name="newGame" comment="New game button in OTB and play against offline computer features">New game</string>
   <string name="nextChapter" comment="Button of a study.">Next chapter</string>
@@ -151,7 +144,6 @@ Playing rated games will increase stability.</string>
   <string name="puzzleNoPuzzlesToShow" comment="Shown instead of an empty dashboard or history.">Nothing to show, go play some puzzles first!</string>
   <string name="puzzlesTab" comment="The tab in bottom navigation bar. Must be very short (10 characters max) to avoid ugly text shifting issues." maxLength="10">Puzzles</string>
   <string name="puzzleUpVote" comment="Label of the button that votes for a puzzle.">Great puzzle!</string>
-  <string name="quickPairing" comment="Home screen: the most common time controls, to find an opponent in one tap.">Quick pairing</string>
   <string name="react" comment="Verb: tooltip of the button that adds an emoji reaction to a forum post.">React</string>
   <string name="recentGames" comment="Title of the list of the last games of the user.">Recent games</string>
   <string name="recentSearches" comment="Title of the recent searches section in the search screen.">Recent searches</string>
@@ -271,11 +263,8 @@ Playing rated games will increase stability.</string>
   <string name="tournamentJumpToMyPage" comment="Accessibility description of a button that jumps to user's position in tournament standings">Jump to my page</string>
   <string name="unlike" comment="Menu action: the user no longer likes a study.">Stop liking</string>
   <string name="unsavedChanges" comment="Shown in the dialog when leaving a form without saving.">Your changes will be lost.</string>
-  <string name="unsupportedVariant" comment="Shown when trying to access/play a variant not yet supported in the app.">Variant %s is not supported in this version.</string>
-  <string name="variantNotSupported" comment="Shown when opening a game of a variant that the app cannot show.">This variant is not supported yet.</string>
   <string name="viewGame" comment="Button text in puzzle settings to view the originating game.">View Game</string>
   <string name="viewLicenses" comment="Account menu entry that opens the open source licenses page.">View licences</string>
-  <string name="waitingForOpponentToJoin" comment="This is after the user has created a game and is waiting for an opponent to join.">Waiting for opponent to join...</string>
   <string name="wereSorryToSeeYouGo" comment="Text of the forms that close or delete the account.">We're sorry to see you go.</string>
   <string name="wouldYouLikeToXInstead" comment="Form that deletes the account. %s is the link: close your account.">Would you like to %s instead?</string>
   <string name="youCannotChallengeYourself" comment="Error snackbar when trying to challenge yourself from the board editor.">You cannot challenge yourself</string>

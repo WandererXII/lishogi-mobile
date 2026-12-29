@@ -260,22 +260,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Feedback zu deinen Zügen erhalten';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Guten Tag, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Guten Tag';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Guten Abend, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Guten Abend';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Guter Zug, aber es gibt einen besseren';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Dein Konto wird verwaltet und kann nicht geschlossen werden.';
 
   @override
-  String get mobileMoveOnRelease => 'Zug bei Loslassen';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Beim Ziehen einer Figur durch Loslassen der Figur wird der Zug ausgeführt, wenn du den Finger hebst, während du durch Ziehen das Zielfeld ändern kannst.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Du musst eingeloggt sein, um diese Seite anzuzeigen.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Offline-Aufgaben';
 
   @override
   String get mobileNewDirectMessage => 'Neue Direktnachricht';
@@ -437,9 +412,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Die Aufgabe gut bewerten';
-
-  @override
-  String get mobileQuickPairing => 'Schnelles Spiel';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Variante $param wird in dieser Version nicht unterstützt.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Partie anzeigen';
 
   @override
   String get mobileViewLicenses => 'Lizenzen anzeigen';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Warte auf Beitritt eines Gegners...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Schade, dass du uns verlässt.';

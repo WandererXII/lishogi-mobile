@@ -260,22 +260,6 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Атрымліваць водгукі пра свае хады';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Добры дзень, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Добры дзень';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Добры вечар, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Добры вечар';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Добры ход, але ёсць лепшы';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Ваш уліковы запіс кіруецца на дадзены момант і не можа быць выдален.';
 
   @override
-  String get mobileMoveOnRelease => 'Рабіць ход пры адрыве пальца ад экрана';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Пры перамяшчэнні фігуры дотыкам ход робіцца, калі вы адрываеце палец ад экрана. Гэта дазваляе змяніць поле прызначэння, перасунуўшы палец.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Вам патрэбна ўвайсці ў уліковы запіс каб паглядзець гэтую старонку.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Задачы для рашэння без інтэрнэту';
 
   @override
   String get mobileNewDirectMessage => 'New direct message';
@@ -437,9 +412,6 @@ class AppLocalizationsBe extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Задача спадабалася';
-
-  @override
-  String get mobileQuickPairing => 'Хуткі старт';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsBe extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Варыянт $param не падтрымліваецца гэтай версіяй.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Паглядзець гульню';
 
   @override
   String get mobileViewLicenses => 'View licences';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Чакаем пакуль апанент далучыцца...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'We\'re sorry to see you go.';

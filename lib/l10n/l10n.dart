@@ -661,30 +661,6 @@ abstract class AppLocalizations {
   /// **'Get feedback on your moves'**
   String get mobileGetFeedbackOnMoves;
 
-  /// No description provided for @mobileGoodDay.
-  ///
-  /// In en, this message translates to:
-  /// **'Good day, {param}'**
-  String mobileGoodDay(String param);
-
-  /// No description provided for @mobileGoodDayWithoutName.
-  ///
-  /// In en, this message translates to:
-  /// **'Good day'**
-  String get mobileGoodDayWithoutName;
-
-  /// No description provided for @mobileGoodEvening.
-  ///
-  /// In en, this message translates to:
-  /// **'Good evening, {param}'**
-  String mobileGoodEvening(String param);
-
-  /// No description provided for @mobileGoodEveningWithoutName.
-  ///
-  /// In en, this message translates to:
-  /// **'Good evening'**
-  String get mobileGoodEveningWithoutName;
-
   /// No description provided for @mobileGoodMoveButThereIsBetter.
   ///
   /// In en, this message translates to:
@@ -763,18 +739,6 @@ abstract class AppLocalizations {
   /// **'Your account is managed, and cannot be closed.'**
   String get mobileManagedAccountCannotBeClosed;
 
-  /// No description provided for @mobileMoveOnRelease.
-  ///
-  /// In en, this message translates to:
-  /// **'Move on release'**
-  String get mobileMoveOnRelease;
-
-  /// No description provided for @mobileMoveOnReleaseSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'When moving a piece by tapping, the move is made when you lift your finger, letting you slide to change the destination square.'**
-  String get mobileMoveOnReleaseSubtitle;
-
   /// No description provided for @mobileMovesCopied.
   ///
   /// In en, this message translates to:
@@ -786,12 +750,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You must be logged in to view this page.'**
   String get mobileMustBeLoggedIn;
-
-  /// No description provided for @mobileNbOfflinePuzzles.
-  ///
-  /// In en, this message translates to:
-  /// **'Offline puzzles'**
-  String get mobileNbOfflinePuzzles;
 
   /// No description provided for @mobileNewDirectMessage.
   ///
@@ -1002,12 +960,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Great puzzle!'**
   String get mobilePuzzleUpVote;
-
-  /// No description provided for @mobileQuickPairing.
-  ///
-  /// In en, this message translates to:
-  /// **'Quick pairing'**
-  String get mobileQuickPairing;
 
   /// No description provided for @mobileReact.
   ///
@@ -1435,18 +1387,6 @@ abstract class AppLocalizations {
   /// **'Your changes will be lost.'**
   String get mobileUnsavedChanges;
 
-  /// No description provided for @mobileUnsupportedVariant.
-  ///
-  /// In en, this message translates to:
-  /// **'Variant {param} is not supported in this version.'**
-  String mobileUnsupportedVariant(String param);
-
-  /// No description provided for @mobileVariantNotSupported.
-  ///
-  /// In en, this message translates to:
-  /// **'This variant is not supported yet.'**
-  String get mobileVariantNotSupported;
-
   /// No description provided for @mobileViewGame.
   ///
   /// In en, this message translates to:
@@ -1458,12 +1398,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View licences'**
   String get mobileViewLicenses;
-
-  /// No description provided for @mobileWaitingForOpponentToJoin.
-  ///
-  /// In en, this message translates to:
-  /// **'Waiting for opponent to join...'**
-  String get mobileWaitingForOpponentToJoin;
 
   /// No description provided for @mobileWereSorryToSeeYouGo.
   ///

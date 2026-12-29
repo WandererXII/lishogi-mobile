@@ -260,22 +260,6 @@ class AppLocalizationsGl extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Obtén comentarios sobre os teus movementos';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Bos días, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Bos días';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Saúdos, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Saúdos';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Boa xogada, pero hai unha mellor';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsGl extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'A túa conta é xestionada e non pode pecharse.';
 
   @override
-  String get mobileMoveOnRelease => 'Mover ao soltar';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Cando moves unha peza premendo dúas casas, a xogada realízase só o levantares o dedo: deste xeito podes deslizalo para cambiar a casa de destino.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Debes iniciar sesión para ver esta páxina.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Crebacabezas sen conexión';
 
   @override
   String get mobileNewDirectMessage => 'Nova mensaxe directa';
@@ -437,9 +412,6 @@ class AppLocalizationsGl extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Excelente crebacabezas!';
-
-  @override
-  String get mobileQuickPairing => 'Emparellamento rápido';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsGl extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'A variante $param non é compatíbel con esta versión.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Ver a partida';
 
   @override
   String get mobileViewLicenses => 'Ver as licenzas';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'Agardando un rival...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Lamentamos que marches.';

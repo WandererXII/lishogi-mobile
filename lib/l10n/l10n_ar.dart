@@ -260,22 +260,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'احصل على تقييم لنقلاتك';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'يـوم طيـب، $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'يـوم طيـب';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'مساء الخيـر، $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'مساء الخيـر';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'نقلة جيدة، ولكن توجد نقلة أفضل';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'حسابك يتم إدارته، ولا يمكن إغلاقه.';
 
   @override
-  String get mobileMoveOnRelease => 'تنفيذ النقلة عند الإفلات';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'عند تحريك قطعة بالنقر، تُنفَّذ النقلة عند رفع إصبعك، مما يتيح لك تحريك إصبعك لتغيير مربع الوصول.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'لعرض هذه الصفحة، قم بتسجيل الدخول.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'ألغاز دون اتصال بالإنترنت';
 
   @override
   String get mobileNewDirectMessage => 'رسالة خاصة جديدة';
@@ -437,9 +412,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'أعجبني اللغز';
-
-  @override
-  String get mobileQuickPairing => 'مزاوجة سريعة';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'الخيار $param غير مدعوم في هذا الإصدار.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'عرض اللعبة';
 
   @override
   String get mobileViewLicenses => 'عرض التراخيص';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'بانتظار انضمام الخصم...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'نأسف لرحيلك.';

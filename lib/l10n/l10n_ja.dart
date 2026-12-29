@@ -260,22 +260,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => '指し手の評価を表示';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'こんにちは、$param さん';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'こんにちは';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'こんばんは、$param さん';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'こんばんは';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'いい手ですがもっといい手があります';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'あなたのアカウントは別の人が管理しており、自分では停止できません。';
 
   @override
-  String get mobileMoveOnRelease => '指を離すと手が確定';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'タップして駒を動かすときは、指を離したときに移動先が決まります。指を滑らせて移動先のマスを変更できます。';
-
-  @override
   String get mobileMovesCopied => '指し手をコピーしました。';
 
   @override
   String get mobileMustBeLoggedIn => 'このページを見るにはログインが必要です。';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'オフラインでの問題数';
 
   @override
   String get mobileNewDirectMessage => '新しいダイレクト メッセージ';
@@ -437,9 +412,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => '上げ投票';
-
-  @override
-  String get mobileQuickPairing => '自動ペアリング';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mobileUnsavedChanges => '変更は保存されません。';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return '$param はこのバージョンでは対応していません。';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'この変則将棋にはまだ対応していません。';
-
-  @override
   String get mobileViewGame => '元の対局を見る';
 
   @override
   String get mobileViewLicenses => 'ライセンスを表示';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => '対戦相手の参加を待っています…';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'とても残念です。';

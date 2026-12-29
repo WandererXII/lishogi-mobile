@@ -260,22 +260,6 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileGetFeedbackOnMoves => 'Obține feedback cu privire la mutările tale';
 
   @override
-  String mobileGoodDay(String param) {
-    return 'Salut, $param';
-  }
-
-  @override
-  String get mobileGoodDayWithoutName => 'Salut';
-
-  @override
-  String mobileGoodEvening(String param) {
-    return 'Bună seara, $param';
-  }
-
-  @override
-  String get mobileGoodEveningWithoutName => 'Bună seara';
-
-  @override
   String get mobileGoodMoveButThereIsBetter => 'Mișcare bună, dar există una si mai bună';
 
   @override
@@ -315,19 +299,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileManagedAccountCannotBeClosed => 'Contul tău este gestionat și nu poate fi închis.';
 
   @override
-  String get mobileMoveOnRelease => 'Mută la eliberare';
-
-  @override
-  String get mobileMoveOnReleaseSubtitle => 'Când mişcaţi o piesă prin apăsare, mutarea se face atunci când ridicaţi degetul, permițând glisarea pentru a selecta pătratul de destinaţie.';
-
-  @override
   String get mobileMovesCopied => 'Moves copied.';
 
   @override
   String get mobileMustBeLoggedIn => 'Trebuie să te autentifici pentru a accesa această pagină.';
-
-  @override
-  String get mobileNbOfflinePuzzles => 'Puzzle-uri offline';
 
   @override
   String get mobileNewDirectMessage => 'Mesaj direct nou';
@@ -437,9 +412,6 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get mobilePuzzleUpVote => 'Vot pozitiv';
-
-  @override
-  String get mobileQuickPairing => 'Potrivire rapidă';
 
   @override
   String get mobileReact => 'React';
@@ -659,21 +631,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get mobileUnsavedChanges => 'Your changes will be lost.';
 
   @override
-  String mobileUnsupportedVariant(String param) {
-    return 'Varianta $param nu este suportată în această versiune.';
-  }
-
-  @override
-  String get mobileVariantNotSupported => 'This variant is not supported yet.';
-
-  @override
   String get mobileViewGame => 'Vezi joc';
 
   @override
   String get mobileViewLicenses => 'Vezi licenţele';
-
-  @override
-  String get mobileWaitingForOpponentToJoin => 'În așteptarea unui jucător...';
 
   @override
   String get mobileWereSorryToSeeYouGo => 'Ne pare rău să vă vedem plecând.';
