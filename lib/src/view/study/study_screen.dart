@@ -4,7 +4,6 @@ import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/constants.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
-import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/eval.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
@@ -12,16 +11,12 @@ import 'package:lichess_mobile/src/model/engine/position_evaluator.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
 import 'package:lichess_mobile/src/model/study/study_controller.dart';
 import 'package:lichess_mobile/src/model/study/study_preferences.dart';
-import 'package:lichess_mobile/src/model/study/study_repository.dart';
-import 'package:lichess_mobile/src/network/http.dart';
-import 'package:lichess_mobile/src/service/game_share_service.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
-import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_board.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_player_widget.dart';
-import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
+import 'package:lichess_mobile/src/view/analysis/board_size.dart';
 import 'package:lichess_mobile/src/view/analysis/server_analysis.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/engine/engine_lines.dart';
@@ -31,15 +26,13 @@ import 'package:lichess_mobile/src/view/study/study_gamebook.dart';
 import 'package:lichess_mobile/src/view/study/study_tree_view.dart';
 import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
-import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/node_shapes.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:share_plus/share_plus.dart';
 import 'package:shogiground/shogiground.dart';
 
 final _logger = Logger('StudyScreen');
@@ -67,7 +60,6 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
     if (asyncState case AsyncError(:final error, :final stackTrace)) {
       _logger.severe('Cannot load study:', error, stackTrace);
     }
-    final isLoggedIn = ref.watch(authControllerProvider.select((user) => user != null));
 
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
@@ -75,9 +67,10 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
         centerTitle: false,
         compactButtons: true,
         title: switch (asyncState) {
-          AsyncData(value: final studyState) => AppBarTitleText(
-            studyState.currentChapterTitle,
-            maxLines: 2,
+          AsyncData(value: final studyState) => VariantTitle(
+            variant: studyState.variant,
+            title: AppBarTitleText(studyState.currentChapterTitle, maxLines: 2),
+            subtitle: Text(studyState.currentChapterTitle),
           ),
           AsyncError() => null,
           _ => Shimmer(
@@ -103,30 +96,6 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
               icon: const Icon(Icons.menu_book),
               onPressed: () => showStudyChaptersSheet(context, widget.options),
             ),
-            ContextMenuIconButton(
-              semanticsLabel: 'Study menu',
-              icon: const Icon(Icons.more_horiz),
-              actions: [
-                if (isLoggedIn)
-                  ContextMenuAction(
-                    icon: studyState.study.liked ? Icons.favorite : Icons.favorite_border,
-                    label: studyState.study.liked
-                        ? context.l10n.mobileUnlike
-                        : context.l10n.studyLike,
-                    onPressed: () {
-                      ref.read(studyControllerProvider(widget.options).notifier).toggleLike();
-                    },
-                  ),
-                ContextMenuAction(
-                  icon: Theme.of(context).platform == TargetPlatform.iOS
-                      ? Icons.ios_share
-                      : Icons.share,
-                  label: context.l10n.mobileShare,
-                  onPressed: null,
-                  submenu: _shareMenuActions(studyState),
-                ),
-              ],
-            ),
           ],
         ],
       ),
@@ -139,80 +108,6 @@ class _StudyScreenState() extends ConsumerState<StudyScreen> {
         _ => const _PlaceholderBody(child: CircularProgressIndicator.adaptive()),
       },
     );
-  }
-
-  List<ContextMenuAction> _shareMenuActions(StudyState state) {
-    return [
-      ContextMenuAction(
-        label: context.l10n.studyStudyUrl,
-        onPressed: () {
-          launchShareDialog(context, ShareParams(uri: lichessUri('/study/${state.study.id}')));
-        },
-      ),
-      ContextMenuAction(
-        label: context.l10n.studyCurrentChapterUrl,
-        onPressed: () {
-          launchShareDialog(
-            context,
-            ShareParams(uri: lichessUri('/study/${state.study.id}/${state.study.chapter.id}')),
-          );
-        },
-      ),
-      if (!state.gamebookActive) ...[
-        ContextMenuAction(
-          label: 'KIF: ${context.l10n.studyMenu}',
-          onPressed: () async {
-            try {
-              final kif = await ref.read(studyRepositoryProvider).getStudyKif(state.study.id);
-              if (mounted) {
-                launchShareDialog(context, ShareParams(text: kif));
-              }
-            } catch (e) {
-              if (mounted) {
-                showSnackBar(context, 'Failed to get KIF', type: SnackBarType.error);
-              }
-            }
-          },
-        ),
-        ContextMenuAction(
-          label: context.l10n.mobileChapterMoves,
-          onPressed: () {
-            launchShareDialog(
-              context,
-              ShareParams(
-                text: ref
-                    .read(studyControllerProvider(widget.options).notifier)
-                    .makeUsiLine(state.currentPath),
-              ),
-            );
-          },
-        ),
-        ContextMenuAction(
-          label: 'GIF',
-          onPressed: () async {
-            try {
-              final gif = await ref
-                  .read(gameShareServiceProvider)
-                  .chapterGif(state.study.id, state.study.chapter.id);
-              if (mounted) {
-                launchShareDialog(
-                  context,
-                  ShareParams(
-                    files: [gif],
-                    subject: context.l10n.studyChapterX(state.study.currentChapterMeta.name),
-                  ),
-                );
-              }
-            } catch (e) {
-              debugPrint(e.toString());
-              if (mounted) {
-                showSnackBar(context, 'Failed to get GIF', type: SnackBarType.error);
-              }
-            }
-          },
-        ),
-      ],
-    ];
   }
 }
 
@@ -351,8 +246,13 @@ class const _Body({
       rule: studyState.variant.rule,
       tabController: tabController,
       pov: pov,
-      boardBuilder: (context, layout, borderRadius) =>
-          StudyAnalysisBoard(options: options, layout: layout, boardRadius: borderRadius),
+      boardBuilder: (context, layout, borderRadius) => StudyAnalysisBoard(
+        // A new chapter starts with the whole board, even if the previous one was zoomed.
+        key: ValueKey(studyState.currentChapter.id),
+        options: options,
+        layout: layout,
+        boardRadius: borderRadius,
+      ),
       smallBoard: smallBoard,
       boardHeader: pov == Side.sente ? playerWidgets.gote : playerWidgets.sente,
       boardFooter: pov == Side.sente ? playerWidgets.sente : playerWidgets.gote,
@@ -427,6 +327,7 @@ class const StudyAnalysisBoard({
   required final StudyOptions options,
   required super.layout,
   super.boardRadius,
+  super.key,
 }) extends AnalysisBoard {
   @override
   ConsumerState<StudyAnalysisBoard> createState() => _StudyAnalysisBoardState();

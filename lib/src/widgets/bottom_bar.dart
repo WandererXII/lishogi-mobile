@@ -507,6 +507,9 @@ class const _GlassBottomBarCapsule({
   }
 }
 
+/// The corners of a filled button of a [BottomBar] without liquid glass.
+const _kFilledButtonRadius = BorderRadius.all(Radius.circular(12.0));
+
 /// A bottom bar button.
 ///
 /// Typically used in a [BottomBar].
@@ -518,10 +521,10 @@ class const BottomBarButton({
   final bool highlighted = false,
   final bool showLabel = false,
   final bool showTooltip = true,
-  final bool blink = false,
 
-  /// Whether the button is the main action of the bar: on iOS, in a [BottomBar] with
-  /// [BottomBar.cupertinoGlass], its glass capsule is tinted like a [PlatformFloatingActionButton].
+  /// Whether the button is the main action of the bar, or what the user is expected to do next: it is
+  /// filled. On iOS, in a [BottomBar] with [BottomBar.cupertinoGlass], its glass capsule is tinted like
+  /// a [PlatformFloatingActionButton].
   final bool prominent = false,
 
   /// In case we want to override the tooltip message. If null, the [label] will
@@ -533,14 +536,17 @@ class const BottomBarButton({
 
   @override
   Widget build(BuildContext context) {
-    final primary = ColorScheme.of(context).primary;
+    final ColorScheme(:primary, :primaryContainer, onPrimaryContainer: onFilled) = ColorScheme.of(
+      context,
+    );
+    final isFilled = prominent && enabled && !_GlassBottomBarScope.isIn(context);
 
     final badge = Badge(
       backgroundColor: ColorScheme.of(context).secondary,
       textStyle: TextStyle(color: ColorScheme.of(context).onSecondary, fontWeight: FontWeight.bold),
       isLabelVisible: badgeLabel != null,
       label: (badgeLabel != null) ? Text(badgeLabel!) : null,
-      child: Icon(icon, color: highlighted ? primary : null),
+      child: Icon(icon, color: isFilled ? onFilled : (highlighted ? primary : null)),
     );
 
     if (_GlassBottomBarScope.isIn(context)) {
@@ -591,9 +597,8 @@ class const BottomBarButton({
                 onTap: onTap,
                 child: Opacity(
                   opacity: enabled ? 1.0 : 0.4,
-                  // A prominent slot has the color and the icon color of a prominent capsule. A
-                  // blinking slot is prominent: glass buttons don't blink.
-                  child: prominent || blink
+                  // A prominent slot has the color and the icon color of a prominent capsule.
+                  child: prominent
                       ? DecoratedBox(
                           decoration: ShapeDecoration(
                             shape: const StadiumBorder(),
@@ -609,8 +614,7 @@ class const BottomBarButton({
               )
             : _GlassBottomBarCapsule(
                 onTap: onTap,
-                // A blinking button is prominent: glass buttons don't blink.
-                prominent: prominent || blink,
+                prominent: prominent,
                 padding: iconOnly
                     ? const EdgeInsets.symmetric(
                         horizontal: (_kGlassIconButtonWidth - _kGlassIconSize) / 2,
@@ -635,7 +639,10 @@ class const BottomBarButton({
               padding: const EdgeInsets.symmetric(horizontal: 8.0),
               child: Text(
                 label,
-                style: TextStyle(fontSize: labelFontSize, color: highlighted ? primary : null),
+                style: TextStyle(
+                  fontSize: labelFontSize,
+                  color: isFilled ? onFilled : (highlighted ? primary : null),
+                ),
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
               ),
@@ -655,58 +662,20 @@ class const BottomBarButton({
         message: label,
         triggerMode: showTooltip ? TooltipTriggerMode.longPress : TooltipTriggerMode.manual,
         child: InkWell(
-          borderRadius: BorderRadius.zero,
+          borderRadius: isFilled ? _kFilledButtonRadius : BorderRadius.zero,
           onTap: onTap,
-          child: blink
-              ? _AnimatedInvertBackground(color: primary.withValues(alpha: 0.2), child: child)
+          child: isFilled
+              // An [Ink], for the ripple to show over it.
+              ? Ink(
+                  decoration: BoxDecoration(
+                    color: primaryContainer,
+                    borderRadius: _kFilledButtonRadius,
+                  ),
+                  child: child,
+                )
               : child,
         ),
       ),
-    );
-  }
-}
-
-class const _AnimatedInvertBackground({required final Widget child, required final Color color})
-    extends StatefulWidget {
-  @override
-  _InvertBackgroundState createState() => _InvertBackgroundState();
-}
-
-class _InvertBackgroundState()
-    extends State<_AnimatedInvertBackground>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  late Animation<Color?> _colorAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _controller = AnimationController(duration: const Duration(milliseconds: 2000), vsync: this);
-
-    _colorAnimation = ColorTween(begin: Colors.transparent, end: widget.color).animate(_controller)
-      ..addStatusListener((status) {
-        if (_controller.status == AnimationStatus.completed) {
-          _controller.reverse();
-        } else if (_controller.status == AnimationStatus.dismissed) {
-          _controller.forward();
-        }
-      });
-
-    _controller.forward();
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return AnimatedBuilder(
-      animation: _colorAnimation,
-      builder: (_, _) => Container(color: _colorAnimation.value, child: widget.child),
     );
   }
 }

@@ -11,6 +11,7 @@ import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/common/usi_line.dart';
 import 'package:lichess_mobile/src/model/settings/board_preferences.dart';
+import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/styles/styles.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/utils/navigation.dart';
@@ -26,10 +27,10 @@ import 'package:lichess_mobile/src/widgets/board.dart';
 import 'package:lichess_mobile/src/widgets/board_layout.dart';
 import 'package:lichess_mobile/src/widgets/board_table_layout.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
-import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/variant_setting.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shogiground/shogiground.dart';
@@ -47,14 +48,11 @@ class const BoardEditorScreen({super.key, final BoardEditorControllerParams? par
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
       appBar: PlatformAppBar(
-        title: Text(context.l10n.boardEditor),
-        actions: [
-          SemanticIconButton(
-            semanticsLabel: context.l10n.mobileSharePositionAsSfen,
-            onPressed: () => launchShareDialog(context, ShareParams(text: boardEditorState.sfen)),
-            icon: const PlatformShareIcon(),
-          ),
-        ],
+        title: VariantTitle(
+          variant: boardEditorState.variant,
+          title: Text(context.l10n.boardEditor),
+          subtitle: Text(context.l10n.boardEditor),
+        ),
       ),
       body: SafeArea(
         child: BoardTableLayout(
@@ -412,6 +410,7 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
             context: context,
             actions: [
               BottomSheetAction(
+                leading: const Icon(Icons.restart_alt),
                 makeLabel: (context) => Text(context.l10n.startPosition),
                 onPressed: () {
                   ref
@@ -420,6 +419,7 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
                 },
               ),
               BottomSheetAction(
+                leading: const Icon(Icons.paste),
                 makeLabel: (context) => Text(context.l10n.mobileLoadPosition),
                 onPressed: () => showDialog<void>(
                   context: context,
@@ -428,6 +428,7 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
                 ),
               ),
               BottomSheetAction(
+                leading: const Icon(Icons.category_outlined),
                 makeLabel: (context) => Text(context.l10n.variant),
                 onPressed: () => showVariantPicker(
                   context,
@@ -436,6 +437,7 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
                 ),
               ),
               BottomSheetAction(
+                leading: const Icon(LichessIcons.challenge),
                 makeLabel: (context) => Text(context.l10n.mobileChallengeFromPosition),
                 onPressed: () {
                   final authUser = ref.read(authControllerProvider);
@@ -476,20 +478,28 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
               ),
               if (position != null && !position.isEnd())
                 BottomSheetAction(
+                  leading: const Icon(Icons.play_circle_outline),
                   makeLabel: (context) => Text(context.l10n.continueFromHere),
                   onPressed: () =>
                       showContinueFromHereMenu(context, editorState.variant, editorState.sfen),
                 ),
               if (handRoles(editorState.variant.rule).isNotEmpty)
                 BottomSheetAction(
+                  leading: const Icon(Icons.back_hand_outlined),
                   makeLabel: (context) => Text(context.l10n.fillXHand(context.l10n.gote)),
                   onPressed: ref.read(editorController.notifier).fillGoteHand,
                 ),
               BottomSheetAction(
+                leading: const Icon(Icons.delete_outline),
                 makeLabel: (context) => Text(context.l10n.clearBoard),
                 onPressed: () {
                   ref.read(editorController.notifier).clearBoard();
                 },
+              ),
+              BottomSheetAction(
+                leading: const Icon(Icons.share_outlined),
+                makeLabel: (context) => Text(context.l10n.mobileSharePositionAsSfen),
+                onPressed: () => launchShareDialog(context, ShareParams(text: editorState.sfen)),
               ),
             ],
           ),
@@ -498,7 +508,7 @@ class const _BottomBar(final BoardEditorControllerParams? params) extends Consum
           key: const Key('flip-button'),
           label: context.l10n.flipBoard,
           onTap: ref.read(boardEditorControllerProvider(params).notifier).flipBoard,
-          icon: CupertinoIcons.arrow_2_squarepath,
+          icon: Icons.swap_vert,
         ),
         BottomBarButton(
           key: const Key('analysis-board-button'),

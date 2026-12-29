@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -135,9 +134,9 @@ void main() {
 
       expect(find.byType(BottomBar), findsOneWidget);
       expect(find.byIcon(Icons.menu), findsOneWidget);
-      expect(find.byIcon(CupertinoIcons.arrow_uturn_left), findsOneWidget);
       expect(find.byIcon(Icons.flag_outlined), findsOneWidget);
-      expect(find.byIcon(CupertinoIcons.lightbulb), findsOneWidget);
+      expect(find.byIcon(Icons.lightbulb_outline), findsOneWidget);
+      expect(find.byType(BottomBarButton), findsNWidgets(5));
 
       // Verify the info of the engine player, with the default level
       expect(find.text('Fairy SF level 3'), findsOneWidget);
@@ -178,7 +177,7 @@ void main() {
       await tester.pump(kEngineEvalEmissionThrottleDelay * 2);
 
       final hintButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.lightbulb),
+        of: find.byIcon(Icons.lightbulb_outline),
         matching: find.byType(BottomBarButton),
       );
       expect(
@@ -311,8 +310,10 @@ void main() {
       final movesBefore = tester.widgetList(find.byType(InlineMoveItem)).length;
       expect(movesBefore, greaterThanOrEqualTo(1));
 
-      // Tap takeback button
-      await tester.tap(find.byIcon(CupertinoIcons.arrow_uturn_left));
+      // Take back from the menu
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Takeback'));
       await tester.pumpAndSettle();
 
       // Move count should decrease
@@ -377,8 +378,7 @@ void main() {
       expect(find.text('Defeat'), findsNothing);
 
       expect(findByTooltip('Resign'), findsNothing);
-      expect(find.byIcon(CupertinoIcons.arrow_uturn_left), findsNothing);
-      expect(find.byIcon(CupertinoIcons.lightbulb), findsNothing);
+      expect(find.byIcon(Icons.lightbulb_outline), findsNothing);
       expect(findByTooltip('Analysis board'), findsOneWidget);
       await tester.tap(findByTooltip('Show result'));
       await tester.pumpAndSettle();
@@ -386,12 +386,6 @@ void main() {
     });
 
     testWidgets('Previous and next browse the moves without changing the game', (tester) async {
-      // Never settles before the last move: the button to go to it blinks.
-      Future<void> pumpBrowsing() async {
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 500));
-      }
-
       await initOfflineComputerGame(tester);
       final container = ProviderScope.containerOf(tester.element(find.byType(Shogiboard)));
       expect(_navigationButton(tester, 'Previous').onTap, isNull);
@@ -406,27 +400,27 @@ void main() {
       expect(_navigationButton(tester, 'Next').onTap, isNull);
 
       await tester.tap(_navigationButtonFinder('Previous'));
-      await pumpBrowsing();
+      await tester.pumpAndSettle();
       expect(boardHasPiece(tester, Square.parse('7f')!, _sentePawn), isTrue);
       expect(getBoardLastMove(tester), MoveOrDrop.parse('7g7f'));
       expect(getBoardPieces(tester), isNot(livePieces));
 
       await tester.tap(_navigationButtonFinder('Previous'));
-      await pumpBrowsing();
+      await tester.pumpAndSettle();
       expect(boardHasPiece(tester, Square.parse('7g')!, _sentePawn), isTrue);
       expect(getBoardLastMove(tester), isNull);
       expect(_navigationButton(tester, 'Previous').onTap, isNull);
 
       // A position of the past can't be played from.
       await playMove(tester, '2g', '2f');
-      await pumpBrowsing();
+      await tester.pumpAndSettle();
       expect(boardHasPiece(tester, Square.parse('2g')!, _sentePawn), isTrue);
       expect(container.read(offlineComputerGameControllerProvider).game.steps, game.steps);
 
       await tester.tap(_navigationButtonFinder('Next'));
-      await pumpBrowsing();
+      await tester.pumpAndSettle();
       await tester.tap(_navigationButtonFinder('Next'));
-      await pumpBrowsing();
+      await tester.pumpAndSettle();
       expect(getBoardPieces(tester), livePieces);
       expect(_navigationButton(tester, 'Next').onTap, isNull);
 
@@ -584,19 +578,13 @@ void main() {
       expect(find.text('Fairy SF level 3'), findsOneWidget);
     });
 
-    testWidgets('Takeback button is disabled at game start', (tester) async {
+    testWidgets('Takeback is not in the menu at game start', (tester) async {
       await initOfflineComputerGame(tester);
 
-      // Find the takeback button
-      final takebackButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.arrow_uturn_left),
-        matching: find.byType(BottomBarButton),
-      );
-      expect(takebackButton, findsOneWidget);
-
-      // At game start with no moves, takeback should be disabled
-      final button = tester.widget<BottomBarButton>(takebackButton);
-      expect(button.onTap, isNull);
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      expect(find.text('Flip board'), findsOneWidget);
+      expect(find.text('Takeback'), findsNothing);
     });
 
     testWidgets('Resign button is disabled at game start', (tester) async {
@@ -796,23 +784,20 @@ void main() {
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
 
-      // Find the takeback button - should be disabled
-      final takebackButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.arrow_uturn_left),
-        matching: find.byType(BottomBarButton),
-      );
-      expect(takebackButton, findsOneWidget);
-      final takebackWidget = tester.widget<BottomBarButton>(takebackButton);
-      expect(takebackWidget.onTap, isNull);
-
       // Find the hint button - should be disabled
       final hintButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.lightbulb),
+        of: find.byIcon(Icons.lightbulb_outline),
         matching: find.byType(BottomBarButton),
       );
       expect(hintButton, findsOneWidget);
       final hintWidget = tester.widget<BottomBarButton>(hintButton);
       expect(hintWidget.onTap, isNull);
+
+      // Nor can the move be taken back.
+      await tester.tap(find.byIcon(Icons.menu));
+      await tester.pumpAndSettle();
+      expect(find.text('Flip board'), findsOneWidget);
+      expect(find.text('Takeback'), findsNothing);
     });
 
     testWidgets('Loading saved game restores position and engine identity in analysis', (
@@ -1078,11 +1063,11 @@ void main() {
       await initOfflineComputerGame(tester);
 
       // Verify hint button with lightbulb icon is shown
-      expect(find.byIcon(CupertinoIcons.lightbulb), findsOneWidget);
+      expect(find.byIcon(Icons.lightbulb_outline), findsOneWidget);
 
       // Verify the button has "Get a hint" label
       final hintButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.lightbulb),
+        of: find.byIcon(Icons.lightbulb_outline),
         matching: find.byType(BottomBarButton),
       );
       expect(hintButton, findsOneWidget);
@@ -1125,7 +1110,7 @@ void main() {
       // If loading hint, the button should be disabled
       if (gameState.isLoadingHint) {
         final hintButton = find.ancestor(
-          of: find.byIcon(CupertinoIcons.lightbulb),
+          of: find.byIcon(Icons.lightbulb_outline),
           matching: find.byType(BottomBarButton),
         );
         final button = tester.widget<BottomBarButton>(hintButton);
@@ -1178,7 +1163,7 @@ void main() {
       expect(_hintedSquare(tester), isNull);
 
       // Press hint button
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
 
       // Hint square should now be set
@@ -1225,7 +1210,7 @@ void main() {
       expect(gameState.hintMoves, hasLength(greaterThan(1)));
 
       // Press hint button first time
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
 
       final firstHintState = ref.read(offlineComputerGameControllerProvider);
@@ -1233,7 +1218,7 @@ void main() {
       final firstHintSquare = _hintedSquare(tester);
 
       // Press hint button second time
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
 
       final secondHintState = ref.read(offlineComputerGameControllerProvider);
@@ -1286,9 +1271,9 @@ void main() {
       expect(gameState.hintMoves, hasLength(2));
 
       // Cycle to the second hint.
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
 
       final shownState = ref.read(offlineComputerGameControllerProvider);
@@ -1345,7 +1330,7 @@ void main() {
       expect(gameState.hintMoves, isNotEmpty);
 
       // Press hint button to show a hint
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
 
       expect(_hintedSquare(tester), isNotNull);
@@ -1372,7 +1357,7 @@ void main() {
       );
       expect(circledPiece(), findsNothing);
 
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
       expect(_hintedSquare(tester), isNull);
       expect(
@@ -1430,19 +1415,19 @@ void main() {
 
       // Before pressing hint, button should not be highlighted
       var hintButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.lightbulb),
+        of: find.byIcon(Icons.lightbulb_outline),
         matching: find.byType(BottomBarButton),
       );
       var button = tester.widget<BottomBarButton>(hintButton);
       expect(button.highlighted, isFalse);
 
       // Press hint button
-      await tester.tap(find.byIcon(CupertinoIcons.lightbulb));
+      await tester.tap(find.byIcon(Icons.lightbulb_outline));
       await tester.pump();
 
       // Button should now be highlighted
       hintButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.lightbulb),
+        of: find.byIcon(Icons.lightbulb_outline),
         matching: find.byType(BottomBarButton),
       );
       button = tester.widget<BottomBarButton>(hintButton);
@@ -1461,7 +1446,7 @@ void main() {
 
       // Find the hint button
       final hintButton = find.ancestor(
-        of: find.byIcon(CupertinoIcons.lightbulb),
+        of: find.byIcon(Icons.lightbulb_outline),
         matching: find.byType(BottomBarButton),
       );
 

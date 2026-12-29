@@ -6,13 +6,13 @@ import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/chat/chat.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/game_board_params.dart';
 import 'package:lichess_mobile/src/model/tv/tv_channel.dart';
 import 'package:lichess_mobile/src/model/tv/tv_controller.dart';
 import 'package:lichess_mobile/src/model/tv/tv_game_controller.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/model/user/user_repository_providers.dart';
-import 'package:lichess_mobile/src/styles/lichess_icons.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/focus_detector.dart';
 import 'package:lichess_mobile/src/utils/immersive_mode.dart';
@@ -23,6 +23,7 @@ import 'package:lichess_mobile/src/view/game/game_loading_board.dart';
 import 'package:lichess_mobile/src/view/game/game_player.dart';
 import 'package:lichess_mobile/src/view/settings/sound_toggle_button.dart';
 import 'package:lichess_mobile/src/view/tournament/tournament_screen.dart';
+import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
@@ -30,6 +31,7 @@ import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 class const TvScreen({
@@ -73,6 +75,17 @@ class _TvScreenState() extends ConsumerState<TvScreen> {
   Widget build(BuildContext context) {
     final asyncGameParams = ref.watch(_tvCtrl);
     final gameParams = asyncGameParams.value;
+    final gameVariant = gameParams != null
+        ? ref.watch(tvGameControllerProvider(gameParams).select((s) => s.value?.game.meta.variant))
+        : null;
+    final userTitle = Row(
+      mainAxisSize: .min,
+      children: [
+        const Icon(Icons.live_tv),
+        const SizedBox(width: 4.0),
+        Flexible(child: UserFullNameWidget(user: widget.user)),
+      ],
+    );
 
     return FocusDetector(
       onFocusRegained: () {
@@ -90,16 +103,20 @@ class _TvScreenState() extends ConsumerState<TvScreen> {
         child: PlatformScaffold(
           extendBodyBehindAppBar: false,
           appBar: PlatformAppBar(
-            title: widget.channel != null
-                ? Text('${widget.channel!.label(context.l10n)} TV')
-                : Row(
-                    mainAxisSize: .min,
-                    children: [
-                      const Icon(Icons.live_tv),
-                      const SizedBox(width: 4.0),
-                      Flexible(child: UserFullNameWidget(user: widget.user)),
-                    ],
-                  ),
+            title: VariantTitle(
+              variant:
+                  gameVariant ?? Variant.nameMap[widget.channel?.name ?? ''] ?? Variant.standard,
+              title: widget.channel != null
+                  ? Text('${widget.channel!.label(context.l10n)} TV')
+                  : userTitle,
+              subtitle: widget.channel != null
+                  ? Text(
+                      widget.channel == TvChannel.computer
+                          ? '${widget.channel!.label(context.l10n)} TV'
+                          : 'Lishogi TV',
+                    )
+                  : UserFullNameWidget(user: widget.user),
+            ),
             actionsBuilder: (context, ref) => [soundToggleButton(ref)],
           ),
           body: SafeArea(
@@ -249,19 +266,27 @@ class const _TvGameBody({
             cupertinoGlass: true,
             children: [
               BottomBarButton(
-                label: context.l10n.flipBoard,
-                onTap: () => ref.read(gameCtrl.notifier).toggleBoard(),
-                icon: CupertinoIcons.arrow_2_squarepath,
-              ),
-              if (game.meta.tournament != null)
-                BottomBarButton(
-                  label: context.l10n.viewTournament,
-                  icon: LichessIcons.trophy,
-                  onTap: () {
-                    Navigator.of(context)
-                        .pushHidingTabBar(TournamentScreen.buildRoute(game.meta.tournament!.id));
-                  },
+                label: context.l10n.menu,
+                icon: Icons.menu,
+                onTap: () => showAdaptiveActionSheet<void>(
+                  context: context,
+                  actions: [
+                    BottomSheetAction(
+                      leading: const Icon(Icons.swap_vert),
+                      makeLabel: (context) => Text(context.l10n.flipBoard),
+                      onPressed: () => ref.read(gameCtrl.notifier).toggleBoard(),
+                    ),
+                    if (game.meta.tournament case final tournament?)
+                      BottomSheetAction(
+                        leading: const Icon(Icons.emoji_events_outlined),
+                        makeLabel: (context) => Text(context.l10n.viewTournament),
+                        onPressed: () =>
+                            Navigator.of(context)
+                                .pushHidingTabBar(TournamentScreen.buildRoute(tournament.id)),
+                      ),
+                  ],
                 ),
+              ),
               if (canShowChat) ChatBottomBarButton(options: chatOptions),
               BottomBarGroup(
                 navigation: true,

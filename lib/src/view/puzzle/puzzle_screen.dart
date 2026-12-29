@@ -636,7 +636,26 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
       cupertinoGlass: true,
       mainAxisAlignment: MainAxisAlignment.spaceAround,
       children: [
+        BottomBarButton(
+          label: context.l10n.menu,
+          onTap: () {
+            _showPuzzleMenu(context, ref);
+          },
+          icon: Icons.menu,
+        ),
         if (puzzleState.mode != PuzzleMode.view) ...[
+          FutureBuilder(
+            future: _viewSolutionCompleter.future,
+            builder: (context, snapshot) {
+              return BottomBarButton(
+                icon: Icons.flag_outlined,
+                label: context.l10n.viewTheSolution,
+                onTap: snapshot.connectionState == ConnectionState.done && !puzzleState.canGoNext
+                    ? () => ref.read(ctrlProvider.notifier).viewSolution()
+                    : null,
+              );
+            },
+          ),
           FutureBuilder(
             future: _viewSolutionCompleter.future,
             builder: (context, snapshot) {
@@ -650,27 +669,7 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
               );
             },
           ),
-          FutureBuilder(
-            future: _viewSolutionCompleter.future,
-            builder: (context, snapshot) {
-              return BottomBarButton(
-                icon: Icons.flag_outlined,
-                label: context.l10n.viewTheSolution,
-                onTap: snapshot.connectionState == ConnectionState.done && !puzzleState.canGoNext
-                    ? () => ref.read(ctrlProvider.notifier).viewSolution()
-                    : null,
-              );
-            },
-          ),
         ],
-        if (puzzleState.mode == PuzzleMode.view)
-          BottomBarButton(
-            label: context.l10n.menu,
-            onTap: () {
-              _showPuzzleMenu(context, ref);
-            },
-            icon: Icons.menu,
-          ),
         if (puzzleState.mode == PuzzleMode.view)
           BottomBarGroup(
             children: [
@@ -689,7 +688,7 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
                     : puzzleState.isQueueEmpty
                     ? _loadNextPuzzle
                     : null,
-                highlighted: true,
+                prominent: true,
                 label: context.l10n.puzzleContinueTraining,
                 icon: CupertinoIcons.play_arrow_solid,
               ),
@@ -716,7 +715,7 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
                 label: context.l10n.next,
                 icon: CupertinoIcons.chevron_forward,
                 showTooltip: false,
-                blink: puzzleState.shouldBlinkNextArrow,
+                highlighted: puzzleState.shouldHighlightNextArrow,
               ),
             ),
           ],
@@ -738,20 +737,15 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
       context: context,
       actions: [
         BottomSheetAction(
+          leading: const Icon(Icons.swap_vert),
           makeLabel: (context) => Text(context.l10n.flipBoard),
           onPressed: widget.onFlipBoard,
         ),
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.mobileSharePuzzle),
-          onPressed: () {
-            launchShareDialog(
-              context,
-              ShareParams(text: lichessUri('/training/${puzzleState.puzzle.puzzle.id}').toString()),
-            );
-          },
-        ),
-        if (puzzleState.puzzle.puzzle.gameId case final gameId?)
+        // The game has the solution.
+        if (puzzleState.puzzle.puzzle.gameId case final gameId?
+            when puzzleState.mode == PuzzleMode.view)
           BottomSheetAction(
+            leading: const Icon(Icons.open_in_new),
             makeLabel: (context) => Text(context.l10n.mobileViewGame),
             onPressed: () async {
               try {
@@ -774,6 +768,16 @@ class _BottomBarState() extends ConsumerState<_BottomBar> {
               }
             },
           ),
+        BottomSheetAction(
+          leading: const Icon(Icons.share_outlined),
+          makeLabel: (context) => Text(context.l10n.mobileSharePuzzle),
+          onPressed: () {
+            launchShareDialog(
+              context,
+              ShareParams(text: lichessUri('/training/${puzzleState.puzzle.puzzle.id}').toString()),
+            );
+          },
+        ),
       ],
     );
   }

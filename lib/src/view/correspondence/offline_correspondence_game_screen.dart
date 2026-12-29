@@ -22,6 +22,7 @@ import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
 
@@ -67,16 +68,18 @@ class const _Title(final OfflineCorrespondenceGame game) extends StatelessWidget
   @override
   Widget build(BuildContext context) {
     final mode = game.rated ? ' • ${context.l10n.rated}' : ' • ${context.l10n.casual}';
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Icon(game.perf.icon, color: DefaultTextStyle.of(context).style.color),
-        const SizedBox(width: 4.0),
-        if (game.daysPerTurn != null)
-          Text('${context.l10n.nbDays(game.daysPerTurn!)}$mode')
-        else
-          Text('∞$mode'),
-      ],
+    final time = game.daysPerTurn != null ? context.l10n.nbDays(game.daysPerTurn!) : '∞';
+    return VariantTitle(
+      variant: game.variant,
+      title: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(game.perf.icon, color: DefaultTextStyle.of(context).style.color),
+          const SizedBox(width: 4.0),
+          Text('$time$mode'),
+        ],
+      ),
+      subtitle: Text('$time$mode'),
     );
   }
 }
@@ -174,6 +177,7 @@ class _BodyState() extends ConsumerState<_Body> {
         Expanded(
           child: SafeArea(
             child: GameLayout(
+              key: ValueKey(game.id),
               orientation: isBoardTurned ? youAre!.opposite : youAre!,
               boardParams: GameBoardParams.interactive(
                 position: position,

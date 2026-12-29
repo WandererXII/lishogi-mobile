@@ -28,22 +28,12 @@ class const ChatBottomBarButton({
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final chatUnread = ref.watch(chatUnreadProvider(options));
-
     return BottomBarButton(
       label: context.l10n.chatRoom,
       showLabel: showLabel,
       onTap: () => Navigator.of(context).push(ChatScreen.buildRoute(options: options)),
       icon: Icons.chat_bubble_outline,
-      badgeLabel: switch (chatUnread) {
-        AsyncData(:final value) =>
-          value > 0
-              ? value < 10
-                    ? value.toString()
-                    : '9+'
-              : null,
-        _ => null,
-      },
+      badgeLabel: ref.watch(chatBadgeProvider(options)),
     );
   }
 }

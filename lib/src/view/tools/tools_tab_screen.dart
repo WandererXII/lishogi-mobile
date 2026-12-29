@@ -32,56 +32,51 @@ class const ToolsTabScreen({super.key}) extends ConsumerWidget {
           centerTitle: false,
           actions: const [AccountMenuButton()],
         ),
-        body: ListTileTheme.merge(
-          iconColor: ColorScheme.of(context).primary,
-          child: ListView(
-            controller: toolsScrollController,
-            children: [
-              ListSection(
-                hasLeading: true,
-                children: [
-                  _ToolTile(
-                    icon: Icons.biotech_outlined,
-                    title: context.l10n.analysis,
-                    onTap: () => Navigator.of(context).pushHidingTabBar(
-                      AnalysisScreen.buildRoute(
-                        const AnalysisOptions.standalone(variant: Variant.standard),
-                      ),
+        body: ListView(
+          controller: toolsScrollController,
+          children: [
+            ListSection(
+              hasLeading: true,
+              children: [
+                _ToolTile(
+                  icon: Icons.biotech_outlined,
+                  title: context.l10n.analysis,
+                  onTap: () => Navigator.of(context).pushHidingTabBar(
+                    AnalysisScreen.buildRoute(
+                      const AnalysisOptions.standalone(variant: Variant.standard),
                     ),
                   ),
-                  _ToolTile(
-                    icon: Icons.edit_outlined,
-                    title: context.l10n.boardEditor,
-                    onTap: () => Navigator.of(context).pushHidingTabBar(
-                      BoardEditorScreen.buildRoute((
-                        initialVariant: Variant.standard,
-                        initialSfen: null,
-                        initialOrientation: null,
-                      )),
-                    ),
+                ),
+                _ToolTile(
+                  icon: Icons.edit_outlined,
+                  title: context.l10n.boardEditor,
+                  onTap: () => Navigator.of(context).pushHidingTabBar(
+                    BoardEditorScreen.buildRoute((
+                      initialVariant: Variant.standard,
+                      initialSfen: null,
+                      initialOrientation: null,
+                    )),
                   ),
-                  _ToolTile(
-                    icon: Icons.upload_file_outlined,
-                    title: context.l10n.importGame,
-                    onTap: () => Navigator.of(context).push(ImportGameScreen.buildRoute()),
-                  ),
-                  _ToolTile(
-                    icon: Icons.alarm_outlined,
-                    title: context.l10n.clock,
-                    onTap: () =>
-                        Navigator.of(context).pushHidingTabBar(ClockToolScreen.buildRoute()),
-                  ),
-                  _ToolTile(
-                    icon: Symbols.where_to_vote,
-                    title: context.l10n.coordinatesCoordinateTraining,
-                    onTap: () =>
-                        Navigator.of(context)
-                            .pushHidingTabBar(CoordinateTrainingScreen.buildRoute()),
-                  ),
-                ],
-              ),
-            ],
-          ),
+                ),
+                _ToolTile(
+                  icon: Icons.upload_file_outlined,
+                  title: ImportGameScreen.title,
+                  onTap: () => Navigator.of(context).push(ImportGameScreen.buildRoute()),
+                ),
+                _ToolTile(
+                  icon: Icons.alarm_outlined,
+                  title: context.l10n.clock,
+                  onTap: () => Navigator.of(context).pushHidingTabBar(ClockToolScreen.buildRoute()),
+                ),
+                _ToolTile(
+                  icon: Symbols.where_to_vote,
+                  title: context.l10n.coordinatesCoordinateTraining,
+                  onTap: () =>
+                      Navigator.of(context).pushHidingTabBar(CoordinateTrainingScreen.buildRoute()),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

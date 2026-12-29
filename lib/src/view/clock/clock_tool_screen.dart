@@ -14,15 +14,24 @@ import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
-class const ClockToolScreen({super.key}) extends StatelessWidget {
+class const ClockToolScreen({super.key}) extends ConsumerWidget {
   static Route<dynamic> buildRoute() {
     return buildScreenRoute(screen: const ClockToolScreen());
   }
 
   @override
-  Widget build(BuildContext context) {
-    return const ImmersiveModeWidget(
-      child: PopScope(canPop: false, child: Scaffold(body: _Body())),
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isRunning = ref.watch(clockToolControllerProvider.select((state) => state.running));
+    return ImmersiveModeWidget(
+      // A swipe from the edge is easily made by mistake during a game: it pauses a running clock, and
+      // the next one leaves.
+      child: PopScope(
+        canPop: !isRunning,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) ref.read(clockToolControllerProvider.notifier).pause();
+        },
+        child: const Scaffold(body: _Body()),
+      ),
     );
   }
 }
@@ -67,16 +76,10 @@ class _BodyState() extends ConsumerState<_Body> {
             clockState: state,
           ),
         ),
-        const Opacity(
-          opacity: 0.8,
-          child: SizedBox(
-            width: double.infinity,
-            height: 88,
-            child: Padding(
-              padding: EdgeInsets.symmetric(vertical: 8.0),
-              child: ClockSettings(orientation: Orientation.portrait),
-            ),
-          ),
+        const SizedBox(
+          width: double.infinity,
+          height: 88,
+          child: Padding(padding: EdgeInsets.symmetric(vertical: 8.0), child: ClockSettings()),
         ),
         Expanded(
           child: ClockTile(

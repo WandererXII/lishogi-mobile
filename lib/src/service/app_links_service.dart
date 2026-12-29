@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:app_links/app_links.dart';
 import 'package:collection/collection.dart';
@@ -420,7 +421,8 @@ class AppLinksService(final Ref ref, {AppLinks? appLinks}) {
             AnalysisOptions.archivedGame(
               orientation: orientation,
               gameId: gameId,
-              initialMoveCursor: ply,
+              // The links have plies, and those of a handicap game start at 1.
+              initialMoveCursor: math.max(0, ply - game.initialPly),
             ),
           ),
         ];

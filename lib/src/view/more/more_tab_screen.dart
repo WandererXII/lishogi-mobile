@@ -1,4 +1,4 @@
-import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoListTileChevron;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
@@ -36,12 +36,7 @@ class const MoreTabScreen({super.key}) extends ConsumerWidget {
       },
       child: PlatformScaffold(
         appBar: PlatformAppBar(
-          title: Theme.of(context).platform == TargetPlatform.iOS
-              ? AppBarLichessTitle(
-                  iconSize:
-                      CupertinoTheme.of(context).textTheme.navLargeTitleTextStyle.fontSize ?? 34,
-                )
-              : const AppBarLichessTitle(),
+          title: Text(context.l10n.more),
           centerTitle: false,
           actions: const [AccountMenuButton()],
         ),
@@ -58,103 +53,100 @@ class const _Body() extends ConsumerWidget {
     final authUser = ref.watch(authControllerProvider);
     final isKidMode = ref.watch(kidModeProvider).value ?? false;
 
-    return ListTileTheme.merge(
-      iconColor: Theme.of(context).colorScheme.primary,
-      child: ListView(
-        controller: moreScrollController,
-        children: [
-          ListSection(
-            header: SettingsSectionTitle(context.l10n.community),
-            hasLeading: true,
-            children: [
-              ListTile(
-                leading: const Icon(Icons.live_tv_outlined),
-                title: Text(context.l10n.watch),
-                enabled: isOnline,
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                onTap: () {
-                  Navigator.of(context).push(WatchScreen.buildRoute());
-                },
-              ),
-              ListTile(
-                leading: const Icon(Icons.article_outlined),
-                title: Text(context.l10n.articleArticles),
-                enabled: isOnline,
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                onTap: () {
-                  Navigator.of(context).push(ArticleListScreen.buildRoute());
-                },
-              ),
-              if (!isKidMode)
-                ListTile(
-                  leading: const Icon(Icons.forum_outlined),
-                  title: Text(context.l10n.forum),
-                  enabled: isOnline,
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
-                      : null,
-                  onTap: () {
-                    Navigator.of(context).push(ForumScreen.buildRoute());
-                  },
-                ),
-              ListTile(
-                leading: const Icon(Icons.groups_3_outlined),
-                title: Text(context.l10n.players),
-                enabled: isOnline,
-                trailing: Theme.of(context).platform == TargetPlatform.iOS
-                    ? const CupertinoListTileChevron()
-                    : null,
-                onTap: () {
-                  Navigator.of(context).push(PlayerScreen.buildRoute());
-                },
-              ),
-              if (authUser != null)
-                ListTile(
-                  leading: const Icon(Icons.people_outline),
-                  title: Text(context.l10n.friends),
-                  enabled: isOnline,
-                  trailing: Theme.of(context).platform == TargetPlatform.iOS
-                      ? const CupertinoListTileChevron()
-                      : null,
-                  onTap: () {
-                    Navigator.of(context).push(FriendScreen.buildRoute());
-                  },
-                ),
-            ],
-          ),
-          const _AccountSection(),
-          if (Theme.of(context).platform == TargetPlatform.android)
-            ListSection(
-              hasLeading: true,
-              children: [
-                ListTile(
-                  leading: PatronIcon(size: IconTheme.of(context).size),
-                  title: Text(context.l10n.patronDonate),
-                  subtitle: Text(context.l10n.patronBecomePatron),
-                  enabled: isOnline,
-                  onTap: () {
-                    launchUrl(Uri.parse('https://lishogi.org/patron'));
-                  },
-                ),
-                ListTile(
-                  leading: const Icon(Icons.info_outline),
-                  title: Text(context.l10n.mobileAbout),
-                  onTap: () {
-                    Navigator.of(context).push(AboutScreen.buildRoute());
-                  },
-                ),
-              ],
+    return ListView(
+      controller: moreScrollController,
+      children: [
+        ListSection(
+          header: SettingsSectionTitle(context.l10n.community),
+          hasLeading: true,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.live_tv_outlined),
+              title: Text(context.l10n.watch),
+              enabled: isOnline,
+              trailing: Theme.of(context).platform == TargetPlatform.iOS
+                  ? const CupertinoListTileChevron()
+                  : null,
+              onTap: () {
+                Navigator.of(context).push(WatchScreen.buildRoute());
+              },
             ),
-          Padding(
-            padding: Styles.bodySectionPadding,
-            child: LichessMessage(style: TextTheme.of(context).bodyMedium),
-          ),
-        ],
-      ),
+            ListTile(
+              leading: const Icon(Icons.article_outlined),
+              title: Text(context.l10n.articleArticles),
+              enabled: isOnline,
+              trailing: Theme.of(context).platform == TargetPlatform.iOS
+                  ? const CupertinoListTileChevron()
+                  : null,
+              onTap: () {
+                Navigator.of(context).push(ArticleListScreen.buildRoute());
+              },
+            ),
+            if (!isKidMode)
+              ListTile(
+                leading: const Icon(Icons.forum_outlined),
+                title: Text(context.l10n.forum),
+                enabled: isOnline,
+                trailing: Theme.of(context).platform == TargetPlatform.iOS
+                    ? const CupertinoListTileChevron()
+                    : null,
+                onTap: () {
+                  Navigator.of(context).push(ForumScreen.buildRoute());
+                },
+              ),
+            ListTile(
+              leading: const Icon(Icons.groups_3_outlined),
+              title: Text(context.l10n.players),
+              enabled: isOnline,
+              trailing: Theme.of(context).platform == TargetPlatform.iOS
+                  ? const CupertinoListTileChevron()
+                  : null,
+              onTap: () {
+                Navigator.of(context).push(PlayerScreen.buildRoute());
+              },
+            ),
+            if (authUser != null)
+              ListTile(
+                leading: const Icon(Icons.people_outline),
+                title: Text(context.l10n.friends),
+                enabled: isOnline,
+                trailing: Theme.of(context).platform == TargetPlatform.iOS
+                    ? const CupertinoListTileChevron()
+                    : null,
+                onTap: () {
+                  Navigator.of(context).push(FriendScreen.buildRoute());
+                },
+              ),
+          ],
+        ),
+        const _AccountSection(),
+        ListSection(
+          hasLeading: true,
+          children: [
+            if (Theme.of(context).platform == TargetPlatform.android)
+              ListTile(
+                leading: PatronIcon(size: IconTheme.of(context).size),
+                title: Text(context.l10n.patronDonate),
+                subtitle: Text(context.l10n.patronBecomePatron),
+                enabled: isOnline,
+                onTap: () {
+                  launchUrl(Uri.parse('https://lishogi.org/patron'));
+                },
+              ),
+            ListTile(
+              leading: const Icon(Icons.info_outline),
+              title: Text(context.l10n.mobileAbout),
+              onTap: () {
+                Navigator.of(context).push(AboutScreen.buildRoute());
+              },
+            ),
+          ],
+        ),
+        Padding(
+          padding: Styles.bodySectionPadding,
+          child: LichessMessage(style: TextTheme.of(context).bodyMedium),
+        ),
+      ],
     );
   }
 }

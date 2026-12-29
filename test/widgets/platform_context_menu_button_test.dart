@@ -2,7 +2,6 @@ import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoIcons;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart' show kLongPressTimeout;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lichess_mobile/src/utils/navigation.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:material_ui/material_ui.dart';
@@ -155,7 +154,7 @@ void main() {
     semantics.dispose();
   }, variant: TargetPlatformVariant.only(.iOS));
 
-  testWidgets('shows a toggle, a titled section and a submenu', variant: kPlatformVariant, (
+  testWidgets('shows a toggle, a titled section and a subtitle', variant: kPlatformVariant, (
     tester,
   ) async {
     var toggled = 0;
@@ -179,11 +178,7 @@ void main() {
                     ContextMenuAction(
                       label: 'Team',
                       subtitle: 'All teams',
-                      onPressed: null,
-                      submenu: [
-                        for (final team in ['Team A', 'Team B'])
-                          ContextMenuAction(label: team, onPressed: () => picked = team),
-                      ],
+                      onPressed: () => picked = 'Team',
                     ),
                   ],
                 ),
@@ -202,7 +197,6 @@ void main() {
 
     expect(find.text('Filter'), findsOneWidget);
     expect(find.text('All teams'), findsOneWidget);
-    expect(find.text('Team A'), findsNothing);
 
     final visibleChecks = find.byWidgetPredicate(
       (widget) => widget is Icon && widget.icon == Icons.check && widget.color == null,
@@ -237,10 +231,7 @@ void main() {
 
     await tester.tap(find.text('Team'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Team B'));
-    await tester.pumpAndSettle();
-
-    expect(picked, 'Team B');
+    expect(picked, 'Team');
 
     await tester.tap(find.byIcon(Icons.more_horiz).hitTestable());
     await tester.pumpAndSettle();
@@ -248,71 +239,6 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(toggled, 1);
-  });
-
-  testWidgets('a long submenu of a pushed screen scrolls', variant: kPlatformVariant, (
-    tester,
-  ) async {
-    String? picked;
-
-    final app = await makeTestProviderScopeApp(
-      tester,
-      home: Builder(
-        builder: (context) => PlatformScaffold(
-          body: Center(
-            child: TextButton(
-              onPressed: () => Navigator.of(context).push(
-                buildScreenRoute<void>(
-                  screen: PlatformScaffold(
-                    appBar: PlatformAppBar(
-                      title: const Text('Title'),
-                      actions: [
-                        ContextMenuIconButton(
-                          icon: const Icon(Icons.more_horiz),
-                          semanticsLabel: 'Menu',
-                          actions: [
-                            ContextMenuAction(
-                              label: 'Team',
-                              onPressed: null,
-                              submenu: [
-                                for (var i = 0; i < 40; i++)
-                                  ContextMenuAction(
-                                    label: 'Team $i',
-                                    onPressed: () => picked = 'Team $i',
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ],
-                    ),
-                    body: const SizedBox.shrink(),
-                  ),
-                ),
-              ),
-              child: const Text('Push'),
-            ),
-          ),
-        ),
-      ),
-    );
-
-    await tester.pumpWidget(app);
-    await tester.tap(find.text('Push'));
-    await tester.pumpAndSettle();
-    // On iOS 26, the menu of the pinned app bar button is the package's.
-    await tester.tap(find.byIcon(Icons.more_horiz).hitTestable());
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Team'));
-    await tester.pumpAndSettle();
-
-    final lastTeam = find.text('Team 39');
-    await tester.dragUntilVisible(lastTeam, find.text('Team 0'), const Offset(0, -200));
-    await tester.pumpAndSettle();
-    await tester.tap(lastTeam);
-    await tester.pumpAndSettle();
-
-    expect(picked, 'Team 39');
   });
 
   group('ContextMenuRegion', () {

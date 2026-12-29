@@ -238,6 +238,9 @@ sealed class const ClockState._() with _$ClockState {
 
   bool get started => activeSide != null;
 
+  /// Whether the clock of a player is ticking.
+  bool get running => started && !paused && flagged == null;
+
   ValueListenable<SideClock> clockOf(ClockSide player) => player == ClockSide.top ? top : bottom;
 
   int getMovesCount(ClockSide player) => player == ClockSide.top ? topMoves : bottomMoves;

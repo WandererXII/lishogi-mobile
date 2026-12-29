@@ -68,6 +68,24 @@ Map<String, dynamic> _round({
 };
 
 void main() {
+  test('reads the moves from a list of USI, whatever the start position', () {
+    for (final (sfen, usis, ply, number) in [
+      (_start, ['7g7f', '3c3d'], 2, 3),
+      // A handicap: gote has the first move, whose number is 1.
+      ('lnsgkgsnl/7b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1', ['3c3d', '7g7f'], 3, 3),
+      ('4k4/9/9/9/9/9/9/9/4K4 b G2p 5', ['G*5c', '5a4a'], 6, 7),
+    ]) {
+      final json = _round(game: {'initialSfen': sfen})
+        ..remove('steps')
+        ..['usis'] = usis;
+      final RoundData(:game) = RoundData.fromJson(json);
+      expect(game.steps.map((step) => step.playedMove?.usi), [null, ...usis]);
+      expect(game.initialPosition.sfen, sfen);
+      expect(game.lastPosition.ply, ply);
+      expect(game.lastPosition.moveNumber, number);
+    }
+  });
+
   test('reads the round of a player', () {
     final RoundData(:game, :socketVersion) = RoundData.fromJson(_round());
     expect(socketVersion, 7);

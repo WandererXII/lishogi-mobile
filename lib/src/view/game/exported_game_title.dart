@@ -8,14 +8,15 @@ import 'package:lichess_mobile/src/utils/l10n_context.dart';
 import 'package:lichess_mobile/src/widgets/clock.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/shimmer.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// App bar title for a standalone game (an existing/archived game), derived from
 /// its [GameMeta].
 ///
-/// Shows the game's speed/variant icon, the time control and rated/casual mode,
-/// and optionally the date of the last move. Used both by the game screen and
-/// the analysis screen so their app bar titles stay consistent.
+/// Shows the game's speed/variant icon, the time control and rated/casual mode, and optionally the
+/// date of the last move. A variant also has its name, see [VariantTitle]. Used both by the game
+/// screen and the analysis screen so their app bar titles stay consistent.
 class const ExportedGameTitle({
   required final GameMeta meta,
 
@@ -36,7 +37,11 @@ class const ExportedGameTitle({
   @override
   Widget build(BuildContext context) {
     if (meta.tournament?.isOngoing == true) {
-      return _TournamentGameTitle(meta.tournament!);
+      return VariantTitle(
+        variant: meta.variant,
+        title: _TournamentGameTitle(meta.tournament!),
+        subtitle: _TournamentGameTitle(meta.tournament!, fontSize: VariantTitle.subtitleFontSize),
+      );
     }
 
     final title = meta.clock != null
@@ -93,9 +98,16 @@ class const ExportedGameTitle({
       ],
     );
 
+    final time = meta.clock != null || meta.daysPerTurn != null ? title : context.l10n.unlimited;
+    final variantTitle = VariantTitle(
+      variant: meta.variant,
+      title: titleRow,
+      subtitle: Text([if (isImport) 'IMPORT' else '$time$mode', ?subtitle].join(' • ')),
+    );
+
     return lastMoveAt != null
-        ? Tooltip(message: _tooltipFormatter.format(lastMoveAt!), child: titleRow)
-        : titleRow;
+        ? Tooltip(message: _tooltipFormatter.format(lastMoveAt!), child: variantTitle)
+        : variantTitle;
   }
 }
 
@@ -122,13 +134,20 @@ class const ExportedGameTitleLoading({super.key}) extends StatelessWidget {
   }
 }
 
-class const _TournamentGameTitle(final TournamentMeta tournament) extends StatelessWidget {
+class const _TournamentGameTitle(
+  final TournamentMeta tournament, {
+
+  /// By default, the size of an app bar title.
+  final double? fontSize,
+}) extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: .min,
       children: [
-        Flexible(child: AppBarTitleText(tournament.name)),
+        Flexible(
+          child: AppBarTitleText(tournament.name, minFontSize: fontSize, maxFontSize: fontSize),
+        ),
         if (tournament.clock != null) ...[
           const SizedBox(width: 4.0),
           CountdownClockBuilder(

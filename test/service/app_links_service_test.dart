@@ -615,6 +615,29 @@ void main() {
       );
     });
 
+    testWidgets('the ply of a link counts from 1 in a handicap game', (tester) async {
+      final start = positionFromSfen(
+        'lnsgkgsnl/7b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
+      );
+      final game = finishedGame.copyWith(steps: IList([GameStep(position: start)]));
+      final mockGameRepository = MockGameRepository();
+      when(() => mockGameRepository.getGame(game.id)).thenAnswer((_) async => game);
+
+      await triggerAppLink(
+        tester,
+        Uri.parse('https://lishogi.org/${game.id.value}#3'),
+        overrides: {
+          gameRepositoryProvider: gameRepositoryProvider.overrideWith((_) => mockGameRepository),
+        },
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        tester.widget<AnalysisScreen>(find.byType(AnalysisScreen)).options.initialMoveCursor,
+        2,
+      );
+    });
+
     testWidgets('resolves /game/gameid/gote finished game link', (WidgetTester tester) async {
       final uri = Uri.parse('https://lishogi.org/game/${finishedGame.id.value}/gote');
       final mockGameRepository = MockGameRepository();

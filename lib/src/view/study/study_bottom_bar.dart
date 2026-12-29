@@ -2,16 +2,21 @@ import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
+import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/chat/chat.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/engine/evaluation_preferences.dart';
 import 'package:lichess_mobile/src/model/study/study_controller.dart';
+import 'package:lichess_mobile/src/model/study/study_repository.dart';
+import 'package:lichess_mobile/src/network/http.dart';
+import 'package:lichess_mobile/src/service/game_share_service.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
 import 'package:lichess_mobile/src/utils/l10n_context.dart';
+import 'package:lichess_mobile/src/utils/share.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_actions.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
-import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
+import 'package:lichess_mobile/src/view/analysis/board_size.dart';
 import 'package:lichess_mobile/src/view/chat/chat_screen.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/study/study_chapters_sheet.dart';
@@ -21,8 +26,10 @@ import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
+import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 class const StudyBottomBar({
   required final StudyOptions options,
@@ -35,24 +42,20 @@ class const StudyBottomBar({
       studyControllerProvider(options).select((s) => s.requireValue.gamebookActive),
     );
 
-    final menuGroup = BottomBarGroup(
-      children: [
-        _StudyMenuButton(options: options),
-        if (canToggleBoardSize(context))
-          BoardSizeToggleButton(smallBoard: smallBoard, onTap: onToggleSmallBoard),
-      ],
+    final menuButton = _StudyMenuButton(
+      options: options,
+      smallBoard: smallBoard,
+      onToggleSmallBoard: onToggleSmallBoard,
     );
     return gamebook
-        ? _GamebookBottomBar(options: options, menuGroup: menuGroup)
-        : _AnalysisBottomBar(options: options, menuGroup: menuGroup);
+        ? _GamebookBottomBar(options: options, menuButton: menuButton)
+        : _AnalysisBottomBar(options: options, menuButton: menuButton);
   }
 }
 
 class const _AnalysisBottomBar({
   required final StudyOptions options,
-
-  /// The menu button, grouped with the board size button.
-  required final Widget menuGroup,
+  required final Widget menuButton,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -71,7 +74,7 @@ class const _AnalysisBottomBar({
     return BottomBar(
       cupertinoGlass: true,
       children: [
-        menuGroup,
+        menuButton,
         if (state.isComputerAnalysisAllowed)
           EngineToggleButton(
             filters: (context: state.evaluationContext, path: state.currentPath),
@@ -84,7 +87,7 @@ class const _AnalysisBottomBar({
           options: options,
           chapterId: state.study.chapter.id,
           hasNextChapter: state.hasNextChapter,
-          blink: state.isAtEndOfChapter && state.hasNextChapter,
+          prominent: state.isAtEndOfChapter && state.hasNextChapter,
         ),
         BottomBarGroup(
           navigation: true,
@@ -98,7 +101,7 @@ class const _AnalysisBottomBar({
               child: BottomBarButton(
                 key: const ValueKey('goto-previous'),
                 onTap: onGoBack,
-                label: context.l10n.back,
+                label: context.l10n.prev,
                 icon: CupertinoIcons.chevron_back,
                 showTooltip: false,
               ),
@@ -112,7 +115,7 @@ class const _AnalysisBottomBar({
                 key: const ValueKey('goto-next'),
                 icon: CupertinoIcons.chevron_forward,
                 onTap: onGoForward,
-                label: context.l10n.studyNext,
+                label: context.l10n.next,
                 showTooltip: false,
               ),
             ),
@@ -125,9 +128,7 @@ class const _AnalysisBottomBar({
 
 class const _GamebookBottomBar({
   required final StudyOptions options,
-
-  /// The menu button, grouped with the board size button.
-  required final Widget menuGroup,
+  required final Widget menuButton,
 }) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -136,7 +137,7 @@ class const _GamebookBottomBar({
     return BottomBar(
       cupertinoGlass: true,
       children: [
-        menuGroup,
+        menuButton,
         ...switch (state.gamebookState) {
           GamebookState.findTheMove => [
             BottomBarButton(
@@ -164,7 +165,7 @@ class const _GamebookBottomBar({
               onTap: ref.read(studyControllerProvider(options).notifier).userNext,
               icon: Icons.play_arrow,
               label: context.l10n.studyNext,
-              blink: state.gamebookComment != null && !state.isIntroductoryChapter,
+              prominent: state.gamebookComment != null && !state.isIntroductoryChapter,
             ),
           ],
           GamebookState.incorrectMove => [
@@ -179,22 +180,10 @@ class const _GamebookBottomBar({
               onTap: ref.read(studyControllerProvider(options).notifier).userPrevious,
               label: context.l10n.retry,
               icon: Icons.refresh,
-              blink: state.gamebookComment != null,
+              prominent: state.gamebookComment != null,
             ),
           ],
           GamebookState.lessonComplete => [
-            if (!state.isIntroductoryChapter)
-              BottomBarButton(
-                onTap: ref.read(studyControllerProvider(options).notifier).reset,
-                icon: Icons.refresh,
-                label: context.l10n.stormPlayAgain,
-              ),
-            _NextChapterButton(
-              options: options,
-              chapterId: state.study.chapter.id,
-              hasNextChapter: state.hasNextChapter,
-              blink: !state.isIntroductoryChapter && state.hasNextChapter,
-            ),
             if (!state.isIntroductoryChapter)
               BottomBarButton(
                 onTap: () => Navigator.of(context).pushHidingTabBar(
@@ -213,6 +202,18 @@ class const _GamebookBottomBar({
                 icon: Icons.biotech,
                 label: context.l10n.analysis,
               ),
+            if (!state.isIntroductoryChapter)
+              BottomBarButton(
+                onTap: ref.read(studyControllerProvider(options).notifier).reset,
+                icon: Icons.refresh,
+                label: context.l10n.stormPlayAgain,
+              ),
+            _NextChapterButton(
+              options: options,
+              chapterId: state.study.chapter.id,
+              hasNextChapter: state.hasNextChapter,
+              prominent: !state.isIntroductoryChapter && state.hasNextChapter,
+            ),
           ],
         },
       ],
@@ -224,7 +225,7 @@ class const _NextChapterButton({
   required final StudyOptions options,
   required final StudyChapterId chapterId,
   required final bool hasNextChapter,
-  required final bool blink,
+  required final bool prominent,
 }) extends ConsumerStatefulWidget {
   @override
   ConsumerState<_NextChapterButton> createState() => _NextChapterButtonState();
@@ -254,13 +255,17 @@ class _NextChapterButtonState() extends ConsumerState<_NextChapterButton> {
                 : null,
             icon: Icons.play_arrow,
             label: context.l10n.mobileNextChapter,
-            blink: widget.blink,
+            prominent: widget.prominent,
           );
   }
 }
 
 /// Menu holding the study actions that don't fit in the bottom bar.
-class const _StudyMenuButton({required final StudyOptions options}) extends ConsumerWidget {
+class const _StudyMenuButton({
+  required final StudyOptions options,
+  required final bool smallBoard,
+  required final VoidCallback onToggleSmallBoard,
+}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return BottomBarButton(
@@ -283,10 +288,21 @@ class const _StudyMenuButton({required final StudyOptions options}) extends Cons
       context: context,
       actions: [
         BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.settingsSettings),
-          onPressed: () => Navigator.of(context).push(StudySettingsScreen.buildRoute(options)),
+          leading: const Icon(Icons.swap_vert),
+          makeLabel: (context) => Text(context.l10n.flipBoard),
+          onPressed: () => ref.read(studyControllerProvider(options).notifier).toggleBoard(),
         ),
+        if (canToggleBoardSize(context))
+          makeBoardSizeAction(smallBoard: smallBoard, onToggle: onToggleSmallBoard),
+        if (chatOptions != null && !isKidMode)
+          BottomSheetAction(
+            leading: const Icon(Icons.chat_bubble_outline),
+            makeLabel: (context) => Text(context.l10n.chatRoom),
+            onPressed: () =>
+                Navigator.of(context).push(ChatScreen.buildRoute(options: chatOptions)),
+          ),
         BottomSheetAction(
+          leading: const Icon(Icons.group_outlined),
           makeLabel: (context) => Text(context.l10n.studyMembers),
           onPressed: () => showStudySheet(
             context,
@@ -294,18 +310,9 @@ class const _StudyMenuButton({required final StudyOptions options}) extends Cons
                 _StudyMembersSheet(options: options, scrollController: scrollController),
           ),
         ),
-        BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.flipBoard),
-          onPressed: () => ref.read(studyControllerProvider(options).notifier).toggleBoard(),
-        ),
-        if (chatOptions != null && !isKidMode)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.chatRoom),
-            onPressed: () =>
-                Navigator.of(context).push(ChatScreen.buildRoute(options: chatOptions)),
-          ),
         if (state.isEngineAvailable(evalPrefs) && state.canShowThreat)
           BottomSheetAction(
+            leading: const Icon(Icons.crisis_alert),
             makeLabel: (context) => Text(
               state.engineInThreatMode
                   ? context.l10n.mobileStopShowingThreat
@@ -317,14 +324,109 @@ class const _StudyMenuButton({required final StudyOptions options}) extends Cons
         if ((state.isComputerAnalysisAllowed || !state.variant.hasEngine) &&
             state.currentPosition != null) ...[
           BottomSheetAction(
+            leading: const Icon(Icons.edit_outlined),
             makeLabel: (context) => Text(context.l10n.boardEditor),
             onPressed: () =>
                 openBoardEditor(context, state.variant, state.currentPosition!.sfen, state.pov),
           ),
           BottomSheetAction(
+            leading: const Icon(Icons.play_circle_outline),
             makeLabel: (context) => Text(context.l10n.continueFromHere),
             onPressed: () =>
                 showContinueFromHereMenu(context, state.variant, state.currentPosition!.sfen),
+          ),
+        ],
+        if (ref.read(authControllerProvider) != null)
+          BottomSheetAction(
+            leading: Icon(state.study.liked ? Icons.favorite : Icons.favorite_border),
+            makeLabel: (context) =>
+                Text(state.study.liked ? context.l10n.mobileUnlike : context.l10n.studyLike),
+            onPressed: () => ref.read(studyControllerProvider(options).notifier).toggleLike(),
+          ),
+        BottomSheetAction(
+          leading: const Icon(Icons.share_outlined),
+          makeLabel: (context) => Text(context.l10n.mobileShare),
+          onPressed: () => _showShareSheet(context, ref),
+        ),
+        BottomSheetAction(
+          leading: const Icon(Icons.settings_outlined),
+          makeLabel: (context) => Text(context.l10n.settingsSettings),
+          onPressed: () => Navigator.of(context).push(StudySettingsScreen.buildRoute(options)),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _showShareSheet(BuildContext context, WidgetRef ref) {
+    final state = ref.read(studyControllerProvider(options)).requireValue;
+    return showShareActionSheet(
+      context: context,
+      actions: [
+        BottomSheetAction(
+          leading: const Icon(Icons.link),
+          makeLabel: (context) => Text(context.l10n.studyStudyUrl),
+          onPressed: () =>
+              launchShareDialog(context, ShareParams(uri: lichessUri('/study/${state.study.id}'))),
+        ),
+        BottomSheetAction(
+          leading: const Icon(Icons.link),
+          makeLabel: (context) => Text(context.l10n.studyCurrentChapterUrl),
+          onPressed: () => launchShareDialog(
+            context,
+            ShareParams(uri: lichessUri('/study/${state.study.id}/${state.study.chapter.id}')),
+          ),
+        ),
+        if (!state.gamebookActive) ...[
+          BottomSheetAction(
+            leading: const Icon(Icons.gif_box_outlined),
+            makeLabel: (_) => const Text('GIF'),
+            onPressed: () async {
+              try {
+                final gif = await ref
+                    .read(gameShareServiceProvider)
+                    .chapterGif(state.study.id, state.study.chapter.id);
+                if (context.mounted) {
+                  launchShareDialog(
+                    context,
+                    ShareParams(
+                      files: [gif],
+                      subject: context.l10n.studyChapterX(state.study.currentChapterMeta.name),
+                    ),
+                  );
+                }
+              } catch (e) {
+                debugPrint(e.toString());
+                if (context.mounted) {
+                  showSnackBar(context, 'Failed to get GIF', type: SnackBarType.error);
+                }
+              }
+            },
+          ),
+          BottomSheetAction(
+            leading: const Icon(Icons.description_outlined),
+            makeLabel: (context) => Text('KIF: ${context.l10n.studyMenu}'),
+            onPressed: () async {
+              try {
+                final kif = await ref.read(studyRepositoryProvider).getStudyKif(state.study.id);
+                if (context.mounted) launchShareDialog(context, ShareParams(text: kif));
+              } catch (e) {
+                if (context.mounted) {
+                  showSnackBar(context, 'Failed to get KIF', type: SnackBarType.error);
+                }
+              }
+            },
+          ),
+          BottomSheetAction(
+            leading: const Icon(Icons.format_list_numbered),
+            makeLabel: (context) => Text(context.l10n.mobileChapterMoves),
+            onPressed: () => launchShareDialog(
+              context,
+              ShareParams(
+                text: ref
+                    .read(studyControllerProvider(options).notifier)
+                    .makeUsiLine(state.currentPath),
+              ),
+            ),
           ),
         ],
       ],

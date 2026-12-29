@@ -26,13 +26,14 @@ import 'package:lichess_mobile/src/view/analysis/retro_settings_screen.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart' show MicroChipPainter;
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
 import 'package:lichess_mobile/src/view/puzzle/puzzle_feedback_widget.dart';
+import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
 import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
 import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/move_tree.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
 
@@ -44,9 +45,6 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncState = ref.watch(retroControllerProvider(options));
-    final isSoundEnabled = ref.watch(
-      generalPreferencesProvider.select((prefs) => prefs.isSoundEnabled),
-    );
 
     if (asyncState case AsyncError(:final error)) {
       debugPrint('Error loading retro controller for ${options.id}: $error');
@@ -57,6 +55,10 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
       _ => null,
     };
 
+    final progress = value != null
+        ? '${context.l10n.learnFromYourMistakes} (${math.min(value.mistakes.length, value.currentMistakeIndex + 1)}/${value.mistakes.length})'
+        : null;
+
     // The same tree in every state, so that the scaffold and its app bar are updated, not replaced,
     // once the retro is loaded.
     return PlatformScaffold(
@@ -65,33 +67,13 @@ class const RetroScreen({required final RetroOptions options, super.key}) extend
         // A long title, next to the actions.
         centerTitle: false,
         compactButtons: true,
-        title: value != null
-            ? AppBarTitleText(
-                '${context.l10n.learnFromYourMistakes} (${math.min(value.mistakes.length, value.currentMistakeIndex + 1)}/${value.mistakes.length})',
-                maxLines: 2,
+        title: value != null && progress != null
+            ? VariantTitle(
+                variant: value.variant,
+                title: AppBarTitleText(progress, maxLines: 2),
+                subtitle: Text(progress),
               )
             : AppBarTitleText(context.l10n.learnFromYourMistakes),
-        actions: [
-          if (value != null)
-            ContextMenuIconButton(
-              icon: const Icon(Icons.more_horiz),
-              semanticsLabel: context.l10n.menu,
-              actions: [
-                ContextMenuAction(
-                  icon: Icons.settings,
-                  label: context.l10n.settingsSettings,
-                  onPressed: () =>
-                      Navigator.of(context).push(RetroSettingsScreen.buildRoute(options: options)),
-                ),
-                ContextMenuAction(
-                  icon: isSoundEnabled ? Icons.volume_up : Icons.volume_off,
-                  label: context.l10n.sound,
-                  onPressed: () =>
-                      ref.read(generalPreferencesProvider.notifier).toggleSoundEnabled(),
-                ),
-              ],
-            ),
-        ],
       ),
       body: switch (asyncState) {
         AsyncError(error: final ServerAnalysisRequestException refusal) => Center(
@@ -247,6 +229,30 @@ class const _BottomBar(final RetroOptions options) extends ConsumerWidget {
     return BottomBar(
       cupertinoGlass: true,
       children: [
+        BottomBarButton(
+          label: context.l10n.menu,
+          icon: Icons.menu,
+          onTap: () {
+            final isSoundEnabled = ref.read(generalPreferencesProvider).isSoundEnabled;
+            showAdaptiveActionSheet<void>(
+              context: context,
+              actions: [
+                BottomSheetAction(
+                  leading: Icon(isSoundEnabled ? Icons.volume_up : Icons.volume_off),
+                  makeLabel: (context) => Text(context.l10n.sound),
+                  onPressed: () =>
+                      ref.read(generalPreferencesProvider.notifier).toggleSoundEnabled(),
+                ),
+                BottomSheetAction(
+                  leading: const Icon(Icons.settings_outlined),
+                  makeLabel: (context) => Text(context.l10n.settingsSettings),
+                  onPressed: () =>
+                      Navigator.of(context).push(RetroSettingsScreen.buildRoute(options: options)),
+                ),
+              ],
+            );
+          },
+        ),
         if (state.isSolving) ...[
           BottomBarButton(
             icon: Icons.flag_outlined,
@@ -263,7 +269,7 @@ class const _BottomBar(final RetroOptions options) extends ConsumerWidget {
         ] else ...[
           if (state.feedback == RetroFeedback.done && state.hasMistakes)
             BottomBarButton(
-              icon: Icons.skip_previous,
+              icon: Icons.refresh,
               label: context.l10n.doItAgain,
               showLabel: true,
               onTap: ref.read(retroControllerProvider(options).notifier).restart,
@@ -280,8 +286,8 @@ class const _BottomBar(final RetroOptions options) extends ConsumerWidget {
             BottomBarButton(
               icon: Icons.play_arrow,
               label: context.l10n.mobileNextMistake,
-              showLabel: true,
-              blink: true,
+              // Not while the user looks for the move: this skips it.
+              prominent: state.feedback != .findMove && state.feedback != .evalMove,
               onTap: ref.read(retroControllerProvider(options).notifier).nextMistake,
             ),
           BottomBarGroup(
@@ -292,8 +298,7 @@ class const _BottomBar(final RetroOptions options) extends ConsumerWidget {
                 child: BottomBarButton(
                   key: const ValueKey('goto-previous'),
                   onTap: onGoBack,
-                  label: context.l10n.back,
-                  showLabel: true,
+                  label: context.l10n.prev,
                   icon: CupertinoIcons.chevron_back,
                   showTooltip: false,
                 ),
@@ -304,8 +309,7 @@ class const _BottomBar(final RetroOptions options) extends ConsumerWidget {
                   key: const ValueKey('goto-next'),
                   icon: CupertinoIcons.chevron_forward,
                   onTap: onGoForward,
-                  label: context.l10n.studyNext,
-                  showLabel: true,
+                  label: context.l10n.next,
                   showTooltip: false,
                 ),
               ),

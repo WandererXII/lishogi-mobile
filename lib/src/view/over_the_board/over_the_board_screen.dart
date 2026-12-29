@@ -24,6 +24,7 @@ import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/game_layout.dart';
 import 'package:lichess_mobile/src/widgets/local_game_clock_widget.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
@@ -36,7 +37,7 @@ class const OverTheBoardScreen({
   final Variant? variant,
 
   super.key,
-}) extends StatelessWidget {
+}) extends ConsumerWidget {
   static Route<void> buildRoute({Variant? variant, String? initialSfen}) {
     return buildScreenRoute(
       screen: OverTheBoardScreen(variant: variant, initialSfen: initialSfen),
@@ -44,10 +45,17 @@ class const OverTheBoardScreen({
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final title = Text(context.l10n.mobileOverTheBoard);
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
-      appBar: PlatformAppBar(title: Text(context.l10n.mobileOverTheBoard)),
+      appBar: PlatformAppBar(
+        title: VariantTitle(
+          variant: ref.watch(overTheBoardGameControllerProvider.select((s) => s.game.meta.variant)),
+          title: title,
+          subtitle: title,
+        ),
+      ),
       body: _Body(variant: variant, initialSfen: initialSfen),
     );
   }

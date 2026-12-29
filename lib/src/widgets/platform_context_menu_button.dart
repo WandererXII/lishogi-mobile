@@ -51,15 +51,10 @@ List<Widget> glassMenuItems(BuildContext context, List<ContextMenuEntry> entries
   );
   // The menu sizes itself from the items' max lines, not from their layout: only a title that
   // doesn't fit on one line gets two.
-  int maxLines(String title, {required bool hasLeading, required bool hasChevron}) {
+  int maxLines(String title, {required bool hasLeading}) {
     // The menu's (12pt) and the item's (16pt) horizontal padding, the 20pt icon or check mark with
-    // its 12pt gap, and the 16pt chevron of a submenu.
-    final width =
-        kGlassMenuWidth -
-        2 * 12.0 -
-        2 * 16.0 -
-        (hasLeading ? 20.0 + 12.0 : 0.0) -
-        (hasChevron ? 16.0 : 0.0);
+    // its 12pt gap.
+    final width = kGlassMenuWidth - 2 * 12.0 - 2 * 16.0 - (hasLeading ? 20.0 + 12.0 : 0.0);
     final painter = TextPainter(
       text: TextSpan(text: title, style: titleStyle),
       textDirection: Directionality.of(context),
@@ -82,11 +77,7 @@ List<Widget> glassMenuItems(BuildContext context, List<ContextMenuEntry> entries
       semanticsSelected: action.toggled == null && inChoiceGroup ? action.selected : null,
       titleStyle: titleStyle,
       subtitle: action.subtitle,
-      maxLines: maxLines(
-        action.label,
-        hasLeading: isCheckMenu || icon != null,
-        hasChevron: action.submenu != null,
-      ),
+      maxLines: maxLines(action.label, hasLeading: isCheckMenu || icon != null),
       icon: switch (action.toggled) {
         true => const Icon(CupertinoIcons.checkmark_circle_fill),
         false => const Icon(CupertinoIcons.circle),
@@ -98,9 +89,8 @@ List<Widget> glassMenuItems(BuildContext context, List<ContextMenuEntry> entries
               ? const Icon(Icons.check, color: Colors.transparent)
               : null,
       },
-      enabled: action.onPressed != null || action.submenu != null,
+      enabled: action.onPressed != null,
       onTap: action.onPressed ?? () {},
-      submenu: action.submenu != null ? glassMenuItems(context, action.submenu!) : null,
     );
   }
 
@@ -479,7 +469,7 @@ class const ContextMenuAction({
   final IconData? icon,
   required final String label,
 
-  /// A line below the label, such as the current choice of a [submenu].
+  /// A line below the label, such as the current choice.
   final String? subtitle,
   required final VoidCallback? onPressed,
 
@@ -499,11 +489,6 @@ class const ContextMenuAction({
   /// On iOS 26 and later, the action has a checked circle before the label when it is on, and an
   /// empty circle when it is off, in place of its [icon]. Elsewhere it is a checkbox menu item.
   final bool? toggled,
-
-  /// The entries of a submenu opened by this action, in place of [onPressed].
-  ///
-  /// On iOS 26 and later, a card that opens over the menu. Elsewhere a cascading Material menu.
-  final List<ContextMenuEntry>? submenu,
 }) extends StatelessWidget implements ContextMenuEntry {
   /// Whether this action shows its state with a check mark in an iOS 26 menu.
   bool get _hasCheckMark => selected || toggled != null;
@@ -567,13 +552,6 @@ class const _MaterialMenuAction({
             ],
           )
         : Icon(icon);
-    if (action.submenu case final submenu?) {
-      return SubmenuButton(
-        leadingIcon: leadingIcon,
-        menuChildren: _materialMenuItems(context, submenu),
-        child: child,
-      );
-    }
     return Semantics(
       selected: selected,
       child: MenuItemButton(

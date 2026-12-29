@@ -47,6 +47,7 @@ import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/settings.dart';
 import 'package:lichess_mobile/src/widgets/start_position_setting.dart';
 import 'package:lichess_mobile/src/widgets/variant_setting.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:lichess_mobile/src/widgets/yes_no_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shogiground/shogiground.dart';
@@ -93,7 +94,15 @@ class const OfflineComputerGameScreen({
 
     return PlatformScaffold(
       extendBodyBehindAppBar: false,
-      appBar: PlatformAppBar(title: AppBarTitleText(title)),
+      appBar: PlatformAppBar(
+        title: VariantTitle(
+          variant: ref.watch(
+            offlineComputerGameControllerProvider.select((s) => s.game.meta.variant),
+          ),
+          title: AppBarTitleText(title),
+          subtitle: Text(title),
+        ),
+      ),
       body: _Body(variant: variant, initialSfen: initialSfen),
     );
   }
@@ -336,18 +345,11 @@ class const _BottomBar({
             icon: Icons.flag_outlined,
           ),
           BottomBarButton(
-            label: context.l10n.mobileTakeback,
-            onTap: gameState.canTakeback && (gameState.game.casual || gameState.game.practiceMode)
-                ? () => ref.read(offlineComputerGameControllerProvider.notifier).takeback()
-                : null,
-            icon: CupertinoIcons.arrow_uturn_left,
-          ),
-          BottomBarButton(
             label: context.l10n.getAHint,
             onTap: _canGetHint(gameState)
                 ? () => ref.read(offlineComputerGameControllerProvider.notifier).hint()
                 : null,
-            icon: CupertinoIcons.lightbulb,
+            icon: Icons.lightbulb_outline,
             highlighted: gameState.hintMove != null,
           ),
         ],
@@ -371,7 +373,7 @@ class const _BottomBar({
                 icon: CupertinoIcons.chevron_forward,
                 showTooltip: false,
                 // The player may not see that it is their turn.
-                blink:
+                prominent:
                     canGoForward &&
                     !gameState.finished &&
                     gameState.turn == gameState.game.playerSide,
@@ -411,6 +413,12 @@ class const _BottomBar({
           makeLabel: (context) => Text(context.l10n.flipBoard),
           onPressed: () => ref.read(_isBoardFlippedProvider.notifier).toggle(),
         ),
+        if (gameState.canTakeback && (gameState.game.casual || gameState.game.practiceMode))
+          BottomSheetAction(
+            leading: const Icon(Icons.undo),
+            makeLabel: (context) => Text(context.l10n.mobileTakeback),
+            onPressed: ref.read(offlineComputerGameControllerProvider.notifier).takeback,
+          ),
         if (!gameState.finished && (gameState.game.casual || gameState.game.practiceMode))
           BottomSheetAction(
             leading: const Icon(Icons.biotech),

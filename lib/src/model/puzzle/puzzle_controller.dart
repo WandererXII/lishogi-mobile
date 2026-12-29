@@ -108,7 +108,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       pov: _gameTree.nodeAt(initialPath).position.turn,
       hintShown: false,
       resultSent: false,
-      shouldBlinkNextArrow: false,
+      shouldHighlightNextArrow: false,
     );
   }
 
@@ -186,7 +186,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       _goToNextNode();
 
       if (state.canGoNext) {
-        state = state.copyWith(shouldBlinkNextArrow: true);
+        state = state.copyWith(shouldHighlightNextArrow: true);
       }
     });
   }
@@ -360,7 +360,7 @@ class PuzzleController(final PuzzleContext initialContext) extends Notifier<Puzz
       node: newNode,
       lastMove: playedMove?.move,
       hint: null,
-      shouldBlinkNextArrow: false,
+      shouldHighlightNextArrow: false,
     );
   }
 
@@ -424,7 +424,7 @@ sealed class const PuzzleState._() with _$PuzzleState {
     /// The move to play, to show which piece it moves or drops.
     MoveOrDrop? hint,
     required bool resultSent,
-    required bool shouldBlinkNextArrow,
+    required bool shouldHighlightNextArrow,
     PuzzleContext? nextContext,
 
     /// Whether there is no other puzzle to play, until the app is online again.

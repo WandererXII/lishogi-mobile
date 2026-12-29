@@ -1,9 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lichess_mobile/src/model/auth/auth_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
@@ -15,9 +15,10 @@ import 'package:lichess_mobile/src/model/study/study_preferences.dart';
 import 'package:lichess_mobile/src/model/study/study_repository.dart';
 import 'package:lichess_mobile/src/model/user/user.dart';
 import 'package:lichess_mobile/src/view/study/study_screen.dart';
+import 'package:lichess_mobile/src/widgets/bottom_bar.dart';
 import 'package:lichess_mobile/src/widgets/variations_bar.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' show GlassNavigationShell;
-import 'package:material_ui/material_ui.dart' show TabBarView, TextButton;
+import 'package:material_ui/material_ui.dart' show Icons, TabBarView, TextButton;
 import 'package:mocktail/mocktail.dart';
 import 'package:shogiground/shogiground.dart';
 
@@ -149,6 +150,11 @@ void main() {
       expect(find.textContaining('wow'), findsOneWidget);
       expect(find.textContaining('P-34'), findsOneWidget);
       expect(find.textContaining('such shogi'), findsOneWidget);
+
+      final buttons = tester.widgetList<BottomBarButton>(find.byType(BottomBarButton)).toList();
+      expect(buttons, hasLength(lessThanOrEqualTo(5)));
+      expect(buttons.first.icon, Icons.menu);
+      expect(buttons.last.icon, CupertinoIcons.chevron_forward);
     });
 
     testWidgets(
@@ -499,6 +505,17 @@ void main() {
       await tester.pumpAndSettle(); // Wait for board to flip
 
       expect(tester.widget<Shogiboard>(find.byType(Shogiboard)).orientation, Side.gote);
+
+      // The ways to share are in the same menu.
+      expect(find.byIcon(Icons.more_horiz), findsNothing);
+      await tester.tap(findByTooltip('Menu'));
+      await tester.pumpAndSettle();
+      // Only a signed in user can like a study.
+      expect(find.byIcon(Icons.favorite_border), findsNothing);
+      await tester.tap(find.byIcon(Icons.share_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('Study URL'), findsOneWidget);
+      expect(find.text('GIF'), findsOneWidget);
     });
 
     testWidgets('Interactive study', (WidgetTester tester) async {

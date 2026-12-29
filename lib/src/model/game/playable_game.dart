@@ -199,9 +199,15 @@ PlayableGame _playableGameFromPick(RequiredPick pick) {
       ? positionFromSfen(initialSfen, rule: meta.variant.rule)
       : meta.variant.initialPosition;
 
+  // The moves are all it takes: positions, plies, captures and checks are worked out here.
+  final moves =
+      pick('usis').asListOrNull((usi) => usi.asUsiMoveOrThrow()) ??
+      // The round of a notification only has `steps`, whose first one is the initial position.
+      pick('steps').asListOrThrow((step) => step('usi').asUsiMoveOrNull()).nonNulls;
+
   final steps = [GameStep(position: position)];
-  for (final usi in pick('steps').asListOrThrow((step) => step('usi').asUsiMoveOrNull()).skip(1)) {
-    final (next, playedMove) = position.playMove(usi!);
+  for (final move in moves) {
+    final (next, playedMove) = position.playMove(move);
     position = next;
     steps.add(GameStep(playedMove: playedMove, position: position));
   }

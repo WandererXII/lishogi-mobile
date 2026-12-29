@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:dartshogi/dartshogi.dart';
 import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -23,8 +24,8 @@ import 'package:lichess_mobile/src/model/settings/preferences_storage.dart';
 import 'package:lichess_mobile/src/model/ui_events.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
+import 'package:lichess_mobile/src/view/analysis/analysis_player_widget.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_screen.dart';
-import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
 import 'package:lichess_mobile/src/view/analysis/tree_view.dart';
 import 'package:lichess_mobile/src/view/engine/engine_button.dart';
 import 'package:lichess_mobile/src/view/engine/engine_gauge.dart';
@@ -41,6 +42,7 @@ import 'package:shogiground/shogiground.dart';
 
 import '../../model/engine/fake_engine.dart';
 import '../../model/game/round_example_data.dart';
+import '../../network/fake_http_client_factory.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
 import '../../test_provider_scope.dart';
@@ -125,7 +127,12 @@ void main() {
         ),
       );
 
-      final toggleButton = find.byType(BoardSizeToggleButton);
+      Future<void> toggleFromMenu(WidgetTester tester, String label) async {
+        await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text(label));
+        await tester.pumpAndSettle();
+      }
 
       testWidgets('switches between the full size board and the small board', (tester) async {
         final app = await makeTestProviderScopeApp(tester, home: makeScreen());
@@ -133,25 +140,15 @@ void main() {
         await tester.pumpAndSettle();
 
         // A phone opens with the full size board.
-        expect(toggleButton, findsOneWidget);
-        expect(tester.widget<BoardSizeToggleButton>(toggleButton).smallBoard, isFalse);
-        expect(find.byIcon(CupertinoIcons.chevron_up), findsOneWidget);
         final fullBoardSize = tester.getSize(find.byType(Shogiboard)).width;
 
-        await tester.tap(toggleButton);
-        await tester.pumpAndSettle();
-
-        expect(tester.widget<BoardSizeToggleButton>(toggleButton).smallBoard, isTrue);
-        expect(find.byIcon(CupertinoIcons.chevron_down), findsOneWidget);
+        await toggleFromMenu(tester, 'Small board');
         expect(
           tester.getSize(find.byType(Shogiboard)).width,
           moreOrLessEquals(fullBoardSize * kSmallBoardScale),
         );
 
-        await tester.tap(toggleButton);
-        await tester.pumpAndSettle();
-
-        expect(tester.widget<BoardSizeToggleButton>(toggleButton).smallBoard, isFalse);
+        await toggleFromMenu(tester, 'Large board');
         expect(tester.getSize(find.byType(Shogiboard)).width, moreOrLessEquals(fullBoardSize));
       }, variant: kPlatformVariant);
 
@@ -165,7 +162,10 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(Shogiboard), findsOneWidget);
-        expect(toggleButton, findsNothing);
+        await tester.tap(find.widgetWithIcon(BottomBarButton, Icons.menu));
+        await tester.pumpAndSettle();
+        expect(find.text('Flip board'), findsOneWidget);
+        expect(find.text('Small board'), findsNothing);
       }, variant: kPlatformVariant);
     });
 
@@ -214,6 +214,139 @@ void main() {
       await tester.pumpAndSettle();
       expect(mate, findsOneWidget);
     });
+    testWidgets('keeps the name of an anonymous player on one line', (tester) async {
+      const gameId = GameId('xze7RH66');
+      final game = {
+        ...jsonDecode(analysedGameResponse) as Map<String, dynamic>,
+        'players': {'sente': <String, dynamic>{}, 'gote': <String, dynamic>{}},
+      };
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(
+          options: AnalysisOptions.archivedGame(orientation: Side.sente, gameId: gameId),
+        ),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(
+              () => MockClient((request) {
+                if (request.url.path == '/game/export/$gameId') {
+                  return mockResponse(jsonEncode(game), 200);
+                }
+                return mockResponse('', 404);
+              }),
+            );
+          }),
+        },
+      );
+
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      final names = find.descendant(
+        of: find.byType(AnalysisPlayerWidget),
+        matching: find.text('Anonymous'),
+      );
+      expect(names, findsNWidgets(2));
+      for (final paragraph in tester.renderObjectList<RenderParagraph>(
+        find.descendant(of: names, matching: find.byType(RichText)),
+      )) {
+        final lineHeight = paragraph.getFullHeightForCaret(const TextPosition(offset: 0));
+        expect(paragraph.size.height, lessThan(1.5 * lineHeight));
+        // Scaled down rather than cut.
+        expect(paragraph.didExceedMaxLines, isFalse);
+      }
+    });
+
+    testWidgets('has one menu, with an icon for each item and the ways to share', (tester) async {
+      const gameId = GameId('xze7RH66');
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(
+          options: AnalysisOptions.archivedGame(orientation: Side.sente, gameId: gameId),
+        ),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(
+              () => MockClient((request) {
+                return request.url.path == '/game/export/$gameId'
+                    ? mockResponse(analysedGameResponse, 200)
+                    : mockResponse('', 404);
+              }),
+            );
+          }),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      expect(findByTooltip('Menu'), findsOneWidget);
+      expect(find.byIcon(Icons.more_horiz), findsNothing);
+      await tester.tap(findByTooltip('Menu'));
+      await tester.pumpAndSettle();
+
+      final items = find.descendant(of: find.byType(Dialog), matching: find.byType(InkWell));
+      expect(
+        find.descendant(of: items, matching: find.byType(Icon)),
+        findsNWidgets(items.evaluate().length),
+      );
+      // Bookmark, share and settings are last, as in the menu of a game.
+      expect(find.byIcon(Icons.bookmark_add_outlined), findsOneWidget);
+      expect(
+        find.descendant(of: items.last, matching: find.byIcon(Icons.settings_outlined)),
+        findsOneWidget,
+      );
+
+      await tester.ensureVisible(find.byIcon(Icons.share_outlined));
+      await tester.tap(find.byIcon(Icons.share_outlined));
+      await tester.pumpAndSettle();
+      expect(find.text('CSA'), findsOneWidget);
+      expect(find.byIcon(Icons.gif_box_outlined), findsOneWidget);
+      expect(find.byIcon(Icons.link), findsOneWidget);
+    });
+
+    testWidgets('displays the clocks of a handicap game of the server', (tester) async {
+      const gameId = GameId('xze7RH66');
+      final game = {
+        ...jsonDecode(analysedGameResponse) as Map<String, dynamic>..remove('analysis'),
+        'initialSfen': 'lnsgkgsnl/7b1/ppppppppp/9/9/9/PPPPPPPPP/1B5R1/LNSGKGSNL w - 1',
+        'moves': '3c3d 7g7f 8c8d',
+        'clock': {'initial': 300, 'increment': 0, 'byoyomi': 30, 'periods': 1, 'totalTime': 300},
+        'clocks': [29900, 29800, 29500],
+      };
+      final app = await makeTestProviderScopeApp(
+        tester,
+        home: const AnalysisScreen(
+          options: AnalysisOptions.archivedGame(orientation: Side.sente, gameId: gameId),
+        ),
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(
+              () => MockClient((request) {
+                return request.url.path == '/game/export/$gameId'
+                    ? mockResponse(jsonEncode(game), 200)
+                    : mockResponse('', 404);
+              }),
+            );
+          }),
+        },
+      );
+      await tester.pumpWidget(app);
+      await tester.pumpAndSettle();
+
+      for (var i = 0; i < 3; i++) {
+        await tester.tap(find.byKey(const Key('goto-next')));
+        await tester.pumpAndSettle();
+      }
+      // The last of the moves is the second one of gote.
+      expect(find.text('04:55'), findsOneWidget);
+      expect(find.text('04:58'), findsOneWidget);
+
+      await tester.tap(find.byKey(const Key('goto-previous')));
+      await tester.pumpAndSettle();
+      expect(find.text('04:59'), findsOneWidget);
+      expect(find.text('04:58'), findsOneWidget);
+    });
+
     testWidgets('displays the clocks of a game played with a time control', (tester) async {
       const clocks = IListConst([
         Duration(minutes: 4, seconds: 59),

@@ -8,8 +8,8 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 /// A widget that enables immersive mode when focused.
 ///
-/// Immersive mode will hide the system UI (status bar and navigation bar) and
-/// force the device to stay awake.
+/// Immersive mode will hide the system UI (only the status bar on Android) and force the device to
+/// stay awake.
 class const ImmersiveModeWidget({
   required final Widget child,
   final bool Function()? shouldEnableOnFocusGained,
@@ -59,19 +59,23 @@ class const WakelockWidget({
   }
 }
 
-/// Immersive mode is a way to hide the system UI (status bar and navigation bar)
-/// and to force the device to stay awake.
+/// Immersive mode is a way to hide the system UI and to force the device to stay awake.
 class const ImmersiveMode._() {
   static const instance = ImmersiveMode._();
 
   /// Enable immersive mode.
   ///
-  /// This hides the system UI (status bar and navigation bar) and forces the
-  /// device to stay awake.
+  /// This hides the system UI and forces the device to stay awake.
+  ///
+  /// The navigation bar stays on Android: without it, the first back gesture only shows the system
+  /// bars again, and seems to do nothing.
   Future<void> enable() {
     return Future.wait([
       WakelockPlus.enable(),
-      SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky),
+      if (Platform.isAndroid)
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.manual, overlays: [SystemUiOverlay.bottom])
+      else
+        SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky),
     ]).then((_) {});
   }
 

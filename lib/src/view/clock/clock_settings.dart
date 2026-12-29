@@ -10,153 +10,127 @@ import 'package:material_ui/material_ui.dart';
 const _iconSize = 38.0;
 const _kIconPadding = EdgeInsets.all(10.0);
 
-class const ClockSettings({required final Orientation orientation, super.key})
-    extends ConsumerWidget {
+/// The strip between the two clocks.
+///
+/// While a clock runs, all it has is a button to pause. The others need the clock to be stopped, and
+/// are only there when it is.
+class const ClockSettings({super.key}) extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(clockToolControllerProvider);
-    final buttonsEnabled = !state.started || state.paused || state.flagged != null;
-    final clockOrientation = state.clockOrientation;
-
+    final (:isRunning, :canResume, :clockOrientation) = ref.watch(
+      clockToolControllerProvider.select(
+        (state) => (
+          isRunning: state.running,
+          canResume: state.paused && state.flagged == null,
+          clockOrientation: state.clockOrientation,
+        ),
+      ),
+    );
     final isSoundEnabled = ref.watch(
       generalPreferencesProvider.select((prefs) => prefs.isSoundEnabled),
     );
+    final controller = ref.read(clockToolControllerProvider.notifier);
 
-    return (orientation == Orientation.portrait ? Row.new : Column.new)(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        Expanded(
-          child: RotatedBox(
-            quarterTurns: clockOrientation.quarterTurns,
-            child: const _PlayResumeButton(_iconSize),
-          ),
-        ),
-        Expanded(
-          child: RotatedBox(
-            quarterTurns: clockOrientation.quarterTurns,
-            child: IconButton(
-              padding: _kIconPadding,
-              tooltip: context.l10n.reset,
-              iconSize: _iconSize,
-              onPressed: buttonsEnabled
-                  ? () {
-                      ref.read(clockToolControllerProvider.notifier).reset();
-                    }
-                  : null,
-              icon: const Icon(Icons.refresh),
+    if (isRunning) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0),
+        child: Tooltip(
+          message: context.l10n.pause,
+          child: FilledButton(
+            onPressed: controller.pause,
+            child: RotatedBox(
+              quarterTurns: clockOrientation.quarterTurns,
+              child: const Icon(Icons.pause, size: _iconSize),
             ),
           ),
         ),
-        Expanded(
-          child: RotatedBox(
-            quarterTurns: clockOrientation.quarterTurns,
-            child: IconButton(
-              padding: _kIconPadding,
-              tooltip: context.l10n.settingsSettings,
-              iconSize: _iconSize,
-              onPressed: buttonsEnabled
-                  ? () {
-                      final double screenHeight = MediaQuery.heightOf(context);
-                      showAdaptiveBottomSheet<void>(
-                        context: context,
-                        isScrollControlled: true,
-                        constraints: BoxConstraints(maxHeight: screenHeight - (screenHeight / 10)),
-                        builder: (BuildContext context) {
-                          // Seed from the last global choice, not the current per-side
-                          // times, so editing a single clock does not change what this
-                          // modal shows.
-                          final clockConfig = ref.watch(
-                            clockToolPreferencesProvider.select((prefs) => prefs.clockConfig),
-                          );
-                          return ClockConfigModal(
-                            clock: clockConfig,
-                            onSelected: ref
-                                .read(clockToolControllerProvider.notifier)
-                                .updateOptions,
-                          );
-                        },
-                      );
-                    }
-                  : null,
-              icon: const Icon(Icons.settings),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
+      child: Row(
+        children: [
+          if (canResume)
+            _ClockButton(
+              clockOrientation: clockOrientation,
+              label: context.l10n.mobileResume,
+              icon: Icons.play_arrow,
+              isFilled: true,
+              onPressed: controller.resume,
             ),
+          _ClockButton(
+            clockOrientation: clockOrientation,
+            label: context.l10n.reset,
+            icon: Icons.refresh,
+            onPressed: controller.reset,
           ),
-        ),
-        Expanded(
-          child: RotatedBox(
-            quarterTurns: clockOrientation.quarterTurns,
-            child: IconButton(
-              padding: _kIconPadding,
-              iconSize: _iconSize,
-              tooltip: context.l10n.sound,
-              onPressed: buttonsEnabled
-                  ? () => ref.read(generalPreferencesProvider.notifier).toggleSoundEnabled()
-                  : null,
-              icon: Icon(isSoundEnabled ? Icons.volume_up : Icons.volume_off),
-            ),
+          _ClockButton(
+            clockOrientation: clockOrientation,
+            label: context.l10n.settingsSettings,
+            icon: Icons.settings,
+            onPressed: () {
+              final screenHeight = MediaQuery.heightOf(context);
+              showAdaptiveBottomSheet<void>(
+                context: context,
+                isScrollControlled: true,
+                constraints: BoxConstraints(maxHeight: screenHeight - (screenHeight / 10)),
+                builder: (_) => ClockConfigModal(
+                  // Seed from the last global choice, not the current per-side times, so editing a
+                  // single clock does not change what this modal shows.
+                  clock: ref.read(clockToolPreferencesProvider).clockConfig,
+                  onSelected: controller.updateOptions,
+                ),
+              );
+            },
           ),
-        ),
-        Expanded(
-          child: RotatedBox(
-            quarterTurns: clockOrientation.quarterTurns,
-            child: IconButton(
-              padding: _kIconPadding,
-              iconSize: _iconSize,
-              tooltip: context.l10n.mobileFlipClock,
-              onPressed: buttonsEnabled
-                  ? () => ref
-                        .read(clockToolControllerProvider.notifier)
-                        .toggleOrientation(clockOrientation.toggle)
-                  : null,
-              icon: const Icon(Icons.screen_rotation),
-            ),
+          _ClockButton(
+            clockOrientation: clockOrientation,
+            label: context.l10n.sound,
+            icon: isSoundEnabled ? Icons.volume_up : Icons.volume_off,
+            onPressed: ref.read(generalPreferencesProvider.notifier).toggleSoundEnabled,
           ),
-        ),
-        Expanded(
-          child: RotatedBox(
-            quarterTurns: clockOrientation.quarterTurns,
-            child: IconButton(
-              padding: _kIconPadding,
-              tooltip: context.l10n.close,
-              iconSize: _iconSize,
-              onPressed: buttonsEnabled ? () => Navigator.of(context).pop() : null,
-              icon: const Icon(Icons.home),
-            ),
+          _ClockButton(
+            clockOrientation: clockOrientation,
+            label: context.l10n.mobileFlipClock,
+            icon: Icons.screen_rotation,
+            onPressed: () => controller.toggleOrientation(clockOrientation.toggle),
           ),
-        ),
-      ],
+          _ClockButton(
+            clockOrientation: clockOrientation,
+            label: context.l10n.close,
+            icon: Icons.home,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+        ],
+      ),
     );
   }
 }
 
-class const _PlayResumeButton(final double iconSize) extends ConsumerWidget {
+class const _ClockButton({
+  required final ClockOrientation clockOrientation,
+  required final String label,
+  required final IconData icon,
+  required final VoidCallback onPressed,
+  final bool isFilled = false,
+}) extends StatelessWidget {
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final controller = ref.read(clockToolControllerProvider.notifier);
-    final state = ref.watch(clockToolControllerProvider);
-
-    return !state.started
-        ? IconButton(
+  Widget build(BuildContext context) {
+    final makeButton = isFilled ? IconButton.filled : IconButton.new;
+    return Expanded(
+      child: RotatedBox(
+        quarterTurns: clockOrientation.quarterTurns,
+        child: Center(
+          child: makeButton(
             padding: _kIconPadding,
-            tooltip: context.l10n.play,
-            iconSize: iconSize,
-            onPressed: null,
-            icon: const Icon(Icons.play_arrow),
-          )
-        : state.paused
-        ? IconButton(
-            padding: _kIconPadding,
-            tooltip: context.l10n.mobileResume,
-            iconSize: iconSize,
-            onPressed: () => controller.resume(),
-            icon: const Icon(Icons.play_arrow),
-          )
-        : IconButton(
-            padding: _kIconPadding,
-            tooltip: context.l10n.pause,
-            iconSize: iconSize,
-            onPressed: state.flagged != null ? null : () => controller.pause(),
-            icon: const Icon(Icons.pause),
-          );
+            tooltip: label,
+            iconSize: _iconSize,
+            onPressed: onPressed,
+            icon: Icon(icon),
+          ),
+        ),
+      ),
+    );
   }
 }

@@ -83,14 +83,12 @@ String makeRoundJson(
       ? positionFromSfen(initialSfen)
       : Variant.standard.initialPosition;
   final initialPosition = position;
-  final steps = [
-    {'ply': position.ply, 'usi': null, 'sfen': position.sfen},
-  ];
+  final usis = <String>[];
   for (final usi in moves.split(' ').where((usi) => usi.isNotEmpty)) {
     final move = MoveOrDrop.parse(usi)!;
     assert(position.isLegal(move), '$usi is illegal in ${position.sfen}');
     position = position.playUnchecked(move);
-    steps.add({'ply': position.ply, 'usi': usi, 'sfen': position.sfen});
+    usis.add(usi);
   }
 
   Map<String, dynamic> playerJson(Side playerSide) {
@@ -122,13 +120,13 @@ String makeRoundJson(
       'sfen': position.sfen,
       'player': position.turn.name,
       'plies': position.ply,
-      'startedAtStep': 0,
+      'startedAtStep': initialPosition.moveNumber,
       'startedAtPly': initialPosition.ply,
       'source': source,
       'status': {'id': status.value, 'name': status.name},
       'createdAt': 1685698678928,
       'winner': ?winner?.name,
-      if (steps.length > 1) 'lastMove': steps.last['usi'],
+      'lastMove': ?usis.lastOrNull,
       ...game,
     },
     'player': {
@@ -181,13 +179,13 @@ String makeRoundJson(
       },
     'takebackable': true,
     'moretimeable': true,
-    if (status == .started && steps.length < 3 && clock != null)
+    if (status == .started && usis.length < 2 && clock != null)
       'expiration': {'idleMillis': 245, 'millisToMove': 30000},
     'chat': [
       {'u': 'Zidrox', 't': 'Good luck'},
       {'u': 'lishogi', 't': 'Takeback accepted'},
     ],
-    'steps': steps,
+    'usis': usis,
     ...round,
   });
 }

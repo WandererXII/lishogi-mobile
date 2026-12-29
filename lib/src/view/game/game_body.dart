@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/account/account_preferences.dart';
 import 'package:lichess_mobile/src/model/account/account_repository.dart';
 import 'package:lichess_mobile/src/model/account/ongoing_games_notifier.dart';
+import 'package:lichess_mobile/src/model/chat/chat_providers.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
 import 'package:lichess_mobile/src/model/common/notation.dart';
 import 'package:lichess_mobile/src/model/common/shogi.dart';
@@ -649,7 +650,6 @@ class const _GameBottomBar({
           hasBerserked: gameState.hasBerserked,
           playable: game.playable,
           isOver: _isOver(game),
-          analysable: game.finished && game.userAnalysable,
           resignable: game.resignable,
           offeringDraw: game.opponent?.offeringDraw == true,
           offeringRematch: gameState.canOfferRematch && game.opponent?.offeringRematch == true,
@@ -669,30 +669,22 @@ class const _GameBottomBar({
         data.chatOptions != null &&
         data.chatAvailable &&
         kidModeAsync.value == false;
-    final numPremoveLines = data.numPremoveLines;
-    final showNextGame =
-        data.playable && data.isCorrespondence && !data.offeringDraw && !data.proposingTakeback;
+    // Live, the opponent can answer at any time: the chat has its own button. Otherwise it is in the
+    // menu, which then tells about the unread messages.
+    final isLive = data.playable && !data.isCorrespondence;
+    final isChatInMenu = canShowChat && !isLive;
 
     return BottomBar(
       cupertinoGlass: true,
       children: [
         BottomBarButton(
           label: context.l10n.menu,
-          onTap: () {
-            _showGameMenu(context, ref);
-          },
+          onTap: () => _showGameMenu(context, ref, canShowChat: canShowChat),
           icon: Icons.menu,
+          badgeLabel: isChatInMenu ? ref.watch(chatBadgeProvider(data.chatOptions!)) : null,
         ),
         BottomBarGroup(
           children: [
-            if (data.canBerserk)
-              BottomBarButton(
-                label: context.l10n.arenaBerserk,
-                onTap: data.canBerserk && !data.hasBerserked
-                    ? ref.read(gameControllerProvider(id).notifier).berserk
-                    : null,
-                icon: LichessIcons.berserk,
-              ),
             if (data.playable && data.offeringDraw)
               BottomBarButton(
                 label: context.l10n.yourOpponentOffersADraw,
@@ -733,19 +725,16 @@ class const _GameBottomBar({
                     barrierDismissible: true,
                   );
                 },
-                icon: CupertinoIcons.arrowshape_turn_up_left,
+                icon: Icons.undo,
               )
-            else if (showNextGame)
+            else if (data.canBerserk && !data.hasBerserked)
               BottomBarButton(
-                label: context.l10n.analysis,
-                icon: Icons.biotech,
-                badgeLabel: (numPremoveLines ?? 0) > 0 ? numPremoveLines.toString() : null,
-                onTap: () => Navigator.of(context).push(
-                  AnalysisScreen.buildRoute(
-                    ref.read(gameControllerProvider(id)).requireValue.analysisOptions,
-                  ),
-                ),
+                label: context.l10n.arenaBerserk,
+                onTap: ref.read(gameControllerProvider(id).notifier).berserk,
+                icon: LichessIcons.berserk,
               )
+            else if (data.playable && data.isCorrespondence)
+              _AnalysisButton(id: id, numPremoveLines: data.numPremoveLines ?? 0)
             else if (data.isOver)
               BottomBarButton(
                 label: context.l10n.mobileShowResult,
@@ -776,18 +765,11 @@ class const _GameBottomBar({
                     : null,
                 icon: Icons.flag_outlined,
               ),
-            if (data.analysable)
-              BottomBarButton(
-                label: context.l10n.analysis,
-                icon: Icons.biotech,
-                onTap: () => Navigator.of(context).push(
-                  AnalysisScreen.buildRoute(
-                    ref.read(gameControllerProvider(id)).requireValue.analysisOptions,
-                  ),
-                ),
-              ),
-            if (canShowChat) ChatBottomBarButton(options: data.chatOptions!),
-            if (showNextGame)
+            if (isLive) ...[
+              if (canShowChat) ChatBottomBarButton(options: data.chatOptions!),
+            ] else if (data.isOver)
+              _AnalysisButton(id: id)
+            else if (data.playable)
               BottomBarButton(
                 label: context.l10n.mobileNextGame,
                 icon: Icons.skip_next,
@@ -817,7 +799,7 @@ class const _GameBottomBar({
     );
   }
 
-  Future<void> _showGameMenu(BuildContext context, WidgetRef ref) {
+  Future<void> _showGameMenu(BuildContext context, WidgetRef ref, {required bool canShowChat}) {
     final gameState = ref.read(gameControllerProvider(id)).requireValue;
     final boardPreferences = ref.read(boardPreferencesProvider);
     final notifier = ref.read(gameControllerProvider(id).notifier);
@@ -830,6 +812,23 @@ class const _GameBottomBar({
           makeLabel: (context) => Text(context.l10n.flipBoard),
           onPressed: () => ref.read(isBoardTurnedProvider.notifier).toggle(),
         ),
+        if (canShowChat && !(game.playable && game.isRealTime))
+          BottomSheetAction(
+            leading: const Icon(Icons.chat_bubble_outline),
+            makeLabel: (context) => Text(context.l10n.chatRoom),
+            onPressed: () =>
+                Navigator.of(context).push(ChatScreen.buildRoute(options: gameState.chatOptions!)),
+          ),
+        // The button of a correspondence game, when the answer to an offer takes its place.
+        if (game.playable &&
+            !game.isRealTime &&
+            (game.opponent?.offeringDraw == true || game.opponent?.proposingTakeback == true))
+          BottomSheetAction(
+            leading: const Icon(Icons.biotech),
+            makeLabel: (context) => Text(context.l10n.analysis),
+            onPressed: () =>
+                Navigator.of(context).push(AnalysisScreen.buildRoute(gameState.analysisOptions)),
+          ),
         if (game.abortable)
           BottomSheetAction(
             leading: const Icon(Icons.close),
@@ -872,7 +871,8 @@ class const _GameBottomBar({
         if (game.resignable &&
             (!game.isRealTime ||
                 game.opponent?.offeringDraw == true ||
-                game.opponent?.proposingTakeback == true))
+                game.opponent?.proposingTakeback == true ||
+                (gameState.canBerserk && !gameState.hasBerserked)))
           BottomSheetAction(
             leading: const Icon(Icons.flag_outlined),
             makeLabel: (context) => Text(context.l10n.resign),
@@ -943,6 +943,7 @@ class const _GameBottomBar({
             gameId: id.gameId,
             orientation: game.youAre ?? Side.sente,
             finished: game.finished,
+            variant: game.meta.variant,
           ),
         ),
         BottomSheetAction(
@@ -980,11 +981,37 @@ class const _GameBottomBar({
   }
 }
 
+/// Opens the analysis board with the game, or with the conditional moves of a game that is played.
+class const _AnalysisButton({required final GameFullId id, final int numPremoveLines = 0})
+    extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isEnabled = ref.watch(
+      gameControllerProvider(id).select((s) {
+        final game = s.value?.game;
+        return game != null && (game.playable || game.finished && game.userAnalysable);
+      }),
+    );
+    return BottomBarButton(
+      label: context.l10n.analysis,
+      icon: Icons.biotech,
+      badgeLabel: numPremoveLines > 0 ? numPremoveLines.toString() : null,
+      onTap: isEnabled
+          ? () => Navigator.of(context).push(
+              AnalysisScreen.buildRoute(
+                ref.read(gameControllerProvider(id)).requireValue.analysisOptions,
+              ),
+            )
+          : null,
+    );
+  }
+}
+
 /// A single self-watching move-navigation button (previous or next) for the
 /// game bottom bar.
 ///
 /// Isolated from [_GameBottomBar] so that the per-move changes it depends on
-/// (cursor position, blink hint) repaint only this button instead of rebuilding
+/// (cursor position, highlight) repaint only this button instead of rebuilding
 /// the whole bar on every move.
 class const _MoveNavButton({required final GameFullId id, required final bool forward})
     extends ConsumerWidget {
@@ -1014,7 +1041,7 @@ class const _MoveNavButton({required final GameFullId id, required final bool fo
       );
     }
 
-    final (canGoForward, blink) = ref.watch(
+    final (canGoForward, prominent) = ref.watch(
       gameControllerProvider(id).select((s) {
         final state = s.value;
         if (state == null) return (false, false);
@@ -1033,7 +1060,7 @@ class const _MoveNavButton({required final GameFullId id, required final bool fo
         label: context.l10n.next,
         icon: CupertinoIcons.chevron_forward,
         showTooltip: false,
-        blink: blink,
+        prominent: prominent,
       ),
     );
   }
@@ -1086,6 +1113,7 @@ Future<void> _showGameResultDialog(
       gameId: id.gameId,
       orientation: game.youAre ?? Side.sente,
       finished: game.finished,
+      variant: game.meta.variant,
     ),
   ),
   barrierDismissible: true,

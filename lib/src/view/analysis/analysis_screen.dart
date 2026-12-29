@@ -17,7 +17,7 @@ import 'package:lichess_mobile/src/view/analysis/analysis_actions.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_layout.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_player_widget.dart';
 import 'package:lichess_mobile/src/view/analysis/analysis_settings_screen.dart';
-import 'package:lichess_mobile/src/view/analysis/board_size_toggle_button.dart';
+import 'package:lichess_mobile/src/view/analysis/board_size.dart';
 import 'package:lichess_mobile/src/view/analysis/conditional_premoves.dart';
 import 'package:lichess_mobile/src/view/analysis/game_analysis_board.dart';
 import 'package:lichess_mobile/src/view/analysis/retro_screen.dart';
@@ -39,9 +39,9 @@ import 'package:lichess_mobile/src/widgets/list.dart';
 import 'package:lichess_mobile/src/widgets/misc.dart';
 import 'package:lichess_mobile/src/widgets/move_times_chart.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
-import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:lichess_mobile/src/widgets/user.dart';
 import 'package:lichess_mobile/src/widgets/variant_setting.dart';
+import 'package:lichess_mobile/src/widgets/variant_title.dart';
 import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
@@ -49,13 +49,7 @@ import 'package:share_plus/share_plus.dart';
 final _logger = Logger('AnalysisScreen');
 
 /// The fields of [AnalysisState] shown by [_AnalysisScreen] and its app bar.
-typedef _AnalysisScreenData = ({
-  ExportedGame? archivedGame,
-  Variant variant,
-  Side pov,
-  bool isComputerAnalysisAllowed,
-  bool hasMoveTimes,
-});
+typedef _AnalysisScreenData = ({ExportedGame? archivedGame, Variant variant, bool hasMoveTimes});
 
 class const AnalysisScreen({required final AnalysisOptions options, super.key})
     extends StatelessWidget {
@@ -87,8 +81,6 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
           AsyncData(value: final state) => AsyncData<_AnalysisScreenData>((
             archivedGame: state.archivedGame,
             variant: state.variant,
-            pov: state.pov,
-            isComputerAnalysisAllowed: state.isComputerAnalysisAllowed,
             hasMoveTimes: state.chartMoveTimes.isNotEmpty,
           )),
           AsyncError(:final error, :final stackTrace) => AsyncError<_AnalysisScreenData>(
@@ -104,14 +96,6 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
     if (asyncState case AsyncError(:final error, :final stackTrace)) {
       _logger.severe('Cannot load analysis:', error, stackTrace);
     }
-    final shareActions = value != null
-        ? _shareMenuActions(
-            archivedGame: value.archivedGame,
-            pov: value.pov,
-            canExportPosition: value.isComputerAnalysisAllowed || !value.variant.hasEngine,
-          )
-        : const <ContextMenuAction>[];
-
     // The same tree in every state, so that the scaffold and its app bar are updated, not replaced,
     // once the analysis is loaded.
     return WakelockWidget(
@@ -127,37 +111,13 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
               isImport: archivedGame.source.isImport,
               isTournament: archivedGame.data.tournamentId != null,
             ),
-            null when value != null => AppBarTitleText(context.l10n.analysis),
+            null when value != null => VariantTitle(
+              variant: value.variant,
+              title: AppBarTitleText(context.l10n.analysis),
+              subtitle: Text(context.l10n.analysis),
+            ),
             null => const ExportedGameTitleLoading(),
           },
-          actions: [
-            if (value != null)
-              ContextMenuIconButton(
-                icon: const Icon(Icons.more_horiz),
-                semanticsLabel: context.l10n.menu,
-                actions: [
-                  if (value.archivedGame case final archivedGame?)
-                    ContextMenuAction(
-                      icon: archivedGame.data.bookmarked == true
-                          ? Icons.bookmark_remove_outlined
-                          : Icons.bookmark_add_outlined,
-                      label: archivedGame.data.bookmarked == true
-                          ? context.l10n.mobileRemoveBookmark
-                          : context.l10n.bookmarkThisGame,
-                      onPressed: () => ref.read(ctrlProvider.notifier).toggleBookmark(),
-                    ),
-                  if (shareActions.isNotEmpty)
-                    ContextMenuAction(
-                      icon: Theme.of(context).platform == TargetPlatform.iOS
-                          ? Icons.ios_share_outlined
-                          : Icons.share_outlined,
-                      label: context.l10n.mobileShare,
-                      onPressed: null,
-                      submenu: shareActions,
-                    ),
-                ],
-              ),
-          ],
         ),
         body: switch (asyncState) {
           AsyncData(:final value) => _TabbedBody(
@@ -170,42 +130,6 @@ class _AnalysisScreenState() extends ConsumerState<_AnalysisScreen> {
         },
       ),
     );
-  }
-
-  List<ContextMenuAction> _shareMenuActions({
-    required ExportedGame? archivedGame,
-    required Side pov,
-    required bool canExportPosition,
-  }) {
-    return [
-      // Share the original game from the server: URL, GIF and KIF downloads.
-      if (archivedGame != null)
-        ...makeFinishedGameShareMenuActions(
-          context,
-          ref,
-          gameId: archivedGame.id,
-          orientation: pov,
-          finished: archivedGame.finished,
-        ),
-      // share position as SFEN can be used to quickly analyze a position, so engine must be allowed to access
-      if (canExportPosition)
-        ContextMenuAction(
-          label: context.l10n.mobileSharePositionAsSfen,
-          onPressed: () {
-            final currentState = ref.read(analysisControllerProvider(widget.options)).requireValue;
-            launchShareDialog(context, ShareParams(text: currentState.currentPosition.sfen));
-          },
-        ),
-      // Shares the main line. Can be used to quickly analyze a position too.
-      if (canExportPosition)
-        ContextMenuAction(
-          label: context.l10n.mobileShareMoves,
-          onPressed: () {
-            final notifier = ref.read(analysisControllerProvider(widget.options).notifier);
-            launchShareDialog(context, ShareParams(text: notifier.makeExportUsi()));
-          },
-        ),
-    ];
   }
 }
 
@@ -223,7 +147,7 @@ class _TabbedBodyState() extends State<_TabbedBody> with SingleTickerProviderSta
   late final List<AnalysisTab> tabs;
   late final TabController _tabController;
 
-  /// Whether the board is small, once switched with the bottom bar button; not persisted.
+  /// Whether the board is small, once switched in the menu; not persisted.
   bool? _smallBoard;
 
   @override
@@ -286,20 +210,14 @@ class const _Body({
     Widget? boardFooter;
     Widget? boardHeader;
     if (analysisState.archivedGame != null) {
-      final hasClock =
-          analysisState.isOnMainline &&
-          analysisState.currentPosition.ply < analysisState.archivedGame!.steps.length;
-      final footerPlayer = analysisState.archivedGame!.playerOf(pov);
-      final headerPlayer = analysisState.archivedGame!.playerOf(pov.opposite);
-      final footerClock = hasClock
-          ? analysisState.archivedGame!.archivedClockOf(pov, analysisState.currentPosition.ply)
-          : null;
-      final headerClock = hasClock
-          ? analysisState.archivedGame!.archivedClockOf(
-              pov.opposite,
-              analysisState.currentPosition.ply,
-            )
-          : null;
+      final archivedGame = analysisState.archivedGame!;
+      // Not the ply, which is 1 at the start of a handicap game and can be anything from a position.
+      final step = analysisState.currentPath.size;
+      final hasClock = analysisState.isOnMainline && step < archivedGame.steps.length;
+      final footerPlayer = archivedGame.playerOf(pov);
+      final headerPlayer = archivedGame.playerOf(pov.opposite);
+      final footerClock = hasClock ? archivedGame.archivedClockOf(pov, step) : null;
+      final headerClock = hasClock ? archivedGame.archivedClockOf(pov.opposite, step) : null;
       final result = analysisState.gameResult;
       boardFooter = AnalysisPlayerWidget(
         playerNameWidget: _PlayerName(player: footerPlayer),
@@ -437,7 +355,12 @@ class const _PlayerName({required final Player player}) extends StatelessWidget 
 
   @override
   Widget build(BuildContext context) {
-    if (player.user == null) return Text(player.fullName(context.l10n));
+    if (player.user == null) {
+      final name = Text(player.fullName(context.l10n), maxLines: 1, overflow: .ellipsis);
+      // "Anonymous" is only a little too wide next to a hand. The long name of an engine would be
+      // too small to read.
+      return player.isAI ? name : FittedBox(fit: .scaleDown, child: name);
+    }
 
     return LayoutBuilder(
       builder: (context, constraints) {
@@ -473,18 +396,10 @@ class const _BottomBar({
     return BottomBar(
       cupertinoGlass: true,
       children: [
-        BottomBarGroup(
-          children: [
-            BottomBarButton(
-              label: context.l10n.menu,
-              onTap: () {
-                _showAnalysisMenu(context, ref);
-              },
-              icon: Icons.menu,
-            ),
-            if (canToggleBoardSize(context))
-              BoardSizeToggleButton(smallBoard: smallBoard, onTap: onToggleSmallBoard),
-          ],
+        BottomBarButton(
+          label: context.l10n.menu,
+          onTap: () => _showAnalysisMenu(context, ref),
+          icon: Icons.menu,
         ),
         if (analysisState.isComputerAnalysisAllowed)
           EngineToggleButton(
@@ -538,21 +453,23 @@ class const _BottomBar({
     final mySide = authUser != null
         ? analysisState.archivedGame?.playerSideOf(authUser.user.id)
         : null;
+    // The position can be used to quickly analyze it elsewhere, so the engine must be allowed.
+    final canExportPosition =
+        analysisState.isComputerAnalysisAllowed || !analysisState.variant.hasEngine;
 
     return showAdaptiveActionSheet(
       context: context,
       actions: [
         BottomSheetAction(
-          makeLabel: (context) => Text(context.l10n.settingsSettings),
-          onPressed: () =>
-              Navigator.of(context).push(AnalysisSettingsScreen.buildRoute(options: options)),
-        ),
-        BottomSheetAction(
+          leading: const Icon(Icons.swap_vert),
           makeLabel: (context) => Text(context.l10n.flipBoard),
           onPressed: () => ref.read(analysisControllerProvider(options).notifier).toggleBoard(),
         ),
+        if (canToggleBoardSize(context))
+          makeBoardSizeAction(smallBoard: smallBoard, onToggle: onToggleSmallBoard),
         if (options case Standalone()) ...[
           BottomSheetAction(
+            leading: const Icon(Icons.category_outlined),
             makeLabel: (context) => Text(context.l10n.variant),
             onPressed: () => showVariantPicker(
               context,
@@ -561,6 +478,7 @@ class const _BottomBar({
             ),
           ),
           BottomSheetAction(
+            leading: const Icon(Icons.delete_outline),
             makeLabel: (context) => Text(context.l10n.mobileClearMoves),
             onPressed: () => ref
                 .read(analysisControllerProvider(options).notifier)
@@ -569,6 +487,7 @@ class const _BottomBar({
         ],
         if (analysisState.isEngineAvailable(evalPrefs) && analysisState.canShowThreat)
           BottomSheetAction(
+            leading: const Icon(Icons.crisis_alert),
             makeLabel: (context) => Text(
               analysisState.engineInThreatMode
                   ? context.l10n.mobileStopShowingThreat
@@ -577,18 +496,10 @@ class const _BottomBar({
             onPressed: () =>
                 ref.read(analysisControllerProvider(options).notifier).toggleEngineThreatMode(),
           ),
-        if (analysisState.archivedGame?.data.tournamentId != null)
-          BottomSheetAction(
-            makeLabel: (context) => Text(context.l10n.viewTournament),
-            onPressed: () {
-              Navigator.of(
-                context,
-              ).push(TournamentScreen.buildRoute(analysisState.archivedGame!.data.tournamentId!));
-            },
-          ),
         if (options case ArchivedGame())
           if (analysisState.canRequestServerAnalysis)
             BottomSheetAction(
+              leading: const Icon(Icons.analytics_outlined),
               makeLabel: (context) => Text(context.l10n.requestAComputerAnalysis),
               onPressed: () {
                 if (authUser == null) {
@@ -610,6 +521,7 @@ class const _BottomBar({
           if (analysisState.isComputerAnalysisAllowed)
             if (mySide != null)
               BottomSheetAction(
+                leading: const Icon(Icons.school_outlined),
                 makeLabel: (context) => Text(context.l10n.learnFromYourMistakes),
                 onPressed: () => Navigator.of(context).push(
                   RetroScreen.buildRoute((id: options.gameId!, initialSide: analysisState.pov)),
@@ -617,19 +529,21 @@ class const _BottomBar({
               )
             else ...[
               BottomSheetAction(
+                leading: const Icon(Icons.school_outlined),
                 makeLabel: (context) => Text(context.l10n.reviewXMistakes(context.l10n.sente)),
                 onPressed: () => Navigator.of(context)
                     .push(RetroScreen.buildRoute((id: options.gameId!, initialSide: Side.sente))),
               ),
               BottomSheetAction(
+                leading: const Icon(Icons.school_outlined),
                 makeLabel: (context) => Text(context.l10n.reviewXMistakes(context.l10n.gote)),
                 onPressed: () => Navigator.of(context)
                     .push(RetroScreen.buildRoute((id: options.gameId!, initialSide: Side.gote))),
               ),
             ],
-        // board editor can be used to quickly analyze a position, so engine must be allowed to access
-        if (analysisState.isComputerAnalysisAllowed || !analysisState.variant.hasEngine) ...[
+        if (canExportPosition) ...[
           BottomSheetAction(
+            leading: const Icon(Icons.edit_outlined),
             makeLabel: (context) => Text(context.l10n.boardEditor),
             onPressed: () => openBoardEditor(
               context,
@@ -639,6 +553,7 @@ class const _BottomBar({
             ),
           ),
           BottomSheetAction(
+            leading: const Icon(Icons.play_circle_outline),
             makeLabel: (context) => Text(context.l10n.continueFromHere),
             onPressed: () => showContinueFromHereMenu(
               context,
@@ -648,6 +563,7 @@ class const _BottomBar({
           ),
           if (authUser != null)
             BottomSheetAction(
+              leading: const Icon(Icons.library_add_outlined),
               makeLabel: (context) => Text(context.l10n.mobileAddToStudy),
               onPressed: () => Navigator.of(context).push(
                 AddToStudyScreen.buildRoute(
@@ -657,6 +573,102 @@ class const _BottomBar({
                 ),
               ),
             ),
+        ],
+        if (analysisState.archivedGame?.data.tournamentId != null)
+          BottomSheetAction(
+            leading: const Icon(Icons.emoji_events_outlined),
+            makeLabel: (context) => Text(context.l10n.viewTournament),
+            onPressed: () {
+              Navigator.of(
+                context,
+              ).push(TournamentScreen.buildRoute(analysisState.archivedGame!.data.tournamentId!));
+            },
+          ),
+        if (analysisState.archivedGame case final archivedGame?)
+          BottomSheetAction(
+            leading: Icon(
+              archivedGame.data.bookmarked == true
+                  ? Icons.bookmark_remove_outlined
+                  : Icons.bookmark_add_outlined,
+            ),
+            makeLabel: (context) => Text(
+              archivedGame.data.bookmarked == true
+                  ? context.l10n.mobileRemoveBookmark
+                  : context.l10n.bookmarkThisGame,
+            ),
+            onPressed: () =>
+                ref.read(analysisControllerProvider(options).notifier).toggleBookmark(),
+          ),
+        if (analysisState.archivedGame != null || canExportPosition)
+          BottomSheetAction(
+            leading: const Icon(Icons.share_outlined),
+            makeLabel: (context) => Text(context.l10n.mobileShare),
+            onPressed: () => _showShareSheet(context, ref, canExportPosition: canExportPosition),
+          ),
+        BottomSheetAction(
+          leading: const Icon(Icons.settings_outlined),
+          makeLabel: (context) => Text(context.l10n.settingsSettings),
+          onPressed: () =>
+              Navigator.of(context).push(AnalysisSettingsScreen.buildRoute(options: options)),
+        ),
+      ],
+    );
+  }
+
+  Future<void> _showShareSheet(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool canExportPosition,
+  }) {
+    final AnalysisState(:archivedGame, :variant, :pov, :currentPosition) = ref
+        .read(analysisControllerProvider(options))
+        .requireValue;
+    final notifier = ref.read(analysisControllerProvider(options).notifier);
+
+    return showShareActionSheet(
+      context: context,
+      actions: [
+        // Share the original game from the server: URL, GIF and KIF downloads.
+        if (archivedGame != null)
+          ...makeGameShareActions(
+            context,
+            ref,
+            gameId: archivedGame.id,
+            orientation: pov,
+            finished: archivedGame.finished,
+            variant: variant,
+          ),
+        // The website writes the KIF and CSA of its own games.
+        if (archivedGame == null && canExportPosition) ...[
+          BottomSheetAction(
+            leading: const Icon(Icons.description_outlined),
+            makeLabel: (_) => const Text('KIF'),
+            onPressed: () =>
+                launchShareDialog(context, ShareParams(text: makeKif(notifier.makeExportRecord()))),
+          ),
+          if (variant == .standard)
+            BottomSheetAction(
+              leading: const Icon(Icons.description_outlined),
+              makeLabel: (_) => const Text('CSA'),
+              onPressed: () => launchShareDialog(
+                context,
+                ShareParams(text: makeCsa(notifier.makeExportRecord())),
+              ),
+            ),
+        ],
+        if (canExportPosition) ...[
+          BottomSheetAction(
+            leading: const Icon(Icons.grid_on),
+            makeLabel: (context) => Text(context.l10n.mobileSharePositionAsSfen),
+            onPressed: () => launchShareDialog(context, ShareParams(text: currentPosition.sfen)),
+          ),
+          // Shares the main line.
+          BottomSheetAction(
+            leading: const Icon(Icons.format_list_numbered),
+            makeLabel: (context) => Text(context.l10n.mobileShareMoves),
+            onPressed: () =>
+                launchShareDialog(context, ShareParams(text: notifier.makeExportUsi())),
+          ),
         ],
       ],
     );

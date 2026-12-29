@@ -18,7 +18,7 @@ import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
 import 'package:lichess_mobile/src/view/analysis/retro_screen.dart';
-import 'package:material_ui/material_ui.dart' show TabBarView;
+import 'package:material_ui/material_ui.dart' show Icons, TabBarView;
 import 'package:mocktail/mocktail.dart';
 
 import '../../network/fake_http_client_factory.dart';
@@ -146,6 +146,21 @@ void main() {
       expect(find.text('Review Sente mistakes'), findsOneWidget);
     });
 
+    testWidgets('the sound and the settings are in the menu of the bar', (tester) async {
+      await tester.pumpWidget(await makeTestApp(tester, moves: '7g7f 3c3d'));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.more_horiz), findsNothing);
+
+      await tester.tap(findByTooltip('Menu'));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+      await tester.tap(find.byIcon(Icons.volume_up));
+      await tester.pumpAndSettle();
+      await tester.tap(findByTooltip('Menu'));
+      await tester.pumpAndSettle();
+      expect(find.byIcon(Icons.volume_off), findsOneWidget);
+    });
+
     testWidgets('the bottom bar floats over the tab view on iOS only', variant: kPlatformVariant, (
       WidgetTester tester,
     ) async {
@@ -222,9 +237,9 @@ void main() {
       await tester.pump(); // Wait for success message to appear
 
       expect(find.text('Good move'), findsOneWidget);
-      expect(find.text('Next'), findsOneWidget);
+      expect(find.byKey(const Key('goto-next')), findsOneWidget);
 
-      await tester.tap(find.text('Next mistake'));
+      await tester.tap(findByTooltip('Next mistake'));
       await tester.pump();
 
       expect(find.text('Done reviewing Sente mistakes'), findsOneWidget);
@@ -244,8 +259,8 @@ void main() {
       // Correct move should be on the board
       expect(boardHasPiece(tester, Square.parse('8d')!, gotePawn), isTrue);
 
-      expect(find.text('Next mistake'), findsOneWidget);
-      await tester.tap(find.text('Next mistake'));
+      expect(findByTooltip('Next mistake'), findsOneWidget);
+      await tester.tap(findByTooltip('Next mistake'));
       await tester.pump();
 
       expect(find.text('Done reviewing Gote mistakes'), findsOneWidget);

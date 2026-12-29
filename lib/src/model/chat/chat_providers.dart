@@ -37,3 +37,12 @@ final chatUnreadProvider = FutureProvider.autoDispose.family<int, ChatOptions>((
 ) async {
   return (await ref.watch(chatProvider(options).future))?.unreadMessages ?? 0;
 }, name: 'ChatUnreadProvider');
+
+/// The number of unread messages as a button shows it, null when there is none.
+final chatBadgeProvider = Provider.autoDispose.family<String?, ChatOptions>(
+  (ref, options) => switch (ref.watch(chatUnreadProvider(options))) {
+    AsyncData(:final value) when value > 0 => value < 10 ? '$value' : '9+',
+    _ => null,
+  },
+  name: 'ChatBadgeProvider',
+);

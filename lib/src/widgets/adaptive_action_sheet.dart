@@ -40,6 +40,16 @@ Future<T?> showAdaptiveActionSheet<T>({
   }
 }
 
+/// The sheet that the "Share" item of a menu opens, with the ways to share something.
+Future<void> showShareActionSheet({
+  required BuildContext context,
+  required List<BottomSheetAction> actions,
+}) => showAdaptiveActionSheet(
+  context: context,
+  title: Text(context.l10n.mobileShare, style: TextTheme.of(context).titleMedium),
+  actions: actions,
+);
+
 Future<T?> showConfirmDialog<T>(
   BuildContext context, {
   required Widget title,
@@ -289,7 +299,10 @@ Future<T?> showMaterialActionSheet<T>({
                       child: Row(
                         children: [
                           if (action.leading != null) ...[
-                            action.leading!,
+                            IconTheme.merge(
+                              data: IconThemeData(color: ColorScheme.of(context).onSurfaceVariant),
+                              child: action.leading!,
+                            ),
                             const SizedBox(width: 15),
                           ],
                           Expanded(

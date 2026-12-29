@@ -2,6 +2,7 @@ import 'package:dartshogi/dartshogi.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lichess_mobile/src/model/analysis/analysis_controller.dart';
 import 'package:lichess_mobile/src/model/common/id.dart';
+import 'package:lichess_mobile/src/model/common/shogi.dart';
 import 'package:lichess_mobile/src/model/game/exported_game.dart';
 import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/tab_navigation.dart';
@@ -12,7 +13,6 @@ import 'package:lichess_mobile/src/view/game/game_export.dart';
 import 'package:lichess_mobile/src/view/game/game_screen.dart';
 import 'package:lichess_mobile/src/view/game/game_screen_providers.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_action_sheet.dart';
-import 'package:lichess_mobile/src/widgets/platform_context_menu_button.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -49,20 +49,22 @@ void openGameScreen(
   );
 }
 
-/// Makes the game sharing actions of a "Share & export" submenu.
+/// Makes the actions of a [showShareActionSheet] for a game of the server.
 ///
 /// The game URL can always be shared; the GIF and KIF exports are only available once the game is
 /// [finished].
-List<ContextMenuAction> makeFinishedGameShareMenuActions(
+List<BottomSheetAction> makeGameShareActions(
   BuildContext context,
   WidgetRef ref, {
   required GameId gameId,
   required Side orientation,
   required bool finished,
+  required Variant variant,
 }) {
   return [
-    ContextMenuAction(
-      label: context.l10n.mobileShareGameURL,
+    BottomSheetAction(
+      leading: const Icon(Icons.link),
+      makeLabel: (context) => Text(context.l10n.mobileShareGameURL),
       onPressed: () {
         launchShareDialog(
           context,
@@ -71,18 +73,27 @@ List<ContextMenuAction> makeFinishedGameShareMenuActions(
       },
     ),
     if (finished) ...[
-      ContextMenuAction(
-        label: context.l10n.mobileGameAsGIF,
+      BottomSheetAction(
+        leading: const Icon(Icons.gif_box_outlined),
+        makeLabel: (context) => Text(context.l10n.mobileGameAsGIF),
         onPressed: () => shareGameGif(context, ref, gameId: gameId, orientation: orientation),
       ),
-      ContextMenuAction(
-        label: 'KIF: ${context.l10n.mobileDownloadAnnotated}',
+      BottomSheetAction(
+        leading: const Icon(Icons.description_outlined),
+        makeLabel: (context) => Text('KIF: ${context.l10n.mobileDownloadAnnotated}'),
         onPressed: () => shareGameKif(context, ref, gameId: gameId, annotated: true),
       ),
-      ContextMenuAction(
-        label: 'KIF: ${context.l10n.mobileDownloadRaw}',
+      BottomSheetAction(
+        leading: const Icon(Icons.description_outlined),
+        makeLabel: (context) => Text('KIF: ${context.l10n.mobileDownloadRaw}'),
         onPressed: () => shareGameKif(context, ref, gameId: gameId),
       ),
+      if (variant == .standard)
+        BottomSheetAction(
+          leading: const Icon(Icons.description_outlined),
+          makeLabel: (context) => const Text('CSA'),
+          onPressed: () => shareGameCsa(context, ref, gameId: gameId),
+        ),
     ],
   ];
 }
@@ -94,17 +105,15 @@ Future<void> showGameShareSheet(
   required GameId gameId,
   required Side orientation,
   required bool finished,
-}) => showAdaptiveActionSheet(
+  required Variant variant,
+}) => showShareActionSheet(
   context: context,
-  title: Text(context.l10n.mobileShare, style: TextTheme.of(context).titleMedium),
-  actions: [
-    for (final action in makeFinishedGameShareMenuActions(
-      context,
-      ref,
-      gameId: gameId,
-      orientation: orientation,
-      finished: finished,
-    ))
-      BottomSheetAction(makeLabel: (_) => Text(action.label), onPressed: action.onPressed!),
-  ],
+  actions: makeGameShareActions(
+    context,
+    ref,
+    gameId: gameId,
+    orientation: orientation,
+    finished: finished,
+    variant: variant,
+  ),
 );
