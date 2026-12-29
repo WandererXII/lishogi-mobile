@@ -40,6 +40,50 @@ class const Seek({
   })..['mode'] = rated ? 1 : 0;
 }
 
+/// A real time game that waits for an opponent in the lobby.
+class const Hook({
+  required final String id,
+
+  /// The socket of the player who offers it, null for a user of the mock.
+  final String? sri,
+  required final User? user,
+  required final ClockConfig clock,
+  required final bool rated,
+  final Rule rule = Rule.shogi,
+  final String color = 'random',
+  final String? ratingRange,
+
+  /// Pairs it with a user of the mock.
+  final Timer? answer,
+}) {
+  /// What [viewer] gets: only the owner is told the socket.
+  Json jsonFor(Client viewer) {
+    final perf = perfOf(rule, hasClock: true);
+    final minutes = clock.limit % 60 == 0
+        ? '${clock.limit ~/ 60}'
+        : (clock.limit / 60).toStringAsFixed(1);
+    return compact({
+      'id': id,
+      'sri': viewer.sri == sri ? sri : null,
+      'u': user?.name,
+      'cc': user?.countryCode,
+      'rating': user?.ratingIn(perf),
+      'clock': clock.increment > 0 && clock.byoyomi == 0
+          ? '$minutes+${clock.increment}'
+          : '$minutes|${clock.byoyomi}',
+      't': clock.estimatedTotal,
+      'i': clock.increment,
+      'b': clock.byoyomi,
+      'p': clock.periods,
+      'perf': perf,
+      'variant': rule == Rule.shogi ? null : rule.name,
+      'ra': rated ? 1 : null,
+      'c': color == 'random' ? null : color,
+      'rr': ratingRange,
+    });
+  }
+}
+
 /// Everything the server knows. It is made again at each start, always the same.
 class World() {
   this {
@@ -87,8 +131,8 @@ class World() {
   final challenges = <String, Challenge>{};
   final seeks = <Seek>[];
 
-  /// The real time seeks, by the `sri` of who waits in the lobby, with the time of their answer.
-  final hooks = <String, Timer>{};
+  /// The real time games that wait for an opponent, by id.
+  final hooks = <String, Hook>{};
   final clients = <Client>{};
 
   /// The games on TV, by channel.
@@ -266,6 +310,28 @@ class World() {
     }
   }
 
+  void addHook(Hook hook) {
+    removeHooksOf(hook.sri!);
+    hooks[hook.id] = hook;
+    for (final client in clients) {
+      if (client.path.startsWith('/lobby')) client.send('had', hook.jsonFor(client));
+    }
+  }
+
+  void removeHook(String id) {
+    final hook = hooks.remove(id);
+    if (hook == null) return;
+    hook.answer?.cancel();
+    tellLobby('hrm', id);
+  }
+
+  /// The hooks of the player at the socket [sri], who cancels them or leaves.
+  void removeHooksOf(String sri) {
+    for (final hook in hooks.values.where((hook) => hook.sri == sri).toList()) {
+      removeHook(hook.id);
+    }
+  }
+
   void addSeek(Seek seek) {
     seeks.add(seek);
     tellLobby('reload_seeks');
@@ -276,9 +342,9 @@ class World() {
     tellLobby('reload_seeks');
   }
 
-  void tellLobby(String type) {
+  void tellLobby(String type, [Object? data]) {
     for (final client in clients) {
-      if (client.path.startsWith('/lobby')) client.send(type);
+      if (client.path.startsWith('/lobby')) client.send(type, data);
     }
   }
 
@@ -338,7 +404,11 @@ class World() {
   }
 
   Round acceptChallenge(Challenge challenge, User? user) {
-    final round = start(challenge.accept(ids, by: user));
+    final game = challenge.accept(ids, by: user);
+    final round = start(game);
+    if (challenge.arrangement case (:final tournamentId, :final arrangementId)?) {
+      tournaments.onArrangementGame(tournamentId, arrangementId, game);
+    }
     onChallenge(challenge);
     return round;
   }
@@ -504,6 +574,43 @@ class World() {
       moves.forEach(game.play);
       game.movedAt = DateTime.now().subtract(const Duration(hours: 5));
       start(game);
+    }
+    for (final hook in [
+      Hook(
+        id: ids.next(8),
+        user: users['hayato'],
+        clock: const ClockConfig(limit: 600, byoyomi: 30),
+        rated: true,
+      ),
+      Hook(
+        id: ids.next(8),
+        user: users['sora'],
+        clock: const ClockConfig(limit: 180, increment: 2),
+        rated: false,
+        color: 'gote',
+      ),
+      Hook(
+        id: ids.next(8),
+        user: users['tsubaki'],
+        clock: const ClockConfig(limit: 300),
+        rated: true,
+        ratingRange: '2400-2900',
+      ),
+      Hook(
+        id: ids.next(8),
+        user: users['minori'],
+        clock: const ClockConfig(limit: 300, byoyomi: 10),
+        rated: true,
+        rule: Rule.minishogi,
+      ),
+      Hook(
+        id: ids.next(8),
+        user: null,
+        clock: const ClockConfig(limit: 0, byoyomi: 10),
+        rated: false,
+      ),
+    ]) {
+      hooks[hook.id] = hook;
     }
     seeks.addAll([
       Seek(id: ids.next(8), user: users['sora']!, days: 3, rated: true),

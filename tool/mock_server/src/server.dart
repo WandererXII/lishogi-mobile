@@ -155,7 +155,7 @@ class MockServer({final void Function(String line) log = _noLog}) {
       onDone: () {
         log('WS closed ${client.path}');
         world.clients.remove(client);
-        if (client.path.startsWith('/lobby')) world.hooks.remove(client.sri)?.cancel();
+        if (client.path.startsWith('/lobby')) world.removeHooksOf(client.sri);
         seat.leave(client);
       },
     );
@@ -287,8 +287,33 @@ class MockServer({final void Function(String line) log = _noLog}) {
             },
             opponent: seek.user,
           );
+      case 'hookIn':
+        client.send('hooks', [for (final hook in world.hooks.values) hook.jsonFor(client)]);
+      case 'join':
+        final hook = world.hooks[data];
+        if (hook == null ||
+            hook.sri == client.sri ||
+            (hook.user == null) != (client.user == null)) {
+          return;
+        }
+        world
+          ..removeHooksOf(client.sri)
+          ..removeHook(hook.id)
+          ..pair(
+            client.sri,
+            user: client.user,
+            clock: hook.clock,
+            rated: hook.rated,
+            rule: hook.rule,
+            color: switch (hook.color) {
+              'sente' => 'gote',
+              'gote' => 'sente',
+              _ => 'random',
+            },
+            opponent: hook.user,
+          );
       case 'cancel':
-        world.hooks.remove(client.sri)?.cancel();
+        world.removeHooksOf(client.sri);
       case 'cancelSeek':
         world.removeSeek('$data');
     }

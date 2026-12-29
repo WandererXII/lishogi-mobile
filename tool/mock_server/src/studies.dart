@@ -144,9 +144,12 @@ class Studies(final Map<String, User> users, final Ids ids, final Iterable<Game>
     if (data is! Json) return;
     final chapter = study.chapter('${data['ch']}');
     final path = '${data['path'] ?? ''}';
-    final node = chapter?.root.at(path);
-    if (chapter == null || node == null) {
-      client.send('reload');
+    if (chapter == null) return;
+    // To the author of a change that is refused.
+    void reload() => client.send('reload', {'chapterId': chapter.id});
+    final node = chapter.root.at(path);
+    if (node == null) {
+      reload();
       return;
     }
     final who = {'u': user.id, 's': client.sri};
@@ -157,6 +160,7 @@ class Studies(final Map<String, User> users, final Ids ids, final Iterable<Game>
         final child = node.add('${data['usi']}');
         if (child == null) {
           client.send('stepFailure');
+          reload();
           return;
         }
         client.send('node', {'path': path, 'node': child.json(), 'ch': chapter.id});

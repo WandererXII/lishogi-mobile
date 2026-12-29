@@ -174,9 +174,14 @@ class Inbox(final World world) {
     final me = client.user;
     switch (type) {
       case 'msgSend':
-        final {'dest': dest, 'text': text} = data! as Json;
+        final message = data! as Json;
+        final {'dest': dest, 'text': text} = message;
         final contact = world.users[dest];
         if (me == null || contact == null) return true;
+        if ('$text'.toLowerCase().contains('fail') || contact.blocking.contains(me.id)) {
+          _tell(me, 'msgReject', {'dest': contact.id, 'reason': 'reject', 'id': ?message['id']});
+          return true;
+        }
         send(me, contact, '$text');
         final delay = world.bots.delay;
         Timer(delay, () => _thread(me, contact).unreadBy.remove(contact));

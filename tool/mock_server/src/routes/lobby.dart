@@ -10,7 +10,7 @@ import '../users.dart';
 import '../world.dart';
 
 /// How long before someone answers a seek.
-const _pairAfter = Duration(seconds: 2);
+const _pairAfter = Duration(seconds: 6);
 
 /// Seeks, challenges and games against the computer.
 void addLobbyRoutes(Router router, World world) {
@@ -29,14 +29,27 @@ void addLobbyRoutes(Router router, World world) {
       if (isRealTime) {
         final clock = _clockOfSetup(form);
         if (clock == null) return const Reply.error(400, 'Invalid clock');
-        world.hooks.remove(sri)?.cancel();
-        world.hooks[sri] = Timer(
-          _pairAfter,
-          () => world.pair(sri, user: me, clock: clock, rated: rated, color: color, rule: rule),
+        final id = world.ids.next(8);
+        world.addHook(
+          Hook(
+            id: id,
+            sri: sri,
+            user: me,
+            clock: clock,
+            rated: rated,
+            rule: rule,
+            color: color,
+            ratingRange: form['ratingRange'],
+            answer: Timer(_pairAfter, () {
+              world
+                ..removeHook(id)
+                ..pair(sri, user: me, clock: clock, rated: rated, color: color, rule: rule);
+            }),
+          ),
         );
         return Reply.json({
           'ok': true,
-          'hook': {'id': sri, 'seek': false},
+          'hook': {'id': id, 'seek': false},
         });
       }
       if (me == null) return const Reply.error(400, 'Sign in to play by correspondence');
@@ -93,7 +106,15 @@ void addLobbyRoutes(Router router, World world) {
     ..get('/challenge/:id', (request) {
       final challenge = challengeOf(request);
       return Reply.json({
-        'challenge': challenge.json(viewer: request.user),
+        'challenge': challenge.json(
+          direction: switch (request.user) {
+            null => null,
+            final user when user == challenge.challenger => 'out',
+            final user when user == challenge.destUser => 'in',
+            _ => null,
+          },
+          viewer: request.user,
+        ),
         'socketVersion': challenge.room.version,
       });
     })
@@ -132,6 +153,14 @@ void addLobbyRoutes(Router router, World world) {
         ...challenge.json(direction: isOpen ? null : 'out', viewer: request.user),
         'socketVersion': challenge.room.version,
       });
+    })
+    ..post('/challenge/tournament/:tourId/:arrangement', (request) {
+      final challenge = world.tournaments.challenge(
+        world.tournaments.of(request.param('tourId')),
+        Uri.decodeComponent(request.param('arrangement')),
+        request.me,
+      );
+      return Reply.json({'redirect': '/challenge/${challenge.id}'});
     })
     ..post('/challenge/:id/accept', (request) {
       final challenge = challengeOf(request);

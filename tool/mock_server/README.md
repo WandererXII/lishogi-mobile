@@ -21,7 +21,8 @@ stays good when the mock starts again.
 
 ## What happens by itself
 
-- A real time seek is answered after 2 seconds, one by correspondence after 8. Challenges are accepted after 3.
+- The lobby has games to join. A real time seek is answered after 6 seconds, one by correspondence
+  after 8. Challenges are accepted after 3.
 - Opponents move after 0.9 seconds, with legal moves. They accept takebacks and rematches, and answer in the chat.
 - The server keeps the clocks: increment, byoyomi and periods, flags, lag. A game whose first moves do not come is aborted.
 - Two games are always on TV.
@@ -53,6 +54,8 @@ curl 'localhost:9999/mock/games/last'
 | `/mock/network?delay=500` | Holds back each answer, in milliseconds. |
 | `/mock/network?fail=/api/account&status=500&times=1` | The next requests for a path fail. |
 | `/mock/tournament/:id/{start,finish,pair}` | Starts or ends a tournament, or begins the next game of the user. |
+| `/mock/tournament/:id/challenge?from=sora` | A player of a round-robin or organized one wants to play their game with the user. |
+| `/mock/tournament/:id/suggest?from=sora&hours=24` | The same player suggests a time. |
 | `/mock/tournament/:id/{accept,deny}` | Answers the players who asked to join. |
 | `/mock/tournament/:id/say?text=Hello` | Someone writes in the chat. |
 | `/mock/message?from=sora&text=Hello` | A private message for the user. `typing=true` instead of `text`: is typing. |
@@ -64,7 +67,8 @@ A game from a position, for example a mate in one: `/mock/challenge` with an `sf
 ## What is there
 
 - Tournaments: `mockTou1` a running arena, `2` to come, `3` finished, `4` refused for its rating limit, `5` with the password
-  `shogi`, `6` a team battle, `7` a round-robin with the user in it, `8` an organized one, where one asks to join.
+  `shogi`, `6` a team battle, `7` a round-robin with the user in it, `8` an organized one, where one asks to join,
+  `9` one organized by the user. Opponents accept a suggested time, or suggest another with `declines=true`.
 - Studies: `mockStu1` has variations, a gamebook, a game and drawn shapes, `mockStu2` mates. The rest fill the lists.
 - Puzzles: 34, with their ratings, of both kinds of lishogi. After a change of `src/puzzle_data.dart`, run
   `dart run tool/mock_server/check_puzzles.dart`: it plays the solutions and tells which ones are wrong.
@@ -72,7 +76,7 @@ A game from a position, for example a mate in one: `/mock/challenge` with an `sf
   user.
 - Forum: `/forum/general-shogi-discussion/which-castle-for-beginners` has 38 posts, others are sticky, closed, archived.
   Whatever is posted with the word `fail` is refused.
-- Messages: Sora (unread), Hayato (230, for the paging), Minori (a link).
+- Messages: Sora (unread), Hayato (230, for the paging), Minori (a link). One with the word `fail` is refused.
 
 ## Files
 

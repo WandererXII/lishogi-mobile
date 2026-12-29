@@ -25,6 +25,7 @@ typedef Score = ({int value, int flag, bool? isWin, bool isBerserk});
 class Competitor(final User user, {final String? team, final int order = 0}) {
   final int rating = user.rating;
   bool isWithdrawn = false;
+  bool isKicked = false;
   int arrangementPoints = 0;
   final games = <Game>[];
 
@@ -94,12 +95,34 @@ class Arrangement(
   required final User? user2,
   final String? name,
   final String? color,
-  final DateTime? scheduledAt,
+
+  /// When the players agreed to play, or the organizer decided it.
+  var DateTime? scheduledAt,
+  final bool isTimeLocked = false,
+
+  /// The points of a win, a draw and a loss, if they are not the usual ones.
+  final ({int w, int d, int l})? points,
 }) {
   Game? game;
 
+  /// The games whose results were annulled.
+  final annulled = <Game>[];
+
+  /// The times that the players suggest, by the id of the user.
+  final suggestions = <String, DateTime>{};
+
+  bool isPlayer(User user) => user == user1 || user == user2;
+
+  int pointsOf(User user) {
+    final (:w, :d, :l) = points ?? (w: 3, d: 2, l: 1);
+    final winner = game?.winner;
+    return winner == null ? d : (game!.player(winner).user == user ? w : l);
+  }
+
   Json get json {
-    Json? player(User? user) => user == null ? null : {'id': user.id};
+    Json? player(User? user) => user == null
+        ? null
+        : {'id': user.id, 'scheduledAt': ?suggestions[user.id]?.millisecondsSinceEpoch};
     final game = this.game;
     return compact({
       'id': id,
@@ -107,12 +130,18 @@ class Arrangement(
       'user2': player(user2),
       'name': name,
       'color': game == null ? color : (game.sente.user == user1 ? 'sente' : 'gote'),
+      'points': switch (points) {
+        (:final w, :final d, :final l) => {'w': w, 'd': d, 'l': l},
+        null => null,
+      },
       'gameId': game?.id,
+      'prevGameIds': annulled.isEmpty ? null : [for (final game in annulled) game.id],
       'startedAt': game?.createdAt.millisecondsSinceEpoch,
       'status': game?.status.id,
       'winner': game?.winner == null ? null : game!.player(game.winner!).user?.id,
       'plies': game == null || game.isPlayable ? null : game.playedPlies,
       'scheduledAt': scheduledAt?.millisecondsSinceEpoch,
+      'locked': isTimeLocked,
     });
   }
 }
@@ -148,6 +177,9 @@ class Tournament({
   TournamentStatus status = .created;
   Game? featured;
 
+  /// Whether the organizer keeps new players out.
+  bool isClosed = false;
+
   /// When the users who left may join again.
   final pausedUntil = <String, DateTime>{};
   final pauses = <String, int>{};
@@ -170,7 +202,9 @@ class Tournament({
     final scores = {for (final one in competitors.values) one: scoreOf(one)};
     return competitors.values.toList()..sort((a, b) {
       final byScore = scores[b]!.compareTo(scores[a]!);
-      return byScore != 0 ? byScore : b.rating.compareTo(a.rating);
+      if (byScore != 0) return byScore;
+      // Elsewhere, who joined first is ranked higher.
+      return isArena ? b.rating.compareTo(a.rating) : a.order.compareTo(b.order);
     });
   }
 
@@ -183,7 +217,12 @@ class Tournament({
   };
 
   Json? _clockJson() => switch (clock) {
-    final clock? => {'limit': clock.limit, 'byoyomi': clock.byoyomi, 'increment': clock.increment},
+    final clock? => {
+      'limit': clock.limit,
+      'byoyomi': clock.byoyomi,
+      'increment': clock.increment,
+      'periods': clock.periodsTotal,
+    },
     null => {'days': days},
   };
 
@@ -246,6 +285,11 @@ class Tournament({
         'candidatesOnly': candidatesOnly,
         'isCandidate': candidates.contains(me),
         'isDenied': denied.contains(me),
+        'isClosed': isClosed,
+        if (me != null && me.id == createdBy) ...{
+          'candidates': [for (final user in candidates) user.light],
+          'denied': [for (final user in denied) user.light],
+        },
         'nbActivePlayers': isArena && isStarted && mine != null && competitors.length < 30
             ? competitors.values.where((one) => !one.isWithdrawn).length
             : null,
@@ -358,11 +402,12 @@ class Tournament({
           'order': one.order,
           'rating': one.rating,
           'score': one.arrangementPoints,
-          'magicScore': one.arrangementPoints * 1000,
+          'magicScore': one.isKicked ? 0 : one.arrangementPoints * 10000 + 1000 - one.order,
           ...compact({
             'title': one.user.title,
             'countryCode': one.user.countryCode,
             'withdraw': one.isWithdrawn,
+            'kicked': one.isKicked,
           }),
         },
     ],

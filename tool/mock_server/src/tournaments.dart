@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'challenge.dart';
 import 'clock.dart';
 import 'game.dart';
 import 'http.dart';
@@ -128,6 +129,106 @@ class Tournaments(final World world) {
     return game;
   }
 
+  /// The arrangement of [tournament] with this [id], created for a round-robin if it is not there.
+  Arrangement? arrangementOf(Tournament tournament, String id) {
+    final found = tournament.arrangements.where((one) => one.id == id).firstOrNull;
+    if (found != null || tournament.format != .robin) return found;
+    final users = [for (final user in id.split('/').last.split(';')) world.users[user]];
+    if (users.length != 2 || users.any((user) => !tournament.competitors.containsKey(user?.id))) {
+      return null;
+    }
+    final arrangement = Arrangement(id, user1: users.first, user2: users.last);
+    tournament.arrangements.add(arrangement);
+    return arrangement;
+  }
+
+  /// The game to play between two players.
+  Arrangement? arrangementBetween(Tournament tournament, User one, User other) =>
+      tournament.format == .robin
+      ? arrangementOf(tournament, robinId(tournament.id, one, other))
+      : tournament.arrangements
+            .where((arrangement) => arrangement.isPlayer(one) && arrangement.isPlayer(other))
+            .where((arrangement) => arrangement.game == null)
+            .firstOrNull;
+
+  static String robinId(String tournamentId, User one, User other) =>
+      '$tournamentId/${([one.id, other.id]..sort()).join(';')}';
+
+  /// Two players agree on a time when they suggest the same one, within a minute.
+  void suggestTime(Tournament tournament, Arrangement arrangement, User user, DateTime? time) {
+    if (!arrangement.isPlayer(user) || arrangement.game != null || arrangement.isTimeLocked) return;
+    if (time != null) {
+      arrangement.suggestions[user.id] = time;
+    } else {
+      arrangement.suggestions.remove(user.id);
+    }
+    final opponent = user == arrangement.user1 ? arrangement.user2 : arrangement.user1;
+    final theirs = arrangement.suggestions[opponent?.id];
+    arrangement.scheduledAt =
+        time != null && theirs != null && theirs.difference(time).inSeconds.abs() < 60
+        ? theirs
+        : null;
+    tournament.room.emit('arrangement', arrangement.json);
+  }
+
+  /// The challenge of [user] to play an arrangement: that of the opponent, if there is one.
+  Challenge challenge(Tournament tournament, String id, User user) {
+    final arrangement = arrangementOf(
+      tournament,
+      tournament.format == .robin ? '${tournament.id}/$id' : id,
+    );
+    if (arrangement == null || !arrangement.isPlayer(user)) throw Reply.notFound;
+    final opponent = user == arrangement.user1 ? arrangement.user2 : arrangement.user1;
+    if (!tournament.isStarted || arrangement.game != null || opponent == null) {
+      throw const Reply.error(400, 'This game cannot be played now');
+    }
+    final active = world.challenges.values.where(
+      (challenge) => challenge.isActive && challenge.arrangement?.arrangementId == arrangement.id,
+    );
+    if (active.firstOrNull case final challenge?) return challenge;
+    final challenge = Challenge(
+      id: world.ids.next(8),
+      challenger: user,
+      destUser: opponent,
+      clock: tournament.clock,
+      daysPerTurn: tournament.days,
+      rated: tournament.rated,
+      color: switch (arrangement.color) {
+        null => 'random',
+        final color when user == arrangement.user1 => color,
+        final color => color == 'sente' ? 'gote' : 'sente',
+      },
+      arrangement: (tournamentId: tournament.id, arrangementId: arrangement.id),
+    );
+    world.addChallenge(challenge);
+    return challenge;
+  }
+
+  /// A challenge for an arrangement was accepted. As on lishogi, there is no `redirect`.
+  void onArrangementGame(String tournamentId, String arrangementId, Game game) {
+    final tournament = of(tournamentId);
+    final arrangement = arrangementOf(tournament, arrangementId)!;
+    arrangement
+      ..game = game
+      ..suggestions.clear();
+    for (final user in [arrangement.user1, arrangement.user2]) {
+      tournament.competitors[user?.id]?.games.add(game);
+    }
+    tournament.room.emit('reload', null);
+  }
+
+  void _annul(Tournament tournament, Arrangement arrangement) {
+    final game = arrangement.game;
+    if (game == null || game.isPlayable) return;
+    for (final user in [arrangement.user1!, arrangement.user2!]) {
+      tournament.competitors[user.id]?.arrangementPoints -= arrangement.pointsOf(user);
+    }
+    arrangement
+      ..annulled.add(game)
+      ..game = null;
+    tournament.room.emit('reload', null);
+  }
+
   /// The players of [arrangement] agreed to play it now.
   Game startArrangement(Tournament tournament, Arrangement arrangement) {
     final Arrangement(:user1!, :user2!) = arrangement;
@@ -178,7 +279,7 @@ class Tournaments(final World world) {
     }
     for (final arrangement in tournament.arrangements) {
       if (arrangement.game == game) {
-        _givePoints(tournament, game);
+        _givePoints(tournament, arrangement);
         tournament.room.emit('arrangement', arrangement.json);
       }
     }
@@ -191,13 +292,9 @@ class Tournaments(final World world) {
     tournament.room.emit('reload', null);
   }
 
-  void _givePoints(Tournament tournament, Game game) {
-    for (final side in [game.sente, game.gote]) {
-      final competitor = tournament.competitors[side.user?.id];
-      if (competitor == null) continue;
-      competitor.arrangementPoints += game.winner == null
-          ? 1
-          : (game.player(game.winner!) == side ? 2 : 0);
+  void _givePoints(Tournament tournament, Arrangement arrangement) {
+    for (final user in [arrangement.user1!, arrangement.user2!]) {
+      tournament.competitors[user.id]?.arrangementPoints += arrangement.pointsOf(user);
     }
   }
 
@@ -207,6 +304,7 @@ class Tournaments(final World world) {
   bool join(Tournament tournament, User user, {String? password, String? team}) {
     final known = tournament.competitors[user.id];
     if (tournament.isFinished || tournament.refusalOf(user) != null) return false;
+    if (known == null && tournament.isClosed) return false;
     if (known == null && tournament.password != null && tournament.password != password) {
       return false;
     }
@@ -231,13 +329,32 @@ class Tournaments(final World world) {
   /// The organizer answers the players who asked to join.
   void answerCandidates(Tournament tournament, {required bool accept}) {
     for (final user in tournament.candidates.toList()) {
-      if (accept) {
-        tournament.competitors[user.id] = Competitor(user, order: tournament.competitors.length);
-      } else {
-        tournament.denied.add(user);
-      }
+      answerCandidate(tournament, user, accept: accept);
     }
-    tournament.candidates.clear();
+  }
+
+  /// Also takes back a player who was refused or removed.
+  void answerCandidate(Tournament tournament, User user, {required bool accept}) {
+    if (!tournament.candidates.contains(user) && !tournament.denied.contains(user)) return;
+    tournament.candidates.remove(user);
+    if (accept) {
+      tournament.denied.remove(user);
+      final order = tournament.competitors.length;
+      tournament.competitors.putIfAbsent(user.id, () => Competitor(user, order: order)).isKicked =
+          false;
+    } else {
+      tournament.denied.add(user);
+    }
+    tournament.room.emit('reload', null);
+  }
+
+  void _kick(Tournament tournament, User user) {
+    tournament.denied.add(user);
+    if (tournament.status == .created) {
+      tournament.competitors.remove(user.id);
+    } else {
+      tournament.competitors[user.id]?.isKicked = true;
+    }
     tournament.room.emit('reload', null);
   }
 
@@ -260,9 +377,53 @@ class Tournaments(final World world) {
   // Socket
 
   void onMessage(Tournament tournament, Client client, String type, Object? data) {
-    if (type != 'talk' || client.user == null) return;
-    talk(tournament, client.user!, '$data');
-    Timer(world.bots.delay * 2, () => talk(tournament, world.users['sora']!, 'Good luck!'));
+    final user = client.user;
+    if (user == null) return;
+    if (type == 'talk') {
+      talk(tournament, user, '$data');
+      Timer(world.bots.delay * 2, () => talk(tournament, world.users['sora']!, 'Good luck!'));
+      return;
+    }
+    if (tournament.isFinished || data is! Json) return;
+    if (type == 'arrangement-time') {
+      final arrangement = arrangementOf(tournament, '${data['id']}');
+      if (arrangement == null) return;
+      final time = switch (data['t']) {
+        final int time => DateTime.fromMillisecondsSinceEpoch(time),
+        _ => null,
+      };
+      suggestTime(tournament, arrangement, user, time);
+      // The others are easygoing.
+      final opponent = user == arrangement.user1 ? arrangement.user2 : arrangement.user1;
+      if (time == null || opponent == null || arrangement.scheduledAt != null) return;
+      Timer(const Duration(seconds: 3), () {
+        if (world.bots.isIdle || arrangement.suggestions[user.id] != time) return;
+        suggestTime(
+          tournament,
+          arrangement,
+          opponent,
+          world.bots.declines ? time.add(const Duration(hours: 2)) : time,
+        );
+      });
+      return;
+    }
+    if (tournament.createdBy != user.id) return;
+    switch (type) {
+      case 'process-candidate':
+        if (world.users[data['u']] case final candidate?) {
+          answerCandidate(tournament, candidate, accept: data['v'] == true);
+        }
+      case 'player-kick':
+        if (world.users[data['v']] case final player?) _kick(tournament, player);
+      case 'close-joining':
+        tournament.isClosed = data['v'] == true;
+        tournament.room.emit('reload', null);
+      case 'arrangement-annul':
+        final arrangement = arrangementOf(tournament, '${data['id']}');
+        if (arrangement != null && arrangement.game?.id == data['gid']) {
+          _annul(tournament, arrangement);
+        }
+    }
   }
 
   void talk(Tournament tournament, User user, String text) {
@@ -401,12 +562,16 @@ class Tournaments(final World world) {
         for (final other in four.skip(i + 1)) (one, other),
     ];
     for (final (i, (one, other)) in pairs.indexed) {
+      // The first one is not in the JSON until something happens to it, as on lishogi.
+      if (i == 0) continue;
+      final (user1, user2) = one.id.compareTo(other.id) < 0 ? (one, other) : (other, one);
       final arrangement = Arrangement(
-        'arrMock$i',
-        user1: one,
-        user2: other,
+        robinId(robin.id, one, other),
+        user1: user1,
+        user2: user2,
         scheduledAt: i == 4 ? now.add(const Duration(days: 1, hours: 3)) : null,
       );
+      if (i == 2) arrangement.suggestions[other.id] = now.add(const Duration(days: 2));
       robin.arrangements.add(arrangement);
       final [first, second] = [
         for (final user in [one, other]) robin.competitors[user.id]!,
@@ -414,7 +579,7 @@ class Tournaments(final World world) {
       if (i == 1 || i == 3) {
         final game = _replay(robin, first, second, now.subtract(Duration(hours: 30 - i)));
         arrangement.game = game;
-        _givePoints(robin, game);
+        _givePoints(robin, arrangement);
       } else if (i == 5) {
         startArrangement(robin, arrangement);
       }
@@ -443,5 +608,51 @@ class Tournaments(final World world) {
       ),
       Arrangement('arrCity2', user1: four[3], user2: null, name: 'Final'),
     ]);
+    final club =
+        _add(
+            Tournament(
+              id: 'mockTou9',
+              name: 'Club League',
+              format: .organized,
+              createdBy: world.owner.id,
+              startsAt: now.subtract(const Duration(days: 1)),
+              minutes: 60 * 24 * 21,
+              clock: const ClockConfig(limit: 300, byoyomi: 10),
+              candidatesOnly: true,
+              description: 'Ours: others ask to join.',
+            ),
+            four,
+          )
+          ..status = .started
+          ..candidates.addAll(
+            users.values.where((user) => !four.contains(user) && user.title != 'BOT').take(2),
+          );
+    club.arrangements.addAll([
+      Arrangement(
+        'arrClub1',
+        user1: four[0],
+        user2: four[1],
+        name: 'Round 1',
+        color: 'sente',
+        points: (w: 2, d: 1, l: 0),
+      ),
+      Arrangement('arrClub2', user1: four[2], user2: four[3], name: 'Round 1'),
+      Arrangement(
+        'arrClub3',
+        user1: four[2],
+        user2: four[0],
+        name: 'Round 2',
+        scheduledAt: now.add(const Duration(hours: 5)),
+        isTimeLocked: true,
+      ),
+    ]);
+    final [_, first, _] = club.arrangements;
+    first.game = _replay(
+      club,
+      club.competitors[four[2].id]!,
+      club.competitors[four[3].id]!,
+      now.subtract(const Duration(hours: 3)),
+    );
+    _givePoints(club, first);
   }
 }

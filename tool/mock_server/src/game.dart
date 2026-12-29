@@ -380,15 +380,7 @@ class Game({
           'idleMillis': DateTime.now().difference(movedAt).inMilliseconds,
           'millisToMove': firstMoveIn.inMilliseconds,
         },
-      'steps': [
-        for (final (i, position) in positions.indexed)
-          {
-            'ply': position.ply,
-            'usi': i == 0 ? null : moves[i - 1].usi,
-            'sfen': makeSfen(position),
-            if (position.isCheck()) 'check': true,
-          },
-      ],
+      'usis': [for (final move in moves) move.usi],
       'chat': chat,
       'tournament': tournament,
       'analysis': analysis?.roundJson(this),

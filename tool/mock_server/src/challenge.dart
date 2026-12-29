@@ -22,6 +22,9 @@ class Challenge({
   var String color = 'random',
   final Rule rule = Rule.shogi,
   final String? initialSfen,
+
+  /// The game of a tournament that it is for, as `tourInfo` gives it.
+  final ({String tournamentId, String arrangementId})? arrangement,
 }) {
   bool _hasChallenger = false;
 
@@ -75,6 +78,8 @@ class Challenge({
       'perf': {'icon': '', 'name': perf == 'correspondence' ? 'Correspondence' : 'Real time'},
       'direction': ?direction,
       'initialSfen': ?initialSfen,
+      if (arrangement case (:final tournamentId, :final arrangementId)?)
+        'tourInfo': {'tourId': tournamentId, 'arrId': arrangementId},
       if (viewer == challenger) 'fullId': ?fullId,
       'declineReason': ?_declineReasons[declineReason],
       if (declineReason != null) 'declineReasonKey': declineReason,
@@ -97,7 +102,8 @@ class Challenge({
       sente: isChallengerSente ? first : second,
       gote: isChallengerSente ? second : first,
       rated: rated && initialSfen == null,
-      source: 'friend',
+      source: arrangement == null ? 'friend' : 'tournament',
+      tournamentId: arrangement?.tournamentId,
       rule: rule,
       initialSfen: initialSfen,
       clock: clock,

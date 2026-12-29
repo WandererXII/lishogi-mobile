@@ -4,6 +4,18 @@ import '../world.dart';
 /// Sign in, the account and its preferences, the relations with others.
 void addAccountRoutes(Router router, World world) {
   router
+    // The app registers here, with the parameters of `/oauth` (docs/port/server-tickets/02).
+    ..get(
+      '/signup',
+      (request) => Reply.html('''
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width">
+<title>Mock server</title>
+<body style="font: 20px sans-serif; text-align: center">
+<h1>Register</h1>
+<p><a style="display: inline-block; padding: 1em 2em; background: #1b78d0; color: white" href="/oauth?${Uri(queryParameters: request.query).query}">Create an account</a></p>
+'''),
+    )
     ..get('/oauth', (request) {
       final redirect = Uri.parse(request.query['redirect_uri'] ?? '');
       final back = redirect.replace(

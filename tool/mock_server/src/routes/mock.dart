@@ -139,6 +139,22 @@ void addMockRoutes(Router router, World world, Network network) {
           );
           if (next.isEmpty) return Reply.notFound;
           tournaments.startArrangement(tournament, next.first);
+        case 'challenge' || 'suggest' when !tournament.isArena:
+          final opponent = world.users[request.query['from'] ?? 'sora'];
+          final arrangement = opponent == null
+              ? null
+              : tournaments.arrangementBetween(tournament, world.owner, opponent);
+          if (arrangement == null || arrangement.game != null) return Reply.notFound;
+          if (request.param('action') == 'challenge') {
+            tournaments.challenge(tournament, arrangement.id.split('/').last, opponent!);
+          } else {
+            tournaments.suggestTime(
+              tournament,
+              arrangement,
+              opponent!,
+              DateTime.now().add(Duration(hours: request.queryInt('hours') ?? 24)),
+            );
+          }
         case 'pair' when owner != null && owner.currentGame == null:
           final others = tournament.ranking.where(
             (one) => one != owner && !one.isWithdrawn && one.currentGame == null,
