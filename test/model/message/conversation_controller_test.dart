@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
@@ -10,6 +12,7 @@ import '../../network/fake_http_client_factory.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_container.dart';
 import '../../test_helpers.dart';
+import '../auth/fake_auth_storage.dart';
 
 const _userId = UserId('opponent');
 
@@ -225,6 +228,122 @@ void main() {
 
       final state = container.read(conversationControllerProvider(_userId)).requireValue;
       expect(state.contactTyping, isNot(true));
+    });
+  });
+
+  group('ConversationController sending', () {
+    final provider = conversationControllerProvider(_userId);
+
+    /// Loads the conversation, and returns with it the data of each `msgSend` the server gets.
+    Future<(ProviderContainer, List<Map<String, dynamic>>)> loadConvo() async {
+      final sent = <Map<String, dynamic>>[];
+      final container = await makeContainer(
+        authUser: fakeAuthUser,
+        overrides: {
+          httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
+            return FakeHttpClientFactory(
+              () => MockClient(
+                (request) => mockResponse(
+                  request.url.path == '/inbox/$_userId'
+                      ? _inboxPostableWithExistingConvoResponse
+                      : _userNotBlockedResponse,
+                  200,
+                ),
+              ),
+            );
+          }),
+          webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith((ref) {
+            return FakeWebSocketChannelFactory((uri) {
+              final channel = FakeWebSocketChannel(uri);
+              channel.sentMessagesExceptPing.listen((message) {
+                final json = jsonDecode(message as String) as Map<String, dynamic>;
+                if (json['t'] == 'msgSend') sent.add(json['d'] as Map<String, dynamic>);
+              });
+              return channel;
+            });
+          }),
+        },
+      );
+      container.listen(provider, (_, _) {});
+      await container.read(provider.future);
+      return (container, sent);
+    }
+
+    Future<void> receive(String topic, Map<String, dynamic> data) async {
+      sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
+        jsonEncode({'t': topic, 'd': data}),
+      ]);
+      await Future<void>.delayed(.zero);
+    }
+
+    /// The text of the messages, newest first, and whether each one is marked as not sent.
+    List<(String, bool)> messages(ProviderContainer container) => [
+      for (final message in container.read(provider).requireValue.convo.messages)
+        (message.text, message.notSent),
+    ];
+
+    test('shows the message at once, and sends it with an id the server takes', () async {
+      final (container, sent) = await loadConvo();
+      expect(container.read(provider.notifier).sendMessage(_userId, 'hi'), isTrue);
+      expect(messages(container), [('hi', false), ('hello', false)]);
+
+      await Future<void>.delayed(.zero);
+      expect(sent, [
+        {'dest': 'opponent', 'text': 'hi', 'id': isA<String>()},
+      ]);
+      expect((sent.single['id'] as String).length, inInclusiveRange(8, 16));
+    });
+
+    test('marks only the refused one of two identical messages', () async {
+      final (container, sent) = await loadConvo();
+      container.read(provider.notifier)
+        ..sendMessage(_userId, 'hi')
+        ..sendMessage(_userId, 'hi');
+      await receive('msgNew', {'user': 'opponent', 'text': 'yes?', 'date': 1621533013388});
+      expect(sent, hasLength(2));
+
+      await receive('msgReject', {'dest': 'opponent', 'reason': 'limit', 'id': sent.first['id']});
+      expect(messages(container), [('yes?', false), ('hi', false), ('hi', true), ('hello', false)]);
+    });
+
+    test('ignores the refusal of a message sent from elsewhere', () async {
+      final (container, _) = await loadConvo();
+      container.read(provider.notifier).sendMessage(_userId, 'hi');
+      await receive('msgReject', {'dest': 'opponent', 'reason': 'reject'});
+      await receive('msgReject', {'dest': 'opponent', 'reason': 'reject', 'id': 'unknown'});
+      expect(messages(container), [('hi', false), ('hello', false)]);
+    });
+
+    test('retries a refused message once, as a new one', () async {
+      final (container, sent) = await loadConvo();
+      final controller = container.read(provider.notifier)..sendMessage(_userId, 'hi');
+      await Future<void>.delayed(.zero);
+      await receive('msgReject', {'dest': 'opponent', 'reason': 'limit', 'id': sent.single['id']});
+      await receive('msgNew', {'user': 'opponent', 'text': 'yes?', 'date': 1621533013388});
+
+      final refused = container.read(provider).requireValue.convo.messages[1];
+      expect(refused.notSent, isTrue);
+      controller
+        ..retryMessage(refused)
+        ..retryMessage(refused);
+      await Future<void>.delayed(.zero);
+      expect(messages(container), [('hi', false), ('yes?', false), ('hello', false)]);
+      expect(sent, hasLength(2));
+      expect(sent.last['text'], 'hi');
+      expect(sent.last['id'], isNot(sent.first['id']));
+
+      await receive('msgReject', {'dest': 'opponent', 'reason': 'limit', 'id': sent.last['id']});
+      expect(messages(container), [('hi', true), ('yes?', false), ('hello', false)]);
+    });
+
+    test('does not send a message larger than a socket frame', () async {
+      final (container, sent) = await loadConvo();
+      // Three bytes each.
+      final tooLong = '\u6b69' * 2800;
+      expect(container.read(provider.notifier).sendMessage(_userId, tooLong), isFalse);
+      await Future<void>.delayed(.zero);
+      expect(sent, isEmpty);
+      expect(messages(container), [('hello', false)]);
     });
   });
 

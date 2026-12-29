@@ -14,6 +14,7 @@ import 'package:lichess_mobile/src/view/chat/chat_context_menu.dart';
 import 'package:lichess_mobile/src/view/user/user_or_profile_screen.dart';
 import 'package:lichess_mobile/src/widgets/adaptive_bottom_sheet.dart';
 import 'package:lichess_mobile/src/widgets/buttons.dart';
+import 'package:lichess_mobile/src/widgets/feedback.dart';
 import 'package:lichess_mobile/src/widgets/message_input.dart';
 import 'package:lichess_mobile/src/widgets/platform.dart';
 import 'package:lichess_mobile/src/widgets/rich_link_text.dart';
@@ -145,6 +146,9 @@ class const _Body({required final LightUser user}) extends ConsumerWidget {
                     return _MessageBubble(
                       message: message,
                       isMe: isMe,
+                      onRetry: () => ref
+                          .read(conversationControllerProvider(user.id).notifier)
+                          .retryMessage(message),
                       groupLength: item.groupLength,
                       groupIndex: item.groupIndex,
                     );
@@ -301,6 +305,7 @@ class const _DateBubble({required final DateTime date}) extends StatelessWidget 
 class const _MessageBubble({
   required final Message message,
   required final bool isMe,
+  required final VoidCallback onRetry,
   required final int groupLength,
   required final int groupIndex,
 }) extends ConsumerWidget {
@@ -332,45 +337,59 @@ class const _MessageBubble({
         widthFactor: 0.85,
         child: Align(
           alignment: isMe ? .centerRight : .centerLeft,
-          child: Container(
-            margin: EdgeInsets.only(
-              bottom: !isInGroup || isFirstInGroup ? 8 : 2,
-              top: !isInGroup || isLastInGroup ? 8 : 2,
-              left: 8,
-              right: 8,
-            ),
-            padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
-            decoration: BoxDecoration(
-              color: _bubbleColor(context),
-              borderRadius: BorderRadius.only(
-                topLeft: isMe
-                    ? _bubbleRadius
-                    : isInGroup && !isLastInGroup
-                    ? _inGroupRadius
-                    : _bubbleRadius,
-                topRight: isMe
-                    ? isInGroup && !isLastInGroup
-                          ? _inGroupRadius
-                          : _bubbleRadius
-                    : _bubbleRadius,
-                bottomLeft: isMe
-                    ? _bubbleRadius
-                    : isInGroup && !isFirstInGroup
-                    ? _inGroupRadius
-                    : _bubbleRadius,
-                bottomRight: isMe
-                    ? isInGroup && !isFirstInGroup
-                          ? _inGroupRadius
-                          : _bubbleRadius
-                    : _bubbleRadius,
+          child: Column(
+            mainAxisSize: .min,
+            crossAxisAlignment: isMe ? .end : .start,
+            children: [
+              Container(
+                margin: EdgeInsets.only(
+                  bottom: !isInGroup || isFirstInGroup ? 8 : 2,
+                  top: !isInGroup || isLastInGroup ? 8 : 2,
+                  left: 8,
+                  right: 8,
+                ),
+                padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 14),
+                decoration: BoxDecoration(
+                  color: _bubbleColor(context),
+                  borderRadius: BorderRadius.only(
+                    topLeft: isMe
+                        ? _bubbleRadius
+                        : isInGroup && !isLastInGroup
+                        ? _inGroupRadius
+                        : _bubbleRadius,
+                    topRight: isMe
+                        ? isInGroup && !isLastInGroup
+                              ? _inGroupRadius
+                              : _bubbleRadius
+                        : _bubbleRadius,
+                    bottomLeft: isMe
+                        ? _bubbleRadius
+                        : isInGroup && !isFirstInGroup
+                        ? _inGroupRadius
+                        : _bubbleRadius,
+                    bottomRight: isMe
+                        ? isInGroup && !isFirstInGroup
+                              ? _inGroupRadius
+                              : _bubbleRadius
+                        : _bubbleRadius,
+                  ),
+                ),
+                child: _MessageContent(
+                  text: message.text,
+                  time: time,
+                  textColor: _textColor(context),
+                  onLinkOpen: (link) =>
+                      ref.read(appLinksServiceProvider).onLinkifyOpen(context, link),
+                ),
               ),
-            ),
-            child: _MessageContent(
-              text: message.text,
-              time: time,
-              textColor: _textColor(context),
-              onLinkOpen: (link) => ref.read(appLinksServiceProvider).onLinkifyOpen(context, link),
-            ),
+              if (message.notSent)
+                TextButton.icon(
+                  style: TextButton.styleFrom(foregroundColor: ColorScheme.of(context).error),
+                  onPressed: onRetry,
+                  icon: Icon(Icons.refresh, semanticLabel: context.l10n.retry),
+                  label: Text(context.l10n.messageNotSent),
+                ),
+            ],
           ),
         ),
       ),
@@ -459,10 +478,14 @@ class _MessageInputState() extends ConsumerState<_MessageInput> {
       onPressed: () {
         final text = controller.text.trim();
         if (text.isNotEmpty) {
-          ref
+          final isSent = ref
               .read(conversationControllerProvider(widget.user.id).notifier)
               .sendMessage(widget.user.id, text);
-          controller.clear();
+          if (isSent) {
+            controller.clear();
+          } else {
+            showSnackBar(context, context.l10n.messageTooLong, type: .error);
+          }
         }
       },
     );

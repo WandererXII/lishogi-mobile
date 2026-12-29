@@ -51,7 +51,17 @@ sealed class ConversationData with _$ConversationData {
 
 @freezed
 sealed class Message with _$Message {
-  const factory({required UserId userId, required String text, required DateTime date}) = _Message;
+  const factory({
+    required UserId userId,
+    required String text,
+    required DateTime date,
+
+    /// Identifies a message sent from this device, null for those that come from the server.
+    String? localId,
+
+    /// Whether the server refused it.
+    @Default(false) bool notSent,
+  }) = _Message;
 
   factory fromServerJson(Map<String, dynamic> json) {
     return Message.fromPick(pick(json).required());

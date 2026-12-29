@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/gestures.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
@@ -8,6 +10,7 @@ import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/view/message/conversation_screen.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../model/auth/fake_auth_storage.dart';
 import '../../network/fake_http_client_factory.dart';
 import '../../network/fake_websocket_channel.dart';
 import '../../test_helpers.dart';
@@ -56,7 +59,8 @@ GestureRecognizer exampleLinkRecognizer(WidgetTester tester) {
   return link.single.$2;
 }
 
-Future<Widget> _conversationApp(WidgetTester tester) {
+/// The data of each `msgSend` is added to [sent].
+Future<Widget> _conversationApp(WidgetTester tester, {List<Map<String, dynamic>>? sent}) {
   final mockClient = MockClient((request) {
     if (request.url.path == '/inbox/$_userId') {
       return mockResponse(_inboxWithLink, 200);
@@ -70,12 +74,20 @@ Future<Widget> _conversationApp(WidgetTester tester) {
   return makeTestProviderScopeApp(
     tester,
     home: const ConversationScreen(user: _opponent),
+    authUser: sent == null ? null : fakeAuthUser,
     overrides: {
       httpClientFactoryProvider: httpClientFactoryProvider.overrideWith((ref) {
         return FakeHttpClientFactory(() => mockClient);
       }),
       webSocketChannelFactoryProvider: webSocketChannelFactoryProvider.overrideWith((ref) {
-        return FakeWebSocketChannelFactory((uri) => FakeWebSocketChannel(uri));
+        return FakeWebSocketChannelFactory((uri) {
+          final channel = FakeWebSocketChannel(uri);
+          channel.sentMessagesExceptPing.listen((message) {
+            final json = jsonDecode(message as String) as Map<String, dynamic>;
+            if (json['t'] == 'msgSend') sent?.add(json['d'] as Map<String, dynamic>);
+          });
+          return channel;
+        });
       }),
     },
   );
@@ -101,6 +113,56 @@ void main() {
       // Guards that the rebuild this test relies on actually happened.
       expect(find.text('opponent is typing...'), findsOneWidget);
       expect(exampleLinkRecognizer(tester), same(before));
+    });
+  });
+
+  group('ConversationScreen sending', () {
+    const notSent = 'Your message was not sent.';
+
+    testWidgets('a refused message can be sent again', (tester) async {
+      final sent = <Map<String, dynamic>>[];
+      await tester.pumpWidget(await _conversationApp(tester, sent: sent));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      await tester.enterText(find.byType(TextField), 'hi there');
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pump();
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, isEmpty);
+      expect(find.textContaining('hi there', findRichText: true), findsWidgets);
+      expect(find.text(notSent), findsNothing);
+      expect(sent, hasLength(1));
+
+      sendServerSocketMessages(Uri(path: kDefaultSocketRoute), [
+        '{"t":"msgReject","d":{"dest":"opponent","reason":"limit","id":"${sent.single['id']}"}}',
+      ]);
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(notSent), findsOneWidget);
+
+      await tester.tap(find.text(notSent));
+      await tester.pump();
+      expect(find.text(notSent), findsNothing);
+      expect(sent.map((data) => data['text']), ['hi there', 'hi there']);
+      // The typing throttler.
+      await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('a message that is too long stays in the input', (tester) async {
+      final sent = <Map<String, dynamic>>[];
+      await tester.pumpWidget(await _conversationApp(tester, sent: sent));
+      await tester.pump(const Duration(milliseconds: 100));
+      await tester.pump(const Duration(milliseconds: 100));
+
+      final text = 'a' * 8200;
+      await tester.enterText(find.byType(TextField), text);
+      await tester.tap(find.byIcon(Icons.send));
+      await tester.pump();
+      expect(find.text('The message is too long.'), findsOneWidget);
+      expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, text);
+      expect(sent, isEmpty);
+      // The snackbar.
+      await tester.pump(const Duration(seconds: 10));
     });
   });
 }

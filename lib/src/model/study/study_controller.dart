@@ -25,6 +25,8 @@ import 'package:lichess_mobile/src/model/game/game_socket_events.dart';
 import 'package:lichess_mobile/src/model/game/player.dart';
 import 'package:lichess_mobile/src/model/study/study.dart';
 import 'package:lichess_mobile/src/model/study/study_repository.dart';
+import 'package:lichess_mobile/src/model/ui_events.dart';
+import 'package:lichess_mobile/src/network/http.dart';
 import 'package:lichess_mobile/src/network/socket.dart';
 import 'package:lichess_mobile/src/service/move_feedback.dart';
 import 'package:lichess_mobile/src/service/server_analysis_service.dart';
@@ -32,6 +34,12 @@ import 'package:lichess_mobile/src/utils/rate_limit.dart';
 import 'package:shogiground/shogiground.dart';
 
 part 'study_controller.freezed.dart';
+
+/// How long the server has to confirm a move before the app checks that it was saved.
+///
+/// Longer than the time that the socket gives to a ping, so that a new connection which does not work
+/// is already gone by then.
+const kStudyMoveConfirmationTimeout = Duration(seconds: 10);
 
 typedef StudyOptions = ({StudyId id, StudyChapterId? initialChapter});
 
@@ -59,6 +67,15 @@ class StudyController(final StudyOptions options)
   final _likeDebouncer = Debouncer(const Duration(milliseconds: 500));
 
   SocketClient? _socketClient;
+  StreamSubscription<void>? _socketConnectedSubscription;
+
+  /// The moves added to the study that the server has not confirmed yet, the oldest first.
+  final _unconfirmedMoves = <({StudyChapterId chapterId, UsiPath path})>{};
+  Timer? _confirmationTimer;
+  bool _isCheckingUnconfirmedMoves = false;
+
+  /// Whether the user knows that moves are not saved, until the server saves one again.
+  bool _hasWarnedOfUnsavedMoves = false;
 
   @override
   @protected
@@ -85,6 +102,9 @@ class StudyController(final StudyOptions options)
     ref.onDispose(() {
       _opponentFirstMoveTimer?.cancel();
       _socketSubscription?.cancel();
+      _socketConnectedSubscription?.cancel();
+      _confirmationTimer?.cancel();
+      _unconfirmedMoves.clear();
       _likeDebouncer.cancel();
     });
     final socketPool = ref.watch(socketPoolProvider);
@@ -98,6 +118,11 @@ class StudyController(final StudyOptions options)
     );
     _socketSubscription?.cancel();
     _socketSubscription = _socketClient?.stream.listen(handleSocketEvent);
+    // The moves made while the socket was down are only sent now.
+    _socketConnectedSubscription?.cancel();
+    _socketConnectedSubscription = _socketClient?.connectedStream.listen(
+      (_) => _restartConfirmationTimer(),
+    );
 
     _loadChapter(data);
     final chatState = await initChat(data.study.chat);
@@ -136,6 +161,7 @@ class StudyController(final StudyOptions options)
         .getStudy(id: options.id, chapterId: chapterId);
     if (!ref.mounted) return;
 
+    _hasWarnedOfUnsavedMoves = false;
     _loadChapter(data);
     _ensureItsOurTurnIfGamebook();
   }
@@ -256,6 +282,31 @@ class StudyController(final StudyOptions options)
             study: state.requireValue.study.copyWith(liked: meLiked, likes: likes),
           ),
         );
+
+      // Sent to everyone in the study, the author of the move included. Whoever made it, the move
+      // is in the study. The `sri` of the author is not the one of the app: lila-ws hides it.
+      case 'addNode':
+        if (event.data case {
+          'p': {'chapterId': final String chapterId, 'path': final String path},
+          'n': {'id': final String nodeId},
+        }) {
+          final isConfirmed = _unconfirmedMoves.remove((
+            chapterId: StudyChapterId(chapterId),
+            path: UsiPath(path + nodeId),
+          ));
+          if (isConfirmed) {
+            _hasWarnedOfUnsavedMoves = false;
+            _restartConfirmationTimer();
+          }
+        }
+
+      // The server refused a change of ours, without saying which one.
+      case 'reload':
+        if (event.data case {'chapterId': final String chapterId}
+            when chapterId == _unconfirmedMoves.firstOrNull?.chapterId.value) {
+          // Once warned, the timer is enough: no need to check each refused move.
+          if (!_hasWarnedOfUnsavedMoves) _checkUnconfirmedMoves();
+        }
     }
   }
 
@@ -282,6 +333,7 @@ class StudyController(final StudyOptions options)
 
     final (newPath, isNewNode) = _root.addMoveAt(state.requireValue.currentPath, move);
     if (newPath != null) {
+      if (isNewNode && state.requireValue.isWriteable) _expectConfirmation(newPath);
       _setPath(newPath, shouldRecomputeRootView: isNewNode, shouldForceShowVariation: true);
     }
 
@@ -418,6 +470,8 @@ class StudyController(final StudyOptions options)
     if (!state.hasValue) return;
 
     _root.deleteAt(path);
+    final chapterId = state.requireValue.currentChapter.id;
+    _unconfirmedMoves.removeWhere((m) => m.chapterId == chapterId && m.path.contains(path));
     _recordChange('deleteNode', {'path': path.value, 'jumpTo': path.penultimate.value});
     _setPath(path.penultimate, shouldRecomputeRootView: true);
   }
@@ -442,6 +496,73 @@ class StudyController(final StudyOptions options)
     if (state.requireValue.isWriteable == false) return;
 
     _socketClient?.send(socketEvent, {...data, 'ch': state.requireValue.study.chapter.id.value});
+  }
+
+  void _expectConfirmation(UsiPath path) {
+    final isFirst = _unconfirmedMoves.isEmpty;
+    _unconfirmedMoves.add((chapterId: state.requireValue.currentChapter.id, path: path));
+    // The next moves don't restart the timer, or a fast player would never be warned.
+    if (isFirst) _restartConfirmationTimer();
+  }
+
+  void _restartConfirmationTimer() {
+    _confirmationTimer?.cancel();
+    if (_unconfirmedMoves.isEmpty) return;
+    _confirmationTimer = Timer(kStudyMoveConfirmationTimeout, () {
+      // Without connection the moves wait to be sent: the timer starts again once connected.
+      if (_socketClient?.isConnected == true) _checkUnconfirmedMoves();
+    });
+  }
+
+  /// Looks for the oldest unconfirmed move in the study as the server has it, and warns the user if
+  /// it is not there.
+  ///
+  /// The confirmation alone is not enough to tell: the socket may have missed it.
+  Future<void> _checkUnconfirmedMoves() async {
+    final oldest = _unconfirmedMoves.firstOrNull;
+    if (oldest == null || _isCheckingUnconfirmedMoves) return;
+
+    _isCheckingUnconfirmedMoves = true;
+    try {
+      final StudyData(:study, :tree) = await ref
+          .read(studyRepositoryProvider)
+          .getStudy(id: options.id, chapterId: oldest.chapterId);
+      if (!ref.mounted) return;
+
+      final isSaved = tree?.nodeAtOrNull(oldest.path) != null;
+      if (isSaved && _unconfirmedMoves.contains(oldest)) {
+        _hasWarnedOfUnsavedMoves = false;
+        // The socket missed events, and would hold back all the next ones to wait for them.
+        final socketVersion = _socketClient?.version;
+        final studyVersion = study.socketVersion;
+        if (socketVersion != null && studyVersion != null && studyVersion > socketVersion) {
+          _socketClient?.setVersion(studyVersion);
+        }
+      }
+      _unconfirmedMoves.removeWhere(
+        (move) => move.chapterId == oldest.chapterId && tree?.nodeAtOrNull(move.path) != null,
+      );
+      if (_unconfirmedMoves.contains(oldest)) _warnOfUnsavedMoves();
+    } on ServerException {
+      if (!ref.mounted) return;
+      if (_unconfirmedMoves.contains(oldest)) _warnOfUnsavedMoves();
+    } catch (_) {
+      // The network is failing: check again later.
+      if (!ref.mounted) return;
+    } finally {
+      _isCheckingUnconfirmedMoves = false;
+    }
+    _restartConfirmationTimer();
+  }
+
+  /// The moves stay on the board: the user may want to copy them, or to play them again.
+  void _warnOfUnsavedMoves() {
+    _unconfirmedMoves.clear();
+    if (_hasWarnedOfUnsavedMoves) return;
+    _hasWarnedOfUnsavedMoves = true;
+    ref
+        .read(uiEventBusProvider)
+        .emit(const ShowErrorEvent('Could not save your last moves in the study'));
   }
 
   void _setPath(
